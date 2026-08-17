@@ -56,7 +56,9 @@ Provider=SQLNCLI10.1;Data Source=server; Initial Catalog=AdventureWorks
 -   [SQL Server Native Client &#40;OLE DB&#41;](../../relational-databases/native-client/ole-db/sql-server-native-client-ole-db.md)  
   
  For more information about specific OLE DB data providers, see [Data Sources Supported by Reporting Services &#40;SSRS&#41;](../../reporting-services/report-data/data-sources-supported-by-reporting-services-ssrs.md).  
-  
+
+> [!NOTE]
+> Starting with the September 2026 release, the Power BI Report Server installer no longer installs the Microsoft Access Database Engine (ACE) redistributable. If your reports or data connections depend on ACE, such as connections to legacy Excel or Access file formats through the ACE OLE DB provider, install the required ACE provider separately on the report server machine.
   
 ##  <a name="HowTo"></a> How-To Topics  
  This section contains step-by-step instructions for working with data connections, data sources, and datasets.  

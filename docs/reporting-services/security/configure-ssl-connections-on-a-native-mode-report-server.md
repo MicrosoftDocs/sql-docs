@@ -79,10 +79,10 @@ A few possibilities exist for obtaining a certificate:
   $certificateStoreLocation = "cert:\LocalMachine\My\", $newCertificate.Thumbprint -join ""
 
   # Export the certificate to the file.
-  Export-PFXCertificate -Cert $certificateStoreLocation -File $certificateFilePath******
-
+  Export-PFXCertificate -Cert $certificateStoreLocation -File $certificateFilePath -Password $secureStringPassword
+  
   # Import the certificate from the file to the trusted root to avoid problems with the certificate not being trusted.
-  Import-PfxCertificate -FilePath $certificateFilePath cert:\LocalMachine\Root******
+  Import-PfxCertificate -FilePath $certificateFilePath cert:\LocalMachine\Root -Password $secureStringPassword
   ```
 
   The certificate is now available for use in Report Server Configuration Manager.

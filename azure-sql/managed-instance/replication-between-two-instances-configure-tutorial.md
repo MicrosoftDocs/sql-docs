@@ -39,7 +39,7 @@ This tutorial is intended for an experienced audience and assumes that the user 
 Configuring SQL Managed Instance to function as a publisher and/or a distributor requires:
 
 - The publisher SQL managed instance is on the same virtual network as the distributor and the subscriber, or [VNet peering](/azure/virtual-network/tutorial-connect-virtual-networks-portal) or [VPN gateways](/azure/vpn-gateway/vpn-gateway-howto-vnet-vnet-resource-manager-portal) have been configured between the virtual networks of all three entities.
-- Connectivity uses SQL Authentication between replication participants.
+- Microsoft Entra managed identity authentication is used between replication participants. SQL authentication is supported but not recommended.
 - An Azure storage account share for the replication working directory.
 - Port 445 (TCP outbound) is open in the security rules of NSG for the SQL managed instances to access the Azure file share. If you encounter the error `failed to connect to azure storage <storage account name> with os error 53`, you'll need to add an outbound rule to the NSG of the appropriate SQL Managed Instance subnet.
 
@@ -127,7 +127,19 @@ CREATE TABLE ReplTest (
 GO
 ```
 
-## 6 - Configure distribution
+## 6 - Create login on publisher
+
+Connect to your publisher SQL managed instance (`sql-mi-publisher`) using SQL Server Management Studio, and run the following T-SQL code to create login for the managed identity of the instance. SQL Server agent jobs for replication will use that login to connect to publisher/distributor.  
+
+```sql
+USE [master]
+GO
+
+CREATE LOGIN [sql-mi-publisher] FROM EXTERNAL PROVIDER;
+GO
+```
+
+## 7 - Configure distribution
 
 Connect to your publisher SQL managed instance (`sql-mi-publisher`) using SQL Server Management Studio, and run the following T-SQL code to configure your distribution database.
 
@@ -140,13 +152,11 @@ EXEC sp_adddistributiondb @database = N'distribution';
 GO
 ```
 
-## 7 - Configure publisher to use distributor
+## 8 - Configure publisher to use distributor
 
 On your publisher SQL managed instance (`sql-mi-publisher`), change the query execution to [SQLCMD](/sql/ssms/scripting/edit-sqlcmd-scripts-with-query-editor) mode, and run the following code to register the new distributor with your publisher.
 
 ```sql
-:setvar username loginUsedToAccessSourceManagedInstance
-:setvar password passwordUsedToAccessSourceManagedInstance
 :setvar file_storage "\\storage-account-name.file.core.windows.net\file-share-name"
 -- example: file_storage "\\replstorage.file.core.windows.net\replshare"
 :setvar file_storage_key "DefaultEndpointsProtocol=https;AccountName=<Storage-Account-Name>;AccountKey=****;EndpointSuffix=core.windows.net"
@@ -156,9 +166,7 @@ USE [master]
 EXEC sp_adddistpublisher
   @publisher = @@ServerName,
   @distribution_db = N'distribution',
-  @security_mode = 0,
-  @login = N'$(username)',
-  @password = N'$(password)',
+  @security_mode = 5,--Microsoft Entra authentication using managed identity of the instance
   @working_directory = N'$(file_storage)',
   @storage_connection_string = N'$(file_storage_key)'; -- Remove this parameter for on-premises publishers
 ```
@@ -168,21 +176,29 @@ EXEC sp_adddistpublisher
 
 This script configures a local publisher on the SQL managed instance, adds a linked server, and creates a set of jobs for the SQL Server agent.
 
-## 8 - Create publication and subscriber
+## 9 - Create login on subscriber
 
-Using [SQLCMD](/sql/ssms/scripting/edit-sqlcmd-scripts-with-query-editor) mode, run the following T-SQL script to enable replication for your database, and configure replication between your publisher, distributor, and subscriber.
+Connect to your subscriber SQL managed instance (`sql-mi-subscriber`) using SQL Server Management Studio, and run the following T-SQL code to create login for the managed identity of the publisher/distributor instance. SQL Server agent jobs for replication will use that login to connect to subscriber.  
+
+```sql
+USE [master]
+GO
+
+CREATE LOGIN [sql-mi-publisher] FROM EXTERNAL PROVIDER;
+GO
+```
+
+## 10 - Create publication and subscriber
+
+Using [SQLCMD](/sql/ssms/scripting/edit-sqlcmd-scripts-with-query-editor) mode, run the following T-SQL script on your publisher SQL managed instance (`sql-mi-publisher`) to configure replication between your publisher/distributor instance, and subscriber instance.
 
 ```sql
 -- Set variables
-:setvar username sourceLogin
-:setvar password sourcePassword
 :setvar source_db ReplTran_PUB
 :setvar publication_name PublishData
 :setvar object ReplTest
 :setvar schema dbo
 :setvar target_server "sql-mi-subscriber.wdec33262scj9dr27.database.windows.net"
-:setvar target_username targetLogin
-:setvar target_password targetPassword
 :setvar target_db ReplTran_SUB
 
 -- Enable replication for your source database
@@ -199,21 +215,15 @@ EXEC sp_addpublication
 
 -- Configure your log reader agent
 EXEC sp_changelogreader_agent
-  @publisher_security_mode = 0,
-  @publisher_login = N'$(username)',
-  @publisher_password = N'$(password)',
-  @job_login = N'$(username)',
-  @job_password = N'$(password)';
+  @publisher_security_mode = 5,
+  @job_security_mode = 5;
 
 -- Add the publication snapshot
 EXEC sp_addpublication_snapshot
   @publication = N'$(publication_name)',
   @frequency_type = 1,
-  @publisher_security_mode = 0,
-  @publisher_login = N'$(username)',
-  @publisher_password = N'$(password)',
-  @job_login = N'$(username)',
-  @job_password = N'$(password)';
+  @publisher_security_mode = 5,
+  @job_security_mode = 5;
 
 -- Add the ReplTest table to the publication
 EXEC sp_addarticle
@@ -235,18 +245,15 @@ EXEC sp_addpushsubscription_agent
   @publication = N'$(publication_name)',
   @subscriber = N'$(target_server)',
   @subscriber_db = N'$(target_db)',
-  @subscriber_security_mode = 0,
-  @subscriber_login = N'$(target_username)',
-  @subscriber_password = N'$(target_password)',
-  @job_login = N'$(username)',
-  @job_password = N'$(password)';
+  @subscriber_security_mode = 5,
+  @job_security_mode = 5;
 
 -- Initialize the snapshot
 EXEC sp_startpublication_snapshot
 @publication = N'$(publication_name)';
 ```
 
-## 9 - Modify agent parameters
+## 11 - Modify agent parameters
 
 Azure SQL Managed Instance is currently experiencing some backend issues with connectivity with the replication agents. While this issue is being addressed, the workaround is to increase the login timeout value for the replication agents.
 
@@ -268,7 +275,7 @@ where subsystem in ('Distribution','LogReader','Snapshot') and command not like 
 
 To apply these changes restart all three agents.
 
-## 10 - Test replication
+## 12 - Test replication
 
 Once replication is configured, you can test it by inserting new items on the publisher and watching the changes propagate to the subscriber.
 

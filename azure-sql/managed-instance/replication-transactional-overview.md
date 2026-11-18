@@ -159,6 +159,15 @@ az storage directory delete --name <directory_name> --share-name <share_name> --
 
 Number of distribution agents configured to run continuously is limited to 30 on Azure SQL Managed Instance. To have more distribution agents they need to be running either on demand or with a defined schedule. Schedule can be defined with daily frequency and occurrence on every 10 seconds (or more), so even though it's not continuous, you still can have distributor that's introducing latency that's only several seconds. When large number of distributors is needed, it's recommended to use **scheduled** and not continuous configuration.
 
+### Entra authentication limitations
+
+Microsoft Entra authentication using default managed identity of instance is in preview for transactional replication in Azure SQL Managed Instance.
+
+SSMS wizard for configuring transactional replication does not support Microsoft Entra authentication using default managed identity of instance. Use T-SQL script for configuration instead.
+
+Pre- and post-snapshot scripts are not supported with Microsoft Entra authentication using default managed identity of instance. Manual execution is required if 
+pre- and post-snapshot steps are necessary.
+
 ## With failover groups
 
 Using transactional replication with instances that are in a failover group is supported. However, if you configure replication before adding your SQL managed instance into a failover group, replication pauses when you start to create your failover group, and replication monitor shows a status of `Replicated transactions are waiting for the next log backup or for mirroring partner to catch up`. Replication resumes once the failover group is created successfully.

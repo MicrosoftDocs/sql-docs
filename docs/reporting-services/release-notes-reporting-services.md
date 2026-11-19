@@ -21,9 +21,9 @@ For the release notes for Report Viewer controls, see [Release notes for the Rep
 
 ## SQL Server 2022 Reporting Services
 
-## 16.0.1122.x, expected 2026/11/19
+## 16.0.1122.6, 2026/11/19
 
-*(Product Version: 16.0.1122.x, pending confirmation)*
+*(Product Version: 16.0.1122.6)*
 
 - Fixed an issue where the report server didn't always apply operating system default TLS protocol selection.
 - Security improvements.

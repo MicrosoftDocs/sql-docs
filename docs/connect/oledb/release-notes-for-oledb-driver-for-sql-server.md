@@ -31,13 +31,13 @@ Thank you. For questions, contact GeneMi. (2019/03/16)
 
 Released: November 30, 2026
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64/Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x404) | [Czech](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x405) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x412) | [Polish](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x415) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x40a) | [Turkish](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x41f)
 
 For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x404) | [Czech](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x405) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x412) | [Polish](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x415) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x40a) | [Turkish](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x41f)
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -60,7 +60,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: October 9, 2026
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64/Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2382896&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2382896&clcid=0x404) | [Czech](https://go.microsoft.com/fwlink/?linkid=2382896&clcid=0x405) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2382896&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2382896&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2382896&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2382896&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2382896&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2382896&clcid=0x412) | [Polish](https://go.microsoft.com/fwlink/?linkid=2382896&clcid=0x415) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2382896&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2382896&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2382896&clcid=0x40a) | [Turkish](https://go.microsoft.com/fwlink/?linkid=2382896&clcid=0x41f)
 
@@ -76,7 +76,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 | Added support for enhanced routing | Supports enhanced routing for Azure SQL Database Hyperscale named-replica reader endpoints. The driver connects to the server and the database that the server's routing information specifies. |
 | Updated authentication library | Updated Microsoft SQL Driver Authentication library (mssql-auth.dll) to version 1.1.4. This update fixes a crash when an application unloads and reloads the library after authentication starts. |
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -93,7 +93,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: May 22, 2026
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64/Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2364027&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2364027&clcid=0x404) | [Czech](https://go.microsoft.com/fwlink/?linkid=2364027&clcid=0x405) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2364027&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2364027&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2364027&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2364027&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2364027&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2364027&clcid=0x412) | [Polish](https://go.microsoft.com/fwlink/?linkid=2364027&clcid=0x415) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2364027&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2364027&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2364027&clcid=0x40a) | [Turkish](https://go.microsoft.com/fwlink/?linkid=2364027&clcid=0x41f)
 
@@ -107,7 +107,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 | Server redirections. | Support Microsoft Fabric redirection scenarios allowing up to 10 server redirections per connection attempt. |
 | Updated authentication library. | Updated Microsoft SQL Driver Authentication library (mssql-auth.dll) to version 1.1.3. This update fixes an authentication issue for Microsoft Entra Password (formerly Azure Active Directory Password), includes retry logic improvements for Linked Server scenarios, and updates underlying dependencies (OneAuth 8.0.1, Azure Identity 1.13.2). |
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -121,7 +121,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: May 09, 2025
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64/Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2318101&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2318101&clcid=0x404) | [Czech](https://go.microsoft.com/fwlink/?linkid=2318101&clcid=0x405) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2318101&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2318101&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2318101&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2318101&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2318101&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2318101&clcid=0x412) | [Polish](https://go.microsoft.com/fwlink/?linkid=2318101&clcid=0x415) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2318101&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2318101&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2318101&clcid=0x40a) | [Turkish](https://go.microsoft.com/fwlink/?linkid=2318101&clcid=0x41f)
 
@@ -136,7 +136,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 | Arm64 and x64 installers consolidation | A single 64-bit MSI package is provided which is capable of installing the appropriate binary (x64 or Arm64) based on the OS platform. |
 | Installer improvement | Modified the installer to install both features (Core and SDK) by default. |
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -152,7 +152,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: September 26, 2025
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2335761&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2335761&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2335761&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2335761&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2335761&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2335761&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2335761&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2335761&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2335761&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2335761&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2335761&clcid=0x40a)
 
@@ -160,7 +160,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 For the Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2335762&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2335762&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2335762&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2335762&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2335762&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2335762&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2335762&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2335762&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2335762&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2335762&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2335762&clcid=0x40a)
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -174,7 +174,7 @@ For the Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?li
 
 Released: September 09, 2025
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2334824&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2334824&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2334824&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2334824&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2334824&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2334824&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2334824&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2334824&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2334824&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2334824&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2334824&clcid=0x40a)
 
@@ -182,7 +182,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 For the Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2335223&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2335223&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2335223&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2335223&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2335223&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2335223&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2335223&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2335223&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2335223&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2335223&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2335223&clcid=0x40a)
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -196,7 +196,7 @@ For the Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?li
 
 Released: July 09, 2024
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2278038&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2278038&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2278038&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2278038&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2278038&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2278038&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2278038&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2278038&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2278038&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2278038&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2278038&clcid=0x40a)
 
@@ -204,7 +204,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 For the Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2277846&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2277846&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2277846&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2277846&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2277846&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2277846&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2277846&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2277846&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2277846&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2277846&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2277846&clcid=0x40a)
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -218,7 +218,7 @@ For the Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?li
 
 Released: April 09, 2024
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2266674&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2266674&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2266674&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2266674&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2266674&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2266674&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2266674&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2266674&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2266674&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2266674&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2266674&clcid=0x40a)
 
@@ -226,7 +226,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 For the Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2266884&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2266884&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2266884&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2266884&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2266884&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2266884&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2266884&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2266884&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2266884&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2266884&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2266884&clcid=0x40a)
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -243,7 +243,7 @@ For the Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?li
 
 Released: October 10, 2023
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2248728&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2248728&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2248728&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2248728&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2248728&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2248728&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2248728&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2248728&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2248728&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2248728&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2248728&clcid=0x40a)
 
@@ -257,7 +257,7 @@ For the Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?li
 | --- | --- |
 | Error message improvement | Improved MARS and encryption related error messaging. |
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -271,7 +271,7 @@ For the Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?li
 
 Released: June 15, 2023
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2238602&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2238602&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2238602&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2238602&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2238602&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2238602&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2238602&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2238602&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2238602&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2238602&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2238602&clcid=0x40a)
 
@@ -279,7 +279,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 For the Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2238411&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2238411&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2238411&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2238411&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2238411&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2238411&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2238411&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2238411&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2238411&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2238411&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2238411&clcid=0x40a)
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -293,7 +293,7 @@ For the Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?li
 
 Released: February 14, 2023
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2220017&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2220017&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2220017&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2220017&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2220017&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2220017&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2220017&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2220017&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2220017&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2220017&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2220017&clcid=0x40a)
 
@@ -308,7 +308,7 @@ For the Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?li
 | Windows Arm64 support | The Arm64 driver is for 64-bit ARM applications only and doesn't include 32-bit ARM nor x86/x64 emulation drivers. |
 | Visual Studio 2022 build toolset upgrade | The driver now requires [Microsoft Visual C++ Redistributable for Visual Studio 2022](https://go.microsoft.com/fwlink/?linkid=2219560) (version 14.34 at minimum). |
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -322,7 +322,7 @@ For the Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?li
 
 Released: October 26, 2022
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2212594&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2212594&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2212594&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2212594&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2212594&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2212594&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2212594&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2212594&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2212594&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2212594&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2212594&clcid=0x40a)
 
@@ -342,7 +342,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: August 31, 2022
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2206472&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2206472&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2206472&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2206472&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2206472&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2206472&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2206472&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2206472&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2206472&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2206472&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2206472&clcid=0x40a)
 
@@ -354,7 +354,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 | --- | --- |
 | Application-Layer Protocol Negotiation (ALPN) extension | The driver implements the Application-Layer Protocol Negotiation (ALPN) extension when the TDS 8.0 protocol is used. |
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -370,7 +370,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: February 15, 2022
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2186934&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2186934&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2186934&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2186934&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2186934&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2186934&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2186934&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2186934&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2186934&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2186934&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2186934&clcid=0x40a)
 
@@ -391,13 +391,13 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: November 30, 2026
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2390019&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2390019&clcid=0x404) | [Czech](https://go.microsoft.com/fwlink/?linkid=2390019&clcid=0x405) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2390019&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2390019&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2390019&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2390019&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2390019&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2390019&clcid=0x412) | [Polish](https://go.microsoft.com/fwlink/?linkid=2390019&clcid=0x415) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2390019&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2390019&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2390019&clcid=0x40a) | [Turkish](https://go.microsoft.com/fwlink/?linkid=2390019&clcid=0x41f)
 
 For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2390122&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2390122&clcid=0x404) | [Czech](https://go.microsoft.com/fwlink/?linkid=2390122&clcid=0x405) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2390122&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2390122&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2390122&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2390122&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2390122&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2390122&clcid=0x412) | [Polish](https://go.microsoft.com/fwlink/?linkid=2390122&clcid=0x415) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2390122&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2390122&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2390122&clcid=0x40a) | [Turkish](https://go.microsoft.com/fwlink/?linkid=2390122&clcid=0x41f)
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -411,13 +411,13 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: October 9, 2026
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2383709&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2383709&clcid=0x404) | [Czech](https://go.microsoft.com/fwlink/?linkid=2383709&clcid=0x405) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2383709&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2383709&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2383709&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2383709&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2383709&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2383709&clcid=0x412) | [Polish](https://go.microsoft.com/fwlink/?linkid=2383709&clcid=0x415) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2383709&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2383709&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2383709&clcid=0x40a) | [Turkish](https://go.microsoft.com/fwlink/?linkid=2383709&clcid=0x41f)
 
 For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2383618&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2383618&clcid=0x404) | [Czech](https://go.microsoft.com/fwlink/?linkid=2383618&clcid=0x405) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2383618&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2383618&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2383618&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2383618&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2383618&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2383618&clcid=0x412) | [Polish](https://go.microsoft.com/fwlink/?linkid=2383618&clcid=0x415) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2383618&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2383618&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2383618&clcid=0x40a) | [Turkish](https://go.microsoft.com/fwlink/?linkid=2383618&clcid=0x41f)
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -433,7 +433,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: May 09, 2025
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2318002&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2318002&clcid=0x404) | [Czech](https://go.microsoft.com/fwlink/?linkid=2318002&clcid=0x405) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2318002&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2318002&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2318002&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2318002&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2318002&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2318002&clcid=0x412) | [Polish](https://go.microsoft.com/fwlink/?linkid=2318002&clcid=0x415) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2318002&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2318002&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2318002&clcid=0x40a) | [Turkish](https://go.microsoft.com/fwlink/?linkid=2318002&clcid=0x41f)
 
@@ -446,7 +446,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 | Added three new languages | Added support for three new languages Czech, Polish, and Turkish. |
 | Installer improvement | Modified the installer to install both features (Core and SDK) by default. |
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -460,13 +460,13 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: July 09, 2024
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2278907&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2278907&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2278907&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2278907&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2278907&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2278907&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2278907&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2278907&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2278907&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2278907&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2278907&clcid=0x40a)
 
 For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2278813&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2278813&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2278813&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2278813&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2278813&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2278813&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2278813&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2278813&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2278813&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2278813&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2278813&clcid=0x40a)
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -479,13 +479,13 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: April 09, 2024
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2266757&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2266757&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2266757&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2266757&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2266757&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2266757&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2266757&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2266757&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2266757&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2266757&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2266757&clcid=0x40a)
 
 For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2266858&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2266858&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2266858&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2266858&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2266858&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2266858&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2266858&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2266858&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2266858&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2266858&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2266858&clcid=0x40a)
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -501,13 +501,13 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: October 10, 2023
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2242656&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2242656&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2242656&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2242656&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2242656&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2242656&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2242656&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2242656&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2242656&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2242656&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2242656&clcid=0x40a)
 
 For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2242655&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2242655&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2242655&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2242655&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2242655&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2242655&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2242655&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2242655&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2242655&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2242655&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2242655&clcid=0x40a)
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -520,13 +520,13 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: June 15, 2023
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2238605&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2238605&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2238605&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2238605&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2238605&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2238605&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2238605&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2238605&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2238605&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2238605&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2238605&clcid=0x40a)
 
 For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2238516&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2238516&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2238516&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2238516&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2238516&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2238516&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2238516&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2238516&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2238516&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2238516&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2238516&clcid=0x40a)
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -539,13 +539,13 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: December 15, 2022
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2218891&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2218891&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2218891&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2218891&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2218891&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2218891&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2218891&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2218891&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2218891&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2218891&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2218891&clcid=0x40a)
 
 For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2219663&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2219663&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2219663&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2219663&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2219663&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2219663&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2219663&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2219663&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2219663&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2219663&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2219663&clcid=0x40a)
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -558,13 +558,13 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: August 31, 2022
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2206347&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2206347&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2206347&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2206347&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2206347&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2206347&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2206347&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2206347&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2206347&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2206347&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2206347&clcid=0x40a)
 
 For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2206348&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2206348&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2206348&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2206348&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2206348&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2206348&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2206348&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2206348&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2206348&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2206348&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2206348&clcid=0x40a)
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -578,7 +578,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: December 15, 2021
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2183083&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2183083&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2183083&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2183083&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2183083&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2183083&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2183083&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2183083&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2183083&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2183083&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2183083&clcid=0x40a)
 
@@ -591,7 +591,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 | Removal of dependency on vcruntime140_1.dll | To remove the requirement to install Visual Studio in some scenarios, we removed all dependencies to vcruntime140_1.dll. |
 | Enable querying server SPN from connection | During a connection attempt where Azure AD authentication is selected, the server sends a FEDAUTHINFO packet. This packet contains the server's SPN that must be used to generate the access token. Clients can query this value after a connection attempt is made (on success or failure) through the SSPROP_INIT_DISCOVERDSERVERSPN property in DBPROPSET_SQLSERVERDBINIT. |
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -604,7 +604,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: June 18, 2021
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2164384&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2164384&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2164384&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2164384&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2164384&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2164384&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2164384&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2164384&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2164384&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2164384&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2164384&clcid=0x40a)
 
@@ -617,7 +617,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 | Support for Idle Connection Resiliency | [Idle connection resiliency in the OLE DB Driver](features/idle-connection-resiliency.md) |
 | Removal of dependency on [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] tools while reading BCP XML format files | [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] tools is no longer required in order to read BCP XML format files. For more information, see the `BCP_OPTION_FMTXML` option for [IBCPSession::BCPControl](ole-db-interfaces\ibcpsession-bcpcontrol-ole-db.md). |
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -632,7 +632,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: December 1, 2020
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2135577&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2135577&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2135577&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2135577&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2135577&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2135577&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2135577&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2135577&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2135577&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2135577&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2135577&clcid=0x40a)
 
@@ -645,7 +645,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 | Support for [SQL Data Discovery and Classification](../../relational-databases/security/sql-data-discovery-and-classification.md) | [Using data classification](features/using-data-classification.md) |
 | Azure Active Directory Service Principal authentication support (`ActiveDirectoryServicePrincipal`) | [Use Microsoft Entra ID](features/using-azure-active-directory.md) |
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -661,7 +661,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: May 2020
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2129954&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2129954&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2129954&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2129954&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2129954&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2129954&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2129954&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2129954&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2129954&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2129954&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2129954&clcid=0x40a)
 
@@ -674,7 +674,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 | Support for Transparent Network IP Resolution (TNIR) | [Using Transparent Network IP Resolution](features/using-transparent-network-ip-resolution.md) |
 | Support for UTF-8 client encoding | [UTF-8 Support in OLE DB Driver for SQL Server](features/utf-8-support-in-oledb-driver-for-sql-server.md) |
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -693,7 +693,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: October 2019
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2117515&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2117515&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2117515&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2117515&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2117515&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2117515&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2117515&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2117515&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2117515&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2117515&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2117515&clcid=0x40a)
 
@@ -706,7 +706,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 | Azure Active Directory authentication support (`ActiveDirectoryInteractive`, `ActiveDirectoryMSI`) | [Use Microsoft Entra ID](features/using-azure-active-directory.md) |
 | Include Azure Active Directory Authentication Library (adal.dll) in the installer | Now included in the base driver installation, the OLE DB installer upgrades existing installations of the Microsoft Active Directory Authentication Library for SQL Server, removing it from the list of installed applications in Windows. |
 
-### Bugs fixed
+### Fixed bugs
 
 | Bug fixed | Details |
 | --- | --- |
@@ -721,7 +721,7 @@ Download previous OLE DB Driver versions by selecting the download links in the 
 
 Released: June 2019
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2119554&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2119554&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2119554&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2119554&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2119554&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2119554&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2119554&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2119554&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2119554&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2119554&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2119554&clcid=0x40a)
 
@@ -740,13 +740,13 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: May 2019
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2118512&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2118512&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2118512&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2118512&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2118512&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2118512&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2118512&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2118512&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2118512&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2118512&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2118512&clcid=0x40a)
 
 For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2118415&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2118415&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2118415&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2118415&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2118415&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2118415&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2118415&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2118415&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2118415&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2118415&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2118415&clcid=0x40a)
 
-### Bugs fixed in 18.2.2
+### Fixed bugs in 18.2.2
 
 | Bug fixed | Details |
 | --- | --- |
@@ -759,7 +759,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: February 2019
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2118511&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2118511&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2118511&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2118511&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2118511&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2118511&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2118511&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2118511&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2118511&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2118511&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2118511&clcid=0x40a)
 
@@ -779,7 +779,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: July 2018
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2118506&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2118506&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2118506&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2118506&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2118506&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2118506&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2118506&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2118506&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2118506&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2118506&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2118506&clcid=0x40a)
 
@@ -791,7 +791,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 | --- | --- |
 | Support for the `UseFMTONLY` connection string keyword, and for the `SSPROP_INIT_USEFMTONLY` initialization property | `UseFMTONLY` controls how metadata is retrieved when connecting to [!INCLUDE [ssSQL11](../../includes/sssql11-md.md)] and newer.<br /><br />For more information, see: [Using connection string keywords with OLE DB Driver for SQL Server](applications/using-connection-string-keywords-with-oledb-driver-for-sql-server.md). |
 
-### Bugs fixed in 18.1.0
+### Fixed bugs in 18.1.0
 
 | Bug fixed | Details |
 | --- | --- |
@@ -804,7 +804,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 Released: March 2018
 
-If you need to download the installer in a language other than the one detected for you, you can use these direct links.
+If you need to download the installer in a language other than the one detected for you, use these direct links.
 
 For the x64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2118504&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2118504&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2118504&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2118504&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2118504&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2118504&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2118504&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2118504&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2118504&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2118504&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2118504&clcid=0x40a)
 

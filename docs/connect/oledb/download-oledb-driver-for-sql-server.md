@@ -25,7 +25,7 @@ Microsoft OLE DB Driver 19.4.4 for SQL Server is the latest general availability
 
 :::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft OLE DB Driver 19 for SQL Server (x64 and Arm64)](https://go.microsoft.com/fwlink/?linkid=2389952)**
 
-:::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft OLE DB Driver 19 for SQL Server (x86)](https://go.microsoft.com/fwlink/?linkid=2389952)**
+:::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft OLE DB Driver 19 for SQL Server (x86)](https://go.microsoft.com/fwlink/?linkid=2390415)**
 
 > [!NOTE]  
 > Installation of the [Microsoft Visual C++ Redistributable](/cpp/windows/latest-supported-vc-redist) is a prerequisite,
@@ -50,7 +50,7 @@ Microsoft OLE DB Driver 19.4.4 for SQL Server (x64 and Arm64):
 
 Microsoft OLE DB Driver 19.4.4 for SQL Server (x86):
 
-[Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x404) | [Czech](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x405) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x412) | [Polish](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x415) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x40a) | [Turkish](https://go.microsoft.com/fwlink/?linkid=2389952&clcid=0x41f)
+[Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x404) | [Czech](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x405) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x412) | [Polish](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x415) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x40a) | [Turkish](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x41f)
 
 ## Release notes
 

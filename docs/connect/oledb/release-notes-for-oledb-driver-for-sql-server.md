@@ -208,7 +208,7 @@ For the Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?li
 
 | Bug fixed | Details |
 | --- | --- |
-| Security updates | [KB5037572](http://support.microsoft.com/kb/5037572) |
+| Security updates | [KB5037572](https://support.microsoft.com/kb/5037572) |
 
 ## 19.3.3
 

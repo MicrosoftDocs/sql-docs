@@ -129,7 +129,7 @@ The `sys.dm_db_index_physical_stats` dynamic management function replaces the `D
 
 The mode in which the function is executed determines the level of scanning performed to obtain the statistical data that is used by the function. *mode* is specified as `LIMITED`, `SAMPLED`, or `DETAILED`. The function traverses the page chains for the allocation units that make up the specified partitions of the table or index. `sys.dm_db_index_physical_stats` requires only an Intent-Shared (IS) table lock, regardless of the mode that it runs in.
 
-The `LIMITED` mode is the fastest mode and scans the smallest number of pages. For an index, only the parent-level pages of the B-tree (that is, the pages above the leaf level) are scanned. For a heap, the associated PFS and IAM pages are examined and the data pages of a heap are scanned in `LIMITED` mode.
+The `LIMITED` mode is the fastest mode and scans the smallest number of pages. For an index, only the parent-level pages of the B-tree (that is, the pages above the leaf level) are scanned. For a heap, only the associated PFS and IAM pages are examined.
 
 With `LIMITED` mode, `compressed_page_count` is `NULL` because the [!INCLUDE [ssDE](../../includes/ssde-md.md)] only scans nonleaf pages of the B-tree and the IAM and PFS pages of the heap. Use `SAMPLED` mode to get an estimated value for `compressed_page_count`, and use `DETAILED` mode to get the actual value for `compressed_page_count`. The `SAMPLED` mode returns statistics based on a 1 percent sample of all the pages in the index or heap. Results in `SAMPLED` mode should be regarded as approximate. If the index or heap has fewer than 10,000 pages, `DETAILED` mode is used instead of `SAMPLED`.
 

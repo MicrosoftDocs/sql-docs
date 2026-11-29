@@ -98,7 +98,10 @@ Additionally, to change the membership in a fixed database role you need:
   
 -   Membership in the **db_owner** fixed database role  
 
-To change the name of a role, you need **ALTER ANY ROLE** permission on the database or membership in the **db_securityadmin** fixed database role.
+To change the name of a role, you need one of these permissions or memberships:  
+  
+-   **ALTER ANY ROLE** permission on the database  
+-   Membership in the **db_securityadmin** fixed database role  
   
 ## Limitations and restrictions  
  You can't change the name of a fixed database role.  

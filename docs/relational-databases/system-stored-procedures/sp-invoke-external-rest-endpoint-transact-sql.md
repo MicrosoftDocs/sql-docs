@@ -4,7 +4,7 @@ description: The sp_invoke_external_rest_endpoint stored procedure invokes an HT
 author: uc-msft
 ms.author: umajay
 ms.reviewer: vanto
-ms.date: 06/19/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.topic: "reference"
 ms.custom:
@@ -29,15 +29,28 @@ The `sp_invoke_external_rest_endpoint` stored procedure invokes an HTTPS REST en
 ## Ways to mitigate risk of unauthorized access or transfer of data
 
 > [!CAUTION]  
-> Using the `sp_invoke_external_rest_endpoint` stored procedure allows for the transfer of data to an external entity.
+> Using the `sp_invoke_external_rest_endpoint` stored procedure allows for the transfer of data and credentials to an external entity.
+
+The `sp_invoke_external_rest_endpoint` stored procedure allows data to be transferred from SQL Server to external REST endpoints. If misused, this functionality could result in the unauthorized disclosure or exfiltration of sensitive data.
+
+Additionally, when authentication is used, requests might expose authentication tokens or credentials, including those associated with the server's managed identity, to the destination endpoint. If sent to an unauthorized or untrusted endpoint, these credentials could be captured and potentially reused by an attacker to access other resources, depending on their permissions and restrictions.
+
+When using `sp_invoke_external_rest_endpoint`, you are responsible for ensuring that external REST endpoints are trusted and legitimate destinations for requests, particularly when sensitive data or authentication information is transmitted.
 
 To mitigate the risk of unauthorized access or transfer of data, consider the following security best practices:
 
-- **Implement strong access controls**: Ensure that only authorized users have access to sensitive data and REST API endpoints. Use the [principle of least privilege](/entra/identity-platform/secure-least-privileged-access), as well as database roles and privileges.
+- **Implement strong access controls**: Ensure that only authorized users can execute external REST requests and access sensitive data. Apply the [principle of least privilege](/entra/identity-platform/secure-least-privileged-access) when granting database permissions.
 - **Proper authentication and authorization**: Ensure that all REST calls are authenticated and authorized to prevent unauthorized access.
+- **Validate external endpoints**: Ensure that requests are directed only to trusted and authorized destinations, particularly when transmitting sensitive data or authentication information.
+authentication information.
+- **Restrict authentication token audiences**: Where supported, configure authentication tokens with an audience restricted to the intended target resource. This helps limit the potential misuse of compromised tokens against other resources.
+- **Restrict outbound network traffic**: When additional security controls are required, consider implementing network security rules, such as outbound firewall restrictions, to limit connections from SQL Server hosts to explicitly authorized destinations. These controls can help prevent unauthorized data transfers and reduce the risk of exposing authentication information to untrusted endpoints. Managing these controls independently of database administration can also support separation of duties, ensuring that database administrators cannot independently modify or bypass network restrictions.
+- **Apply least privilege to identities**: Ensure that all identities, including managed identities, have only the permissions necessary for their intended operations. This limits the potential impact of compromised credentials or authentication tokens.
 - **Monitor and audit access**: Regularly monitor and audit access to the database and REST API calls to detect any suspicious activities.
 - **Regular Security Assessments**: Conduct regular security assessments and vulnerability scans to identify and mitigate potential risks.
 - **Employee training**: Educate employees about the risks of data exfiltration and the importance of following security protocols.
+
+This list is not exhaustive. Depending on your security requirements and environment, you may identify and implement additional or alternative controls to mitigate the risks described above.
 
 ## Syntax
 

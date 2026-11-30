@@ -4,7 +4,7 @@ description: Find affected versions, fix release dates, upgrade guidance, and li
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto, wiassaf, davidengel, sunilbs, vbeiranvand
-ms.date: 09/21/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: reference
@@ -29,6 +29,7 @@ Select an issue for its error text, cause, and resolution. Reported dates use th
 | Issue | Affected driver version | Reported date | Status | First fixed version | Fix release date | Recommended action |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Authentication library architecture mismatch](#authentication-library-architecture-mismatch) | 19.2.0 | November 16, 2022 | Resolved | [19.3.0](release-notes-for-oledb-driver-for-sql-server.md#1930) | February 14, 2023 | Upgrade to the [latest driver](download-oledb-driver-for-sql-server.md). |
+| [SQL Server 2022 crashes with version 18.7.6](#sql-server-2022-crashes-with-version-1876) | 18.7.6 | November 25, 2026 | Resolved | [18.7.7](release-notes-for-oledb-driver-for-sql-server.md#1877) | November 30, 2026 | Upgrade to version 18.7.7 or later. |
 
 ### Authentication library architecture mismatch
 
@@ -39,6 +40,14 @@ The driver returns this error:
 The 19.2.0 installer places a 64-bit Active Directory Authentication Library (ADAL) in the 32-bit system directory.
 
 To resolve the issue, upgrade to the [latest driver](download-oledb-driver-for-sql-server.md). The 19.3.0 release corrects this installer defect and includes ADAL 3.6.1 with the correct architecture.
+
+### SQL Server 2022 crashes with version 18.7.6
+
+SQL Server 2022 stops with an access violation (0xC0000005) in `sqlservr.exe` the first time it connects through `MSOLEDBSQL` version 18.7.6, for example through a linked server. Other processes that load a Microsoft Visual C++ Redistributable older than version 14.38 can crash the same way.
+
+Version 18.7.6 was built with a newer Visual C++ toolset than the runtime that SQL Server 2022 includes (version 14.32). The driver uses the runtime that the process already loaded, so the first login crashes the process.
+
+To resolve the issue, upgrade to [version 18.7.7](release-notes-for-oledb-driver-for-sql-server.md#1877) or later.
 
 ## Limitations
 

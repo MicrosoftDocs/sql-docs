@@ -41,15 +41,17 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 | Bug fixed | Details |
 | --- | --- |
-| Fixed a crash with older Visual C++ runtimes. | Prevented a possible crash in processes that load an older Visual C++ runtime, such as SQL Server 2022. |
-| Fixed login timeout coverage. | Fixed an issue where the login timeout didn't cover the TLS handshake. |
-| Fixed connection recovery issues. | Fixed commands on other sessions waiting while one connection is recovering. Also fixed an issue where multiple connections from the same data source recovering at the same time (for example, after a failover) could fail to recover or reconnect without restoring the session's database and `SET` options. |
-| Fixed a crash during rowset connection enumeration. | Fixed a crash when the connections of a rowset are enumerated while a consumer unadvises. |
-| Fixed a race in the data source session count. | Fixed a race in the session count of a data source that could block or cause `Uninitialize` to fail. |
-| Fixed rowset operations. | Fixed `DeleteRows` status, `InsertRow` row handles, and repeated reads of strings in rowsets. |
-| Fixed long Unicode column lengths. | Fixed the length of long Unicode columns defined through `ITableDefinition`. |
-| Fixed slow fetching of large values. | Fixed slow fetching of large values of MAX data types. |
-| Fixed security issues in parameter handling and server response processing. | Fixed security issues in parameter handling and in the processing of server responses. |
+| Fixed login timeout coverage of the TLS handshake. | The login timeout now includes the TLS handshake. If the handshake doesn't finish in time, the driver returns "Unable to complete login process due to delay in TLS handshake response." followed by "Login timeout expired." |
+| Fixed connection recovery blocking other sessions. | While one connection recovered, commands on other sessions of the same data source could stop responding or fail with a query timeout. |
+| Fixed connection recovery for later connections. | After one connection recovered, later connections from the same data source didn't request connection recovery from the server, so they couldn't recover if they broke. |
+| Fixed a possible crash in rowset notifications. | The driver could crash if `IConnectionPoint::EnumConnections` ran on a rowset while a consumer called `IConnectionPoint::Unadvise`. |
+| Fixed the data source session count under concurrent use. | Sessions created and released on different threads could leave the session count wrong. A wrong count could block `IDBInitialize::Uninitialize`, make it fail, or let it release a connection that a session still used. |
+| Fixed `DeleteRows` status for duplicate row handles. | `IRowsetChange::DeleteRows` now reports `DBROWSTATUS_E_CANCELED` instead of `DBROWSTATUS_E_PERMISSIONDENIED` for a duplicate row handle. |
+| Fixed the reference count of row handles from `InsertRow`. | `IRowsetChange::InsertRow` now returns row handles with the correct reference count. |
+| Fixed repeated conversion of cached strings. | Reading the same string value from a rowset more than once no longer converts it a second time. |
+| Fixed long Unicode column lengths. | `ITableDefinition` and table-valued parameter rowsets treated the length of long `DBTYPE_WSTR` columns as characters instead of bytes. Lengths larger than the **ntext** maximum now return `DB_E_BADTYPE`. |
+| Fixed slow fetching of large values. | Fetching a whole **varchar(max)**, **nvarchar(max)**, or **varbinary(max)** value larger than 1 MB, or a large output parameter, was slow because the fetch buffer grew in small steps. |
+| Security fixes | Fixed security issues in parameter handling and in the processing of server responses. |
 
 ## Previous releases
 
@@ -208,7 +210,7 @@ For the Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?li
 
 | Bug fixed | Details |
 | --- | --- |
-| Security updates | KB5037572 |
+| Security updates | KB5040712 |
 
 ## 19.3.3
 
@@ -401,8 +403,8 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 
 | Bug fixed | Details |
 | --- | --- |
-| Fixed a crash with older Visual C++ runtimes. | Prevented a possible crash in processes that load an older Visual C++ runtime, such as SQL Server 2022. |
-| Fixed security issues in parameter handling and server response processing. | Fixed security issues in parameter handling and in the processing of server responses. |
+| Fixed a crash in processes that use an older Visual C++ runtime. | Version 18.7.6 could crash processes that load an older Visual C++ runtime. For example, SQL Server 2022 crashed on its first connection through the driver. |
+| Security fixes | Fixed security issues in parameter handling and in the processing of server responses. |
 
 ## 18.7.6
 

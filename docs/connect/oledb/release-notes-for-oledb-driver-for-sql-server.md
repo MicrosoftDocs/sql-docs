@@ -43,7 +43,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 | --- | --- |
 | Fixed a crash with older Visual C++ runtimes. | Prevented a possible crash in processes that load an older Visual C++ runtime, such as SQL Server 2022. |
 | Fixed login timeout coverage. | Fixed an issue where the login timeout didn't cover the TLS handshake. |
-| Fixed commands waiting during connection recovery. | Fixed commands on other sessions waiting while one connection is recovering. |
+| Fixed connection recovery issues. | Fixed commands on other sessions waiting while one connection is recovering. Also fixed an issue where multiple connections from the same data source recovering at the same time (for example, after a failover) could fail to recover or reconnect without restoring the session's database and `SET` options. |
 | Fixed a crash during rowset connection enumeration. | Fixed a crash when the connections of a rowset are enumerated while a consumer unadvises. |
 | Fixed a race in the data source session count. | Fixed a race in the session count of a data source that could block or cause `Uninitialize` to fail. |
 | Fixed rowset operations. | Fixed `DeleteRows` status, `InsertRow` row handles, and repeated reads of strings in rowsets. |

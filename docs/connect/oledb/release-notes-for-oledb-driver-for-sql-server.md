@@ -38,7 +38,7 @@ For the x64/Arm64 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink
 
 For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x404) | [Czech](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x405) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x412) | [Polish](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x415) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x40a) | [Turkish](https://go.microsoft.com/fwlink/?linkid=2390415&clcid=0x41f)
 
-### Fixed bugs
+### Bugs fixed
 
 | Bug fixed | Details |
 | --- | --- |
@@ -794,7 +794,7 @@ For the x86 driver: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?link
 | --- | --- |
 | Support for the `UseFMTONLY` connection string keyword, and for the `SSPROP_INIT_USEFMTONLY` initialization property | `UseFMTONLY` controls how metadata is retrieved when connecting to [!INCLUDE [ssSQL11](../../includes/sssql11-md.md)] and newer.<br /><br />For more information, see: [Using connection string keywords with OLE DB Driver for SQL Server](applications/using-connection-string-keywords-with-oledb-driver-for-sql-server.md). |
 
-### Fixed bugs in 18.1.0
+### Bugs fixed in 18.1.0
 
 | Bug fixed | Details |
 | --- | --- |

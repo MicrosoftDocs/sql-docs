@@ -337,8 +337,8 @@ Use this configuration when two or more [!INCLUDE [ssNoVersion](../../../include
 1. For each FCI, add a checkpoint for that instance's key vault subkey to the instance's cluster resource. For example, if `INST1` uses `contoso-kv1.vault.azure.net` and `INST2` uses `contoso-kv2.vault.azure.net`:
 
    ```powershell
-   Add-ClusterCheckpoint -RegistryCheckpoint "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\SQL Server Cryptographic Provider\Azure Key Vault\contoso-kv1.vault.azure.net" -ResourceName "SQL Server (INST1)"
-   Add-ClusterCheckpoint -RegistryCheckpoint "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\SQL Server Cryptographic Provider\Azure Key Vault\contoso-kv2.vault.azure.net" -ResourceName "SQL Server (INST2)"
+   Add-ClusterCheckpoint -RegistryCheckpoint "SOFTWARE\Microsoft\SQL Server Cryptographic Provider\Azure Key Vault\contoso-kv1.vault.azure.net" -ResourceName "SQL Server (INST1)"
+   Add-ClusterCheckpoint -RegistryCheckpoint "SOFTWARE\Microsoft\SQL Server Cryptographic Provider\Azure Key Vault\contoso-kv2.vault.azure.net" -ResourceName "SQL Server (INST2)"
    ```
 
 1. Verify that each resource has only its own key vault subkey listed in the cluster registry checkpoint:

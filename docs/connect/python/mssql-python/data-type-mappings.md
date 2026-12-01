@@ -4,7 +4,7 @@ description: Reference for how Python data types map to SQL Server types when us
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto
-ms.date: 11/02/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: reference
@@ -327,7 +327,7 @@ The following SQL Server types don't have native Python type mappings.
 
 | SQL Server type | Status |
 | ----------------- | -------- |
-| **table** | Not supported (table-valued parameters) |
+| **table** | Can't be returned as a value. Starting with version 1.19.0, you can pass a table-valued parameter with `TableValuedParameter`. For more information, see [Table-valued parameters](stored-procedures.md#table-valued-parameters). |
 
 > [!TIP]
 > The driver returns `json` and `vector` values as `str`. On servers without the native `json` type, store JSON data in `nvarchar(max)` columns and query it with SQL Server JSON functions (`JSON_VALUE`, `JSON_QUERY`, `OPENJSON`). For patterns and examples, see [JSON data](json-data.md).

@@ -4,7 +4,7 @@ description: Set up local development environments, Docker containers, and CI pi
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto
-ms.date: 11/18/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -169,7 +169,7 @@ CMD ["python", "app.py"]
 Your `requirements.txt`:
 
 ```text
-mssql-python>=1.18.0
+mssql-python>=1.19.0
 ```
 
 Build and run:

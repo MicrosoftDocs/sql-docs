@@ -4,7 +4,7 @@ description: Reference for mssql-python exception classes, error handling patter
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto
-ms.date: 08/27/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: reference
@@ -92,13 +92,15 @@ except conn.ProgrammingError as e:
 
 ## Error message structure
 
-mssql-python exception objects expose three attributes that come from the driver's [`Exception` base class](https://github.com/microsoft/mssql-python/blob/main/mssql_python/exceptions.py):
+mssql-python exception objects expose these attributes from the driver's [`Exception` base class](https://github.com/microsoft/mssql-python/blob/main/mssql_python/exceptions.py):
 
 | Attribute | Source | Description |
 | --- | --- | --- |
 | `driver_error` | Python driver | Standardized English text chosen by the SQLSTATE returned from ODBC (for example, `"Communication link failure"`, `"Invalid authorization specification"`, `"Syntax error or access violation"`). Stable across releases; safe to substring-match. |
 | `ddbc_error` | Direct Database Connectivity (DDBC) | The server-side message, typically prefixed with `[Microsoft][SQL Server]`. Format isn't a stable contract. |
 | `message` | Composed | `f"Driver Error: {driver_error}; DDBC Error: {ddbc_error}"`. This is what `str(exc)` returns. |
+| `sqlstate` | ODBC diagnostic record | The five-character SQLSTATE, such as `"42S02"`, or `None`. Added in version 1.19.0. |
+| `native_error` | ODBC diagnostic record | The native error number, such as `208` for the SQL Server engine error, or `None`. Added in version 1.19.0. |
 
 ```python
 try:
@@ -106,10 +108,35 @@ try:
 except mssql_python.ProgrammingError as exc:
     print(exc.driver_error)  # Base table or view not found
     print(exc.ddbc_error)    # [Microsoft][SQL Server]Invalid object name 'no_such_table'.
+    print(exc.sqlstate)      # 42S02
+    print(exc.native_error)  # 208
     print(exc)               # Driver Error: Base table or view not found; DDBC Error: ...
 ```
 
-The SQL Server engine error number (such as `208` or `40501`) isn't exposed as an attribute and isn't reliably embedded in either string. Classify errors by exception subclass plus `driver_error` text. For Azure SQL throttling, see [Retry logic](retry-logic.md).
+### SQLSTATE and native error number
+
+Starting with version 1.19.0, `sqlstate` and `native_error` let you classify errors without parsing message text:
+
+- Both values come from the same ODBC diagnostic record, the first record that the driver reads. If a statement returns several errors, the values describe the first one.
+- A `native_error` of `0` is kept as `0`. It isn't converted to `None`.
+- Both attributes are `None` when the error didn't come from an ODBC diagnostic record. This case includes errors that the Python layer raises, such as argument validation errors, and errors from the native async API.
+- Adding these attributes doesn't change exception messages, `str(exc)`, or which exception subclass the driver raises. Exceptions with these attributes can still be pickled and copied.
+
+```python
+DEADLOCK_VICTIM = 1205
+
+try:
+    cursor.execute("UPDATE Sales.SalesOrderHeader SET Status = 5 WHERE SalesOrderID = 43659")
+    conn.commit()
+except mssql_python.OperationalError as exc:
+    conn.rollback()
+    if exc.native_error == DEADLOCK_VICTIM:
+        print("Deadlock. Retry the transaction.")
+    else:
+        raise
+```
+
+In earlier versions, the engine error number isn't exposed as an attribute and isn't reliably embedded in either message string. In those versions, classify errors by exception subclass plus `driver_error` text. For Azure SQL throttling, see [Retry logic](retry-logic.md).
 
 ### SQLSTATE classification
 
@@ -360,7 +387,7 @@ SQLSTATE codes are five-character codes that identify error conditions. The firs
 
 ## Common SQL Server error numbers
 
-Beyond SQLSTATE, SQL Server provides native error numbers in parentheses. These are the errors you're most likely to encounter in application code. Build retry logic around error 1205 (deadlock) and transient connection errors (see [Retry logic](retry-logic.md)).
+Beyond SQLSTATE, SQL Server provides native error numbers in parentheses. Starting with version 1.19.0, the exception's `native_error` attribute contains this number. These are the errors you're most likely to encounter in application code. Build retry logic around error 1205 (deadlock) and transient connection errors (see [Retry logic](retry-logic.md)).
 
 | Error | Message pattern | Resolution |
 | ------- | ----------------- | ------------ |
@@ -392,12 +419,13 @@ Use this table to map common symptoms to the exception type you should catch:
 | "Unknown keyword" | `ConnectionStringParseError` | Misspelled keyword, or a keyword that another driver accepts. For more information, see [Keywords from other drivers](connection-strings.md#keywords-from-other-drivers). |
 | "Reserved keyword" | `ConnectionStringParseError` | The driver controls this value. For more information, see [Reserved keywords](connection-strings.md#reserved-keywords). |
 | "callproc is not supported" | `NotSupportedError` | Use `cursor.execute("EXECUTE ...")` instead. |
+| "Operation canceled" | `OperationalError` | Another thread called `cursor.cancel()`. For more information, see [Cancel a running query](executing-queries.md#cancel-a-running-query). |
 
 ## Best practices
 
 - **Catch specific exceptions** before generic ones. Order from most specific (`IntegrityError`) to least specific (`Error`).
 - **Always handle IntegrityError** for data modification operations. Constraint violations are expected in normal operation (for example, a user trying to create a duplicate username).
-- **Log the full error context** for troubleshooting. The exception exposes `driver_error` (stable, SQLSTATE-derived text) and `ddbc_error` (server-side message). Log both; classify on `driver_error`.
+- **Log the full error context** for troubleshooting. The exception exposes `driver_error` (stable, SQLSTATE-derived text), `ddbc_error` (server-side message), and, starting with version 1.19.0, `sqlstate` and `native_error`. Log all of them. Classify on `native_error` or `sqlstate` when they're set, and on `driver_error` otherwise.
 - **Implement retry logic** for transient errors (connection failures, deadlocks). See [Retry logic](retry-logic.md).
 - **Use rollback()** in exception handlers to clean up failed transactions. Without explicit rollback, the connection remains in a failed transaction state.
 

@@ -4,7 +4,7 @@ description: Learn how to implement robust retry logic and handle transient fail
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto, sumitsar
-ms.date: 11/04/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -26,9 +26,60 @@ Don't use retries to hide configuration or coding mistakes. A missing database, 
 
 With pooling and the default `msodbcsql18` provider, the driver temporarily applies a native connection-operation timeout during validation of a reused connection: the positive login timeout, or 15 seconds when the login timeout is zero or unspecified. This isn't a total validation or checkout deadline. Multiple native operations, cleanup, and opening a replacement connection can add time. If validation fails, the driver attempts a replacement instead of waiting on each remaining idle connection. This recovery doesn't replay your statements or retry pool exhaustion. For more information, see [Connection pooling](connection-pooling.md).
 
+## Built-in connection retry
+
+Starting with version 1.19.0, `connect()` can retry a failed connection attempt for you. Pass a `RetryPolicy` as the `retry_policy` argument:
+
+```python
+import mssql_python
+
+policy = mssql_python.RetryPolicy(max_attempts=5, base_delay=0.5, max_delay=10.0)
+conn = mssql_python.connect(connection_string, retry_policy=policy)
+```
+
+Without a policy, `connect()` makes one attempt, the same as earlier versions. Passing anything other than a `RetryPolicy` or `None` raises `TypeError`. The `Connection` constructor accepts the same argument.
+
+`RetryPolicy` takes these arguments:
+
+| Argument | Default | Description |
+| --- | --- | --- |
+| `max_attempts` | `3` | Total number of tries, including the first. `1` means never retry. |
+| `backoff` | `"exponential"` | `"exponential"` doubles the delay after each failed attempt. `"fixed"` waits `base_delay` every time. |
+| `base_delay` | `1.0` | Seconds to wait before the second attempt, before jitter. |
+| `max_delay` | `30.0` | Upper limit in seconds for any single delay. Must be at least `base_delay`. |
+| `jitter` | `True` | Multiplies each delay by a random factor from 0 up to 1, so many clients don't reconnect at the same moment. A delay can be shorter than `base_delay`, or zero. |
+| `retriable_sqlstates` | `None` | The SQLSTATE codes to retry. `None` uses the default set. |
+
+Delays can be from 0 through 86,400 seconds. The driver checks every argument when you create the policy and raises `ValueError` for an invalid value. A policy can't be changed after you create it, so you can share one policy across connections.
+
+By default, the policy retries these SQLSTATE codes: `HYT00`, `HYT01`, `08001`, `08S01`, `08007`, `40001`, and `40003`. These codes are the transient signals listed in [Reliable transient signals](#reliable-transient-signals). The default set doesn't include `08004` (server rejected the connection), because the server answered and refused.
+
+To retry a different set, pass a list or set of five-character codes. Your set replaces the default set instead of adding to it. Codes are case-insensitive. Passing a single string, such as `"08S01"`, raises `ValueError`.
+
+```python
+policy = mssql_python.RetryPolicy(
+    max_attempts=4,
+    backoff="fixed",
+    base_delay=2.0,
+    retriable_sqlstates={"HYT00", "08001", "08S01"},
+)
+```
+
+The policy behaves as follows:
+
+- It retries only the connection attempt. It doesn't retry statements, transactions, or errors after the connection opens. Use the patterns later in this article for those operations.
+- It retries only errors that come from the native connection attempt with a SQLSTATE in the set. Other errors, such as a failure in your token provider, are raised right away with their original type.
+- The driver parses the connection string once. A token that the Python layer gets, from `token_provider`, `Authentication=ActiveDirectoryDefault`, or a token in `attrs_before`, is acquired once and reused for every attempt. With managed identity, interactive, and device code authentication, the driver might get a new token for each attempt.
+- The login timeout applies to each attempt separately. The total time is about the sum of the attempt timeouts plus the delays.
+- The driver logs each retry, and the final failure after a retry, at the `WARNING` level. These messages appear after you call `setup_logging()`. For more information, see [Enable driver logging](troubleshooting.md#enable-driver-logging).
+
+Azure SQL throttling errors usually arrive with SQLSTATE `42000`, which also covers syntax errors and permission errors. Don't add `42000` to `retriable_sqlstates`. To handle throttling, use the patterns in [Azure SQL throttling](#azure-sql-throttling-best-effort).
+
 ## Identify transient errors
 
-mssql-python doesn't expose the SQL Server engine error number as an attribute on exceptions. Instead, the driver maps SQLSTATE codes to a fixed set of PEP 249 exception subclasses (`OperationalError`, `ProgrammingError`, and so on) and to standardized English text in the `driver_error` attribute. Use that combination as the basis for transient classification.
+Starting with version 1.19.0, every exception that comes from an ODBC diagnostic record has `sqlstate` and `native_error` attributes. `native_error` contains the SQL Server engine error number, such as `1205` or `40501`. For more information, see [SQLSTATE and native error number](error-handling.md#sqlstate-and-native-error-number).
+
+Earlier versions don't expose the engine error number as an attribute. In every version, the driver maps SQLSTATE codes to a fixed set of PEP 249 exception subclasses (`OperationalError`, `ProgrammingError`, and so on) and to standardized English text in the `driver_error` attribute. The examples in this article use that combination as the basis for transient classification, so they work with every version.
 
 ### Reliable transient signals
 
@@ -73,9 +124,9 @@ def is_transient_error(error: BaseException) -> bool:
 
 ### Azure SQL throttling (best-effort)
 
-Azure SQL throttling errors (`40197`, `40501`, `40613`, `49918`, `49919`, `49920`, and related codes) typically come through with SQLSTATE `42000`, which mssql-python maps to `ProgrammingError`. The engine error number isn't surfaced as an attribute, so the only signal is the server message text in the `ddbc_error` attribute.
+Azure SQL throttling errors (`40197`, `40501`, `40613`, `49918`, `49919`, `49920`, and related codes) typically come through with SQLSTATE `42000`, which mssql-python maps to `ProgrammingError`. Starting with version 1.19.0, check the `native_error` attribute for the engine error number. In earlier versions, the only signal is the server message text in the `ddbc_error` attribute.
 
-Check `ddbc_error` for known numbers when present and for the standard English error 40501 message. The number can be absent, and the message text isn't a stable contract. Localized or differently formatted diagnostics might not match:
+When `native_error` isn't set, check `ddbc_error` for known numbers and for the standard English error 40501 message. The number can be absent, and the message text isn't a stable contract. Localized or differently formatted diagnostics might not match:
 
 ```python
 import re
@@ -90,9 +141,12 @@ _AZURE_40501_MESSAGE = "The service is currently busy. Retry the request after 1
 
 
 def is_azure_throttling(error: BaseException) -> bool:
-    """Best-effort detection of Azure SQL throttling in ProgrammingError text."""
+    """Best-effort detection of Azure SQL throttling."""
     if not isinstance(error, mssql_python.ProgrammingError):
         return False
+    native_error = getattr(error, "native_error", None)  # Version 1.19.0 and later
+    if native_error is not None:
+        return native_error in AZURE_THROTTLING_ERRORS
     ddbc_text = getattr(error, "ddbc_error", "") or ""
     return (
         _AZURE_40501_MESSAGE in ddbc_text
@@ -442,7 +496,7 @@ except Exception:
 
 ### Retry policy class
 
-Encapsulate retry configuration in a dataclass for reuse across different operations:
+Encapsulate retry configuration in a dataclass for reuse across different operations. This example retries statements, so it's separate from the driver's built-in `mssql_python.RetryPolicy`, which retries only the connection attempt. The example uses a different class name so the two don't conflict:
 
 ```python
 from dataclasses import dataclass, field
@@ -454,7 +508,7 @@ import random
 # section earlier in this article. Include that allowlist in your module.
 
 @dataclass
-class RetryPolicy:
+class QueryRetryPolicy:
     """Configuration for retry behavior."""
     max_retries: int = 3
     base_delay: float = 1.0
@@ -482,9 +536,9 @@ class RetryPolicy:
         return False
 
 def execute_with_policy(cursor, query: str, params: dict,
-                        policy: RetryPolicy = None):
+                        policy: QueryRetryPolicy = None):
     """Execute query with configurable retry policy."""
-    policy = policy or RetryPolicy()
+    policy = policy or QueryRetryPolicy()
     last_exception = None
 
     for attempt in range(policy.max_retries + 1):
@@ -502,8 +556,8 @@ def execute_with_policy(cursor, query: str, params: dict,
     raise last_exception
 
 # Usage with custom policy
-aggressive_retry = RetryPolicy(max_retries=10, base_delay=0.5, max_delay=60.0)
-conservative_retry = RetryPolicy(max_retries=2, base_delay=5.0, max_delay=10.0)
+aggressive_retry = QueryRetryPolicy(max_retries=10, base_delay=0.5, max_delay=60.0)
+conservative_retry = QueryRetryPolicy(max_retries=2, base_delay=5.0, max_delay=10.0)
 
 results = execute_with_policy(cursor, query, params, aggressive_retry)
 ```
@@ -585,7 +639,7 @@ def execute_with_circuit_breaker(cursor, query: str, params: dict):
 
 ## Don't retry configuration errors
 
-Not every error is transient. Retrying a configuration or coding error wastes time and can mask the real problem. Only retry errors that might resolve on their own. Because mssql-python doesn't expose the engine error number as an attribute, classify by exception subclass plus the `driver_error` text.
+Not every error is transient. Retrying a configuration or coding error wastes time and can mask the real problem. Only retry errors that might resolve on their own. The tables classify errors by exception subclass plus the `driver_error` text, which works in every version. Starting with version 1.19.0, you can also use the engine error number in `native_error`.
 
 **Never retry these** (fix the code or configuration instead):
 

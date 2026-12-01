@@ -4,7 +4,8 @@ description: Modifies an existing table or view index (rowstore, columnstore, or
 author: uc-msft
 ms.author: umajay
 ms.reviewer: wiassaf, dfurman
-ms.date: 02/05/2026
+ms.date: 11/30/2026
+ai-usage: ai-assisted
 ms.service: sql
 ms.subservice: t-sql
 ms.topic: reference
@@ -58,7 +59,7 @@ Modifies an existing table or view index (rowstore, columnstore, or XML) by disa
 
 ## Syntax
 
-Syntax for SQL Server, Azure SQL Database, and Azure SQL Managed Instance.
+Syntax for [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)], [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], and [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)].
 
 ```syntaxsql
 ALTER INDEX { index_name | ALL } ON <object>
@@ -142,7 +143,7 @@ ALTER INDEX { index_name | ALL } ON <object>
 }
 ```
 
-Syntax for Azure Synapse Analytics.
+Syntax for [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)].
 
 ```syntaxsql
 ALTER INDEX { index_name | ALL }
@@ -185,17 +186,16 @@ Specifies all indexes associated with the table or view regardless of the index 
 
 | Using the keyword `ALL` with this operation | Fails if the table has one or more |
 | --- | --- |
-| `REBUILD WITH ONLINE = ON` | XML index<br /><br />Spatial index<br /><br />Columnstore index in [!INCLUDE [sssql17-md](../../includes/sssql17-md.md)] and older versions only. Later versions support online rebuild of columnstore indexes. |
+| `REBUILD WITH (ONLINE = ON)` | XML index<br /><br />Spatial index<br /><br />Clustered columnstore index in [!INCLUDE [sssql17-md](../../includes/sssql17-md.md)] and earlier versions<br /><br />Nonclustered columnstore index in [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)] and earlier versions |
 | `REBUILD PARTITION = <partition_number>` | Nonpartitioned index, XML index, spatial index, or disabled index |
 | `REORGANIZE` | Indexes with `ALLOW_PAGE_LOCKS` set to `OFF` |
 | `REORGANIZE PARTITION = <partition_number>` | Nonpartitioned index, XML index, spatial index, or disabled index |
 | `IGNORE_DUP_KEY = ON` | XML index<br /><br />Spatial index<br /><br />Columnstore index |
-| `ONLINE = ON` | XML index<br /><br />Spatial index<br /><br />Columnstore index |
 | `RESUMABLE = ON` | Resumable indexes not supported with the `ALL` keyword |
 
-If `ALL` is specified with `PARTITION = <partition_number>`, all indexes must be aligned. This means that they're partitioned based on equivalent partition functions. Using `ALL` with `PARTITION` causes all index partitions with the same `<partition_number>` to be rebuilt or reorganized. For more information about partitioned indexes, see [Partitioned tables and indexes](../../relational-databases/partitions/partitioned-tables-and-indexes.md).
+If `ALL` is specified with `PARTITION = <partition_number>`, all indexes must be aligned. This means that they're partitioned based on equivalent partition functions. Using `ALL` with `PARTITION` causes all index partitions with the same `<partition_number>` to be rebuilt or reorganized. For more information, see [Partitioned tables and indexes](../../relational-databases/partitions/partitioned-tables-and-indexes.md).
 
-For more information about online index operations, see [Guidelines for online index operations](../../relational-databases/indexes/guidelines-for-online-index-operations.md).
+For more information, see [Guidelines for online index operations](../../relational-databases/indexes/guidelines-for-online-index-operations.md).
 
 #### *database_name*
 
@@ -229,7 +229,7 @@ For columnstore indexes, the rebuild operation:
 - For an ordered columnstore index, sorts the data again on the columns of the `ORDER` clause. The resulting order quality depends on the same factors as when the index is created. For more information, see [Reduce segment overlap and improve query performance](../../relational-databases/indexes/ordered-columnstore-indexes.md#reduce-segment-overlap).
 - For a columnstore index created without the `ORDER` clause, doesn't preserve an existing order of the data, such as the order obtained by creating the columnstore index from a clustered rowstore index. To introduce a column segment order, use the `CREATE [CLUSTERED] COLUMNSTORE INDEX ... ORDER (...) ... WITH (DROP_EXISTING = ON)` statement. For more information, see [CREATE COLUMNSTORE INDEX](create-columnstore-index-transact-sql.md) and [Performance tuning with ordered columnstore indexes](../../relational-databases/indexes/ordered-columnstore-indexes.md).
 
-For more information about index maintenance, see [Optimize index maintenance to improve query performance and reduce resource consumption](../../relational-databases/indexes/reorganize-and-rebuild-indexes.md).
+For more information, see [Optimize index maintenance to improve query performance and reduce resource consumption](../../relational-databases/indexes/reorganize-and-rebuild-indexes.md).
 
 #### PARTITION
 
@@ -262,7 +262,7 @@ For rowstore indexes, `REORGANIZE` specifies to reorganize the index leaf level.
 - Not rolled back when performed within a transaction and the transaction is rolled back.
 
 > [!NOTE]  
-> When `ALTER INDEX REORGANIZE` uses explicit transactions (for example, `ALTER INDEX` inside a `BEGIN TRAN ... COMMIT/ROLLBACK`) instead of the default implicit transaction mode, the locking behavior of `REORGANIZE` becomes more restrictive, potentially causing blocking. For more information about implicit transactions, see [SET IMPLICIT_TRANSACTIONS](set-implicit-transactions-transact-sql.md).
+> When `ALTER INDEX REORGANIZE` uses explicit transactions (for example, `ALTER INDEX` inside a `BEGIN TRAN ... COMMIT/ROLLBACK`) instead of the default implicit transaction mode, the locking behavior of `REORGANIZE` becomes more restrictive, potentially causing blocking. For more information, see [SET IMPLICIT_TRANSACTIONS](set-implicit-transactions-transact-sql.md).
 
 For more information, see [Optimize index maintenance to improve query performance and reduce resource consumption](../../relational-databases/indexes/reorganize-and-rebuild-indexes.md).
 
@@ -275,7 +275,7 @@ Applies to rowstore indexes.
   - Specifies to compact all pages that contain data of these large object (LOB) data types: **image**, **text**, **ntext**, **varchar(max)**, **nvarchar(max)**, **varbinary(max)**, **json**, and **xml**. Compacting this data can reduce the data size on disk.
   - For a clustered index, this compacts all LOB columns that are contained in the table.
   - For a nonclustered index, this compacts all LOB columns that are nonkey (included) columns in the index.
-  - `REORGANIZE ALL` performs LOB compaction on all indexes. For each index, this compacts all LOB columns in the clustered index, underlying table, or included columns in a nonclustered index.
+  - `ALTER INDEX ALL ON <object> REORGANIZE` performs LOB compaction on all indexes. For each index, this command compacts all LOB columns in the clustered index, underlying table, or included columns in a nonclustered index.
 
 - OFF
 
@@ -297,7 +297,7 @@ For columnstore indexes in [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)]
 
 - Combines one or more compressed rowgroups to increase rows per rowgroup up to the maximum of 1,048,576 rows. For example, if you bulk import 5 batches of 102,400 rows, you get 5 compressed rowgroups. If you run `REORGANIZE`, these rowgroups get merged into 1 compressed rowgroup with 512,000 rows. This assumes there are no dictionary size or memory limitations.
 
-- For rowgroups in which 10% or more of the rows have been logically deleted, the [!INCLUDE [ssDE](../../includes/ssde-md.md)] tries to combine this rowgroup with one or more rowgroups. For example, rowgroup 1 is compressed with 500,000 rows and rowgroup 21 is compressed with the maximum of 1,048,576 rows. Rowgroup 21 has 60% of the rows deleted which leaves 409,830 rows. The [!INCLUDE [ssDE](../../includes/ssde-md.md)] favors combining these two rowgroups to compress a new rowgroup that has 909,830 rows.
+- For rowgroups in which 10% or more of the rows have been logically deleted, the [!INCLUDE [ssDE](../../includes/ssde-md.md)] tries to combine this rowgroup with one or more rowgroups. For example, rowgroup 1 is compressed with 500,000 rows and rowgroup 21 is compressed with the maximum of 1,048,576 rows. If approximately 60% of the rows in rowgroup 21 are deleted, about 419,430 rows remain. The [!INCLUDE [ssDE](../../includes/ssde-md.md)] favors combining these two rowgroups into a new compressed rowgroup with about 919,430 rows.
 
 #### REORGANIZE WITH ( COMPRESS_ALL_ROW_GROUPS = { ON | OFF } )
 
@@ -331,7 +331,7 @@ Specifies index padding. The default is `OFF`.
 
 - OFF
 
-  The intermediate-level pages are filled to near capacity, leaving sufficient space for at least one row of the maximum size the index can have, considering the set of keys on the intermediate pages. This also occurs if `PAD_INDEX` is set to `ON` but fill factor isn't specified.
+  The intermediate-level pages are filled to near capacity, leaving sufficient space for at least one row of the maximum size the index can have, considering the set of keys on the intermediate pages.
 
 For more information, see [CREATE INDEX](create-index-transact-sql.md#pad_index---on--off-).
 
@@ -348,7 +348,7 @@ To view the fill factor setting, use `fill_factor` in `sys.indexes`.
 
 #### SORT_IN_TEMPDB = { ON | OFF }
 
-Specifies whether to store temporary sort results in `tempdb`. The default is `OFF` except for Azure SQL Database Hyperscale. For all index build operations in Hyperscale, `SORT_IN_TEMPDB` is always `ON` unless a resumable index build is used. For resumable index builds, `SORT_IN_TEMPDB` is always `OFF`.
+Specifies whether to store temporary sort results in `tempdb`. The default is `OFF` except for [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] Hyperscale. For all index build operations in Hyperscale, `SORT_IN_TEMPDB` is always `ON` unless a resumable index build is used. For resumable index builds, `SORT_IN_TEMPDB` is always `OFF`.
 
 - ON
 
@@ -382,7 +382,7 @@ In backward compatible syntax, `WITH IGNORE_DUP_KEY` is equivalent to `WITH IGNO
 
 #### STATISTICS_NORECOMPUTE = { ON | OFF }
 
-Disable or enable the automatic statistics update option, `AUTO_STATISTICS_UPDATE`, for the statistics on the index. The default is `OFF`.
+Controls whether statistics on the index are updated automatically when the `AUTO_UPDATE_STATISTICS` database option is enabled. The default is `OFF`.
 
 - ON
 
@@ -419,6 +419,8 @@ If per partition statistics aren't supported, the option is ignored and a warnin
 
 Specifies whether underlying tables and associated indexes are available for queries and data modification during the index operation. The default is `OFF`.
 
+Starting with [!INCLUDE [sssql19-md](../../includes/sssql19-md.md)], the [ELEVATE_ONLINE](alter-database-scoped-configuration-transact-sql.md#elevate_online---off--when_supported--fail_unsupported-) database-scoped configuration can change the behavior when `ONLINE` isn't specified. An explicit `ONLINE` setting overrides this configuration.
+
 For an XML index or spatial index, only `ONLINE = OFF` is supported, and if `ONLINE` is set to `ON` an error is raised.
 
 > [!IMPORTANT]  
@@ -454,7 +456,9 @@ For more information, see [How online index operations work](../../relational-da
 
 **Applies to**: [!INCLUDE [ssSQL17](../../includes/sssql17-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], and [!INCLUDE [ssazuremi-md.md](../../includes/ssazuremi-md.md)]
 
-Specifies whether an online index operation is resumable.
+Specifies whether an online index operation is resumable. The default is `OFF`.
+
+Starting with [!INCLUDE [sssql19-md](../../includes/sssql19-md.md)], the [ELEVATE_RESUMABLE](alter-database-scoped-configuration-transact-sql.md#elevate_resumable---off--when_supported--fail_unsupported-) database-scoped configuration can make an eligible online rebuild resumable when `RESUMABLE` isn't specified. An explicit `RESUMABLE` setting overrides this configuration.
 
 - ON
 
@@ -520,6 +524,8 @@ Although the `MAXDOP` option is syntactically supported for all XML indexes and 
 
   Uses the degree of parallelism specified at the server, database, or workload group level, unless reduced based on the current system workload.
 
+When resuming a paused resumable index rebuild, an omitted `MAXDOP` reuses the operation's previous `MAXDOP` setting. If `MAXDOP` was never specified for the operation, the applicable server, database, and workload group MAXDOP settings determine the parallelism limit when a rebuild resumes. For more information, see [Resumable index operations](#resumable-indexes).
+
 For more information, see [Configure parallel index operations](../../relational-databases/indexes/configure-parallel-index-operations.md).
 
 > [!NOTE]  
@@ -563,7 +569,7 @@ Specifies the data compression option for the specified index, partition number,
 
   Applies only to columnstore indexes, including both nonclustered columnstore and clustered columnstore indexes. `COLUMNSTORE_ARCHIVE` further compresses the specified partition to a smaller size. This can be used for archival, or for other situations that require a smaller storage size and can afford more time for storage and retrieval.
 
-For more information about compression, see [Data compression](../../relational-databases/data-compression/data-compression.md).
+For more information, see [Data compression](../../relational-databases/data-compression/data-compression.md).
 
 #### XML_COMPRESSION
 
@@ -581,7 +587,9 @@ Specifies the XML compression option for the specified index that contains one o
 
 #### ON PARTITIONS ( { \<partition_number_expression> | \<range\> } [ ,...n ] )
 
-Specifies the partitions to which the `DATA_COMPRESSION` or `XML_COMPRESSION` settings apply. If the index isn't partitioned, the `ON PARTITIONS` argument generates an error. If the `ON PARTITIONS` clause isn't provided, the `DATA_COMPRESSION` or `XML_COMPRESSION` option applies to all partitions of a partitioned index.
+Specifies the partitions to which the `DATA_COMPRESSION` or `XML_COMPRESSION` settings apply. If the index isn't partitioned, the `ON PARTITIONS` argument generates an error. When you use `ON PARTITIONS`, you must specify `REBUILD PARTITION = ALL`. This rebuilds every partition, even when compression changes apply to only some partitions. If the `ON PARTITIONS` clause isn't provided, the `DATA_COMPRESSION` or `XML_COMPRESSION` option applies to all partitions of a partitioned index, or to the single partition selected by `REBUILD PARTITION = partition_number`.
+
+To change compression on some partitions without rebuilding the others, use a separate `REBUILD PARTITION = partition_number` statement for each selected partition, and omit `ON PARTITIONS`.
 
 `<partition_number_expression>` can be specified in the following ways:
 
@@ -591,27 +599,32 @@ Specifies the partitions to which the `DATA_COMPRESSION` or `XML_COMPRESSION` se
 
 `<range>` can be specified as partition numbers separated by the word `TO`, for example: `ON PARTITIONS (6 TO 8)`.
 
-To set different types of data compression for different partitions, specify the `DATA_COMPRESSION` option more than once, for example:
+To set different types of data compression for different partitions, specify the `DATA_COMPRESSION` option more than once. The following examples assume that `IX_Example` on `dbo.Example` has eight partitions:
 
 ```sql
-REBUILD WITH
+ALTER INDEX IX_Example ON dbo.Example
+REBUILD PARTITION = ALL WITH
 (
-DATA_COMPRESSION = NONE ON PARTITIONS (1),
-DATA_COMPRESSION = ROW ON PARTITIONS (2, 4, 6 TO 8),
-DATA_COMPRESSION = PAGE ON PARTITIONS (3, 5)
+    DATA_COMPRESSION = NONE ON PARTITIONS (1),
+    DATA_COMPRESSION = ROW ON PARTITIONS (2, 4 TO 6),
+    DATA_COMPRESSION = PAGE ON PARTITIONS (3)
 );
 ```
+
+All eight partitions are rebuilt. Partitions 7 and 8 retain their existing data compression settings because they aren't listed in an `ON PARTITIONS` clause.
 
 You can also specify the `XML_COMPRESSION` option more than once, for example:
 
 ```sql
-REBUILD WITH
+ALTER INDEX IX_Example ON dbo.Example
+REBUILD PARTITION = ALL WITH
 (
-XML_COMPRESSION = OFF ON PARTITIONS (1),
-XML_COMPRESSION = ON ON PARTITIONS (2, 4, 6 TO 8),
-XML_COMPRESSION = OFF ON PARTITIONS (3, 5)
+    XML_COMPRESSION = OFF ON PARTITIONS (1, 3, 5),
+    XML_COMPRESSION = ON ON PARTITIONS (2, 4, 6)
 );
 ```
+
+All eight partitions are rebuilt. Partitions 7 and 8 retain their existing XML compression settings because they aren't listed in an `ON PARTITIONS` clause.
 
 #### RESUME
 
@@ -637,7 +650,9 @@ Pauses a resumable index build operation.
 
 **Applies to**: [!INCLUDE [ssSQL17](../../includes/sssql17-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], and [!INCLUDE [ssazuremi](../../includes/ssazuremi-md.md)]
 
-Aborts a running or paused index build operation that was started as resumable. You must explicitly execute an `ABORT` command to terminate a resumable index build operation. A failure or a pause in a resumable index operation doesn't terminate its execution; rather, it leaves the operation in an indefinite pause state.
+Aborts a running or paused index build operation that was started as resumable. An aborted operation can't be resumed. To discard a paused operation rather than resume it, execute `ALTER INDEX ... ABORT`.
+
+Starting with [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)], in [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], and in [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], a paused operation can also be aborted automatically according to the [PAUSED_RESUMABLE_INDEX_ABORT_DURATION_MINUTES](alter-database-scoped-configuration-transact-sql.md#paused_resumable_index_abort_duration_minutes) database-scoped configuration. A value of `0` disables automatic abort.
 
 ## Remarks
 
@@ -645,7 +660,7 @@ Aborts a running or paused index build operation that was started as resumable. 
 
 When an option isn't explicitly specified, the current setting is applied. For example, if a `FILLFACTOR` setting isn't specified in the `REBUILD` clause, the fill factor value stored in the system catalog is used during the rebuild process. To view the current index option settings, use [sys.indexes](../../relational-databases/system-catalog-views/sys-indexes-transact-sql.md).
 
-The values for `ONLINE`, `MAXDOP`, and `SORT_IN_TEMPDB` aren't stored in the system catalog. Unless specified in the index statement, the default value for the option is used.
+The `ONLINE`, `RESUMABLE`, `MAXDOP`, and `SORT_IN_TEMPDB` options apply to the index operation and aren't persisted as index settings in `sys.indexes`. For the behavior when an option is omitted, see that option's definition earlier in this article.
 
 On multiprocessor computers, just like other queries do, `ALTER INDEX REBUILD` automatically uses more processors to perform the scan and sort operations that are associated with modifying the index. Conversely, `ALTER INDEX REORGANIZE` is a single threaded operation. For more information, see [Configure parallel index operations](../../relational-databases/indexes/configure-parallel-index-operations.md).
 
@@ -663,7 +678,7 @@ For more information, see [Optimize index maintenance to improve query performan
 
 ## Reorganize indexes
 
-Reorganizing an index uses minimal system resources. It defragments the leaf level of clustered and nonclustered indexes on tables and views by physically reordering the leaf-level pages to match the logical, left to right, order of the leaf nodes. Reorganizing also compacts the index pages. Compaction is based on the existing fill factor value.
+Reorganizing an index defragments the leaf level of clustered and nonclustered indexes on tables and views by physically reordering the leaf-level pages to match the logical, left to right, order of the leaf nodes. Reorganizing also compacts the index pages. Compaction is based on the existing fill factor value.
 
 When `ALL` is specified, relational indexes, both clustered and nonclustered, and XML indexes on the table are reorganized. Some [restrictions](#all) apply when specifying `ALL`.
 
@@ -688,13 +703,13 @@ Use the `ALTER INDEX REBUILD` statement or the `CREATE INDEX WITH DROP_EXISTING`
 
 ## Set options
 
-You can set the options `ALLOW_ROW_LOCKS`, `ALLOW_PAGE_LOCKS`, `OPTIMIZE_FOR_SEQUENTIAL_KEY`, `IGNORE_DUP_KEY`, and `STATISTICS_NORECOMPUTE` for a specified index without rebuilding or reorganizing that index. The modified values are immediately applied to the index. To view these settings, use `sys.indexes`. For more information, see [Set Index Options](../../relational-databases/indexes/set-index-options.md).
+You can set the options `ALLOW_ROW_LOCKS`, `ALLOW_PAGE_LOCKS`, `OPTIMIZE_FOR_SEQUENTIAL_KEY`, `IGNORE_DUP_KEY`, and `STATISTICS_NORECOMPUTE` for a specified index without rebuilding or reorganizing that index. For a columnstore index, you can similarly set `COMPRESSION_DELAY`. The modified values are immediately applied. To view index settings, use `sys.indexes`. To view the `STATISTICS_NORECOMPUTE` setting, use the `no_recompute` column in [sys.stats](../../relational-databases/system-catalog-views/sys-stats-transact-sql.md). For more information, see [Set Index Options](../../relational-databases/indexes/set-index-options.md).
 
 ### Row and page locks options
 
-When `ALLOW_ROW_LOCKS = ON` and `ALLOW_PAGE_LOCK = ON`, row-level, page-level, and table-level locks are allowed when you access the index. The [!INCLUDE [ssDE](../../includes/ssde-md.md)] chooses the appropriate lock and can escalate the lock from a row or page lock to a table lock.
+When `ALLOW_ROW_LOCKS = ON` and `ALLOW_PAGE_LOCKS = ON`, row-level, page-level, and table-level locks are allowed when you access the index. The [!INCLUDE [ssDE](../../includes/ssde-md.md)] chooses the appropriate lock and can escalate the lock from a row or page lock to a table lock.
 
-When `ALLOW_ROW_LOCKS = OFF` and `ALLOW_PAGE_LOCK = OFF`, only a table-level lock is allowed when you access the index.
+When `ALLOW_ROW_LOCKS = OFF` and `ALLOW_PAGE_LOCKS = OFF`, only a table-level lock is allowed when you access the index.
 
 If `ALL` is specified when the row or page lock options are set, the settings are applied to all indexes. When the underlying table is a heap, the settings are applied in the following ways:
 
@@ -735,14 +750,14 @@ You can make an online index rebuild resumable. That means that the index rebuil
 
 The following guidelines apply to resumable index operations:
 
-- To use the `RESUMABLE` option you must also use the `ONLINE` option.
-- The `RESUMABLE` option isn't persisted in the metadata for a given index and applies only to the duration of the current DDL statement. Therefore, the `RESUMABLE = ON` clause must be specified explicitly to enable resumability.
+- When you specify `RESUMABLE = ON`, you must also specify `ONLINE = ON`.
+- `RESUMABLE` applies to the current operation, not to future operations on the index. To request a resumable rebuild explicitly, specify `RESUMABLE = ON`.
 - The `MAX_DURATION` option can be specified in two contexts:
-  - `MAX_DURATION` for the `RESUMABLE` option specifies the time interval for an index being built. After this time elapses, and if the index build is still running, it is paused. You decide when the build for a paused index can be resumed. The **time** in minutes for `MAX_DURATION` must be greater than 0 minutes and less than or equal to one week (7 \* 24 \* 60 = 10080 minutes). A long pause in an index operation might noticeably affect the DML performance on a specific table as well as the database disk capacity since both the original index and the newly created index require disk space and need to be updated by DML operations. If `MAX_DURATION` option is omitted, the index operation continues until completion or until a failure occurs.
+  - `MAX_DURATION` for the `RESUMABLE` option specifies how long an index rebuild runs before it pauses. The value is an integer number of minutes from `1` through `10080` (one week). While the operation is paused, both the original and in-progress indexes occupy disk space and must be maintained by DML operations. If `MAX_DURATION` is omitted, the operation continues until completion or until a failure occurs, unless it's paused or aborted explicitly. A paused operation remains available to resume unless it's aborted explicitly or by the automatic-abort policy described under [ABORT](#abort).
   - `MAX_DURATION` for the `WAIT_AT_LOW_PRIORITY` option specifies the time to wait using low priority locks if the index operation is blocked, before taking action. For more information, see [WAIT_AT_LOW_PRIORITY with online index operations](#wait-at-low-priority).
 - To pause the index operation immediately, you can execute the `ALTER INDEX PAUSE` command, or execute the `KILL <session_id>` command.
 - Re-executing the original `ALTER INDEX REBUILD` statement with the same parameters resumes a paused index rebuild operation. You can also resume a paused index rebuild operation by executing the `ALTER INDEX RESUME` statement.
-- The `ABORT` command kills the session that is running an index build and cancels the index operation. You cannot resume an index operation that has been aborted.
+- The `ABORT` command cancels the index operation. You can't resume an operation that has been aborted.
 - When resuming an index rebuild operation that is paused, you can change the `MAXDOP` value to a new value. If `MAXDOP` isn't specified when resuming an index operation that is paused, the `MAXDOP` value used for the last resume is used. If the `MAXDOP` option isn't specified at all for an index rebuild operation, then the default value is used.
 
 A resumable index operation runs until it completes, pauses, or fails. In case the operation pauses, an error is issued indicating that the operation was paused and that the index rebuild did not complete. In case the operation fails, an error is issued as well.
@@ -769,7 +784,7 @@ Resumable index rebuild operations have the following limitations:
   - A computed or `timestamp` (`rowversion`) column as a key column.
   - A computed or LOB column as an included column.
 - Resumable index operations aren't supported for:
-  - The `ALTER INDEX REBUILD ALL` command
+  - The `ALTER INDEX ALL ... REBUILD` command
   - The `ALTER TABLE REBUILD` command
   - Columnstore indexes
   - Filtered indexes
@@ -815,7 +830,7 @@ To change options that are specific to a spatial index, such as `BOUNDING_BOX` o
 
 ## Data compression
 
-For a more information about data compression, see [Data compression](../../relational-databases/data-compression/data-compression.md).
+For more information, see [Data compression](../../relational-databases/data-compression/data-compression.md).
 
 The following are the key points to consider in the context of index build operations when data compression is used:
 
@@ -824,18 +839,31 @@ The following are the key points to consider in the context of index build opera
 - Each nonclustered index has an individual compression setting, and doesn't inherit the compression setting of the underlying table.
 - When a clustered index is created on a heap, the clustered index inherits the compression state of the heap unless an alternative compression state is specified.
 
-The following considerations apply rebuilding partitioned indexes:
+The following considerations apply when rebuilding partitioned indexes:
 
 - You can't change the compression setting of a single partition if the table has nonaligned indexes.
-- The `ALTER INDEX <index> ... REBUILD PARTITION ... WITH DATA_COMPRESSION = ...` syntax rebuilds the specified partition of the index with the specified compression option. If the `WITH DATA_COMPRESSION` clause is omitted, the existing compression option is used.
+- The `ALTER INDEX <index> ... REBUILD PARTITION = <partition_number> WITH (DATA_COMPRESSION = ...)` syntax rebuilds the specified partition of the index with the specified compression option. If `DATA_COMPRESSION` is omitted, the existing compression option is used.
 - The `ALTER INDEX <index> ... REBUILD PARTITION = ALL` syntax rebuilds all partitions of the index using the existing compression options.
-- The `ALTER INDEX <index> ... REBUILD PARTITION = ALL (WITH ...)` syntax rebuilds all partitions of the index. You can choose different compression for different partitions using the `DATA_COMPRESSION = ... ON PARTITIONS ( ...)` clause.
+- The `ALTER INDEX <index> ... REBUILD PARTITION = ALL WITH (...)` syntax rebuilds all partitions of the index. You can choose different compression for different partitions using the `DATA_COMPRESSION = ... ON PARTITIONS (...)` clause.
 
 To evaluate how changing `PAGE` and `ROW` compression affects a table, an index, or a partition, use the [sp_estimate_data_compression_savings](../../relational-databases/system-stored-procedures/sp-estimate-data-compression-savings-transact-sql.md) stored procedure.
 
 ## Statistics
 
-When you rebuild an index, the statistics on the index are updated with full scan for non-partitioned indexes, and with the default sampling ratio for partitioned indexes. No other statistics on the table are updated as a part of index rebuild.
+When you rebuild a rowstore index, its index statistics are updated as follows:
+
+| Index partitioning | Rebuild scope | Rebuild operation | Statistics collection |
+| --- | --- | --- | --- |
+| Nonpartitioned | Entire index | Nonresumable | Full scan. |
+| Nonpartitioned | Entire index | Resumable | Persisted sample percentage when set; otherwise, the default sampling algorithm. |
+| Partitioned | All partitions | Nonresumable | Default sampling algorithm. |
+| Partitioned | All partitions | Resumable | Persisted sample percentage when set; otherwise, the default sampling algorithm. |
+| Partitioned | One partition | Nonresumable | Statistics aren't updated. Existing statistics, including incremental statistics, are retained. |
+| Partitioned | One partition | Resumable | Statistics for the entire index are updated using the persisted sample percentage when set; otherwise, the default sampling algorithm. |
+
+If statistics need refreshing after a nonresumable single-partition rebuild, run [UPDATE STATISTICS](update-statistics-transact-sql.md). For incremental statistics, `UPDATE STATISTICS ... WITH RESAMPLE ON PARTITIONS (...)` refreshes the selected partitions' statistics and merges them into the global statistics.
+
+To update index statistics with a full scan, run `UPDATE STATISTICS ... WITH FULLSCAN` after the rebuild. `FULLSCAN` scans all rows covered by the statistic. No other statistics on the table are updated as part of the index rebuild.
 
 ## Permissions
 
@@ -858,17 +886,19 @@ ALTER INDEX ALL ON dbo.table1 REBUILD;
 
 ## Examples: Columnstore indexes
 
-These examples apply to columnstore indexes.
+Unless noted otherwise, these examples apply to columnstore indexes in [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)], [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)]. Version requirements are noted for individual examples.
+
+Unless an example includes setup, the tables and indexes it references must already exist.
 
 ### A. REORGANIZE demo
 
+**Applies to**: [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
+
 This example demonstrates how the `ALTER INDEX REORGANIZE` command works. It creates a table that has multiple rowgroups, and then demonstrates how `REORGANIZE` merges the rowgroups.
 
-```sql
--- Create a database
-CREATE DATABASE [columnstore];
-GO
+Run the statements in a database where you want to create the `staging` and `cci_target` tables. These tables must not already exist.
 
+```sql
 -- Create a rowstore staging table
 CREATE TABLE [staging] (
     AccountKey INT NOT NULL,
@@ -877,7 +907,7 @@ CREATE TABLE [staging] (
     AccountCodeAlternateKey INT
 );
 
--- Insert 10 million rows into the staging table.
+-- Insert 300,000 rows into the staging table.
 DECLARE @loop INT;
 DECLARE @AccountDescription VARCHAR(50);
 DECLARE @AccountKey INT;
@@ -949,9 +979,11 @@ ALTER INDEX idxcci_cci_target ON cci_target REORGANIZE WITH (COMPRESS_ALL_ROW_GR
 
 ### B. Compress CLOSED delta rowgroups into the columnstore
 
+**Applies to**: [!INCLUDE [ssSQL14](../../includes/sssql14-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
+
 This example uses the `REORGANIZE` option to compress each `CLOSED` delta rowgroup into the columnstore as a compressed rowgroup. This isn't necessary, but is useful when the tuple-mover isn't compressing `CLOSED` rowgroups fast enough.
 
-You can run both example in the [!INCLUDE [sssampledbdwobject-md](../../includes/sssampledbdwobject-md.md)] sample database.
+The following statements assume that `FactInternetSales2` and its clustered columnstore index `cci_FactInternetSales2` already exist in the [!INCLUDE [sssampledbdwobject-md](../../includes/sssampledbdwobject-md.md)] database.
 
 This sample runs `REORGANIZE` on all partitions.
 
@@ -959,22 +991,22 @@ This sample runs `REORGANIZE` on all partitions.
 ALTER INDEX cci_FactInternetSales2 ON FactInternetSales2 REORGANIZE;
 ```
 
-This sample runs `REORGANIZE` on a specific partition.
+This sample runs `REORGANIZE` on partition 1. It requires an existing partitioned columnstore index.
 
 ```sql
 -- REORGANIZE a specific partition
-ALTER INDEX cci_FactInternetSales2 ON FactInternetSales2 REORGANIZE PARTITION = 0;
+ALTER INDEX cci_FactInternetSales2 ON FactInternetSales2 REORGANIZE PARTITION = 1;
 ```
 
 ### C. Compress all OPEN AND CLOSED delta rowgroups into the columnstore
 
-**Applies to:** [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], and [!INCLUDE[ssazuremi-md](../../includes/ssazuremi-md.md)]
+**Applies to**: [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
 
 The command `REORGANIZE WITH (COMPRESS_ALL_ROW_GROUPS = ON)` compresses each `OPEN` and `CLOSED` delta rowgroup into the columnstore as a compressed rowgroup. This empties the deltastore and forces all rows to get compressed into the columnstore. This is useful especially after performing many insert operations since these operations store the rows in one or more delta rowgroups.
 
 `REORGANIZE` combines rowgroups to fill rowgroups up to a maximum number of rows <= 1,048,576. Therefore, when you compress all `OPEN` and `CLOSED` rowgroups you don't end up with lots of compressed rowgroups that only have a few rows in them. You want rowgroups to be as full as possible to reduce the compressed size and improve query performance.
 
-The following examples use the [!INCLUDE [sssampledbdwobject-md](../../includes/sssampledbdwobject-md.md)] database.
+The following examples use the [!INCLUDE [sssampledbdwobject-md](../../includes/sssampledbdwobject-md.md)] database and assume that `FactInternetSales2` and its clustered columnstore index `cci_FactInternetSales2` already exist.
 
 This example moves all `OPEN` and `CLOSED` delta rowgroups into the columnstore index.
 
@@ -982,22 +1014,22 @@ This example moves all `OPEN` and `CLOSED` delta rowgroups into the columnstore 
 ALTER INDEX cci_FactInternetSales2 ON FactInternetSales2 REORGANIZE WITH (COMPRESS_ALL_ROW_GROUPS = ON);
 ```
 
-This example moves all `OPEN` and `CLOSED` delta rowgroups into the columnstore index for a specific partition.
+This example moves all `OPEN` and `CLOSED` delta rowgroups in partition 1 into the columnstore index. It requires an existing partitioned columnstore index.
 
 ```sql
-ALTER INDEX cci_FactInternetSales2 ON FactInternetSales2 REORGANIZE PARTITION = 0 WITH (COMPRESS_ALL_ROW_GROUPS = ON);
+ALTER INDEX cci_FactInternetSales2 ON FactInternetSales2 REORGANIZE PARTITION = 1 WITH (COMPRESS_ALL_ROW_GROUPS = ON);
 ```
 
 ### D. Defragment a columnstore index online
 
-**Doesn't apply to**: [!INCLUDE [ssSQL11](../../includes/sssql11-md.md)] and [!INCLUDE [ssSQL14](../../includes/sssql14-md.md)].
+**Applies to**: [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
 
-Starting with [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)], `REORGANIZE` does more than compress delta rowgroups into the columnstore. It also performs online defragmentation. First, it reduces the size of the columnstore by physically removing deleted rows when 10% or more of the rows in a rowgroup have been deleted. Then, it combines rowgroups together to form larger rowgroups that have up to the maximum of 1,024,576 rows per rowgroups. All rowgroups that are changed get recompressed.
+Starting with [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)], `REORGANIZE` does more than compress delta rowgroups into the columnstore. It also performs online defragmentation. First, it reduces the size of the columnstore by physically removing deleted rows when 10% or more of the rows in a rowgroup have been deleted. Then, it combines rowgroups together to form larger rowgroups that have up to the maximum of 1,048,576 rows per rowgroup. All rowgroups that are changed get recompressed.
 
 > [!NOTE]  
 > Starting with [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)], rebuilding a columnstore index is no longer necessary in most situations since `REORGANIZE` physically removes deleted rows and merges rowgroups. The `COMPRESS_ALL_ROW_GROUPS` option forces all `OPEN` or `CLOSED` delta rowgroups into the columnstore which previously could only be done with a rebuild. `REORGANIZE` is online and occurs in the background so queries can continue as the operation happens.
 
-The following example performs a `REORGANIZE` to defragment the index by physically removing rows that have been logically deleted from the table, and merging rowgroups.
+The following example performs a `REORGANIZE` to defragment the index by physically removing rows that have been logically deleted from the table, and merging rowgroups. It assumes that `FactInternetSales2` and its clustered columnstore index `cci_FactInternetSales2` already exist.
 
 ```sql
 ALTER INDEX cci_FactInternetSales2 ON FactInternetSales2 REORGANIZE;
@@ -1005,13 +1037,13 @@ ALTER INDEX cci_FactInternetSales2 ON FactInternetSales2 REORGANIZE;
 
 ### E. Rebuild a clustered columnstore index offline
 
-Applies to: [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)], [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], and [!INCLUDE[ssazuremi-md](../../includes/ssazuremi-md.md)]
+**Applies to**: [!INCLUDE [ssSQL14](../../includes/sssql14-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
 
 > [!TIP]  
 > Starting with [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)] and in [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], we recommend using `ALTER INDEX REORGANIZE` instead of `ALTER INDEX REBUILD` for columnstore indexes.
 
 > [!NOTE]  
-> In [!INCLUDE [ssSQL11](../../includes/sssql11-md.md)] and [!INCLUDE [ssSQL14](../../includes/sssql14-md.md)], `REORGANIZE` is only used to compress `CLOSED` rowgroups into the columnstore. The only way to perform defragmentation operations and to force all delta rowgroups into the columnstore is to rebuild the index.
+> In [!INCLUDE [ssSQL14](../../includes/sssql14-md.md)], `REORGANIZE` is only used to compress `CLOSED` rowgroups into the columnstore. The only way to perform defragmentation operations and to force all delta rowgroups into the columnstore is to rebuild the index.
 
 This example shows how to rebuild a clustered columnstore index and force all delta rowgroups into the columnstore. This first step prepares a table `FactInternetSales2` in the [!INCLUDE [sssampledbdwobject-md](../../includes/sssampledbdwobject-md.md)] database with a clustered columnstore index, and inserts data from the first four columns.
 
@@ -1043,9 +1075,11 @@ The results of the `SELECT` statement show the rowgroup is `COMPRESSED`, which m
 
 ### F. Rebuild a partition of a clustered columnstore index offline
 
-**Applies to**: [!INCLUDE [ssSQL11](../../includes/sssql11-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], and [!INCLUDE[ssazuremi-md](../../includes/ssazuremi-md.md)]
+**Applies to**: [!INCLUDE [ssSQL14](../../includes/sssql14-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
 
 To rebuild a partition of a large clustered columnstore index, use `ALTER INDEX REBUILD` with the partition option. This example rebuilds partition 12. Starting with [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)], we recommend replacing `REBUILD` with `REORGANIZE`.
+
+The example assumes that `fact3` and its clustered columnstore index `cci_fact3` already exist and that the index has a partition numbered 12.
 
 ```sql
 ALTER INDEX cci_fact3
@@ -1055,7 +1089,7 @@ REBUILD PARTITION = 12;
 
 ### G. Change a clustered columnstore index to use archival compression
 
-**Doesn't apply to**: [!INCLUDE [ssSQL11](../../includes/sssql11-md.md)]
+**Applies to**: [!INCLUDE [ssSQL14](../../includes/sssql14-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
 
 You can choose to reduce the size of a clustered columnstore index even further by using the `COLUMNSTORE_ARCHIVE` data compression option. This is practical for older data that you want to keep on cheaper storage. We recommend only using this on data that isn't accessed often since decompress is slower than with the normal `COLUMNSTORE` compression.
 
@@ -1096,6 +1130,8 @@ GO
 
 ## Examples: Rowstore indexes
 
+Unless noted otherwise, these examples apply to rowstore indexes in [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)], [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)]. They assume that the referenced tables and indexes already exist in the current test database.
+
 ### A. Rebuild an index
 
 The following example rebuilds a single index on the `Employee` table in the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database.
@@ -1106,6 +1142,8 @@ ALTER INDEX PK_Employee_EmployeeID ON HumanResources.Employee REBUILD;
 
 ### B. Rebuild all indexes on a table and specify options
 
+**Applies to**: [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)], [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], and [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)].
+
 The following example specifies the keyword `ALL`. This rebuilds all indexes associated with the table `Production.Product` in the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database. Three options are specified.
 
 ```sql
@@ -1115,7 +1153,7 @@ REBUILD WITH (FILLFACTOR = 80, SORT_IN_TEMPDB = ON, STATISTICS_NORECOMPUTE = ON)
 
 The following example adds the ONLINE option including the low priority lock option, and adds the row compression option.
 
-**Applies to**: [!INCLUDE [ssSQL14](../../includes/sssql14-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], and [!INCLUDE[ssazuremi-md](../../includes/ssazuremi-md.md)]
+**Applies to**: [!INCLUDE [ssSQL14](../../includes/sssql14-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], and [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)].
 
 ```sql
 ALTER INDEX ALL ON Production.Product
@@ -1198,7 +1236,9 @@ GO
 
 The following example rebuilds a single partition, partition number `5`, of the partitioned index `IX_TransactionHistory_TransactionDate` in the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database. Partition 5 is rebuilt with `ONLINE=ON` and the 10 minutes wait time for the low priority lock applies separately to every lock acquired by index rebuild operation. If during this time the lock can't be obtained to complete index rebuild, the rebuild operation statement itself is aborted, due to `ABORT_AFTER_WAIT = SELF`.
 
-**Applies to**: [!INCLUDE [ssSQL14](../../includes/sssql14-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], and [!INCLUDE[ssazuremi-md](../../includes/ssazuremi-md.md)]
+This example assumes that the partitioned index has already been created and has a partition numbered 5.
+
+**Applies to**: [!INCLUDE [ssSQL14](../../includes/sssql14-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
 
 ```sql
 -- Verify the partitioned indexes.
@@ -1227,7 +1267,7 @@ GO
 
 ### J. Change the setting of an index with XML compression
 
-**Applies to**: [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], and [!INCLUDE [ssazuremi](../../includes/ssazuremi-md.md)].
+**Applies to**: [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi](../../includes/ssazuremi-md.md)], and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
 
 The following example rebuilds an index on a nonpartitioned rowstore table.
 
@@ -1243,7 +1283,7 @@ For more data compression examples, see [Data compression](../../relational-data
 
 ### K. Online resumable index rebuild
 
-**Applies to**: [!INCLUDE [ssSQL17](../../includes/sssql17-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], and [!INCLUDE[ssazuremi-md](../../includes/ssazuremi-md.md)]
+**Applies to**: [!INCLUDE [ssSQL17](../../includes/sssql17-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
 
 The following examples show how to use online resumable index rebuild.
 

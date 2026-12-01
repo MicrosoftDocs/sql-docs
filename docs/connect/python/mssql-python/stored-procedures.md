@@ -4,7 +4,7 @@ description: Learn how to execute stored procedures and work with output paramet
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto
-ms.date: 11/02/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -13,7 +13,7 @@ ai-usage: ai-assisted
 
 # Call stored procedures with mssql-python
 
-The mssql-python driver doesn't implement the `callproc()` method from the DB-API 2.0 specification. Calling `callproc()` raises `NotSupportedError`. Instead, use the ODBC `{CALL ...}` escape sequence with standard query execution methods.
+The mssql-python driver doesn't implement the `callproc()` method from the DB-API 2.0 specification. Calling `callproc()` raises `NotSupportedError`. Instead, use the ODBC `{CALL ...}` escape sequence with standard query execution methods. Starting with version 1.19.0, you can pass table-valued parameters to `execute()`. For more information, see [Table-valued parameters](#table-valued-parameters).
 
 ## Basic stored procedure execution
 
@@ -399,19 +399,64 @@ print(f"New category ID: {new_id}")
 
 This pattern works for any table with an identity column and doesn't require a stored procedure.
 
+## Table-valued parameters
+
+Starting with version 1.19.0, pass a set of rows to a table-valued parameter by wrapping them in `TableValuedParameter(type_name, columns, rows, *, schema=None)` and passing that object to `execute()`. The driver doesn't treat an ordinary list of lists or tuples as a table-valued parameter.
+
+Declare a table type and a `READONLY` parameter on the server:
+
+```sql
+CREATE TYPE dbo.ItemBatch AS TABLE (id INT, label NVARCHAR(100));
+GO
+
+CREATE PROCEDURE dbo.ProcessItems @items dbo.ItemBatch READONLY
+AS
+SELECT id, label FROM @items;
+```
+
+Pass the rows from Python:
+
+```python
+from mssql_python import SQL_INTEGER, SQL_WVARCHAR, TableValuedParameter
+
+items = TableValuedParameter(
+    type_name="dbo.ItemBatch",
+    columns=[("id", SQL_INTEGER), ("label", SQL_WVARCHAR, 100)],
+    rows=[(1, "Keyboard"), (2, None)],
+)
+
+cursor.execute("EXECUTE dbo.ProcessItems ?", (items,))
+
+for row in cursor:
+    print(row.id, row.label)
+```
+
+Define each column as a `(name, sql_type[, size_or_precision[, scale]])` tuple that uses the driver's `SQL_*` constants:
+
+- The driver binds columns by position. Column names appear only in error messages. The driver doesn't look up the table type on the server.
+- Character and binary columns require a size. For variable-length types, `0` means `MAX`. Unicode sizes are in UTF-16 code units, and binary sizes are in bytes.
+- Decimal and numeric columns require both precision and scale, for example `("amount", SQL_DECIMAL, 20, 6)`. Precision is 1 through 38, and scale is 0 through the precision.
+- Time and datetime columns default to a scale of 7.
+
+Specify the type as an unquoted `schema.Type`, or pass the type name and the `schema` keyword argument. The default schema is `dbo`. The driver doesn't accept square brackets, quotes, or database-qualified names.
+
+Each row must be a list or tuple with one value for each column. A value can be `None`. For an empty table, pass `rows=[]`. Passing `rows=None` raises `TypeError`.
+
+`rows` can also be an iterator or generator. The driver reads it during `execute()` and holds one row at a time, up to 2,147,483,647 rows. An iterator can be read only once, and a failure can leave it partly consumed.
+
+One statement can combine several table-valued parameters with scalar parameters and named parameters. These scenarios raise `NotSupportedError`:
+
+- `executemany()` with a table-valued parameter.
+- `setinputsizes()` for a statement that has a table-valued parameter.
+- The [`mssql-odbc` provider](mssql-odbc-provider.md). Use the default `msodbcsql18` provider.
+
+The native async API doesn't accept table-valued parameters.
+
 ## Unsupported features
 
 ### callproc()
 
 The `mssql-python` driver raises `NotSupportedError` if you call `cursor.callproc()`. Use `cursor.execute("{CALL ...}")` or `cursor.execute("EXECUTE ...")` instead, as shown throughout this article.
-
-### Table-valued parameters (TVPs)
-
-The `mssql-python` driver doesn't support table-valued parameters. For the full feature support matrix, see [Support lifecycle](support-lifecycle.md#feature-compatibility). If you need to pass a set of rows to a stored procedure, use these alternatives:
-
-- Insert into a temp table first, then have the stored procedure read from it.
-- Use `bulkcopy()` to load data into a staging table.
-- Pass a JSON string and parse it with `OPENJSON` inside the procedure.
 
 ## Related content
 

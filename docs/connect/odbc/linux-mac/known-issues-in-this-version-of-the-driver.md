@@ -4,7 +4,7 @@ description: "Learn about known issues with the Microsoft ODBC Driver for SQL Se
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sunilbs, mcimfl
-ms.date: 07/24/2025
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: troubleshooting-general
@@ -80,15 +80,9 @@ Some macOS users encounter the following error with driver version 17.8 or older
 [08001][Microsoft][ODBC Driver 17 for SQL Server]Client unable to establish connection (0) (SQLDriverConnect)
 ```
 
-The error can happen when OpenSSL 3.0 is installed. OpenSSL typically is installed through **Homebrew**, and it contains the `openssl`, `openssl@1.1`, and `openssl@3` binaries.
+The error can happen when OpenSSL 3 or later is installed. Driver 17.8 and earlier versions support only OpenSSL 1.0 and 1.1.
 
-To resolve this error, change the symlink of the OpenSSL binary to `openssl@1.1`:
-
-```bash
-rm -rf $(brew --prefix)/opt/openssl
-version=$(ls $(brew --prefix)/Cellar/openssl@1.1 | grep "1.1")
-ln -s $(brew --prefix)/Cellar/openssl@1.1/$version $(brew --prefix)/opt/openssl
-```
+To resolve this error, upgrade to the latest Driver 18 or Driver 17 version. For the OpenSSL versions each driver version supports, see [OpenSSL](programming-guidelines.md#bkmk-openssl).
 
 ## Related tasks
 

@@ -4,7 +4,7 @@ description: User-defined functions accept parameters, perform an action, such a
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: jovanpop, srdjanmatin
-ms.date: 11/10/2026
+ms.date: 12/01/2026
 ai-usage: ai-assisted
 ms.service: sql
 ms.subservice: t-sql
@@ -26,7 +26,7 @@ monikerRange: "=azure-sqldw-latest || =fabric"
 > [!NOTE]
 > External UDFs are a preview feature in Fabric Data Warehouse.
 
-This article applies to Microsoft Fabric Data Warehouse and the SQL analytics endpoint of Fabric items. For other platforms, see [CREATE FUNCTION (Transact-SQL)](create-function-transact-sql.md?view=azuresql-db&preserve-view=true).
+This article applies to Microsoft Fabric Data Warehouse and the SQL analytics endpoint of Fabric items. For other platforms, see [CREATE FUNCTION (Transact-SQL)](create-function-transact-sql.md?view=azuresqldb-current&preserve-view=true).
 
 A user-defined function is a [!INCLUDE [tsql](../../includes/tsql-md.md)] routine that accepts parameters, performs an action such as a complex calculation, and returns the result of that action as a value. Scalar functions return a scalar value, such as a number or string. User-defined table-valued functions (TVFs) return a table.
 
@@ -133,7 +133,7 @@ other database objects.
 
 #### *parameter_data_type*
 
-The parameter data type. For [!INCLUDE [tsql](../../includes/tsql-md.md)] functions, all [scalar data types supported](/fabric/data-warehouse/data-types) are allowed. 
+The parameter data type. Scalar UDF parameters support all data types supported for Warehouse table columns, plus additional data types available for scalar expressions. For more information, see [Data types in Fabric Data Warehouse](/fabric/data-warehouse/data-types).
 
 #### [ = *default* ]
 
@@ -141,11 +141,13 @@ A default value for the parameter. If you define a *default* value, you can exec
 
 When a parameter of the function has a default value, you must specify the keyword `DEFAULT` when calling the function to retrieve the default value. This behavior is different from using parameters with default values in stored procedures in which omitting the parameter also implies the default value.
 
+However, the `DEFAULT` keyword isn't required when invoking a scalar function by using the `EXECUTE` statement.
+
 #### *return_data_type*
 
 The return value of a scalar user-defined function. 
 
-For functions in Fabric Data Warehouse, you can use all data types except for **rowversion**/**timestamp**. Nonscalar types like **table** aren't allowed.
+Scalar UDF return values support the same scalar data types as parameters. Nonscalar types like **table** aren't allowed.
 
 For external UDFs (Preview), the `RETURNS` clause is optional. If omitted, the return type is automatically inferred from the return type of the referenced Fabric User Data Function. You can specify the `RETURNS` clause to override the inferred return type when needed.
 
@@ -182,7 +184,7 @@ the result set of a single `SELECT` statement.
 
 Specifies that the return value of the table-valued function (TVF) is a table. You can only pass constants and @*local_variables* to TVFs.
 
-In inline TVFs (preview), you define the `TABLE` return value through a single `SELECT` statement. Inline functions don't have associated return variables.
+In inline TVFs, you define the `TABLE` return value through a single `SELECT` statement. Inline functions don't have associated return variables.
 
 #### <function_option>
 
@@ -262,7 +264,7 @@ An inline table-valued function accepts only a single `SELECT` statement.
 
 ### Scalar user-defined functions
 
-- When a scalar UDF is noninlineable, `CREATE` OR `ALTER` statement would reject DDL statement with a custom error message.
+- By default, `CREATE FUNCTION` and `ALTER FUNCTION` reject scalar UDF definitions that cannot be inlined.
 - Noninlineable function can be created by specifying `INLINE=AUTO` function option. Noninlineable function can't be used in a `SELECT ... FROM` query on a user table. `INLINE=AUTO` doesn't make function inlineable.
 
 - The following statements are valid in a scalar-valued function:  
@@ -297,16 +299,37 @@ This section lists the system catalog views that you can use to return metadata 
    ```sql
     WITH metadata AS
     (
-        SELECT  o.schema_id, o.object_id, o.name, p.parameter_id, p.name AS parameter_name, t.name AS type_name
-        FROM sys.objects o JOIN sys.parameters p ON p.object_id = o.object_id JOIN sys.types t ON t.user_type_id = p.user_type_id
+        SELECT
+            o.schema_id,
+            o.object_id,
+            o.name,
+            p.parameter_id,
+            p.name AS parameter_name,
+            t.name AS type_name
+        FROM sys.objects o
+        JOIN sys.parameters p ON p.object_id = o.object_id
+        JOIN sys.types t ON t.user_type_id = p.user_type_id
         WHERE o.type IN ('FN', 'XF')
     ),
-    signature AS (
-    SELECT SCHEMA_NAME(schema_id) as schema_name, name, ANY_VALUE(CASE WHEN parameter_id = 0 THEN type_name END) return_type, CONCAT(
-        SCHEMA_NAME(schema_id), '.', name, '(',STRING_AGG(CASE WHEN parameter_id > 0 THEN CONCAT(parameter_name, ' ', type_name) END, ', ' ) WITHIN GROUP (ORDER BY parameter_id),
-        ') -> ',  MAX(CASE WHEN parameter_id = 0 THEN type_name END)
-    ) AS signature
-    FROM metadata GROUP BY schema_id, object_id, name
+    signature AS
+    (
+        SELECT
+            SCHEMA_NAME(schema_id) as schema_name,
+            name,
+            ANY_VALUE(CASE WHEN parameter_id = 0 THEN type_name END) return_type,
+            CONCAT(
+                SCHEMA_NAME(schema_id), '.', name, '(',
+                STRING_AGG(
+                    CASE WHEN parameter_id > 0
+                        THEN CONCAT(parameter_name, ' ', type_name)
+                    END,
+                    ', '
+                ) WITHIN GROUP (ORDER BY parameter_id),
+                ') -> ',
+                MAX(CASE WHEN parameter_id = 0 THEN type_name END)
+            ) AS signature
+        FROM metadata
+        GROUP BY schema_id, object_id, name
     )
     SELECT *
     FROM signature;
@@ -493,40 +516,41 @@ GO
 
 ### C. Create a scalar UDF function
 
-The following example creates an inlineable scalar UDF that masks an input text.
+The following example creates an inlineable scalar UDF that trims leading and trailing spaces and masks all but the first and last characters.
 
 ```sql
 CREATE OR ALTER FUNCTION [dbo].[cleanInput] (@InputString VARCHAR(100))
-    RETURNS VARCHAR(50)
-    AS
+RETURNS VARCHAR(100)
+AS
+BEGIN
+    DECLARE @Result VARCHAR(100);
+    DECLARE @CleanedInput VARCHAR(100);
+
+    -- Trim spaces
+    SET @CleanedInput = LTRIM(RTRIM(@InputString));
+
+    -- Handle empty or null input
+    IF @CleanedInput = '' OR @CleanedInput IS NULL
     BEGIN
-        DECLARE @Result VARCHAR(50);
-        DECLARE @CleanedInput VARCHAR(50);
-
-        -- Trim whitespace
-        SET @CleanedInput = LTRIM(RTRIM(@InputString));
-
-        -- Handle empty or null input
-        IF @CleanedInput = '' OR @CleanedInput IS NULL
-        BEGIN
-            SET @Result = '';
-        END
-        ELSE IF LEN(@CleanedInput) <= 2
-        BEGIN
-            -- If string length is 1 or 2, just return the cleaned string
-            SET @Result = @CleanedInput;
-        END
-        ELSE
-        BEGIN
-            -- Construct the masked string
-            SET @Result = 
-                LEFT(@CleanedInput, 1) +
-                REPLICATE('*', LEN(@CleanedInput) - 2) +
-                RIGHT(@CleanedInput, 1);
-        END
-
-        RETURN @Result
+        SET @Result = '';
     END
+    ELSE IF LEN(@CleanedInput) <= 2
+    BEGIN
+        -- If string length is 1 or 2, just return the cleaned string
+        SET @Result = @CleanedInput;
+    END
+    ELSE
+    BEGIN
+        -- Construct the masked string
+        SET @Result =
+            LEFT(@CleanedInput, 1) +
+            REPLICATE('*', LEN(@CleanedInput) - 2) +
+            RIGHT(@CleanedInput, 1);
+    END;
+
+    RETURN @Result;
+END;
+GO
 ```
 
 You can call the function like this:
@@ -534,7 +558,7 @@ You can call the function like this:
 ```sql
 DECLARE @input varchar(100) = '123456789';
 
-SELECT dbo.cleanInput (@input) AS function_output;
+SELECT dbo.cleanInput(@input) AS function_output;
 ```
 
 More examples of how you can use scalar UDFs in Fabric Data Warehouse:
@@ -542,16 +566,17 @@ More examples of how you can use scalar UDFs in Fabric Data Warehouse:
 In a `SELECT` statement:
 
 ```sql
-SELECT TOP 10 
-t.id, t.name, 
-dbo.cleanInput (t.name) AS function_output
+SELECT TOP 10
+    t.id,
+    t.name,
+    dbo.cleanInput(t.name) AS function_output
 FROM dbo.MyTable AS t;
 ```
 
 In a `WHERE` clause:
 
 ```sql
- SELECT t.id, t.name, dbo.cleanInput(t.name) AS function_output
+SELECT t.id, t.name, dbo.cleanInput(t.name) AS function_output
 FROM dbo.MyTable AS t
 WHERE dbo.cleanInput(t.name) = '1*******9';
 ```
@@ -559,18 +584,20 @@ WHERE dbo.cleanInput(t.name) = '1*******9';
 In a `JOIN` clause:
 
 ```sql
-SELECT t1.id, t1.name, 
-     dbo.cleanInput (t1.name) AS function_output, 
-     dbo.cleanInput (t2.name) AS function_output_2
+SELECT
+    t1.id,
+    t1.name,
+    dbo.cleanInput(t1.name) AS function_output,
+    dbo.cleanInput(t2.name) AS function_output_2
 FROM dbo.MyTable1 AS t1
-    INNER JOIN dbo.MyTable2 AS t2 
-        ON dbo.cleanInput(t1.name)=dbo.cleanInput(t2.name);
+INNER JOIN dbo.MyTable2 AS t2
+    ON dbo.cleanInput(t1.name) = dbo.cleanInput(t2.name);
 ```
 
 In an `ORDER BY` clause:
 
 ```sql
-SELECT  t.id, t.name, dbo.cleanInput (t.name) AS function_output
+SELECT t.id, t.name, dbo.cleanInput(t.name) AS function_output
 FROM dbo.MyTable AS t
 ORDER BY function_output;
 ```
@@ -580,12 +607,12 @@ such as `INSERT`, `UPDATE`, or `DELETE`. These data-modification examples don't
 apply to the SQL analytics endpoint.
 
 ```sql
-SELECT t.id, t.name, dbo.cleanInput (t.name) AS function_output 
+SELECT t.id, t.name, dbo.cleanInput(t.name) AS function_output
 INTO dbo.MyTable_new
 FROM dbo.MyTable AS t;
 
 UPDATE t
-SET t.mycolumn_new = dbo.cleanInput (t.name)
+SET t.mycolumn_new = dbo.cleanInput(t.name)
 FROM dbo.MyTable AS t;
 
 DELETE t

@@ -4,7 +4,7 @@ description: This article describes the system requirements for the Microsoft OD
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sunilbs, mcimfl, vanto
-ms.date: 11/25/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -163,7 +163,7 @@ The query should return no matching registrations. To reinstall the driver, run 
 
 ### C runtime compatibility
 
-Driver 17.11 and earlier versions and Driver 18.0 through 18.6 require a separate installation of the Visual C++ v14 Redistributable on Windows. Starting with Driver 17.12 and Driver 18.7, the driver installer includes the runtime. When you install the Redistributable separately, use the latest supported version from [Microsoft Visual C++ Redistributable latest supported downloads](/cpp/windows/latest-supported-vc-redist). The latest supported version meets every minimum in the following table.
+Starting with Driver 17.12 and Driver 18.7, the Windows installer includes the Visual C++ v14 Redistributable. Earlier versions require a separate installation. For those versions, install the latest supported Redistributable from [Microsoft Visual C++ Redistributable latest supported downloads](/cpp/windows/latest-supported-vc-redist). It meets every minimum in the following table.
 
 | Driver version | Architecture | Separate Visual C++ install required | Minimum Visual C++ version |
 | --- | --- | --- | --- |

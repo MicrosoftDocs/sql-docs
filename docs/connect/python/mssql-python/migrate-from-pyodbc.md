@@ -4,7 +4,7 @@ description: Guide for migrating existing Python applications from pyodbc to the
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto
-ms.date: 08/21/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -28,7 +28,7 @@ The mssql-python driver is Microsoft's first-party Python driver for Microsoft S
 | ODBC driver required | Yes | No |
 | Connection pooling | External | Built-in |
 | Minimum Python | 3.6 | 3.10 |
-| `callproc()` | Supported | Not implemented |
+| `callproc()` | Not implemented | Not implemented |
 | Autocommit default | Off | Off |
 
 ## Basic migration steps
@@ -116,20 +116,18 @@ cursor.executemany("INSERT INTO #MigrateDemo (ID, Name) VALUES (?, ?)", data)
 
 ## Stored procedure migration
 
-The mssql-python driver doesn't implement `callproc()`. The following sections show how to use `EXECUTE` instead.
+Neither pyodbc nor the mssql-python driver implements `callproc()`. Both call stored procedures with `execute()` and an `EXECUTE` statement.
 
 ### Use EXECUTE for stored procedures
-
-The pyodbc driver supports `callproc()`, but the mssql-python driver doesn't. Use `EXECUTE` instead:
 
 Before (pyodbc):
 
 ```python
-cursor.callproc("dbo.uspGetEmployeeManagers", (5,))
+cursor.execute("EXECUTE dbo.uspGetEmployeeManagers @BusinessEntityID = ?", (5,))
 results = cursor.fetchall()
 ```
 
-After (mssql-python):
+After (mssql-python), with a named `pyformat` parameter:
 
 ```python
 cursor.execute(
@@ -142,17 +140,7 @@ print(f"Got {len(results)} rows")
 
 ### Output parameters
 
-Use T-SQL variables to capture output values instead of relying on `callproc()` output parameters:
-
-Before (pyodbc, using callproc):
-
-```python
-params = (category_id, pyodbc.SQL_INTEGER)
-cursor.callproc("dbo.GetProductCount", params)
-count = params[1].value
-```
-
-After (mssql-python, using T-SQL variables):
+Use T-SQL variables to capture output values, the same pattern that pyodbc code uses:
 
 ```python
 cursor.execute(

@@ -4,7 +4,7 @@ description: Select the preview mssql-odbc provider in mssql-python, configure c
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: tkotian
-ms.date: 11/19/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -195,6 +195,7 @@ The following table marks intentional exclusions.
 | **Isolation changes after raw SQL** | After raw `SET TRANSACTION ISOLATION LEVEL`, setting the connection attribute to the driver's cached level can return success without restoring that level on the server. ([#798](https://github.com/microsoft/mssql-rs/issues/798)) | Avoid mixing raw SQL and attribute-based isolation changes. Use an explicit `SET TRANSACTION ISOLATION LEVEL` when restoring the level. |
 | **Out-of-memory failures** | Some driver allocation failures end the Python process instead of raising `MemoryError`. ([#484](https://github.com/microsoft/mssql-rs/issues/484)) | Limit the size of values you send and fetch. |
 | **Large-value read performance** | Chunked reads of **varchar(max)** and **nvarchar(max)** data can be slower than with `msodbcsql18`. Results depend on the platform and workload. ([#473](https://github.com/microsoft/mssql-rs/issues/473)) | Benchmark your workload. |
+| **Table-valued parameters** | `mssql-python` 1.19.0 passes `TableValuedParameter` values only through the `msodbcsql18` provider. | Use `msodbcsql18`, or insert the rows into a temporary table that the procedure reads. |
 
 This list isn't exhaustive.
 

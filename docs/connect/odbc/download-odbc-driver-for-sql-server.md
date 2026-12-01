@@ -4,7 +4,7 @@ description: Download the Microsoft ODBC Driver for SQL Server to develop native
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sunilbs, mcimfl, vanto
-ms.date: 11/25/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -22,7 +22,7 @@ The Microsoft ODBC Driver for SQL Server provides run-time support for native-co
 
 ## Prerequisites
 
-Driver 17.11 and earlier versions and Driver 18.0 through 18.6 require a separate installation of the Visual C++ v14 Redistributable on Windows. Starting with Driver 17.12 and Driver 18.7, the driver installer includes the runtime. When you install the Redistributable separately, use the latest supported version from [Microsoft Visual C++ Redistributable latest supported downloads](/cpp/windows/latest-supported-vc-redist). The latest supported version meets every minimum in the following table.
+Starting with Driver 17.12 and Driver 18.7, the Windows installer includes the Visual C++ v14 Redistributable. Earlier versions require a separate installation. For those versions, install the latest supported Redistributable from [Microsoft Visual C++ Redistributable latest supported downloads](/cpp/windows/latest-supported-vc-redist). It meets every minimum in the following table.
 
 | Driver version | Architecture | Separate Visual C++ install required | Minimum Visual C++ version |
 | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ Driver 17.11 and earlier versions and Driver 18.0 through 18.6 require a separat
 
 The minimum is the major and minor version. It follows the [Visual C++ Redistributable compatibility rule](/cpp/windows/determining-which-dlls-to-redistribute), which requires the Redistributable's major version to match the toolset and its minor version to be the same or higher.
 
-Choose an installer that matches the Windows operating-system architecture. For Driver 18, the x64 installer installs x64 and 32-bit drivers, and the ARM64 installer installs ARM64 and 32-bit drivers. Driver 17.11.1.1 has x86 and x64 installers only; use Driver 18 for native ARM64 applications. Use the x86 installer only on 32-bit Windows. The Visual C++ v14 Redistributable you install separately must match the architecture of each application that uses the driver. Its version must be at least as recent as the newest Microsoft C++ (MSVC) build tools used to build any application component. For more information, see [C++ binary compatibility between Visual Studio versions: Restrictions](/cpp/porting/binary-compat-2015-2017#restrictions).
+Choose an installer that matches the Windows operating-system architecture. For Driver 18, the x64 installer installs x64 and 32-bit drivers, and the ARM64 installer installs ARM64 and 32-bit drivers. Driver 17 has x86 and x64 installers only; use Driver 18 for native ARM64 applications. Use the x86 installer only on 32-bit Windows. The Visual C++ v14 Redistributable you install separately must match the architecture of each application that uses the driver. Its version must be at least as recent as the newest Microsoft C++ (MSVC) build tools used to build any application component. For more information, see [C++ binary compatibility between Visual Studio versions: Restrictions](/cpp/porting/binary-compat-2015-2017#restrictions).
 
 Linux and macOS don't require this component. For Linux and macOS prerequisites, see the installation guides linked in the [Download for Linux and macOS](#download-for-linux-and-macos) section.
 
@@ -41,7 +41,7 @@ Linux and macOS don't require this component. For Linux and macOS prerequisites,
 
 The redistributable installer for Microsoft ODBC Driver 18 for SQL Server installs the client components required to run an application that uses the driver. It can also install the header files needed to develop an application that uses the ODBC application programming interface (API).
 
-Version 18.7.1.1 is the latest general availability (GA) version. If you have a previous version of Microsoft ODBC Driver 18 for SQL Server installed, installing 18.7.1.1 upgrades it to 18.7.1.1. You can install the Microsoft ODBC Driver 18 for SQL Server side by side with Microsoft ODBC Driver 17 for SQL Server.
+Version 18.7.1.1 is the latest general availability (GA) version of the 18.x driver for Windows. Version 18.7.2.1 adds support for OpenSSL 4 and is available for Linux and macOS only. For more information, see [OpenSSL](linux-mac/programming-guidelines.md#bkmk-openssl). If you have a previous version of Microsoft ODBC Driver 18 for SQL Server installed, installing 18.7.1.1 upgrades it to 18.7.1.1. You can install the Microsoft ODBC Driver 18 for SQL Server side by side with Microsoft ODBC Driver 17 for SQL Server.
 
 :::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft ODBC Driver 18 for SQL Server (x64)](https://go.microsoft.com/fwlink/?linkid=2378279)**  
 :::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft ODBC Driver 18 for SQL Server (x86)](https://go.microsoft.com/fwlink/?linkid=2378646)**  

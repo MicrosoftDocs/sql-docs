@@ -276,27 +276,78 @@ For error code explanations, configuration settings, or maintenance tasks, see:
 
 ## Step 4: Add registry key to support EKM provider
 
-> [!WARNING]  
+> [!WARNING]
 > Only a [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)] administrator who knows exactly what they're doing should modify the registry. Incorrect changes can cause serious problems. Back up the registry before making any changes so you can restore it if a problem occurs.
 
 1. Run **regedit** to open the Registry Editor.
+
 1. Create a `SQL Server Cryptographic Provider` registry key at `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\SQL Server Cryptographic Provider`.
+
 1. Right-click the `SQL Server Cryptographic Provider` registry key, and then select **Permissions**.
+
 1. Grant **Full Control** on the `SQL Server Cryptographic Provider` key to the user account running the SQL Server service.
 
    :::image type="content" source="media/setup-steps-for-extensible-key-management-using-the-azure-key-vault/ekm-part-4-registry-permissions.png" alt-text="Screenshot of the EKM registry key in Registry Editor.":::
 
 1. Select **Apply** and then **OK**.
+
 1. Close Registry Editor and restart the SQL Server service.
 
-   > [!NOTE]  
-   > If you use TDE with EKM or Azure Key Vault on a failover cluster instance, also add `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\SQL Server Cryptographic Provider` to the Cluster Registry Checkpoint routine so the registry syncs across nodes, which facilitates database recovery after failover and key rotation.
-   >
-   > Run the following PowerShell command to add the registry key to the checkpoint routine:
-   >
-   > ```powershell
-   > Add-ClusterCheckpoint -RegistryCheckpoint "SOFTWARE\Microsoft\SQL Server Cryptographic Provider" -Resourcename "SQL Server"
-   > ```
+### Configure registry checkpoints for a failover cluster instance
+
+If you use TDE with Azure Key Vault on a failover cluster instance (FCI), add the Azure Key Vault registry key to the cluster registry checkpoint so that it syncs across nodes.
+
+Select the tab that matches your environment.
+
+#### [Single FCI](#tab/single-fci)
+
+Use this configuration when only one [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)] FCI that uses Azure Key Vault runs on the Windows Server Failover Cluster.
+
+1. On one cluster node, open PowerShell as an administrator.
+
+1. Add the `SQL Server Cryptographic Provider` registry key to the checkpoint for the [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)] cluster resource:
+
+   ```powershell
+   Add-ClusterCheckpoint -RegistryCheckpoint "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\SQL Server Cryptographic Provider" -ResourceName "SQL Server" 
+   ```
+
+1. Verify the checkpoint:
+
+   ```powershell
+   Get-ClusterCheckpoint -ResourceName "SQL Server" -RegistryCheckpoint
+   ```
+
+#### [Multiple FCIs](#tab/multiple-fci)
+
+Use this configuration when two or more [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)] FCIs that use Azure Key Vault run on the same Windows Server Failover Cluster.
+
+> [!IMPORTANT]
+> Use a separate Azure Key Vault for each FCI. Don't add the parent `SQL Server Cryptographic Provider` key to a checkpoint. Instead, add a checkpoint for each instance's key vault subkey to that instance's cluster resource only. If you associate a key vault subkey with the wrong cluster resource, the instance might lose access to its keys after a failover.
+
+1. Identify the cluster resource name for each FCI:
+
+   ```powershell
+   Get-ClusterResource | Where-Object ResourceType -eq "SQL Server"
+   ```
+
+1. Identify the key vault that each instance uses. Each key vault has its own subkey at the following location:
+
+   `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\SQL Server Cryptographic Provider\Azure Key Vault\<key-vault-FQDN>`
+
+1. For each FCI, add a checkpoint for that instance's key vault subkey to the instance's cluster resource. For example, if `INST1` uses `contoso-kv1.vault.azure.net` and `INST2` uses `contoso-kv2.vault.azure.net`:
+
+   ```powershell
+   Add-ClusterCheckpoint -RegistryCheckpoint "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\SQL Server Cryptographic Provider\Azure Key Vault\contoso-kv1.vault.azure.net" -ResourceName "SQL Server (INST1)"
+   Add-ClusterCheckpoint -RegistryCheckpoint "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\SQL Server Cryptographic Provider\Azure Key Vault\contoso-kv2.vault.azure.net" -ResourceName "SQL Server (INST2)"
+   ```
+
+1. Verify that each resource has only its own key vault subkey listed in the cluster registry checkpoint:
+
+   ```powershell
+   Get-ClusterCheckpoint
+   ```
+
+---
 
 ## Step 5: Configure SQL Server
 

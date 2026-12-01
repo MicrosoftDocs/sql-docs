@@ -4,7 +4,7 @@ description: "Learn how to open a connection to SQL Server, Azure SQL Database, 
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sumitsar, jathakkar
-ms.date: 10/20/2026
+ms.date: 12/01/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -167,8 +167,8 @@ These command-line programs let failures stop execution. In a web application, c
 
 | Mode | Use for | See |
 |-|-|-|
-| SQL Server authentication | On-premises SQL Server, containers, and Azure SQL when Microsoft Entra ID isn't available | [Connect using SQL Server authentication](how-to-connect-using-sql-server-authentication.md) |
-| Integrated authentication (no username or password in the connection settings) | Windows identities, or Linux/macOS clients configured for Kerberos | [Connect using Windows authentication](how-to-connect-using-windows-authentication.md) |
+| SQL Server authentication | On-premises SQL Server, containers, and Azure SQL when Microsoft Entra ID isn't available | [Connect using SQL Server authentication](sql-windows-authentication.md) |
+| Integrated authentication (no username or password in the connection settings) | Windows identities, or Linux/macOS clients configured for Kerberos | [Connect using Windows authentication](sql-windows-authentication.md#windows-authentication) |
 | Microsoft Entra ID (`Authentication` or `AccessToken` keyword) | Azure SQL and Fabric SQL targets configured for Microsoft Entra ID | [Connect using Microsoft Entra authentication](azure-active-directory.md) |
 
 For SQL authentication, SQLSRV takes `UID` and `PWD` in its connection options array. PDO_SQLSRV takes the username and password as the second and third arguments to `new PDO()`, not as DSN keywords. For an access token, SQLSRV takes `AccessToken` in the options array, while PDO_SQLSRV takes it in the DSN.

@@ -4,7 +4,7 @@ description: "Learn the details of connection pooling when using the Microsoft D
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sumitsar, jathakkar
-ms.date: 07/23/2026
+ms.date: 12/01/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -124,5 +124,4 @@ function getColumn($conn)
 
 ## Related content
 
-- [How to: Connect Using Windows Authentication](how-to-connect-using-windows-authentication.md)
-- [How to: Connect Using SQL Server Authentication](how-to-connect-using-sql-server-authentication.md)
+- [SQL Server and Windows authentication](sql-windows-authentication.md)

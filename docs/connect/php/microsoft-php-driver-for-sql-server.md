@@ -4,7 +4,7 @@ description: The Microsoft Drivers for PHP for SQL Server are PHP extensions for
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sumitsar, jathakkar
-ms.date: 11/20/2026
+ms.date: 12/01/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: overview
@@ -220,8 +220,7 @@ For the catalog of Azure SQL transient errors, see [Troubleshoot transient conne
 | Article | Description |
 | --- | --- |
 | [Connect using Microsoft Entra authentication](azure-active-directory.md) | Managed identity, service principal, access token, and password flows. |
-| [Connect using SQL Server authentication](how-to-connect-using-sql-server-authentication.md) | Use a SQL login with a username and password. |
-| [Connect using Windows authentication](how-to-connect-using-windows-authentication.md) | Use integrated authentication on Windows or Kerberos on Linux and macOS. |
+| [SQL Server and Windows authentication](sql-windows-authentication.md) | Use a SQL login, Windows integrated authentication, or Kerberos on Linux and macOS. |
 
 ## Secure
 

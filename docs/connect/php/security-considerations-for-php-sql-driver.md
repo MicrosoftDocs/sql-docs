@@ -4,7 +4,7 @@ description: "Security Considerations for the Microsoft Drivers for PHP for SQL 
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sumitsar, jathakkar
-ms.date: "03/26/2018"
+ms.date: 12/01/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: best-practice
@@ -23,7 +23,7 @@ Windows Authentication should be used to connect to SQL Server whenever possible
   
 -   **Users are subject to centralized account management.** Security policies such as password expiration periods, minimum password lengths, and account lockout after multiple invalid logon requests are enforced.  
   
-For information about how to connect to a server with Windows Authentication, see [How to: Connect using Windows Authentication](../../connect/php/how-to-connect-using-windows-authentication.md).  
+For information about how to connect to a server with Windows Authentication, see [Connect using Windows authentication](sql-windows-authentication.md#windows-authentication).
   
 When you connect using Windows Authentication, it is recommended that you configure your environment so that SQL Server can use the Kerberos authentication protocol. For more information, see [How to make sure that you are using Kerberos authentication when you create a remote connection to an instance of SQL Server 2005](https://support.microsoft.com/en-ca/help/909801/how-to-make-sure-that-you-are-using-kerberos-authentication-when-you-c) or [Kerberos Authentication and SQL Server](/previous-versions/sql/sql-server-2008-r2/cc280744(v=sql.105)).  
   

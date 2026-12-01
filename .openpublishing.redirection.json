@@ -1,6 +1,21 @@
 {
   "redirections": [
     {
+      "source_path": "docs/connect/php/how-to-connect-using-sql-server-authentication.md",
+      "redirect_url": "/sql/connect/php/sql-windows-authentication",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "docs/connect/php/how-to-connect-using-windows-authentication.md",
+      "redirect_url": "/sql/connect/php/sql-windows-authentication",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/php/sql-and-windows-authentication.md",
+      "redirect_url": "/sql/connect/php/sql-windows-authentication",
+      "redirect_document_id": false
+    },
+    {
       "source_path": "docs/t-sql/functions/regular-expressions-functions-transact-sql.md",
       "redirect_url": "/sql/relational-databases/regular-expressions/overview",
       "redirect_document_id": false

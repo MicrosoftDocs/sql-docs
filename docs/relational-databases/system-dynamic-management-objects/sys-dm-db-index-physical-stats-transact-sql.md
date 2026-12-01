@@ -4,10 +4,11 @@ description: Returns size and fragmentation information for the data and indexes
 author: dimitri-furman
 ms.author: dfurman
 ms.reviewer: dfurman
-ms.date: 03/19/2026
+ms.date: 12/01/2026
 ms.service: sql
 ms.subservice: system-objects
 ms.topic: "reference"
+ai-usage: ai-assisted
 ms.custom:
   - ignite-2025
 f1_keywords:
@@ -26,7 +27,7 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
 
 [!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-fabricsqldb.md)]
 
-Returns size and fragmentation information for the data and indexes of the specified table or view in the [!INCLUDE [ssdenoversion-md](../../includes/ssdenoversion-md.md)]. For an index, one row is returned for each level of the B-tree in each partition. For a heap, one row is returned for the `IN_ROW_DATA` allocation unit of each partition. For large object (LOB) data, one row is returned for the `LOB_DATA` allocation unit of each partition. If row-overflow data exists in the table, one row is returned for the `ROW_OVERFLOW_DATA` allocation unit in each partition.
+Returns size and fragmentation information for the data and indexes of the specified table or view in the [!INCLUDE [ssdenoversion-md](../../includes/ssdenoversion-md.md)]. For an index, one row is returned for each reported level of the B-tree in each partition. For more information, see [Scanning modes](#scanning-modes). For a heap, one row is returned for the `IN_ROW_DATA` allocation unit of each partition. For large object (LOB) data, one row is returned for the `LOB_DATA` allocation unit of each partition. If row-overflow data exists in the table, one row is returned for the `ROW_OVERFLOW_DATA` allocation unit in each partition.
 
 [!INCLUDE [sql-b-tree](../../includes/sql-b-tree.md)]
 
@@ -108,7 +109,7 @@ The name of the mode. *mode* specifies the scan level that is used to obtain sta
 | `max_record_size_in_bytes` | **int** | Maximum record size in bytes.<br /><br />For an index, the maximum record size applies to the current level of the B-tree in the `IN_ROW_DATA` allocation unit.<br /><br />For a heap, the maximum record size in the `IN_ROW_DATA` allocation unit.<br /><br />For `LOB_DATA` or `ROW_OVERFLOW_DATA` allocation units, the maximum record size in the complete allocation unit. `NULL` when *mode* is `LIMITED`. |
 | `avg_record_size_in_bytes` | **float** | Average record size in bytes.<br /><br />For an index, the average record size applies to the current level of the B-tree in the `IN_ROW_DATA` allocation unit.<br /><br />For a heap, the average record size in the `IN_ROW_DATA` allocation unit.<br /><br />For `LOB_DATA` or `ROW_OVERFLOW_DATA` allocation units, the average record size in the complete allocation unit. `NULL` when *mode* is `LIMITED`. |
 | `forwarded_record_count` | **bigint** | Number of records in a heap that have forward pointers to another data location. (This state occurs during an update, when there isn't enough room to store the new row in the original location.)<br /><br />`NULL` for any allocation unit other than the `IN_ROW_DATA` allocation units for a heap. `NULL` for heaps when *mode* is `LIMITED`. |
-| `compressed_page_count` | **bigint** | The number of compressed pages.<br /><br />For heaps, newly allocated pages aren't `PAGE` compressed. A heap is `PAGE` compressed under two special conditions: when data is bulk imported or when a heap is rebuilt. Typical DML operations that cause page allocations aren't `PAGE` compressed. Rebuild a heap when the `compressed_page_count` value grows larger than the threshold you want.<br /><br />For tables that have a clustered index, the `compressed_page_count` value indicates the effectiveness of `PAGE` compression. |
+| `compressed_page_count` | **bigint** | The number of compressed pages in the `IN_ROW_DATA` allocation unit. `NULL` when *mode* is `LIMITED`, or for `LOB_DATA` and `ROW_OVERFLOW_DATA` allocation units in any mode.<br /><br />For heaps, newly allocated pages aren't `PAGE` compressed. A heap is `PAGE` compressed under two special conditions: when data is bulk imported or when a heap is rebuilt. Typical DML operations that cause page allocations aren't `PAGE` compressed. Rebuild a heap when the `compressed_page_count` value grows larger than the threshold you want.<br /><br />For tables that have a clustered index, the `compressed_page_count` value indicates the effectiveness of `PAGE` compression. |
 | `hobt_id` | **bigint** | Heap or B-tree ID of the index or partition.<br /><br />For columnstore indexes, this is the ID for a rowset that tracks internal columnstore data for a partition. The rowsets are stored as data heaps or B-trees. They have the same index ID as the parent columnstore index. For more information, see [sys.internal_partitions](../system-catalog-views/sys-internal-partitions-transact-sql.md). |
 | `columnstore_delete_buffer_state` | **tinyint** | `0` = `NOT_APPLICABLE`<br />`1` = `OPEN`<br />`2` = `DRAINING`<br />`3` = `FLUSHING`<br />`4` = `RETIRING`<br />`5` = `READY`<br /><br />**Applies to:** [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)] and later versions, Azure SQL Database, and Azure SQL Managed Instance |
 | `columnstore_delete_buffer_state_desc` | **nvarchar(60)** | `NOT VALID` - the parent index isn't a columnstore index.<br /><br />`OPEN` - deleters and scanners use this.<br /><br />`DRAINING` - deleters are draining out but scanners still use it.<br /><br />`FLUSHING` - buffer is closed and rows in the buffer are being written to the delete bitmap.<br /><br />`RETIRING` - rows in the closed delete buffer were written to the delete bitmap, but the buffer hasn't been truncated because scanners are still using it. New scanners don't need to use the retiring buffer because the open buffer is enough.<br /><br />`READY` - This delete buffer is ready for use.<br /><br />**Applies to:** [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)] and later versions, Azure SQL Database, and Azure SQL Managed Instance |
@@ -127,15 +128,23 @@ The `sys.dm_db_index_physical_stats` dynamic management function replaces the `D
 
 ## Scanning modes
 
-The mode in which the function is executed determines the level of scanning performed to obtain the statistical data that is used by the function. *mode* is specified as `LIMITED`, `SAMPLED`, or `DETAILED`. The function traverses the page chains for the allocation units that make up the specified partitions of the table or index. `sys.dm_db_index_physical_stats` requires only an Intent-Shared (IS) table lock, regardless of the mode that it runs in.
+The *mode* argument determines how the function scans each allocation unit in the specified partitions and which statistics it returns. Specify `LIMITED`, `SAMPLED`, or `DETAILED`. `sys.dm_db_index_physical_stats` acquires an intent shared (`IS`) table lock in every mode.
 
-The `LIMITED` mode is the fastest mode and scans the smallest number of pages. For an index, only the parent-level pages of the B-tree (that is, the pages above the leaf level) are scanned. For a heap, the associated PFS and IAM pages are examined and the data pages of a heap are scanned in `LIMITED` mode.
+For a B-tree's `IN_ROW_DATA` allocation unit, all three modes first traverse the complete index level immediately above the leaf level to determine leaf page counts and logical fragmentation.
 
-With `LIMITED` mode, `compressed_page_count` is `NULL` because the [!INCLUDE [ssDE](../../includes/ssde-md.md)] only scans nonleaf pages of the B-tree and the IAM and PFS pages of the heap. Use `SAMPLED` mode to get an estimated value for `compressed_page_count`, and use `DETAILED` mode to get the actual value for `compressed_page_count`. The `SAMPLED` mode returns statistics based on a 1 percent sample of all the pages in the index or heap. Results in `SAMPLED` mode should be regarded as approximate. If the index or heap has fewer than 10,000 pages, `DETAILED` mode is used instead of `SAMPLED`.
+The `LIMITED` mode scans the fewest pages and is generally the fastest. For heaps and for `LOB_DATA` and `ROW_OVERFLOW_DATA` allocation units, it examines index allocation map (IAM) and page free space (PFS) allocation information rather than scanning data page contents.
 
-The `DETAILED` mode scans all pages and returns all statistics.
+The `SAMPLED` mode selects a sampling rate separately for each partition and allocation unit. For a B-tree's `IN_ROW_DATA` allocation unit, the decision uses the leaf page count. For heaps and for `LOB_DATA` and `ROW_OVERFLOW_DATA` allocation units, it uses the allocation unit's used page count. If that count is fewer than 10,000 pages, all pages are scanned. Otherwise, approximately 1% of pages are scanned, selected at regular intervals.
 
-The modes are progressively slower from `LIMITED` to `DETAILED`, because more work is performed in each mode. To quickly gauge the size or fragmentation level of a table or index, use the `LIMITED` mode. It's the fastest and doesn't return a row for each nonleaf level in the `IN_ROW_DATA` allocation unit of the index.
+The pages read in `SAMPLED` mode provide statistics such as average page fullness, record counts and sizes, ghost record counts, and compressed page counts. These statistics aren't returned by `LIMITED`. `SAMPLED` doesn't return rows for nonleaf index levels, even when it scans all pages.
+
+For heaps and for `LOB_DATA` and `ROW_OVERFLOW_DATA` allocation units, `page_count` is estimated from the sample when only a subset of pages is scanned. B-tree leaf page counts and logical fragmentation come from the complete traversal described earlier, not from the page sample.
+
+The `DETAILED` mode is generally the slowest because it scans all pages and returns statistics for every index level. Columns that don't apply to an allocation unit remain `NULL` even in `DETAILED` mode; for example, `compressed_page_count` for `LOB_DATA` and `ROW_OVERFLOW_DATA` allocation units where page compression isn't available.
+
+For `IN_ROW_DATA`, `SAMPLED` provides an estimated `compressed_page_count` when a subset of pages is scanned, and an actual count when all pages are scanned. `DETAILED` provides the actual count.
+
+Use `LIMITED` for a quick assessment of size or fragmentation. Use `SAMPLED` for approximate page content statistics, or `DETAILED` when you need to scan all pages or obtain statistics for intermediate index levels.
 
 ## Use system functions to specify parameter values
 

@@ -303,12 +303,12 @@ Select the tab that matches your environment.
 
 Use this configuration when only one [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)] FCI that uses Azure Key Vault runs on the Windows Server Failover Cluster.
 
-1. On one cluster node, open PowerShell as an administrator.
+1. On the cluster node that is the current owner of the FCI, open PowerShell as an administrator.
 
 1. Add the `SQL Server Cryptographic Provider` registry key to the checkpoint for the [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)] cluster resource:
 
    ```powershell
-   Add-ClusterCheckpoint -RegistryCheckpoint "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\SQL Server Cryptographic Provider" -ResourceName "SQL Server" 
+   Add-ClusterCheckpoint -RegistryCheckpoint "SOFTWARE\Microsoft\SQL Server Cryptographic Provider" -ResourceName "SQL Server" 
    ```
 
 1. Verify the checkpoint:
@@ -334,7 +334,7 @@ Use this configuration when two or more [!INCLUDE [ssNoVersion](../../../include
 
    `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\SQL Server Cryptographic Provider\Azure Key Vault\<key-vault-FQDN>`
 
-1. For each FCI, add a checkpoint for that instance's key vault subkey to the instance's cluster resource. For example, if `INST1` uses `contoso-kv1.vault.azure.net` and `INST2` uses `contoso-kv2.vault.azure.net`:
+1. For each FCI, add a checkpoint for that instance's key vault subkey to the instance's cluster resource on the node that is the current owner of the FCI. For example, if `INST1` uses `contoso-kv1.vault.azure.net` and `INST2` uses `contoso-kv2.vault.azure.net`:
 
    ```powershell
    Add-ClusterCheckpoint -RegistryCheckpoint "SOFTWARE\Microsoft\SQL Server Cryptographic Provider\Azure Key Vault\contoso-kv1.vault.azure.net" -ResourceName "SQL Server (INST1)"

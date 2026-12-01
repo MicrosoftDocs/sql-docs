@@ -3,7 +3,8 @@ title: "EXECUTE (Transact-SQL)"
 description: Execute a command string or character string within a Transact-SQL batch, or other modules.
 author: uc-msft
 ms.author: umajay
-ms.date: 08/28/2025
+ms.date: 12/01/2026
+ai-usage: ai-assisted
 ms.service: sql
 ms.subservice: t-sql
 ms.topic: reference
@@ -266,11 +267,15 @@ Syntax for Azure Synapse Analytics.
 Syntax for Microsoft Fabric Data Warehouse.
 
 ```syntaxsql
--- Execute a stored procedure
+-- Execute a stored procedure or scalar-valued function
 [ { EXEC | EXECUTE } ]
-    procedure_name
-        [ { value | @variable [ OUT | OUTPUT ] } ] [ ,...n ]
-        [ WITH <execute_option> [ ,...n ] ]  }
+{
+    [ @return_status = ]
+    { module_name | @module_name_var }
+    [ [ @parameter = ] { value | @variable [ OUT | OUTPUT ] | DEFAULT } ]
+    [ ,...n ]
+    [ WITH <execute_option> [ ,...n ] ]
+}
 [ ; ]
 
 -- Execute a SQL string
@@ -284,6 +289,19 @@ Syntax for Microsoft Fabric Data Warehouse.
     | { RESULT SETS UNDEFINED }
     | { RESULT SETS NONE }
     | { RESULT SETS ( <result_sets_definition> [,...n ] ) }
+}
+
+<result_sets_definition> ::=
+{
+    (
+        { column_name
+          data_type
+          [ COLLATE collation_name ]
+          [ NULL | NOT NULL ] }
+        [ ,...n ]
+    )
+    | AS OBJECT [ schema_name . ]
+        { table_name | view_name | table_valued_function_name }
 }
 ```
 
@@ -325,6 +343,9 @@ By default, parameters are nullable.
 #### *value*
 
 The value of the parameter to pass to the module or pass-through command. If parameter names aren't specified, parameter values must be supplied in the order defined in the module.
+
+When calling a module, parameter values can't be expressions, such as function calls.
+To pass an expression's result, first assign it to a local variable.
 
 When executing pass-through commands against linked servers, the order of the parameter values depends on the OLE DB provider of the linked server. Most OLE DB providers bind values to parameters from left to right.
 

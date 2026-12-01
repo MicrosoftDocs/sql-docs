@@ -44,10 +44,8 @@
   items:
   - name: Connect using Microsoft Entra authentication
     href: azure-active-directory.md
-  - name: Connect using SQL Server authentication
-    href: how-to-connect-using-sql-server-authentication.md
-  - name: Connect using Windows authentication
-    href: how-to-connect-using-windows-authentication.md
+  - name: SQL Server and Windows authentication
+    href: sql-windows-authentication.md
 - name: Secure
   items:
   - name: Security considerations

@@ -4,7 +4,7 @@ description: Compare feature support in Microsoft SQL drivers for .NET, ODBC, OL
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, singhsaura, mcimfl, sunilbs, cmalhotra, sumitsar, vbeiranvand
-ms.date: 09/24/2026
+ms.date: 12/01/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -106,7 +106,7 @@ Driver version qualifiers appear only when a capability isn't available in every
 | [Microsoft Entra service principal authentication](/entra/identity-platform/app-objects-and-service-principals) | [Yes](php/azure-active-directory.md) | [Yes](https://tediousjs.github.io/tedious/api-connection.html#function_newConnection) | [Yes](python/mssql-python/entra-authentication.md#service-principal-authentication) | [Yes](golang/entra-authentication.md) |
 | [Microsoft Entra service principal certificate authentication](/entra/identity-platform/app-objects-and-service-principals) | No | No | No | [Yes](golang/entra-authentication.md) |
 | [Microsoft Entra default Azure authentication](/azure/developer/intro/passwordless-overview#introducing-defaultazurecredential) | No | [Yes](https://tediousjs.github.io/tedious/api-connection.html#function_newConnection) | [Yes](python/mssql-python/entra-authentication.md#defaultazurecredential) | [Yes](golang/entra-authentication.md) |
-| Integrated authentication | [Yes](php/how-to-connect-using-windows-authentication.md); see [Linux and macOS](odbc/linux-mac/using-integrated-authentication.md) | [Partial](https://tediousjs.github.io/tedious/api-connection.html#function_newConnection) | [Yes](python/mssql-python/connection-strings.md#authentication) | [Yes](golang/authentication.md) |
+| Integrated authentication | [Yes](php/sql-windows-authentication.md#windows-authentication); see [Linux and macOS](odbc/linux-mac/using-integrated-authentication.md) | [Partial](https://tediousjs.github.io/tedious/api-connection.html#function_newConnection) | [Yes](python/mssql-python/connection-strings.md#authentication) | [Yes](golang/authentication.md) |
 | [Bulk Copy](../relational-databases/import-export/bulk-import-and-export-of-data-sql-server.md) | No | [Yes](https://tediousjs.github.io/tedious/bulk-load.html) | [Yes](python/mssql-python/bulk-copy.md) | [Yes](golang/bulk-operations.md) |
 | [Data Discovery and Classification metadata](../relational-databases/security/sql-data-discovery-and-classification.md) | [Yes](php/release-notes-php-sql-driver.md#whats-new-in-58) | No | No | No |
 | Multiple Active Result Sets (MARS) | [Yes](php/how-to-disable-multiple-active-resultsets-mars.md) | No | No | No |

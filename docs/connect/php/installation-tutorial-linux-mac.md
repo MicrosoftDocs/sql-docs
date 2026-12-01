@@ -4,7 +4,7 @@ description: Install the Microsoft Drivers for PHP for SQL Server and their ODBC
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sumitsar, jathakkar
-ms.date: 11/20/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -471,10 +471,10 @@ Use Homebrew packages for PHP, unixODBC, and Apache.
 
 ### Step 1. Install PHP (macOS)
 
-Install Homebrew, then install PHP, `unixODBC`, and OpenSSL 3:
+Install Homebrew, then install PHP and `unixODBC`:
 
 ```bash
-brew install php unixodbc openssl@3
+brew install php unixodbc
 ```
 
 ### Step 2. Install prerequisites (macOS)
@@ -531,9 +531,10 @@ Edit `$(brew --prefix)/etc/httpd/httpd.conf` and add `index.php` to the `Directo
 brew services restart httpd
 ```
 
-If a connection reports `OpenSSL library could not be loaded` and Homebrew's default OpenSSL is version 4, make the installed OpenSSL 3 libraries available when you launch PHP. After creating `testsql.php` as described in [Testing your installation](#testing-your-installation), run it with:
+If a connection reports `OpenSSL library could not be loaded` and Homebrew's default OpenSSL is version 4, upgrade to ODBC Driver 18.7.2 or later, which supports OpenSSL 4. If you need an earlier driver version, install OpenSSL 3 and make its libraries available when you launch PHP. After creating `testsql.php` as described in [Testing your installation](#testing-your-installation), run it with:
 
 ```bash
+brew install openssl@3
 DYLD_LIBRARY_PATH="$(brew --prefix openssl@3)/lib" php testsql.php
 ```
 

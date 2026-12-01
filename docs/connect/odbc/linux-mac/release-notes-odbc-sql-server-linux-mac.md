@@ -4,7 +4,7 @@ description: Learn what's new and changed in released versions of the Microsoft 
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sunilbs, mcimfl, vanto
-ms.date: 11/25/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: release-notes
@@ -21,12 +21,14 @@ This article lists and describes what's new in the versioned releases of the [!I
 
 | Feature | Description |
 | --- | --- |
+| Added compatibility with OpenSSL 4 | For more information, see [OpenSSL](programming-guidelines.md#bkmk-openssl). |
 | Bug fixes | [List of bugs fixed](../bug-fixes.md). |
 
 ## 17.12.1, November 2026
 
 | Feature | Description |
 | --- | --- |
+| Added compatibility with OpenSSL 4 | For more information, see [OpenSSL](programming-guidelines.md#bkmk-openssl). |
 | New distributions supported. | Ubuntu 26.04 |
 | Bug fixes | [List of bugs fixed](../bug-fixes.md). |
 

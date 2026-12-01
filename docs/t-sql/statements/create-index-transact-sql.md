@@ -4,7 +4,8 @@ description: The CREATE INDEX statement creates a relational index on a table or
 author: uc-msft
 ms.author: umajay
 ms.reviewer: wiassaf, dfurman
-ms.date: 02/05/2026
+ms.date: 11/30/2026
+ai-usage: ai-assisted
 ms.service: sql
 ms.subservice: t-sql
 ms.topic: reference
@@ -66,7 +67,7 @@ Creates a relational index on a table or view. Also called a rowstore index beca
 
 [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] currently doesn't support unique constraints. Any examples referencing unique constraints are only applicable to [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)], [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], and [!INCLUDE [ssazuremi-md.md](../../includes/ssazuremi-md.md)].
 
-For information on index design guidelines, refer to the [SQL Server index design guide](../../relational-databases/sql-server-index-design-guide.md).
+For more information, see the [SQL Server index design guide](../../relational-databases/sql-server-index-design-guide.md).
 
 **Examples:**
 
@@ -82,7 +83,7 @@ For information on index design guidelines, refer to the [SQL Server index desig
     CREATE CLUSTERED INDEX index1 ON database1.schema1.table1 (column1);
     ```
 
-1. Create a nonclustered index with a unique constraint and specify the sort order
+1. Create a unique nonclustered index and specify the sort order
 
     ```sql
     CREATE UNIQUE INDEX index1 ON schema1.table1 (column1 DESC, column2 ASC, column3 DESC);
@@ -92,7 +93,7 @@ For information on index design guidelines, refer to the [SQL Server index desig
 
 Starting with [!INCLUDE[sssql16-md](../../includes/sssql16-md.md)], in [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], and in [!INCLUDE [ssazuremi-md.md](../../includes/ssazuremi-md.md)], you can use a nonclustered index on a columnstore index to improve data warehousing query performance. For more information, see [Columnstore indexes - data warehouse](../../relational-databases/indexes/columnstore-indexes-data-warehouse.md).
 
-For additional types of indexes, see:
+For more information, see:
 
 - [CREATE XML INDEX](../../t-sql/statements/create-xml-index-transact-sql.md)
 - [CREATE SPATIAL INDEX](../../t-sql/statements/create-spatial-index-transact-sql.md)
@@ -102,7 +103,7 @@ For additional types of indexes, see:
 
 ## Syntax
 
-### Syntax for SQL Server, Azure SQL Database, SQL database in Fabric, Azure SQL Managed Instance
+### Syntax for [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)], [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)]
 
 ```syntaxsql
 CREATE [ UNIQUE ] [ CLUSTERED | NONCLUSTERED ] INDEX index_name
@@ -202,7 +203,7 @@ CREATE [ UNIQUE ] [ CLUSTERED | NONCLUSTERED ] INDEX index_name
 }
 ```
 
-### Syntax for Azure Synapse Analytics
+### Syntax for [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
 ```syntaxsql
 
@@ -270,7 +271,7 @@ Up to 32 columns can be combined into a single composite index key. All the colu
 
 Columns that are of the large object (LOB) data types **ntext**, **text**, **varchar(max)**, **nvarchar(max)**, **varbinary(max)**, **xml**, or **image** can't be specified as key columns for an index. Also, an indexed view definition can't include **ntext**, **text**, or **image** columns, even if they are not referenced in the `CREATE INDEX` statement.
 
-You can create indexes on CLR user-defined type columns if the type supports binary ordering. You can also create indexes on computed columns that are defined as method invocations off a user-defined type column, as long as the methods are marked deterministic and don't perform data access operations. For more information about indexing CLR user-defined type columns, see [CLR user-defined types](../../relational-databases/clr-integration-database-objects-user-defined-types/clr-user-defined-types.md).
+You can create indexes on CLR user-defined type columns if the type supports binary ordering. You can also create indexes on computed columns that are defined as method invocations off a user-defined type column, as long as the methods are marked deterministic and don't perform data access operations. For more information, see [CLR user-defined types](../../relational-databases/clr-integration-database-objects-user-defined-types/clr-user-defined-types.md).
 
 #### [ ASC | DESC ]
 
@@ -286,7 +287,7 @@ All data types are allowed except **text**, **ntext**, and **image**. Starting w
 
 Computed columns that are deterministic and either precise or imprecise can be included columns. Computed columns derived from **image**, **ntext**, **text**, **varchar(max)**, **nvarchar(max)**, **varbinary(max)**, and **xml** data types can be included as long as the computed column data type is allowable as an included column. For more information, see [Indexes on computed columns](../../relational-databases/indexes/indexes-on-computed-columns.md).
 
-For information on creating an XML index, see [CREATE XML INDEX](../../t-sql/statements/create-xml-index-transact-sql.md).
+For more information, see [CREATE XML INDEX](../../t-sql/statements/create-xml-index-transact-sql.md).
 
 #### WHERE <filter_predicate>
 
@@ -318,7 +319,7 @@ If *partition_scheme_name* or *filegroup* isn't specified and the table is parti
 > [!NOTE]  
 > You cannot specify a partitioning scheme on an XML index. If the base table is partitioned, the XML index uses the same partition scheme as the table.
 
-For more information about partitioning indexes, [Partitioned tables and indexes](../../relational-databases/partitions/partitioned-tables-and-indexes.md).
+For more information, see [Partitioned tables and indexes](../../relational-databases/partitions/partitioned-tables-and-indexes.md).
 
 #### ON *filegroup_name*
 
@@ -363,7 +364,7 @@ The name of the schema to which the table or view belongs.
 
 The name of the table or view to be indexed.
 
-To create an index on a view, the view must be defined with `SCHEMABINDING`. A unique clustered index must be created on a view before any nonclustered index is created. For more information about indexed views, see [Remarks](#remarks).
+To create an index on a view, the view must be defined with `SCHEMABINDING`. A unique clustered index must be created on a view before any nonclustered index is created. For more information, see [Remarks](#remarks).
 
 Starting with [!INCLUDE[sssql16-md](../../includes/sssql16-md.md)], the object can be a table stored with a clustered columnstore index.
 
@@ -379,13 +380,13 @@ Specifies index padding. The default is `OFF`.
 
 - ON
 
-  The percentage of free space that is specified by fill factor is applied to the intermediate-level pages of the index. If `FILLFACTOR` isn't specified at the same time `PAD_INDEX` is set to `ON`, the fill factor value in [sys.indexes](../../relational-databases/system-catalog-views/sys-indexes-transact-sql.md) is used.
+  The percentage of free space that is specified by fill factor is applied to the intermediate-level pages of the index. If `FILLFACTOR` isn't specified, the [fill factor server configuration option](../../database-engine/configure-windows/configure-the-fill-factor-server-configuration-option.md) is used.
 
 - OFF
 
-  The intermediate-level pages are filled to near capacity, leaving sufficient space for at least one row of the maximum size the index can have, considering the set of keys on the intermediate pages. This also occurs if `PAD_INDEX` is set to `ON` but fill factor isn't specified.
+  The intermediate-level pages are filled to near capacity, leaving sufficient space for at least one row of the maximum size the index can have, considering the set of keys on the intermediate pages.
 
-The `PAD_INDEX` option is useful only when `FILLFACTOR` is specified, because `PAD_INDEX` uses the percentage specified by `FILLFACTOR`. If the percentage specified for `FILLFACTOR` isn't large enough to allow for one row, the [!INCLUDE[ssDE](../../includes/ssde-md.md)] internally overrides the percentage to allow for the minimum. The number of rows on an intermediate index page is never less than two, regardless of how low the value of `FILLFACTOR`.
+`PAD_INDEX` uses the effective fill factor, whether specified in the statement or obtained from the server configuration. The [!INCLUDE[ssDE](../../includes/ssde-md.md)] adjusts the intermediate-page fill level to leave room for at least one additional maximum-size index row and to allow at least two rows per intermediate page.
 
 In backward compatible syntax, `WITH PAD_INDEX` is equivalent to `WITH PAD_INDEX = ON`.
 
@@ -404,7 +405,7 @@ For more information, see [Specify fill factor for an index](../../relational-da
 
 #### SORT_IN_TEMPDB = { ON | OFF }
 
-Specifies whether to store temporary sort results in `tempdb`. The default is `OFF` except for Azure SQL Database Hyperscale. For all index build operations in Hyperscale, `SORT_IN_TEMPDB` is always `ON` unless a resumable index build is used. For resumable index builds, `SORT_IN_TEMPDB` is always `OFF`.
+Specifies whether to store temporary sort results in `tempdb`. The default is `OFF` except for [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] Hyperscale. For all index build operations in Hyperscale, `SORT_IN_TEMPDB` is always `ON` unless a resumable index build is used. For resumable index builds, `SORT_IN_TEMPDB` is always `OFF`.
 
 - ON
 
@@ -446,9 +447,9 @@ Specifies whether statistics are recomputed. The default is `OFF`.
 
 - OFF
 
-  Automatic statistics updating are enabled.
+  Automatic statistics updates are enabled.
 
-To restore automatic statistics updating, set the `STATISTICS_NORECOMPUTE` to OFF, or execute `UPDATE STATISTICS` without the `NORECOMPUTE` clause.
+To restore automatic statistics updating, set `STATISTICS_NORECOMPUTE` to `OFF`, or execute `UPDATE STATISTICS` without the `NORECOMPUTE` clause.
 
 > [!WARNING]  
 > If you disable automatic recomputation of statistics by setting `STATISTICS_NORECOMPUTE = ON`, you might prevent the query optimizer from picking optimal execution plans for queries involving the table.
@@ -483,7 +484,7 @@ Is an option to drop and rebuild the existing clustered or nonclustered index wi
 
 - OFF
 
-  Specifies not to drop and rebuild the existing index. SQL Server displays an error if the specified index name already exists.
+  Specifies not to drop and rebuild the existing index. [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] displays an error if the specified index name already exists.
 
 With `DROP_EXISTING`, you can change:
 
@@ -499,6 +500,8 @@ In backward compatible syntax, `WITH DROP_EXISTING` is equivalent to `WITH DROP_
 #### ONLINE = { ON | OFF }
 
 Specifies whether underlying tables and associated indexes are available for queries and data modification during the index operation. The default is `OFF`.
+
+Starting with [!INCLUDE[sql-server-2019](../../includes/sssql19-md.md)], the [ELEVATE_ONLINE](alter-database-scoped-configuration-transact-sql.md#elevate_online---off--when_supported--fail_unsupported-) database-scoped configuration can change the behavior when `ONLINE` isn't specified. An explicit `ONLINE` setting overrides this configuration.
 
 > [!IMPORTANT]  
 > Online index operations are not available in every edition of [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)]. [!INCLUDE [editions-latest](../../includes/editions-latest.md)]
@@ -578,7 +581,7 @@ Specifies whether page locks are allowed. The default is `ON`.
 
 **Applies to**: [!INCLUDE[sql-server-2019](../../includes/sssql19-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], and [!INCLUDE [ssazuremi-md.md](../../includes/ssazuremi-md.md)]
 
-Specifies whether or not to optimize to avoid last-page insert contention. The default is `OFF`. See the [Sequential keys](#sequential-keys) section for more information.
+Specifies whether or not to optimize to avoid last-page insert contention. The default is `OFF`. For more information, see [Sequential keys](#sequential-keys).
 
 #### MAXDOP = *max_degree_of_parallelism*
 
@@ -631,7 +634,7 @@ Specifies the data compression option for the specified index, partition number,
 
   Applies only to columnstore indexes, including both nonclustered columnstore and clustered columnstore indexes. `COLUMNSTORE_ARCHIVE` further compresses the specified partition to a smaller size. This can be used for archival, or for other situations that require a smaller storage size and can afford more time for storage and retrieval.
 
-For more information about compression, see [Data compression](../../relational-databases/data-compression/data-compression.md).
+For more information, see [Data compression](../../relational-databases/data-compression/data-compression.md).
 
 #### XML_COMPRESSION
 
@@ -659,27 +662,36 @@ Specifies the partitions to which the `DATA_COMPRESSION` or `XML_COMPRESSION` se
 
 `<range>` can be specified as partition numbers separated by the keyword `TO`, for example: `ON PARTITIONS (6 TO 8)`.
 
-To set different types of data compression for different partitions, specify the `DATA_COMPRESSION` option more than once, for example:
+To set different types of data compression for different partitions, specify the `DATA_COMPRESSION` option more than once. The following example assumes that `dbo.PartitionTable1` has an indexable `Col1` column and that `PartitionScheme1` has eight partitions:
 
 ```sql
-REBUILD WITH
+CREATE NONCLUSTERED INDEX IX_PartitionTable1_Col1
+ON dbo.PartitionTable1 (Col1)
+WITH
 (
-DATA_COMPRESSION = NONE ON PARTITIONS (1),
-DATA_COMPRESSION = ROW ON PARTITIONS (2, 4, 6 TO 8),
-DATA_COMPRESSION = PAGE ON PARTITIONS (3, 5)
-);
+    DATA_COMPRESSION = NONE ON PARTITIONS (1),
+    DATA_COMPRESSION = ROW ON PARTITIONS (2, 4 TO 6),
+    DATA_COMPRESSION = PAGE ON PARTITIONS (3)
+)
+ON PartitionScheme1 (Col1);
 ```
 
-You can also specify the `XML_COMPRESSION` option more than once, for example:
+For this new index, partitions 7 and 8 use `DATA_COMPRESSION = NONE` because they aren't listed in an `ON PARTITIONS` clause.
+
+You can also specify the `XML_COMPRESSION` option more than once. The following example additionally assumes that the table contains an **xml** column and doesn't already have a clustered index:
 
 ```sql
-REBUILD WITH
+CREATE CLUSTERED INDEX CX_PartitionTable1_Col1
+ON dbo.PartitionTable1 (Col1)
+WITH
 (
-XML_COMPRESSION = OFF ON PARTITIONS (1),
-XML_COMPRESSION = ON ON PARTITIONS (2, 4, 6 TO 8),
-XML_COMPRESSION = OFF ON PARTITIONS (3, 5)
-);
+    XML_COMPRESSION = OFF ON PARTITIONS (1, 3, 5),
+    XML_COMPRESSION = ON ON PARTITIONS (2, 4, 6)
+)
+ON PartitionScheme1 (Col1);
 ```
+
+For this new index, partitions 7 and 8 use `XML_COMPRESSION = OFF` because they aren't listed in an `ON PARTITIONS` clause.
 
 ## Remarks
 
@@ -697,7 +709,7 @@ Indexes support extended properties.
 
 ## Clustered indexes
 
-Creating a clustered index on a table (heap) or dropping and re-creating an existing clustered index requires additional workspace to be available in the database to accommodate data sorting and a temporary copy of the original table or existing clustered index data. For more information about clustered indexes, see [Create clustered indexes](../../relational-databases/indexes/create-clustered-indexes.md) and the [SQL Server index architecture and design guide](../../relational-databases/sql-server-index-design-guide.md).
+Creating a clustered index on a table (heap) or dropping and re-creating an existing clustered index requires additional workspace to be available in the database to accommodate data sorting and a temporary copy of the original table or existing clustered index data. For more information, see [Create clustered indexes](../../relational-databases/indexes/create-clustered-indexes.md) and the [SQL Server index architecture and design guide](../../relational-databases/sql-server-index-design-guide.md).
 
 ## Nonclustered indexes
 
@@ -720,9 +732,7 @@ If you are creating an index on a partitioned table, and don't specify a filegro
 
 When partitioning a non-unique, clustered index, the [!INCLUDE[ssDE](../../includes/ssde-md.md)] by default adds any partitioning columns to the list of clustered index keys, if not already specified.
 
-Indexed views can be created on partitioned tables in the same manner as indexes on tables. For more information about partitioned indexes, see [Partitioned tables and indexes](../../relational-databases/partitions/partitioned-tables-and-indexes.md) and the [SQL Server index architecture and design guide](../../relational-databases/sql-server-index-design-guide.md).
-
-When an index is created or rebuilt, the query optimizes updates statistics on the index. For a partitioned index, the query optimizer uses the default sampling algorithm instead of scanning all the rows in the table for a nonpartitioned index. To obtain statistics on partitioned indexes by scanning all the rows in the table, use `CREATE STATISTICS` or `UPDATE STATISTICS` with the `FULLSCAN` clause.
+Indexed views can be created on partitioned tables in the same manner as indexes on tables. For more information, see [Partitioned tables and indexes](../../relational-databases/partitions/partitioned-tables-and-indexes.md) and the [SQL Server index architecture and design guide](../../relational-databases/sql-server-index-design-guide.md).
 
 ## Filtered indexes
 
@@ -754,15 +764,15 @@ If the `SET` options are incorrect, the following conditions can occur:
 - The [!INCLUDE[ssDE](../../includes/ssde-md.md)] generates an error and rolls back the `INSERT`, `UPDATE`, `DELETE`, or `MERGE` statement that changes data in the index.
 - Query optimizer doesn't consider the index in the execution plan for any Transact-SQL statements.
 
-For more information about filtered indexes, see [Create filtered indexes](../../relational-databases/indexes/create-filtered-indexes.md) and the [SQL Server index architecture and design guide](../../relational-databases/sql-server-index-design-guide.md).
+For more information, see [Create filtered indexes](../../relational-databases/indexes/create-filtered-indexes.md) and the [SQL Server index architecture and design guide](../../relational-databases/sql-server-index-design-guide.md).
 
 ## Spatial indexes
 
-For information about spatial indexes, see [CREATE SPATIAL INDEX](../../t-sql/statements/create-spatial-index-transact-sql.md) and [Spatial indexes overview](../../relational-databases/spatial/spatial-indexes-overview.md).
+For more information, see [CREATE SPATIAL INDEX](../../t-sql/statements/create-spatial-index-transact-sql.md) and [Spatial indexes overview](../../relational-databases/spatial/spatial-indexes-overview.md).
 
 ## XML indexes
 
-For information about XML indexes see, [CREATE XML INDEX](../../t-sql/statements/create-xml-index-transact-sql.md) and [XML Indexes (SQL Server)](../../relational-databases/xml/xml-indexes-sql-server.md).
+For more information, see [CREATE XML INDEX](../../t-sql/statements/create-xml-index-transact-sql.md) and [XML Indexes (SQL Server)](../../relational-databases/xml/xml-indexes-sql-server.md).
 
 ## Index key size
 
@@ -784,7 +794,7 @@ To index a computed column, the computed column must be deterministic and precis
 
 Persisted computed columns require the following `SET` options to be set as shown in the previous section [Required SET options for filtered indexes](#required-set-options-for-filtered-indexes).
 
-The `UNIQUE` or `PRIMARY KEY` constraint can contain a computed column as long as it satisfies all conditions for indexing. Specifically, the computed column must be deterministic and precise or deterministic and persisted. For more information about determinism, see [Deterministic and Nondeterministic Functions](../../relational-databases/user-defined-functions/deterministic-and-nondeterministic-functions.md).
+The `UNIQUE` or `PRIMARY KEY` constraint can contain a computed column as long as it satisfies all conditions for indexing. Specifically, the computed column must be deterministic and precise or deterministic and persisted. For more information, see [Deterministic and Nondeterministic Functions](../../relational-databases/user-defined-functions/deterministic-and-nondeterministic-functions.md).
 
 Computed columns derived from **image**, **ntext**, **text**, **varchar(max)**, **nvarchar(max)**, **varbinary(max)**, and **xml** data types can be indexed either as a key or included non-key column as long as the computed column data type is allowable as an index key column or non-key column. For example, you can't create a primary XML index on a computed **xml** column. If the index key size exceeds 900 bytes, a warning message is displayed.
 
@@ -827,7 +837,7 @@ If the index enforces a `PRIMARY KEY` or `UNIQUE` constraint and the index defin
 
 `DROP_EXISTING` enhances performance when you re-create a clustered index, with either the same or different set of keys, on a table that also has nonclustered indexes. `DROP_EXISTING` replaces the execution of a `DROP INDEX` statement on the old clustered index followed by the execution of a `CREATE INDEX` statement for the new clustered index. The nonclustered indexes are rebuilt once, and then only if the index definition has changed. The `DROP_EXISTING` clause doesn't rebuild the nonclustered indexes when the index definition has the same index name, key and partition columns, uniqueness attribute, and sort order as the original index.
 
-Whether the nonclustered indexes are rebuilt or not, they always remain in their original filegroups or partition schemes and use the original partition functions. If a clustered index is rebuilt to a different filegroup or partition scheme, the nonclustered indexes are not moved to coincide with the new location of the clustered index. Therefore, even if the nonclustered indexes previously aligned with the clustered index, they might no longer be aligned with it. For more information about partitioned index alignment, see [Partitioned tables and indexes](../../relational-databases/partitions/partitioned-tables-and-indexes.md).
+Whether the nonclustered indexes are rebuilt or not, they always remain in their original filegroups or partition schemes and use the original partition functions. If a clustered index is rebuilt to a different filegroup or partition scheme, the nonclustered indexes are not moved to coincide with the new location of the clustered index. Therefore, even if the nonclustered indexes previously aligned with the clustered index, they might no longer be aligned with it. For more information, see [Partitioned tables and indexes](../../relational-databases/partitions/partitioned-tables-and-indexes.md).
 
 The `DROP_EXISTING` clause doesn't sort the data again if the same index key columns are used in the same order and with the same ascending or descending order, unless the index statement specifies a nonclustered index and the `ONLINE` option is set to `OFF`. If the clustered index is disabled, the `CREATE INDEX WITH DROP_EXISTING` operation must be performed with `ONLINE` set to `OFF`. If a nonclustered index is disabled and isn't associated with a disabled clustered index, the `CREATE INDEX WITH DROP_EXISTING` operation can be performed with `ONLINE` set to `OFF` or `ON`.
 
@@ -855,18 +865,20 @@ You can make an online index create operation resumable. That means that the ind
 
 The following guidelines apply to resumable index operations:
 
-- To use the `RESUMABLE` option you must also use the `ONLINE` option.
-- The `RESUMABLE` option isn't persisted in the metadata for a given index and applies only to the duration of the current DDL statement. Therefore, the `RESUMABLE = ON` clause must be specified explicitly to enable resumability.
+- When you specify `RESUMABLE = ON`, you must also specify `ONLINE = ON`.
+- `RESUMABLE` applies to the current operation, not to future operations on the index. To request a resumable index creation explicitly, specify `RESUMABLE = ON`. The [ELEVATE_RESUMABLE](alter-database-scoped-configuration-transact-sql.md#elevate_resumable---off--when_supported--fail_unsupported-) database-scoped configuration can make an eligible online index creation resumable when the `RESUMABLE` option is omitted.
 - The `MAX_DURATION` option can be specified in two contexts:
-  - `MAX_DURATION` for the `RESUMABLE` option specifies the time interval for an index being rebuilt. After this time elapses, and if the index rebuild is still running, it is paused. You decide when the rebuild for a paused index can be resumed. The **time** in minutes for `MAX_DURATION` must be greater than 0 minutes and less than or equal to one week (7 \* 24 \* 60 = 10080 minutes). A long pause in an index operation might noticeably affect the DML performance on a specific table as well as the database disk capacity since both the original index and the newly created index require disk space and need to be updated by DML operations. If `MAX_DURATION` option is omitted, the index operation continues until completion or until a failure occurs.
+  - `MAX_DURATION` for the `RESUMABLE` option specifies how long an index creation runs before it pauses. The value is an integer number of minutes from `1` through `10080` (one week). While the operation is paused, the in-progress index occupies disk space and must be maintained by DML operations. If `MAX_DURATION` is omitted, the operation continues until completion or until a failure occurs, unless it's paused or aborted explicitly.
   - `MAX_DURATION` for the `WAIT_AT_LOW_PRIORITY` option specifies the time to wait using low priority locks if the index operation is blocked, before taking action. For more information, see [WAIT_AT_LOW_PRIORITY with online index operations](#wait-at-low-priority).
 - To pause the index operation immediately, you can execute the `ALTER INDEX PAUSE` command, or execute the `KILL <session_id>` command.
 - Re-executing the original `CREATE INDEX` statement with the same parameters resumes a paused index build operation. You can also resume a paused index build operation by executing the `ALTER INDEX RESUME` statement.
-- The `ABORT` command kills the session that is running an index build and cancels the index operation. You cannot resume an index operation that has been aborted.
+- The `ABORT` command cancels the index operation. You can't resume an operation that has been aborted.
 
 A resumable index operation runs until it completes, pauses, or fails. In case the operation pauses, an error is issued indicating that the operation was paused and that the index creation did not complete. In case the operation fails, an error is issued as well.
 
 To see if an index operation is executed as a resumable operation and to check its current execution state, use the [sys.index_resumable_operations](../../relational-databases/system-catalog-views/sys-index-resumable-operations.md) catalog view.
+
+Starting with [!INCLUDE[sssql22-md](../../includes/sssql22-md.md)], in [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], and in [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], a paused operation can be aborted automatically according to the [PAUSED_RESUMABLE_INDEX_ABORT_DURATION_MINUTES](alter-database-scoped-configuration-transact-sql.md#paused_resumable_index_abort_duration_minutes) database-scoped configuration. A value of `0` disables automatic abort.
 
 #### Resources
 
@@ -889,7 +901,7 @@ Resumable index create operations have the following limitations:
   - A computed or `timestamp` (`rowversion`) column as a key column.
   - A computed or LOB column as an included column.
 - Resumable index operations aren't supported for:
-  - The `ALTER INDEX REBUILD ALL` command
+  - The `ALTER INDEX ALL ... REBUILD` command
   - The `ALTER TABLE REBUILD` command
   - Columnstore indexes
   - Filtered indexes
@@ -923,9 +935,9 @@ You can use the following extended events to monitor index operations that wait 
 
 ## Row and page locks options
 
-When `ALLOW_ROW_LOCKS = ON` and `ALLOW_PAGE_LOCK = ON`, row-, page-, and table-level locks are allowed when accessing the index. The [!INCLUDE[ssDE](../../includes/ssde-md.md)] chooses the appropriate lock and can escalate the lock from a row or page lock to a table lock.
+When `ALLOW_ROW_LOCKS = ON` and `ALLOW_PAGE_LOCKS = ON`, row-, page-, and table-level locks are allowed when accessing the index. The [!INCLUDE[ssDE](../../includes/ssde-md.md)] chooses the appropriate lock and can escalate the lock from a row or page lock to a table lock.
 
-When `ALLOW_ROW_LOCKS = OFF` and `ALLOW_PAGE_LOCK = OFF`, only a table-level lock is allowed when accessing the index.
+When `ALLOW_ROW_LOCKS = OFF` and `ALLOW_PAGE_LOCKS = OFF`, only a table-level lock is allowed when accessing the index.
 
 > [!WARNING]
 > It is not recommended to disable row or page locks on an index. Concurrency-related problems might occur, and certain functionality might be unavailable. For example, an index can't be reorganized when `ALLOW_PAGE_LOCKS` is set to `OFF`.
@@ -942,7 +954,7 @@ Enabling the `OPTIMIZE_FOR_SEQUENTIAL_KEY` index option enables an optimization 
 
 ## Data compression
 
-For more information about data compression, see [Data compression](../../relational-databases/data-compression/data-compression.md).
+For more information, see [Data compression](../../relational-databases/data-compression/data-compression.md).
 
 The following are the key points to consider in the context of index build operations when data compression is used:
 
@@ -966,9 +978,26 @@ Many of the data compression considerations apply to XML compression. You should
 - You can enable or disable XML compression online or offline. Enabling compression on a heap is single threaded for an online operation.
 - To determine the XML compression state of partitions in a partitioned table, use the `xml_compression` column of the `sys.partitions` catalog view.
 
-## Index statistics
+<a id="index-statistics"></a>
 
-When a rowstore index is created, the [!INCLUDE[ssDE](../../includes/ssde-md.md)] also creates [statistics](../../relational-databases/statistics/statistics.md) on the key columns of the index. The name of the statistics object in the [sys.stats](../../relational-databases/system-catalog-views/sys-stats-transact-sql.md) catalog view matches the name of the index. For a non-partitioned index, the statistics are built using a full scan of the data. For a partitioned index, statistics are build using the default sampling algorithm.
+## Statistics
+
+When a rowstore index is created, the [!INCLUDE[ssDE](../../includes/ssde-md.md)] also creates [statistics](../../relational-databases/statistics/statistics.md) on the key columns of the index. The name of the statistics object in the [sys.stats](../../relational-databases/system-catalog-views/sys-stats-transact-sql.md) catalog view matches the name of the index.
+
+The following table describes statistics collection for `CREATE INDEX`. Creating a new index creates its statistics. You can also use `CREATE INDEX ... WITH (DROP_EXISTING = ON)` to rebuild all partitions of an existing index and update its statistics.
+
+| Index partitioning | Index operation | Statistics collection |
+| --- | --- | --- |
+| Nonpartitioned | Nonresumable create or rebuild | Full scan. |
+| Nonpartitioned | Resumable create (`DROP_EXISTING = OFF`, the default) | Default sampling algorithm. |
+| Nonpartitioned | Resumable rebuild (`DROP_EXISTING = ON`) | Persisted sample percentage when set; otherwise, the default sampling algorithm. |
+| Partitioned | Nonresumable create or rebuild | Default sampling algorithm. |
+| Partitioned | Resumable create (`DROP_EXISTING = OFF`, the default) | Default sampling algorithm. |
+| Partitioned | Resumable rebuild (`DROP_EXISTING = ON`) | Persisted sample percentage when set; otherwise, the default sampling algorithm. |
+
+Use [ALTER INDEX](alter-index-transact-sql.md#statistics) to rebuild individual partitions. A nonresumable single-partition rebuild leaves existing statistics unchanged, including incremental statistics. A resumable single-partition rebuild refreshes statistics for the entire index using the sampling behavior shown in the table.
+
+To update index statistics with a full scan, run `UPDATE STATISTICS ... WITH FULLSCAN` after the index operation. `FULLSCAN` scans all rows covered by the statistic.
 
 When a columnstore index is created, the [!INCLUDE[ssDE](../../includes/ssde-md.md)] creates a statistics object in [sys.stats](../../relational-databases/system-catalog-views/sys-stats-transact-sql.md) as well. This statistics object doesn't contain statistics data such as the histogram and the density vector. It is used when creating a database clone by scripting the database. At that time, the `DBCC SHOW_STATISTICS` and `UPDATE STATISTICS ... WITH STATS_STREAM` commands are used to obtain columnstore metadata such as segment, dictionary, and delta store size and add it to the statistics on the columnstore index. This metadata is obtained dynamically at query compilation time for a regular database, but is provided by the statistics object for a database clone. The [UPDATE STATISTICS](../../t-sql/statements/update-statistics-transact-sql.md) command isn't supported for the statistics object on a columnstore index in any other scenario.
 
@@ -994,16 +1023,21 @@ To view information on existing indexes, you can query the [sys.indexes](../../r
 - Columnstore indexes aren't available before [!INCLUDE [ssSQL11](../../includes/sssql11-md.md)].
 - Resumable index operations are available starting with [!INCLUDE [ssSQL17](../../includes/sssql17-md.md)], in [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], and in [!INCLUDE[ssazuremi-md](../../includes/ssazuremi-md.md)].
 
-## Examples: All versions. Uses the AdventureWorks database
+<a id="examples-all-versions-uses-the-adventureworks-database"></a>
+
+## Examples
+
+Unless noted otherwise, these examples apply to [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)], [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
+
+The examples use the AdventureWorks sample databases where indicated. Other examples assume that the tables, indexes, or partition schemes they reference already exist. Run each example independently.
 
 ### A. Create a simple nonclustered rowstore index
 
-The following examples create a nonclustered index on the `VendorID` column of the `Purchasing.ProductVendor` table.
+The following example creates a nonclustered index on the `SalesQuota` column of the `Sales.SalesPerson` table.
 
 ```sql
-CREATE INDEX IX_VendorID ON ProductVendor (VendorID);
-CREATE INDEX IX_VendorID ON dbo.ProductVendor (VendorID DESC, Name ASC, Address DESC);
-CREATE INDEX IX_VendorID ON Purchasing..ProductVendor (VendorID);
+CREATE INDEX IX_SalesPerson_SalesQuota
+ON Sales.SalesPerson (SalesQuota);
 ```
 
 ### B. Create a simple nonclustered rowstore composite index
@@ -1015,6 +1049,8 @@ CREATE NONCLUSTERED INDEX IX_SalesPerson_SalesQuota_SalesYTD ON Sales.SalesPerso
 ```
 
 ### C. Create an index on a table in another database
+
+**Applies to**: [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] and [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)].
 
 The following example creates a clustered index on the `VendorID` column of the `ProductVendor` table in the `Purchasing` database.
 
@@ -1034,7 +1070,7 @@ CREATE INDEX IX_FF ON dbo.FactFinance (FinanceKey, DateKey, OrganizationKey DESC
   WITH (DROP_EXISTING = ON);
 ```
 
-## Examples: SQL Server, Azure SQL Database, SQL database in Fabric
+<a id="examples-sql-server-azure-sql-database-sql-database-in-fabric"></a>
 
 ### E. Create a unique nonclustered index
 
@@ -1273,11 +1309,12 @@ GO
 
 **Applies to**: [!INCLUDE[sssql22-md](../../includes/sssql22-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], and [!INCLUDE [ssazuremi](../../includes/ssazuremi-md.md)].
 
-The following example creates an index on a nonpartitioned table by using XML compression. At least one column in the index must be the **xml** data type.
+The following example creates an index on a nonpartitioned table by using XML compression. It assumes that `C1` is an indexable key column and `C2` is an **xml** column. The **xml** column is an included column, not an index key.
 
 ```sql
 CREATE NONCLUSTERED INDEX IX_INDEX_1
-  ON T1 (C2)
+  ON T1 (C1)
+  INCLUDE (C2)
   WITH (XML_COMPRESSION = ON);
 GO
 ```
@@ -1319,10 +1356,12 @@ ALTER INDEX test_idx2 ON test_table ABORT;
 
 ### O. CREATE INDEX with different low priority lock options
 
+**Applies to**: [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
+
 The following examples use the `WAIT_AT_LOW_PRIORITY` option to specify different strategies for dealing with blocking.
 
 ```sql
---Kill this session after waiting 5 minutes
+-- Abort the index operation if the lock isn't acquired within five minutes.
 CREATE CLUSTERED INDEX idx_1 ON dbo.T2 (a) WITH (ONLINE = ON (WAIT_AT_LOW_PRIORITY (MAX_DURATION = 5 MINUTES, ABORT_AFTER_WAIT = SELF)));
 GO
 ```
@@ -1340,31 +1379,16 @@ The following example uses both the `RESUMABLE` option and specifies two `MAX_DU
 CREATE CLUSTERED INDEX idx_1 ON dbo.T2 (a) WITH (ONLINE = ON (WAIT_AT_LOW_PRIORITY (MAX_DURATION = 5 MINUTES, ABORT_AFTER_WAIT = NONE)), RESUMABLE = ON, MAX_DURATION = 240 MINUTES);
 ```
 
-## Examples: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
+<a id="examples-azure-synapse-analytics"></a>
 
 ### P. Basic syntax
 
-Create, resume, pause, and abort resumable index operations
-
-**Applies to**: [!INCLUDE[sql-server-2019](../../includes/sssql19-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], and [!INCLUDE [ssazuremi-md.md](../../includes/ssazuremi-md.md)]
+The following example creates a clustered index on the `ProductID` column of the `ProductVendor` table:
 
 ```sql
--- Execute a resumable online index create statement with MAXDOP=1
-CREATE INDEX test_idx ON test_table WITH (ONLINE = ON, MAXDOP = 1, RESUMABLE = ON);
-
--- Executing the same command again (see above) after an index operation was paused, resumes automatically the index create operation.
-
--- Execute a resumable online index creates operation with MAX_DURATION set to 240 minutes. After the time expires, the resumable index create operation is paused.
-CREATE INDEX test_idx ON test_table WITH (ONLINE = ON, RESUMABLE = ON, MAX_DURATION = 240);
-
--- Pause a running resumable online index creation
-ALTER INDEX test_idx ON test_table PAUSE;
-
--- Resume a paused online index creation
-ALTER INDEX test_idx ON test_table RESUME;
-
--- Abort resumable index create operation which is running or paused
-ALTER INDEX test_idx ON test_table ABORT;
+CREATE CLUSTERED INDEX IX_ProductVendor_ProductID
+ON dbo.ProductVendor (ProductID)
+WITH (DROP_EXISTING = OFF);
 ```
 
 ### Q. Create a nonclustered index on a table in the current database
@@ -1378,28 +1402,38 @@ CREATE INDEX IX_ProductVendor_VendorID
 
 ### R. Create a clustered index on a table in another database
 
-The following example creates a nonclustered index on the `VendorID` column of the `ProductVendor` table in the `Purchasing` database.
+**Applies to**: [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] and [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)].
+
+The following example creates a clustered index on the `VendorID` column of the `ProductVendor` table in the `Purchasing` database.
 
 ```sql
 CREATE CLUSTERED INDEX IX_ProductVendor_VendorID
   ON Purchasing..ProductVendor (VendorID);
 ```
 
-### S. Create an ordered clustered index on a table
+<a id="s-create-an-ordered-clustered-index-on-a-table"></a>
 
-The following example creates an ordered clustered index on the `c1` and `c2` columns of the `T1` table in the `MyDB` database.
+### S. Create an ordered clustered columnstore index on a table
+
+**Applies to**: [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
+
+The following example creates an ordered clustered columnstore index on the `c1` and `c2` columns of the `dbo.T1` table in the current database.
 
 ```sql
-CREATE CLUSTERED COLUMNSTORE INDEX MyOrderedCCI ON MyDB.dbo.T1 
+CREATE CLUSTERED COLUMNSTORE INDEX MyOrderedCCI ON dbo.T1
 ORDER (c1, c2);
 ```
 
-### T. Convert a CCI to an ordered clustered index on a table
+<a id="t-convert-a-cci-to-an-ordered-clustered-index-on-a-table"></a>
 
-The following example converts the existing clustered columnstore index to an ordered clustered columnstore index called `MyOrderedCCI` on the `c1` and `c2` columns of the `T2` table in the `MyDB` database.
+### T. Convert a CCI to an ordered clustered columnstore index on a table
+
+**Applies to**: [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
+
+The following example converts the existing clustered columnstore index to an ordered clustered columnstore index called `MyOrderedCCI` on the `c1` and `c2` columns of the `dbo.T2` table in the current database.
 
 ```sql
-CREATE CLUSTERED COLUMNSTORE INDEX MyOrderedCCI ON MyDB.dbo.T2
+CREATE CLUSTERED COLUMNSTORE INDEX MyOrderedCCI ON dbo.T2
 ORDER (c1, c2)
 WITH (DROP_EXISTING = ON);
 ```

@@ -4,7 +4,7 @@ description: "Creates a connection resource and opens a connection using the sql
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sumitsar, jathakkar
-ms.date: 07/23/2026
+ms.date: 12/01/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: reference
@@ -41,7 +41,7 @@ Also beginning in version 3.0 of the [!INCLUDE[ssDriverPHP](../../includes/ssdri
 A PHP connection resource. If a connection cannot be successfully created and opened, **false** is returned.  
   
 ## Remarks  
-If values for the *UID* and *PWD* keys are not specified in the optional *$connectionInfo* parameter, the connection will be attempted using Windows Authentication. For more information about connecting to the server, see [How to: Connect Using Windows Authentication](how-to-connect-using-windows-authentication.md) and [How to: Connect Using SQL Server Authentication](how-to-connect-using-sql-server-authentication.md).  
+If values for the *UID* and *PWD* keys are not specified in the optional *$connectionInfo* parameter, the connection will be attempted using Windows Authentication. For more information about connecting to the server, see [SQL Server and Windows authentication](sql-windows-authentication.md).
   
 ## Example  
 The following example creates and opens a connection using Windows Authentication. The example assumes that SQL Server and the AdventureWorks database are installed on the local computer. All output is written to the console when the example is run from the command line.  

@@ -4,7 +4,7 @@ description: Guide for migrating Python applications from PostgreSQL to Microsof
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto
-ms.date: 09/14/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -730,7 +730,7 @@ Review these differences before migrating:
 | Topic | PostgreSQL | mssql-python / SQL Server |
 | --- | --- | --- |
 | `callproc()` | Supported | Raises `NotSupportedError`. Use `cursor.execute("EXECUTE ...")` instead. |
-| Table-valued parameters (TVPs) | No direct equivalent | Not supported in the current driver. Use temp tables or JSON for multi-row parameters. |
+| Table-valued parameters (TVPs) | No direct equivalent | Supported as of version 1.19.0 through `TableValuedParameter` with `cursor.execute()`. For more information, see [Table-valued parameters](stored-procedures.md#table-valued-parameters). |
 | Native `ARRAY` columns | Supported | No array type. Use normalized tables, JSON arrays, or `STRING_SPLIT()`. |
 | `LISTEN`/`NOTIFY` | Supported | No direct equivalent. Use Service Broker or application-level polling. |
 | `COPY` streaming | Supported | Use `bulkcopy()` for bulk data loading. |

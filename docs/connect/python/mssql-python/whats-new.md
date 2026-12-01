@@ -4,7 +4,7 @@ description: Learn about new features and changes in each version of the mssql-p
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto
-ms.date: 11/18/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: whats-new
@@ -16,6 +16,57 @@ ai-usage: ai-assisted
 This article lists what changed in each release of the mssql-python driver, newest first. Each section covers new features, behavior changes, and bug fixes for one version.
 
 For the versions that Microsoft currently supports, see [Support lifecycle](support-lifecycle.md).
+
+## mssql-python 1.19.0
+
+**Release date**: November 27, 2026
+
+### Enhancements
+
+#### Built-in connection retry
+
+Pass a `RetryPolicy` to `connect()` to retry transient connection failures, such as network errors, login timeouts, and deadlocks during login. The policy sets the number of attempts, fixed or exponential backoff, the delay limits, jitter, and the SQLSTATE values to retry. Only the initial connection is retried. Queries aren't retried.
+
+For more information, see [Built-in connection retry](retry-logic.md#built-in-connection-retry).
+
+#### Table-valued parameters
+
+Pass a `TableValuedParameter` to `execute()` to send many rows to a stored procedure or query in one call. Rows can be a sequence or an iterator. The driver reads iterator rows during `execute()` and holds one row at a time in its binding buffers. Table-valued parameters require the default `msodbcsql18` provider. They aren't supported with `executemany()`, `setinputsizes()`, the native async API, or the `mssql-odbc` provider.
+
+For more information, see [Table-valued parameters](stored-procedures.md#table-valued-parameters).
+
+#### SQLSTATE and native error number on exceptions
+
+Driver exceptions now have `sqlstate` and `native_error` attributes, taken from the first diagnostic record. For example, a query against a missing table raises `ProgrammingError` with `sqlstate` set to `42S02` and `native_error` set to `208`. Both attributes are `None` when the driver has no diagnostic record, and on errors from the native async API.
+
+For more information, see [SQLSTATE and native error number](error-handling.md#sqlstate-and-native-error-number).
+
+#### Query cancellation
+
+Call `cursor.cancel()` from another thread to stop a running `execute()`, `executemany()`, fetch, or `nextset()` call. The canceled call raises `OperationalError`. Calling `cancel()` during an operation that can't be canceled, such as a catalog method or `bulkcopy()`, raises `NotSupportedError`.
+
+For more information, see [Cancel a running query](executing-queries.md#cancel-a-running-query).
+
+#### Hardened native binaries on Linux and macOS
+
+The native extension on Linux and macOS is now built with stack protection and source fortification. On Linux, it's also built with full RELRO, immediate symbol binding, and a non-executable stack. Windows builds don't change.
+
+### Bug fixes
+
+#### executemany() type inference
+
+`executemany()` now chooses one parameter type per column that fits every row in the batch:
+
+- Text with non-ASCII characters in any row binds as **nvarchar**, so the characters aren't replaced.
+- Embedded `NUL` characters in strings are preserved.
+- `Decimal` values, including values in the **money** range, bind as **numeric** with a precision and scale that fit the whole batch.
+- When a column mixes types that can't share one SQL type, the driver runs that batch one row at a time instead of failing.
+
+#### Korean text on manylinux
+
+The manylinux wheels now require the CP949 conversion modules. Before this fix, Korean **varchar** data could be converted incorrectly on those builds because the modules were missing.
+
+For the complete release details, see the [mssql-python 1.19.0 release](https://github.com/microsoft/mssql-python/releases/tag/v1.19.0).
 
 ## mssql-python 1.18.0
 

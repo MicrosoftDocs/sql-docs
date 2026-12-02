@@ -1,8 +1,8 @@
 ---
 title: Troubleshoot change tracking auto cleanup issues
 description: Learn how to troubleshoot common issues with auto cleanup on change tracking for SQL Server, Azure SQL Managed Instance, and Azure SQL Database.
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: vanto
 ms.date: 01/03/2024
 ms.service: sql

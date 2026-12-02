@@ -1,8 +1,8 @@
 ---
 title: "Maintenance Plan (Reporting and Logging Page)"
 description: Maintenance Plan (Reporting and Logging Page)
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 03/27/2023
 ms.service: sql

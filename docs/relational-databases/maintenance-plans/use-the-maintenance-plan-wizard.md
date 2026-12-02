@@ -1,8 +1,8 @@
 ---
 title: Use the Maintenance Plan Wizard
 description: Learn how to create a single or multiserver maintenance plan using the Maintenance Plan Wizard in SQL Server.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 11/03/2025
 ms.service: sql

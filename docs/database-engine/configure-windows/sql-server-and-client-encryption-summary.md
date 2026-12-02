@@ -1,8 +1,8 @@
 ---
 title: SQL Server and Client Encryption Summary
 description: Learn about the steps required to encrypt all connections to the SQL Server, enable encryption connections from specific clients and check if the encryption works.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/26/2025
 ms.service: sql

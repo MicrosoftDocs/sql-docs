@@ -1,8 +1,8 @@
 ---
 title: "Diagnostic Connection for Database Administrators"
 description: "Find out about the dedicated administrator connection (DAC). View its restrictions, instructions on how to establish it, and examples demonstrating its use."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: wiassaf, derekw
 ms.date: 10/02/2026
 ms.service: sql

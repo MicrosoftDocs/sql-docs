@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: network packet size"
 description: Learn how to set the packet size that SQL Server uses when transferring requests and results between clients and servers.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration

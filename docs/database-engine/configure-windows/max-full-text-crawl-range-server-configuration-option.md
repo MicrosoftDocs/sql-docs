@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: max full-text crawl range"
 description: "Find out about the max full-text crawl range option. See how it optimizes SQL Server CPU utilization to improve crawl performance during a full crawl."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 05/27/2025
 ms.service: sql
 ms.subservice: configuration

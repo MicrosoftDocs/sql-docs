@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: allow polybase export"
 description: Set the configuration option to allow PolyBase export in SQL Server settings.
-author: HugoMSFT
-ms.author: hudequei
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: hudequei
 ms.date: 08/26/2025
 ms.service: sql

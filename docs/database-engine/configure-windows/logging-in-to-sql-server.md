@@ -1,8 +1,8 @@
 ---
 title: "Sign in to SQL Server"
 description: Find out about different ways of signing in to an instance of SQL Server. Learn which format to use for the server name in various environments.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 06/05/2025
 ms.service: sql
 ms.subservice: configuration

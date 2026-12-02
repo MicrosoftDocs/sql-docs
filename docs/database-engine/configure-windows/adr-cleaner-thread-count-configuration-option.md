@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: ADR cleaner thread count"
 description: "Explains the SQL Server instance configuration setting for ADR cleaner thread count."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: dfurman
 ms.date: 11/25/2025
 ms.service: sql

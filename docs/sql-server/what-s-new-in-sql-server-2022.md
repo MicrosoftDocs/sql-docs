@@ -1,8 +1,8 @@
 ---
 title: "What's New in SQL Server 2022"
 description: Learn about new features for SQL Server 2022 (16.x), which gives you choices of development languages, data types, environments, and operating systems.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: wiassaf
 ms.date: 09/28/2026
 ms.service: sql

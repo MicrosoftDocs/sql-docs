@@ -1,8 +1,8 @@
 ---
 title: Versioning System SQL Docs
 description: "Versioning system for SQL documentation"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/08/2025
 ms.service: sql

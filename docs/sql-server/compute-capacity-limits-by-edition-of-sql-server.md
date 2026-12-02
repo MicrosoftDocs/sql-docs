@@ -1,8 +1,8 @@
 ---
 title: Compute Capacity Limits by Edition of SQL Server
 description: This article discusses compute capacity limits for SQL Server 2019 and how they differ in physical and virtualized environments with simultaneous multithreading (SMT) processors.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: derekw
 ms.date: 08/13/2026
 ms.service: sql

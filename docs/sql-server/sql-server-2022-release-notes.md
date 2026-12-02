@@ -1,8 +1,8 @@
 ---
 title: SQL Server 2022 Release Notes
 description: Find information about SQL Server 2022 (16.x) limitations, known issues, help resources, and other release notes.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 07/23/2026
 ms.service: sql
 ms.subservice: release-landing

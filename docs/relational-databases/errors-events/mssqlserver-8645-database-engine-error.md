@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_8645"
 description: "MSSQLSERVER_8645"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: jopilov
 ms.date: 04/01/2025
 ms.service: sql

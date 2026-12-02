@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_17132"
 description: The SQL Server computer was unable to process the client login packet. See an explanation of the error and possible resolutions.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability

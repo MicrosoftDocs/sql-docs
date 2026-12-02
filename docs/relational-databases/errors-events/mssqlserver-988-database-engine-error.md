@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_988"
 description: "MSSQLSERVER_988"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 07/17/2025
 ms.service: sql

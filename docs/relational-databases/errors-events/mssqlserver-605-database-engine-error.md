@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_605"
 description: "MSSQLSERVER_605"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability

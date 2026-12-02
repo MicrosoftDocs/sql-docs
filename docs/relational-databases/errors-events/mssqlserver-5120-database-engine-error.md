@@ -1,8 +1,8 @@
 ---
 title: MSSQLSERVER_5120
 description: "MSSQLSERVER_5120"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 07/25/2020
 ms.service: sql
 ms.subservice: supportability

@@ -1,8 +1,8 @@
 ---
 title: MSSQLSERVER_18456
 description: A connection attempt is rejected due to a failure with a bad password or username in SQL Server. See an explanation of the error and possible resolutions.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: jopilov
 ms.date: 05/03/2024
 ms.service: sql

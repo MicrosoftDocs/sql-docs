@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_207"
 description: A query error in SQL Server regarding an invalid column name. See an explanation of the error and possible resolutions.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability

@@ -1,8 +1,8 @@
 ---
 title: MSSQLSERVER_5180
 description: "MSSQLSERVER_5180"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: jopilov
 ms.date: 08/20/2020
 ms.service: sql

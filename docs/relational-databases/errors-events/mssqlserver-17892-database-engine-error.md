@@ -1,8 +1,8 @@
 ---
 title: MSSQLSERVER_17892
 description: "MSSQLSERVER_17892"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: jopilov
 ms.date: 02/06/2026
 ai-usage: ai-assisted

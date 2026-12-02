@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_17884"
 description: "MSSQLSERVER_17884"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 03/13/2023
 ms.service: sql

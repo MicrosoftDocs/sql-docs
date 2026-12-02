@@ -1,8 +1,8 @@
 ---
 title: MSSQLSERVER_8632
 description: "MSSQLSERVER_8632"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vencher, tejasaks, docast
 ms.date: 10/27/2020
 ms.service: sql

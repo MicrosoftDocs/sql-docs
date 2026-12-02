@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_18452"
 description: "MSSQLSERVER_18452: The user attempted to sign in with credentials that can't be validated."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 11/08/2024
 ms.service: sql

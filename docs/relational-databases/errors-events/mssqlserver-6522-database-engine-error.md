@@ -1,8 +1,8 @@
 ---
 title: MSSQLSERVER_6522
 description: "MSSQLSERVER_6522"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vencher, tejasaks, docast
 ms.date: 12/25/2020
 ms.service: sql

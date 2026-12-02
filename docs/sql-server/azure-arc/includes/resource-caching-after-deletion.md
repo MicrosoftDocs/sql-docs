@@ -1,6 +1,6 @@
 ---
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 04/01/2026
 ms.service: azure-arc
 ms.topic: include

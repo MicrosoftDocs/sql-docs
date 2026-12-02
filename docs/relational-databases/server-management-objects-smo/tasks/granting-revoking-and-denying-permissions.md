@@ -1,8 +1,8 @@
 ---
 title: "Granting, Revoking, and Denying Permissions"
 description: "Granting, Revoking, and Denying Permissions"
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/06/2017"
 ms.service: sql
 ms.topic: "reference"

@@ -1,8 +1,8 @@
 ---
 title: "Managing Service Broker"
 description: "Managing Service Broker"
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.date: "05/24/2019"
 ms.service: sql
 ms.topic: "reference"

@@ -2,8 +2,8 @@
 title: "Database Engine: Breaking Changes"
 titleSuffix: "SQL Server 2019"
 description: "Breaking changes to database engine features in SQL Server 2019"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/08/2025
 ms.service: sql

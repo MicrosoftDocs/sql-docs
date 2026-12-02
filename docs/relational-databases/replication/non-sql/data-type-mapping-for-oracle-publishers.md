@@ -1,8 +1,8 @@
 ---
 title: "Data Type Mapping for Oracle Publishers"
 description: Learn about default mappings of data types between Oracle and SQL Server when data is moved from the Oracle Publisher to the SQL Server Distributor.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

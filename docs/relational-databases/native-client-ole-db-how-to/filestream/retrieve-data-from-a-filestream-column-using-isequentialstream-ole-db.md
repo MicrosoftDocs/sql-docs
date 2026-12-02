@@ -1,8 +1,8 @@
 ---
 title: "FILESTREAM using ISequentialStream (OLE DB)"
 description: "Retrieve Data from a FILESTREAM Column Using ISequentialStream in SQL Server Native Client (OLE DB)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/07/2017"
 ms.service: sql
 ms.subservice: native-client

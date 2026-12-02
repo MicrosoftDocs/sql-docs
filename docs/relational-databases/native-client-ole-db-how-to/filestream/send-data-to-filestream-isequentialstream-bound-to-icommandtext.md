@@ -1,8 +1,8 @@
 ---
 title: "Data FILESTREAM, ISequentialStream ICommandText"
 description: "Send Data to FILESTREAM in SQL Server Native Client - ISequentialStream Bound to ICommandText"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

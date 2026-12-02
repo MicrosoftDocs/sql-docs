@@ -1,8 +1,8 @@
 ---
 title: "Data FILESTREAM, IRowsetFastUpload (OLE DB)"
 description: "Send Data to a FILESTREAM Column Using IRowsetFastUpload SQL Server Native Client (OLE DB)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

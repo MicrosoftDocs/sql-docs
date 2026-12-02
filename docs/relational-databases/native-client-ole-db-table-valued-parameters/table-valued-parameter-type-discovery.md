@@ -1,8 +1,8 @@
 ---
 title: Table-valued parameter type discovery (Native Client OLE DB provider)
 description: "Table-Valued Parameter Type Discovery"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

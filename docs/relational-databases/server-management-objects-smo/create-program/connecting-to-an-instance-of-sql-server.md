@@ -1,8 +1,8 @@
 ---
 title: "Connecting to an Instance of SQL Server"
 description: "Connecting to an Instance of SQL Server"
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.date: 08/08/2023
 ms.service: sql
 ms.topic: "reference"

@@ -1,8 +1,8 @@
 ---
 title: "Secure the Publisher"
 description: "Secure the Publisher"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

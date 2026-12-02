@@ -1,8 +1,8 @@
 ---
 title: "SQL Server Management Studio Replication Dialog Boxes"
 description: A reference for articles that describe the various dialog boxes for Replication within SQL Server Management Studio.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 02/24/2026
 ms.service: sql
 ms.subservice: replication

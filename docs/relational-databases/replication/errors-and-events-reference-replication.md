@@ -1,8 +1,8 @@
 ---
 title: "Errors and Events Reference (Replication)"
 description: "Errors and Events Reference (Replication)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

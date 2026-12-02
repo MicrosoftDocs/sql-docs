@@ -1,8 +1,8 @@
 ---
 title: "Validate partition information (Merge)"
 description: Describes how to validate partition information for a Merge Subscriber in SQL Server.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

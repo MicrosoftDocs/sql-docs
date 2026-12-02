@@ -1,8 +1,8 @@
 ---
 title: "Login for Updatable Subscriptions"
 description: "Login for Updatable Subscriptions"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 02/03/2026
 ai-usage: ai-assisted
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "Queue Reader Agent"
 description: "Queue Reader Agent"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

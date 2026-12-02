@@ -1,8 +1,8 @@
 ---
 title: "MSSQL_ENG002627"
 description: "MSSQL_ENG002627"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

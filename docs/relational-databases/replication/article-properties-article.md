@@ -1,8 +1,8 @@
 ---
 title: "Article Properties - &lt;Article&gt;"
 description: "Article Properties - &lt;Article&gt;"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

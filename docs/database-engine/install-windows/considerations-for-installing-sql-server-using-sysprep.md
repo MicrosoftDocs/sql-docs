@@ -1,8 +1,8 @@
 ---
 title: "Considerations for Installing SQL Server Using SysPrep"
 description: SQL Server SysPrep allows you to prepare a stand-alone instance of SQL Server on a computer and to complete the configuration later.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 06/03/2025
 ms.service: sql
 ms.subservice: install

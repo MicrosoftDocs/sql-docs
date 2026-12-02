@@ -1,8 +1,8 @@
 ---
 title: "Upgrade Master Data Services"
 description: Discover the four scenarios for upgrading Microsoft SQL Server Master Data Services. Learn about file locations and troubleshooting for upgrades.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 06/03/2025
 ms.service: sql
 ms.subservice: master-data-services

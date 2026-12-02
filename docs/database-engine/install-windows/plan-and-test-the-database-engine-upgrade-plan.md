@@ -1,8 +1,8 @@
 ---
 title: "Plan and Test the Database Engine Upgrade Plan"
 description: This article describes planning before you begin your SQL Server upgrade, including a planning checklist and developing and testing an upgrade plan.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 06/16/2025
 ms.service: sql
 ms.subservice: install

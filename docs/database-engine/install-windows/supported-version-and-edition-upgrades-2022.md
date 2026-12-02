@@ -1,8 +1,8 @@
 ---
 title: "Supported Version and Edition Upgrades (SQL Server 2022)"
 description: The supported version and edition upgrades for SQL Server 2022.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 06/16/2025
 ms.service: sql
 ms.subservice: install

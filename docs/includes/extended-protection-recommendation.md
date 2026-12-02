@@ -1,6 +1,6 @@
 ---
 author: adbadram
-ms.author: adbadram
+ms.author: diberry
 ms.date: 05/07/2026
 ms.service: sql
 ms.subservice: configuration

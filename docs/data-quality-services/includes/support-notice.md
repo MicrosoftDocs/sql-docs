@@ -1,6 +1,6 @@
 ---
 author: adbadram
-ms.author: adbadram
+ms.author: diberry
 ms.date: 04/21/2025
 ms.service: sql
 ms.subservice: data-quality-services

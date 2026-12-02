@@ -1,8 +1,8 @@
 ---
 title: "SQL Server data files in Microsoft Azure"
 description: Discover concepts and considerations that are central to storing SQL Server data files in Microsoft Azure Storage and some advantages of using Azure Storage.
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.date: 01/26/2026
 ms.service: sql
 ms.subservice: supportability

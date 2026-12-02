@@ -1,8 +1,8 @@
 ---
 title: Shrink the tempdb Database
 description: Learn how to shrink the tempdb database by using Transact-SQL.
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.date: 01/26/2026
 ms.service: sql
 ms.subservice: supportability

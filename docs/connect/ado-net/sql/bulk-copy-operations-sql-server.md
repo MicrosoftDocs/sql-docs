@@ -1,8 +1,8 @@
 ---
 title: Bulk Copy Operations in SQL Server
 description: Describes bulk copy functionality in the SqlClient .NET Data Provider for SQL Server. Bulk copy is a fast way to load large amounts of data into SQL Server.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: mahyon
 ms.date: 08/21/2026
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "Detect & resolve conflicts in logical records (Merge)"
 description: Learn about the various combinations of conflict detection and conflict resolution approaches possible when using logical records with Merge replication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

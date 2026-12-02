@@ -1,8 +1,8 @@
 ---
 title: How Merge Replication Tracks and Enumerates Changes
 description: After a publication or subscription is initialized, merge replication tracks and enumerates all changes to the data in published tables.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 07/18/2025
 ms.service: sql

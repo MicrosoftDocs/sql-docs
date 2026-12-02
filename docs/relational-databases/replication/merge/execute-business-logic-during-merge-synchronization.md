@@ -1,8 +1,8 @@
 ---
 title: "Business logic for Merge synchronization"
 description: Learn about writing managed assembly code tor the business logic used for synchronization for Merge Replication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

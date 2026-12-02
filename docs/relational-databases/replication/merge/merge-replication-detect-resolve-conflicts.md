@@ -1,8 +1,8 @@
 ---
 title: How Merge Replication Detects and Resolves Conflicts
 description: Learn how merge replication resolves when a change made at one node could conflict with a change made to the same data at another node.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 07/18/2025
 ms.service: sql

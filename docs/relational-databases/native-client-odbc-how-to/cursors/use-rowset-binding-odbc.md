@@ -1,8 +1,8 @@
 ---
 title: "Use Rowset Binding (ODBC)"
 description: "Use Rowset Binding (ODBC)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: native-client

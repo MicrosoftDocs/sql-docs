@@ -1,8 +1,8 @@
 ---
 title: "Replication Agent Administration"
 description: Learn about managing replication agents, which perform tasks for replication, like creating copies of schema and data and propagating changes between servers.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 04/07/2025
 ms.service: sql

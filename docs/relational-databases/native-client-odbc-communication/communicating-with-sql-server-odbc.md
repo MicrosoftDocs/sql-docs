@@ -1,8 +1,8 @@
 ---
 title: "Communicating with SQL Server (ODBC)"
 description: Learn how an ODBC application communicates with an instance of SQL Server by using connections and connection resources.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: native-client

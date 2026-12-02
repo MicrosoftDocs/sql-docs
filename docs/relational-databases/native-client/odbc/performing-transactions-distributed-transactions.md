@@ -1,8 +1,8 @@
 ---
 title: "Create a distributed transactions"
 description: Applications can use MSDTC to extend or distribute a transaction across several instances of SQL Server. A .NET class can also distribute a transaction.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "05/13/2019"
 ms.service: sql
 ms.subservice: native-client

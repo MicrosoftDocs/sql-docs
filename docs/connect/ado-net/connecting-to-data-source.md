@@ -4,7 +4,7 @@ description: Open, close, monitor, and identify Microsoft.Data.SqlClient connect
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto, davidengel, paulmedynski, cmalhotra
-ms.date: 10/21/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -26,6 +26,8 @@ Use short-lived `SqlConnection` objects for units of work. Don't keep one global
 
 ## Create the project
 
+The samples use Microsoft.Data.SqlClient 8.0.0, which supports .NET 10 and later versions, and .NET Framework 4.6.2 and later versions. If your app targets .NET 8 or .NET 9, use version 7.1.2 instead. For more information, see [Understand target frameworks](download-microsoft-sqlclient-data-provider.md#understand-target-frameworks).
+
 Microsoft.Data.SqlClient 7.0 and later versions need the version-matched `Microsoft.Data.SqlClient.Extensions.Azure` package for driver-provided Microsoft Entra ID authentication modes, such as `Active Directory Default`. If your app uses only SQL authentication or Windows integrated authentication, you can omit it.
 
 ### [.NET](#tab/dotnet)
@@ -35,8 +37,8 @@ In an empty folder, run these commands:
 ```console
 dotnet new console --framework net10.0 --name SqlClientConnect
 cd SqlClientConnect
-dotnet add package Microsoft.Data.SqlClient --version 7.1.2
-dotnet add package Microsoft.Data.SqlClient.Extensions.Azure --version 7.1.2
+dotnet add package Microsoft.Data.SqlClient --version 8.0.0
+dotnet add package Microsoft.Data.SqlClient.Extensions.Azure --version 8.0.0
 ```
 
 ### [.NET Framework](#tab/netframework)
@@ -59,8 +61,8 @@ Replace the contents of `SqlClientConnect.csproj` with this project file, which 
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
-    <PackageReference Include="Microsoft.Data.SqlClient.Extensions.Azure" Version="7.1.2" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Data.SqlClient.Extensions.Azure" Version="8.0.0" />
   </ItemGroup>
 
 </Project>

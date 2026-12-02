@@ -1,8 +1,8 @@
 ---
 title: Streaming support for BLOB output parameters (Native Client OLE DB provider)
 description: "Streaming Support for BLOB Output Parameters in SQL Server Native Client"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: native-client

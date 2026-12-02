@@ -1,8 +1,8 @@
 ---
 title: "Understand the WMI Provider for Server Events"
 description: Learn how the WMI Provider for Server Events uses Windows Management Instrumentation to monitor events by turning SQL Server into a managed WMI object.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 10/30/2023
 ms.service: sql

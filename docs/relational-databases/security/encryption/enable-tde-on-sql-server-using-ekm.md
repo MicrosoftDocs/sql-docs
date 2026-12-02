@@ -1,8 +1,8 @@
 ---
 title: "Enable TDE on SQL Server Using EKM"
 description: Enable transparent data encryption in SQL Server to protect a database key by using an asymmetric key in an extensible key management module with Transact-SQL.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 01/20/2026
 ai-usage: ai-assisted

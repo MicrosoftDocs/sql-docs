@@ -1,8 +1,8 @@
 ---
 title: "Finding More Information"
 description: "Finding More SQL Server Native Client Information"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

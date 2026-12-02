@@ -2,8 +2,8 @@
 title: Deprecated Database Engine Features
 titleSuffix: SQL Server 2017
 description: Find out about deprecated Database Engine features that are still available in SQL Server 2017 (14.x), but shouldn't be used in new applications.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 11/18/2025
 ms.service: sql

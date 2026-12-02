@@ -1,8 +1,8 @@
 ---
 title: "Create a SQL Server Agent Alert with the WMI Provider"
 description: Create a SQL Server Agent alert that responds to specific events. This simple alert saves XML deadlock graph events in a table for later analysis.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 10/30/2023
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "OUTPUT clause, OLE DB"
 description: "Using the OUTPUT Clause with OLE DB in SQL Server Native Client"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/03/2017"
 ms.service: sql
 ms.subservice: native-client

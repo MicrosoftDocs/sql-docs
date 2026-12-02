@@ -1,8 +1,8 @@
 ---
 title: "Getting Started in Visual C# .NET"
 description: "SMO Programming - Getting Started in Visual C# .NET"
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/02/2016"
 ms.service: sql
 ms.topic: quickstart

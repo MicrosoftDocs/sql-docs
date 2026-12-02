@@ -1,8 +1,8 @@
 ---
 title: "Delete a Data Source (ODBC)"
 description: Learn how to delete a data source by using ODBC Administrator, programmatically, or using a file, before using ODBC applications with SQL Server 2005 or later.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "08/01/2016"
 ms.service: sql
 ms.subservice: native-client

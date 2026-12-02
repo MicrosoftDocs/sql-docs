@@ -1,8 +1,8 @@
 ---
 title: "Use Date and Time Types"
 description: Learn how to initialize the date/time data structures that were added in SQL Server 2008.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 07/24/2025
 ms.service: sql

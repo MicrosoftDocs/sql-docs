@@ -1,8 +1,8 @@
 ---
 title: "Add a Data Source (ODBC)"
 description: Learn how SQL Server ODBC driver calls stored procedures as remote stored procedures in SQL Server using the remote stored procedure call mechanism.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/15/2024"
 ms.service: sql
 ms.subservice: native-client

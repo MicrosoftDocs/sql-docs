@@ -1,8 +1,8 @@
 ---
 title: API support for date and time enhancements (Native Client OLE DB provider)
 description: "OLE DB API Support for Date and Time Enhancements (Native Client OLE DB provider)"
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.date: "03/06/2017"
 ms.service: sql
 ms.topic: "reference"

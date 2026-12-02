@@ -1,8 +1,8 @@
 ---
 title: "Conversions Performed from Server to Client"
 description: "SQL Server Native Client Conversions Performed from Server to Client"
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.date: "03/14/2017"
 ms.service: sql
 ms.topic: "reference"

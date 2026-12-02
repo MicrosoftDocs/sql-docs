@@ -1,8 +1,8 @@
 ---
 title: "Set the Expiration Period for Subscriptions"
 description: "Set the Expiration Period for Subscriptions"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

@@ -1,8 +1,8 @@
 ---
 title: "SqlServiceType Property (SqlService)"
 description: "SqlServiceType Property (SqlService Class)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 12/16/2025
 ms.service: sql
 ms.subservice: wmi

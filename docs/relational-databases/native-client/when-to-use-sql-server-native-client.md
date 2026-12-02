@@ -1,8 +1,8 @@
 ---
 title: "When to Use"
 description: Decide whether to use SQL Server Native Client, which is one of several technologies that you can use to access data in a SQL Server database.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

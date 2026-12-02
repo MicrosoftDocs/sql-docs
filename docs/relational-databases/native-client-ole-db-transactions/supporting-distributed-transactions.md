@@ -1,8 +1,8 @@
 ---
 title: Support distributed transactions (Native Client OLE DB provider)
 description: "Supporting Distributed Transactions in SQL Server Native Client"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 04/19/2023
 ms.service: sql

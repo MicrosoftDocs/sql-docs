@@ -1,8 +1,8 @@
 ---
 title: "Data types (Native Client OLE DB provider)"
 description: "SQL Server Native Client Data Types (OLE DB)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

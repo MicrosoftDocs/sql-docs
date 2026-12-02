@@ -1,8 +1,8 @@
 ---
 title: "How To: Configure Target Services for Full Dialog Security (Transact-SQL)"
 description: "SQL Server uses dialog security for any conversation to a service for which a remote service binding exists in the database that hosts the initiating service."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/02/2025
 ms.service: sql

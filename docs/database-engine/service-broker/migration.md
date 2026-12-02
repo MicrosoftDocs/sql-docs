@@ -1,8 +1,8 @@
 ---
 title: "Migration (Service Broker)"
 description: "The usual process for migrating a Service Broker application is to move the database that contains the application to another instance of the Database Engine."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "Lesson 1: Create the Databases"
 description: "In this lesson, you learn to create the databases and enable the trustworthy option."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/03/2025
 ms.service: sql

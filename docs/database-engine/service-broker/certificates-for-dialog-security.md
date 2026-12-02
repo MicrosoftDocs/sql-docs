@@ -1,8 +1,8 @@
 ---
 title: Certificates for Dialog Security
 description: "When a conversation begins, Service Broker uses remote service bindings to locate the certificate to use for the conversation."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

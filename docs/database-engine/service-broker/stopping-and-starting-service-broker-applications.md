@@ -1,8 +1,8 @@
 ---
 title: Stop and Start Service Broker Applications
 description: "Sometimes it may be necessary to temporarily stop a Service Broker application."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

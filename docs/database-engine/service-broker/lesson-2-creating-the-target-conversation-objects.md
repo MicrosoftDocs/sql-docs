@@ -1,8 +1,8 @@
 ---
 title: "Lesson 2: Create the Target Conversation Objects"
 description: "In this lesson, you learn to build all the objects that enable a database to be the target of a conversation from another database."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/03/2025
 ms.service: sql

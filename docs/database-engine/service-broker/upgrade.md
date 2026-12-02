@@ -1,8 +1,8 @@
 ---
 title: "Upgrade (Service Broker)"
 description: "Service Broker operations do not change when a database or an instance of the Database Engine is upgraded."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

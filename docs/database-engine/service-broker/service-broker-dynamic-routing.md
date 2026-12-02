@@ -1,8 +1,8 @@
 ---
 title: Service Broker Dynamic Routing
 description: "For most scenarios, Service Broker applications use routes configured by an administrator."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

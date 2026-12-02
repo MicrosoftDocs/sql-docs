@@ -1,8 +1,8 @@
 ---
 title: "Security Overview (Service Broker)"
 description: "Service Broker helps you write highly scalable database applications that are also secure and reliable."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

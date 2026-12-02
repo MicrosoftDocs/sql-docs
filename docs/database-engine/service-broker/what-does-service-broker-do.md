@@ -1,8 +1,8 @@
 ---
 title: What Does Service Broker Do?
 description: "Service Broker helps developers build asynchronous, loosely coupled applications in which independent components work together to accomplish a task."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

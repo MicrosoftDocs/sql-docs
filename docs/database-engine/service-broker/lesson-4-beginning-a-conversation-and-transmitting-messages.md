@@ -1,8 +1,8 @@
 ---
 title: "Lesson 4: Begin a Conversation and Transmit Messages"
 description: "In this lesson, you learn to start a conversation that spans two databases in the same instance of the Database Engine."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

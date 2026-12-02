@@ -1,8 +1,8 @@
 ---
 title: "How To: Allow Service Broker Network Access by Using Certificates (Transact-SQL)"
 description: Learn how to create a user for the other Service Broker instance and install the certificate for the other instance.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: Troubleshoot Routing and Message Delivery
 description: "This section provides suggestions to correct common problems related to routing and message delivery."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/03/2025
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: Uninstall Service Broker Applications
 description: "You must uninstall a Service Broker application only when the database continues to be hosted in the same instance, but no longer provides the service that the application implements."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/03/2025
 ms.service: sql

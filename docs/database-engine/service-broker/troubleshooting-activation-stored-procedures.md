@@ -1,8 +1,8 @@
 ---
 title: Troubleshoot Activation Stored Procedures
 description: "Activated stored procedures run on a background session."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

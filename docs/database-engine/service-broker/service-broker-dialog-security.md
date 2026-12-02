@@ -1,8 +1,8 @@
 ---
 title: Service Broker Dialog Security
 description: "Dialog security provides encryption, remote authentication, and remote authorization for a specific conversation."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/03/2025
 ms.service: sql

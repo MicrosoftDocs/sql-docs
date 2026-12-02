@@ -1,8 +1,8 @@
 ---
 title: "Lesson 4: Drop the Conversation Objects"
 description: "In this lesson, you learn to drop the objects that enabled a database to support a conversation using an internal activation stored procedure."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

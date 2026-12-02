@@ -1,8 +1,8 @@
 ---
 title: Event-Based Activation
 description: "SQL Server provides a queue activation event to notify external applications when a queue has messages to process."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

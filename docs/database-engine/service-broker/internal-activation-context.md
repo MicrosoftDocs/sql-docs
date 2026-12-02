@@ -1,8 +1,8 @@
 ---
 title: Internal Activation Context
 description: Learn about the execution context for a stored procedure that is started by internal activation.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/03/2025
 ms.service: sql

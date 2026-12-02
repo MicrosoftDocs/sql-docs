@@ -1,8 +1,8 @@
 ---
 title: Service Script Example
 description: "This Transact-SQL code sample defines a service that archives untyped XML documents."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

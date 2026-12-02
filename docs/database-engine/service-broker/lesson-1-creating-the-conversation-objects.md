@@ -1,8 +1,8 @@
 ---
 title: "Lesson 1: Create the Conversation Objects"
 description: "In this lesson, you learn to build all the objects that enable a database to support a conversation in the database."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/03/2025
 ms.service: sql

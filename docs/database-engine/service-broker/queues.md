@@ -1,8 +1,8 @@
 ---
 title: Queues
 description: "Queues store messages. When Service Broker receives a message for a service, Service Broker inserts the message into the queue for that service."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

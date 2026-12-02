@@ -1,8 +1,8 @@
 ---
 title: "How To: Activate Service Broker Message Delivery in Databases (Transact-SQL)"
 description: "By default, Service Broker message delivery is active in a database when the database is created."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

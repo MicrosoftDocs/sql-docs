@@ -1,8 +1,8 @@
 ---
 title: Create Service Broker Services
 description: "The definition of a Service Broker service includes the names of the contracts for which the service is a target."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

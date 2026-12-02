@@ -1,8 +1,8 @@
 ---
 title: Benefits of Programming with Service Broker
 description: "Queuing and asynchronous messaging are needed for many database applications today."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

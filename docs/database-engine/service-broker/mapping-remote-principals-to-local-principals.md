@@ -1,8 +1,8 @@
 ---
 title: Map Remote Principals to Local Principals
 description: "Service Broker dialog security uses certificates to map remote operations to a local security principal."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

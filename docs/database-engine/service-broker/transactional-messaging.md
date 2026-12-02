@@ -1,8 +1,8 @@
 ---
 title: Transactional Messaging
 description: "The foundation of the Service Broker programming model is transactional messaging."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

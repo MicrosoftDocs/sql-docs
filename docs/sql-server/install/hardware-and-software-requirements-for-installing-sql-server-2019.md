@@ -1,8 +1,8 @@
 ---
 title: "SQL Server 2019: Hardware and Software Requirements"
 description: A list of hardware, software, and operating system requirements for installing and running SQL Server 2019.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 07/20/2026
 ms.service: sql
 ms.subservice: release-landing

@@ -1,8 +1,8 @@
 ---
 title: "Network Protocols and Network Libraries"
 description: A server can be configured to monitor multiple network protocols. You can change the configuration using the SQL Server Configuration Manager.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/07/2025
 ms.service: sql
 ms.subservice: install

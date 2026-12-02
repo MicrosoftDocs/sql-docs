@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_change_agent_profile (Transact-SQL)"
 description: Changes a parameter of a replication agent profile stored in the MSagent_profiles table.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

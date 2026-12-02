@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helpmergepullsubscription (Transact-SQL)"
 description: Returns information about pull subscriptions that exist at a Subscriber.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

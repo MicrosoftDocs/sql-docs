@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_registercustomresolver (Transact-SQL)"
 description: Registers a business logic handler or a COM-based custom resolver that can be invoked during the merge replication synchronization process.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

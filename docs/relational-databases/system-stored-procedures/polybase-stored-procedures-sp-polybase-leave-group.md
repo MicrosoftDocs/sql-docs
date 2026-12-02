@@ -1,8 +1,8 @@
 ---
 title: "sp_polybase_leave_group (Transact-SQL)"
 description: Removes a SQL Server instance from a PolyBase group for scale-out computation.
-author: HugoMSFT
-ms.author: hudequei
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql

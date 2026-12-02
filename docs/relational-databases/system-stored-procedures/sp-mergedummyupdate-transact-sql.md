@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_mergedummyupdate (Transact-SQL)"
 description: "Does a dummy update on the given row so that it sends again during the next merge."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

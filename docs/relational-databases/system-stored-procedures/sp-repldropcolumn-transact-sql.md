@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_repldropcolumn (Transact-SQL)"
 description: sp_repldropcolumn drops a column from an existing table article that was published.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "sp_enumdsn (Transact-SQL)"
 description: Returns a list of all defined ODBC and OLE DB data source names for a server running under a specific Windows user account.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql

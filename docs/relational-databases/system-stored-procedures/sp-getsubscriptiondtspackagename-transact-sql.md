@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_getsubscriptiondtspackagename (Transact-SQL)"
 description: Returns the name of the Data Transformation Services (DTS) package used to transform data before sending them to a Subscriber.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

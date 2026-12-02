@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_browsemergesnapshotfolder (Transact-SQL)"
 description: Returns the complete path for the latest snapshot generated for a merge publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

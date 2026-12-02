@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_mergecleanupmetadata (Transact-SQL)"
 description: "Only for use in replication topologies with servers running versions of SQL Server 2000 before Service Pack 1."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

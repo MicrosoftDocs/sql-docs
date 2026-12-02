@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_addmergepullsubscription (Transact-SQL)"
 description: Adds a pull subscription to a merge publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

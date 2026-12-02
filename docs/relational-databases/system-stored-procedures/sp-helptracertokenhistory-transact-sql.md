@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helptracertokenhistory (Transact-SQL)"
 description: sp_helptracertokenhistory returns detailed latency information for specified tracer tokens, with one row being returned for each Subscriber.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

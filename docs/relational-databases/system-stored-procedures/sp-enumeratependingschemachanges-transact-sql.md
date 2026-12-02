@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_enumeratependingschemachanges (Transact-SQL)"
 description: sp_enumeratependingschemachanges returns a list of all pending schema changes.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

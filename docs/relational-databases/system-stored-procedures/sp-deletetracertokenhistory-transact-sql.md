@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_deletetracertokenhistory (Transact-SQL)"
 description: Removes tracer token records from the MStracer_tokens and MStracer_history system tables.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

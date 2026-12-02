@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_copymergesnapshot (Transact-SQL)"
 description: "Copies the snapshot folder of the specified publication to the folder listed in the @destination_folder."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_addsynctriggers (Transact-SQL)"
 description: Creates triggers at the Subscriber used with all types of updatable subscriptions.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

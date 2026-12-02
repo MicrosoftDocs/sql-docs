@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_resyncmergesubscription (Transact-SQL)"
 description: Resynchronizes a merge subscription to a known validation state that you specify.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_changeqreader_agent (Transact-SQL)"
 description: sp_changeqreader_agent changes security properties of a Queue Reader agent.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

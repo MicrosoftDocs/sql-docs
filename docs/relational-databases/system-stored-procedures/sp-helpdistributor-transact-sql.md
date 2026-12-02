@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helpdistributor (Transact-SQL)"
 description: "Lists information about the Distributor, distribution database, working directory, and SQL Server Agent user account."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

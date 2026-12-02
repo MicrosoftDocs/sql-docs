@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helparticledts (Transact-SQL)"
 description: sp_helparticledts is used to get information on the correct custom task names to use, when creating a transformation subscription using Visual Basic.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

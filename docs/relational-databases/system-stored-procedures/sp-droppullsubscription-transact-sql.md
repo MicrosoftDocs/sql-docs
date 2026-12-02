@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_droppullsubscription (Transact-SQL)"
 description: sp_droppullsubscription drops a subscription at the current database of the Subscriber.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

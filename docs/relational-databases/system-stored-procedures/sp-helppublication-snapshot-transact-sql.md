@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helppublication_snapshot (Transact-SQL)"
 description: sp_helppublication_snapshot returns information on the Snapshot agent for a given publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

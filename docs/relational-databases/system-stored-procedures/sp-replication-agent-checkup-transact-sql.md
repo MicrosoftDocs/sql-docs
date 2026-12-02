@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_replication_agent_checkup (Transact-SQL)"
 description: Checks each distribution database for running replication agents with no logged history in the specified heartbeat interval.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

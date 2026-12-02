@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_changesubscriber (Transact-SQL)"
 description: sp_changesubscriber changes the options for a Subscriber.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

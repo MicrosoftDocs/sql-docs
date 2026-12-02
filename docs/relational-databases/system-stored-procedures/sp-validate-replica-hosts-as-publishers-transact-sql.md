@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_validate_replica_hosts_as_publishers (Transact-SQL)"
 description: Describes the sp_validate_replica_hosts_as_publishers stored procedure that allows all secondary replicas to be validated.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

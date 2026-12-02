@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helpreplicationoption (Transact-SQL)"
 description: sp_helpreplicationoption shows the types of replication options enabled for a server.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

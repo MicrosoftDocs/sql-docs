@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helpmergepartition (Transact-SQL)"
 description: "Returns partition information for the specified merge publication."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

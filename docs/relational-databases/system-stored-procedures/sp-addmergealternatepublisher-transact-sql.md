@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_addmergealternatepublisher (Transact-SQL)"
 description: Adds the ability for a Subscriber to use an alternate synchronization partner.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

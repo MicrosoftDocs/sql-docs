@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helppeerresponses (Transact-SQL)"
 description: sp_helppeerresponses returns all responses to a specific status request received from a participant in a peer-to-peer replication topology.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

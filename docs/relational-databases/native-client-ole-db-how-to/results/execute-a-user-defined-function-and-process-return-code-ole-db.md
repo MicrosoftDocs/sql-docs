@@ -1,8 +1,8 @@
 ---
 title: "User-Defined Function, Return Code (OLE DB)"
 description: "Execute a SQL Server Native Client User-Defined Function and Process Return Code (OLE DB)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

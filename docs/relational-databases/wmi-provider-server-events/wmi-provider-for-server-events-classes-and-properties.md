@@ -1,8 +1,8 @@
 ---
 title: "WMI Provider for Server Events classes and properties"
 description: "WMI Provider for Server Events classes and properties."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 10/30/2023
 ms.service: sql

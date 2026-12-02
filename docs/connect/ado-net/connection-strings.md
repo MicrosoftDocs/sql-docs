@@ -4,7 +4,7 @@ description: Learn the syntax of Microsoft.Data.SqlClient connection strings, an
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto, davidengel, paulmedynski, cmalhotra
-ms.date: 10/21/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -300,7 +300,7 @@ Microsoft.Data.SqlClient doesn't accept ODBC or OLE DB keywords such as `Driver`
 - On .NET, `Network Library`, `Connection Reset`, and `Transparent Network IP Resolution` aren't supported. Remove them.
 - `Context Connection=true` isn't supported.
 - `Asynchronous Processing` isn't a supported keyword and throws `ArgumentException`. Remove it. Asynchronous methods work without it.
-- `Type System Version=SQL Server 2000` isn't supported. Creating the connection throws `ArgumentException`. Use `Latest`, `SQL Server 2012`, `SQL Server 2008`, or `SQL Server 2005`.
+- `Type System Version=SQL Server 2000` isn't supported. Creating the connection throws `ArgumentException`. Use `Latest`, `SQL Server 2012`, or `SQL Server 2008`. Microsoft.Data.SqlClient 7.1.2 and earlier versions also accept `SQL Server 2005`. Starting with 8.0.0, `SQL Server 2005` throws `ArgumentException` too.
 
 ## Related content
 

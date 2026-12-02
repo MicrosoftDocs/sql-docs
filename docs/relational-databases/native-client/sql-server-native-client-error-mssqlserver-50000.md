@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_50000"
 description: "SQL Server Native Client Error MSSQLSERVER_50000"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

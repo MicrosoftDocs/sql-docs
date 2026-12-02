@@ -1,8 +1,8 @@
 ---
 title: "Manage trigger security"
 description: "Manage trigger security."
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: vanto
 ms.date: 05/24/2024
 ms.service: sql

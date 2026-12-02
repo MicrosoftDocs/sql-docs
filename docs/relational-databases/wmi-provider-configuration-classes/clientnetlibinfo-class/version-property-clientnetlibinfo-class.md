@@ -1,8 +1,8 @@
 ---
 title: "Version Property (ClientNetLibInfo)"
 description: "Version Property (ClientNetLibInfo Class)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/04/2017"
 ms.service: sql
 ms.subservice: wmi

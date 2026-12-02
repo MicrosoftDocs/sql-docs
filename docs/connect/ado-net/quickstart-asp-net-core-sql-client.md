@@ -4,7 +4,7 @@ description: Build an ASP.NET Core minimal API that reads its connection string 
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto, davidengel, paulmedynski, cmalhotra
-ms.date: 10/21/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: quickstart
@@ -15,7 +15,7 @@ ai-usage: ai-assisted
 
 # Quickstart: Use Microsoft.Data.SqlClient in an ASP.NET Core app
 
-In this quickstart, you build an ASP.NET Core minimal API with Microsoft.Data.SqlClient 7.1.2.
+In this quickstart, you build an ASP.NET Core minimal API with Microsoft.Data.SqlClient 8.0.0.
 
 You start with an empty folder, the .NET SDK, and a SQL Server or Azure SQL database that you can reach from your computer. You finish with a web API that adds a message to a table and reads it back by ID.
 
@@ -34,7 +34,7 @@ The app uses the same `dbo.SqlClientQuickstart` table as [Quickstart: Connect an
 - A database that you can connect to. To create one, see the [prerequisites in the console quickstart](get-started-sqlclient-driver.md#prerequisites).
 - `curl` or PowerShell to send requests to the API.
 
-Current ASP.NET Core runs on .NET, not .NET Framework. To use the driver from .NET Framework, see [.NET Framework projects](download-microsoft-sqlclient-data-provider.md#net-framework-projects).
+On .NET, Microsoft.Data.SqlClient 8.0.0 supports only .NET 10 and later versions. If your app targets .NET 8 or .NET 9, use version 7.1.2 instead. Current ASP.NET Core runs on .NET, not .NET Framework. To use the driver from .NET Framework, see [.NET Framework projects](download-microsoft-sqlclient-data-provider.md#net-framework-projects).
 
 The database identity needs permission to connect and to create, insert into, and select from a table.
 
@@ -45,8 +45,8 @@ In an empty folder, run these commands:
 ```console
 dotnet new web --framework net10.0 --name SqlClientWebQuickstart
 cd SqlClientWebQuickstart
-dotnet add package Microsoft.Data.SqlClient --version 7.1.2
-dotnet add package Microsoft.Data.SqlClient.Extensions.Azure --version 7.1.2
+dotnet add package Microsoft.Data.SqlClient --version 8.0.0
+dotnet add package Microsoft.Data.SqlClient.Extensions.Azure --version 8.0.0
 dotnet user-secrets init
 ```
 
@@ -210,14 +210,14 @@ sealed class MessageStore(IConfiguration configuration)
 Start the app on a fixed port:
 
 ```console
-dotnet run --urls http://localhost:5000
+dotnet run --urls http://localhost:5080
 ```
 
 At startup, the app creates the table if it doesn't exist. When the app is ready, the output includes these lines:
 
 ```output
 info: Microsoft.Hosting.Lifetime[14]
-      Now listening on: http://localhost:5000
+      Now listening on: http://localhost:5080
 info: Microsoft.Hosting.Lifetime[0]
       Application started. Press Ctrl+C to shut down.
 info: Microsoft.Hosting.Lifetime[0]
@@ -233,8 +233,8 @@ Leave the app running and open a second terminal. Add a message with a POST requ
 For PowerShell:
 
 ```powershell
-Invoke-RestMethod -Method Post -Uri http://localhost:5000/messages -ContentType application/json -Body (@{ text = 'Hello from ASP.NET Core' } | ConvertTo-Json)
-Invoke-RestMethod http://localhost:5000/messages/1
+Invoke-RestMethod -Method Post -Uri http://localhost:5080/messages -ContentType application/json -Body (@{ text = 'Hello from ASP.NET Core' } | ConvertTo-Json)
+Invoke-RestMethod http://localhost:5080/messages/1
 ```
 
 PowerShell formats each JSON response as a table. The first row is the `201 Created` response to the POST request, and the second row is the GET response:
@@ -253,8 +253,8 @@ In Windows PowerShell, `curl` is an alias for `Invoke-WebRequest`, which doesn't
 For Command Prompt:
 
 ```cmd
-curl -X POST http://localhost:5000/messages -H "Content-Type: application/json" -d "{\"text\":\"Hello from ASP.NET Core\"}"
-curl http://localhost:5000/messages/1
+curl -X POST http://localhost:5080/messages -H "Content-Type: application/json" -d "{\"text\":\"Hello from ASP.NET Core\"}"
+curl http://localhost:5080/messages/1
 ```
 
 Command Prompt doesn't treat single quotes as quote characters, so the JSON body uses double quotes escaped with backslashes. Each command prints the JSON response:
@@ -267,8 +267,8 @@ Command Prompt doesn't treat single quotes as quote characters, so the JSON body
 For Bash:
 
 ```bash
-curl -X POST http://localhost:5000/messages -H "Content-Type: application/json" -d '{"text":"Hello from ASP.NET Core"}'
-curl http://localhost:5000/messages/1
+curl -X POST http://localhost:5080/messages -H "Content-Type: application/json" -d '{"text":"Hello from ASP.NET Core"}'
+curl http://localhost:5080/messages/1
 ```
 
 ```output
@@ -294,7 +294,7 @@ Press Ctrl+C in the first terminal to stop the app.
 | Error or symptom | What to check | More information |
 | --- | --- | --- |
 | `Set the ConnectionStrings:Quickstart configuration value.` | The app didn't find the connection string. Run `dotnet user-secrets list` in the project folder, and check that the app runs in the `Development` environment. | [Safe storage of app secrets in development in ASP.NET Core](/aspnet/core/security/app-secrets) |
-| `System.ArgumentException: Cannot find an authentication provider for 'ActiveDirectoryDefault'` at startup | The connection string uses an `Active Directory` authentication mode, but the project doesn't reference `Microsoft.Data.SqlClient.Extensions.Azure`. Add the package with the same version as `Microsoft.Data.SqlClient`. | [Microsoft Entra authentication moves to an extension package in 7.0](microsoft-data-sql-client-release-notes.md#entra-auth-extension-package) |
+| `Cannot find an authentication provider for 'ActiveDirectoryDefault'` at startup. The exception is `SqlException` in 8.0.0 and `System.ArgumentException` in 7.1.2 and earlier versions. | The connection string uses one of the `Active Directory` authentication modes, but the project doesn't reference `Microsoft.Data.SqlClient.Extensions.Azure`. Add the package with the same version as `Microsoft.Data.SqlClient`. | [Microsoft Entra authentication moves to an extension package in 7.0](microsoft-data-sql-client-release-notes.md#entra-auth-extension-package) |
 | `SqlException` at startup | The app couldn't connect or create the table. The error number identifies the cause, such as 18456 for a failed login. | [Troubleshoot in the console quickstart](get-started-sqlclient-driver.md#troubleshoot) |
 | `415 Unsupported Media Type` | The request doesn't set `Content-Type: application/json`. | [Minimal APIs quick reference](/aspnet/core/fundamentals/minimal-apis) |
 | `Cannot bind parameter 'Headers'` | You ran the curl command in Windows PowerShell, where `curl` runs `Invoke-WebRequest`. Use the PowerShell commands in [Call the API](#call-the-api). | [Invoke-RestMethod](/powershell/module/microsoft.powershell.utility/invoke-restmethod) |

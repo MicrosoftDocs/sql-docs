@@ -1,8 +1,8 @@
 ---
 title: "Converting from DB-Library to ODBC Bulk Copy"
 description: "Converting from DB-Library to ODBC Bulk Copy"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: native-client

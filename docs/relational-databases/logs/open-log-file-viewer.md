@@ -1,8 +1,8 @@
 ---
 title: "Open Log File Viewer"
 description: Learn to use Log File Viewer in SQL Server Management Studio to access information about errors and events that are captured in several logs.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 12/16/2025
 ms.service: sql
 ms.subservice: supportability

@@ -1,8 +1,8 @@
 ---
 title: "SetStrValue Method (SqlServiceAdvancedProperty)"
 description: "SetStrValue Method (SqlServiceAdvancedProperty Class)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: wmi

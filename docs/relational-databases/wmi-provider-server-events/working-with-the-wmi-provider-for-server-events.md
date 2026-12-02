@@ -1,8 +1,8 @@
 ---
 title: "Work with the WMI Provider for Server Events"
 description: Consider these guidelines to program using the WMI Provider for Server Events. Learn about enabling Service Broker, connection strings, and permissions.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 10/30/2023
 ms.service: sql

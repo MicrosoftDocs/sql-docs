@@ -1,8 +1,8 @@
 ---
 title: "Executing Statements (ODBC)"
 description: "Executing Statements (ODBC)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

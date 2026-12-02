@@ -1,8 +1,8 @@
 ---
 title: "UTF-16 Support"
 description: Learn about support for UTF-16 in a fixed-length buffer in SQL Server Native Client, beginning with SQL Server 2012.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

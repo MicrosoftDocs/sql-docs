@@ -1,8 +1,8 @@
 ---
 title: SqlErrorLogFile class
 description: Provides properties for viewing information about a SQL Server log file.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 02/23/2023
 ms.service: sql

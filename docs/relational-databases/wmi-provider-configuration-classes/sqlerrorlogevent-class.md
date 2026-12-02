@@ -1,8 +1,8 @@
 ---
 title: SqlErrorLogEvent class
 description: Provides properties for viewing events in a specified SQL Server log file.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 02/23/2023
 ms.service: sql

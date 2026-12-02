@@ -1,8 +1,8 @@
 ---
 title: "SetProtocolsOrder Method (ClientNetworkProtocol)"
 description: "SetProtocolsOrder Method (ClientNetworkProtocol Class)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: wmi

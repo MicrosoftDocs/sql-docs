@@ -1,8 +1,8 @@
 ---
 title: "sql_variant Support for Date and Time Types"
 description: "sql_variant Support for Date and Time Types"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/03/2017"
 ms.service: sql
 ms.subservice: native-client

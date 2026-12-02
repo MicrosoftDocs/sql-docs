@@ -4,7 +4,7 @@ description: Review supported Microsoft.Data.SqlClient releases, support dates, 
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto, davidengel, paulmedynski, cmalhotra
-ms.date: 11/13/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: reference
@@ -26,7 +26,8 @@ Microsoft.Data.SqlClient ships independently of .NET. A supported application us
 
 | Version | Initial release | Latest patch | Patch release | Support level | End of support |
 | --- | --- | --- | --- | --- | --- |
-| 7.1 | September 17, 2026 | [7.1.2](https://www.nuget.org/packages/Microsoft.Data.SqlClient/7.1.2) | November 12, 2026 | STS | To be determined by the next release |
+| 8.0 | November 26, 2026 | [8.0.0](https://www.nuget.org/packages/Microsoft.Data.SqlClient/8.0.0) | November 26, 2026 | STS | To be determined by the next release |
+| 7.1 | September 17, 2026 | [7.1.2](https://www.nuget.org/packages/Microsoft.Data.SqlClient/7.1.2) | November 12, 2026 | STS | February 26, 2027 |
 | 7.0 | March 17, 2026 | [7.0.4](https://www.nuget.org/packages/Microsoft.Data.SqlClient/7.0.4) | November 12, 2026 | STS | December 17, 2026 |
 | 6.1 | August 14, 2025 | [6.1.8](https://www.nuget.org/packages/Microsoft.Data.SqlClient/6.1.8) | October 28, 2026 | LTS | August 14, 2028 |
 
@@ -53,30 +54,30 @@ Upgrade applications on an out-of-support line. Review [What's new in Microsoft.
 
 ## Target frameworks
 
-Microsoft.Data.SqlClient 7.1 supports applications that target:
+| Release line | .NET | .NET Framework |
+| --- | --- | --- |
+| 8.0 | .NET 10 and later versions | 4.6.2 and later versions |
+| 7.1, 7.0, and 6.1 | .NET 8 and later versions | 4.6.2 and later versions |
 
-| Application target | Operating systems |
-| --- | --- |
-| .NET 8 or later | Supported Windows, Linux, and macOS versions for the selected .NET version |
-| .NET Framework 4.6.2 or later | Supported Windows versions for the selected .NET Framework version |
+.NET applications run on the Windows, Linux, and macOS versions supported by the selected .NET version. .NET Framework applications run on the Windows versions supported by the selected .NET Framework version.
 
-The package includes a .NET Standard 2.0 compatibility asset for libraries. Executable applications must target a supported .NET or .NET Framework runtime. For deployment steps, see [Install, update, and deploy Microsoft.Data.SqlClient](download-microsoft-sqlclient-data-provider.md).
+The package includes a .NET Standard 2.0 asset for libraries. That asset doesn't add any supported runtimes. Executable applications must target a supported .NET or .NET Framework runtime. Version 8.0 doesn't support .NET 8 or .NET 9. An application on those runtimes that references 8.0 builds without errors and then throws `PlatformNotSupportedException` at run time. Keep those applications on 7.1.2 until you retarget them to .NET 10. For deployment steps, see [Install, update, and deploy Microsoft.Data.SqlClient](download-microsoft-sqlclient-data-provider.md).
 
 ## Database compatibility
 
 This matrix lists actively supported driver lines and database products. `Yes` means that the driver supports connecting to the database product. Individual features can require a newer driver, database engine, service tier, or protocol version.
 
-| Database product | 7.1 | 7.0 | 6.1 |
-| --- | --- | --- | --- |
-| [Azure SQL Database](/azure/azure-sql/database/sql-database-paas-overview) | Yes | Yes | Yes |
-| [Azure SQL Managed Instance](/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview) | Yes | Yes | Yes |
-| [Azure Synapse Analytics](/azure/synapse-analytics/overview-what-is) | Yes | Yes | Yes |
-| [SQL database in Microsoft Fabric](/fabric/database/sql/connect) | Yes | Yes | Yes |
-| [Warehouse in Microsoft Fabric](/fabric/data-warehouse/connectivity) | Yes | Yes | Yes |
-| [SQL Server 2025](../../sql-server/what-s-new-in-sql-server-2025.md) | Yes | Yes | Yes |
-| [SQL Server 2022](../../sql-server/what-s-new-in-sql-server-2022.md) | Yes | Yes | Yes |
-| [SQL Server 2019](../../sql-server/what-s-new-in-sql-server-2019.md) | Yes | Yes | Yes |
-| [SQL Server 2017](../../sql-server/what-s-new-in-sql-server-2017.md) | Yes | Yes | Yes |
+| Database product | 8.0 | 7.1 | 7.0 | 6.1 |
+| --- | --- | --- | --- | --- |
+| [Azure SQL Database](/azure/azure-sql/database/sql-database-paas-overview) | Yes | Yes | Yes | Yes |
+| [Azure SQL Managed Instance](/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview) | Yes | Yes | Yes | Yes |
+| [Azure Synapse Analytics](/azure/synapse-analytics/overview-what-is) | Yes | Yes | Yes | Yes |
+| [SQL database in Microsoft Fabric](/fabric/database/sql/connect) | Yes | Yes | Yes | Yes |
+| [Warehouse in Microsoft Fabric](/fabric/data-warehouse/connectivity) | Yes | Yes | Yes | Yes |
+| [SQL Server 2025](../../sql-server/what-s-new-in-sql-server-2025.md) | Yes | Yes | Yes | Yes |
+| [SQL Server 2022](../../sql-server/what-s-new-in-sql-server-2022.md) | Yes | Yes | Yes | Yes |
+| [SQL Server 2019](../../sql-server/what-s-new-in-sql-server-2019.md) | Yes | Yes | Yes | Yes |
+| [SQL Server 2017](../../sql-server/what-s-new-in-sql-server-2017.md) | Yes | Yes | Yes | Yes |
 
 SQL database and Warehouse in Microsoft Fabric use TDS endpoints and require Microsoft Entra authentication. Warehouse doesn't support Multiple Active Result Sets (MARS). Review the linked Fabric connectivity articles for current service-specific authentication requirements and limitations.
 
@@ -86,7 +87,8 @@ SQL database and Warehouse in Microsoft Fabric use TDS endpoints and require Mic
 
 | Version | Initial release | Latest patch | Patch release | Support level | End of support |
 | --- | --- | --- | --- | --- | --- |
-| 7.x | March 17, 2026 | [7.1.2](https://www.nuget.org/packages/Microsoft.Data.SqlClient.AlwaysEncrypted.AzureKeyVaultProvider/7.1.2) | November 12, 2026 | STS | To be determined by the next release |
+| 8.x | November 26, 2026 | [8.0.0](https://www.nuget.org/packages/Microsoft.Data.SqlClient.AlwaysEncrypted.AzureKeyVaultProvider/8.0.0) | November 26, 2026 | STS | To be determined by the next release |
+| 7.x | March 17, 2026 | [7.1.2](https://www.nuget.org/packages/Microsoft.Data.SqlClient.AlwaysEncrypted.AzureKeyVaultProvider/7.1.2) | November 12, 2026 | STS | February 26, 2027 |
 | 6.x | August 14, 2025 | [6.1.2](https://www.nuget.org/packages/Microsoft.Data.SqlClient.AlwaysEncrypted.AzureKeyVaultProvider/6.1.2) | August 19, 2025 | LTS | August 14, 2028 |
 | 5.x | February 2, 2024 | [5.1.0](https://www.nuget.org/packages/Microsoft.Data.SqlClient.AlwaysEncrypted.AzureKeyVaultProvider/5.1.0) | February 2, 2024 | LTS | February 3, 2027 |
 
@@ -104,13 +106,13 @@ The extension packages introduced with Microsoft.Data.SqlClient 7.0 initially us
 
 | Package | Latest aligned version | Initial release | Support level | End of support |
 | --- | --- | --- | --- | --- |
-| `Microsoft.Data.SqlClient.Extensions.Abstractions` | 7.1.2 | March 17, 2026 | LTS | March 17, 2029 |
-| `Microsoft.Data.SqlClient.Extensions.Azure` | 7.1.2 | March 17, 2026 | LTS | March 17, 2029 |
+| `Microsoft.Data.SqlClient.Extensions.Abstractions` | 8.0.0 | March 17, 2026 | LTS | March 17, 2029 |
+| `Microsoft.Data.SqlClient.Extensions.Azure` | 8.0.0 | March 17, 2026 | LTS | March 17, 2029 |
 
 The extension packages ship with every core driver release, and you reference the same version of both. Plan support around the core driver line, not the extension's end-of-support date:
 
 - Because the versions must match, an application that uses an extension package is supported only while its core driver line is supported. The extension's LTS date doesn't make an out-of-support core driver line supported.
-- When a core driver line reaches end of support, update the core driver and its extension packages together to a supported line. For example, after 7.0 support ends on December 17, 2026, use 7.1.2 or later for both packages.
+- When a core driver line reaches end of support, update the core driver and its extension packages together to a supported line. For example, after 7.0 support ends on December 17, 2026, use 7.1.2 and later versions for both packages. After 7.1 support ends on February 26, 2027, use 8.0.0 and later versions, which require .NET 10 or .NET Framework.
 - Since version 7.0.2, extension fixes have shipped as aligned versions alongside core driver releases. For example, the Microsoft Entra authority parsing fix in `Microsoft.Data.SqlClient.Extensions.Azure` shipped in 7.0.3.
 
 ## Supported operating systems

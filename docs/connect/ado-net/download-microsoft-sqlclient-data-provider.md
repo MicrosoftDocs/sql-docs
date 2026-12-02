@@ -4,7 +4,7 @@ description: Install Microsoft.Data.SqlClient, choose a supported release, add o
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto, davidengel, paulmedynski, cmalhotra
-ms.date: 10/21/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -19,11 +19,12 @@ Microsoft.Data.SqlClient is the supported .NET data provider for SQL Server, Azu
 
 ## Choose a release
 
-Use a supported General Availability (GA) release for production applications. The latest GA release is [Microsoft.Data.SqlClient 7.1.2](https://www.nuget.org/packages/Microsoft.Data.SqlClient/7.1.2).
+Use a supported General Availability (GA) release for production applications. The latest GA release is [Microsoft.Data.SqlClient 8.0.0](https://www.nuget.org/packages/Microsoft.Data.SqlClient/8.0.0). Version 8.0 supports .NET 10 and later versions, and .NET Framework 4.6.2 and later versions. For applications that target .NET 8 or .NET 9, the latest compatible release is 7.1.2. The 6.1 Long Term Support (LTS) line also supports those versions.
 
 | Release line | Latest version | Support level | Choose it when |
 | --- | --- | --- | --- |
-| 7.1 | [7.1.2](https://www.nuget.org/packages/Microsoft.Data.SqlClient/7.1.2) | Standard Term Support (STS) | You need current driver features and can update on the regular release cadence. |
+| 8.0 | [8.0.0](https://www.nuget.org/packages/Microsoft.Data.SqlClient/8.0.0) | Standard Term Support (STS) | You target .NET 10 or .NET Framework and need current driver features. |
+| 7.1 | [7.1.2](https://www.nuget.org/packages/Microsoft.Data.SqlClient/7.1.2) | Standard Term Support (STS) | You target .NET 8 or .NET 9, or you need time to prepare for the 8.0 changes before support ends on February 26, 2027. |
 | 7.0 | [7.0.4](https://www.nuget.org/packages/Microsoft.Data.SqlClient/7.0.4) | Standard Term Support (STS) | You need servicing fixes while you prepare to upgrade before support ends on December 17, 2026. |
 | 6.1 | [6.1.8](https://www.nuget.org/packages/Microsoft.Data.SqlClient/6.1.8) | Long Term Support (LTS) | You prefer a longer support period and don't need features introduced in 7.x. |
 
@@ -37,16 +38,16 @@ Run the following command from the directory that contains your project file:
 dotnet add package Microsoft.Data.SqlClient
 ```
 
-The command selects the latest stable version compatible with the project. To pin a version for repeatable builds, specify the version:
+The command selects the latest stable version that NuGet considers compatible with the project. Because the package contains a .NET Standard 2.0 asset, NuGet selects version 8.0.0 for a project that targets .NET 8 or .NET 9, and the application fails at run time with `PlatformNotSupportedException`. For those projects, pin version 7.1.2. To pin a version for repeatable builds, specify the version:
 
 ```console
 dotnet add package Microsoft.Data.SqlClient --version <version>
 ```
 
-The command adds a `PackageReference` element to your project file. For version 7.1.2, the project file contains this line:
+The command adds a package reference to your project file. For version 8.0.0, the project file contains this line:
 
 ```xml
-<PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+<PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
 ```
 
 If you also add `Microsoft.Data.SqlClient.Extensions.Azure`, its `PackageReference` uses the same version.
@@ -58,7 +59,7 @@ dotnet restore
 dotnet build
 ```
 
-If restore or build reports a warning about a package with a known vulnerability, such as `NU1902` or `NU1903`, follow the steps in [Actions when packages with known vulnerabilities are reported](/nuget/concepts/auditing-packages#actions-when-packages-with-known-vulnerabilities-are-reported).
+If restore or build of version 7.1.2 or an earlier version reports a warning about a package with a known vulnerability, such as `NU1902` or `NU1903`, follow the steps in [Actions when packages with known vulnerabilities are reported](/nuget/concepts/auditing-packages#actions-when-packages-with-known-vulnerabilities-are-reported).
 
 Import the driver namespace in C#:
 
@@ -117,18 +118,20 @@ The 7.0 core package no longer includes Azure Identity dependencies. Starting wi
 1. Restore, build, and run the application's tests.
 1. Test connection establishment, authentication, certificate validation, connection pooling, data type conversions, transactions, and retry behavior against each supported database target.
 
-Major and patch releases can require application changes. For example, version 4.0 enabled encryption by default, version 5.0 changed `SqlConnectionStringBuilder.Encrypt` from `bool` to `SqlConnectionEncryptOption`, and version 7.0 moved driver-provided Microsoft Entra authentication into a separate package.
+Major and patch releases can require application changes. For example, version 4.0 enabled encryption by default, version 5.0 changed `SqlConnectionStringBuilder.Encrypt` from `bool` to `SqlConnectionEncryptOption`, version 7.0 moved driver-provided Microsoft Entra authentication into a separate package, and version 8.0 requires .NET 10 for modern .NET applications and turns on `MultiSubnetFailover` by default. For the 8.0 changes, see [What's new in Microsoft.Data.SqlClient](microsoft-data-sql-client-release-notes.md#80-sts).
 
 Starting with version 7.0.2, the assembly versions of `Microsoft.Data.SqlClient.Extensions.Azure`, `Microsoft.Data.SqlClient.Extensions.Abstractions`, and `Microsoft.Data.SqlClient.Internal.Logging` changed from `1.0.0.0` to `7.0.0.0`. .NET Framework applications must rebuild against the aligned packages or add binding redirects. Applications on current .NET aren't affected by this assembly identity change.
 
+Version 8.0 changes the assembly version of the driver and its companion packages from `7.0.0.0` to `8.0.0.0`. .NET Framework applications that upgrade from 7.x must rebuild or update their binding redirects. A build that references family packages with different versions emits warning `SQLCLIENT001`.
+
 ## Understand target frameworks
 
-Microsoft.Data.SqlClient 7.1 supports applications on:
+| Release line | .NET | .NET Framework |
+| --- | --- | --- |
+| 8.0 | .NET 10 and later versions on supported Windows, Linux, and macOS versions | 4.6.2 and later versions on Windows |
+| 7.1, 7.0, and 6.1 | .NET 8 and later versions on supported Windows, Linux, and macOS versions | 4.6.2 and later versions on Windows |
 
-- .NET 8 or later on supported Windows, Linux, and macOS versions.
-- .NET Framework 4.6.2 or later on Windows.
-
-The NuGet package also contains a .NET Standard 2.0 compatibility asset for libraries. An executable application must target a supported .NET or .NET Framework runtime. A library's .NET Standard target doesn't make every consuming runtime supported.
+The NuGet package also contains a .NET Standard 2.0 asset for libraries. An executable application must target a supported .NET or .NET Framework runtime. A library's .NET Standard target doesn't make every consuming runtime supported. On .NET 8 or .NET 9, an application that references 8.0 builds without errors and then throws `PlatformNotSupportedException` at run time.
 
 The package restores its managed and native dependencies through NuGet. Don't copy individual driver assemblies or native SQL Network Interface (SNI) libraries between applications.
 

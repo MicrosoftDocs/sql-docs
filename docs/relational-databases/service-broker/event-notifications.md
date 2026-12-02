@@ -1,8 +1,8 @@
 ---
 title: "Event Notifications"
 description: Event notifications send information about events to a Service Broker service.
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "FileTables (SQL Server)"
 description: Explore the benefits and functionality of FileTables, the SQL Server feature that uses a directory structure to store files. Learn how to work with FileTables.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: vanto
 ms.date: 10/02/2023
 ms.service: sql

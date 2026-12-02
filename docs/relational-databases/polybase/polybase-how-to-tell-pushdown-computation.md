@@ -2,8 +2,8 @@
 title: How to Tell If PolyBase External Pushdown Occurred
 titleSuffix: SQL Server
 description: If a PolyBase query is performing slowly, you should determine if pushdown of your PolyBase query is occurring. Queries benefit from PolyBase external pushdown.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: nathansc, hudequei
 ms.date: 01/28/2026
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "HumanResources.myTeam Sample Table (SQL Server)"
 description: To run code examples for importing and exporting bulk data in SQL Server, you need to create a test table named myTeam in the HumanResources schema.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: data-movement

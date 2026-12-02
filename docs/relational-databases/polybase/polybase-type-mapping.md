@@ -1,8 +1,8 @@
 ---
 title: "Type Mapping with PolyBase"
 description: Refer to these tables for mapping between PolyBase external data sources and SQL Server. Define external tables with Transact-SQL CREATE EXTERNAL TABLE.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: hudequei, nathansc
 ms.date: 12/03/2025
 ms.service: sql

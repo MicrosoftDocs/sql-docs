@@ -1,8 +1,8 @@
 ---
 title: Virtualize a delta table with PolyBase
 description: "Virtualize a delta table with PolyBase starting with SQL Server 2022."
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: hudequei
 ms.date: 02/05/2024
 ms.service: sql

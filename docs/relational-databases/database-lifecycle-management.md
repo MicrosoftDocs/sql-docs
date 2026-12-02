@@ -1,8 +1,8 @@
 ---
 title: "Database Lifecycle Management"
 description: Learn how to use database lifecycle management in SQL Server to manage databases and data assets for performance, protection, availability, and cost.
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: vanto
 ms.date: 02/06/2026
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "Make Partial Updates to FILESTREAM Data"
 description: Discover how to use the FSCTL_SQL_FILESTREAM_FETCH_OLD_CONTENT value to make partial updates to FILESTREAM BLOB data. View an example of a partial update.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.date: "03/01/2017"
 ms.service: sql
 ms.subservice: filestream

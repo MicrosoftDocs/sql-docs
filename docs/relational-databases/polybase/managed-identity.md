@@ -1,8 +1,8 @@
 ---
 title: Configure PolyBase Support for Managed Identity
 description: Learn to configure PolyBase to query Azure resources by using managed identity.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: vanto
 ms.date: 02/03/2026
 ms.service: sql

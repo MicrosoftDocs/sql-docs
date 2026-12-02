@@ -1,8 +1,8 @@
 ---
 title: Configure Last Writer Conflict Detection & Resolution
 description: Describes how to configure last writer conflict detection and resolution for peer-to-peer replication.
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: vanto
 ms.date: 09/07/2025
 ms.service: sql

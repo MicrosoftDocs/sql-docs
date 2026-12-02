@@ -1,8 +1,8 @@
 ---
 title: "Components"
 description: Learn about components of the SQL Server Native Client such as sqlncli11.dll, sqlnclir11.rll, sqlncli.h, and sqlncli11.lib.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "06/14/2024"
 ms.service: sql
 ms.subservice: native-client

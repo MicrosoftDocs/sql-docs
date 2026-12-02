@@ -1,8 +1,8 @@
 ---
 title: "Configure data collection parameters (T-SQL)"
 description: Before you create a custom collection set, you must first configure data collection parameters.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 12/28/2023
 ms.service: sql

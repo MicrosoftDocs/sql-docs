@@ -1,8 +1,8 @@
 ---
 title: "Commands (Native Client OLE DB provider)"
 description: "Commands (Native Client OLE DB provider)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

@@ -1,8 +1,8 @@
 ---
 title: "ISSAsynchStatus::Abort (Native Client OLE DB provider)"
 description: "ISSAsynchStatus::Abort (Native Client OLE DB provider)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/07/2017"
 ms.service: sql
 ms.subservice: native-client

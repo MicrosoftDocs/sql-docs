@@ -1,8 +1,8 @@
 ---
 title: "Tutorial: Configure Transactional Replication"
 description: This tutorial teaches you how to configure Transactional Replication between two fully connected SQL Server instances.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

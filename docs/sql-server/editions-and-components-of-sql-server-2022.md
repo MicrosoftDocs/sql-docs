@@ -1,8 +1,8 @@
 ---
 title: Editions and Supported Features of SQL Server 2022
 description: Learn details of the features supported by the various editions of SQL Server 2022.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 11/27/2025
 ms.service: sql
 ms.subservice: release-landing

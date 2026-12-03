@@ -1,8 +1,8 @@
 ---
 title: "Profile Driver Performance Data (ODBC)"
 description: "Profile Driver Performance Data (ODBC)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/17/2017"
 ms.service: sql
 ms.subservice: native-client

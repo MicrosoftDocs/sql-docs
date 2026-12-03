@@ -1,8 +1,8 @@
 ---
 title: "Other Non-SQL Server Subscribers"
 description: "Other Non-SQL Server Subscribers"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

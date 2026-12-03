@@ -1,5 +1,5 @@
 ---
-author: HugoMSFT
+author: diberry
 ms.author: hudequei
 ms.reviewer: vanto
 ms.date: 11/18/2025

@@ -1,8 +1,8 @@
 ---
 title: "Local audit usage and diagnostic data collection"
 description: Learn about the local audit used by SQL Server to collect and send usage and diagnostic data to Microsoft.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 04/12/2022
 ms.service: sql
 ms.subservice: security

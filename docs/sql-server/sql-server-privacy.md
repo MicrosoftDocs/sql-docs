@@ -1,8 +1,8 @@
 ---
 title: SQL Server Privacy Supplement
 description: SQL Server privacy supplement
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: wopeter
 ms.date: 06/16/2025
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "datetime Data Type Conversions (ODBC)"
 description: Learn about data type conversions in ODBC, which are already defined by ODBC or are consistent extensions of ODBC.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

@@ -1,8 +1,8 @@
 ---
 title: "Diagnostic Info in Extended Events log"
 description: "Accessing SQL Server Native Client Diagnostic Information in the Extended Events Log"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 03/14/2017
 ms.service: sql
 ms.subservice: native-client

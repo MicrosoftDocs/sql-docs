@@ -1,8 +1,8 @@
 ---
 title: "Create a FILESTREAM-Enabled Database"
 description: Configure a database to support FILESTREAM by using the CONTAINS FILESTREAM clause when you create or alter the database.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: filestream

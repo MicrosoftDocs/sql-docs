@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_removedbreplication (Transact-SQL)"
 description: sp_removedbreplication removes all replication objects on the publication database on the Publisher instance of SQL Server.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

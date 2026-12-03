@@ -1,8 +1,8 @@
 ---
 title: Service Broker Programming Concepts
 description: "Service Broker introduces concepts that are unique to developing a Service Broker application."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

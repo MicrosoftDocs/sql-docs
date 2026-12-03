@@ -1,8 +1,8 @@
 ---
 title: "System data collection set reports"
 description: The data collector provides a report for each of the System Data collection sets for monitoring system capacity and system performance in SQL Server.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 12/28/2023
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "Getting Started in SMO"
 description: "Getting Started in SMO"
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/06/2017"
 ms.service: sql
 ms.topic: get-started

@@ -1,8 +1,8 @@
 ---
 title: "ODBC change handling char conversions"
 description: "ODBC Driver Behavior Change When Handling Character Conversions"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

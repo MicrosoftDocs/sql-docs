@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_601"
 description: "MSSQLSERVER_601"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 02/20/2026
 ai-usage: ai-assisted

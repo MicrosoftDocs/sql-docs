@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_701"
 description: "MSSQLSERVER_701"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: wiassaf
 ms.date: 06/12/2024
 ms.service: sql

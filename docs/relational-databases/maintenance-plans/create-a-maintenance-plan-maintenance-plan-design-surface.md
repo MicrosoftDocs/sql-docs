@@ -1,8 +1,8 @@
 ---
 title: "Create a Maintenance Plan with the design surface"
 description: Learn how to create a single server or multiserver maintenance plan by using the Maintenance Plan design surface in SQL Server.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 03/27/2023
 ms.service: sql

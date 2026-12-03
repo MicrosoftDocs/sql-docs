@@ -1,8 +1,8 @@
 ---
 title: "Administer Multiple Servers Using Central Management Servers"
 description: Learn to administer multiple servers in SQL Server by designating Central Management Servers and creating server groups.
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: wiassaf
 ms.date: 01/28/2026
 ms.service: sql

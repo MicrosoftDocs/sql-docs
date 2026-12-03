@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_help_publication_access (Transact-SQL)"
 description: Returns a list of all granted logins for a publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

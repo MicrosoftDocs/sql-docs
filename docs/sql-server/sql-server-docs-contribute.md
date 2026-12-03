@@ -1,8 +1,8 @@
 ---
 title: How to Contribute to SQL Server Documentation
 description: "How to contribute to SQL Server Documentation"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 12/15/2025
 ms.service: sql

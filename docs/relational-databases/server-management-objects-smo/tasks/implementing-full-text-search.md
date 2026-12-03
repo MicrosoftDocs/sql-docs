@@ -1,8 +1,8 @@
 ---
 title: "Implementing Full-Text Search"
 description: "Implementing Full-Text Search"
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/06/2017"
 ms.service: sql
 ms.topic: "reference"

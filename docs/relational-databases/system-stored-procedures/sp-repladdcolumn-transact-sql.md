@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_repladdcolumn (Transact-SQL)"
 description: sp_repladdcolumn adds a column to an existing published table article in SQL Server 2000.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "Table-Valued Parameter Diagnostic Record Fields"
 description: "Table-Valued Parameter Diagnostic Record Fields"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/04/2017"
 ms.service: sql
 ms.subservice: native-client

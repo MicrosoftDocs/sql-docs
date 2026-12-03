@@ -1,8 +1,8 @@
 ---
 title: MSSQLSERVER_898
 description: "MSSQLSERVER_898"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: wiassaf
 ms.date: 02/15/2022
 ms.service: sql

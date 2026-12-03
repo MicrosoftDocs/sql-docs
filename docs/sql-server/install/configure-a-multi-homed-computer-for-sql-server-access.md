@@ -1,8 +1,8 @@
 ---
 title: "Configure Multi-Homed Computer for Access"
 description: Learn how to configure SQL Server and Windows Firewall to provide for network connections to an instance of SQL Server in a multi-homed environment.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 03/31/2025
 ms.service: sql
 ms.subservice: install

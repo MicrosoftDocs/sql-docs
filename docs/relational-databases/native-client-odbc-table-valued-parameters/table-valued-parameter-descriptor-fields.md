@@ -1,8 +1,8 @@
 ---
 title: "Table-Valued Parameter Descriptor Fields"
 description: "Table-Valued Parameter Descriptor Fields"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

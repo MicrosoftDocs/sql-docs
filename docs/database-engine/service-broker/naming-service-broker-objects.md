@@ -1,8 +1,8 @@
 ---
 title: Name Service Broker Objects
 description: "This topic describes considerations for naming service broker objects."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

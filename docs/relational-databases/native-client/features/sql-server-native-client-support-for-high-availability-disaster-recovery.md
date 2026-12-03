@@ -1,8 +1,8 @@
 ---
 title: "High Availability, Recovery"
 description: Learn about SQL Server Native Client support for Always On availability groups, which was added in SQL Server 2012.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2018"
 ms.service: sql
 ms.subservice: native-client

@@ -1,8 +1,8 @@
 ---
 title: "Properties Property (ClientNetworkProtocol)"
 description: "Properties Property (ClientNetworkProtocol Class)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: wmi

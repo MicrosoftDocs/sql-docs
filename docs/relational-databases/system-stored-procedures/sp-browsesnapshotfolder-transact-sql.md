@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_browsesnapshotfolder (Transact-SQL)"
 description: sp_browsesnapshotfolder returns the complete path for the latest snapshot generated for a publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

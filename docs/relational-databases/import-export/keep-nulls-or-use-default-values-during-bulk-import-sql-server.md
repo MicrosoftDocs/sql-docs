@@ -1,8 +1,8 @@
 ---
 title: "Keep Nulls or Default Values During Bulk Import"
 description: For bulk import in SQL Server, both bcp and BULK INSERT load default values to replace null values. For both, you can choose to retain null values.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.date: 05/19/2025
 ms.service: sql
 ms.subservice: data-movement

@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_addqueued_artinfo (Transact-SQL)"
 description: Creates the MSsubscription_articles table at the Subscriber that is used to track article subscription information.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

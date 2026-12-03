@@ -1,8 +1,8 @@
 ---
 title: "PolyBase features and limitations"
 description: "PolyBase features available for SQL Server products and services, including a list of T-SQL operators supported for pushdown and known limitations."
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: hudequei
 ms.date: 01/09/2024
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_addmergepartition (Transact-SQL)"
 description: Creates a dynamically filtered partition for a subscription that is filtered.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

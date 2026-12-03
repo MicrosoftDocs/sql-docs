@@ -1,8 +1,8 @@
 ---
 title: "Logical Architecture (Service Broker)"
 description: "Service Broker applications consist of Service Broker database objects and one or more applications that use those objects."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

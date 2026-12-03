@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_mergesubscription_cleanup (Transact-SQL)"
 description: "Removes metadata, such as triggers and entries, in sysmergesubscriptions and sysmergearticles."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

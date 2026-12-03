@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_17066"
 description: "MSSQLSERVER_17066"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 02/01/2023
 ms.service: sql

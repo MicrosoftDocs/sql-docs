@@ -1,8 +1,8 @@
 ---
 title: "BinaryPath Property (SqlService class)"
 description: "BinaryPath Property (SqlService class)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: wmi

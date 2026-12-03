@@ -1,8 +1,8 @@
 ---
 title: Specify a Merge Article Resolver
 description: Learn how to specify a merge article resolver using SQL Server Management Studio (SSMS).
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/12/2026
 ms.service: sql

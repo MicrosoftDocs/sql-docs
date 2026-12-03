@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_19421"
 description: "MSSQLSERVER_19421"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 02/04/2026
 ms.service: sql

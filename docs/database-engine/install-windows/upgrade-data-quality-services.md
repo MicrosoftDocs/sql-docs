@@ -1,8 +1,8 @@
 ---
 title: "Upgrade Data Quality Services"
 description: This article provides information on how to upgrade your existing installation of SQL Server Data Quality Services (DQS).
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 06/03/2025
 ms.service: sql
 ms.subservice: install

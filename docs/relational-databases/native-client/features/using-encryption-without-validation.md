@@ -1,8 +1,8 @@
 ---
 title: "Using Encryption Without Validation"
 description: Learn how the SQL Server Native Client OLE DB provider and ODBC driver support encryption without validation and recommendations for when to use it.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/26/2025
 ms.service: sql

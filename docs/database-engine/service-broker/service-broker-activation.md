@@ -1,8 +1,8 @@
 ---
 title: Service Broker Activation
 description: "Service Broker activation helps applications to scale dynamically to match the message traffic."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

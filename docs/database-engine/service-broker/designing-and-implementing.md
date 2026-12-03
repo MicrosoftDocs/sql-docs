@@ -1,8 +1,8 @@
 ---
 title: "Design and Implement (Service Broker)"
 description: "This section provides high-level information that can help when you design and implement your Service Broker applications."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

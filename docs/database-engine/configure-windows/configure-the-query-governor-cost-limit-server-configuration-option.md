@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: query governor cost limit"
 description: Learn about the query governor cost limit option. See how to use it to limit execution of queries.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration

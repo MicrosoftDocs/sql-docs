@@ -1,8 +1,8 @@
 ---
 title: "Job Activity Monitor (Filter Settings)"
 description: Job Activity Monitor (Filter Settings)
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 03/27/2023
 ms.service: sql

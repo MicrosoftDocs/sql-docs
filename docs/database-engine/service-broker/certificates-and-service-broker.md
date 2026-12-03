@@ -1,8 +1,8 @@
 ---
 title: Certificates and Service Broker
 description: "This topic describes how SQL Server uses certificates for Service Broker remote security."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

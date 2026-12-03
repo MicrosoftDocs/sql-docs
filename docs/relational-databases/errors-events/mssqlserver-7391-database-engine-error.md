@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_7391"
 description: "MSSQLSERVER_7391"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/04/2023
 ms.service: sql

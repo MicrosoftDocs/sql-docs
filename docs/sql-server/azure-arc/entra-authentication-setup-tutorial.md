@@ -1,8 +1,8 @@
 ---
 title: Set up Microsoft Entra Authentication with App Registration
 description: Tutorial on how to set up Microsoft Entra authentication for SQL Server enabled by Azure Arc.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 11/18/2025
 ms.service: sql

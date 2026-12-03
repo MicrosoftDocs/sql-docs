@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_addmergepushsubscription_agent (Transact-SQL)"
 description: Adds a new agent job used to schedule synchronization of a push subscription to a merge publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

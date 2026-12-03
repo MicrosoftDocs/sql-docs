@@ -1,8 +1,8 @@
 ---
 title: "Access FILESTREAM data with Transact-SQL"
 description: Learn how to use the Transact-SQL INSERT, UPDATE, and DELETE statements to access and manage FILESTREAM data.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: vanto
 ms.date: 12/13/2022
 ms.service: sql

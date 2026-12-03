@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_replmonitorhelpmergesession (Transact-SQL)"
 description: Returns information on past sessions for a given replication Merge Agent.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

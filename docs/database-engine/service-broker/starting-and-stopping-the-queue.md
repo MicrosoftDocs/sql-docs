@@ -1,8 +1,8 @@
 ---
 title: Starting and Stopping the Queue
 description: "Use the ALTER QUEUE statement to start and stop a Service Broker queue."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/07/2025
 ms.service: sql

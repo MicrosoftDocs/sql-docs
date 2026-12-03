@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_getqueuedrows (Transact-SQL)"
 description: sp_getqueuedrows retrieves rows at the Subscriber that have updates pending in the queue.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

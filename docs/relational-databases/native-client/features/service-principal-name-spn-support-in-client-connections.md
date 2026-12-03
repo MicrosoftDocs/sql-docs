@@ -1,8 +1,8 @@
 ---
 title: "Service Principal Name in connections"
 description: Learn about support for service principal names for mutual authentication in SQL Server Native Client.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "08/08/2016"
 ms.service: sql
 ms.subservice: native-client

@@ -1,8 +1,8 @@
 ---
 title: Service Broker Transport Security
 description: "Service Broker transport security allows database administrators to restrict network connections to a database and can encrypt messages on the network."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

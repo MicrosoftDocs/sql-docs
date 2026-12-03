@@ -1,8 +1,8 @@
 ---
 title: "SMO Namespaces"
 description: "SMO Object Model Namespaces"
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/02/2016"
 ms.service: sql
 ms.topic: "reference"

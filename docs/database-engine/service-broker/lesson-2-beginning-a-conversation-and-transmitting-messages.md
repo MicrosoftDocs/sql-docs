@@ -1,8 +1,8 @@
 ---
 title: "Lesson 2: Begin a Conversation and Transmit Messages"
 description: "In this lesson, you learn to start a conversation, complete a simple request-reply message cycle, and then end the conversation."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/03/2025
 ms.service: sql

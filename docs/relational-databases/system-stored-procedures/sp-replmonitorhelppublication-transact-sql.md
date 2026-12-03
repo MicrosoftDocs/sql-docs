@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_replmonitorhelppublication (Transact-SQL)"
 description: Returns current status information for one or more publications at a Publisher.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

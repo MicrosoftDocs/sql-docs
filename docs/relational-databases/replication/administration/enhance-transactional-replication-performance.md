@@ -1,8 +1,8 @@
 ---
 title: "Enhance Transactional Replication Performance"
 description: In addition to general performance tips to enhance replication performance in SQL Server, learn about additional techniques for Transactional Replication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

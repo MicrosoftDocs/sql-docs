@@ -1,8 +1,8 @@
 ---
 title: "Bulk Copying, SQL Server ODBC Driver"
 description: "Bulk Copying with the SQL Server ODBC Driver How-to Topics (ODBC)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 12/18/2019
 ms.service: sql
 ms.subservice: native-client

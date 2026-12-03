@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_expired_subscription_cleanup (Transact-SQL)"
 description: sp_expired_subscription_cleanup checks the status of all the subscriptions of every publication and drops expired subscriptions.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

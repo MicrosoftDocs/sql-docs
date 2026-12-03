@@ -1,8 +1,8 @@
 ---
 title: Virtualize parquet file with PolyBase
 description: SQL Server can virtualize data from parquet files in S3-compatible object storage using PolyBase.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: hudequei
 ms.date: 06/03/2024
 ms.service: sql

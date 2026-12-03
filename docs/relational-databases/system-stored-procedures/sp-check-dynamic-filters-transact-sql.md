@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_check_dynamic_filters (Transact-SQL)"
 description: sp_check_dynamic_filters displays information on parameterized row filter properties for a publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helplogreader_agent (Transact-SQL)"
 description: Returns properties of the Log Reader Agent job for the publication database.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

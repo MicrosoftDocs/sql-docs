@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_browsereplcmds (Transact-SQL)"
 description: Returns a result set in a readable version of the replicated commands stored in the distribution database.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

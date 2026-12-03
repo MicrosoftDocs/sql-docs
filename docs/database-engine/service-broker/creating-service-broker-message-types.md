@@ -1,8 +1,8 @@
 ---
 title: Create Service Broker Message Types
 description: "A message type defines the name of a specific kind of message and the validation that Service Broker performs on that kind of message."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

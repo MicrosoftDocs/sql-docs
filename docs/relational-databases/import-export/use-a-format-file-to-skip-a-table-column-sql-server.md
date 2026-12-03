@@ -1,8 +1,8 @@
 ---
 title: "Use a Format File to Skip a Table Column (SQL Server)"
 description: This article describes how to use a format file to skip importing a table column when the data for the skipped column does not exist in the source data file.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.date: 09/07/2025
 ms.service: sql
 ms.subservice: data-movement

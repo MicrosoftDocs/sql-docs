@@ -1,8 +1,8 @@
 ---
 title: "Conversions from C to SQL"
 description: "datetime Data Type Conversions from C to SQL"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

@@ -1,8 +1,8 @@
 ---
 title: "Data source properties (Native Client OLE DB provider)"
 description: "SQL Server Native Client Data Source Properties (OLE DB)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

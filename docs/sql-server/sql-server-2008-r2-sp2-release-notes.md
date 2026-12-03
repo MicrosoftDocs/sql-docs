@@ -1,8 +1,8 @@
 ---
 title: "SQL Server 2008 R2 SP2 Release Notes"
 description: This Release Notes document describes known issues that you should read about before you install or troubleshoot Microsoft SQL Server 2008 R2 Service Pack 2.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/08/2025
 ms.service: sql

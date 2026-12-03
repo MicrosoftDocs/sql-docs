@@ -1,8 +1,8 @@
 ---
 title: Troubleshoot Conversation Priorities
 description: "This article provides suggestions for correcting common symptoms related to Service Broker conversation priorities."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/03/2025
 ms.service: sql

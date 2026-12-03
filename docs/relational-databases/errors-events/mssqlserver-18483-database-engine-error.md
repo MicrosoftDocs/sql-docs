@@ -1,8 +1,8 @@
 ---
 title: MSSQLSERVER_18483
 description: "MSSQLSERVER_18483"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: jopilov
 ms.date: 12/25/2020
 ms.service: sql

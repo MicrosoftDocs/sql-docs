@@ -2,8 +2,8 @@
 title: Install PolyBase on Linux
 titleSuffix: SQL Server
 description: Learn how to install SQL Server PolyBase on Linux. PolyBase enables you to run external queries against remote data sources.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: dakryze
 ms.date: 04/27/2026
 ms.service: sql

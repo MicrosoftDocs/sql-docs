@@ -1,8 +1,8 @@
 ---
 title: "Manage Transaction Log File Size"
 description: Learn how to monitor SQL Server transaction log size, shrink the log, enlarge a log, optimize the tempdb log growth rate, and control transaction log growth.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: wiassaf
 ms.date: 08/25/2025
 ms.service: sql

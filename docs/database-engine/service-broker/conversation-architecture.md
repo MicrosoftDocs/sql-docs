@@ -1,8 +1,8 @@
 ---
 title: Conversation Architecture
 description: "All Service Broker applications communicate through conversations."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

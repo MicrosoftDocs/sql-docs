@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_addmergepublication (Transact-SQL)"
 description: Creates a new merge publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

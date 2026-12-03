@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_mergemetadataretentioncleanup (Transact-SQL)"
 description: "Performs a manual cleanup of metadata in the MSmerge_* system tables."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

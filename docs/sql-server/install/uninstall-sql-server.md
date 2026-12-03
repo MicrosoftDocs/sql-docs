@@ -1,8 +1,8 @@
 ---
 title: "Uninstall SQL Server"
 description: Use these resources to uninstall an instance of SQL Server 2019 completely and prepare the system so that you can reinstall SQL Server.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 12/20/2022
 ms.service: sql
 ms.subservice: install

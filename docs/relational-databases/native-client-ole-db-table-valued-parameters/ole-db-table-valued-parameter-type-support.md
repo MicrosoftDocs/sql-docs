@@ -1,8 +1,8 @@
 ---
 title: Table-valued parameter type support (Native Client OLE DB provider)
 description: "OLE DB Table-Valued Parameter Type Support (Native Client OLE DB provider)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: native-client

@@ -1,8 +1,8 @@
 ---
 title: "OLE DB Table-Valued Parameter type (Properties)"
 description: "OLE DB Table-Valued Parameter Type Support in SQL Server Native Client (Properties)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: native-client

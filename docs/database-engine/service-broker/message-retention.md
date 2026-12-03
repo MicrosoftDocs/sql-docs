@@ -1,8 +1,8 @@
 ---
 title: Message Retention
 description: "When a queue specifies message retention, Service Broker doesn't delete messages from the queue until the conversation ends."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

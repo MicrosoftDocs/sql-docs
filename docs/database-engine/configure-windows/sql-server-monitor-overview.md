@@ -1,8 +1,8 @@
 ---
 title: "SQL Server Monitor Overview"
 description: Learn about SQL Server Monitor. See how to use its Replication Monitor and Database Mirroring Monitor modules. View permissions that are required for its use.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 05/27/2025
 ms.service: sql
 ms.subservice: configuration

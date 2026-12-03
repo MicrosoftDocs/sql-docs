@@ -1,8 +1,8 @@
 ---
 title: "Security overview"
 description: "Introduces security architecture and implementation for SQL Server enabled by Azure Arc. Explains that Azure Connected Machine agent installs Azure Extension for SQL Server to support management from Azure portal and tools."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.topic: concept-article 
 ai-usage: ai-assisted
 ms.date: 10/07/2026

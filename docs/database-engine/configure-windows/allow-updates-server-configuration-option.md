@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: allow updates"
 description: "Learn about the obsolete SQL Server configuration option allow updates. See how using this option causes RECONFIGURE statements to fail."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration

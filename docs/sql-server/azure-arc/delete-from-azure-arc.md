@@ -1,8 +1,8 @@
 ---
 title: Disconnect SQL Server Instances from Azure Arc
 description: Get steps to disconnect and unregister your SQL Server instances from Azure Arc.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 05/08/2026
 ms.topic: how-to

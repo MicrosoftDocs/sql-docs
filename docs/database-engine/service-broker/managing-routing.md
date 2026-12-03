@@ -1,8 +1,8 @@
 ---
 title: Manage Routing
 description: "Service Broker uses routes to determine where to deliver messages."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

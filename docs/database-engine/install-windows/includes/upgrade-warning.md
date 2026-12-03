@@ -1,6 +1,6 @@
 ---
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 05/19/2025
 ms.service: sql
 ms.subservice: install

@@ -1,8 +1,8 @@
 ---
 title: "Commands with Table-Valued Parameters"
 description: "Executing SQL Server Native Client Commands Containing Table-Valued Parameters"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: native-client

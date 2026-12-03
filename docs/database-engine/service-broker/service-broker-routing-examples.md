@@ -1,8 +1,8 @@
 ---
 title: Service Broker Routing Examples
 description: "This section presents examples of the Service Broker routing process."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

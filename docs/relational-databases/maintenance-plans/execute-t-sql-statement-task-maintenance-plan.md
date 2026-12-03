@@ -1,8 +1,8 @@
 ---
 title: "Execute T-SQL Statement Task (Maintenance Plan)"
 description: Execute T-SQL Statement Task (Maintenance Plan)
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 03/27/2023
 ms.service: sql

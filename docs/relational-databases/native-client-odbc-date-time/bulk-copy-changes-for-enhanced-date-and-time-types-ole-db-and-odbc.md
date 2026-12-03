@@ -1,8 +1,8 @@
 ---
 title: "Bulk Copy, enhanced types, OLE DB"
 description: "Bulk Copy Changes for Enhanced Date and Time Types (OLE DB and ODBC)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 12/18/2019
 ms.service: sql
 ms.subservice: native-client

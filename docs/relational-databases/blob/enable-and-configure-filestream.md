@@ -1,8 +1,8 @@
 ---
 title: "Enable and configure FILESTREAM"
 description: To use FILESTREAM, first enable it on the SQL Server Database Engine instance. Learn how to enable FILESTREAM by using SQL Server Configuration Manager.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: vanto
 ms.date: 09/28/2023
 ms.service: sql

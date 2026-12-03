@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_10532"
 description: "MSSQLSERVER_10532"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability

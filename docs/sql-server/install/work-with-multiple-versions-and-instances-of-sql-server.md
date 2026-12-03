@@ -1,8 +1,8 @@
 ---
 title: "Work with Multiple Versions and Instances"
 description: You can install multiple instances of SQL Server or install SQL Server on a computer where earlier SQL Server versions are already installed.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/07/2025
 ms.service: sql
 ms.subservice: install

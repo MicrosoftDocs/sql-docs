@@ -1,8 +1,8 @@
 ---
 title: "Database Engine Error Severities"
 description: Use this list of severity levels to understand the type of problem that SQL Server encountered when the SQL Server Database Engine raises an error.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 10/20/2026
 ms.update-cycle: 1825-days

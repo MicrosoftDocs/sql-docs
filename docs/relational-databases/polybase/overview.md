@@ -1,8 +1,8 @@
 ---
 title: PolyBase overview for SQL Server
 description: Overview of PolyBase in SQL Server - supported connectors, version enhancements, installation steps, and upgrade guidance for data virtualization.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: hudequei
 ms.date: 11/18/2025
 ms.service: sql

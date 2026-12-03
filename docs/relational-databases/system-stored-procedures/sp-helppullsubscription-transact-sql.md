@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helppullsubscription (Transact-SQL)"
 description: sp_helppullsubscription displays information about one or more subscriptions at the Subscriber.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

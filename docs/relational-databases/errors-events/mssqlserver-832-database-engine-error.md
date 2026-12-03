@@ -1,8 +1,8 @@
 ---
 title: MSSQLSERVER_832
 description: "MSSQLSERVER_832"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: jopilov
 ms.date: 08/20/2020
 ms.service: sql

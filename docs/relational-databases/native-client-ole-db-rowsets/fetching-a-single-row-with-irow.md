@@ -1,8 +1,8 @@
 ---
 title: "Fetch single row with IRow (Native Client OLE DB provider)"
 description: "Fetching a Single Row with IRow (Native Client OLE DB Provider)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

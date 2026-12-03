@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_9001"
 description: "MSSQLSERVER_9001"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 02/17/2023
 ms.service: sql

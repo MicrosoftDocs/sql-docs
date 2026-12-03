@@ -1,8 +1,8 @@
 ---
 title: "Performing Asynchronous Operations"
 description: Allow applications to perform asynchronous database operations with the SQL Server Native Client OLD DB provider.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

@@ -1,8 +1,8 @@
 ---
 title: Enable Least Privilege
 description: Describes how to configure a service account for SQL Server enabled by Azure Arc to run with least privilege.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: nikitatakru, anatripathi, twright
 ms.date: 08/21/2026
 ms.topic: how-to

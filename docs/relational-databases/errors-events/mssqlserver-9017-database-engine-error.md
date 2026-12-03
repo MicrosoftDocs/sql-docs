@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_9017"
 description: "MSSQLSERVER_9017"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 02/04/2026
 ms.service: sql

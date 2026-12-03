@@ -1,8 +1,8 @@
 ---
 title: "Uninstall a Cumulative Update from SQL Server"
 description: This article describes how to remove a Cumulative Update from a stand-alone instance of SQL Server.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 07/23/2025
 ms.service: sql
 ms.subservice: install

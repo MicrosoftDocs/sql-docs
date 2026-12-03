@@ -1,8 +1,8 @@
 ---
 title: Manage Queues and Messages
 description: "When a Service Broker application is in production, most day-to-day management occurs as a normal part of maintenance of the Database Engine."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

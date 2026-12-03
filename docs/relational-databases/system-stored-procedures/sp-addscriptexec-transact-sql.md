@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_addscriptexec (Transact-SQL)"
 description: sp_addscriptexec posts a Transact-SQL script to all Subscribers of a publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

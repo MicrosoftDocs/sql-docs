@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_resetsnapshotdeliveryprogress (Transact-SQL)"
 description: sp_resetsnapshotdeliveryprogress resets the snapshot delivery process for a pull subscription so that snapshot delivery can be restarted.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

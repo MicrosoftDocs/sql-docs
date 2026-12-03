@@ -1,8 +1,8 @@
 ---
 title: "Lesson 3: Create the Initiator Conversation Objects"
 description: "In this lesson, you learn to build all the objects that enable a database to initiate a conversation with another database."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

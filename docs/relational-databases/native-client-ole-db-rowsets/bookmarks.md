@@ -1,8 +1,8 @@
 ---
 title: "Row bookmarks (Native Client OLE DB provider)"
 description: "Row bookmarks (Native Client OLE DB provider)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/04/2017"
 ms.service: sql
 ms.subservice: native-client

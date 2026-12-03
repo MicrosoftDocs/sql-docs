@@ -1,8 +1,8 @@
 ---
 title: "Data collector security"
 description: Learn about the role-based security model implemented by SQL Server Agent.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 12/28/2023
 ms.service: sql

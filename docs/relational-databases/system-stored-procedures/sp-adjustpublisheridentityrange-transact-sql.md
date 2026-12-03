@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_adjustpublisheridentityrange (Transact-SQL)"
 description: Adjusts the identity range on a publication and reallocates new ranges based on the threshold value on the publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

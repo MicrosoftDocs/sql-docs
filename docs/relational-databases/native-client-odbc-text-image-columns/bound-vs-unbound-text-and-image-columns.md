@@ -1,8 +1,8 @@
 ---
 title: "Bound vs. Unbound Text and Image Columns"
 description: "Bound vs. Unbound Text and Image Columns"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

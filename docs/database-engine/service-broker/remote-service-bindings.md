@@ -1,8 +1,8 @@
 ---
 title: Remote Service Bindings
 description: "A remote service binding establishes a relationship between a local database user, the certificate for the user, and the name of a remote service."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

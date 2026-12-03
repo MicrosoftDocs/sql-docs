@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_18053"
 description: "MSSQLSERVER_18053"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 12/18/2024
 ms.service: sql
 ms.subservice: supportability

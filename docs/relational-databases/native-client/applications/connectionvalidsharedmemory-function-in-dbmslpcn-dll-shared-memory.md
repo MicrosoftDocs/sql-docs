@@ -1,8 +1,8 @@
 ---
 title: "ConnectionValidSharedMemory dbmslpcn.dll"
 description: "ConnectionValidSharedMemory function in dbmslpcn.dll Shared Memory"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/07/2017"
 ms.service: sql
 ms.subservice: native-client

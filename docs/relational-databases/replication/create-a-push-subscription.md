@@ -1,8 +1,8 @@
 ---
 title: "Create a push subscription"
 description: Learn how to create a push subscription in SQL Server by using SQL Server Management Studio, Transact-SQL, or Replication Management Objects.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 02/03/2026
 ai-usage: ai-assisted
 ms.service: sql

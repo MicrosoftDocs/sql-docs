@@ -1,8 +1,8 @@
 ---
 title: Create Service Broker Queues
 description: "A queue holds incoming messages for a service."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

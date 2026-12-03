@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_17826"
 description: "MSSQLSERVER_17826"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 02/02/2023
 ms.service: sql

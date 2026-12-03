@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_dropmergefilter (Transact-SQL)"
 description: "sp_dropmergefilter drops all the merge filter columns defined on the merge filter that is to be dropped."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

@@ -4,10 +4,11 @@ description: "CREATE PROCEDURE creates a Transact-SQL or common language runtime
 author: uc-msft
 ms.author: umajay
 ms.reviewer: vanto
-ms.date: 08/20/2026
+ms.date: 12/01/2026
 ms.service: sql
 ms.subservice: t-sql
 ms.topic: reference
+ai-usage: ai-assisted
 ms.custom:
   - ignite-2025
 f1_keywords:
@@ -50,6 +51,202 @@ monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 |
 
 # CREATE PROCEDURE (Transact-SQL)
 
+::: moniker range="=fabric"
+
+[!INCLUDE [applies-to-version/fabricse-fabricdw](../../includes/applies-to-version/fabric-se-dw.md)]
+
+`CREATE PROCEDURE` creates a [!INCLUDE[tsql](../../includes/tsql-md.md)] stored procedure. Stored procedures are similar to procedures in other programming languages in that they can:
+
+- Accept input parameters and return multiple values in the form of output parameters to the calling procedure or batch.
+- Contain programming statements that perform operations in the database, including calling other procedures.
+- Return a status value to a calling procedure or batch to indicate success or failure (and the reason for failure).
+
+Use this statement to create a permanent procedure in the current database.
+
+> [!NOTE]
+> Both Warehouse and the SQL analytics endpoint allow procedures to execute supported DDL statements, such as creating views, functions, or other procedures. Persisted-table definition and data modification statements are supported only in Warehouse. A procedure doesn't bypass the SQL analytics endpoint's read-only access to persisted table data. For details, see [T-SQL surface area](/fabric/data-warehouse/tsql-surface-area).
+
+## Syntax
+
+```syntaxsql
+CREATE [ OR ALTER ] { PROC | PROCEDURE } [ schema_name.] procedure_name
+    [ { @parameter data_type } [ = default ] [ OUT | OUTPUT ] ] [ ,...n ]
+[ WITH <procedure_option> [ ,...n ] ]
+AS
+{
+  [ BEGIN ] sql_statement [;][ ,...n ] [ END ]
+}
+<procedure_option> ::=
+    [ ENCRYPTION ]
+    [ RECOMPILE ]
+[;]
+```
+
+`EXECUTE AS`, `FOR REPLICATION`, `NATIVE_COMPILATION`, and procedure `SCHEMABINDING` aren't supported.
+
+`CREATE PROCEDURE` must be the first statement in its batch. Submit the procedure definition separately from statements intended to execute outside the procedure.
+
+## Arguments
+
+#### OR ALTER
+
+Creates the procedure if it doesn't exist, or alters its definition if it already exists. Altering the procedure preserves its object-level permissions.
+
+#### *schema_name*
+
+The schema to which the procedure belongs. If you omit the schema, the creating user's default schema is used. Use schema-qualified names when creating and calling procedures. Belonging to a schema doesn't imply schema binding.
+
+#### *procedure_name*
+
+The name of the procedure, which must be unique within its schema and comply with the rules for [identifiers](../../relational-databases/databases/database-identifiers.md). Avoid the `sp_` prefix, which is reserved for system procedures.
+
+#### @*parameter*
+
+A parameter name prefixed with `@`. Parameters supply values, not table names, column names, or other identifiers. Supply a value when calling the procedure unless the parameter has a default.
+
+#### *data_type*
+
+The parameter's data type. Specify string lengths and decimal precision and scale as appropriate. The data types available for parameters and local variables aren't limited to the types supported for persisted table columns. For details, see [Data types in Fabric Data Warehouse](/fabric/data-warehouse/data-types).
+
+#### *default*
+
+A constant or `NULL` used when the caller omits the parameter or passes `DEFAULT`. Passing `NULL` explicitly supplies a null value; it doesn't request the default. A function call can't be a parameter default.
+
+Procedure parameter defaults are separate from table-column default constraints. For current table-constraint support, see [Table constraints](/fabric/data-warehouse/table-constraints).
+
+#### OUT | OUTPUT
+
+Returns a parameter value to the caller. To capture the value, specify `OUTPUT` in both the procedure definition and the call, and pass a variable in the call.
+
+#### RECOMPILE
+
+Marks the procedure for recompilation.
+
+#### ENCRYPTION
+
+Obfuscates the procedure definition. The definition isn't available through `sys.sql_modules` or definition metadata functions. Keep the original definition in source control.
+
+If you alter a procedure that uses `ENCRYPTION` or `RECOMPILE`, specify the option again to retain it.
+
+#### *sql_statement*
+
+One or more supported Transact-SQL statements in the procedure body. `BEGIN` and `END` are optional. A procedure can call another procedure with `EXECUTE`. The statements must comply with the endpoint's [T-SQL surface area](/fabric/data-warehouse/tsql-surface-area).
+
+## Best practices
+
+- Use schema-qualified object names.
+- Use `SET NOCOUNT ON` to suppress row-count messages. It doesn't suppress result sets.
+- Select only the columns and rows the caller needs.
+- In Warehouse, use explicit transactions for changes that must succeed or fail together. Keep transactions short to reduce blocking and conflicts. A procedure call alone doesn't make its statements atomic. See [Transactions in Fabric Data Warehouse](/fabric/data-warehouse/transactions).
+- Validate inputs and use `TRY...CATCH` and `THROW` to handle and report errors.
+
+For query tuning, follow the [Fabric Data Warehouse performance guidelines](/fabric/data-warehouse/guidelines-warehouse-performance).
+
+## Interoperability
+
+Use only session settings supported by the endpoint. For example, `SET NOCOUNT ON` is supported, but `SET ROWCOUNT` and `SET TRANSACTION ISOLATION LEVEL` aren't supported. See [T-SQL surface area](/fabric/data-warehouse/tsql-surface-area#limitations).
+
+## Permissions
+
+Requires `CREATE PROCEDURE` permission in the database and `ALTER` permission on the target schema, or higher-level permissions that satisfy these requirements. Running the procedure requires `EXECUTE` permission. Access to referenced objects also depends on ownership chaining.
+
+Connecting to the Warehouse or SQL analytics endpoint requires Fabric item access in addition to the applicable SQL permissions. For details, see [SQL granular permissions](/fabric/data-warehouse/sql-granular-permissions).
+
+## Metadata
+
+| Catalog view or function | Information |
+| --- | --- |
+| [sys.procedures](../../relational-databases/system-catalog-views/sys-procedures-transact-sql.md) | Procedure names, object IDs, schema IDs, and creation and modification dates. |
+| [sys.parameters](../../relational-databases/system-catalog-views/sys-parameters-transact-sql.md) | Parameter names, order, data types, and output direction. |
+| [sys.sql_modules](../../relational-databases/system-catalog-views/sys-sql-modules-transact-sql.md) | Procedure source text in `definition`, matched by `object_id`. |
+| [sys.sql_expression_dependencies](../../relational-databases/system-catalog-views/sys-sql-expression-dependencies-transact-sql.md) | Dependencies recorded from names in procedure definitions. References constructed in dynamic SQL aren't tracked. |
+| [OBJECT_DEFINITION](../functions/object-definition-transact-sql.md) | Procedure source text, given its object ID. |
+
+Metadata visibility depends on ownership and permissions. Definition lookups can return `NULL` if the procedure doesn't exist, the caller lacks definition permissions, or the procedure uses `ENCRYPTION`. To find Transact-SQL parameter defaults, read the procedure definition; `sys.parameters.default_value` doesn't store them.
+
+## Examples
+
+These examples don't require sample tables and can run in either Warehouse or the SQL analytics endpoint.
+
+### A. Use an input parameter and a default
+
+The procedure returns its input as a result set. Omitting the argument uses its default; passing `NULL` returns `NULL`.
+
+```sql
+CREATE OR ALTER PROCEDURE dbo.usp_GetValueOrDefault @Value int = 10
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT @Value AS Result;
+END;
+GO
+
+EXEC dbo.usp_GetValueOrDefault;                  -- Returns 10.
+EXEC dbo.usp_GetValueOrDefault @Value = 25;      -- Returns 25.
+EXEC dbo.usp_GetValueOrDefault @Value = DEFAULT; -- Returns 10.
+EXEC dbo.usp_GetValueOrDefault @Value = NULL;    -- Returns NULL.
+GO
+```
+
+### B. Use an output parameter and a return code
+
+Capture an output value and an integer return code in separate variables.
+
+```sql
+CREATE OR ALTER PROCEDURE dbo.usp_GetOutput @Value int, @Result int OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET @Result = @Value;
+    RETURN 0;
+END;
+GO
+
+DECLARE @OutputValue int, @Status int;
+EXEC @Status = dbo.usp_GetOutput @Value = 25, @Result = @OutputValue OUTPUT;
+SELECT @OutputValue AS OutputValue, @Status AS ReturnCode; -- Returns 25 and 0.
+GO
+```
+
+### C. Handle an input-validation error
+
+This example deliberately raises an error for a null input, returns the caught error's details, and rethrows it to the caller. It doesn't depend on foreign-key enforcement.
+
+```sql
+CREATE OR ALTER PROCEDURE dbo.usp_ValidateValue @Value int
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        IF @Value IS NULL
+            THROW 50000, 'Value must not be NULL.', 1;
+
+        SELECT @Value AS Result;
+    END TRY
+    BEGIN CATCH
+        SELECT ERROR_NUMBER() AS ErrorNumber, ERROR_MESSAGE() AS ErrorMessage;
+        THROW;
+    END CATCH;
+END;
+GO
+
+EXEC dbo.usp_ValidateValue @Value = NULL; -- Returns error details and raises error 50000.
+GO
+```
+
+## Related content
+
+- [ALTER PROCEDURE (Transact-SQL)](alter-procedure-transact-sql.md?view=fabric&preserve-view=true)
+- [DROP PROCEDURE (Transact-SQL)](drop-procedure-transact-sql.md?view=fabric&preserve-view=true)
+- [EXECUTE (Transact-SQL)](../language-elements/execute-transact-sql.md?view=fabric&preserve-view=true)
+- [Develop stored procedures in Microsoft Fabric](/fabric/data-warehouse/develop-procedures)
+- [Tutorial: Transform data with a stored procedure](/fabric/data-warehouse/tutorial-transform-data)
+- [T-SQL surface area in Fabric Data Warehouse](/fabric/data-warehouse/tsql-surface-area)
+
+::: moniker-end
+
+::: moniker range="=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+
 [!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 `CREATE PROCEDURE` creates a [!INCLUDE[tsql](../../includes/tsql-md.md)] or common language runtime (CLR) stored procedure. Stored procedures are similar to procedures in other programming languages in that they can:
@@ -67,7 +264,7 @@ Jump to [Simple Examples](#Simple) to skip the details of the syntax and get to 
 
 :::image type="icon" source="../../includes/media/topic-link-icon.svg" border="false"::: [Transact-SQL syntax conventions](../../t-sql/language-elements/transact-sql-syntax-conventions-transact-sql.md)
 
-## Syntax
+## <a id="syntax"></a> Syntax
 
 Transact-SQL syntax for stored procedures in SQL Server, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [_asmi](../../includes/ssazuremi-md.md)], [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)]:
 
@@ -137,35 +334,19 @@ AS
 [;]
 ```
 
-Transact-SQL syntax for stored procedures in [!INCLUDE [fabric](../../includes/fabric.md)]:
+## <a id="arguments"></a> Arguments
 
-```syntaxsql
-CREATE [ OR ALTER ] { PROC | PROCEDURE } [ schema_name.] procedure_name
-    [ { @parameter data_type } [ OUT | OUTPUT ]  [ = default ] ] [ ,...n ]
-[ WITH <procedure_option> [ ,...n ] ]
-AS
-{
-  [ BEGIN ] sql_statement [;][ ,...n ] [ END ]
-}
-<procedure_option> ::=
-    [ ENCRYPTION ]
-    [ RECOMPILE ]
-[;]
-```
-
-## Arguments
-
-#### OR ALTER
+#### <a id="or-alter"></a> OR ALTER
 
 **Applies to**: [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] (starting with [!INCLUDE[sssql16-md](../../includes/sssql16-md.md)] SP1).
 
 Alters the procedure if it already exists.
 
-#### *schema_name*
+#### <a id="schema_name"></a> *schema_name*
 
 The name of the schema to which the procedure belongs. Procedures are schema-bound. If a schema name isn't specified when the procedure is created, the default schema of the user who is creating the procedure is automatically assigned.
 
-#### *procedure_name*
+#### <a id="procedure_name"></a> *procedure_name*
 
 The name of the procedure. Procedure names must comply with the rules for [identifiers](../../relational-databases/databases/database-identifiers.md) and must be unique within the schema.
 
@@ -216,13 +397,13 @@ The data type of the parameter and the schema to which the data type belongs.
 
 Specifies the result set supported as an output parameter. This parameter is dynamically constructed by the procedure and its contents may vary. Applies only to **cursor** parameters. This option isn't valid for CLR procedures.
 
-#### *default*
+#### <a id="default"></a> *default*
 
 A default value for a parameter. If a default value is defined for a parameter, the procedure can be executed without specifying a value for that parameter. The default value must be a constant or it can be NULL. The constant value can be in the form of a wildcard, making it possible to use the LIKE keyword when passing the parameter into the procedure.
 
 Default values are recorded in the `sys.parameters.default` column only for CLR procedures. That column is NULL for [!INCLUDE[tsql](../../includes/tsql-md.md)] procedure parameters.
 
-#### OUT | OUTPUT
+#### <a id="out--output"></a> OUT | OUTPUT
 
 Indicates that the parameter is an output parameter. Use OUTPUT parameters to return values to the caller of the procedure. **text**, **ntext**, and **image** parameters can't be used as OUTPUT parameters, unless the procedure is a CLR procedure. An output parameter can be a cursor placeholder, unless the procedure is a CLR procedure. A table-value data type can't be specified as an OUTPUT parameter of a procedure.
 
@@ -230,13 +411,13 @@ Indicates that the parameter is an output parameter. Use OUTPUT parameters to re
 
 Indicates that the parameter can't be updated or modified within the body of the procedure. If the parameter type is a table-value type, READONLY must be specified.
 
-#### RECOMPILE
+#### <a id="recompile"></a> RECOMPILE
 
 Indicates that the [!INCLUDE[ssDE](../../includes/ssde-md.md)] doesn't cache a query plan for this procedure, forcing it to be compiled each time it is executed. For more information regarding the reasons for forcing a recompile, see [Recompile a Stored Procedure](../../relational-databases/stored-procedures/recompile-a-stored-procedure.md). This option can't be used when FOR REPLICATION is specified or for CLR procedures.
 
 To instruct the [!INCLUDE[ssDE](../../includes/ssde-md.md)] to discard query plans for individual queries inside a procedure, use the RECOMPILE query hint in the definition of the query. For more information, see [Query Hints &#40;Transact-SQL&#41;](../queries/hints-transact-sql-query.md).
 
-#### ENCRYPTION
+#### <a id="encryption"></a> ENCRYPTION
 
 **Applies to**: [!INCLUDE[sql2008-md](../../includes/sql2008-md.md)] and later versions, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], [!INCLUDE [fabric-dw-full](../../includes/fabric-dw-full.md)]
 
@@ -397,14 +578,14 @@ Provide a database ID number when you call the procedure. For example, `EXEC Wha
 
 See [Examples](#examples) toward the end of this article for many more examples.
 
-## Best practices
+## <a id="best-practices"></a> Best practices
 
 Although this isn't an exhaustive list of best practices, these suggestions may improve procedure performance.
 
 - Use the SET NOCOUNT ON statement as the first statement in the body of the procedure. That is, place it just after the AS keyword. This turns off messages that [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] sends back to the client after any SELECT, INSERT, UPDATE, MERGE, and DELETE statements are executed. This keeps the output generated to a minimum for clarity. There is no measurable performance benefit however on today's hardware. For information, see [SET NOCOUNT &#40;Transact-SQL&#41;](set-nocount-transact-sql.md).
 - Use schema names when creating or referencing database objects in the procedure. It takes less processing time for the [!INCLUDE[ssDE](../../includes/ssde-md.md)] to resolve object names if it doesn't have to search multiple schemas. It also prevents permission and access problems caused by a user's default schema being assigned when objects are created without specifying the schema.
 - Avoid wrapping functions around columns specified in the WHERE and JOIN clauses. Doing so makes the columns non-deterministic and prevents the query processor from using indexes.
-- Avoid using scalar functions in SELECT statements that return many rows of data. Because the scalar function must be applied to every row, the resulting behavior is like row-based processing and degrades performance.
+- When using scalar UDFs in SELECT statements that return many rows, consider whether the functions are inlined. Without inlining, repeated function invocation can degrade performance. When a function is inlined, its body is optimized as part of the calling query.
 - Avoid the use of `SELECT *`. Instead, specify the required column names. This can prevent some [!INCLUDE[ssDE](../../includes/ssde-md.md)] errors that stop procedure execution. For example, a `SELECT *` statement that returns data from a 12 column table and then inserts that data into a 12 column temporary table succeeds until the number or order of columns in either table is changed.
 - Avoid processing or returning too much data. Narrow the results as early as possible in the procedure code so that any subsequent operations performed by the procedure are done using the smallest data set possible. Send just the essential data to the client application. It is more efficient than sending extra data across the network and forcing the client application to work through unnecessarily large result sets.
 - Use explicit transactions by using BEGIN/COMMIT TRANSACTION and keep transactions as short as possible. Longer transactions mean longer record locking and a greater potential for deadlocking.
@@ -428,7 +609,7 @@ Procedures are nested when one procedure calls another or executes managed code 
 
 Attempting to exceed the maximum nesting level causes the entire calling chain to fail. You can use the @@NESTLEVEL function to return the nesting level of the current stored procedure execution.
 
-## Interoperability
+## <a id="interoperability"></a> Interoperability
 
 The [!INCLUDE[ssDE](../../includes/ssde-md.md)] saves the settings of both SET QUOTED_IDENTIFIER and SET ANSI_NULLS when a [!INCLUDE[tsql](../../includes/tsql-md.md)] procedure is created or modified. These original settings are used when the procedure is executed. Therefore, any client session settings for SET QUOTED_IDENTIFIER and SET ANSI_NULLS are ignored when the procedure is running.
 
@@ -475,7 +656,7 @@ For the [!INCLUDE[ssDE](../../includes/ssde-md.md)] to reference the correct met
 - Receive the same number of parameters as the number of parameters of the procedure.
 - Use parameter types that are compatible with the data types of the corresponding parameters of the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] procedure. For information about matching [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] data types to the [!INCLUDE[dnprdnshort](../../includes/dnprdnshort-md.md)] data types, see [Mapping CLR Parameter Data](../../relational-databases/clr-integration-database-objects-types-net-framework/mapping-clr-parameter-data.md).
 
-## Metadata
+## <a id="metadata"></a> Metadata
 
 The following table lists the catalog views and dynamic management views that you can use to return information about stored procedures.
 
@@ -496,7 +677,7 @@ To estimate the size of a compiled procedure, use the following Performance Moni
 
 <sup>1</sup> These counters are available for various categories of cache objects including ad hoc [!INCLUDE[tsql](../../includes/tsql-md.md)], prepared [!INCLUDE[tsql](../../includes/tsql-md.md)], procedures, triggers, and so on. For more information, see [SQL Server, Plan Cache Object](../../relational-databases/performance-monitor/sql-server-plan-cache-object.md).
 
-## Permissions
+## <a id="permissions"></a> Permissions
 
 Requires `CREATE PROCEDURE` permission in the database and `ALTER` permission on the schema in which the procedure is being created, or requires membership in the **db_ddladmin** fixed database role.
 
@@ -525,7 +706,7 @@ A procedure created without NATIVE_COMPILATION can't be altered to a natively co
 
 For a discussion of programmability in natively compiled stored procedures, supported query surface area, and operators see [Supported Features for Natively Compiled T-SQL Modules](../../relational-databases/in-memory-oltp/supported-features-for-natively-compiled-t-sql-modules.md).
 
-## Examples
+## <a id="examples"></a> Examples
 
 |Category|Featured syntax elements|
 |--------------|------------------------------|
@@ -1050,7 +1231,7 @@ GO
 EXEC Get10TopResellers;
 ```
 
-## Related content
+## <a id="related-content"></a> Related content
 
 - [ALTER PROCEDURE (Transact-SQL)](alter-procedure-transact-sql.md)
 - [Control-of-Flow](../language-elements/control-of-flow.md)
@@ -1075,3 +1256,5 @@ EXEC Get10TopResellers;
 - [Use table-valued parameters (Database Engine)](../../relational-databases/tables/use-table-valued-parameters-database-engine.md)
 - [sys.dm_sql_referenced_entities (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-sql-referenced-entities-transact-sql.md)
 - [sys.dm_sql_referencing_entities (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-sql-referencing-entities-transact-sql.md)
+
+::: moniker-end

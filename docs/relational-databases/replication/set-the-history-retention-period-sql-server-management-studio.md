@@ -1,8 +1,8 @@
 ---
 title: "Set history retention period (SSMS)"
 description: Learn how to set the distribution database history retention period in SQL Server Management Studio (SSMS).
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

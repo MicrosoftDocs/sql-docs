@@ -1,8 +1,8 @@
 ---
 title: "Identity and Access Control (Service Broker)"
 description: "Most Service Broker applications that involve more than one instance run in the security context of a database principal created specifically for the application."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/02/2025
 ms.service: sql

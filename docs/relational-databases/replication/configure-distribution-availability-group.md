@@ -1,8 +1,8 @@
 ---
 title: "Configure distribution database in availability group"
 description: Configure the distribution database for SQL Server replication with an Always On availability group.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

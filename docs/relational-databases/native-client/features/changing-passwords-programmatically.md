@@ -1,8 +1,8 @@
 ---
 title: "Changing Passwords Programmatically"
 description: "Changing SQL Server Native Client Passwords Programmatically"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: native-client

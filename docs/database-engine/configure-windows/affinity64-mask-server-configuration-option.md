@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: affinity64 mask"
 description: Find out about the affinity64 mask option. See when to use it in SQL Server to bind processors to specific threads.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration

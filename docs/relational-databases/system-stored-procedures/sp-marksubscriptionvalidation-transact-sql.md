@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_marksubscriptionvalidation (Transact-SQL)"
 description: sp_marksubscriptionvalidation marks the current open transaction to be a subscription-level validation transaction for the specified subscriber.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

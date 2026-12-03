@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_7399"
 description: "MSSQLSERVER_7399"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: prmadhes
 ms.date: 11/20/2023
 ms.service: sql

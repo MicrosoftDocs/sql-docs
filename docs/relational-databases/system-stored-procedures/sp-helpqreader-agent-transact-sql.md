@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helpqreader_agent (Transact-SQL)"
 description: sp_helpqreader_agent returns properties of the Queue Reader agent.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

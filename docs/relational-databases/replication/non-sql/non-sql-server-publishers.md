@@ -1,8 +1,8 @@
 ---
 title: "Non-SQL Server Publishers"
 description: "Non-SQL Server Publishers"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

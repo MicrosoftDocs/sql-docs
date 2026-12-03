@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_changearticlecolumndatatype (Transact-SQL)"
 description: sp_changearticlecolumndatatype changes the article column data type mapping for an Oracle publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

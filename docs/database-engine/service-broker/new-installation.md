@@ -1,8 +1,8 @@
 ---
 title: "New Installation (Service Broker)"
 description: "To install a Service Broker service, the developer gives the administrator a set of installation scripts."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_drop_agent_parameter (Transact-SQL)"
 description: sp_drop_agent_parameter drops one or all parameters from a profile in the MSagent_parameters table.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

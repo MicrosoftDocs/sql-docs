@@ -1,8 +1,8 @@
 ---
 title: "Lesson 6: Receive the Reply and Ending the Conversation"
 description: "In this lesson, you learn to receive the reply message from the target service and end the conversation."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

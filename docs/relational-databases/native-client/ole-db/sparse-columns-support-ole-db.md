@@ -1,8 +1,8 @@
 ---
 title: "Sparse Columns Support (OLE DB)"
 description: "Sparse Columns Support in SQL Server Native Client (OLE DB)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/17/2017"
 ms.service: sql
 ms.subservice: native-client

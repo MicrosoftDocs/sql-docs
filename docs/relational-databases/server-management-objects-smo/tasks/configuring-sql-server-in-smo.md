@@ -1,8 +1,8 @@
 ---
 title: "Configuring SQL Server in SMO"
 description: "Configuring SQL Server in SMO"
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/06/2017"
 ms.service: sql
 ms.topic: "reference"

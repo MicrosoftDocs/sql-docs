@@ -1,8 +1,8 @@
 ---
 title: "Tutorial: Prepare for replication"
 description: In this tutorial, learn how to prepare your publisher, distributor, and subscriber for replication by creating Windows accounts, preparing the snapshot folder, and configuring distribution.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 10/11/2024
 ms.service: sql

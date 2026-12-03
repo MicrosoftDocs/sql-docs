@@ -1,8 +1,8 @@
 ---
 title: Replication backward compatibility
 description: Review these resources for backward compatibility in replication before you upgrade or if you have several versions of SQL Server in a replication topology.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 02/26/2025
 ms.service: sql

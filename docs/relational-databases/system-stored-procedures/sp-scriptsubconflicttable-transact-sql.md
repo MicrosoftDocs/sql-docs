@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_scriptsubconflicttable (Transact-SQL)"
 description: Generates script for creating a conflict table on the Subscriber for a given queued subscription article.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

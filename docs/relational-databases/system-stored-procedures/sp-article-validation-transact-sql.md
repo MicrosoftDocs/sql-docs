@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_article_validation (Transact-SQL)"
 description: sp_article_validation initiates a data validation request for the specified article.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

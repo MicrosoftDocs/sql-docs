@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_addqreader_agent (Transact-SQL)"
 description: sp_addqreader_agent adds a Queue Reader agent for a given Distributor.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

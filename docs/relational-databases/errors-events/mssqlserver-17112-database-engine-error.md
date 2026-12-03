@@ -1,8 +1,8 @@
 ---
 title: MSSQLSERVER_17112
 description: "MSSQLSERVER_17112"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: jopilov
 ms.date: 07/26/2024
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_validate_redirected_publisher (Transact-SQL)"
 description: Verifies that the current host for the publishing database is capable of supporting replication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_drop_agent_profile (Transact-SQL)"
 description: Drops a profile from the MSagent_profiles table. This stored procedure is executed at the Distributor on any database.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

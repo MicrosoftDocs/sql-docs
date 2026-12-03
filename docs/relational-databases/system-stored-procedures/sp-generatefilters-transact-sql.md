@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_generatefilters (Transact-SQL)"
 description: sp_generatefilters creates filters on foreign key tables when a specified table is replicated.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

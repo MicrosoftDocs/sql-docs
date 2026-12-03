@@ -2,8 +2,8 @@
 metadata:
   title: "Frequently Asked Questions for Replication Administrators"
   description: A list of frequently asked questions relevant to replication administrators for SQL Server.
-  author: adbadram
-  ms.author: adbadram
+  author: VanMSFT
+  ms.author: vanto
   ms.reviewer: vanto
   ms.date: 07/20/2026
   ms.service: sql

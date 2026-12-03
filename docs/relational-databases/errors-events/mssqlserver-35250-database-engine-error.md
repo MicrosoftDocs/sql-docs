@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_35250"
 description: "MSSQLSERVER_35250"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 01/26/2026
 ms.service: sql

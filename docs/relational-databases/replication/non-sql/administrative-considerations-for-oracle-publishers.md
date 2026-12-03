@@ -1,8 +1,8 @@
 ---
 title: "Administrative considerations for Oracle Publishers"
 description: Considerations for the administration of Oracle Publishers publishing changes to SQL Server subscribers.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

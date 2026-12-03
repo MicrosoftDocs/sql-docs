@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_reinitmergepullsubscription (Transact-SQL)"
 description: Marks a merge pull subscription for reinitialization the next time the Merge Agent runs.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_208"
 description: The specified object cannot be found, giving rise to an invalid object name message. See an explanation of the error and possible resolutions.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability

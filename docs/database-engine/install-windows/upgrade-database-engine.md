@@ -1,8 +1,8 @@
 ---
 title: "Upgrade the Database Engine"
 description: The article provides links to resources that help you upgrade the SQL Server Database Engine from a prior release of SQL Server to the latest version.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 06/03/2025
 ms.service: sql
 ms.subservice: install

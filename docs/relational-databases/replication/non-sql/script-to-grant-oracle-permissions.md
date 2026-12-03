@@ -1,8 +1,8 @@
 ---
 title: Script to Grant Oracle Permissions
 description: Script to grant Oracle permissions creates a replication user with the privileges SQL Server publishing requires. See the full PL/SQL script and setup steps.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

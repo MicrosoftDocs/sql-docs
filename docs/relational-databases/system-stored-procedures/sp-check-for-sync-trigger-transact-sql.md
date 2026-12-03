@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_check_for_sync_trigger (Transact-SQL)"
 description: sp_check_for_sync_trigger Determines the calling context of a user-defined trigger or stored procedure.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

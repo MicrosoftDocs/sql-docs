@@ -1,6 +1,6 @@
 ---
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 10/07/2026
 ms.topic: include
 ms.custom: references_regions

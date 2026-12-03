@@ -1,8 +1,8 @@
 ---
 title: Virtualize a CSV file with PolyBase
 description: "Virtualize a CSV file with PolyBase starting with SQL Server 2022."
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: hudequei
 ms.date: 12/11/2023
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_8992"
 description: MSSQLSERVER_8992 describes when DBCC CHECKDB finds an inconsistency in the system metadata tables for the specified object.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/09/2025
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "How To: Deactivate Service Broker Message Delivery in Databases (Transact-SQL)"
 description: "When message delivery is not active, messages remain in the transmission queue."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/02/2025
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: Create or Delete a Server Alias for Use by a Client
 description: Find out how to create and delete an alias, an alternate name you can use when you connect to an instance of SQL Server. Learn about the benefits of aliases.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration

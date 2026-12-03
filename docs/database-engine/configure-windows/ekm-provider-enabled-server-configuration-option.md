@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: EKM provider enabled"
 description: "Learn about the EKM provider enabled option. It controls Extensible Key Management device support in SQL Server. See how to turn this option on or off."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration

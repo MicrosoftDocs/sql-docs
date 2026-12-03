@@ -1,8 +1,8 @@
 ---
 title: Choose a Startup Strategy
 description: "This topic describes options for Service Broker activation."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

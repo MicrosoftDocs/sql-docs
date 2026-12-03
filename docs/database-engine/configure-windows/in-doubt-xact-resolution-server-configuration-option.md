@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: in-doubt xact resolution"
 description: Learn about the in-doubt xact resolution option. See how it determines the default outcome for in-doubt transactions in SQL Server.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration

@@ -1,8 +1,8 @@
 ---
 title: "Upgrade replication scripts (Replication SP)"
 description: Learn how to use Replication Stored Procedures to upgrade the scripts used to programmatically configure a replication topology.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

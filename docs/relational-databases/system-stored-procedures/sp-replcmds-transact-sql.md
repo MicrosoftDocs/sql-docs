@@ -1,8 +1,8 @@
 ---
 title: "sp_replcmds (Transact-SQL)"
 description: sp_replcmds returns the commands for transactions marked for replication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql

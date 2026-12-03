@@ -1,8 +1,8 @@
 ---
 title: "Configure the management data warehouse (SSMS)"
 description: Learn how to configure the management data warehouse to support data storage on one or more instances of SQL Server that are using the data collector.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 12/28/2023
 ms.service: sql

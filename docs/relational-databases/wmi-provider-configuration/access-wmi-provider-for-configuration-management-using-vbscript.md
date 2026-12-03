@@ -1,8 +1,8 @@
 ---
 title: "Access the WMI Provider with VBScript"
 description: Learn how to create a VBScript program that lists the version of installed instances of SQL Server that are running on a computer.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: wmi

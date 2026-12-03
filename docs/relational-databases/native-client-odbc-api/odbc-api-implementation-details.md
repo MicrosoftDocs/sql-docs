@@ -1,8 +1,8 @@
 ---
 title: "ODBC API Implementation Details"
 description: "ODBC API Implementation Details"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 01/26/2026
 ms.service: sql
 ms.subservice: native-client

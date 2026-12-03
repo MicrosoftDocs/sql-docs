@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_refreshsubscriptions (Transact-SQL)"
 description: sp_refreshsubscriptions adds subscriptions to new articles for all the existing Subscribers to an immediate-updating publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

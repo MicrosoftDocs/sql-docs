@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helpmergefilter (Transact-SQL)"
 description: "Returns information about merge filters. This stored procedure is executed at the Publisher on any database."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

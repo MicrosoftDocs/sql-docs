@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_changearticle (Transact-SQL)"
 description: sp_changearticle changes the properties of an article in a transactional or snapshot publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

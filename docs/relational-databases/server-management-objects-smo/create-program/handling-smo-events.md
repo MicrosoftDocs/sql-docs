@@ -1,8 +1,8 @@
 ---
 title: "Handling SMO events"
 description: Handle SMO event types by subscribing to them using an event handler and the ServerConnection object.
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: vanto
 ms.date: 01/18/2024
 ms.service: sql

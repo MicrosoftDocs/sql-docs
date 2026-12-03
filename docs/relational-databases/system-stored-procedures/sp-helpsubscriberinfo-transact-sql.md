@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helpsubscriberinfo (Transact-SQL)"
 description: sp_helpsubscriberinfo displays information about a Subscriber.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

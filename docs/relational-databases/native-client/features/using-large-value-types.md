@@ -1,8 +1,8 @@
 ---
 title: "Using Large Value Types"
 description: Learn how SQL Server Native Client deals with large value data types that previously required special handling.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

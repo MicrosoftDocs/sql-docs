@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_startpublication_snapshot (Transact-SQL)"
 description: sp_startpublication_snapshot starts the Snapshot Agent job that generates the initial snapshot for a publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

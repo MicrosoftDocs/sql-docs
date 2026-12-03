@@ -1,8 +1,8 @@
 ---
 title: Conversation Groups
 description: "A conversation group identifies a group of related conversations."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "Handle Transact-SQL Errors (Service Broker)"
 description: "Two general principles apply when handling Transact-SQL errors in a Service Broker application."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

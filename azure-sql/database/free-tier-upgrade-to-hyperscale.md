@@ -32,12 +32,12 @@ Don't combine these updates. Confirm that the free tier is disabled before you r
 
 ## Understand the free tier settings
 
-The option to pay for overages isn't the same as leaving the free tier. The Azure portal control is labeled **Free database offer**.
+The option to pay for overages isn't the same as leaving the free tier. The Azure portal control is labeled **Free tier**.
 
 | Setting | Effect |
 | --- | --- |
 | **Continue using database for additional charges**, or `BillOverUsage` for the free-limit exhaustion behavior. | Keeps the free tier enabled and allows paid usage beyond the monthly allowance. This setting alone doesn't enable conversion to Hyperscale. |
-| Remove the **Free database offer**, `--use-free-limit false` in Azure CLI, or `-UseFreeLimit:$false` in PowerShell. | Removes the free allowance permanently. After this update completes, you can request a supported Hyperscale configuration in a separate update. |
+| Remove the **Free tier**, `--use-free-limit false` in Azure CLI, or `-UseFreeLimit:$false` in PowerShell. | Removes the free allowance permanently. After this update completes, you can request a supported Hyperscale configuration in a separate update. |
 
 ## Prerequisites
 
@@ -60,8 +60,8 @@ Choose one method to update the existing database without moving data manually.
 First, disable the free tier without changing the service tier:
 
 1. Open your database in the [Azure portal](https://portal.azure.com).
-1. Select **Compute + storage**.
-1. Use the control to remove the **Free database offer**. Don't select **Hyperscale** in this update, and don't substitute the option to continue using the database for additional charges.
+1. In the resource menu, expand **Settings**, and then select **Compute + storage**.
+1. Use the control to remove the **Free tier**. Don't select **Hyperscale** in this update, and don't substitute the option to continue using the database for additional charges.
 1. Review the permanent removal and billing implications, and then select **Apply** to save the change while the database is still on General Purpose serverless.
 1. Wait for the update to complete. Check the portal notifications for success or failure.
 1. Reopen **Compute + storage** and confirm that the free tier is no longer enabled. If you can't confirm that it's disabled, stop before changing the service tier. You can also check `useFreeLimit` with the Azure CLI example in this article.

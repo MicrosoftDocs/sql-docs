@@ -1,8 +1,8 @@
 ---
 title: "MSSQL_REPL027183"
 description: "MSSQL_REPL027183"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

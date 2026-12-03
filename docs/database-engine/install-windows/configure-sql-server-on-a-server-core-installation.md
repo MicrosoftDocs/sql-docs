@@ -1,8 +1,8 @@
 ---
 title: Configure Server Core Installation
 description: This article covers details about configuring SQL Server on a Server Core installation, including troubleshooting tools.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 07/10/2025
 ms.service: sql
 ms.subservice: install

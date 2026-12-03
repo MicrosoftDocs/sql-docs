@@ -1,8 +1,8 @@
 ---
 title: "Set Up FILESTREAM on a Failover Cluster"
 description: Find out how to set up FILESTREAM on a failover cluster in SQL Server, and learn what to enable before you set it up.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/26/2016"
 ms.service: sql
 ms.subservice: filestream

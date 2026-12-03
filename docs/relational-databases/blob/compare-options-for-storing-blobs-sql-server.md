@@ -1,8 +1,8 @@
 ---
 title: Compare Options for Storing Blobs (SQL Server)
 description: SQL Server can store binary large object (blob) data used by Windows applications. Compare options in this relational database for storing unstructured data.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.date: 03/04/2019
 ms.service: sql
 ms.subservice: filestream

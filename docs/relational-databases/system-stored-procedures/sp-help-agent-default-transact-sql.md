@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_help_agent_default (Transact-SQL)"
 description: "Retrieves the ID of the default configuration for the agent type passed as parameter. This stored procedure is executed at Distributor on any database."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

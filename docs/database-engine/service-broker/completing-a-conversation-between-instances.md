@@ -1,8 +1,8 @@
 ---
 title: Complete a Conversation Between Instances
 description: Learn how to build and run a simple conversation between two databases on separate instances of the Database Engine.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

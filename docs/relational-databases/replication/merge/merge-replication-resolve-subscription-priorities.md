@@ -1,8 +1,8 @@
 ---
 title: Example of Merge Conflict Resolution Based on Subscription Type and Assigned Priorities
 description: Walk through an example that describes a series of updates to a row over several merge synchronizations.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 07/18/2025
 ms.service: sql

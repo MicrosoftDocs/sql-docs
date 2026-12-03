@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_addmergearticle (Transact-SQL)"
 description: Adds an article to an existing merge publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

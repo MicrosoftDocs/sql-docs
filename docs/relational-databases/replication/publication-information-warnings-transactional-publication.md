@@ -1,8 +1,8 @@
 ---
 title: "Warnings (Transactional Publication Information)"
 description: Describes the 'Warnings' tab of the Transactional Publication Information dialog box.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

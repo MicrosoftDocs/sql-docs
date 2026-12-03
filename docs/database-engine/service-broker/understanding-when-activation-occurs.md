@@ -1,8 +1,8 @@
 ---
 title: Understand When Activation Occurs
 description: "The Service Broker activation process consists of two steps. First, Service Broker determines whether activation is necessary."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

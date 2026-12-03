@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helpmergepublication (Transact-SQL)"
 description: "Returns information about a merge publication."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

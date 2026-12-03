@@ -1,8 +1,8 @@
 ---
 title: "Access External Data: Azure Blob Storage - PolyBase"
 description: The article uses PolyBase on a SQL Server instance with Azure Blob Storage. PolyBase is suited for ad hoc queries of external tables and data import/export.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: hudequei
 ms.date: 12/03/2025
 ms.service: sql

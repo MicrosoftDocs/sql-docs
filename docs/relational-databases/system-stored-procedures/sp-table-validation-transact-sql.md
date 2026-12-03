@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_table_validation (Transact-SQL)"
 description: "Returns and compares rowcount and checksum information on a table or indexed view."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: Configure usage and diagnostic data collection for SQL Server (CEIP)
 description: Learn about the information that SQL Server collects from users to improve products. See how to configure SQL Server not to send this information.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2021
 ms.service: sql
 ms.subservice: configuration

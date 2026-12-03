@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_3624"
 description: "MSSQLSERVER_3624"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 02/01/2023
 ms.service: sql

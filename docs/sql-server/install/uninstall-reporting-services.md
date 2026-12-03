@@ -1,8 +1,8 @@
 ---
 title: Uninstall Reporting Services
 description: This article describes how to uninstall Reporting Services, which doesn't remove content you created or configuration you have modified.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/26/2026
 ms.service: reporting-services

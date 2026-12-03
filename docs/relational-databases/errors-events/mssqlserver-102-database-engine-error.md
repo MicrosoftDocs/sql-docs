@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_102"
 description: "MSSQLSERVER_102"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 03/28/2024
 ms.service: sql

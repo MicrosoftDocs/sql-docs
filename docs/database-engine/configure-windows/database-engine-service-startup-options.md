@@ -1,8 +1,8 @@
 ---
 title: Database Engine Service Startup Options
 description: Become familiar with SQL Server Database Engine startup options. View tips on how to use them, and learn about the purpose of each option.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 07/15/2025
 ms.service: sql
 ms.subservice: configuration

@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_14265"
 description: "MSSQLSERVER_14265"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability

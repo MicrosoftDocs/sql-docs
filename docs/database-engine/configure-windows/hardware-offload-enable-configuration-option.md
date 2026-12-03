@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: hardware offload enabled"
 description: "Learn about the hardware offload enabled option."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: dpless, wiassaf
 ms.date: 08/26/2025
 ms.service: sql

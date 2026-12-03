@@ -1,8 +1,8 @@
 ---
 title: "Breaking Changes in SQL Server Replication"
 description: "Breaking Changes in SQL Server Replication"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

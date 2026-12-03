@@ -1,8 +1,8 @@
 ---
 title: MSSQLSERVER_17890
 description: "MSSQLSERVER_17890"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vencher, tejasaks, docast
 ms.date: 12/25/2020
 ms.service: sql

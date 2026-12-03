@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_addsubscriber_schedule (Transact-SQL)"
 description: sp_addsubscriber_schedule adds a schedule for the Distribution Agent and Merge Agent.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: Manage Service Broker Identities
 description: "Each database contains a unique identifier that is used for routing Service Broker messages to that database."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "Specify Field and Row Terminators (SQL Server)"
 description: Field terminators and row terminators indicate to programs that read the data file where one field or row ends and another field or row begins.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: vanto
 ms.date: 03/30/2025
 ms.service: sql

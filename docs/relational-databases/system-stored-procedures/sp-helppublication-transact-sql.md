@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helppublication (Transact-SQL)"
 description: sp_helppublication returns information about a publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

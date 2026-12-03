@@ -1,8 +1,8 @@
 ---
 title: Service Broker Endpoints
 description: "SQL Server uses Service Broker endpoints for Service Broker communication outside of the SQL Server instance."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_changepublication (Transact-SQL)"
 description: sp_changepublication changes the properties of a publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

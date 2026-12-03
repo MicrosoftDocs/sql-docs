@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_getagentparameterlist (Transact-SQL)"
 description: sp_getagentparameterlist returns a list of all replication agent parameters that can be set in an agent profile for the specified agent type.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

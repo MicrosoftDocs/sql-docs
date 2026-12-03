@@ -1,8 +1,8 @@
 ---
 title: "Slipstream Installation for SQL Server"
 description: This article describes how to use the slipstream installation process to install SQL Server and all available updates.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: jopilov
 ms.date: 08/21/2025
 ms.service: sql

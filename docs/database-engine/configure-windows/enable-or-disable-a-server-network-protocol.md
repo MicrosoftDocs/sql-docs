@@ -1,8 +1,8 @@
 ---
 title: Enable or Disable a Server Network Protocol
 description: Use SQL Server Configuration Manager or PowerShell to enable or disable a SQL Server server network protocol.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration

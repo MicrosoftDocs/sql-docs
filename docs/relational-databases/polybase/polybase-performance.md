@@ -1,8 +1,8 @@
 ---
 title: "Performance considerations in PolyBase for SQL Server"
 description: Performance considerations for PolyBase in your SQL Server instance.
-author: HugoMSFT
-ms.author: hudequei
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: hudequei
 ms.date: 10/04/2024
 ms.service: sql

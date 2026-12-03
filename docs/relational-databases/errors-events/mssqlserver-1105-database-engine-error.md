@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_1105"
 description: "MSSQLSERVER_1105"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability

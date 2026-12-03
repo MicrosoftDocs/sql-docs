@@ -1,8 +1,8 @@
 ---
 title: Service Broker Scalability
 description: "Service Broker is designed to help your database applications scale well, whether you scale up or scale out."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

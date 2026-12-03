@@ -1,8 +1,8 @@
 ---
 title: "Maximum Capacity Specifications for SQL Server"
 description: This article shows maximum sizes and numbers of various objects defined in SQL Server components, along with additional information.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/21/2025
 ms.service: sql

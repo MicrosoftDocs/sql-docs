@@ -1,8 +1,8 @@
 ---
 title: "Using Database Mail"
 description: "Using Database Mail"
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/06/2017"
 ms.service: sql
 ms.topic: "reference"

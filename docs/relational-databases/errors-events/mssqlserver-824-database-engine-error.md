@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_824"
 description: "MSSQLSERVER_824: SQL Server detected a logical consistency-based I/O error."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: jopilov
 ms.date: 01/22/2024
 ms.service: sql

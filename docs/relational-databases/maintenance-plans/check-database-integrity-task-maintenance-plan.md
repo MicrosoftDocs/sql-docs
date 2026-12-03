@@ -1,8 +1,8 @@
 ---
 title: "Check Database Integrity Task (Maintenance Plan)"
 description: Use Check Database Integrity Task to check the allocation and structural integrity of user and system tables, and indexes in a SQL Server database.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 03/27/2023
 ms.service: sql

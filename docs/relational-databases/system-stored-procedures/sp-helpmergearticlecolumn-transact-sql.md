@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helpmergearticlecolumn (Transact-SQL)"
 description: "Returns the list of columns in the specified table or view article for a merge publication."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

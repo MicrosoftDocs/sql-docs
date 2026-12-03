@@ -1,8 +1,8 @@
 ---
 title: Installation Wizard Help
 description: Specify whether to create a default instance or a named instance of SQL Server by using Instance Configuration in the SQL Server Installation Wizard.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 11/18/2025
 ms.service: sql
 ms.subservice: install

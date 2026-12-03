@@ -1,8 +1,8 @@
 ---
 title: "Schema Rowset Support (OLE DB)"
 description: "Schema Rowset Support in SQL Server Native Client (OLE DB)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

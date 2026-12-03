@@ -1,8 +1,8 @@
 ---
 title: "Using Transactions"
 description: "Using Transactions"
-author: adbadram
-ms.author: adbadram
+author: pochiraju
+ms.author: rajpo
 ms.date: "03/14/2017"
 ms.service: sql
 ms.topic: "reference"

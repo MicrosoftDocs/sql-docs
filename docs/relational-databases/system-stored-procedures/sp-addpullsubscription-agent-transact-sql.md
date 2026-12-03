@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_addpullsubscription_agent (Transact-SQL)"
 description: Adds a new scheduled agent job used to synchronize a pull subscription to a transactional publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

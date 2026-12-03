@@ -1,8 +1,8 @@
 ---
 title: MSSQLSERVER_15581
 description: "MSSQLSERVER_15581"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: jopilov, VenCher
 ms.date: 09/03/2020
 ms.service: sql

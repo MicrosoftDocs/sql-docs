@@ -1,8 +1,8 @@
 ---
 title: "Replication tutorials"
 description: Use these tutorials to help prepare your server for replication in SQL Server, and then learn to configure both transactional and merge replication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

@@ -1,8 +1,8 @@
 ---
 title: "Add collection item to collection set (T-SQL)"
 description: Add a collection item to an existing collection set using the stored procedures that are provided with the data collector.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 12/28/2023
 ms.service: sql

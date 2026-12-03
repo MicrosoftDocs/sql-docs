@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_replqueuemonitor (Transact-SQL)"
 description: sp_replqueuemonitor lists the queue messages from a queue in SQL Server or Microsoft Message Queue.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

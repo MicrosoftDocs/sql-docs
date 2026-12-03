@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_replmonitorsubscriptionpendingcmds (Transact-SQL)"
 description: Describes the sp_replmonitorsubscriptionpendingcmds stored procedure that returns information on the number of pending commands for a subscription to a transactional publication.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

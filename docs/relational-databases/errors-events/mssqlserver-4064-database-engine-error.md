@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_4064"
 description: "MSSQLSERVER_4064"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: sureshka
 ms.date: 03/17/2026
 ai-usage: ai-assisted

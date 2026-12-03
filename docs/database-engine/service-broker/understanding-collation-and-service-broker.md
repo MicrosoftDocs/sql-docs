@@ -1,8 +1,8 @@
 ---
 title: Understand Collation and Service Broker
 description: "Service Broker is designed to let services and applications in instances with different collation configurations communicate easily and efficiently."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

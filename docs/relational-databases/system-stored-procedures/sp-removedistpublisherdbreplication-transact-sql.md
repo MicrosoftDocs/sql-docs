@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_removedistpublisherdbreplication (Transact-SQL)"
 description: sp_removedistpublisherdbreplication removes publishing metadata belonging to a specific publication at the Distributor.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

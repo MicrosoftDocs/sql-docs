@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_1204"
 description: "MSSQLSERVER_1204"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: sureshka
 ms.date: 06/12/2024
 ms.service: sql

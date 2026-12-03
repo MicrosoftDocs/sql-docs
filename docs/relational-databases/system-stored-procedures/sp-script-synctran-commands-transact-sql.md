@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_script_synctran_commands (Transact-SQL)"
 description: Generates a script that contains the sp_addsynctrigger calls to be applied at Subscribers for updatable subscriptions.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

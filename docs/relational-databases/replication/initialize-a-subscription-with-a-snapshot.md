@@ -1,8 +1,8 @@
 ---
 title: Initialize subscription with snapshot
 description: "Initialize a Subscription with a Snapshot for a New Publication"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

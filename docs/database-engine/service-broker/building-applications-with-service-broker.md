@@ -1,8 +1,8 @@
 ---
 title: Build Applications with Service Broker
 description: "Any program that can run Transact-SQL statements can use Service Broker."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "sp_replcounters (Transact-SQL)"
 description: sp_replcounters returns replication statistics about latency, throughput, and transaction count for each published database.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql

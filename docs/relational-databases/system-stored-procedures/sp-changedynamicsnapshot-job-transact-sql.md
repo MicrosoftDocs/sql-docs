@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_changedynamicsnapshot_job (Transact-SQL)"
 description: Modifies the agent job that generates the snapshot for a subscription to a publication with a parameterized row filter.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

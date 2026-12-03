@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helpmergesubscription (Transact-SQL)"
 description: Returns information about a subscription to a merge publication, both push and pull.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

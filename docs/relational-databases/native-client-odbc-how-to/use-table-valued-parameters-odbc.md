@@ -1,8 +1,8 @@
 ---
 title: "Use Table-Valued Parameters (ODBC)"
 description: "Use Table-Valued Parameters (ODBC)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "06/30/2023"
 ms.service: sql
 ms.subservice: native-client

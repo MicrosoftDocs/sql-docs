@@ -1,8 +1,8 @@
 ---
 title: State Management
 description: "An application that maintains state typically stores that state in database tables."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

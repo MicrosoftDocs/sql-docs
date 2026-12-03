@@ -1,8 +1,8 @@
 ---
 title: Service Broker Communication Protocols
 description: "Service Broker uses a broker-specific protocol to communicate with remote brokers."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

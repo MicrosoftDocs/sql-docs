@@ -1,8 +1,8 @@
 ---
 title: Error Handling for Service Broker
 description: "Error handling in an application that uses Service Broker has two distinct aspects."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

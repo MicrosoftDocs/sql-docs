@@ -1,8 +1,8 @@
 ---
 title: "Management data warehouse"
 description: The management data warehouse in SQL Server is a relational database that contains the data that is collected from a target server.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 12/28/2023
 ms.service: sql

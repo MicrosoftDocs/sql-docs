@@ -1,8 +1,8 @@
 ---
 title: "Default SQL Server Network Protocol Configuration"
 description: View factors that affect whether network protocols are turned on or off during SQL Server installation. See how to configure protocols after installation.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration

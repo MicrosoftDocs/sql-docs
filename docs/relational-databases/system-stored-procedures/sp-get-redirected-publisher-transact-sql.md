@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_get_redirected_publisher (Transact-SQL)"
 description: Used by replication agents to query a distributor to determine whether the original publisher was redirected.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

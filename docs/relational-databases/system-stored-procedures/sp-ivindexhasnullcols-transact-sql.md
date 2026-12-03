@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_ivindexhasnullcols (Transact-SQL)"
 description: sp_ivindexhasnullcols validates that the clustered index of the indexed view is unique.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_changesubscriber_schedule (Transact-SQL)"
 description: sp_changesubscriber_schedule changes the Distribution Agent or Merge Agent schedule for a subscriber.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

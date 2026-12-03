@@ -1,8 +1,8 @@
 ---
 title: "Editions and Supported Features of SQL Server 2019"
 description: "Editions and supported features of SQL Server 2019"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 11/27/2025
 ms.service: sql

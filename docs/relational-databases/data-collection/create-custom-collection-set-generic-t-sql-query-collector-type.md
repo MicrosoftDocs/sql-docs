@@ -1,8 +1,8 @@
 ---
 title: "Create custom collection set - Generic T-SQL Query collector type"
 description: Create a custom collection set with collection items that use the Generic T-SQL Query collector type.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 12/28/2023
 ms.service: sql

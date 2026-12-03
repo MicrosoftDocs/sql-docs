@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helparticle (Transact-SQL)"
 description: sp_helparticle displays information about an article.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

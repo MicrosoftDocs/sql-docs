@@ -1,8 +1,8 @@
 ---
 title: "Table-Valued Parameter, Data-At-Execution (ODBC)"
 description: "Sending Data as a Table-Valued Parameter Using Data-At-Execution (ODBC)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "06/30/2023"
 ms.service: sql
 ms.subservice: native-client

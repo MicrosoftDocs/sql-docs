@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_844"
 description: "MSSQLSERVER_844"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 05/30/2025
 ms.service: sql

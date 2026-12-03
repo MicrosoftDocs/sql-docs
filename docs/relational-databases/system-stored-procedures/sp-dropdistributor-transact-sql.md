@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_dropdistributor (Transact-SQL)"
 description: Uninstalls the Distributor. This stored procedure is executed at the Distributor on any database except the distribution database.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: Manage Conversation Priorities
 description: "Service Broker conversation priorities let you specify which conversations to prioritize so that their messages aren't blocked by large numbers of messages from less important conversations."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

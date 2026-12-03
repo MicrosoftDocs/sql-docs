@@ -1,8 +1,8 @@
 ---
 title: "How To: Activate Service Broker Networking (Transact-SQL)"
 description: Learn how to activate Service Broker networking in an instance by creating an endpoint for Service Broker.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

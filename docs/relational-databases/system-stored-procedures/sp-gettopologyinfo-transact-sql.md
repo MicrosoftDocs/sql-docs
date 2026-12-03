@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_gettopologyinfo (Transact-SQL)"
 description: sp_gettopologyinfo returns information about a peer-to-peer transactional replication topology.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

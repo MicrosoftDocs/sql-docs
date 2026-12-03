@@ -1,8 +1,8 @@
 ---
 title: Complete a Conversation in a Single Database
 description: "This tutorial is intended for users who are new to Service Broker but are familiar with database concepts and Transact-SQL statements."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql

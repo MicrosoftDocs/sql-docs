@@ -1,8 +1,8 @@
 ---
 title: SQLFreeStmt
 description: SQLFreeStmt
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 10/20/2025
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: Messages
 description: "Messages are the information exchanged between applications that use Service Broker."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

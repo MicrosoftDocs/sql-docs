@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_dropmergepartition (Transact-SQL)"
 description: "Removes a partition for a parameterized row filter from a publication."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

@@ -1,8 +1,8 @@
 ---
 title: "ISSAsynchStatus::WaitForAsynchCompletion (Native Client OLE DB provider)"
 description: "ISSAsynchStatus::WaitForAsynchCompletion in SQL Server Native Client (OLE DB)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: native-client

@@ -1,8 +1,8 @@
 ---
 title: "Validate a SQL Server Installation"
 description: The SQL Server discovery report can be used to verify the version of SQL Server and the SQL Server features installed on the computer.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 06/03/2025
 ms.service: sql
 ms.subservice: install

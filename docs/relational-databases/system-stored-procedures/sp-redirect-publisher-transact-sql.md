@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_redirect_publisher (Transact-SQL)"
 description: "sp_redirect_publisher specifies a redirected publisher for an existing publisher and/or database pair."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

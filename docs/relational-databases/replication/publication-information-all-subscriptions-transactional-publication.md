@@ -1,8 +1,8 @@
 ---
 title: "All Subscriptions (Transactional - SSMS)"
 description: Describes the 'All Subscriptions' tab for the selected Transactional Publication in SQL Server Management Studio.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

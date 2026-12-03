@@ -1,8 +1,8 @@
 ---
 title: Configure IIS 7 for Web Synchronization
 description: Configure IIS 7 for Web synchronization.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 04/07/2025
 ms.service: sql

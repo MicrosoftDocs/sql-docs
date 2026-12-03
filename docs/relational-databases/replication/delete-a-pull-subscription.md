@@ -1,8 +1,8 @@
 ---
 title: "Delete a Pull Subscription"
 description: "Delete a Pull Subscription"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 02/03/2026
 ai-usage: ai-assisted
 ms.service: sql

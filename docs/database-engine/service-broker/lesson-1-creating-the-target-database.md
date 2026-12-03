@@ -1,8 +1,8 @@
 ---
 title: "Lesson 1: Create the Target Database"
 description: "In this lesson, you learn to create the target database and all the Service Broker target objects that do not have dependencies on the initiator database."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/03/2025
 ms.service: sql

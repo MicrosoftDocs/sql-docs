@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_3159"
 description: "MSSQLSERVER_3159"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability

@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_helpmergealternatepublisher (Transact-SQL)"
 description: "Returns a list of all servers enabled as alternate Publishers for merge publications."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

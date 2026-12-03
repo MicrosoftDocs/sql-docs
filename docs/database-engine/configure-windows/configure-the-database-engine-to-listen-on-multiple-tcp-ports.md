@@ -1,8 +1,8 @@
 ---
 title: "Configure the Database Engine to Listen on Multiple TCP Ports"
 description: Get acquainted with tabular data stream (TDS) endpoints. See how to use them to configure the SQL Server Database Engine to listen on multiple TCP ports.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: 05/27/2025
 ms.service: sql
 ms.subservice: configuration

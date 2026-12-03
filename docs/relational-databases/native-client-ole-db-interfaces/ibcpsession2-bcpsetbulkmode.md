@@ -1,8 +1,8 @@
 ---
 title: "IBCPSession2::BCPSetBulkMode (Native Client OLE DB provider)"
 description: "IBCPSession2::BCPSetBulkMode (Native Client OLE DB provider)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: native-client

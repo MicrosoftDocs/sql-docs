@@ -1,8 +1,8 @@
 ---
 title: Remove Poison Messages
 description: "A poison message is a message containing information that an application cannot successfully process."
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql

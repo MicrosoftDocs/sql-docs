@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_unregister_custom_scripting (Transact-SQL)"
 description: Removes a user-defined custom stored procedure or Transact-SQL script file registered with sp_register_custom_scripting.
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql

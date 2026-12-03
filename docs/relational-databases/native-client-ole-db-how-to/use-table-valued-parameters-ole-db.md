@@ -1,8 +1,8 @@
 ---
 title: Use table-valued parameters (Native Client OLE DB provider)
 description: "Use Table-Valued Parameters in SQL Server Native Client (OLE DB)"
-author: adbadram
-ms.author: adbadram
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

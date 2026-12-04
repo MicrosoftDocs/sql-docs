@@ -54,7 +54,7 @@ All Azure SQL Managed Instance service tiers are supported, with any of the foll
 
 <sup>1</sup> **One-way replication** supports the same or different engine versions, but replication across versions is supported **only from a lower to a higher engine version**, never from a higher to a lower engine version. For SQL MI, the update policy determines the applicable engine version.
 
-<sup>2</sup> For SQL MI with **2022** update policy → SQL Server **2025**, the destination database remains inaccessible while the link is active because recovery can't complete. It becomes available after cutover, so read-only access isn't available during replication. This restriction doesn't apply when replicating from SQL MI with 2022 update policy to SQL Server 2022.
+<sup>2</sup> For SQL MI with **2022** update policy → SQL Server **2025**, the destination database remains inaccessible while the link is active. It becomes available after cutover, so read-only access isn't available during replication. This restriction doesn't apply when replicating from SQL MI with 2022 update policy to SQL Server 2022.
 
 <sup>3</sup> **Two-way replication** is supported **only between matching engine versions**. It supports role reversal and failback, not simultaneous replication in both directions.
 

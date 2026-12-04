@@ -85,9 +85,9 @@ Virtual log file (VLF) creation follows this method:
 
 - In [!INCLUDE [ssSQL14](../includes/sssql14-md.md)] and later versions, if the next growth is less than 1/8 of the current log physical size, then create 1 VLF that covers the growth size.
 - If the next growth is more than 1/8 of the current log size, use the pre-2014 method, namely:
-  - If growth is less than 64 MB, create 4 VLFs that cover the growth size (for example, for 1-MB growth, create 4 VLFs of size 256 KB).
-    - In [!INCLUDE [ssazure-sqldb](../includes/ssazure-sqldb.md)], and starting with [!INCLUDE [sssql22-md](../includes/sssql22-md.md)] (all editions), the logic is slightly different. If the growth is less than or equal to 64 MB, the Database Engine creates only one VLF to cover the growth size.
-  - If growth is from 64 MB up to 1 GB, create 8 VLFs that cover the growth size (for example, for 512-MB growth, create 8 VLFs of size 64 MB).
+  - If growth is 64 MB or less, create 4 VLFs that cover the growth size (for example, for 1-MB growth, create 4 VLFs of size 256 KB).
+    - In [!INCLUDE [ssazure-sqldb](../includes/ssazure-sqldb.md)], and starting with [!INCLUDE [sssql22-md](../includes/sssql22-md.md)] (all editions) on Windows with the log file on an NTFS volume, the logic is slightly different. If the growth is less than or equal to 64 MB, the Database Engine creates only one VLF to cover the growth size. SQL Server on Linux creates 4 VLFs.
+  - If growth is more than 64 MB, up to 1 GB, create 8 VLFs that cover the growth size (for example, for 512-MB growth, create 8 VLFs of size 64 MB).
   - If growth is larger than 1 GB, create 16 VLFs that cover the growth size for example, for 8-GB growth, create 16 VLFs of size 512 MB).
 
 If the log files grow to a large size in many small increments, they end up with many virtual log files. **This can slow down database startup, log backup and restore operations, and cause transactional replication/CDC and Always On redo latency.** Conversely, if the log files are set to a large size with few or just one increment, they contain few very large virtual log files. For more information on properly estimating the **required size** and **autogrow** setting of a transaction log, see the *Recommendations* section of [Manage the size of the transaction log file](../relational-databases/logs/manage-the-size-of-the-transaction-log-file.md#Recommendations).

@@ -5,7 +5,7 @@ description: Learn how to configure a link between SQL Server and Azure SQL Mana
 author: danimir
 ms.author: danil
 ms.reviewer: vanto
-ms.date: 11/18/2026
+ms.date: 12/04/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: data-movement
 ms.custom: ignite-2023, build-2024
@@ -50,9 +50,39 @@ Consider the following:
 - This article describes single-database link mode, which replicates one database per link. For an existing Always On availability group with multiple databases, follow [Extend an Always On availability group to Azure SQL Managed Instance](managed-instance-link-extend-availability-group.md).
 - Collation between SQL Server and SQL Managed Instance should be the same. A mismatch in collation can cause a mismatch in server name casing and prevent a successful connection from SQL Server to SQL Managed Instance.
 - Error 1475 on your initial SQL Server primary indicates that you need to start a new backup chain by creating a full backup without the `COPY ONLY` option.
-- To establish a link, or fail over, *from* SQL Managed Instance to SQL Server 2025, you must configure your SQL managed instance with the [SQL Server 2025 update policy](update-policy.md#sql-server-2025-update-policy). Data replication and failover *from* SQL Managed Instance to SQL Server 2025 isn't supported by instances configured with a mismatched update policy.
-- To establish a link, or fail over, *from* SQL Managed Instance to SQL Server 2022, you must configure your SQL managed instance with the [SQL Server 2022 update policy](update-policy.md#sql-server-2022-update-policy). Data replication and failover *from* SQL Managed Instance to SQL Server 2022 isn't supported by instances configured with a mismatched update policy.
-- While you can establish a link from a supported version of SQL Server to a SQL managed instance configured with the **Always-up-to-date** update policy, after failover to SQL Managed Instance, you can't replicate data or fail back to your SQL Server instance. 
+
+Before you create the link, review the following sections to check which replication directions your SQL Server version and SQL Managed Instance update policy support.
+
+### One-way replication
+
+One-way replication supports the same or different engine versions, but replication across versions is supported **only from a lower to a higher engine version**, never from a higher to a lower engine version. For SQL Managed Instance, the [update policy](update-policy.md) determines the applicable engine version.
+
+#### SQL Server to SQL Managed Instance
+
+Supported replication from SQL Server to SQL Managed Instance:
+
+- SQL Server 2022 → SQL Managed Instance with the SQL Server **2022**, SQL Server **2025**, or **Always-up-to-date** update policy.
+- SQL Server 2025 → SQL Managed Instance with the SQL Server **2025** or **Always-up-to-date** update policy.
+
+After failover to SQL Managed Instance with a higher engine version, including instances with the **Always-up-to-date** update policy, you can't replicate data or fail back to the original SQL Server instance.
+
+#### SQL Managed Instance to SQL Server
+
+Supported replication from SQL Managed Instance to SQL Server:
+
+- SQL Managed Instance with the SQL Server **2022** update policy → SQL Server 2022 or SQL Server 2025.
+- SQL Managed Instance with the SQL Server **2025** update policy → SQL Server 2025.
+
+When replicating from SQL Managed Instance with the SQL Server **2022** update policy to SQL Server **2025**, the destination database remains inaccessible while the link is active. It becomes available after cutover, so read-only access isn't available during replication. This restriction doesn't apply when replicating from SQL Managed Instance with the SQL Server 2022 update policy to SQL Server 2022.
+
+### Two-way replication
+
+Two-way replication, including role reversal and failback, is supported **only between matching engine versions**:
+
+- SQL Server 2022 ↔ SQL Managed Instance with the SQL Server **2022** update policy.
+- SQL Server 2025 ↔ SQL Managed Instance with the SQL Server **2025** update policy.
+
+Replication flows from the current primary to the secondary, not simultaneously in both directions.
 
 ## Permissions
 

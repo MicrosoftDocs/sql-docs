@@ -92,7 +92,7 @@ Limits the checking to the integrity of the physical structure of the page, reco
 
 [!INCLUDE [sql-b-tree](../../includes/sql-b-tree.md)]
 
-Therefore, using the `PHYSICAL_ONLY` option might cause a much shorter run-time for `DBCC CHECKFILEGROUP` on large filegroups and is therefore recommended for frequent use on production systems. We still recommend that a full run of `DBCC CHECKFILEGROUP` is performed periodically. The frequency of these runs depends on factors specific to individual businesses and production environments. `PHYSICAL_ONLY` always implies `NO_INFOMSGS` and isn't allowed with any one of the repair options.
+Therefore, using the `PHYSICAL_ONLY` option might cause a much shorter run-time for `DBCC CHECKFILEGROUP` on large filegroups and is therefore recommended for frequent use on production systems. We still recommend that a full run of `DBCC CHECKFILEGROUP` is performed periodically. The frequency of these runs depends on factors specific to individual businesses and production environments. `PHYSICAL_ONLY` isn't allowed with any one of the repair options.
 
 > [!NOTE]  
 > Specifying `PHYSICAL_ONLY` causes `DBCC CHECKFILEGROUP` to skip all checks of FILESTREAM data.

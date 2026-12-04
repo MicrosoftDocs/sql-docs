@@ -4,7 +4,7 @@ description: Learn how to use a Managed Instance link to replicate databases whe
 author: danimir
 ms.author: danil
 ms.reviewer: vanto
-ms.date: 11/18/2026
+ms.date: 12/04/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: data-movement
 ms.topic: how-to
@@ -25,33 +25,38 @@ When you extend an Always On availability group between SQL Server and Azure SQL
 
 You can use an existing availability group or start with standalone databases. When you select standalone databases in SSMS, the wizard creates a single-node availability group on the initial primary and replicates the selected databases through one link.
 
-Either SQL Server or Azure SQL Managed Instance can be the initial primary. Creating the link from SQL Managed Instance requires SQL Server 2022 or SQL Server 2025 with the required cumulative update and a matching SQL Managed Instance [update policy](update-policy.md). The creation examples in this article start from SQL Server. They don't walk through creation from SQL Managed Instance. Failover with role reversal between SQL Server and Azure SQL Managed Instance is supported for instances configured with matching update policies.
+Either SQL Server or Azure SQL Managed Instance can be the initial primary. Creating the link from SQL Managed Instance requires SQL Server 2022 or SQL Server 2025 with the required cumulative update and a supported SQL Managed Instance [update policy](update-policy.md), as described in [Supportability](#supportability). The creation examples in this article start from SQL Server. They don't walk through creation from SQL Managed Instance. Failover with role reversal between SQL Server and Azure SQL Managed Instance is supported for instances configured with matching update policies.
 
 ## Supportability
 
-The following requirements apply to extending an availability group through a multiple-database link. SQL Server on both Windows and Linux is supported. You must install the required cumulative update (CU). Earlier builds don't support this feature.
+The following requirements apply to extending an availability group through a multiple-database link. SQL Server hosted on either the Windows or Linux operating system is supported. You must install the required cumulative update (CU). Earlier builds don't support this feature.
 
 | SQL Server version | Required update | Supported editions |
 | --- | --- | --- |
 | SQL Server 2022 (16.x) | CU28 or later | Enterprise and Developer |
 | SQL Server 2025 (17.x) | CU11 or later | Enterprise and Developer |
 
-All Azure SQL Managed Instance service tiers are supported, with any of the following [update policies](update-policy.md): SQL Server 2022, SQL Server 2025, and **Always-up-to-date**.
+> [!CAUTION]
+> Every SQL Server replica in your availability group must use the same supported SQL Server version, have the required cumulative update or later installed, and have multiple-database link mode enabled. Don't mix replicas that support multiple-database link mode with replicas on earlier builds or with the feature disabled. Mixing these configurations can cause SQL Server to behave unpredictably.
 
 Consider the following points:
 
 - SQL Server Standard edition isn't supported because basic availability groups support only one database.
 - SQL Server 2019 and earlier versions aren't supported for multiple-database link mode because the required technology is available starting with SQL Server 2022.
-- For one-way replication and cutover from SQL Server, the update policy on SQL Managed Instance must match, or be higher than, your SQL Server version.
-- To create the link *from* SQL Managed Instance or reverse roles back to SQL Server, your SQL managed instance must use the [update policy](update-policy.md) that matches your SQL Server version.
-- For example:
-   - SQL Server 2022 supports one-way replication to managed instances configured with the **SQL Server 2022**, **SQL Server 2025**, and **Always-up-to-date** policies. Two-way replication, including failback with role reversal, is supported only when the managed instance uses the **SQL Server 2022** update policy.
-   - SQL Server 2025 supports one-way replication to managed instances configured with the **SQL Server 2025** and **Always-up-to-date** policies. Two-way replication, including failback with role reversal, is supported only when the managed instance uses the **SQL Server 2025** update policy.
 
-For SQL Server versions and editions that support single-database links, see [Managed Instance link version supportability](managed-instance-link-feature-overview.md#version-supportability).
+All Azure SQL Managed Instance service tiers are supported, with any of the following [update policies](update-policy.md): SQL Server 2022, SQL Server 2025, and Always-up-to-date. Use the following table to choose a SQL Managed Instance update policy compatible with your SQL Server version and replication scenario.
 
-> [!CAUTION]
-> Every SQL Server replica in your availability group must use the same supported SQL Server version, have the required cumulative update or later installed, and have multiple-database link mode enabled. Don't mix replicas that support multiple-database link mode with replicas on earlier builds or with the feature disabled. Mixing these configurations can cause SQL Server to behave unpredictably.
+| Scenario | Source → destination |
+| --- | --- |
+| **One-way: SQL Server → SQL MI**<sup><strong>1</strong></sup> | SQL Server **2022** → SQL MI with **2022**, **2025**, or **Always-up-to-date** update policy.<br>SQL Server **2025** → SQL MI with **2025** or **Always-up-to-date** update policy. |
+| **One-way: SQL MI → SQL Server**<sup><strong>1</strong></sup> | SQL MI with **2022** update policy → SQL Server **2022** or SQL Server **2025**<sup><strong>2</strong></sup>.<br>SQL MI with **2025** update policy → SQL Server **2025**. |
+| **Two-way: role reversal and failback**<sup><strong>3</strong></sup> | SQL Server **2022** ↔ SQL MI with **2022** update policy.<br>SQL Server **2025** ↔ SQL MI with **2025** update policy. |
+
+<sup>1</sup> **One-way replication** supports the same or different engine versions, but replication across versions is supported **only from a lower to a higher engine version**, never from a higher to a lower engine version. For SQL MI, the update policy determines the applicable engine version.
+
+<sup>2</sup> For SQL MI with **2022** update policy → SQL Server **2025**, the destination database remains inaccessible while the link is active because recovery can't complete. It becomes available after cutover, so read-only access isn't available during replication. This restriction doesn't apply when replicating from SQL MI with 2022 update policy to SQL Server 2022.
+
+<sup>3</sup> **Two-way replication** is supported **only between matching engine versions**. It supports role reversal and failback, not simultaneous replication in both directions.
 
 ## Prerequisites
 

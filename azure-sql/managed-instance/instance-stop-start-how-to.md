@@ -4,12 +4,11 @@ description: This article describes how to use the stop and start feature of Azu
 author: urosmil
 ms.author: urmilano
 ms.reviewer: vanto
-ms.date: 08/27/2025
+ms.date: 12/07/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: deployment-configuration
 ms.topic: how-to
 ms.custom:
-  - ignite-2023
   - devx-track-azurecli
   - devx-track-azurepowershell
   - sfi-image-nochange
@@ -103,7 +102,7 @@ Consider the following limitations:
 - You can't stop instances that:
   - Have an ongoing [management operation](management-operations-overview.md) (such as an ongoing restore, vCore scaling, and so on)
   - Are part of a [failover group](failover-group-sql-mi.md)
-  - Use the [Managed Instance link](managed-instance-link-feature-overview.md)
+  - Use a [multiple-database mode Managed Instance link](managed-instance-link-extend-availability-group.md#limitations). Single-database mode links don't prevent you from using stop and start.
   - have [zone redundancy enabled](high-availability-sla-local-zone-redundancy.md)
   - are part of [Instance pool](instance-pools-overview.md)
 - While a SQL managed instance is in a stopped state, it's not possible to change its configuration properties. To change any properties, you must start the instance.

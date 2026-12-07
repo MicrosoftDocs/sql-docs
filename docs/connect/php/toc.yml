@@ -48,6 +48,8 @@
     href: sql-windows-authentication.md
 - name: Secure
   items:
+  - name: Encryption and certificate validation
+    href: encryption-certificate-validation.md
   - name: Security considerations
     href: security-considerations-for-php-sql-driver.md
   - name: Always Encrypted with the PHP drivers

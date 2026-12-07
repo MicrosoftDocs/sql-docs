@@ -134,6 +134,10 @@ curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --batch 
 # For SQL Server 2025 CU11 and later on Ubuntu 26.04 LTS (Preview), import the following Microsoft repository signing key:
 curl -fsSL https://packages.microsoft.com/keys/microsoft-2025.asc | sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
 ```
+For SQL Server 2025 CU11 and later on Ubuntu 26.04 LTS (Preview), import the following Microsoft repository signing key:
+```bash
+curl -fsSL https://packages.microsoft.com/keys/microsoft-2025.asc | sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
+```
 
 ::: moniker-end
 

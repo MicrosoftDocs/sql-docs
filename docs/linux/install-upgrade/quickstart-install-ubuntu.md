@@ -40,6 +40,9 @@ In this quickstart, you install [!INCLUDE [sssql22-md](../../includes/sssql22-md
 
 In this quickstart, you install [!INCLUDE [sssql25-md](../../includes/sssql25-md.md)] on Ubuntu 24.04. Then you can connect with **`sqlcmd`** to create your first database and run queries.
 
+> [!NOTE]
+> Starting with [!INCLUDE [sssql25-md](../../includes/sssql25-md.md)] CU11, Ubuntu 26.04 is also supported in preview and is intended for evaluation and testing. Production workloads aren't recommended during the preview period. 
+
 ::: moniker-end
 
 For more information on supported platforms, see [Release information for SQL Server on Linux](../sql-server-linux-release-notes.md).
@@ -79,9 +82,10 @@ To install Ubuntu 22.04 on your own machine, go to <https://releases.ubuntu.com/
 <!--SQL Server 2025 on Linux-->
 ::: moniker range=">=sql-server-linux-ver17 || >=sql-server-ver17"
 
-You need an Ubuntu 24.04 machine with **at least 2 GB** of memory.
+You need an Ubuntu 24.04 or Ubuntu 26.04 machine with **at least 2 GB** of memory.
 
 To install Ubuntu 24.04 on your own machine, go to <https://releases.ubuntu.com/24.04/>.
+To install Ubuntu 26.04 on your own machine, go to <https://releases.ubuntu.com/26.04/>.
 
 ::: moniker-end
 
@@ -126,7 +130,9 @@ curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo tee /etc/apt
 Download the public key, convert it from ASCII to GPG format, and write it to the required location:
 
 ```bash
-curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
+# Ensure curl is available, then import the Microsoft signing key
+sudo apt-get update && sudo apt-get install -y curl
+curl -fsSL https://packages.microsoft.com/keys/microsoft-2025.asc | sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
 ```
 
 ::: moniker-end
@@ -170,6 +176,8 @@ Register the [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)] Ubunt
 
 ```bash
 curl -fsSL https://packages.microsoft.com/config/ubuntu/24.04/mssql-server-2025.list | sudo tee /etc/apt/sources.list.d/mssql-server-2025.list
+# For SQL Server 2025 CU11 and later on Ubuntu 26.04 LTS (Preview), use the following command to configure the SQL Server preview repository:
+curl -fsSL https://packages.microsoft.com/config/ubuntu/26.04/mssql-server-preview.list | sudo tee /etc/apt/sources.list.d/mssql-server-preview.list
 ```
 
 ::: moniker-end

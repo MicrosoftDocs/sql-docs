@@ -4,7 +4,7 @@ description: Learn how to deploy Azure SQL Managed Instance for free.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vladiv, strrodic
-ms.date: 03/18/2026
+ms.date: 12/07/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: service-overview
 ms.topic: how-to
@@ -302,6 +302,7 @@ Additionally, the following limitations apply:
 - The offer is valid for 12 months from the day you activate the offer. You can apply it to only one instance at a time, per subscription.
 - After 12 months, the free SQL managed instance stops. If you don't upgrade the instance to a paid version within 30 days, the instance and all databases are deleted and no longer recoverable.
 - The following capabilities aren't supported: [Zone redundancy](high-availability-sla-local-zone-redundancy.md#zone-redundant-availability), [Failover groups](failover-group-sql-mi.md), [Long-term backup retention](../database/long-term-retention-overview.md), modifying the backup storage redundancy.
+- Free-offer instances support [stop and start](instance-stop-start-how-to.md) with single-database mode [Managed Instance links](managed-instance-link-configure-how-to-ssms.md) only, subject to the feature's other requirements. Stop and start isn't supported with multiple-database mode links.
 - You can only scale up and down within the free offer limits.
 - The free offer is available in all [regions that support Azure SQL Managed Instance](region-availability.md).
 - If you delete a free SQL managed instance, you delete all its databases and can't restore them.

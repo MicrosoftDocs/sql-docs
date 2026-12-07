@@ -5,7 +5,7 @@ description: Create, start, stop, and manage free local Azure SQL Database conta
 author: vamahtani
 ms.author: vamahtani
 ms.reviewer: vamahtani
-ms.date: 11/07/2026
+ms.date: 12/06/2026
 ms.service: sql
 ms.subservice: vs-code-sql-extensions
 ms.topic: overview
@@ -186,6 +186,8 @@ Don't request or display passwords. Don't use USE to switch databases.
 
 For code-first workflows, the [Azure SQL Database container agent skills](https://microsoft.github.io/azure-sql-database-container/agent-skills.html) provide setup, connection, migration, and local-to-cloud guidance for supported AI coding agents.
 
+[!INCLUDE [azure-sql-dev-hub](../../../includes/azure-sql-dev-hub.md)]
+
 ### Try vector similarity without an embedding service
 
 Run this example on your `appdb` connection to explore [native vectors](../../../t-sql/data-types/vector-data-type.md) and exact similarity search. It uses illustrative three-dimensional vectors, doesn't create a table, and doesn't call a paid model endpoint.
@@ -322,6 +324,8 @@ Don't run this statement against a table from another project. Stop the containe
 ## Related content
 
 - [Azure SQL Database container agent skills](https://microsoft.github.io/azure-sql-dev-hub/#skills)
+
+- [Build apps with Azure SQL Dev Hub and AI coding agents](/azure/azure-sql/database/azure-sql-dev-hub)
 
 - [Create an Azure SQL Database with the free tier](/azure/azure-sql/database/free-tier?tabs=azure-portal)
 

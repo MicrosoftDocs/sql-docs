@@ -4,7 +4,7 @@ titleSuffix: Azure SQL Database
 description: Get started with the Azure SQL Database container for free local development and testing, run your first query, and explore Azure SQL Dev Hub.
 author: vamahtani
 ms.author: vamahtani
-ms.date: 11/10/2026
+ms.date: 12/06/2026
 ms.service: azure-sql-database
 ms.subservice: development
 ms.topic: quickstart
@@ -159,7 +159,7 @@ You now have a local database for application development. Use the same database
 
 ## Build with Azure SQL Dev Hub
 
-Visit [Azure SQL Dev Hub](https://aka.ms/azuresql-hub) to choose an application scenario and get started with prompts, samples, and agent skills. You can build a task-tracking app, create an API, or explore vector search for a retrieval-augmented generation (RAG) application.
+[!INCLUDE [azure-sql-dev-hub](../../docs/includes/azure-sql-dev-hub.md)]
 
 Some Dev Hub prompts, such as the JavaScript app prompt, target cloud databases and require Microsoft Entra authentication. Before running a prompt locally, adapt both its instructions and connection configuration to your container's server, mapped port, database name, and authentication method. If you use the setup guide's default SQL-authentication path, replace cloud-only authentication requirements with your configured SQL credentials, keep credentials out of source control, and trust the self-signed certificate only for the local container connection. Review generated SQL, permissions, and schema changes before you run them.
 
@@ -182,7 +182,8 @@ The run commands in this quickstart don't configure persistent storage. Removing
 
 ## Related content
 
-- [Azure SQL Dev Hub](https://microsoft.github.io/azure-sql-dev-hub/).
+- [Build apps with Azure SQL Dev Hub and AI coding agents](azure-sql-dev-hub.md).
+- [Azure SQL Dev Hub](https://aka.ms/azuresql-hub).
 - [Build locally with Azure SQL Database container and SQL Server container](/sql/tools/visual-studio-code-extensions/mssql/mssql-local-container).
 - [Develop applications with Azure SQL Database](develop-overview.md).
 - [Create a database in Azure SQL Database using the Azure portal](single-database-create-quickstart.md).

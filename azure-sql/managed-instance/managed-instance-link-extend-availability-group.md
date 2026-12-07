@@ -4,7 +4,7 @@ description: Learn how to use a Managed Instance link to replicate databases whe
 author: danimir
 ms.author: danil
 ms.reviewer: vanto
-ms.date: 12/04/2026
+ms.date: 12/07/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: data-movement
 ms.topic: how-to
@@ -555,6 +555,7 @@ Consider the following limitations when extending an availability group through 
 - Adding databases to the availability group beyond the target SQL Managed Instance's available database capacity can succeed on SQL Server, but replication to SQL Managed Instance fails. This condition can leave the link in an inconsistent state that requires manual removal of the nonreplicated databases from the availability group.
 - Adding databases is propagated through the link, but removing a database on one side doesn't automatically remove it on the other side. If you remove a database from the availability group, its copy remains on SQL Managed Instance. If you remove a database from the link on SQL Managed Instance, the database remains in the availability group without replication through the link and requires manual cleanup.
 - When adding databases to an existing link through SSMS, you can only add databases with a **Ready** state. You can't add databases that belong to another availability group or have a name that already exists on the destination.
+- The [stop and start feature](instance-stop-start-how-to.md) isn't supported for SQL Managed Instance deployments that use a multiple-database mode link. This restriction applies to all SQL Managed Instance service tiers, including instances that use the [Azure SQL Managed Instance free offer](free-offer.md). It doesn't apply to single-database mode links.
 
 ## Related content
 

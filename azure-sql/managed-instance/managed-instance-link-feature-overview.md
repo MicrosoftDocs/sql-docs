@@ -5,13 +5,11 @@ description: This article describes the Managed Instance link, which you can use
 author: danimir
 ms.author: danil
 ms.reviewer: vanto
-ms.date: 12/04/2026
+ms.date: 12/07/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: data-movement
 ms.topic: concept-article
 ai-usage: ai-assisted
-ms.custom:
-  - ignite-2025
 ---
 
 # Overview of the Managed Instance link
@@ -58,7 +56,7 @@ Multiple-database mode requires specific SQL Server cumulative updates, supporte
 
 In either link mode, one-way replication supports matching engine versions or replication from a lower to a higher engine version, never from a higher to a lower engine version. For SQL Managed Instance, the update policy determines the applicable engine version. Two-way replication, including role reversal and failback, requires matching engine versions.
 
-For example, SQL Managed Instance with the SQL Server **2022** update policy can replicate to SQL Server 2022 or SQL Server 2025. However, failback is supported only with SQL Server 2022. For supported combinations and destination database access restrictions, see [One-way replication](managed-instance-link-configure-how-to-ssms.md#one-way-replication) and [Two-way replication](managed-instance-link-configure-how-to-ssms.md#two-way-replication).
+For example, SQL Managed Instance with the SQL Server 2022 update policy can replicate to SQL Server 2022 or SQL Server 2025. However, failback is supported only with SQL Server 2022. For supported combinations and destination database access restrictions, see [One-way replication](managed-instance-link-configure-how-to-ssms.md#one-way-replication) and [Two-way replication](managed-instance-link-configure-how-to-ssms.md#two-way-replication).
 
 Links in single-database link mode and multiple-database link mode can't coexist on the same SQL Server instance. You can't change a link's mode in place. To switch modes, remove all existing links, [change the mode on every SQL Server replica](managed-instance-link-extend-availability-group.md#enable-multiple-database-link-mode), and then recreate the links.
 
@@ -74,7 +72,7 @@ The following table lists the functionality of the link feature and the minimum 
 
 | Initial primary version | Operating system (OS) | Disaster recovery options | Minimum required servicing update |
 | --- | --- | --- | --- |
-| Azure SQL Managed Instance | [Windows Server](/sql/sql-server/install/hardware-and-software-requirements-for-installing-sql-server-2022#operating-system-support) and [Linux](/sql/linux/sql-server-linux-setup#supported-platforms) for the secondary SQL Server instance replica | One-way replication to a matching or higher engine version. [Two-way replication](#disaster-recovery) requires matching engine versions. | Configuring a link *from* Azure SQL Managed Instance to SQL Server supports:<br /><br />One-way replication:<br />- SQL MI with the [SQL Server 2022 update policy](update-policy.md#sql-server-2022-update-policy) to SQL Server 2022 or 2025.<sup>1</sup><br />- SQL MI with the [SQL Server 2025 update policy](update-policy.md#sql-server-2025-update-policy) to SQL Server 2025.<br /><br />Two-way replication: SQL Server 2022 or 2025 with SQL MI using the matching SQL Server update policy. |
+| Azure SQL Managed Instance | [Windows Server](/sql/sql-server/install/hardware-and-software-requirements-for-installing-sql-server-2022#operating-system-support) and [Linux](/sql/linux/sql-server-linux-setup#supported-platforms) for the secondary SQL Server instance replica | One-way replication to a matching or higher engine version. [Two-way replication](#disaster-recovery) requires matching engine versions. | Configuring a link *from* Azure SQL Managed Instance to SQL Server supports:<br /><br />Two-way replication: SQL Server 2022 or 2025 with SQL MI using the matching SQL Server 2022 or 2025 [update policy](update-policy.md), respectively.<br /><br />One-way replication:<br />- SQL MI with the SQL Server 2022 update policy to SQL Server 2022 or 2025.<sup>1</sup><br />- SQL MI with the SQL Server 2025 update policy to SQL Server 2025. |
 | SQL Server 2025 (17.x) | [Windows Server](/sql/sql-server/install/hardware-and-software-requirements-for-installing-sql-server-2025#operating-system-support) and [Linux](/sql/linux/sql-server-linux-setup#supported-platforms) | [Two-way replication](#disaster-recovery) with the SQL Server 2025 update policy. | [SQL Server 2025 RTM (17.0.1000.7)](/sql/sql-server/sql-server-2025-release-notes).<br /><br />[SQL Server 2025 CU11 (17.0.5065.9)](https://support.microsoft.com/en-us/servicing/sql/sql-server-2025/cumulative-update/kb5129223-cu11): Support for multiple-database link mode. |
 | SQL Server 2022 (16.x) | [Windows Server](/sql/sql-server/install/hardware-and-software-requirements-for-installing-sql-server-2022#operating-system-support) and [Linux](/sql/linux/sql-server-linux-setup#supported-platforms) | [Two-way replication](#disaster-recovery) with the SQL Server 2022 update policy. | [SQL Server 2022 RTM (16.0.1000.6)](/sql/sql-server/sql-server-2022-release-notes): Creating a link *from* SQL Server 2022 to SQL MI.<br /><br />[SQL Server 2022 CU10 (16.0.4095.4)](/troubleshoot/sql/releases/sqlserver-2022/cumulativeupdate10): Creating a link *from* SQL MI to SQL Server 2022.<sup>2</sup><br /><br />[SQL Server 2022 CU13 (16.0.4125.3)](/troubleshoot/sql/releases/sqlserver-2022/cumulativeupdate13): Failing over the link using [Transact-SQL](managed-instance-link-failover-how-to.md?tabs=tsql#fail-over-a-database).<br /><br />[SQL Server 2022 CU28 (16.0.4325.4)](https://support.microsoft.com/en-us/servicing/sql/sql-server-2022/cumulative-update/kb5125472-cu28): Support for multiple-database link mode. |
 | SQL Server 2019 (15.x) | [Windows Server](/sql/sql-server/install/hardware-and-software-requirements-for-installing-sql-server-2019#operating-system-support) and [Linux](/sql/linux/sql-server-linux-setup#supported-platforms) | From SQL Server to SQL MI only | [SQL Server 2019 CU20 (15.0.4312.2)](https://support.microsoft.com/topic/kb5024276-cumulative-update-20-for-sql-server-2019-4b282be9-b559-46ac-9b6a-badbd44785d2). |
@@ -218,7 +216,7 @@ Consider the following limitations when you're using the link.
 
 Version supportability limitations include:
 
-- You can't use Windows 10 or Windows 11 to host your SQL Server instance because you can't enable the Always On availability group feature required for the link when SQL Server is hosted on these operating systems. You must host SQL Server instances on Windows Server 2012 or later.
+- You can't use Windows 10 or Windows 11 to host your SQL Server instance because you can't enable the Always On availability group feature required for the link when SQL Server is hosted on these operating systems. You must host SQL Server instances on Windows Server 2012 or later, or a supported Linux operating system.
 - The link feature doesn't support SQL Server versions 2008 to 2014, because the SQL engine of these releases doesn't have built-in support for distributed availability groups required for the link. Upgrade to a newer version of SQL Server to use the link.
 - You can't replicate data or fail over from SQL Managed Instance with the **Always-up-to-date** update policy to SQL Server 2022 or SQL Server 2025. To replicate from SQL Managed Instance to SQL Server, use a supported SQL Server **2022** or SQL Server **2025** [update policy](update-policy.md), and a destination SQL Server engine version that matches or is higher.
 - After failover from SQL Server to SQL Managed Instance with a higher engine version, including instances with the **Always-up-to-date** update policy, you can't replicate data or fail back to the original SQL Server instance.
@@ -246,6 +244,7 @@ Configuration limitations include:
 Feature limitations include:
 
 - You can't use [failover groups](failover-group-sql-mi.md) with instances that use the link feature. You can't establish a link on a SQL managed instance that's part of a failover group, and conversely, you can't configure a failover group on an instance that has a link established.
+- The [stop and start feature](instance-stop-start-how-to.md) isn't supported on paid SQL Managed Instance deployments that use the Managed Instance link, regardless of link mode. Instances that use the [Azure SQL Managed Instance free offer](free-offer.md) support stop and start with single-database mode links only, subject to the feature's other requirements.
 - If you're using Change Data Capture (CDC), log shipping, or a service broker with databases that are replicated on the SQL Server instance, when the database is migrated to a SQL Managed Instance deployment, during a failover to Azure, clients need to connect by using the instance name of the current global primary replica. You need to manually reconfigure these settings. 
 - If you're using [transactional replication](/sql/relational-databases/replication/transactional/transactional-replication) on a database with an established link, consider the following: 
    - The linked database on the secondary replica can't be a Publisher in a transactional replication topology.

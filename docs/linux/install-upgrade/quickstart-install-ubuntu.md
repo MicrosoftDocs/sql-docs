@@ -84,9 +84,9 @@ To install Ubuntu 22.04 on your own machine, go to <https://releases.ubuntu.com/
 
 You need an Ubuntu 24.04 or Ubuntu 26.04 machine with **at least 2 GB** of memory.
 
-To install Ubuntu 24.04, visit the [Ubuntu 24.04 download page.](<https://releases.ubuntu.com/24.04/>).
+To install Ubuntu 24.04, visit the [Ubuntu 24.04 download page.](<https://releases.ubuntu.com/24.04/>)
 
-To install Ubuntu 26.04, visit the [Ubuntu 26.04 download page.](<https://releases.ubuntu.com/26.04/>).
+To install Ubuntu 26.04, visit the [Ubuntu 26.04 download page.](<https://releases.ubuntu.com/26.04/>)
 
 ::: moniker-end
 

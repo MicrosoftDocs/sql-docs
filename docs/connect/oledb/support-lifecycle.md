@@ -4,7 +4,7 @@ description: Product support lifecycle information for the Microsoft OLE DB Driv
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
-ms.date: 05/09/2025
+ms.date: 12/05/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: lifecycle
@@ -31,8 +31,8 @@ For released versions and dates, see the release notes.
 
 | Driver version | Mainstream support end | Extended support end |
 |----------------|------------------------|----------------------|
-| OLE DB Driver 19 for SQL Server | January 11, 2028<sup>1</sup> | Not applicable |
+| OLE DB Driver 19 for SQL Server<sup>1</sup> | January 7, 2031 | January 7, 2036 |
 | OLE DB Driver 18 for SQL Server<sup>2</sup> | January 11, 2028 | January 11, 2033 |
 
-<sup>1</sup> OLE DB Driver 19 support dates will be extended if a future SQL Server release ships with it.  
+<sup>1</sup> OLE DB Driver 19 was included in SQL Server 2025. Its support dates will be extended if a future SQL Server release ships with it.  
 <sup>2</sup> OLE DB Driver 18 was included in SQL Server 2019 and 2022.  

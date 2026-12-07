@@ -180,9 +180,6 @@ To conserve credits, the free instance is scheduled to be on from 9 a.m. to 5 p.
 
 You can [modify the schedule](instance-stop-start-how-to.md) to suit your business needs.
 
-> [!NOTE]
-> Stop and start isn't supported when your free SQL managed instance uses a multiple-database mode Managed Instance link. For details, see [Multiple-database link limitations](managed-instance-link-extend-availability-group.md#limitations). This restriction doesn't apply to single-database mode links.
-
 ## Restore sample database
 
 You can use your preferred query tool, such as [SQL Server Management Studio (SSMS)](/ssms/install/install), to restore the sample [Wide World Importers](/sql/samples/wide-world-importers-what-is) database to your free SQL Managed Instance.
@@ -305,7 +302,7 @@ Additionally, the following limitations apply:
 - The offer is valid for 12 months from the day you activate the offer. You can apply it to only one instance at a time, per subscription.
 - After 12 months, the free SQL managed instance stops. If you don't upgrade the instance to a paid version within 30 days, the instance and all databases are deleted and no longer recoverable.
 - The following capabilities aren't supported: [Zone redundancy](high-availability-sla-local-zone-redundancy.md#zone-redundant-availability), [Failover groups](failover-group-sql-mi.md), [Long-term backup retention](../database/long-term-retention-overview.md), modifying the backup storage redundancy.
-- Stop and start isn't supported with [multiple-database mode Managed Instance links](managed-instance-link-extend-availability-group.md#limitations). This restriction doesn't apply to single-database mode links.
+- Free-offer instances support [stop and start](instance-stop-start-how-to.md) with single-database mode [Managed Instance links](managed-instance-link-configure-how-to-ssms.md) only, subject to the feature's other requirements. Stop and start isn't supported with multiple-database mode links.
 - You can only scale up and down within the free offer limits.
 - The free offer is available in all [regions that support Azure SQL Managed Instance](region-availability.md).
 - If you delete a free SQL managed instance, you delete all its databases and can't restore them.

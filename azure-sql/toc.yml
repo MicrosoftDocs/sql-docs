@@ -253,6 +253,8 @@
       items:
       - name: Application development overview
         href: database/develop-overview.md
+      - name: Build apps with Azure SQL Dev Hub and AI coding agents
+        href: database/azure-sql-dev-hub.md
       - name: Working with JSON data
         href: database/json-features.md
       - name: Use Spark Connector

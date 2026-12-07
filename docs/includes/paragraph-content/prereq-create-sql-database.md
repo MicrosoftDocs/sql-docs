@@ -2,7 +2,7 @@
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vamahtani
-ms.date: 12/03/2026
+ms.date: 12/06/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: include
@@ -18,6 +18,8 @@ Create or connect to a SQL database on one of the following platforms:
 [Create a SQL database in minutes using the Azure portal](/azure/azure-sql/database/single-database-create-quickstart)
 
 [Build with Azure SQL Database container (preview)](/azure/azure-sql/database/azure-sql-database-container-quickstart)
+
+[Build apps with Azure SQL Dev Hub and AI coding agents](/azure/azure-sql/database/azure-sql-dev-hub)
 
 ### [SQL database in Fabric](#tab/fabric-sql)
 

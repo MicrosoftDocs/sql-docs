@@ -5,10 +5,11 @@ description: Learn about available connectivity libraries and best practices for
 author: cwebb-msft
 ms.author: chweb
 ms.reviewer: wiassaf
-ms.date: 05/26/2026
+ms.date: 12/06/2026
 ms.service: azure-sql
 ms.subservice: development
 ms.topic: concept-article
+ai-usage: ai-assisted
 ms.custom:
   - sqldbrb=2
   - ignite-2024
@@ -25,6 +26,10 @@ This article walks through the basic considerations that a developer should be a
 You can use various [programming languages and platforms](connect-query-content-reference-guide.md) to connect and query Azure SQL Database. You can find [sample applications](https://azure.microsoft.com/resources/samples/?service=sql-database&sort=0) that you can use to connect to the database.
 
 You can use open-source tools like [cheetah](https://github.com/wunderlist/cheetah), [sql-cli](https://www.npmjs.com/package/sql-cli), [VS Code](https://code.visualstudio.com/). Additionally, Azure SQL Database works with Microsoft tools like [Visual Studio](https://visualstudio.microsoft.com/downloads) and  [SQL Server Management Studio](/sql/ssms/sql-server-management-studio-ssms). You can also use the Azure portal, PowerShell, and REST APIs to help you gain more productivity.
+
+## Build with an AI coding agent
+
+[!INCLUDE [azure-sql-dev-hub](../../docs/includes/azure-sql-dev-hub.md)]
 
 ## Authentication
 

@@ -2,7 +2,7 @@
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 10/27/2026
+ms.date: 12/10/2026
 ms.topic: include
 ---
 | Error | Severity | Event logged | Description |
@@ -359,6 +359,7 @@ ms.topic: include
 | <a id="5385"></a> 5385 | 16 | No | Windowed functions can only appear in the SELECT, ORDER BY, or QUALIFY clauses. |
 | <a id="5386"></a> 5386 | 16 | No | This object represents a reserved namespace by one of the participating client engines under unification. |
 | <a id="5387"></a> 5387 | 16 | No | TABLESAMPLE supports only the PERCENT option for this data source. |
+| <a id="5388"></a> 5388 | 16 | No | Renaming index '%.\*ls' is forbidden because it is defined on an expression. |
 | <a id="5501"></a> 5501 | 16 | No | The FILESTREAM filegroup was dropped before the table can be created. |
 | <a id="5502"></a> 5502 | 16 | No | The FILESTREAM container is inaccessible. |
 | <a id="5503"></a> 5503 | 10 | No | Unable to find entry in sys.database_files for FILESTREAM file '%.\*ls'. |
@@ -507,5 +508,5 @@ ms.topic: include
 | <a id="5875"></a> 5875 | 16 | No | Cannot configure tiered memory for this edition of SQL Server. |
 | <a id="5876"></a> 5876 | 16 | No | Tiered Memory is not supported on this platform or in this edition of SQL Server. |
 | <a id="5901"></a> 5901 | 16 | No | One or more recovery units belonging to database '%.\*ls' failed to generate a checkpoint. This is typically caused by lack of system resources such as disk or memory, or in some cases due to database corruption. Examine previous entries in the error log for more detailed information on this failure. |
-| <a id="5902"></a> 5902 | 16 | No | CHECKPOINT is not supported while asynchronous database recovery is in progress on database '%.\*ls'. The database remains fully available for read and write operations. Retry CHECKPOINT after recovery completes. |
+| <a id="5902"></a> 5902 | 16 | No | The operation '%.\*ls' cannot run on database '%.\*ls' while asynchronous database recovery is in progress, because it requires a checkpoint or data files that recovery has finished updating. The database remains available for read and write operations. Retry the operation after recovery completes. |
 | <a id="5904"></a> 5904 | 17 | Yes | Unable to issue checkpoint: there are not enough locks available. Background checkpoint process will remain suspended until locks are available. To free up locks, list transactions and their locks, and terminate transactions with the highest number of locks. |

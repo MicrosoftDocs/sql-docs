@@ -2,7 +2,7 @@
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 10/27/2026
+ms.date: 12/10/2026
 ms.topic: include
 ---
 | Error | Severity | Event logged | Description |
@@ -420,7 +420,7 @@ ms.topic: include
 | <a id="10984"></a> 10984 | 16 | No | Resource governor reconfiguration failed. |
 | <a id="10985"></a> 10985 | 10 | No | Resource governor reconfiguration encountered an issue (HRESULT code : 0x%lx, reason: %ls), while sending active external resource pool ids to launchpad. This will not fail reconfigure. |
 | <a id="10986"></a> 10986 | 10 | No | Load resource governor configuration from replicated master failed to complete. |
-| <a id="10987"></a> 10987 | 10 | No | Load resource governor configuration from replicated master failed to start. Unable to submit async task. |
+| <a id="10987"></a> 10987 | 10 | No | Load resource governor configuration from replicated master failed to start. Unable to submit async task (invalidationType: %ls). |
 | <a id="10988"></a> 10988 | 16 | No | The %ls limit for the workspace is %d and has been reached. |
 | <a id="10989"></a> 10989 | 10 | Yes | %ls_MAX_TEMPDB_DATA_PERCENT is not in effect because tempdb configuration requirements aren't met. For more information, see [https://go.microsoft.com/fwlink/?linkid=2322219](https://go.microsoft.com/fwlink/?linkid=2322219). |
 | <a id="10990"></a> 10990 | 16 | No | The current tempdb space consumption by workload group '%s' exceeds the new configured limit. Increase the configured limit or reduce tempdb space consumption and try again. |

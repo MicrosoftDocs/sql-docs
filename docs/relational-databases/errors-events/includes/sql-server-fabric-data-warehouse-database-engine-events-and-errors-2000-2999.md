@@ -2,7 +2,7 @@
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 10/27/2026
+ms.date: 12/10/2026
 ms.topic: include
 ---
 | Error | Severity | Event logged | Description |
@@ -37,6 +37,7 @@ ms.topic: include
 | <a id="2115"></a> 2115 | 16 | No | Server level event notifications are disabled as the database msdb does not exist. |
 | <a id="2116"></a> 2116 | 16 | No | Cannot CREATE EVENT NOTIFICATION to database '%.\*ls' because it is not a valid broker database. |
 | <a id="2117"></a> 2117 | 16 | No | Cannot %S_MSG INSTEAD OF trigger '%.\*ls' on %S_MSG '%.\*ls' because the %S_MSG has a FILESTREAM column. |
+| <a id="2118"></a> 2118 | 16 | No | EXECUTE AS SELF or EXECUTE AS a user or login name is required for triggers when TRIGGER_DEFAULT_EXECUTION_CONTEXT is set to EXPLICIT_ONLY. |
 | <a id="2201"></a> 2201 | 16 | No | %sDerivation from "anySimpleType" by restriction is not permitted, and derivation by restriction from a type derived from "anySimpleType" by extension is allowed only if no constraining facets are specified. |
 | <a id="2202"></a> 2202 | 16 | No | %sAn error has occurred while compiling the query. To obtain more detailed information about the error, the query must be run by a user with EXECUTE permissions on the xml schema collection used in the query. |
 | <a id="2203"></a> 2203 | 16 | No | %sOnly 'http://www.w3.org/2001/XMLSchema#decimal?', 'http://www.w3.org/2001/XMLSchema#boolean?' or 'node()\*' expressions allowed as predicates, found '%ls' |

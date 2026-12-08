@@ -2,7 +2,7 @@
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 11/12/2026
+ms.date: 12/10/2026
 ms.topic: include
 ---
 | Error | Severity | Event logged | Description |
@@ -296,6 +296,7 @@ ms.topic: include
 | <a id="11579"></a> 11579 | 16 | No | Using stored procedures is not supported. Modify the input parameter and re-run sp_show_substrait_query_plan. |
 | <a id="11580"></a> 11580 | 16 | No | sp_showmemo_for_qo_verify cannot deliver its result set when invoked through a nested output connection, such as INSERT ... EXEC. Run sp_showmemo_for_qo_verify directly so that its single result set can be returned to the caller. |
 | <a id="11581"></a> 11581 | 16 | No | sp_showmemo_for_qo_verify cannot capture this statement during compilation. Deferred compilation, including RECOMPILE with query parameters or local variables, is not supported. |
+| <a id="11582"></a> 11582 | 16 | No | sp_showmemo_for_qo_verify cannot return memo JSON larger than 2,147,483,647 bytes. No memo JSON was returned. |
 | <a id="11601"></a> 11601 | 15 | No | %ls statements with a '%.\*ls' option are not allowed. |
 | <a id="11602"></a> 11602 | 10 | No | %ls statements are not verified. |
 | <a id="11603"></a> 11603 | 15 | No | %ls statements are not allowed at the top level. |
@@ -469,6 +470,8 @@ ms.topic: include
 | <a id="12163"></a> 12163 | 16 | No | Setting a file logical name of database '%.\*ls' is disabled in the current stage of failover. |
 | <a id="12164"></a> 12164 | 16 | No | The value %d is not valid for the database scoped configuration option 'TRANSACTION_PRIORITY_MIN_WAIT_MILLISECONDS'. Specify a value between %d and %d milliseconds, or PRIMARY. |
 | <a id="12165"></a> 12165 | 16 | No | Cannot enable change tracking for database '%.\*ls' while the database is in failover. |
+| <a id="12166"></a> 12166 | 16 | No | TRIGGER_DEFAULT_EXECUTION_CONTEXT cannot be set to EXPLICIT_ONLY while the database contains triggers that do not specify EXECUTE AS SELF or EXECUTE AS user or login name. Alter these triggers to specify EXECUTE AS SELF or a user or login name, and try again. |
+| <a id="12167"></a> 12167 | 16 | No | COMPATIBILITY_LEVEL cannot be set to %d while the database contains triggers that do not specify EXECUTE AS SELF or EXECUTE AS user name. Alter these triggers to specify EXECUTE AS SELF or a user name, and try again. |
 | <a id="12201"></a> 12201 | 10 | No | %s |
 | <a id="12202"></a> 12202 | 10 | No | WARN-%s |
 | <a id="12203"></a> 12203 | 16 | No | %s |
@@ -549,7 +552,7 @@ ms.topic: include
 | <a id="12413"></a> 12413 | 16 | No | Cannot process statement SQL handle. Try querying the sys.query_store_query_text view instead. |
 | <a id="12414"></a> 12414 | 16 | No | Failed to initialize Query Store for use, so user request cannot be executed. |
 | <a id="12415"></a> 12415 | 16 | No | Failed to add query to Query Store for database ID %d. |
-| <a id="12416"></a> 12416 | 16 | No | Parameter sensitive plan parent query was not found in Query Store after load completed for database ID %d. |
+| <a id="12416"></a> 12416 | 16 | No | Query Store requested PSP dispatcher capture recovery because its parent query or dispatcher plan is unavailable for database ID %d. |
 | <a id="12417"></a> 12417 | 15 | No | Only one Query Store option can be given in ALTER DATABASE statement. |
 | <a id="12418"></a> 12418 | 16 | No | Mutually incompatible options for both database state change and for Query Store given in ALTER DATABASE statement. |
 | <a id="12419"></a> 12419 | 16 | No | The command failed because Query Store is disabled on the server or database you are using. Contact customer support to get this addressed. |
@@ -643,6 +646,7 @@ ms.topic: include
 | <a id="12531"></a> 12531 | 18 | No | Reading time travel retention period failed. |
 | <a id="12532"></a> 12532 | 18 | No | An error occured during a timestamp operation related to time travel or time travel validation. |
 | <a id="12533"></a> 12533 | 14 | No | User does not have permission to alter time travel retention period or the database is not in a state that allows access checks. |
+| <a id="12534"></a> 12534 | 16 | No | The query hint 'FOR TIMESTAMP AS OF' is not supported for INSERT...SELECT statements that read from their destination table. |
 | <a id="12600"></a> 12600 | 16 | No | DBCC CLONEDATABASE is not allowed on this server. |
 | <a id="12601"></a> 12601 | 16 | No | DBCC CLONEDATABASE is not allowed within a transaction. |
 | <a id="12602"></a> 12602 | 16 | No | DBCC CLONEDATABASE cannot be executed through MARS connection. |

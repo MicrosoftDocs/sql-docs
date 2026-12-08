@@ -3,7 +3,8 @@ title: "Offload workload to secondary availability group replica"
 description: "Learn about offloading read-only queries and reports to a secondary replica of an Always On availability group on SQL Server."
 author: dimitri-furman
 ms.author: dfurman
-ms.date: "06/06/2016"
+ms.reviewer: wiassaf, derekw
+ms.date: 12/07/2026
 ms.service: sql
 ms.subservice: availability-groups
 ms.topic: concept-article
@@ -36,9 +37,10 @@ helpviewer_keywords:
   
  In addition, readable secondaries provide robust support for read-only operations, as follows:  
   
--   Automatic temporary statistics on readable secondary database optimize read-only queries on disk-based tables. For memory-optimized tables, the missing statistics are created automatically. However, there is no auto-update of stale statistics. You will need to manually update the statistics on the primary replica. For more information, see [Statistics for Read-Only Access Databases](#Read-OnlyStats), later in this topic.  
+-   Automatic temporary statistics on readable secondary database optimize read-only queries on disk-based tables. For memory-optimized tables, the missing statistics are created automatically. For more information, see [Statistics for Read-Only Access Databases](#Read-OnlyStats).
+    - Starting with database compatibility level 130, `AUTO_UPDATE_STATISTICS` also applies to memory-optimized tables on the primary replica. Before compatibility level 130, `AUTO_UPDATE_STATISTICS` is always `OFF` for memory-optimized tables. For more information, see [Statistics for memory-optimized tables](../../../relational-databases/in-memory-oltp/statistics-for-memory-optimized-tables.md). If a database has memory-optimized tables that were created in an earlier version of SQL Server or under a lower compatibility level than 130, the statistics need to be updated manually once to enable automatic update going forward. For more information, see [Enable automatic update of statistics in existing tables](../../../relational-databases//in-memory-oltp/statistics-for-memory-optimized-tables.md#enabling-automatic-update-of-statistics-in-existing-tables).
   
--   Read-only workloads for disk-based tables use row versioning to remove blocking contention on the secondary databases. All queries that run against the secondary databases are automatically mapped to snapshot isolation transaction level, even when other transaction isolation levels are explicitly set. Also, all locking hints are ignored. This eliminates reader/writer contention.  
+-   Read-only workloads for disk-based tables use row versioning to remove blocking contention on the secondary databases. All queries that run against the secondary databases are automatically mapped to snapshot isolation transaction level, even when other transaction isolation levels are explicitly set. Also, all locking hints are ignored. This eliminates reader/writer contention.
   
 -   Read-only workloads for memory-optimized durable tables access the data in exactly the same way it is accessed on the primary database, using native stored procedures or SQL Interoperability with the same transaction isolation level limitations (See [Isolation Levels in the Database Engine](/previous-versions/sql/sql-server-2008-r2/ms189122(v=sql.105))). Reporting workload or read-only queries running on the primary replica can be run on the secondary replica without requiring any changes. Similarly, a reporting workload or read-only queries running on a secondary replica can be run on the primary replica without requiring any changes.  Similar to disk-based tables, all queries that run against the secondary databases are automatically mapped to snapshot isolation transaction level, even when other transaction isolation levels are explicitly set.  
   
@@ -157,7 +159,8 @@ helpviewer_keywords:
   
 -   Monitor statistics using the **sys.stats** and **sys.stats_columns** catalog views. **sys_stats** includes a column, **is_temporary**, to indicate which statistics are permanent and which are temporary.  
   
- There is no support for auto-statistics update for memory-optimized tables on the primary or secondary replica. You must monitor query performance and plans on the secondary replica and manually update the statistics on the primary replica when needed. However, the missing statistics are automatically created both on primary and secondary replica.  
+- Starting with database compatibility level 130, `AUTO_UPDATE_STATISTICS` applies to memory-optimized tables on the primary replica. Before compatibility level 130, `AUTO_UPDATE_STATISTICS` is always `OFF` for memory-optimized tables. For more information, see [Statistics for memory-optimized tables](../../../relational-databases/in-memory-oltp/statistics-for-memory-optimized-tables.md). If a database has memory-optimized tables that were created in an earlier version of SQL Server or under a lower compatibility level than 130, the statistics need to be updated manually once to enable automatic update going forward. For more information, see [Enable automatic update of statistics in existing tables](../../../relational-databases//in-memory-oltp/statistics-for-memory-optimized-tables.md#enabling-automatic-update-of-statistics-in-existing-tables).
+    - While *missing* statistics are automatically created both on primary and secondary replica, there's no support for auto-statistics update for memory-optimized tables on the secondary replica. Consider periodically updating stats on memory-optimized tables on the primary. For example, when the data changes significantly, or if you observe query plan regressions due to stale statistics on the secondary replica, manually update the statistics on the primary replica when needed. 
   
  For more information about SQL Server statistics, see [Statistics](../../../relational-databases/statistics/statistics.md).  
   

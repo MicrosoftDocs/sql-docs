@@ -2,7 +2,7 @@
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 11/12/2026
+ms.date: 12/10/2026
 ms.topic: include
 ---
 | Error | Severity | Event logged | Description |
@@ -415,7 +415,6 @@ ms.topic: include
 | <a id="42214"></a> 42214 | 16 | No | Could not create the vector index on object '%.\*ls', because the object is not a user table. |
 | <a id="42215"></a> 42215 | 16 | No | Could not create the vector index on the column '%.\*ls' on table '%.\*ls', because it is not of type vector. |
 | <a id="42216"></a> 42216 | 16 | No | Internal error occurred while creating the vector index. Run DBCC CHECKCATALOG and retry if it does not report any error. Contact support in case of error. |
-| <a id="42217"></a> 42217 | 16 | No | Table '%.\*ls' must have a clustered primary key on a single 4 byte INT column to create a vector index. |
 | <a id="42218"></a> 42218 | 16 | No | Failed to fetch metadata for the vector index. Retry and contact support if the error persists. |
 | <a id="42219"></a> 42219 | 16 | No | Failed to create internal table %d for the vector index. |
 | <a id="42220"></a> 42220 | 16 | No | Cannot create the vector index on temp objects. '%.\*ls' is identified as a temp object. |
@@ -484,13 +483,16 @@ ms.topic: include
 | <a id="42286"></a> 42286 | 16 | No | The FORCE_ANN_ONLY hint cannot be used with vector index '%.\*ls' on table '%.\*ls.%.\*ls' because its approximate nearest neighbor (ANN) graph has not been built yet. The ANN graph is built automatically in the background after the table contains enough rows. |
 | <a id="42287"></a> 42287 | 10 | No | The vector index '%.\*ls' on table '%.\*ls' has exhausted its internal key space. Check sys.dm_db_vector_indexes for details. |
 | <a id="42288"></a> 42288 | 16 | No | The index values in sparse vector are not in strictly ascending order. |
-| <a id="42289"></a> 42289 | 16 | No | The sparse vector contains an index (%d) that is outside the valid range \[0, %d\]. |
+| <a id="42289"></a> 42289 | 16 | No | The sparse vector index (%d) must be greater than or equal to 0 and less than or equal to %d. |
 | <a id="42290"></a> 42290 | 16 | No | The sparse vector has more elements (%d) than the maximum of %d supported for this vector. |
 | <a id="42291"></a> 42291 | 16 | No | The number of index values (%d) in the sparse vector does not match the number of data values (%d). |
+| <a id="42292"></a> 42292 | 16 | No | The vector index graph quality check does not support vector index version %d. Recreate the vector index to use version 3 or later. |
 | <a id="42293"></a> 42293 | 16 | No | Conversion of vector from %ls to %ls storage format is not supported. |
-| <a id="42294"></a> 42294 | 16 | No | A sparse vector %ls must be an integer in the range \[%d, %d\]. |
+| <a id="42294"></a> 42294 | 16 | No | A sparse vector %ls must be an integer greater than or equal to %d and less than or equal to %d. |
 | <a id="42295"></a> 42295 | 16 | No | The %ls function does not support sparse vectors. |
 | <a id="42296"></a> 42296 | 16 | No | Sparse vector columns are not supported in database '%.\*ls'. |
+| <a id="42297"></a> 42297 | 16 | No | VECTOR_DISTANCE requires both vector operands to use the same storage format. Received '%ls' and '%ls'. |
+| <a id="42298"></a> 42298 | 16 | No | The vector index graph quality check requires a valid vector index. |
 | <a id="42299"></a> 42299 | 16 | No | Vector Internal error. |
 | <a id="42301"></a> 42301 | 16 | No | Could not create the semantic index on object '%.\*ls', because the object is not a user table. |
 | <a id="42302"></a> 42302 | 16 | No | Could not create the semantic index on the column '%.\*ls' on table '%.\*ls', because it is not of supported type. |
@@ -937,6 +939,7 @@ ms.topic: include
 | <a id="45501"></a> 45501 | 16 | No | Unable to perform operation due to server being in Upgrading state. Please wait the server to Ready before retrying. |
 | <a id="45502"></a> 45502 | 16 | No | Upgrade elastic server version to '%ls' failed: %s. |
 | <a id="45503"></a> 45503 | 16 | No | AKV host '%ls' is not resolvable from SQL, on server '%ls'. |
+| <a id="45504"></a> 45504 | 16 | No | The properties of the requested SKU (name: %ls, tier: %ls, capacity: %d) are inconsistent. Specify a valid combination of SKU properties. |
 | <a id="45505"></a> 45505 | 16 | No | Property with name zoneRedundant is specified but not supported in managed instance update operation. Please remove it from operation request and submit operation again. |
 | <a id="45506"></a> 45506 | 16 | No | Property with name zoneRedundant is specified but not supported in managed instance create operation. Please remove it from operation request and submit operation again. |
 | <a id="45507"></a> 45507 | 16 | No | The server in replication is not supported for stopping operation. |
@@ -1152,6 +1155,7 @@ ms.topic: include
 | <a id="45718"></a> 45718 | 16 | No | While attempting to replicate a database configured with database level encryption protector, the current keys being used by the primary must be passed to the secondary database. |
 | <a id="45719"></a> 45719 | 16 | No | The geo-primary database must be configured with a database level encryption protector before setting a database level encryption protector on the geo-secondary. |
 | <a id="45720"></a> 45720 | 16 | No | The database {0} on server {1} cannot be safely dropped because it is encrypted with a customer managed key that is no longer accessible to take the last backup before drop. Please restore Azure Key Vault Access on the server and revalidate the keys to make this database accessible and then proceed with the drop. For more information, see [https://go.microsoft.com/fwlink/?linkid=2323436](https://go.microsoft.com/fwlink/?linkid=2323436). |
+| <a id="45721"></a> 45721 | 16 | No | A serverless database with auto-pause enabled cannot be the job database of an elastic job agent because the job agent would prevent the database from pausing. Disable auto-pause on the database or delete the job agent that uses it. |
 | <a id="45722"></a> 45722 | 16 | No | Virtualization-based security (VBS) enclaves are not supported for elastic pools. |
 | <a id="45723"></a> 45723 | 16 | No | Configuring geo-replication is not supported for databases using different values of the preferredEnclaveType property. The primary '{0}' database on the '{1}' server uses the '{2}' preferredEnclaveType, whereas the specified preferredEnclaveType for the secondary '{3}' database on the '{4}' server is '{5}'. |
 | <a id="45724"></a> 45724 | 16 | No | Planned failover between primary and secondary database with different preferredEnclaveType is not supported for Virtualization-based security (VBS) enclaves. |
@@ -1159,9 +1163,21 @@ ms.topic: include
 | <a id="45726"></a> 45726 | 16 | No | Operation on job agent is in progress. Please wait a gew minutes before retrying again. |
 | <a id="45727"></a> 45727 | 16 | No | The create database operation can not be performed at this time due to ongoing Transparent Data Encryption (TDE) key rotation on the server. Please try the operation again later. |
 | <a id="45728"></a> 45728 | 16 | No | Adding a database with '{0}' preferredEnclaveType to an elastic pool '{1}' with '{2}' preferredEnclaveType is not supported. Before adding the database to the elastic pool, ensure that preferredEnclaveType is the same for both the database and the elastic pool. For more information, see [https://go.microsoft.com/fwlink/?linkid=2323828](https://go.microsoft.com/fwlink/?linkid=2323828). |
+| <a id="45729"></a> 45729 | 16 | No | An invalid parameter was specified for the elastic job agent operation. %ls |
+| <a id="45730"></a> 45730 | 16 | No | Elastic job agent '%ls' already contains the resource '%ls'. |
 | <a id="45731"></a> 45731 | 16 | No | The elastic pool contains inaccessible databases which have lost Azure Key Vault access required for TDE configuration. Please move the accessible databases to a different pool for scaling or restore the lost Azure Key Vault access for the inaccessible databases. |
+| <a id="45732"></a> 45732 | 16 | No | Only one user-assigned managed identity can be specified for an elastic job agent. |
+| <a id="45733"></a> 45733 | 16 | No | Only the 'None' and 'UserAssigned' identity types are supported for an elastic job agent. |
+| <a id="45734"></a> 45734 | 16 | No | The operation '%ls' is blocked for elastic job agent '%ls' because %ls |
 | <a id="45735"></a> 45735 | 16 | No | Elastic job agent '%.\*ls' SLO's assignment is in progress |
 | <a id="45736"></a> 45736 | 16 | No | The given SLO is not supported for job agent. Please retry with the supported SLO. |
+| <a id="45737"></a> 45737 | 16 | No | Creating the elastic jobs private endpoint for '%ls' failed. The private endpoint might have been rejected or removed. Confirm the private endpoint with the administrator of the target server, and then retry the operation. |
+| <a id="45738"></a> 45738 | 16 | No | The database '%ls' on server '%ls' is already in use as a SQL Data Sync metadata database and cannot be linked to an elastic job agent. Use a different database. |
+| <a id="45741"></a> 45741 | 16 | No | The target server '%ls' does not have access to the asymmetric key with thumbprint '%ls'. Make sure that the key material is available to the target server, and then retry the operation. |
+| <a id="45742"></a> 45742 | 16 | No | The provided subscription '%ls' does not match the subscription '%ls' in the request URL. |
+| <a id="45743"></a> 45743 | 16 | No | Found multiple dropped databases with the same name '%ls' on server '%ls'. Specify one of the deletion dates from the following list of matching dropped databases: %ls. |
+| <a id="45744"></a> 45744 | 16 | No | The Azure Key Vault client encountered an error with message '%ls'. |
+| <a id="45745"></a> 45745 | 16 | No | An error occurred while obtaining information for the Azure Key Vault client with message '%ls'. |
 | <a id="45746"></a> 45746 | 16 | No | The operation could not be completed because the Azure Key Vault Key name '%ls' is currently in use. |
 | <a id="45747"></a> 45747 | 16 | No | The operation could not be completed because the Azure Key Vault Key material is different than the current encryption protector key. |
 | <a id="45748"></a> 45748 | 16 | No | Using an old version of AKV key as TDE protector is not allowed. Please use the latest version of the AKV key as the encryption protector. |
@@ -1206,7 +1222,7 @@ ms.topic: include
 | <a id="45798"></a> 45798 | 16 | No | The specified edition %ls is not consistent with the instance pool edition %ls. |
 | <a id="45799"></a> 45799 | 16 | No | The specified subnet %ls is not consistent with the instance pool subnet %ls. |
 | <a id="45900"></a> 45900 | 16 | No | The specified hardware family %ls is not consistent with the instance pool hardware family %ls. |
-| <a id="45901"></a> 45901 | 16 | No | The specified license type %ls is not consistent with the instance pool icense type %ls. |
+| <a id="45901"></a> 45901 | 16 | No | Logical server '%ls' has no coordinator for page instance '%ls'. |
 | <a id="45902"></a> 45902 | 16 | No | Changing the database format from '{0}' to '{1}' is not supported. Check the database format property value specified. For more information, see [https://go.microsoft.com/fwlink/?linkid=2323829](https://go.microsoft.com/fwlink/?linkid=2323829). |
 | <a id="45903"></a> 45903 | 16 | No | Changing the database format from '{0}' to '{1}' is not supported. Check the database format property value specified. For more information, see [https://go.microsoft.com/fwlink/?linkid=2323829](https://go.microsoft.com/fwlink/?linkid=2323829). |
 | <a id="45904"></a> 45904 | 16 | No | Changing the database format is not supported for this managed instance. Check the database format property value specified. For more information, see [https://go.microsoft.com/fwlink/?linkid=2323829](https://go.microsoft.com/fwlink/?linkid=2323829). |
@@ -1275,12 +1291,26 @@ ms.topic: include
 | <a id="45968"></a> 45968 | 16 | No | Workload type update schedule override values are not configured. |
 | <a id="45969"></a> 45969 | 16 | No | The SQL DB Control Plane first-party application is disabled in Azure tenant. |
 | <a id="45970"></a> 45970 | 16 | No | Auto-pause delay is not supported for Hyperscale geo-secondary database. Requested auto-pause delay: '%ls'. |
+| <a id="45971"></a> 45971 | 16 | No | Unable to add the requested databases to the partial failover group because the partner managed instance '%ls' does not have enough storage. Approximately %I64d GB is required, but only %I64d GB is available. Free up storage on the partner managed instance or reduce the number of databases, and then retry the operation. |
+| <a id="45972"></a> 45972 | 16 | No | Unable to add the requested databases to the partial failover group because the partner managed instance '%ls' would exceed its maximum number of user databases. Requested databases: %d. Available database slots: %I64d. Remove databases from the partner managed instance or reduce the number of databases, and then retry the operation. |
 | <a id="45973"></a> 45973 | 16 | No | Key revalidation for database '%ls' is blocked after the database was renamed. Unassign and reassign the managed identity associated with the database, then retry key revalidation once the identity configuration is complete. |
 | <a id="45974"></a> 45974 | 16 | No | Cannot create or update this SQL managed instance in a public-production canary region because required ownership tags are missing or invalid: %ls. Specify owner_alias (individual owner), team_alias (owning team), and justification (purpose) as non-empty string tags on the managed instance, then retry. Alias values must be a single 1-64 character alias using letters, digits, dots, underscores or hyphens, starting with a letter or digit, optionally followed by @microsoft.com or @service.microsoft.com. Tag values must not exceed 256 characters. |
+| <a id="45975"></a> 45975 | 16 | No | The 'requiredFields' parameter can be specified only when the Azure Monitor audit target is enabled. |
+| <a id="45976"></a> 45976 | 16 | No | The value of the 'requiredFields' parameter exceeds the maximum length of %d characters. |
+| <a id="45977"></a> 45977 | 16 | No | The value of the 'requiredFields' parameter has mismatched quotation marks. |
+| <a id="45978"></a> 45978 | 16 | No | The field '%ls' is specified more than once in the 'requiredFields' parameter. |
+| <a id="45979"></a> 45979 | 16 | No | The field '%ls' in the 'requiredFields' parameter is not a valid audit event field. |
+| <a id="45980"></a> 45980 | 16 | No | The value of the 'requiredFields' parameter does not contain any field names. |
+| <a id="45981"></a> 45981 | 16 | No | The value of the 'predicateExpression' parameter is not valid. |
+| <a id="45982"></a> 45982 | 16 | No | The value of the 'predicateExpression' parameter contains a construct that is not allowed in an audit predicate, such as a comment or a subquery. |
+| <a id="45983"></a> 45983 | 16 | No | The audit action or action group '%ls' is not valid. |
+| <a id="45984"></a> 45984 | 16 | No | A geo-replica or a copy of the source database '%ls' cannot be created. The source database is inaccessible because it cannot access its encryption keys. Restore access to the encryption keys and retry the operation. |
 | <a id="45985"></a> 45985 | 16 | No | The server cannot be dropped because immutable point-in-time restore (PITR) backups are still within retention and server delete protection is enabled. Retry the operation after all immutable PITR backups have expired. |
 | <a id="45986"></a> 45986 | 16 | No | Server delete protection is a permanent setting and cannot be disabled once enabled. |
 | <a id="45987"></a> 45987 | 16 | No | Creating a General Purpose v1 (GPv1) managed instance or changing an existing managed instance to GPv1 is not supported in API versions 2026-11-01 and later. To perform either operation, use an API version earlier than 2026-11-01. |
+| <a id="45988"></a> 45988 | 16 | No | The specified license type %ls is not consistent with the instance pool icense type %ls. |
 | <a id="45995"></a> 45995 | 16 | No | Changing the failover mode of an existing link to Manual is not allowed. To use manual failover, delete the link and recreate it with Manual failover mode selected during link creation. |
+| <a id="45996"></a> 45996 | 16 | No | Cannot rotate the database-level TDE protector to key URI '%ls' because a database copy from server '%ls', database '%ls' to server '%ls', database '%ls' is in progress. Retry after the copy completes. |
 | <a id="46501"></a> 46501 | 15 | No | External table references '%S_MSG' that does not exist. |
 | <a id="46502"></a> 46502 | 15 | No | Type with name '%.\*ls' already exists. |
 | <a id="46503"></a> 46503 | 15 | No | Invalid format for option '%S_MSG'. |
@@ -1543,7 +1573,6 @@ ms.topic: include
 | <a id="46968"></a> 46968 | 16 | No | Error in Delta resolver for file %s : %s. |
 | <a id="46969"></a> 46969 | 16 | No | Selected column does not exist: column '%ls' specified in the WITH clause was not found in the Delta table schema at '%ls'. |
 | <a id="46970"></a> 46970 | 16 | No | Extensibility operation failed for file %s: %s. |
-| <a id="46971"></a> 46971 | 16 | No | A transaction cannot write to multiple databases in an elastic pool. |
 | <a id="47000"></a> 47000 | 10 | No | Reason: FedAuth RPS Initialization failed when fetching CLSID of RPS ProgID. |
 | <a id="47001"></a> 47001 | 10 | No | Reason: FedAuth RPS Initialization failed when creating instance of Passport.RPS COM Object. |
 | <a id="47002"></a> 47002 | 10 | No | Reason: FedAuth RPS Initialization failed when initializing the RPS COM object. |
@@ -1750,6 +1779,8 @@ ms.topic: include
 | <a id="47525"></a> 47525 | 16 | No | Cannot create the distributed availability group '%.\*ls' for the link because the database(s) '%.\*ls' in the availability group '%.\*ls' use a custom PVS filegroup for ADR. Change the PVS filegroup to PRIMARY or remove the affected databases from the availability group, and try again. |
 | <a id="47526"></a> 47526 | 16 | No | Setting a custom persistent version store (PVS) filegroup is not supported for databases participating in Azure SQL Managed Instance link. |
 | <a id="47527"></a> 47527 | 16 | No | Cannot create distributed availability group '%.\*ls' when local AG '%.\*ls' is a contained availability group in cases when secondary participant is Azure SQL Managed Instance. |
+| <a id="47528"></a> 47528 | 16 | No | Database '%.\*ls' cannot have a replication relationship in '%.\*ls' because %.\*ls. |
+| <a id="47529"></a> 47529 | 16 | No | Cannot create distributed availability group '%.\*ls' because database '%.\*ls' has a database master key encrypted by the service master key, which is not supported for links to Azure SQL Managed Instance. Back up the database master key, ensure it is protected by a password, and remove its service master key encryption before retrying. |
 | <a id="47600"></a> 47600 | 10 | No | Reason: Windows Authentication for Microsoft Entra ID principals is not enabled on this instance. |
 | <a id="47601"></a> 47601 | 10 | No | Reason: There was an internal error while attempting Windows Authentication for Microsoft Entra ID principals. |
 | <a id="47602"></a> 47602 | 16 | No | When auto-rotation of TDE Protector is enabled, both primary and secondary servers must be connected to the same key vault. Add key '%ls' from the key vault connected to primary server to the secondary server '%ls'. For more information, see [https://go.microsoft.com/fwlink/?linkid=2323439](https://go.microsoft.com/fwlink/?linkid=2323439). |
@@ -1772,6 +1803,9 @@ ms.topic: include
 | <a id="47619"></a> 47619 | 10 | No | Reason: Validation of user's permissions failed. Verify the user has the Read item permission. For more information, see [https://go.microsoft.com/fwlink/?linkid=2281595](https://go.microsoft.com/fwlink/?linkid=2281595). |
 | <a id="47620"></a> 47620 | 10 | No | Reason: Authentication was successful, but the database was not found or you have insufficient permissions to connect to it. |
 | <a id="47700"></a> 47700 | 10 | No | Reason: The External Provider Access Token used for authenticating to the SQL Server is Blocklisted. |
+| <a id="47801"></a> 47801 | 16 | No | A transaction cannot write to multiple databases in an elastic pool. |
+| <a id="47802"></a> 47802 | 16 | No | Database '%.\*ls' must be in an elastic pool to execute cross-database queries. |
+| <a id="47803"></a> 47803 | 16 | No | Target database '%.\*ls' does not exist in the same elastic pool as source database '%.\*ls' or cannot be resolved for the cross-database query. |
 | <a id="48001"></a> 48001 | 16 | No | The operation could not be completed because the associated Network Security Perimeter denied inbound access from '{0}' to the '{1}' server. For more information, see [https://go.microsoft.com/fwlink/?linkid=2353669](https://go.microsoft.com/fwlink/?linkid=2353669). |
 | <a id="48002"></a> 48002 | 16 | No | The operation could not be completed because the associated Network Security Perimeter denied outbound access from the '{0}' server to '{1}'. For more information, see [https://go.microsoft.com/fwlink/?linkid=2353669](https://go.microsoft.com/fwlink/?linkid=2353669). |
 | <a id="48003"></a> 48003 | 16 | No | Unable to create the Network Security Perimeter association for server '{0}' because existing geo-replication relationships would become noncompliant. Ensure all geo-replication partner servers have appropriate Network Security Perimeter rules configured. For more information, see [https://go.microsoft.com/fwlink/?linkid=2353669](https://go.microsoft.com/fwlink/?linkid=2353669). |
@@ -1784,6 +1818,7 @@ ms.topic: include
 | <a id="48010"></a> 48010 | 16 | No | The Managed Instance '{0}' deleted at '{1}' cannot be found in subscription '{2}' within the supported recovery period. Verify the Managed Instance name, deletion time and subscription ID, then retry the operation. |
 | <a id="48011"></a> 48011 | 16 | No | The dropped database '{0}' with last restorable point '{1}' cannot be found on the Managed Instance '{2}' deleted at '{3}' within the supported recovery period. Verify the database name, last restorable point, Managed Instance name and deletion time, then retry the operation. |
 | <a id="48012"></a> 48012 | 16 | No | The requested managed instance update exceeds the limit of %d database files. Reduce the number of database files and try again. |
+| <a id="48013"></a> 48013 | 16 | No | Unable to retrieve firewall rules at this time. Retry the operation later. If the problem persists, contact customer support and provide the session tracing ID of '%ls'. |
 | <a id="49301"></a> 49301 | 16 | No | One or more errors occurred during a native external table operation. The last error code was 0x%08x. See previous error messages (if any) for further details. |
 | <a id="49302"></a> 49302 | 16 | No | One or more SQL Server host errors occurred during a native external table operation. The last error was %d. See previous error messages (if any) for further details. |
 | <a id="49303"></a> 49303 | 16 | No | Operation not implemented or not supported: '%s'. \[0x%8x\]\[%d\] '%s'(), %s: %u. |

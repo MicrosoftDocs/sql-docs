@@ -2,7 +2,7 @@
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 10/27/2026
+ms.date: 12/10/2026
 ms.topic: include
 ---
 | Error | Severity | Event logged | Description |
@@ -541,6 +541,7 @@ ms.topic: include
 | <a id="14719"></a> 14719 | 16 | No | "%s" has not been granted permission to use proxy. |
 | <a id="14720"></a> 14720 | 16 | No | The operation failed because credential '%s' identity is not a valid Windows account |
 | <a id="14721"></a> 14721 | 10 | No | AutoAdmin Subsystem |
+| <a id="14722"></a> 14722 | 16 | No | The Management Data Warehouse purge job must be owned by a member of the sysadmin server role and run as the loginless database user '%s'. That user must be a member of the '%s' database role. |
 | <a id="14801"></a> 14801 | 16 | No | Multiple REMOTE_DATA_ARCHIVE definition. |
 | <a id="14802"></a> 14802 | 16 | No | Cannot disable REMOTE_DATA_ARCHIVE because the database contains at least one table having REMOTE_DATA_ARCHIVE enabled. |
 | <a id="14803"></a> 14803 | 16 | No | Cannot alter REMOTE_DATA_ARCHIVE option for table '%.\*ls' because REMOTE_DATA_ARCHIVE is not enabled for the database. |

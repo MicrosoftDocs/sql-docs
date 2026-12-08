@@ -2,7 +2,7 @@
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 10/27/2026
+ms.date: 12/10/2026
 ms.topic: include
 ---
 | Error | Severity | Event logged | Description |
@@ -19,6 +19,7 @@ ms.topic: include
 | <a id="18060"></a> 18060 | 16 | Yes | Failed to format string for error %d, language id %d. This may be caused by low memory in server, or error happening while formatting the message. |
 | <a id="18061"></a> 18061 | 20 | Yes | The client was unable to join a session with SPID %d. This error may have been caused by an earlier operation failing or a change in permissions since the session was established. Check the error logs for failed operations immediately before this error message. |
 | <a id="18062"></a> 18062 | 18 | No | Transaction priority: cleared a stale session execution-context (SETLS) pointer on SPID %d during connection context teardown. This is an internal self-heal and requires no action. |
+| <a id="18063"></a> 18063 | 10 | No | Messages were not written to the error log during a period of %d seconds because the disk or quota was full. Writing to the error log has resumed. |
 | <a id="18100"></a> 18100 | 10 | Yes | Process ID %d was killed by hostname %.\*ls, host process ID %d. |
 | <a id="18113"></a> 18113 | 10 | Yes | SQL Server shutdown after verifying system indexes. |
 | <a id="18124"></a> 18124 | 10 | Yes | The default collation was successfully changed. |

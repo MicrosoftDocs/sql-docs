@@ -77,7 +77,7 @@ Removing the link stops replication and requires you to recreate the link to res
 
 ### SQL Managed Instance is primary
 
-In this scenario, SQL Managed Instance is the primary replica and SQL Server is the secondary replica. If the secondary SQL Server instance becomes unavailable while write transactions continue on SQL Managed Instance, the transaction log will grow on SQL Managed Instance. The secondary might become unavailable for various reasons, including a SQL Server outage or network interruption.
+In this scenario, SQL Managed Instance is the primary replica and SQL Server is the secondary replica. If the secondary SQL Server instance becomes unavailable while write transactions continue on SQL Managed Instance, the transaction log grows on SQL Managed Instance. The secondary might become unavailable for various reasons, including a SQL Server outage or network interruption.
 
 Restore availability and connectivity to the secondary SQL Server instance promptly, and verify that replication resumes. Automated log backups on SQL Managed Instance don't release log records retained for replication to the unavailable secondary SQL Server instance.
 

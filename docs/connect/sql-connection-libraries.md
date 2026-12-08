@@ -4,7 +4,7 @@ description: Choose a driver, provider, framework, or data access library for ap
 author: David-Engel
 ms.author: davidengel
 ms.reviewer: vanto
-ms.date: 09/21/2026
+ms.date: 12/05/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: overview
@@ -70,11 +70,12 @@ The following table lists frameworks and data access libraries that support Micr
 
 When you evaluate a framework or library:
 
-- Confirm that its provider, adapter, or dialect supports the Microsoft SQL product, authentication method, and features your application needs.
+- Confirm that its provider, adapter, or dialect supports the Microsoft SQL product, authentication method, and features your application needs. A framework doesn't always expose every capability of its driver. For known gaps, see [Framework feature support matrix](framework-feature-matrix.md).
 - Check the framework's maintenance status, release policy, and support channel.
 - For connectivity problems, reproduce the issue with the underlying driver when possible. A direct-driver reproduction helps determine whether the issue belongs to the driver or the higher-level framework.
 
 ## Related content
 
 - [Driver feature support matrix](driver-feature-matrix.md)
+- [Framework feature support matrix](framework-feature-matrix.md)
 - [History of Microsoft SQL connectivity](connect-history.md)

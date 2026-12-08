@@ -4,7 +4,7 @@ description: The Microsoft ODBC Driver for SQL Server allows ODBC applications t
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sunilbs, mcimfl
-ms.date: 10/19/2026
+ms.date: 12/07/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -21,23 +21,42 @@ ms.custom:
 
 ## Purpose
 
-The Microsoft ODBC Driver for SQL Server version 13.1 and above allows ODBC applications to connect to Azure SQL Database or Azure SQL Managed Instance using identities in Microsoft Entra ID. Authentication can be done with a username and password, a Microsoft Entra access token, a Microsoft Entra managed identity (17.3+), or Integrated Windows Authentication in a [federated](/azure/active-directory/hybrid/connect/whatis-fed), domain-joined environment (17.6+ on Linux/macOS). For the ODBC Driver version 13.1, Microsoft Entra access token authentication is _Windows only_. The ODBC Driver version 17 and above support this authentication across all platforms (Windows, Linux, and macOS). A new Microsoft Entra interactive authentication method, which supports multifactor authentication, is introduced in ODBC Driver version 17.1 for Windows. A new Microsoft Entra managed identity authentication method was added in ODBC Driver version 17.3.1.1 for both system-assigned and user-assigned managed identities. All of these options are accomplished by using new DSN and connection string keywords, and connection attributes.
+The Microsoft ODBC Driver for SQL Server supports Microsoft Entra ID authentication when you connect to Azure SQL Database or Azure SQL Managed Instance. Driver 18 is the current major version. Driver 17 remains supported and includes all authentication methods described in this article when you meet the version and platform requirements in the following table.
 
 To use Microsoft Entra authentication, you must configure your Azure SQL data source. For more information, see [Configure and manage Microsoft Entra authentication with Azure SQL](/azure/azure-sql/database/authentication-aad-configure).
 
+## Choose an authentication method
+
+The `Authentication` connection string or data source name (DSN) keyword tells the driver which authentication method to use. You can also pass an access token programmatically with `SQL_COPT_SS_ACCESS_TOKEN`.
+
+| Method | Setting | Minimum Driver 17 version and platform | Credentials |
+| --- | --- | --- | --- |
+| Integrated | `Authentication=ActiveDirectoryIntegrated` | Windows: 17.0. Linux and macOS: 17.6. | On Windows, the driver uses the signed-in Windows credential. On Linux and macOS, obtain a Kerberos ticket before connecting. |
+| Interactive | `Authentication=ActiveDirectoryInteractive` | Windows: 17.1. Not supported on Linux or macOS. | For Driver 17.7 and earlier, provide `UID` and omit `PWD`. With Driver 17.8 and later versions, `UID` is optional and is a sign-in hint; `PWD` is ignored. The driver displays an interactive sign-in prompt and supports multifactor authentication. |
+| Managed identity | `Authentication=ActiveDirectoryMsi` | Windows, Linux, and macOS: 17.3.1.1. Azure Arc and Azure Cloud Shell: 17.10.5 or 18.3.1. | For a system-assigned identity, omit `UID`. For a user-assigned identity, set `UID` as described in [Example connection strings](#example-connection-strings). |
+| Service principal | `Authentication=ActiveDirectoryServicePrincipal` | Windows, Linux, and macOS: 17.7. | Set `UID` to the application client ID and `PWD` to the client secret. |
+| Username and password | `Authentication=ActiveDirectoryPassword` | Windows, Linux, and macOS: 17.0. | Set `UID` and `PWD`. This method is deprecated. For more information, see [ActiveDirectoryPassword is deprecated](#activedirectorypassword-is-deprecated). |
+| Access token | `SQL_COPT_SS_ACCESS_TOKEN` connection attribute | Windows, Linux, and macOS: 17.0. | Pass the token in an `ACCESSTOKEN` structure. Don't combine it with `UID`, `PWD`, `Authentication`, or `Trusted_Connection`. |
+
+These requirements are method-specific. For example, installing Driver 17.5 on Linux doesn't add integrated authentication because Linux and macOS support for that method starts in 17.6.
+
 > [!NOTE]
-> The ODBC Driver on Linux and macOS before version 17.6 only supports Microsoft Entra authentication directly against Microsoft Entra ID. If you are using Microsoft Entra username/password authentication from a Linux or macOS client and your Microsoft Entra configuration requires the client to authenticate against an Microsoft Entra Federation Services endpoint, authentication may fail. As of driver version 17.6, this limitation has been removed.
+> On Linux and macOS before version 17.6, the driver supports Microsoft Entra authentication only when it authenticates directly with Microsoft Entra ID. Username and password authentication might fail when the configuration requires an Active Directory Federation Services (AD FS) endpoint. Driver 17.6 and later remove this limitation.
 
-## New and/or Modified DSN and Connection String Keywords
+<a name='new-andor-modified-dsn-and-connection-string-keywords'></a>
 
-The `Authentication` keyword can be used when connecting with a DSN or connection string to control the authentication mode. The value set in the connection string overrides that in the DSN, if provided. The _pre-attribute value_ of the `Authentication` setting is the value computed from the connection string and DSN values.
+## DSN and connection string keywords
+
+Use the `Authentication` keyword in a DSN or connection string to control the authentication mode. A value in the connection string overrides the DSN value. The _pre-attribute value_ of `Authentication` is the value computed from the connection string and DSN.
 
 |Name|Values/Default|Description|
 |-|-|-|
-|`Authentication`|`(not set)`(default), `(empty string)`, `SqlPassword`, `ActiveDirectoryIntegrated`, `ActiveDirectoryInteractive`, `ActiveDirectoryMsi`, `ActiveDirectoryServicePrincipal`, `ActiveDirectoryPassword` [DEPRECATED]|Controls the authentication mode.<br/><br/>`(not set)` - Authentication mode determined by other keywords (existing legacy connection options.)<br/><br/>`(empty string)` - (Connection string only.) Override and unset an `Authentication` value set in the DSN.<br/><br/>`SqlPassword` - Directly authenticate to SQL using a username and password.<br/><br/>`ActiveDirectoryIntegrated` - _Windows, and Linux/Mac 17.6+, driver only_. Authenticate with a Windows credential federated through Microsoft Entra ID with integrated authentication.<br/><br/>`ActiveDirectoryInteractive` - _Windows driver only_. Authenticate with a Microsoft Entra identity using interactive authentication.<br/><br/>`ActiveDirectoryMsi` - Authenticate with a Microsoft Entra managed identity. For a user-assigned identity, set UID to the identity's client ID for Azure App Service or Azure Container Instance; otherwise, use its object ID. For system-assigned identity, UID isn't required.<br/><br/>`ActiveDirectoryServicePrincipal` - (17.7+) Authenticate with a Microsoft Entra  service principal. UID is set to the client ID of the service principal. PWD is set to the client secret.<br/><br/>`ActiveDirectoryPassword` - [DEPRECATED] Authenticate with a Microsoft Entra identity using a username and password.<br/><br/>`ActiveDirectoryPassword` is deprecated. For more information, see [ActiveDirectoryPassword is deprecated](#activedirectorypassword-is-deprecated).|
+|`Authentication`|`(not set)`(default), `(empty string)`, `SqlPassword`, `ActiveDirectoryIntegrated`, `ActiveDirectoryInteractive`, `ActiveDirectoryMsi`, `ActiveDirectoryServicePrincipal`, `ActiveDirectoryPassword` [DEPRECATED]|Controls the authentication mode.<br/><br/>`(not set)` - Authentication mode determined by other keywords (existing legacy connection options.)<br/><br/>`(empty string)` - (Connection string only.) Override and unset an `Authentication` value set in the DSN.<br/><br/>`SqlPassword` - Directly authenticate to SQL using a username and password.<br/><br/>`ActiveDirectoryIntegrated` - _Windows, and Linux/macOS 17.6 and later versions, driver only_. Authenticate with a Windows credential federated through Microsoft Entra ID with integrated authentication.<br/><br/>`ActiveDirectoryInteractive` - _Windows driver only_. Authenticate with a Microsoft Entra identity using interactive authentication.<br/><br/>`ActiveDirectoryMsi` - Authenticate with a Microsoft Entra managed identity. For a user-assigned identity, set UID to the identity's client ID for Azure App Service or Azure Container Instance; otherwise, use its object ID. For system-assigned identity, UID isn't required.<br/><br/>`ActiveDirectoryServicePrincipal` - (17.7 and later versions) Authenticate with a Microsoft Entra service principal. UID is set to the client ID of the service principal. PWD is set to the client secret.<br/><br/>`ActiveDirectoryPassword` - [DEPRECATED] Authenticate with a Microsoft Entra identity using a username and password.<br/><br/>`ActiveDirectoryPassword` is deprecated. For more information, see [ActiveDirectoryPassword is deprecated](#activedirectorypassword-is-deprecated).|
 |`Encrypt`|`(not set)` (default), `Yes`/`Mandatory` (18.0 and later versions), `No`/`Optional` (18.0 and later versions), `Strict` (18.0 and later versions)|Controls encryption for a connection. When you don't explicitly set encryption, Driver 17 defaults to `Yes` if the pre-attribute value of `Authentication` isn't _`none`_ or `SQL_COPT_SS_ACCESS_TOKEN` is set; otherwise, the default is `No`. In Driver 18.0.1 and later versions, the default is `Yes` (`Mandatory`). Authentication and encryption remain separate settings. If `SQL_COPT_SS_AUTHENTICATION` overrides the pre-attribute value of `Authentication`, explicitly set encryption in the DSN, connection string, or `SQL_COPT_SS_ENCRYPT` connection attribute.|
 
-## New and/or Modified Connection Attributes
+<a name='new-andor-modified-connection-attributes'></a>
+
+## Connection attributes
 
 The following pre-connect connection attributes have either been introduced or modified to support Microsoft Entra authentication. When a connection attribute has a corresponding connection string or DSN keyword and is set, the connection attribute takes precedence.
 
@@ -110,7 +129,7 @@ These options correspond to the same six available in the DSN setup UI above.
 ### Example connection strings
 
 > [!NOTE]
-> The encryption and certificate-validation descriptions in these examples apply to ordinary remote connections without DSN or connection-attribute overrides, Windows **Force Protocol Encryption** registry settings, or internal Windows certificate-validation callbacks. They describe non-`Strict` encryption. Login-only encryption protects the authentication exchange, not subsequent application data.
+> The encryption and certificate-validation descriptions in these examples apply to ordinary remote connections without DSN or connection-attribute overrides, Windows **Force Protocol Encryption** registry settings, or internal Windows certificate-validation callbacks. They describe non-`Strict` encryption. Login-only encryption protects the login exchange, not subsequent application data.
 >
 > With `Encrypt=yes` and `TrustServerCertificate=no` (the default), Drivers 17 and 18 request full-session encryption and validate the server certificate. If the client sets `Encrypt=no` but the server requires full-session encryption, Driver 17 doesn't select normal certificate validation for that server-only request. Driver 18 checks the negotiated full-session encrypted state and validates the certificate unless `TrustServerCertificate=yes`. In the ordinary non-`Strict` path, `TrustServerCertificate=yes` suppresses normal validation; Windows registry-forced encryption can select validation independently of that setting, and an internal Windows callback can replace the normal validation path.
 
@@ -122,11 +141,11 @@ These options correspond to the same six available in the DSN setup UI above.
 
    `server=Server;database=Database;UID=UserName;PWD=<password>;Authentication=SqlPassword;`
 
-1. Integrated Windows Authentication (Kerberos on Linux and macOS) using SSPI (to SQL Server or SQL IaaS) - current syntax. With `Encrypt=no`, full-session encryption is used only if the server requires it. For that server-only request, Driver 17 doesn't select normal certificate validation; Driver 18 validates with the default `TrustServerCertificate=no`.
+1. Integrated Windows Authentication by using SSPI on Windows, or Kerberos by using GSSAPI on Linux and macOS (to SQL Server or SQL IaaS) - current syntax. With `Encrypt=no`, full-session encryption is used only if the server requires it. For that server-only request, Driver 17 doesn't select normal certificate validation; Driver 18 validates with the default `TrustServerCertificate=no`.
 
    `server=Server;database=Database;Trusted_Connection=yes;Encrypt=no;`
 
-1. (_Windows driver only_.) Integrated Windows Authentication using SSPI (if the target database is in SQL Server or SQL Server on Azure VMs) - new syntax. By using `Authentication=ActiveDirectoryIntegrated` and omitting encryption as shown, Drivers 17 and 18 default to requesting full-session encryption. The driver validates the server certificate with the default `TrustServerCertificate=no`.
+1. (_Windows driver only_.) Integrated Windows Authentication by using SSPI (if the target database is in SQL Server or SQL Server on Azure VMs) - new syntax. By using `Authentication=ActiveDirectoryIntegrated` and omitting encryption as shown, Drivers 17 and 18 default to requesting full-session encryption. The driver validates the server certificate with the default `TrustServerCertificate=no`.
 
    `server=Server;database=Database;Authentication=ActiveDirectoryIntegrated;`
 
@@ -137,7 +156,7 @@ These options correspond to the same six available in the DSN setup UI above.
 
    `server=Server;database=Database;UID=UserName;PWD=<password>;Authentication=ActiveDirectoryPassword;Encrypt=yes;`
 
-1. (_Windows, and Linux/macOS 17.6 and later versions, driver only_.) Integrated Windows Authentication using ADAL or Kerberos, which involves redeeming Windows account credentials for a Microsoft Entra access token, assuming the target database is in Azure SQL. The explicit `Encrypt=yes` requests full-session encryption. The driver validates the server certificate with the default `TrustServerCertificate=no`. On Linux/macOS, a suitable Kerberos ticket needs to be available. For more information, see [Considerations for using ADFS Federated Accounts on Linux/macOS](#considerations-for-using-adfs-federated-accounts-on-linuxmacos) and [Using Integrated Authentication](linux-mac/using-integrated-authentication.md).
+1. (_Windows, and Linux/macOS 17.6 and later versions, driver only_.) Integrated Windows Authentication by using ADAL or Kerberos, which involves redeeming Windows account credentials for a Microsoft Entra access token, assuming the target database is in Azure SQL. The explicit `Encrypt=yes` requests full-session encryption. The driver validates the server certificate with the default `TrustServerCertificate=no`. On Linux/macOS, a suitable Kerberos ticket needs to be available. For more information, see [Considerations for using ADFS Federated Accounts on Linux/macOS](#considerations-for-using-adfs-federated-accounts-on-linuxmacos) and [Using Integrated Authentication](linux-mac/using-integrated-authentication.md).
 
    `server=Server;database=Database;Authentication=ActiveDirectoryIntegrated;Encrypt=yes;`
 
@@ -182,7 +201,7 @@ These options correspond to the same six available in the DSN setup UI above.
 
 - ODBC driver versions 17.7 and lower have a known issue with connection timeout when Microsoft Entra authentication and Force Encryption are enabled on a SQL Server instance. The SQL Server errorlog may contain error messages such as: "_Error: 33155, Severity: 20, State: 1. A disconnect event was raised when server is waiting for Federated Authentication token. This could be due to client close or server timeout expired_.". If you are using high availability solutions such Always On availability groups or failover cluster instances, the internal cluster communication for SQL Server may be affected by this behavior which can affect resource availability. In the cluster log, you may see error messages such as: `[hadrag] Connect to SQL Server ...ODBC Error: [HY000] [Microsoft][ODBC Driver 17 for SQL Server]An unknown error has occurred. Detailed error information is not available. (0)`. ODBC driver versions 17.10 and higher fix this issue and with SQL Server 2022 GDR KB5021522 /CU1 KB5022375, the latest driver which contains this fix is installed with SQL Server installation. You can verify which version of ODBC driver you have installed by referring to the ODBC Data Source Administrator.
 
-- Starting with ODBC driver version 18.3, Managed Identity (ActiveDirectoryMSI) authentication is supported on Azure Arc and Azure Cloud Shell.
+- Starting with ODBC Driver 17.10.5 and ODBC Driver 18.3.1, managed identity (`ActiveDirectoryMsi`) authentication is supported on Azure Arc and Azure Cloud Shell.
 
 ## Authenticating with an access token
 
@@ -259,9 +278,11 @@ SQLCHAR connString[] = "Driver={ODBC Driver 18 for SQL Server};Server={server};A
 SQLCHAR connString[] = "Driver={ODBC Driver 18 for SQL Server};Server={server};UID=myObjectId;Authentication=ActiveDirectoryMsi;Encrypt=yes;"
 ```
 
-## Considerations for using ADFS Federated Accounts on Linux/macOS
+<a name='considerations-for-using-adfs-federated-accounts-on-linuxmacos'></a>
 
-Starting with version 17.6, the drivers for Linux and macOS support authentication using [Microsoft Entra ADFS-federated accounts](/azure/active-directory/hybrid/connect/whatis-fed) using either username/password (`ActiveDirectoryPassword`) or Kerberos (`ActiveDirectoryIntegrated`). There are some limitations dependent on the platform when using Integrated mode.
+## Considerations for AD FS-federated accounts on Linux and macOS
+
+Starting with version 17.6, the drivers for Linux and macOS support authentication with [Active Directory Federation Services (AD FS)-federated accounts](/azure/active-directory/hybrid/connect/whatis-fed) by using either username and password (`ActiveDirectoryPassword`) or Kerberos (`ActiveDirectoryIntegrated`). The integrated method has platform-specific limitations.
 
 When authenticating with a user whose UPN suffix is different from the Kerberos realm, that is, an alternate UPN suffix is in use, it's necessary to use the Enterprise Principal option (use the `-E` option with `kinit`, and supply the principal name in the form `user@federated-domain`) when obtaining Kerberos tickets. This way, the driver can correctly determine both the federated domain and the Kerberos realm.
 

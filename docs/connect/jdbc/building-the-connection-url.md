@@ -4,7 +4,7 @@ description: Learn about formatting the connection string used by the Microsoft 
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto, davidengel, machavan, sunilbs
-ms.date: 02/26/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -97,21 +97,21 @@ In version 8.4 and above, escaped values can contain special characters, includi
 
 ## <a name="Connectingintegrated"></a> Connecting with integrated authentication On Windows
 
-The JDBC driver supports the use of Type 2 integrated authentication on Windows operating systems by using the `integratedSecurity` connection string property. To use integrated authentication, copy the `mssql-jdbc_auth-<version>-<arch>.dll` file to any directory that is included in the Windows system `PATH` environment variable.
+The JDBC driver supports the use of Type 2 integrated authentication on Windows operating systems by using the `integratedSecurity` connection string property. To use integrated authentication, copy the `mssql-jdbc_auth-<version>.<arch>.dll` file to any directory that is included in the Windows system `PATH` environment variable.
 
 > [!NOTE]
 > The DLL doesn't need to be in the same directory as the JDBC driver JAR file. It only needs to be in a directory listed in the system `PATH`, for example `C:\Windows\System32` or a custom directory that you add to `PATH`.
 
-The `mssql-jdbc_auth-<version>-<arch>.dll` files are installed in the following location:
+The `mssql-jdbc_auth-<version>.<arch>.dll` files are installed in the following location:
 
 `<installation directory>\sqljdbc_<version>\<language>\auth\`
 
 For any operating system supported by the [!INCLUDE [jdbcNoVersion](../../includes/jdbcnoversion_md.md)], see [Using Kerberos integrated authentication to connect to SQL Server](using-kerberos-integrated-authentication-to-connect-to-sql-server.md) for a description of a feature added in [!INCLUDE [jdbc-40](../../includes/jdbc-40-md.md)] that allows an application to connect to a database using integrated authentication with Type 4 Kerberos.
 
 > [!NOTE]  
-> If you're running a 32-bit Java Virtual Machine (JVM), use the `mssql-jdbc_auth-<version>-<arch>.dll` file in the x86 folder, even if the operating system is the x64 version. If you're running a 64-bit JVM on a x64 processor, use the `mssql-jdbc_auth-<version>-<arch>.dll` file in the x64 folder.
+> If you're running a 32-bit Java Virtual Machine (JVM), use the `mssql-jdbc_auth-<version>.<arch>.dll` file in the x86 folder, even if the operating system is the x64 version. If you're running a 64-bit JVM on an x64 processor, use the `mssql-jdbc_auth-<version>.<arch>.dll` file in the x64 folder.
 
-Alternatively, you can set the java.library.path system property to specify the directory of the `mssql-jdbc_auth-<version>-<arch>.dll`. For example, if you installed the JDBC driver in the default directory, you can specify the location of the DLL by using the following virtual machine (VM) argument when the Java application starts:
+Alternatively, you can set the java.library.path system property to specify the directory of the `mssql-jdbc_auth-<version>.<arch>.dll`. For example, if you installed the JDBC driver in the default directory, you can specify the location of the DLL by using the following virtual machine (VM) argument when the Java application starts:
 
 `-Djava.library.path=C:\Microsoft JDBC Driver 6.4 for SQL Server\sqljdbc_<version>\enu\auth\x86`
 

@@ -6,6 +6,8 @@
   href: ../connect/sql-connection-libraries.md
 - name: Driver feature support matrix
   href: ../connect/driver-feature-matrix.md
+- name: Framework feature support matrix
+  href: ../connect/framework-feature-matrix.md
 - name: SQL Server driver history
   href: ../connect/connect-history.md
 - name: SQL data developer

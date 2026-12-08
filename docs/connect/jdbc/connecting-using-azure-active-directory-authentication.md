@@ -4,7 +4,7 @@ description: Learn how to develop Java applications that use the Microsoft Entra
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, machavan, sunilbs
-ms.date: 01/16/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: integration
@@ -28,7 +28,7 @@ Connection properties to support Microsoft Entra authentication in the Microsoft
     - Since driver version 12.2, `authentication=ActiveDirectoryDefault` can be used to connect to Azure SQL/Synapse Analytics via the **DefaultAzureCredential** from the Azure Identity client library. For more information, see [Connect using ActiveDirectoryDefault authentication mode](#connect-using-activedirectorydefault-authentication-mode).
 
   - **ActiveDirectoryIntegrated**
-    - Since driver version 6.0, `authentication=ActiveDirectoryIntegrated` can be used to connect to Azure SQL/Synapse Analytics via integrated authentication. To use this authentication mode, you must [federate](/azure/active-directory/hybrid/connect/whatis-fed) the on-premises Active Directory Federation Services (ADFS) with Microsoft Entra ID in the cloud. Once you set it up, you can connect by either adding the native library `mssql-jdbc_auth-<version>-<arch>.dll` to the application class path on Windows, or by setting up a Kerberos ticket for cross-platform authentication support. You're able to access Azure SQL/Azure Synapse Analytics without being prompted for credentials when you're logged in to a domain-joined machine. For more information, see [Connect using ActiveDirectoryIntegrated authentication mode](#connect-using-activedirectoryintegrated-authentication-mode).
+    - Since driver version 6.0, `authentication=ActiveDirectoryIntegrated` can be used to connect to Azure SQL/Synapse Analytics via integrated authentication. To use this authentication mode, you must [federate](/azure/active-directory/hybrid/connect/whatis-fed) the on-premises Active Directory Federation Services (ADFS) with Microsoft Entra ID in the cloud. Once you set it up, you can connect by either adding the native library `mssql-jdbc_auth-<version>.<arch>.dll` to the application class path on Windows, or by setting up a Kerberos ticket for cross-platform authentication support. You're able to access Azure SQL/Azure Synapse Analytics without being prompted for credentials when you're logged in to a domain-joined machine. For more information, see [Connect using ActiveDirectoryIntegrated authentication mode](#connect-using-activedirectoryintegrated-authentication-mode).
 
   - **ActiveDirectoryInteractive**
     - Since driver version 9.2, `authentication=ActiveDirectoryInteractive` can be used to connect to an Azure SQL/Synapse Analytics via interactive authentication flow (multifactor authentication). For more information, see [Connect using ActiveDirectoryInteractive authentication mode](#connect-using-activedirectoryinteractive-authentication-mode).
@@ -245,7 +245,7 @@ The following example demonstrates how to use `authentication=ActiveDirectoryDef
 
 There are two ways to use `ActiveDirectoryIntegrated` authentication in the Microsoft JDBC Driver for SQL Server:
 
-- On Windows, `mssql-jdbc_auth-<version>-<arch>.dll` from the [downloaded package](download-microsoft-jdbc-driver-for-sql-server.md) can be copied to a location in the system path.
+- On Windows, `mssql-jdbc_auth-<version>.<arch>.dll` from the [downloaded package](download-microsoft-jdbc-driver-for-sql-server.md) can be copied to a location in the system path.
 - If you can't use the DLL, starting with version 6.4, you can configure a Kerberos ticket. This method is supported across platforms (Windows, Linux, and macOS). For more information, see [Set Kerberos ticket on Windows, Linux And macOS](#set-kerberos-ticket-on-windows-linux-and-macos).
 
 Ensure you have the required dependent libraries from the [Client setup requirements](#client-setup-requirements).
@@ -301,7 +301,7 @@ You must set up a Kerberos ticket to link your current user to a Windows domain 
 #### Windows
 
 > [!NOTE]
-> On Windows, `mssql-jdbc_auth-<version>-<arch>.dll` from the [downloaded package](download-microsoft-jdbc-driver-for-sql-server.md) can be used instead of these Kerberos configuration steps. These steps are only required if you can't use the DLL.
+> On Windows, `mssql-jdbc_auth-<version>.<arch>.dll` from the [downloaded package](download-microsoft-jdbc-driver-for-sql-server.md) can be used instead of these Kerberos configuration steps. These steps are only required if you can't use the DLL.
 
 JDK comes with `kinit`, which you can use to get a TGT from Key Distribution Center (KDC) on a domain joined machine that is federated with Microsoft Entra ID.
 

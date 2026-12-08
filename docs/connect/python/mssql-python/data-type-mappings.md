@@ -81,7 +81,7 @@ When the driver retrieves data from SQL Server, the driver converts values to Py
 | **uniqueidentifier** | `uuid.UUID` | Python UUID objects. |
 | **xml** | `str` | XML as text. |
 | **json** | `str` | JSON document as text. |
-| **vector** | `str` | Vector as a JSON array string. |
+| **vector** | `Vector` or `str` | Starting with version 1.19.0, connect with `VectorTypeSupport=v1` to return float32 vectors as `mssql_python.Vector`. With the default, `VectorTypeSupport=off`, and for float16 vectors, the driver returns a JSON array string. For more information, see [Vectors](#vectors). |
 | **geography**, **geometry** | `bytes` | Spatial types as binary. |
 | **hierarchyid** | `bytes` | Hierarchy data as binary. |
 | **sql_variant** | Varies | Resolved to the underlying base type. `sql_variant` columns use a streaming fetch path, which might have a slight performance impact compared to fixed-type columns. |
@@ -307,6 +307,25 @@ row = cursor.fetchone()
 version = row[0]  # bytes, not datetime
 ```
 
+### Vectors
+
+Starting with version 1.19.0, the driver sends and returns **vector** values as `mssql_python.Vector` objects. To turn this on, connect with `VectorTypeSupport=v1`. With the default, `VectorTypeSupport=off`, the driver returns vectors as JSON array strings.
+
+```python
+from mssql_python import connect, Vector
+
+conn = connect(connection_string, VectorTypeSupport="v1")
+cursor = conn.cursor()
+cursor.execute("CREATE TABLE #Embeddings (ID int PRIMARY KEY, Embedding vector(3))")
+cursor.execute("INSERT INTO #Embeddings VALUES (?, ?)", (1, Vector([1.25, -2.5, 0])))
+
+cursor.execute("SELECT Embedding FROM #Embeddings WHERE ID = 1")
+embedding = cursor.fetchone()[0]  # Vector
+print(list(embedding), embedding.base_type)  # [1.25, -2.5, 0.0] float32
+```
+
+Float16 vectors require ODBC Driver 18.7.1.1 or later. Version 1.19.0 bundles ODBC Driver 18.6.2.2, so the driver returns float16 vectors as JSON array strings. The preview `mssql-odbc` provider doesn't support `Vector`. For more information, see [Vector data type](../../../t-sql/data-types/vector-data-type.md).
+
 ## Stream large value types
 
 When inserting or retrieving `varchar(max)`, `nvarchar(max)`, or `varbinary(max)` data, the driver uses Data-at-Execution (DAE) streaming to transmit data in chunks rather than loading the entire value into memory at once.
@@ -330,7 +349,7 @@ The following SQL Server types don't have native Python type mappings.
 | **table** | Can't be returned as a value. Starting with version 1.19.0, you can pass a table-valued parameter with `TableValuedParameter`. For more information, see [Table-valued parameters](stored-procedures.md#table-valued-parameters). |
 
 > [!TIP]
-> The driver returns `json` and `vector` values as `str`. On servers without the native `json` type, store JSON data in `nvarchar(max)` columns and query it with SQL Server JSON functions (`JSON_VALUE`, `JSON_QUERY`, `OPENJSON`). For patterns and examples, see [JSON data](json-data.md).
+> The driver returns `json` values as `str`. On servers without the native `json` type, store JSON data in `nvarchar(max)` columns and query it with SQL Server JSON functions (`JSON_VALUE`, `JSON_QUERY`, `OPENJSON`). For patterns and examples, see [JSON data](json-data.md).
 
 The following types return data as `bytes` but don't have native Python type mappings:
 

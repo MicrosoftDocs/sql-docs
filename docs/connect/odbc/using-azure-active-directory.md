@@ -4,7 +4,7 @@ description: The Microsoft ODBC Driver for SQL Server allows ODBC applications t
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sunilbs, mcimfl
-ms.date: 12/07/2026
+ms.date: 12/08/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -201,7 +201,7 @@ These options correspond to the same six available in the DSN setup UI above.
 
 - ODBC driver versions 17.7 and lower have a known issue with connection timeout when Microsoft Entra authentication and Force Encryption are enabled on a SQL Server instance. The SQL Server errorlog may contain error messages such as: "_Error: 33155, Severity: 20, State: 1. A disconnect event was raised when server is waiting for Federated Authentication token. This could be due to client close or server timeout expired_.". If you are using high availability solutions such Always On availability groups or failover cluster instances, the internal cluster communication for SQL Server may be affected by this behavior which can affect resource availability. In the cluster log, you may see error messages such as: `[hadrag] Connect to SQL Server ...ODBC Error: [HY000] [Microsoft][ODBC Driver 17 for SQL Server]An unknown error has occurred. Detailed error information is not available. (0)`. ODBC driver versions 17.10 and higher fix this issue and with SQL Server 2022 GDR KB5021522 /CU1 KB5022375, the latest driver which contains this fix is installed with SQL Server installation. You can verify which version of ODBC driver you have installed by referring to the ODBC Data Source Administrator.
 
-- Starting with ODBC Driver 17.10.5 and ODBC Driver 18.3.1, managed identity (`ActiveDirectoryMsi`) authentication is supported on Azure Arc and Azure Cloud Shell.
+- Starting with ODBC Driver 17.10.5 and ODBC Driver 18.3.1, you can use managed identity (`ActiveDirectoryMsi`) authentication on Azure Arc and Azure Cloud Shell.
 
 ## Authenticating with an access token
 

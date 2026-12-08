@@ -70,7 +70,7 @@ SELECT TIMEFROMPARTS ( 23, 59, 59, 0, 0 ) AS Result;
 ```  
 Result  
 --------------------  
-23:59:59.0000000  
+23:59:59  
   
 (1 row(s) affected)  
 ```  

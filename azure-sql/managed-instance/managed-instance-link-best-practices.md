@@ -73,7 +73,7 @@ If transaction log usage grows rapidly or available storage becomes low, start t
 
 As a last resort, if you can't restore replication before the transaction log fills up, remove the link to release the log records retained for replication. Then take a transaction log backup to truncate the log so eligible inactive log space can be reused. If truncation is still blocked, see [Troubleshoot a full transaction log](/sql/relational-databases/logs/troubleshoot-a-full-transaction-log-sql-server-error-9002).
 
-Removing the link stops replication and requires you to recreate the link to resume it. The secondary won't contain changes that hadn't replicated before the link was removed.
+Removing the link stops replication and requires you to recreate the link to resume it. The secondary doesn't contain changes that hadn't replicated before the link was removed.
 
 ### SQL Managed Instance is primary
 

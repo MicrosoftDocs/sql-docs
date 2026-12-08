@@ -59,7 +59,7 @@ In this example, the database has used 76% of the available log, with an absolut
 
 ## Prevent transaction log buildup when the secondary is unavailable
 
-If the secondary replica is stopped, disconnected, or otherwise unavailable, the primary retains transaction log records needed for replication. As write transactions continue on the primary, the transaction log will grow until replication resumes. If the log reaches its storage limit, write transactions can fail. Transaction log backups alone don't release log records retained for replication.
+If the secondary replica stops, disconnects, or becomes unavailable, the primary retains transaction log records needed for replication. As write transactions continue on the primary, the transaction log grows until replication resumes. If the log reaches its storage limit, write transactions can fail. Transaction log backups alone don't release log records retained for replication.
 
 Monitor transaction log usage, log growth rate, available storage, and replication health on the primary. Configure alerts that give you enough time to restore replication before the log or its underlying storage fills up. Choose alert thresholds based on your workload's log generation rate and the time needed to bring the secondary back online.
 

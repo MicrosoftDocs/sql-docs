@@ -2,7 +2,7 @@
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 11/12/2026
+ms.date: 12/10/2026
 ms.topic: include
 ---
 | Error | Severity | Event logged | Description |
@@ -161,6 +161,7 @@ ms.topic: include
 | <a id="23699"></a> 23699 | 16 | No | Invalid table state encountered while processing Change Event Streaming table. |
 | <a id="23701"></a> 23701 | 16 | No | Database '%ls' went to suspect state. Backup cannot be performed on a database that is in suspect state. |
 | <a id="23702"></a> 23702 | 16 | No | Backup on participant is not allowed in SDA failover. |
+| <a id="23703"></a> 23703 | 16 | No | RESTORE without FROM is not supported in Azure SQL Managed Instance. Specify a backup source by using the FROM clause. |
 | <a id="23801"></a> 23801 | 16 | No | Change Event Streaming encountered an invalid UTF-8 encoding sequence. |
 | <a id="23802"></a> 23802 | 16 | No | Change Event Streaming credential not found. |
 | <a id="23803"></a> 23803 | 16 | No | Cannot drop the database scoped credential '%.\*ls' because it is being used by a Change Event Streaming group. |
@@ -177,6 +178,8 @@ ms.topic: include
 | <a id="23814"></a> 23814 | 17 | No | Change Event Streaming could not prepare the Microsoft Entra credential for destination authentication. |
 | <a id="23815"></a> 23815 | 10 | No | Warning: The @destination_type value '%ls' is deprecated and will be removed in a future update. Use 'AzureEventHubs' instead. The 'AzureEventHubs' destination type uses the Apache Kafka protocol. For migration guidance, see [https://go.microsoft.com/fwlink/?LinkId=2375810](https://go.microsoft.com/fwlink/?LinkId=2375810) |
 | <a id="23816"></a> 23816 | 16 | No | Change Event Streaming could not serialize an event because an internal formatting or encoding conversion failed. |
+| <a id="23817"></a> 23817 | 16 | No | Insufficient permissions: The user must have VIEW DEFINITION permission on the database to view Change Event Streaming metadata. |
+| <a id="23818"></a> 23818 | 16 | No | The value provided for the argument '%ls' is too long. The maximum length is %u characters. |
 | <a id="23996"></a> 23996 | 16 | No | The request could not be performed because of an device I/O error. |
 | <a id="23997"></a> 23997 | 16 | No | System error occurred {ErrorCode: %d}. |
 | <a id="23998"></a> 23998 | 16 | No | Not enough memory available in the system to process the request. |
@@ -308,7 +311,7 @@ ms.topic: include
 | <a id="24720"></a> 24720 | 16 | No | Internal error. Unable to interact with an internal metadata table. Please try the operation again and contact Customer Support Services if this persists. |
 | <a id="24721"></a> 24721 | 16 | No | The operation could not be completed due to I/O error. This error can occur when the file size defined in the metadata (or delta log) is larger than the actual size of the file. Underlying data description: %ls. |
 | <a id="24722"></a> 24722 | 17 | No | The remote storage service is not active or available at this time (HTTP 500). This could be a temporary issue. Please try the operation one more time. Underlying data description: %ls. |
-| <a id="24723"></a> 24723 | 17 | No | The operation has timed out (HTTP 503) due to a lack of response from the remote storage service. This could be a temporary issue. Please try the operation one more time. Underlying data description: %ls. |
+| <a id="24723"></a> 24723 | 17 | No | The operation has timed out due to a lack of response from the remote storage service. This could be a temporary issue. Please try the operation one more time. Underlying data description: %ls. |
 | <a id="24724"></a> 24724 | 16 | No | Cannot bulk load because of an error writing file. Underlying data description: %ls. |
 | <a id="24725"></a> 24725 | 16 | No | Data Compaction is only supported for warehouse databases. |
 | <a id="24726"></a> 24726 | 10 | No | Service is currently experiencing high demand and is unable to process your request at this time. Please try again later, as retrying may help. |
@@ -489,6 +492,24 @@ ms.topic: include
 | <a id="24903"></a> 24903 | 16 | No | Fabric Catalog operations are only valid against unified user tables. |
 | <a id="24904"></a> 24904 | 18 | No | An internal error occurred while processing row-level security information. |
 | <a id="24905"></a> 24905 | 16 | No | %ls is not supported inside a user transaction for unified tables. |
+| <a id="24906"></a> 24906 | 16 | No | A Microsoft Entra identity is required to begin or join this transaction. |
+| <a id="24907"></a> 24907 | 16 | No | The transaction can't begin because the limit of %d open transactions has been reached. Commit or roll back open transactions and try again. |
+| <a id="24908"></a> 24908 | 18 | No | The transaction can't begin because the server couldn't start a task to hold it. Try again. |
+| <a id="24909"></a> 24909 | 16 | No | The transaction didn't begin within %d seconds. Try again. |
+| <a id="24910"></a> 24910 | 16 | No | The transaction couldn't begin because of error %d. Resolve the error and try again. |
+| <a id="24911"></a> 24911 | 16 | No | The connection can't join the transaction while it has its own open transaction or another open result set. Commit or roll back the open transaction, or close the result set, and try again. |
+| <a id="24912"></a> 24912 | 16 | No | The transaction doesn't exist or has ended. Begin a new transaction. |
+| <a id="24913"></a> 24913 | 16 | No | The transaction is in use by another request. Wait for that request to finish and try again. |
+| <a id="24914"></a> 24914 | 16 | No | The fencing token %I64d doesn't match this transaction. The current fencing token is %I64d. Check what changed in the transaction, then retry with the current fencing token or roll back the transaction. |
+| <a id="24915"></a> 24915 | 16 | No | The Fabric Catalog %.\*ls parameter must be a JSON array of objects. |
+| <a id="24916"></a> 24916 | 16 | No | Entry %d of the Fabric Catalog %.\*ls parameter, at character offset %d, has an invalid value of JSON type %.\*ls for the '%.\*ls' property. |
+| <a id="24917"></a> 24917 | 16 | No | Entry %d of the Fabric Catalog %.\*ls parameter, at character offset %d, is missing the required '%.\*ls' property. |
+| <a id="24918"></a> 24918 | 16 | No | Entry %d of the Fabric Catalog %.\*ls parameter, at character offset %d, has more than one '%.\*ls' property. Property names are not case-sensitive. |
+| <a id="24919"></a> 24919 | 16 | No | The tableId supplied for table '%.\*ls.%.\*ls' does not match the table's physical table id. |
+| <a id="24920"></a> 24920 | 16 | No | More than one entry of the Fabric Catalog commit names table '%.\*ls.%.\*ls'. |
+| <a id="24921"></a> 24921 | 16 | No | The expectedVisibleVersion %I64d of table '%.\*ls.%.\*ls' doesn't match version %I64d, the latest version the transaction sees. |
+| <a id="24922"></a> 24922 | 16 | No | The log file name '%.\*ls' for table '%.\*ls.%.\*ls' is not valid. It must be an upper-case GUID in hyphenated form, with no braces or extension. |
+| <a id="24923"></a> 24923 | 18 | No | Fabric Catalog requires the '%.\*ls' feature, which isn't enabled. |
 | <a id="25002"></a> 25002 | 16 | No | The specified Publisher is not enabled as a remote Publisher at this Distributor. Ensure the value specified for the parameter @publisher is correct, and that the Publisher is enabled as a remote Publisher at the Distributor. |
 | <a id="25003"></a> 25003 | 16 | No | Upgrade of the distribution database MSmerge_subscriptions table failed. Rerun the upgrade procedure in order to upgrade the distribution database. |
 | <a id="25005"></a> 25005 | 16 | No | It is invalid to drop the default constraint on the rowguid column that is used by merge replication. |

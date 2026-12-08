@@ -4,7 +4,7 @@ description: Learn how Microsoft's data access technologies for SQL Server evolv
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, vanto
-ms.date: 12/05/2026
+ms.date: 12/08/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -82,32 +82,36 @@ go-mssqldb started as the open-source `denisenkom/go-mssqldb` project. Microsoft
 
 ## Microsoft or Windows Data Access Components
 
-Microsoft/Windows Data Access Components (MDAC/WDAC) are shipped with and supported by Windows for application backward compatibility and aren't part of the current SQL Server technology stack. MDAC/WDAC components don't get new features. Use the current drivers in this article for new application development.
+Windows ships and supports Microsoft Data Access Components (MDAC) and Windows Data Access Components (WDAC) for application backward compatibility. They aren't part of the current SQL Server technology stack. MDAC and WDAC components don't get new features. Use the current drivers in this article for new application development.
 
-For the purposes of this article, you can divide the MDAC/WDAC stack into the following components, based on technology and products:
+For the purposes of this article, you can divide the MDAC and WDAC stack into the following components, based on technology and products:
 
 - **ADO** (including ADOMD and ADOX)
 - **OLE DB** (including OLE DB Core Services, SQL Server OLE DB Provider, Oracle OLE DB Provider, OLE DB Provider for ODBC Drivers, Data Shape Provider, and Remote Data Provider)
 - **ODBC** (including ODBC Driver Manager, SQL ODBC Driver, and Oracle ODBC Driver)
 
-### MDAC/WDAC components
+<a id="mdacwdac-components"></a>
 
-MDAC/WDAC includes these components:
+### MDAC and WDAC components
+
+MDAC and WDAC include these components:
 
 - **ODBC:** The Microsoft Open Database Connectivity (ODBC) interface is a C programming-language interface that allows applications to access data from different kinds of Database Management Systems (DBMS). Applications that use this API are limited to accessing relational data sources only.
 - **OLE DB:** OLE DB is a set of COM interfaces for accessing data in different kinds of data stores. OLE DB providers exist for accessing data in databases, file systems, message stores, directory services, workflow, and document stores.
 - **ADO:** ActiveX Data Objects (ADO) provides a high-level programming model. Although a little less performant than coding to OLE DB or ODBC directly, ADO is straightforward to learn and use. It can be used from script languages, such as Microsoft Visual Basic Scripting Edition (VBScript) or Microsoft JScript.
 - **ADOMD:** ADO Multi-Dimensional (ADOMD) is to be used with multidimensional data providers such as Microsoft OLAP Provider, also known as Microsoft Analysis Services Provider. No major feature enhancements have been made to it since MDAC 2.0.
 - **ADOX:** ADO Extensions for DDL and Security (ADOX) enable the creation and modification of definitions of a database, table, index, or stored procedure. You can use ADOX with any provider. The Microsoft Jet OLE DB Provider provides full support for ADOX, while the Microsoft SQL Server OLE DB Provider provides limited support.
-- **Microsoft SQL Server Network Libraries:** The SQL Server Network Libraries allow SQLOLEDB and SQLODBC to communicate with the SQL Server database. The following SQL Server Network Libraries have been deprecated in MDAC/WDAC releases: Banyan Vines, AppleTalk, ServerNet, IPX/SPX, Giganet, and RPC. TCP/IP and Named Pipes remain supported and are available on 64-bit Windows.
+- **Microsoft SQL Server Network Libraries:** The SQL Server Network Libraries allow SQLOLEDB and SQLODBC to communicate with the SQL Server database. The following SQL Server Network Libraries are deprecated in MDAC and WDAC releases: Banyan Vines, AppleTalk, ServerNet, IPX/SPX, Giganet, and RPC. TCP/IP and Named Pipes remain supported and are available on 64-bit Windows.
 - **MSDASQL:** The Microsoft OLE DB Provider for ODBC (MSDASQL) allows applications that are built on OLE DB and ADO (which uses OLEDB internally) to access data sources through an ODBC driver. MSDASQL is an OLEDB provider that connects to ODBC, instead of a database. It's meant as a bridge from OLE DB to an ODBC driver when no direct OLE DB provider exists for a data source. MSDASQL ships with the Windows operating system, and Windows Server 2008 and Vista SP1 were the first Windows releases to include a 64-bit version of the technology.
 
-### Deprecated MDAC/WDAC components
+<a id="deprecated-mdacwdac-components"></a>
 
-These components are still supported in the current release of MDAC/WDAC, but they might be removed in future releases. Use current alternatives for new applications. When you upgrade or modify existing applications, remove any dependency on these components.
+### Deprecated MDAC and WDAC components
 
-- **SQLOLEDB:** The Microsoft OLE DB Provider for SQL Server (SQLOLEDB), which supports access to Microsoft SQL Server, has been deprecated. Its connectivity to future versions of SQL Server might not be supported. New applications should use the Microsoft OLE DB Driver for SQL Server (MSOLEDBSQL), which supports new SQL Server features. Existing applications should migrate to the Microsoft OLE DB Driver for SQL Server as well for better performance, reliability, and supportability. For more information, see [Updating an Application to OLE DB Driver for SQL Server from MDAC](oledb/applications/updating-an-application-to-oledb-driver-for-sql-server-from-mdac.md).
-- **SQLODBC:** The Microsoft SQL Server ODBC Driver (SQLODBC), which supports access to Microsoft SQL Server, has been deprecated. Its connectivity to future versions of SQL Server might not be supported. New applications should use the Microsoft ODBC Driver for SQL Server on Windows, which supports new SQL Server features. Existing applications should migrate to the Microsoft ODBC Driver for SQL Server as well for better performance, reliability, and supportability. For relevant information, see [Updating an Application to SQL Server Native Client from MDAC](../relational-databases/native-client/applications/updating-an-application-to-sql-server-native-client-from-mdac.md).
+These components are still supported in the current release of MDAC and WDAC, but they might be removed in future releases. Use current alternatives for new applications. When you upgrade or modify existing applications, remove any dependency on these components.
+
+- **SQLOLEDB:** The Microsoft OLE DB Provider for SQL Server (SQLOLEDB), which supports access to Microsoft SQL Server, is deprecated. Its connectivity to future versions of SQL Server might not be supported. New applications should use the Microsoft OLE DB Driver for SQL Server (MSOLEDBSQL), which supports new SQL Server features. Existing applications should migrate to the Microsoft OLE DB Driver for SQL Server as well for better performance, reliability, and supportability. For more information, see [Updating an Application to OLE DB Driver for SQL Server from MDAC](oledb/applications/updating-an-application-to-oledb-driver-for-sql-server-from-mdac.md).
+- **SQLODBC:** The Microsoft SQL Server ODBC Driver (SQLODBC), which supports access to Microsoft SQL Server, is deprecated. Its connectivity to future versions of SQL Server might not be supported. New applications should use the Microsoft ODBC Driver for SQL Server on Windows, which supports new SQL Server features. Existing applications should migrate to the Microsoft ODBC Driver for SQL Server as well for better performance, reliability, and supportability. For relevant information, see [Updating an Application to SQL Server Native Client from MDAC](../relational-databases/native-client/applications/updating-an-application-to-sql-server-native-client-from-mdac.md).
 - **Microsoft Jet Database Engine 4.0:** Starting with version 2.6, MDAC no longer contains Jet components. In other words, MDAC 2.6, 2.7, and 2.8 don't contain Microsoft Jet, the Microsoft Jet OLE DB Provider, the ODBC Desktop Database Drivers, or Jet Data Access Objects (DAO).
 
   There's no 64-bit version of the Jet Database Engine, the Jet OLEDB Driver, the Jet ODBC Drivers, or Jet DAO available. For more information, see [Microsoft OLE DB Provider for Jet and Jet ODBC driver are available in 32-bit versions only](/troubleshoot/microsoft-365-apps/access/jet-odbc-driver-available-32-bit-version). On 64-bit versions of Windows, 32-bit Jet runs under the Windows WOW64 subsystem. For more information on WOW64, see [WOW64 implementation details](/windows/desktop/WinProg64/wow64-implementation-details). Native 64-bit applications can't communicate with the 32-bit Jet drivers running in WOW64.
@@ -130,9 +134,11 @@ These components are still supported in the current release of MDAC/WDAC, but th
 - **OLE DB Out-of-Process Interface Remoting:** OLEDB Interface remoting (msdaps.dll) was an attempt to allow OLE DB providers to run out of process. OLEDB Out-of-Process Interface remoting is deprecated.
 - **AppleTalk and Banyan Vines SQL Network Libraries:** The Banyan Vines, AppleTalk, ServerNet, IPX/SPX, Giganet, and RPC SQL network libraries are deprecated. If you're using any of these technologies, you should modify your applications to use one of the other network libraries, such as TCP/IP and Named Pipe.
 
-### MDAC/WDAC releases
+<a id="mdacwdac-releases"></a>
 
-The following list describes the supportability of past MDAC/WDAC releases, starting with the earliest.
+### MDAC and WDAC releases
+
+The following list describes the supportability of past MDAC and WDAC releases, starting with the earliest.
 
 - **MDAC 1.5, MDAC 2.0, and MDAC 2.1:** These versions of MDAC were independent releases that were released through the Microsoft Windows NT Option Pack, the Microsoft Windows Platform SDK, or the MDAC Web site. These versions of MDAC are no longer supported.
 - **MDAC 2.5:** This version of MDAC was included with the Windows 2000 operating system. Service packs of MDAC 2.5 were included with corresponding Windows 2000 service packs.
@@ -149,7 +155,7 @@ The following list describes the supportability of past MDAC/WDAC releases, star
 
 ## SQL Server versions and ODBC and OLE DB drivers
 
-The following table shows SQL Server versions over time and the corresponding ODBC and OLE DB drivers that shipped with that SQL Server version.
+The following table shows SQL Server versions over time and the corresponding ODBC and OLE DB drivers that shipped with each SQL Server version.
 
 | SQL Server version | ODBC driver | OLE DB provider | Notes |
 | --- | --- | --- | --- |

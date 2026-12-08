@@ -2,7 +2,7 @@
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 10/27/2026
+ms.date: 12/10/2026
 ms.topic: include
 ---
 | Error | Severity | Event logged | Description |
@@ -347,6 +347,7 @@ ms.topic: include
 | <a id="3471"></a> 3471 | 21 | No | The database "%.\*ls" could not proceed to recovery due to failure (code 0x%08x) of entering the cluster mode: %ls. |
 | <a id="3472"></a> 3472 | 21 | No | The database '%.\*ls' could not complete startup due to GXM catchup failure (0x%08x). |
 | <a id="3473"></a> 3473 | 21 | No | The database "%.\*ls" could not complete recovery due to GXM recovered notification failure (code 0x%08x): %ls. |
+| <a id="3474"></a> 3474 | 21 | Yes | Could not recover database '%.\*ls' (database ID %d) because the outcome of one or more prepared cross-database transactions could not be determined. The coordinating database was unavailable during recovery. Bring the coordinating database online and retry recovery, restore from a full backup, or repair the database. |
 | <a id="3505"></a> 3505 | 14 | No | Only the owner of database "%.\*ls" or someone with relevant permissions can run the CHECKPOINT statement. |
 | <a id="3604"></a> 3604 | 10 | No | Duplicate key was ignored. |
 | <a id="3605"></a> 3605 | 16 | No | Schema verification failed for database '%.\*ls'. |

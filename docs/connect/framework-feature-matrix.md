@@ -4,7 +4,7 @@ description: Learn which Microsoft SQL driver capabilities Entity Framework Core
 author: mhyon
 ms.author: mahyon
 ms.reviewer: dlevy, davidengel
-ms.date: 12/07/2026
+ms.date: 12/08/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -359,8 +359,8 @@ Versions checked: mssql-django 2.0.0 and SQLAlchemy 2.1.10, each with mssql-pyth
 | Bulk copy | [No](#python-bulk-copy) | [Driver doesn't support](#python-bulk-copy) | [No](#python-bulk-copy) | [Driver doesn't support](#python-bulk-copy) |
 | Table-valued parameters (TVP) | [Partial](#python-tvp) | [Partial](#python-tvp) | [Partial](#python-tvp) | [Partial](#python-tvp) |
 | JSON data type | [Driver doesn't support](#python-json) | [Driver doesn't support](#python-json) | [Driver doesn't support](#python-json) | [Driver doesn't support](#python-json) |
-| Vector (float32) data type | [No](#python-vector) | [No](#python-vector) | [No](#python-vector) | [No](#python-vector) |
-| Vector (float16) data type | [Driver doesn't support](#python-vector) | [No](#python-vector) | [Driver doesn't support](#python-vector) | [No](#python-vector) |
+| Vector (float32) data type | [Partial](#python-vector) | [Partial](#python-vector) | [Partial](#python-vector) | [Partial](#python-vector) |
+| Vector (float16) data type | [Driver doesn't support](#python-vector) | [Partial](#python-vector) | [Driver doesn't support](#python-vector) | [Partial](#python-vector) |
 | Always Encrypted | Driver doesn't support | [Yes](#python-always-encrypted) | Driver doesn't support | [Partial](#python-always-encrypted) |
 | Multiple Active Result Sets (MARS) | Driver doesn't support | Yes | Driver doesn't support | [Partial](#python-mars) |
 | Spatial data types | [Partial](#python-spatial) | [Partial](#python-spatial) | [Partial](#python-spatial) | [Partial](#python-spatial) |

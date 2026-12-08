@@ -2,7 +2,7 @@
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 10/27/2026
+ms.date: 12/10/2026
 ms.topic: include
 ---
 | Error | Severity | Event logged | Description |
@@ -531,6 +531,15 @@ ms.topic: include
 | <a id="9845"></a> 9845 | 16 | No | The fuzzy string matching function failed to convert string to sort weights for collation-aware comparison. |
 | <a id="9846"></a> 9846 | 16 | No | String similarity function cannot process input text larger than 8 KB. |
 | <a id="9847"></a> 9847 | 16 | No | The fuzzy string matching function does not support SQL_\* collations. Use a Windows collation instead. |
+| <a id="9848"></a> 9848 | 15 | No | A here-string is missing its closing delimiter '%.\*ls'. |
+| <a id="9849"></a> 9849 | 15 | No | Whitespace is not allowed between '%.\*ls' and the string opener '%.\*ls'. Use '%.\*ls%.\*ls' instead. |
+| <a id="9850"></a> 9850 | 15 | No | An interpolated string contains a '}' that does not close a placeholder. Use '}}' for a literal '}'. |
+| <a id="9851"></a> 9851 | 15 | No | An interpolated string placeholder is missing its closing '}'. |
+| <a id="9852"></a> 9852 | 15 | No | '%.\*ls' is not a supported interpolated string directive. |
+| <a id="9856"></a> 9856 | 15 | No | An interpolated string placeholder must contain a variable or quotename(variable). |
+| <a id="9858"></a> 9858 | 15 | No | An interpolated string with placeholders cannot be used here. |
+| <a id="9859"></a> 9859 | 15 | No | An interpolated string cannot be used here because this position needs a constant string. Use a quoted string or a here-string such as $$...$$. |
+| <a id="9863"></a> 9863 | 15 | No | An interpolated string placeholder is empty. Use '{{' and '}}' for literal braces. |
 | <a id="9901"></a> 9901 | 16 | Yes | Full-text catalog '%ls' ('%d') in database '%ls' ('%d') is low on disk space. Pausing all populations in progress until more space becomes available. Reason code: %d. Error: %ls. To resume populations, free up disk space. |
 | <a id="9902"></a> 9902 | 10 | No | Full-text catalog '%ls' ('%d') in database '%ls' ('%d') is low on system resources. Any population in progress will be paused until more resources become available. Reason code: %d. Error: %ls. If this message occurs frequently, try to serialize full-text indexing for multiple catalogs. |
 | <a id="9903"></a> 9903 | 10 | No | The full-text catalog health monitor reported a failure for full-text catalog '%ls' (%d) in database '%ls' (%d). Reason code: %d. Error: %ls. The system will restart any in-progress population from the previous checkpoint. If this message occurs frequently, consult SQL Server Books Online for troubleshooting assistance. This is an informational message only. No user action is required. |

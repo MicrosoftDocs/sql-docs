@@ -2,7 +2,7 @@
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 10/27/2026
+ms.date: 12/10/2026
 ms.topic: include
 ---
 | Error | Severity | Event logged | Description |
@@ -485,6 +485,8 @@ ms.topic: include
 | <a id="13625"></a> 13625 | 16 | No | String value in the specified JSON path would be truncated. |
 | <a id="13626"></a> 13626 | 16 | No | Openjson cannot have more than %d columns in with clause. |
 | <a id="13627"></a> 13627 | 16 | No | Column type %ls cannot be used in the OPENJSON column that returns '$.sql:identity()' value. |
+| <a id="13628"></a> 13628 | 16 | No | JSON index path changes are not enabled with the current server configuration. |
+| <a id="13629"></a> 13629 | 16 | No | ADD and REMOVE paths require a single named JSON index. |
 | <a id="13636"></a> 13636 | 16 | No | The JSON data type cannot be compared or sorted, except when using the IS NULL operator. |
 | <a id="13638"></a> 13638 | 16 | No | User error : Name parameter value in '%ls' cannot be null |
 | <a id="13639"></a> 13639 | 16 | No | Target string size is too small to represent the JSON instance. |
@@ -499,6 +501,8 @@ ms.topic: include
 | <a id="13648"></a> 13648 | 16 | No | Length of numeric string around '%.\*ls' exceeds limit %d characters in JSON type. |
 | <a id="13649"></a> 13649 | 16 | No | Number of unique keys exceeds limit %d in JSON type. |
 | <a id="13650"></a> 13650 | 16 | No | JSON path exceeds limit of %d bytes. |
+| <a id="13651"></a> 13651 | 16 | No | The OPENJSON key that starts with '%.\*ls' is longer than %d characters, the maximum length of the key column. |
+| <a id="13652"></a> 13652 | 16 | No | The OPENJSON path that starts with '%.\*ls' is too long. A path can have up to 4000 characters for string input, and up to 8000 bytes in UTF-8 encoding for json input. |
 | <a id="13654"></a> 13654 | 16 | No | JSON column(s) cannot be natively imported through BULK INSERT or OPENROWSET(BULK) statement. Please use a format file to explicitly specify the type of the JSON column(s) and specify the format file in the BULK INSERT or OPENROWSET(BULK) statement. |
 | <a id="13655"></a> 13655 | 16 | No | JSON data type is not supported in distributed queries. Remote object '%.\*ls' has JSON column(s). |
 | <a id="13656"></a> 13656 | 16 | No | JSON data type cannot be used when its feature switch is off. |

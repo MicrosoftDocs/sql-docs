@@ -2,7 +2,7 @@
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 11/12/2026
+ms.date: 12/10/2026
 ms.topic: include
 ---
 | Error | Severity | Event logged | Description |
@@ -548,7 +548,7 @@ ms.topic: include
 | <a id="8799"></a> 8799 | 10 | Yes | Internal task failed during PERSIST operation. If the error persists, please contact support. |
 | <a id="8800"></a> 8800 | 16 | No | \[DOP Feedback\] Internal error has occurred for: plan hash: %I64x, plan id: %d. |
 | <a id="8801"></a> 8801 | 10 | No | Warning: The FORCE DISTRIBUTED PLAN query hint was applied, but the query was executed using a single node plan. Check product documentation for details. |
-| <a id="8802"></a> 8802 | 16 | No | Advanced Plan Shaping hint can only be used for SELECT queries. |
+| <a id="8802"></a> 8802 | 16 | No | Advanced Plan Shaping hint can only be used for SELECT, INSERT, UPDATE, DELETE, MERGE, and SELECT INTO statements. It is not supported for INSERT...EXEC or for positioned UPDATE and DELETE statements (WHERE CURRENT OF). |
 | <a id="8803"></a> 8803 | 16 | No | Advanced Plan Shaping semantic error at "%.\*ls". Only user tables and temporary tables are supported. |
 | <a id="8804"></a> 8804 | 16 | No | Advanced Plan Shaping hint is not supported for tables created using table value constructors. |
 | <a id="8805"></a> 8805 | 16 | No | Advanced Plan Shaping hint is not supported for Common Table Expression (CTE) references. |

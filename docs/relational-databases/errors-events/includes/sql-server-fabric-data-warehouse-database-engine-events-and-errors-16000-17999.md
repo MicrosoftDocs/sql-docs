@@ -2,7 +2,7 @@
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 11/12/2026
+ms.date: 12/10/2026
 ms.topic: include
 ---
 | Error | Severity | Event logged | Description |
@@ -24,7 +24,7 @@ ms.topic: include
 | <a id="16015"></a> 16015 | 16 | No | The index on view '%.\*ls' cannot be created because the view is referencing table '%.\*ls' with masked columns. |
 | <a id="16016"></a> 16016 | 16 | No | Cannot add a masking function to a column used in a sparse column set. |
 | <a id="16017"></a> 16017 | 16 | No | The query used too many masked sources. |
-| <a id="16018"></a> 16018 | 16 | No | An error occurred while applying the regexp_replace data masking function on column '%.\*ls'. |
+| <a id="16018"></a> 16018 | 16 | No | An error occurred while applying the regexp_replace data masking function. |
 | <a id="16101"></a> 16101 | 16 | No | Option '%.\*ls' is not supported for sensitivity classification. |
 | <a id="16102"></a> 16102 | 16 | No | Object name specified '%.\*ls' is not valid. |
 | <a id="16103"></a> 16103 | 16 | No | Sensitivity classification is not supported for the specified object. |
@@ -278,6 +278,7 @@ ms.topic: include
 | <a id="16735"></a> 16735 | 16 | No | The provided long-term retention backup resource ID or backup name is incorrect. |
 | <a id="16736"></a> 16736 | 16 | No | The server cannot be dropped due to active immutable LTR backups, or an LTR policy with locked immutability. |
 | <a id="16737"></a> 16737 | 16 | No | The server cannot be dropped because it still has active LTR backups and is currently protected by a Network Security Perimeter. |
+| <a id="16738"></a> 16738 | 16 | No | The operation '%ls' is not allowed because region '%ls' is being retired. In this region, long-term retention can no longer be newly enabled, made immutable, locked, or placed under legal hold. Existing LTR policies and backups are not affected. To keep your LTR backups, copy them to another region using the Copy long-term retention backup operation. Learn more: %ls. |
 | <a id="16901"></a> 16901 | 16 | No | %hs: This feature has not been implemented yet. |
 | <a id="16902"></a> 16902 | 16 | No | %ls: The value of the parameter %ls is invalid. |
 | <a id="16903"></a> 16903 | 16 | No | The "%ls" procedure was called with an incorrect number of parameters. |

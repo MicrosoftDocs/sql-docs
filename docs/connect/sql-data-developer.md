@@ -3,7 +3,7 @@ title: "SQL Data Developer"
 description: "Use Microsoft's SQL data platform to create data-centric solutions across mobile devices and desktops for web servers, enterprise servers, and the cloud."
 author: David-Engel
 ms.author: davidengel
-ms.date: 09/21/2026
+ms.date: 12/05/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -12,6 +12,8 @@ ms.custom:
 ---
 # SQL Data Developer
 Use Microsoft's SQL data platform to create data-centric solutions across mobile devices and desktops for web servers, enterprise servers, and the cloud.  
+
+To build an app on Azure SQL Database with an AI coding agent, start at the [Azure SQL Dev Hub](https://aka.ms/azuresql-hub). It has setup steps for the free tier and the Azure SQL Database container, agent skills, and app templates.
 
 ## SQL Data storage
 * [SQL Server Database Engine](../database-engine/install-windows/install-sql-server-database-engine.md): Use the SQL Server Database Engine to create relational databases for online transaction processing or online analytical processing data. 
@@ -28,8 +30,6 @@ Use Microsoft's SQL data platform to create data-centric solutions across mobile
 ## SQL Data access
 * [Microsoft SQL drivers and frameworks](sql-connection-libraries.md): Use SQL drivers and frameworks to connect, query, update, insert, or delete data from a SQL database.
 * [Entity Framework](/ef/): Use the  Entity Framework to easily access databases using LINQ, with direct access to SQL Server and the option to control the mapping between an Entity Data Model (EDM) and raw relational structures. 
-* [Windows Communication Foundation (WCF)](/dotnet/framework/wcf/): Use  Data Services for a near-turnkey solution to easily create and consume OData services on both the web and intranet
-* [Sync Framework](/previous-versions/sql/synchronization/mt490616(v=msdn.10)): Use the  Sync Framework to enable offline access to any data type, any data store, any transfer protocol, and any network topology.
 * [Reactive Extensions](https://github.com/dotnet/reactive): Use the  Reactive Extensions (Rx) to perform event stream programming and simplify asynchronous programming using observable sequences and LINQ-style query operators.  Use the  Reactive Extensions for JavaScript (RxJS) to simplify asynchronous callback-based and event-driven programming on the web using observable sequences.
 * [CLR Integration](../relational-databases/clr-integration/common-language-runtime-clr-integration-programming-concepts.md):  Use CLR Integration to write stored procedures, triggers, user-defined types, user-defined functions, user-defined aggregates, and streaming table-valued functions, using any .NET Framework language, including Microsoft Visual Basic .NET and Microsoft Visual C#. 
 * [SQLXML 4.0](../relational-databases/sqlxml/sqlxml-4-0-programming-concepts.md): Use SQLXML 4.0 to export relational data to XML.

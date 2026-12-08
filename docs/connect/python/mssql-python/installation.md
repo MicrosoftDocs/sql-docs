@@ -59,6 +59,16 @@ Check that the installed packages satisfy their dependency requirements:
 python -m pip check
 ```
 
+pip installs the driver from prebuilt wheels on these platforms:
+
+| Platform | Python versions | Requirement |
+| --- | --- | --- |
+| Windows x64 | 3.10 through 3.15 | None. |
+| Windows Arm64 | 3.11 through 3.15 | None. |
+| Linux x64, Linux Arm64 (glibc) | 3.10 through 3.15 | glibc 2.28 and later versions (`manylinux_2_28`). Also install the system libraries listed in [Linux](#linux). |
+| Linux x64, Linux Arm64 (musl) | 3.10 through 3.15 | musl 1.2 and later versions (`musllinux_1_2`), such as Alpine Linux. Also install the system libraries listed in [Linux](#linux). |
+| macOS Intel, macOS Apple Silicon | 3.10 through 3.15 | macOS 15 and later versions (`universal2`). Encrypted connections require OpenSSL installed on the system, as described in [macOS](#macos). |
+
 ## Install from conda
 
 The driver is also available on the `microsoft` channel on [Anaconda.org](https://anaconda.org/microsoft/mssql-python):
@@ -80,8 +90,8 @@ The conda package has these platform requirements:
 | Platform | Python versions | Requirement |
 | --- | --- | --- |
 | Windows x64 | 3.10 through 3.15 | None. |
-| Windows ARM64 | 3.12 through 3.15 | None. |
-| Linux x64, Linux ARM64 | 3.10 through 3.15 | glibc 2.34 and later versions. Use pip on Red Hat Enterprise Linux (RHEL) 8, Alpine Linux, and other distributions with an older glibc or with musl. |
+| Windows Arm64 | 3.12 through 3.15 | None. |
+| Linux x64, Linux Arm64 | 3.10 through 3.15 | glibc 2.34 and later versions. Use pip on Red Hat Enterprise Linux (RHEL) 8, Alpine Linux, and other distributions with an older glibc or with musl. |
 | macOS Intel, macOS Apple Silicon | 3.10 through 3.15 | macOS 15 and later versions. Encrypted connections require OpenSSL installed on the system, as described in [macOS](#macos). The driver doesn't load OpenSSL from the conda environment. |
 
 ## Verify the installation

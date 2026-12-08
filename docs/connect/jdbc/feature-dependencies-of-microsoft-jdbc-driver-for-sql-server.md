@@ -4,7 +4,7 @@ description: Add optional Java libraries and native components for Microsoft JDB
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, machavan, sunilbs
-ms.date: 11/06/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -171,7 +171,7 @@ Add `com.azure:azure-identity` when your authentication mode uses Azure Identity
 
 For `authentication=ActiveDirectoryIntegrated`, the driver selects one of two authentication paths:
 
-- On Windows, if the native wrapper loads, the driver uses the native authentication path. The Java virtual machine (JVM) loads the versioned, architecture-specific wrapper `mssql-jdbc_auth-<version>-<arch>.dll`, which ships with the JDBC driver download and is also published to Maven Central as `com.microsoft.sqlserver:mssql-jdbc_auth`. For example, driver 13.6.2 for an x64 JVM loads `mssql-jdbc_auth-13.6.2.x64.dll`. Place that wrapper on the `java.library.path`. The wrapper then loads `mssql-auth.dll` when the driver requests a token. The JDBC package doesn't include `mssql-auth.dll`. Install Microsoft ODBC Driver 18 for SQL Server or Microsoft OLE DB Driver 19 for SQL Server to get it, and let that installer place the file.
+- On Windows, if the native wrapper loads, the driver uses the native authentication path. The Java virtual machine (JVM) loads the versioned, architecture-specific wrapper `mssql-jdbc_auth-<version>.<arch>.dll`, which ships with the JDBC driver download and is also published to Maven Central as `com.microsoft.sqlserver:mssql-jdbc_auth`. For example, driver 13.6.2 for an x64 JVM loads `mssql-jdbc_auth-13.6.2.x64.dll`. Place that wrapper on the `java.library.path`. The wrapper then loads `mssql-auth.dll` when the driver requests a token. The JDBC package doesn't include `mssql-auth.dll`. Install Microsoft ODBC Driver 18 for SQL Server or Microsoft OLE DB Driver 19 for SQL Server to get it, and let that installer place the file.
 - If the native wrapper isn't loaded, the driver uses Microsoft Authentication Library for Java (MSAL4J) on both Windows and non-Windows systems. Configure Kerberos for this path and include MSAL4J with its transitive dependencies on the application classpath. The `azure-identity` dependency shown in this article includes MSAL4J transitively. The Windows native DLLs aren't required for this Java authentication path.
 
 If neither the native wrapper nor MSAL4J is available, the driver reports that it failed to load both the authentication DLL and the MSAL4J Java library. Add the Java dependencies and configure Kerberos, or configure the native path on Windows.

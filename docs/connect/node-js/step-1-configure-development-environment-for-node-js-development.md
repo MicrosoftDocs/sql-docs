@@ -4,14 +4,14 @@ description: "You will need to configure your development environment with the p
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel
-ms.date: "01/19/2017"
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.custom: linux-related-content
 ms.topic: install-set-up-deploy
 ---
 # Step 1:  Configure development environment for Node.js development
-You will need to configure your development environment with the prerequisites in order to develop an application using the Node.js Driver for SQL Server.  The most common method is to use the node package manager (npm) to install the tedious module, but you can download the tedious module directly at [GitHub](https://github.com/pekim/tedious) if you prefer.  
+To develop an application with the Node.js Driver for SQL Server, first configure your development environment with the prerequisites. The most common method is to use the Node package manager (npm) to install the `tedious` module. You can also download the module directly from [GitHub](https://github.com/tediousjs/tedious).
   
 The Node.js Driver uses the TDS protocol, which is enabled by default in SQL Server and Azure SQL Database.  No additional configuration is required.  
   

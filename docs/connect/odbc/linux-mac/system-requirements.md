@@ -4,7 +4,7 @@ description: This lists the system requirements for the ODBC Driver for SQL Serv
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sunilbs, mcimfl, vanto
-ms.date: 11/25/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -28,7 +28,7 @@ The Linux and macOS drivers SQL version compatibility is the same as the [Window
 ## ODBC Driver 18 operating system support
 
 The following table shows the operating systems supported by ODBC Driver 18 for SQL Server on Linux and macOS.  
-The driver supports the x64 architecture on all listed operating systems. The Arm64 architecture on macOS is supported starting with version 17.8 and continues in version 18. The Arm64 architecture on Red Hat 8, 9, Debian 11, and Ubuntu 20.04, 22.04 is supported starting with version 18.1. Subsequent versions of 18 continue Arm64 support on newer versions of Red Hat, Debian, and Ubuntu. Arm64 on Alpine is supported starting with version 18.3.
+The driver supports the x64 architecture on all listed operating systems. The Arm64 architecture on macOS is supported starting with version 17.8 and continues in version 18. The Arm64 architecture on Red Hat 8, 9, Debian 11, and Ubuntu 20.04, 22.04 is supported starting with version 18.1. Subsequent versions of 18 continue Arm64 support on newer versions of Red Hat, Debian, and Ubuntu. Arm64 on Alpine is supported starting with version 18.3. SUSE Linux Enterprise Server packages are x64 only.
 
 | Driver version&nbsp;&#8594;<br />&#8595; Operating System | 18.7 | 18.6 | 18.5 | 18.4 | 18.3 | 18.2 | 18.1 | 18.0 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

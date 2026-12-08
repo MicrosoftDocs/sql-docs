@@ -4,7 +4,7 @@ description: This article lists the releases of the Microsoft JDBC Driver for SQ
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, machavan, sunilbs
-ms.date: 09/10/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: release-notes
@@ -714,7 +714,7 @@ Changes in 12.4.1:
 
 Fixed issues in 12.4.1:
 
-- Fixed metadata query `getUserName` in impersonated security context in Azure SQL database
+- Fixed metadata query `getUserName` in impersonated security context in Azure SQL Database
 - Fixed IBM JDK detection
 - Fixed bug where signature isn't verified for Java Key Store and add `signColumnMasterkeyMetadata` API to JKS and AKV
 - Added localization of error strings that was missing in original release
@@ -1393,7 +1393,7 @@ Microsoft JDBC Driver 8.2 for SQL Server now supports Always Encrypted with secu
 
 | `sqljdbc_auth.dll` change | Details |
 | --- | --- |
-| Starting with Microsoft JDBC Driver 8.2 for SQL Server, the driver relies on `mssql-jdbc_auth-<version>-<arch>.dll` instead of `sqljdbc_auth.dll` to use Azure Active Directory Authentication feature. | |
+| Starting with Microsoft JDBC Driver 8.2 for SQL Server, the driver relies on `mssql-jdbc_auth-<version>.<arch>.dll` instead of `sqljdbc_auth.dll` to use Azure Active Directory Authentication feature. | |
 | The DLL is uploaded to Maven repository for easier access. | See [mssql-jdbc_auth](https://search.maven.org/artifact/com.microsoft.sqlserver/mssql-jdbc_auth). |
 
 ### 8.2 Known issues

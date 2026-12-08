@@ -4,7 +4,7 @@ description: The connection string properties for the Microsoft JDBC Driver for 
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, machavan, sunilbs
-ms.date: 09/10/2026
+ms.date: 11/30/2026
 ai-usage: ai-assisted
 ms.service: sql
 ms.subservice: connectivity
@@ -136,7 +136,7 @@ Use `SqlPassword` to connect to SQL using `userName`/`user` and `password` prope
 Use `NotSpecified` if none of these authentication methods are needed.
 
 > [!IMPORTANT]  
-> If authentication is set to ActiveDirectoryIntegrated, the following two libraries must be installed: `mssql-jdbc_auth-<version>-<arch>.dll` (available in the JDBC driver package) and Microsoft Authentication Library for SQL Server (`ADAL.DLL`). Microsoft Authentication Library can be installed from [Download ODBC Driver for SQL Server](../odbc/download-odbc-driver-for-sql-server.md) or [Download Microsoft OLE DB Driver for SQL Server](../oledb/download-oledb-driver-for-sql-server.md). The JDBC driver only supports version **1.0.2028.318 and higher** for ADAL.DLL.
+> If authentication is set to ActiveDirectoryIntegrated, the following two libraries must be installed: `mssql-jdbc_auth-<version>.<arch>.dll` (available in the JDBC driver package) and Microsoft Authentication Library for SQL Server (`ADAL.DLL`). Microsoft Authentication Library can be installed from [Download ODBC Driver for SQL Server](../odbc/download-odbc-driver-for-sql-server.md) or [Download Microsoft OLE DB Driver for SQL Server](../oledb/download-oledb-driver-for-sql-server.md). The JDBC driver only supports version **1.0.2028.318 and later versions** for ADAL.DLL.
 
 When you set the authentication property to any value other than `NotSpecified`, the driver uses Transport Layer Security (TLS), previously known as Secure Sockets Layer (SSL), encryption by default.
 
@@ -151,7 +151,7 @@ Indicates which kind of integrated security you want your application to use.
 
 Possible values are `JavaKerberos`, `NTLM` (version 7.4+), and the default `NativeAuthentication`.
 
-`NativeAuthentication` causes the driver to load `mssql-jdbc_auth-<version>-<arch>.dll` (for example, `mssql-jdbc_auth-8.2.2.x64.dll`) on Windows, which is used to obtain integrated authentication information.
+`NativeAuthentication` causes the driver to load `mssql-jdbc_auth-<version>.<arch>.dll` (for example, `mssql-jdbc_auth-8.2.2.x64.dll`) on Windows, which is used to obtain integrated authentication information.
 
 (The native authentication library loaded is named `sqljdbc_auth.dll` when using driver versions 6.0 through 7.4.)
 

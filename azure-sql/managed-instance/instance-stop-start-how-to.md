@@ -4,7 +4,7 @@ description: This article describes how to use the stop and start feature of Azu
 author: urosmil
 ms.author: urmilano
 ms.reviewer: vanto
-ms.date: 12/07/2026
+ms.date: 12/08/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: deployment-configuration
 ms.topic: how-to
@@ -114,7 +114,7 @@ Consider the following limitations:
   - SQL Managed Instance is missing from the list of affected resources in the notification content.
 - Error logs that are available in SQL Managed Instance [aren't persisted](doc-changes-updates-known-issues.md#error-logs-arent-persisted) and are automatically erased when the instance is stopped.
 
-<sup>1</sup> For instances that use the Managed Instance link, stop and start is supported only with the [Azure SQL Managed Instance free offer](free-offer.md) and single-database mode links.
+<sup>1</sup> For instances that use the Managed Instance link, stop and start is supported only with the [Azure SQL Managed Instance free offer](free-offer.md) and single-database mode links. For guidance on monitoring and managing transaction log growth on SQL Server while the secondary SQL managed instance is stopped, see [Managed Instance link best practices](managed-instance-link-best-practices.md).
 
 ## Prerequisites
 

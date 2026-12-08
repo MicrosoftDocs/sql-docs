@@ -1,9 +1,9 @@
 ---
 title: "go-mssqldb Protocols"
 description: "TCP, named pipes, shared memory, and Dedicated Administrator Connection (DAC) protocols in the go-mssqldb driver."
-author: dlevy-msft
+author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/13/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: reference
@@ -20,8 +20,8 @@ Set the `protocol` connection parameter to specify the transport:
 | Value | Protocol | Description |
 | --- | --- | --- |
 | `tcp` | TCP/IP | Default protocol. Works on all platforms. |
-| `np` | Named pipes | Windows inter-process communication. Works on Windows and Linux (with SMB). |
-| `lpc` | Shared memory | Local connections on Windows only. |
+| `np` | Named pipes | Windows inter-process communication. Works only when the application runs on Windows. |
+| `lpc` | Shared memory | Local connections on Windows x64 and x86 only. |
 | `admin` | DAC (TCP) | Dedicated Administrator Connection. Connects to the DAC endpoint. |
 
 If you don't specify a `protocol`, the driver uses TCP.
@@ -67,7 +67,7 @@ server=np:<server>\myinstance;user id=<user>;password=<password>;database=Advent
 
 The default pipe name is `\sql\query` for the default instance.
 
-Current driver releases support named pipe connections on Windows for Arm64 in addition to Windows and Linux for x86-64 environments that expose the pipe over SMB.
+Use named pipes when the Go application runs on Windows, including Windows on Arm64. On Linux and macOS, use TCP/IP.
 
 ### Named instance pipe names
 
@@ -88,7 +88,7 @@ server=lpc:.\myinstance;user id=<user>;password=<password>;database=AdventureWor
 ```
 
 > [!NOTE]
-> Shared memory isn't available on Linux or macOS.
+> Shared memory is available only on Windows x64 and x86.
 
 ## Dedicated Administrator Connection (DAC)
 

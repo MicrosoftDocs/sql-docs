@@ -4,7 +4,7 @@ description: Learn how to deploy Azure SQL Managed Instance for free.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vladiv, strrodic
-ms.date: 12/07/2026
+ms.date: 12/08/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: service-overview
 ms.topic: how-to

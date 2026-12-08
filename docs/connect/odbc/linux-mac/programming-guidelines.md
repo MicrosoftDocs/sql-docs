@@ -4,7 +4,7 @@ description: Learn how to choose a driver version, build an ODBC application, an
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sunilbs, mcimfl
-ms.date: 11/30/2026
+ms.date: 12/02/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.custom: linux-related-content
@@ -31,7 +31,7 @@ Driver={ODBC Driver 18 for SQL Server}
 Driver={ODBC Driver 17 for SQL Server}
 ```
 
-In a data source name (DSN) in `odbc.ini`, use the name without braces, for example `Driver = ODBC Driver 18 for SQL Server`. For DSN syntax, see [Connection string keywords and data source names (DSNs)](connection-string-keywords-and-data-source-names-dsns.md).
+In a data source name (DSN) in `odbc.ini`, use the name without braces, for example `Driver = ODBC Driver 18 for SQL Server`. For DSN syntax, see [Linux or macOS user DSN](../configure-connections.md#linux-or-macos-user-dsn).
 
 For version-specific connection settings, see [Major version differences](../major-version-differences.md). For support dates and operating system compatibility, see [Support lifecycle](../support-lifecycle.md) and [System requirements](system-requirements.md).
 
@@ -95,6 +95,7 @@ The following features aren't available in the ODBC driver on Linux and macOS:
 - `SQLBrowseConnect` before version 17.2.
 - C interval types such as `SQL_C_INTERVAL_YEAR_TO_MONTH`, documented in [Data Type Identifiers and Descriptors](../../../odbc/reference/appendixes/data-type-identifiers-and-descriptors.md).
 - The `SQL_CUR_USE_ODBC` value of the `SQL_ATTR_ODBC_CURSORS` attribute of `SQLSetConnectAttr`.
+- [Asynchronous execution by using the notification method](../../../odbc/reference/develop-app/asynchronous-execution-notification-method.md). `SQLGetInfo` returns `HY096` for `SQL_ASYNC_NOTIFICATION`. Use the [polling method](../../../odbc/reference/develop-app/asynchronous-execution-polling-method.md) instead.
 
 <a id="character-set-support"></a>
 
@@ -206,7 +207,7 @@ For platform installation and configuration steps, see:
 - [Install the ODBC driver on Linux](installing-the-microsoft-odbc-driver-for-sql-server.md).
 - [Install the ODBC driver on macOS](install-microsoft-odbc-driver-sql-server-macos.md).
 - [Install the unixODBC driver manager](installing-the-driver-manager.md).
-- [Configure connection strings and DSNs](connection-string-keywords-and-data-source-names-dsns.md).
+- [Configure ODBC connections to Microsoft SQL](../configure-connections.md).
 - [Review system requirements](system-requirements.md).
 
 ## Related content

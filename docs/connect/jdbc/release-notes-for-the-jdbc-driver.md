@@ -4,7 +4,8 @@ description: This article lists the releases of the Microsoft JDBC Driver for SQ
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, machavan, sunilbs
-ms.date: 09/10/2026
+ms.date: 11/30/2026
+ai-usage: ai-assisted
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: release-notes
@@ -20,25 +21,73 @@ This article lists the releases of the *Microsoft JDBC Driver for SQL Server*. F
 
 ## 13.6
 
-:::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft JDBC Driver 13.6.0 for SQL Server (zip)](https://go.microsoft.com/fwlink/?linkid=2378970)**  
-:::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft JDBC Driver 13.6.0 for SQL Server (tar.gz)](https://go.microsoft.com/fwlink/?linkid=2379145)**
+:::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft JDBC Driver 13.6.3 for SQL Server (zip)](https://go.microsoft.com/fwlink/?linkid=2390401)**  
+:::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft JDBC Driver 13.6.3 for SQL Server (tar.gz)](https://go.microsoft.com/fwlink/?linkid=2390232)**
 
-Release number: 13.6.0  
-Released: September 10, 2026
+Release number: 13.6.3  
+Released: November 27, 2026
 
 If you need to download the driver in a language other than the one detected for you, use these direct links.  
-For the driver in a zip file: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x40a)  
-For the driver in a tar.gz file: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x40a)
+For the driver in a zip file: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x40a)  
+For the driver in a tar.gz file: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x40a)
 
 ### 13.6 Compliance
 
 | Compliance change | Details |
 | --- | --- |
-| Download the latest updates for JDBC Driver 13.6. | &bull; &nbsp; [GitHub, 13.6.0](https://github.com/Microsoft/mssql-jdbc/releases/tag/v13.6.0)<br />&bull; &nbsp; [Maven Central](https://search.maven.org/search?q=g:com.microsoft.sqlserver) |
-| Fully compliant with JDBC API Specification 4.2. | The jars in the 13.6 package are named according to Java version compatibility.<br /><br />For example, the mssql-jdbc-13.6.0.jre11.jar file from the 13.6 package should be used with Java 11 (or higher). |
+| Download the latest updates for JDBC Driver 13.6. | &bull; &nbsp; [GitHub, 13.6.3](https://github.com/microsoft/mssql-jdbc/releases/tag/v13.6.3)<br />&bull; &nbsp; [Maven Central](https://search.maven.org/search?q=g:com.microsoft.sqlserver) |
+| JDBC API support depends on the selected artifact. | The `mssql-jdbc-13.6.3.jre8.jar` artifact supports JDBC 4.2 on Java 8. The `mssql-jdbc-13.6.3.jre11.jar` artifact provides JDBC 4.3 partial compatibility on Java 11 and later supported runtimes. |
 | Compatible with Java Development Kit (JDK) versions 26.0, 25.0, 21.0, 17.0, 11.0, and 1.8. | Microsoft JDBC Driver 13.6 for SQL Server is now compatible with Java Development Kit (JDK) version 26.0 in addition to JDK 25.0, 21.0, 17.0, 11.0, and 1.8. |
 
 ### 13.6 releases
+
+Release number: 13.6.3  
+Released: November 27, 2026
+
+Fixed issues in 13.6.3:
+
+- Fixed an internal prepared statement leak in `DatabaseMetaData.getIndexInfo()`. The method now closes the statement it uses to query index metadata, preventing unclosed statements and their server resources from accumulating when you repeatedly call `getIndexInfo()` on long-lived connections. [GitHub PR #3097](https://github.com/microsoft/mssql-jdbc/pull/3097).
+- Fixed update counts and exception types for `executeBatch()` and `executeLargeBatch()` with `prepareMethod=none` and the direct execution path of `scopeTempTablesToConnection`. For entries containing a single data manipulation language (DML) statement, successful execution returns the server's update count, including zero and multi-row counts, instead of always returning `1`. Recoverable batch errors throw `BatchUpdateException` with the collected counts. For conditional or multi-statement entries, counts follow the order of server results rather than batch entries. Don't use these count positions to choose parameter sets to retry. Use `prepareMethod=prepexec` when you need per-entry counts. [GitHub PR #3102](https://github.com/microsoft/mssql-jdbc/pull/3102).
+- Fixed missed SQL errors and premature result processing in direct prepared-statement batches. The driver continues reading after conditional statement completions and after the count array is full, so later recoverable database errors surface through `BatchUpdateException`. Entries that return result sets are rejected, and errors encountered while consuming those rows are reported. The connection remains usable after recoverable errors. Session loss, transaction rollback, timeout, and cancellation can interrupt response processing and propagate `SQLServerException` instead. A `BatchUpdateException` doesn't mean earlier database changes were rolled back. [GitHub PR #3114](https://github.com/microsoft/mssql-jdbc/pull/3114).
+
+For more information about execution differences from `prepareMethod=prepexec`, see [Direct execution and parity limitations](setting-the-connection-properties.md#direct-execution-and-parity-limitations) and [Direct batch update counts and errors](setting-the-connection-properties.md#direct-batch-update-counts-and-errors).
+
+:::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft JDBC Driver 13.6.3 for SQL Server (zip)](https://go.microsoft.com/fwlink/?linkid=2390401)**  
+:::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft JDBC Driver 13.6.3 for SQL Server (tar.gz)](https://go.microsoft.com/fwlink/?linkid=2390232)**
+
+If you need to download the driver in a language other than the one detected for you, use these direct links.  
+For the driver in a zip file: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x40a)  
+For the driver in a tar.gz file: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x40a)
+
+Release number: 13.6.2  
+Released: November 2, 2026
+
+Fixed issues in 13.6.2:
+
+- Fixed non-Unicode string literals in direct SQL execution when `sendStringParametersAsUnicode=false`. Character values remain character literals instead of being formatted as binary literals, preserving **varchar** semantics and conversion behavior for applications using `prepareMethod=none` without changing normal prepared execution. [GitHub PR #3076](https://github.com/microsoft/mssql-jdbc/pull/3076).
+- Added remote procedure call (RPC) execution support for direct stored procedure calls with `prepareMethod=none`, including safe handling of temporal and decimal arguments. This prevents invalid `EXECUTE` argument formatting and improves compatibility for direct stored procedure execution. [GitHub PR #3085](https://github.com/microsoft/mssql-jdbc/pull/3085).
+- Fixed direct SQL execution with parameters that can't be safely inlined, such as streams, readers, SQLXML, output parameters, table-valued parameters, and subnormal `Double` values. Before submitting the statement, the driver switches to an unprepared `sp_executesql` RPC without creating or caching a prepared handle. For batches, the driver switches the whole batch before any entries execute. Statements whose parameters can be inlined are unchanged. [GitHub PR #3086](https://github.com/microsoft/mssql-jdbc/pull/3086).
+
+:::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft JDBC Driver 13.6.2 for SQL Server (zip)](https://go.microsoft.com/fwlink/?linkid=2387620)**  
+:::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft JDBC Driver 13.6.2 for SQL Server (tar.gz)](https://go.microsoft.com/fwlink/?linkid=2387415)**
+
+If you need to download the driver in a language other than the one detected for you, use these direct links.  
+For the driver in a zip file: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2387620&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2387620&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2387620&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2387620&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2387620&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2387620&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2387620&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2387620&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2387620&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2387620&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2387620&clcid=0x40a)  
+For the driver in a tar.gz file: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2387415&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2387415&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2387415&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2387415&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2387415&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2387415&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2387415&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2387415&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2387415&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2387415&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2387415&clcid=0x40a)
+
+Release number: 13.6.1  
+Released: October 14, 2026
+
+Fixed issues in 13.6.1:
+
+- Fixed callable statement execution with `prepareMethod=none` by rendering stored procedure arguments as literals valid in `EXECUTE` argument lists. Ordinary statements without a detected procedure call retain typed expression formatting for temporal, decimal, and other parameter types. In scripts beginning with `EXEC` or `EXECUTE`, procedure-argument formatting also applies to parameters in later statements. [GitHub PR #3070](https://github.com/microsoft/mssql-jdbc/pull/3070).
+
+:::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft JDBC Driver 13.6.1 for SQL Server (zip)](https://go.microsoft.com/fwlink/?linkid=2384388)**  
+:::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft JDBC Driver 13.6.1 for SQL Server (tar.gz)](https://go.microsoft.com/fwlink/?linkid=2384261)**
+
+If you need to download the driver in a language other than the one detected for you, use these direct links.  
+For the driver in a zip file: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2384388&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2384388&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2384388&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2384388&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2384388&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2384388&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2384388&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2384388&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2384388&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2384388&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2384388&clcid=0x40a)  
+For the driver in a tar.gz file: [Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2384261&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2384261&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2384261&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2384261&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2384261&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2384261&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2384261&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2384261&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2384261&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2384261&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2384261&clcid=0x40a)
 
 Release number: 13.6.0  
 Released: September 10, 2026
@@ -258,6 +307,7 @@ For the driver in a tar.gz file: [Chinese (Simplified)](https://go.microsoft.com
 
 | Fix | Details |
 | --- | --- |
+| Remove static JAAS configuration setting in `KerbAuthentication` | **BREAKING CHANGE** Removed the driver's JVM-wide JAAS configuration override during Kerberos authentication initialization. This change preserves application-managed JAAS settings, avoids interference with other JAAS-based libraries or application servers, and reduces unnecessary configuration-processing and memory overhead. Applications that relied on the implicit fallback can fail with `LoginException: No LoginModules configured for SQLJDBCDriver`. Configure an application-managed JAAS login entry or set `useDefaultJaasConfig=true`. For more information, see [Kerberos JAAS configuration change in 13.2](using-kerberos-integrated-authentication-to-connect-to-sql-server.md#kerberos-jaas-configuration-change-in-132). [GitHub PR #2590](https://github.com/microsoft/mssql-jdbc/pull/2590). |
 | Fix for null handling in temporal types with bulk copy | Properly handle null values for temporal types when `sendTemporalDataTypesAsStringForBulkCopy` is `false`. [GitHub Issue #2702](https://github.com/microsoft/mssql-jdbc/issues/2702). |
 | Fix string insertion with bulk copy API when `sendStringParametersAsUnicode` is `false` | Resolved issue where strings were inserted as byte arrays in batch bulk copy mode when `sendStringParametersAsUnicode` is set to `false`. [GitHub Issue #2704](https://github.com/microsoft/mssql-jdbc/issues/2704). |
 | Session recovery with Microsoft Entra ID authentication and redirect mode | Redirect information is now followed during session recovery when using Microsoft Entra ID authentication. [GitHub Issue #2668](https://github.com/microsoft/mssql-jdbc/issues/2668). |
@@ -714,7 +764,7 @@ Changes in 12.4.1:
 
 Fixed issues in 12.4.1:
 
-- Fixed metadata query `getUserName` in impersonated security context in Azure SQL database
+- Fixed metadata query `getUserName` in impersonated security context in Azure SQL Database
 - Fixed IBM JDK detection
 - Fixed bug where signature isn't verified for Java Key Store and add `signColumnMasterkeyMetadata` API to JKS and AKV
 - Added localization of error strings that was missing in original release
@@ -1393,7 +1443,7 @@ Microsoft JDBC Driver 8.2 for SQL Server now supports Always Encrypted with secu
 
 | `sqljdbc_auth.dll` change | Details |
 | --- | --- |
-| Starting with Microsoft JDBC Driver 8.2 for SQL Server, the driver relies on `mssql-jdbc_auth-<version>-<arch>.dll` instead of `sqljdbc_auth.dll` to use Azure Active Directory Authentication feature. | |
+| Starting with Microsoft JDBC Driver 8.2 for SQL Server, the driver relies on `mssql-jdbc_auth-<version>.<arch>.dll` instead of `sqljdbc_auth.dll` to use Azure Active Directory Authentication feature. | |
 | The DLL is uploaded to Maven repository for easier access. | See [mssql-jdbc_auth](https://search.maven.org/artifact/com.microsoft.sqlserver/mssql-jdbc_auth). |
 
 ### 8.2 Known issues

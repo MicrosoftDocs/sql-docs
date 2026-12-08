@@ -4,7 +4,7 @@ description: Download the Microsoft JDBC Driver for SQL Server to develop Java a
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, machavan, sunilbs
-ms.date: 11/06/2026
+ms.date: 11/27/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -20,17 +20,17 @@ Use this page to download release packages and find Maven Central coordinates. T
 
 Version 13.6 is the latest general availability (GA) version. It supports Java 8, 11, 17, 21, 25, and 26. If you need to use an older Java runtime, see the [Java and JDBC specification support matrix](microsoft-jdbc-driver-for-sql-server-support-matrix.md#java-and-jdbc-specification-support) to see if there's a supported driver version you can use. For the latest improvements to Java connectivity, use the latest version of the Microsoft JDBC Driver for SQL Server.
 
-The latest servicing release is [13.6.2](https://github.com/microsoft/mssql-jdbc/releases/tag/v13.6.2). Download its JARs and native authentication library from GitHub, or use the Maven Central coordinates in this article. The localized ZIP and TAR.GZ packages linked in this section contain version 13.6.0.
+The latest servicing release is [13.6.3](https://github.com/microsoft/mssql-jdbc/releases/tag/v13.6.3). Download its JARs and native authentication library from GitHub, use the Maven Central coordinates in this article, or download the localized ZIP and TAR.GZ packages linked in this section.
 
-:::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft JDBC Driver 13.6.0 for SQL Server (zip)](https://go.microsoft.com/fwlink/?linkid=2378970)**  
-:::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft JDBC Driver 13.6.0 for SQL Server (tar.gz)](https://go.microsoft.com/fwlink/?linkid=2379145)**
+:::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft JDBC Driver 13.6.3 for SQL Server (zip)](https://go.microsoft.com/fwlink/?linkid=2390401)**  
+:::image type="icon" source="../../includes/media/download.svg" border="false"::: **[Download Microsoft JDBC Driver 13.6.3 for SQL Server (tar.gz)](https://go.microsoft.com/fwlink/?linkid=2390232)**
 
 ### Version information
 
 The following version information applies to the ZIP and TAR.GZ packages:
 
-- Release number: 13.6.0
-- Released: September 10, 2026
+- Release number: 13.6.3
+- Released: November 27, 2026
 
 When you download the driver, you get multiple JAR files. The JAR file with `jre8` supports Java 8. The JAR file with `jre11` supports Java 11 and later supported runtimes. For artifact selection and classpath guidance, see [Install the JDBC driver](using-the-jdbc-driver.md#choose-the-right-jar-file).
 
@@ -39,13 +39,13 @@ When you download the driver, you get multiple JAR files. The JAR file with `jre
 
 ## Available languages
 
-The 13.6.0 ZIP and TAR.GZ packages are available in the following languages:
+The 13.6.3 ZIP and TAR.GZ packages are available in the following languages:
 
-Microsoft JDBC Driver 13.6.0 for SQL Server (zip):
-[Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2378970&clcid=0x40a)
+Microsoft JDBC Driver 13.6.3 for SQL Server (zip):
+[Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2390401&clcid=0x40a)
 
-Microsoft JDBC Driver 13.6.0 for SQL Server (tar.gz):
-[Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2379145&clcid=0x40a)
+Microsoft JDBC Driver 13.6.3 for SQL Server (tar.gz):
+[Chinese (Simplified)](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x804) | [Chinese (Traditional)](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x404) | [English (United States)](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x409) | [French](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x40c) | [German](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x407) | [Italian](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x410) | [Japanese](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x411) | [Korean](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x412) | [Portuguese (Brazil)](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x416) | [Russian](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x419) | [Spanish](https://go.microsoft.com/fwlink/?linkid=2390232&clcid=0x40a)
 
 ### Release notes
 
@@ -63,7 +63,7 @@ Add the JDBC driver to a Maven project by adding it as a dependency in the `pom.
 <dependency>
     <groupId>com.microsoft.sqlserver</groupId>
     <artifactId>mssql-jdbc</artifactId>
-    <version>13.6.2.jre11</version>
+    <version>13.6.3.jre11</version>
 </dependency>
 ```
 

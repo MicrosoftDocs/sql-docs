@@ -20,12 +20,12 @@ To use Microsoft JDBC Driver for SQL Server, install a supported Java runtime an
 
 ## Java runtime requirements
 
-Microsoft JDBC Driver 13.6.2 publishes two current artifacts:
+Microsoft JDBC Driver 13.6.3 publishes two current artifacts:
 
 | Artifact | Use with | JDBC API support | Notes |
 | --- | --- | --- | --- |
-| `mssql-jdbc-13.6.2.jre8.jar` or Maven version `13.6.2.jre8` | Java 8 | JDBC 4.2. | Use only for applications that must run on Java 8. |
-| `mssql-jdbc-13.6.2.jre11.jar` or Maven version `13.6.2.jre11` | Java 11 and later supported runtimes | JDBC 4.3 partial compatibility. | Use this artifact for Java 11, 17, 21, 25, and 26. |
+| `mssql-jdbc-13.6.3.jre8.jar` or Maven version `13.6.3.jre8` | Java 8 | JDBC 4.2. | Use only for applications that must run on Java 8. |
+| `mssql-jdbc-13.6.3.jre11.jar` or Maven version `13.6.3.jre11` | Java 11 and later supported runtimes | JDBC 4.3 partial compatibility. | Use this artifact for Java 11, 17, 21, 25, and 26. |
 
 For driver 13.6, the documented supported Java runtime versions are Java 8, 11, 17, 21, 25, and 26. The driver team tests driver 13.6 on OpenJDK 8, 11, 17, 21, 25, and 26, and on Azul Zulu JRE 8, 11, and 17.
 

@@ -4,7 +4,7 @@ description: Install Microsoft JDBC Driver for SQL Server with Maven, Gradle, or
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, machavan, sunilbs
-ms.date: 11/06/2026
+ms.date: 12/08/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: install-set-up-deploy
@@ -23,14 +23,14 @@ This article covers installation and driver discovery. To build and run a comple
 
 ## Choose the right JAR file
 
-Microsoft publishes two current artifacts for version 13.6.2:
+Microsoft publishes two current artifacts for version 13.6.3:
 
 | Java runtime | Maven version | Downloaded JAR | JDBC API level |
 | --- | --- | --- | --- |
-| Java 8 | `13.6.2.jre8` | `mssql-jdbc-13.6.2.jre8.jar` | JDBC 4.2. |
-| Java 11 and later versions | `13.6.2.jre11` | `mssql-jdbc-13.6.2.jre11.jar` | JDBC 4.3 partial compatibility. |
+| Java 8 | `13.6.3.jre8` | `mssql-jdbc-13.6.3.jre8.jar` | JDBC 4.2. |
+| Java 11 and later versions | `13.6.3.jre11` | `mssql-jdbc-13.6.3.jre11.jar` | JDBC 4.3 partial compatibility. |
 
-Use `13.6.2.jre11` unless your application must run on Java 8. The `jre11` artifact works on the Java versions listed for driver 13.6 in the [support matrix](microsoft-jdbc-driver-for-sql-server-support-matrix.md#java-and-jdbc-specification-support). Use `13.6.2.jre8` only for Java 8 applications.
+Use `13.6.3.jre11` unless your application must run on Java 8. The `jre11` artifact works on the Java versions listed for driver 13.6 in the [support matrix](microsoft-jdbc-driver-for-sql-server-support-matrix.md#java-and-jdbc-specification-support). Use `13.6.3.jre8` only for Java 8 applications.
 
 Don't place more than one `mssql-jdbc` JAR on the same application classpath. Multiple driver versions can cause class loading conflicts and make troubleshooting harder.
 
@@ -42,17 +42,17 @@ Add the driver dependency to your `pom.xml` file.
 <dependency>
     <groupId>com.microsoft.sqlserver</groupId>
     <artifactId>mssql-jdbc</artifactId>
-    <version>13.6.2.jre11</version>
+    <version>13.6.3.jre11</version>
 </dependency>
 ```
 
-For Java 8 applications, use `13.6.2.jre8` instead:
+For Java 8 applications, use `13.6.3.jre8` instead:
 
 ```xml
 <dependency>
     <groupId>com.microsoft.sqlserver</groupId>
     <artifactId>mssql-jdbc</artifactId>
-    <version>13.6.2.jre8</version>
+    <version>13.6.3.jre8</version>
 </dependency>
 ```
 
@@ -63,13 +63,13 @@ The base Maven dependency resolves only the driver JAR. A base application doesn
 For Gradle builds, add the dependency that matches your Java runtime.
 
 ```gradle
-implementation 'com.microsoft.sqlserver:mssql-jdbc:13.6.2.jre11'
+implementation 'com.microsoft.sqlserver:mssql-jdbc:13.6.3.jre11'
 ```
 
-For Java 8 applications, use `13.6.2.jre8` instead:
+For Java 8 applications, use `13.6.3.jre8` instead:
 
 ```gradle
-implementation 'com.microsoft.sqlserver:mssql-jdbc:13.6.2.jre8'
+implementation 'com.microsoft.sqlserver:mssql-jdbc:13.6.3.jre8'
 ```
 
 The Gradle notation uses the same Maven Central coordinates as Maven. Run your Gradle build after you add the dependency to verify dependency resolution in your environment.
@@ -80,29 +80,29 @@ The Gradle notation uses the same Maven Central coordinates as Maven. Run your G
 
 Download the ZIP or TAR.GZ package from [Download Microsoft JDBC Driver for SQL Server](download-microsoft-jdbc-driver-for-sql-server.md). Extract the package, then copy the JAR that matches your Java runtime into your application or application server library folder.
 
-These full packages contain version 13.6.0. To install the latest servicing release manually, download the JAR that matches your Java runtime from the [13.6.2 GitHub release](https://github.com/microsoft/mssql-jdbc/releases/tag/v13.6.2) instead.
+These full packages contain version 13.6.3. You can also download the JAR that matches your Java runtime from the [13.6.3 GitHub release](https://github.com/microsoft/mssql-jdbc/releases/tag/v13.6.3).
 
 The extracted package includes paths like the following examples:
 
 ```console
-<installation directory>\sqljdbc_13.6\enu\jars\mssql-jdbc-13.6.0.jre8.jar
-<installation directory>\sqljdbc_13.6\enu\jars\mssql-jdbc-13.6.0.jre11.jar
+<installation directory>\sqljdbc_13.6\enu\jars\mssql-jdbc-13.6.3.jre8.jar
+<installation directory>\sqljdbc_13.6\enu\jars\mssql-jdbc-13.6.3.jre11.jar
 ```
 
 On Linux or macOS, the directory separator is `/`:
 
 ```console
-<installation directory>/sqljdbc_13.6/enu/jars/mssql-jdbc-13.6.0.jre11.jar
+<installation directory>/sqljdbc_13.6/enu/jars/mssql-jdbc-13.6.3.jre11.jar
 ```
 
 If you use a manual classpath, include exactly one driver JAR.
 
 ```powershell
-$env:CLASSPATH = ".;C:\Program Files\Microsoft JDBC Driver 13.6 for SQL Server\sqljdbc_13.6\enu\jars\mssql-jdbc-13.6.0.jre11.jar"
+$env:CLASSPATH = ".;C:\Program Files\Microsoft JDBC Driver 13.6 for SQL Server\sqljdbc_13.6\enu\jars\mssql-jdbc-13.6.3.jre11.jar"
 ```
 
 ```bash
-export CLASSPATH=".:/opt/mssql-jdbc/sqljdbc_13.6/enu/jars/mssql-jdbc-13.6.0.jre11.jar"
+export CLASSPATH=".:/opt/mssql-jdbc/sqljdbc_13.6/enu/jars/mssql-jdbc-13.6.3.jre11.jar"
 ```
 
 If you run from an integrated development environment (IDE), add the driver JAR as a project library or dependency instead of setting a global classpath. If you deploy to a servlet container, Jakarta EE server, or another application server, follow that server's library-loading guidance. Don't copy the driver into multiple classloader locations for the same application.

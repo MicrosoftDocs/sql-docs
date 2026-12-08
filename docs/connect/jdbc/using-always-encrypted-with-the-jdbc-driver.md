@@ -4,7 +4,7 @@ description: Learn how to use Always Encrypted with the JDBC driver to encrypt s
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, machavan, sunilbs
-ms.date: 11/30/2026
+ms.date: 12/08/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -210,7 +210,7 @@ WITH VALUES
 ```
 
 > [!IMPORTANT]
-> While the other keystore providers in this article are available on all platforms supported by the driver, the `SQLServerColumnEncryptionCertificateStoreProvider` implementation of the JDBC driver is available on Windows operating systems only. It has a dependency on the `mssql-jdbc_auth-<version>.<arch>.dll` that is available in the driver package. To use this provider, copy the `mssql-jdbc_auth-<version>.<arch>.dll` file to a directory on the Windows system path on the computer where the JDBC driver is installed. Alternatively you can set the java.library.path system property to specify the directory of the `mssql-jdbc_auth-<version>.<arch>.dll`. If you're running a 32-bit Java Virtual Machine (JVM), use the `mssql-jdbc_auth-<version>.x86.dll` file in the x86 folder, even if the operating system is the x64 version. If you're running a 64-bit JVM on an x64 processor, use the `mssql-jdbc_auth-<version>.x64.dll` file in the x64 folder. For example, if you use the 32-bit JVM and the JDBC driver is installed in the default directory, you can specify the location of the DLL with the following virtual machine (VM) argument when the Java application is started:
+> While the other keystore providers in this article are available on all platforms supported by the driver, the `SQLServerColumnEncryptionCertificateStoreProvider` implementation of the JDBC driver is available on Windows operating systems only. It depends on the `mssql-jdbc_auth-<version>.<arch>.dll` file that's available in the driver package. To use this provider, copy the `mssql-jdbc_auth-<version>.<arch>.dll` file to a directory on the Windows system path on the computer where the JDBC driver is installed. Alternatively, you can set the `java.library.path` system property to specify the directory of the `mssql-jdbc_auth-<version>.<arch>.dll`. If you're running a 32-bit Java Virtual Machine (JVM), use the `mssql-jdbc_auth-<version>.x86.dll` file in the x86 folder, even if the operating system is the x64 version. If you're running a 64-bit JVM on an x64 processor, use the `mssql-jdbc_auth-<version>.x64.dll` file in the x64 folder. For example, if you use the 32-bit JVM and the JDBC driver is installed in the default directory, you can specify the location of the DLL by using the following virtual machine (VM) argument when the Java application starts:
 `-Djava.library.path=C:\Microsoft JDBC Driver <version> for SQL Server\sqljdbc_<version>\enu\auth\x86`
 
 ### Use Java Key Store provider
@@ -280,7 +280,7 @@ WITH
 ```
 
 > [!NOTE]
-> The built-in SQL Server Management Studio functionality cannot create column master key definitions for the Java Key Store. T-SQL commands must be used programmatically.
+> SQL Server Management Studio can't create column master key definitions for the Java Key Store. Use T-SQL statements instead.
 
 ### Create a column encryption key for the Java Key Store
 

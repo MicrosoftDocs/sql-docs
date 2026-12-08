@@ -65,7 +65,7 @@ Monitor transaction log usage, log growth rate, available storage, and replicati
 
 ### SQL Server is primary
 
-In this scenario, SQL Server is the primary replica and SQL Managed Instance is the secondary replica. You can [stop and start](instance-stop-start-how-to.md) the secondary SQL managed instance only if it uses the [Azure SQL Managed Instance free offer](free-offer.md) in the General Purpose service tier with single-database mode links. If you stop the secondary while writes continue on SQL Server, replication stops and the transaction log will grow on SQL Server. Without enough log storage on SQL Server, this growth can cause write transactions on SQL Server to fail.
+In this scenario, SQL Server is the primary replica and SQL Managed Instance is the secondary replica. You can [stop and start](instance-stop-start-how-to.md) the secondary SQL managed instance only if it uses the [Azure SQL Managed Instance free offer](free-offer.md) in the General Purpose service tier with single-database mode links. If you stop the secondary while writes continue on SQL Server, replication stops and the transaction log grows on SQL Server. Without enough log storage on SQL Server, this growth can cause write transactions on SQL Server to fail.
 
 Before stopping a secondary SQL managed instance, ensure that the primary SQL Server instance has enough transaction log storage for the planned downtime and the time needed for replication to catch up. Account for periods of increased write activity, and don't rely only on a scheduled start.
 

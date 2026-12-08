@@ -2,7 +2,7 @@
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 10/27/2026
+ms.date: 12/10/2026
 ms.topic: include
 ---
 | Error | Severity | Event logged | Description |
@@ -644,6 +644,8 @@ ms.topic: include
 | <a id="20260"></a> 20260 | 10 | No | \[Data Recovery\]: Data recovery for forced failover completed for database ID %d in %I64u.%03I64u seconds. %I64u committed transaction(s) recovered with annotated log records. |
 | <a id="20261"></a> 20261 | 16 | No | LOB column partial update operations are not supported when data recovery is enabled. The .WRITE() method for varchar(max), nvarchar(max), and varbinary(max) columns, the .modify() method for xml and json columns, and JSON_MODIFY() on json columns cannot be used. |
 | <a id="20262"></a> 20262 | 10 | No | \[Data Recovery\]: Skipping data recovery for database ID %d because the database is part of a Basic Availability Group, which does not support data recovery. |
+| <a id="20263"></a> 20263 | 16 | No | \[Data Recovery\]: Failed to capture DDL for database ID %d and object ID %d because a required allocation or log operation failed. |
+| <a id="20264"></a> 20264 | 16 | No | \[Data Recovery\]: Unable to generate the recovery script because the information needed to recover a schema change is incomplete or invalid. Database ID: %d; transaction ID: %x:%x; object ID: %d. |
 | <a id="20500"></a> 20500 | 16 | No | The updatable Subscriber stored procedure '%s' does not exist. |
 | <a id="20501"></a> 20501 | 16 | No | Could not insert into sysarticleupdates using sp_articlecolumn. |
 | <a id="20502"></a> 20502 | 16 | No | Invalid '%s' value. Valid values are 'read only', 'sync tran', 'queued tran', or 'failover'. |

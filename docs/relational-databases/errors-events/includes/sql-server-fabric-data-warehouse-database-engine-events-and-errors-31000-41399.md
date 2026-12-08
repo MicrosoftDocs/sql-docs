@@ -2,7 +2,7 @@
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 11/12/2026
+ms.date: 12/10/2026
 ms.topic: include
 ---
 > [!NOTE]  
@@ -42,6 +42,7 @@ ms.topic: include
 | <a id="31208"></a> 31208 | 16 | No | A fulltext fragment table is missing. |
 | <a id="31209"></a> 31209 | 16 | No | Cannot create a full-text index on table or indexed view '%.\*ls.%.\*ls' because a previous full-text index drop is still being cleaned up. Try again later. |
 | <a id="31210"></a> 31210 | 16 | No | Cannot execute ALTER FULLTEXT INDEX on table or indexed view '%.\*ls' because an online full-text index rebuild is in progress. Wait for the rebuild to complete or stop the population before retrying the operation. |
+| <a id="31211"></a> 31211 | 16 | No | Cannot rebuild or drop the clustered index on table or indexed view '%.\*ls' because an online full-text index rebuild or a full population is in progress. Complete or stop the full-text operation before retrying. |
 | <a id="31601"></a> 31601 | 16 | No | The size of the provided %ls is %u bytes, which exceeds the maximum allowed size of %u bytes. |
 | <a id="31602"></a> 31602 | 10 | No | Received param '%.\*ls' successfully. |
 | <a id="31603"></a> 31603 | 10 | No | Received param '%d' successfully. |
@@ -163,6 +164,7 @@ ms.topic: include
 | <a id="31779"></a> 31779 | 16 | No | The AI service rejected the AI functions configuration of this session with error %d: %ls Review the settings applied with sp_aifunc_default_conf. |
 | <a id="31780"></a> 31780 | 17 | No | Failure occurred during authorization: %.\*ls %.\*ls (RootActivityId: %.\*ls) |
 | <a id="31781"></a> 31781 | 16 | No | Cannot ALTER user-defined function '%.\*ls' to EXTERNAL FUNCTION. Use DROP and CREATE instead. |
+| <a id="31782"></a> 31782 | 17 | No | Authorization token is too long. Decrease number of security groups. See [https://learn.microsoft.com/azure/synapse-analytics/known-issues#storage-access-issues-due-to-authorization-header-being-too-long](/azure/synapse-analytics/known-issues#storage-access-issues-due-to-authorization-header-being-too-long) for more information. |
 | <a id="31801"></a> 31801 | 17 | No | Incorrect JSON |
 | <a id="31802"></a> 31802 | 17 | No | JSON value casted to incorrect type |
 | <a id="31803"></a> 31803 | 17 | No | Missing JSON key '%ls' |
@@ -1581,6 +1583,7 @@ ms.topic: include
 | <a id="39171"></a> 39171 | 16 | No | Parameter '%ls' must be a Unicode (nvarchar or nvarchar(max)) string. |
 | <a id="39172"></a> 39172 | 16 | No | An extension request for '%.\*s' failed with HRESULT 0x%x. Request ID is %ls. |
 | <a id="39173"></a> 39173 | 16 | No | Stored procedure %ls returned a result set with an invalid schema. |
+| <a id="39174"></a> 39174 | 16 | No | Unable to retrieve required server information '%ls'. Error code: 0x%08x. |
 | <a id="40000"></a> 40000 | 16 | No | Replicated tables support only local (non-DTC) two-phase commit involving the master database. |
 | <a id="40001"></a> 40001 | 16 | No | Secondary kill was initiated during commit. |
 | <a id="40002"></a> 40002 | 16 | No | Replicated row is not found. |

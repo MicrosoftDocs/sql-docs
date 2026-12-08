@@ -5,11 +5,12 @@ description: Learn about best practices when using the link feature for Azure SQ
 author: danimir
 ms.author: danil
 ms.reviewer: vanto
-ms.date: 01/28/2026
+ms.date: 12/08/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: data-movement
 ms.custom: ignite-2023
 ms.topic: how-to
+ai-usage: ai-assisted
 ---
 # Managed Instance link best practices - Azure SQL Managed Instance
 [!INCLUDE[appliesto-sqlmi](../includes/appliesto-sqlmi.md)]
@@ -24,7 +25,7 @@ When SQL Server is primary, you can continue transaction log backups during seed
 
 The link feature replicates data by using the [distributed availability groups](/sql/database-engine/availability-groups/windows/distributed-availability-groups) technology based on Always On availability groups. Distributed availability group data replication is based on replicating transaction log records. The primary SQL Server instance can't truncate any transaction log records from the database until they're replicated to the database on the secondary replica. If network connection issues cause transaction log record replication to be slow or blocked, the log file keeps growing on the primary instance. The intensity of workload and the network speed determine the growth speed. If a network connection outage is prolonged and the workload on primary instance is heavy, the log file can take all available storage space.
 
-Regular transaction log backups allow inactive log records to become reusable when nothing else prevents truncation. They don't release records retained by trace flag 12381, replication, or an active transaction, and they don't shrink the physical log file. No extra action is necessary when SQL Managed Instance is primary since [log backups are already taken automatically](automated-backups-overview.md). Schedule regular SQL Server log backups based on your workload and monitor log usage and free disk space.
+Regular transaction log backups allow inactive log records to become reusable when nothing else prevents truncation. They don't release records retained by trace flag 12381, replication, or an active transaction, and they don't shrink the physical log file. When SQL Managed Instance is primary, [transaction log backups are taken automatically](automated-backups-overview.md), but you still need to monitor log usage and replication health. Automatic backups don't release log records retained for replication to an unavailable secondary SQL Server instance. See [Prevent transaction log buildup when the secondary is unavailable](#prevent-transaction-log-buildup-when-the-secondary-is-unavailable). Schedule regular SQL Server log backups based on your workload and monitor log usage and free disk space.
 
 You can use a Transact-SQL (T-SQL) script to back up the log file, such as the sample provided in this section. Replace the placeholders in the sample script with name of your database, name and path of the backup file, and the description.
 
@@ -55,6 +56,32 @@ In this example, the database has used 76% of the available log, with an absolut
 
 > [!NOTE]
 > When participating in a link, SQL Managed Instance takes automated full and transaction log backups whether or not it's the primary replica. Differential backups aren't taken, which can lead to longer restore times. 
+
+## Prevent transaction log buildup when the secondary is unavailable
+
+If the secondary replica stops, disconnects, or becomes unavailable, the primary retains transaction log records needed for replication. As write transactions continue on the primary, the transaction log grows until replication resumes. If the log reaches its storage limit, write transactions can fail. Transaction log backups alone don't release log records retained for replication.
+
+Monitor transaction log usage, log growth rate, available storage, and replication health on the primary. Configure alerts that give you enough time to restore replication before the log or its underlying storage fills up. Choose alert thresholds based on your workload's log generation rate and the time needed to bring the secondary back online.
+
+### SQL Server is primary
+
+In this scenario, SQL Server is the primary replica and SQL Managed Instance is the secondary replica. You can [stop and start](instance-stop-start-how-to.md) the secondary SQL managed instance only if it uses the [Azure SQL Managed Instance free offer](free-offer.md) in the General Purpose service tier with single-database mode links. If you stop the secondary while writes continue on SQL Server, replication stops and the transaction log grows on SQL Server. Without enough log storage on SQL Server, this growth can cause write transactions on SQL Server to fail.
+
+Before stopping a secondary SQL managed instance, ensure that the primary SQL Server instance has enough transaction log storage for the planned downtime and the time needed for replication to catch up. Account for periods of increased write activity, and don't rely only on a scheduled start.
+
+If transaction log usage grows rapidly or available storage becomes low, start the secondary SQL managed instance promptly and verify that replication resumes. If necessary, reduce write activity on SQL Server while replication catches up.
+
+As a last resort, if you can't restore replication before the transaction log fills up, remove the link to release the log records retained for replication. Then take a transaction log backup to truncate the log so eligible inactive log space can be reused. If truncation is still blocked, see [Troubleshoot a full transaction log](/sql/relational-databases/logs/troubleshoot-a-full-transaction-log-sql-server-error-9002).
+
+Removing the link stops replication and requires you to recreate the link to resume it. The secondary doesn't contain changes that hadn't replicated before the link was removed.
+
+### SQL Managed Instance is primary
+
+In this scenario, SQL Managed Instance is the primary replica and SQL Server is the secondary replica. If the secondary SQL Server instance becomes unavailable while write transactions continue on SQL Managed Instance, the transaction log grows on SQL Managed Instance. The secondary might become unavailable for various reasons, including a SQL Server outage or network interruption.
+
+Restore availability and connectivity to the secondary SQL Server instance promptly, and verify that replication resumes. Automated log backups on SQL Managed Instance don't release log records retained for replication to the unavailable secondary SQL Server instance.
+
+Azure service monitoring alerts Microsoft engineering to critical transaction log buildup on SQL Managed Instance. As a last resort, Microsoft engineering might remove the link to protect the availability of the primary managed instance. If the link is removed, you must recreate it to resume replication.
 
 ## Match performance capacity between replicas
 

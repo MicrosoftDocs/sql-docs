@@ -11,8 +11,6 @@ ms.subservice: data-movement
 ms.topic: how-to
 ai-usage: ai-assisted
 ms.custom:
-  - ignite-2023
-  - build-2024
   - sfi-image-nochange
 ---
 

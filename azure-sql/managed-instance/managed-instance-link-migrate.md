@@ -10,8 +10,6 @@ ms.service: azure-sql-managed-instance
 ms.subservice: data-movement
 ms.topic: how-to
 ai-usage: ai-assisted
-ms.custom:
-  - ignite-2023
 ---
 
 # Migrate with the link - Azure SQL Managed Instance

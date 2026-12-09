@@ -9,9 +9,6 @@ ms.date: 08/27/2025
 ms.service: azure-sql-managed-instance
 ms.subservice: service-overview
 ms.topic: concept-article
-ms.custom:
-  - ignite-2023
-  - ignite-2024
 ---
 
 # Virtual cluster architecture - Azure SQL Managed Instance

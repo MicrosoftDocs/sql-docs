@@ -11,9 +11,6 @@ ms.subservice: service-overview
 ms.topic: concept-article
 ms.custom:
   - fasttrack-edit
-  - build-2023
-  - build-2023-dataai
-  - ignite-2023
   - sfi-image-nochange
 ---
 

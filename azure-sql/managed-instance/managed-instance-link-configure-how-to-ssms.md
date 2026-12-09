@@ -8,7 +8,6 @@ ms.reviewer: vanto
 ms.date: 12/04/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: data-movement
-ms.custom: ignite-2023, build-2024
 ms.topic: how-to
 ai-usage: ai-assisted
 ---

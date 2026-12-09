@@ -11,7 +11,6 @@ ms.subservice: deployment-configuration
 ms.topic: how-to
 ms.custom:
   - sqldbrb=1
-  - ignite-2023
 ---
 
 # Determine required subnet size and range for Azure SQL Managed Instance

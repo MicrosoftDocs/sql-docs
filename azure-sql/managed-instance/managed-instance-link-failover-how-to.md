@@ -8,7 +8,6 @@ ms.reviewer: vanto
 ms.date: 11/18/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: data-movement
-ms.custom: ignite-2023
 ms.topic: how-to
 ---
 # Fail over link - Azure SQL Managed Instance

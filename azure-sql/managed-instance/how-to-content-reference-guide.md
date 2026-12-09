@@ -11,7 +11,6 @@ ms.subservice: deployment-configuration
 ms.topic: concept-article
 ms.custom:
   - sqldbrb=1
-  - ignite-2023
 monikerRange: "=azuresql||=azuresql-mi"
 ---
 # Azure SQL Managed Instance content reference

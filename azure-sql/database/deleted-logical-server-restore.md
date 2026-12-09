@@ -20,7 +20,7 @@ This article explains how to configure soft delete retention for your [logical s
 After you enable soft delete retention, you can list and restore a deleted logical server to its original state during the retention window. You can configure a soft delete retention period for your logical server and restore a deleted server by using the Azure portal, PowerShell, or the Azure CLI.
 
 > [!IMPORTANT]  
-> The ability to configure a soft delete retention period and restore a deleted logical server is currently in [preview](doc-changes-updates-release-notes-whats-new.md#preview). Any logical server older than two years automatically has a soft delete retention period of seven days. Logical servers less than two years old have soft delete retention disabled by default.
+> The ability to configure a soft delete retention period and restore a deleted logical server is currently in [preview](doc-changes-updates-release-notes-whats-new.md#preview). Any logical server older than 90 days automatically has a soft delete retention period of seven days as a way to protect the server from accidental deletion. This protection can be removed if not needed, as described later in the document.
 
 ## Overview
 

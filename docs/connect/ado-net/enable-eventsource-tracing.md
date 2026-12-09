@@ -150,7 +150,7 @@ On Linux, macOS, or Windows, dotnet-trace can be used to capture traces. The dot
 
 1. [Install dotnet-trace](/dotnet/core/diagnostics/dotnet-trace#install).
 
-1. Run dotnet-trace. The `--providers` parameter requires the provider name and keywords to be specified for traces from Microsoft.Data.SqlClient. The keywords option is a sum of the keyword values in the [event keywords table](#keywords) converted to hexadecimal. To collect all events at the verbose level of `MyApplication` from the start of the application, the sum of keywords is 8191 and `1FFF` in hexadecimal. The verbose level is specified in this command by `5`. The `1FFF` value includes the `AdvancedTraceBin` keyword. To exclude it, use `1EFF` instead.
+1. Run dotnet-trace. The `--providers` parameter requires the provider name and keywords to specify traces from Microsoft.Data.SqlClient. The keywords option is a sum of the keyword values in the [event keywords table](#keywords) converted to hexadecimal. To collect all events at the verbose level of `MyApplication` from the start of the application, use a sum of keywords of 8191 and `1FFF` in hexadecimal. Specify the verbose level in this command by `5`. The `1FFF` value includes the `AdvancedTraceBin` keyword. To exclude it, use `1EFF` instead.
 
    ```bash
    dotnet-trace collect --providers Microsoft.Data.SqlClient.EventSource:1FFF:5 -- dotnet MyApplication.dll

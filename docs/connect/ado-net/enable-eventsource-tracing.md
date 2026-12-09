@@ -4,7 +4,7 @@ description: Describes how to enable event tracing or logging in SqlClient by im
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, paulmedynski, cmalhotra
-ms.date: 09/27/2024
+ms.date: 12/08/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -41,6 +41,9 @@ Microsoft.Data.SqlClient.EventSource
 | StateDump | 1024 | Turns on capturing full state dump of `SqlConnection` |
 | SNITrace | 2048 | Turns on capturing flow trace events from Managed Networking implementation (only applicable in .NET Core) |
 | SNIScope | 4096 | Turns on capturing scope events from Managed Networking implementation (only applicable in .NET Core) |
+
+> [!CAUTION]
+> Use discretion when you enable the `AdvancedTraceBin` keyword. It captures raw data buffers, which might include sensitive information. Enable it only when you need it to troubleshoot an issue, and turn it off afterward. Store trace files securely, limit who can collect and read them, and review their contents before you share them.
 
 ## Example
 
@@ -147,7 +150,7 @@ On Linux, macOS, or Windows, dotnet-trace can be used to capture traces. The dot
 
 1. [Install dotnet-trace](/dotnet/core/diagnostics/dotnet-trace#install).
 
-1. Run dotnet-trace. The `--providers` parameter requires the provider name and keywords to be specified for traces from Microsoft.Data.SqlClient. The keywords option is a sum of the keyword values in the [event keywords table](#keywords) converted to hexadecimal. To collect all events at the verbose level of `MyApplication` from the start of the application, the sum of keywords is 8191 and `1FFF` in hexadecimal. The verbose level is specified in this command by `5`.
+1. Run dotnet-trace. The `--providers` parameter requires the provider name and keywords to be specified for traces from Microsoft.Data.SqlClient. The keywords option is a sum of the keyword values in the [event keywords table](#keywords) converted to hexadecimal. To collect all events at the verbose level of `MyApplication` from the start of the application, the sum of keywords is 8191 and `1FFF` in hexadecimal. The verbose level is specified in this command by `5`. The `1FFF` value includes the `AdvancedTraceBin` keyword. To exclude it, use `1EFF` instead.
 
    ```bash
    dotnet-trace collect --providers Microsoft.Data.SqlClient.EventSource:1FFF:5 -- dotnet MyApplication.dll

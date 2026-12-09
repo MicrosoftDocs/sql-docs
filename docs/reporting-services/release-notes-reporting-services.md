@@ -2,7 +2,7 @@
 title: "Release notes for Reporting Services 2017 and later"
 description: Learn details about the changes in SQL Server Reporting Services (SSRS), for versions 2017 and later.
 ms.reviewer: petebro
-ms.date: 10/26/2026
+ms.date: 12/08/2026
 ms.service: reporting-services
 ms.subservice: reporting-services
 ms.topic: release-notes
@@ -20,6 +20,13 @@ This article describes changes in [!INCLUDE[ssnoversion](../includes/ssnoversion
 For the release notes for Report Viewer controls, see [Release notes for the Report Viewer controls for WebForms and WinForms of SSRS](application-integration/release-notes-ssrs-application-integration.md).
 
 ## SQL Server 2022 Reporting Services
+
+## 16.0.1123.6, YYYY/MM/DD (pending publication)
+
+*(Product Version: 16.0.1123.6)*
+
+- Fixed an issue where starting the report server service queried the `Win32_Product` WMI class and triggered Windows Installer (`MsiInstaller`) product verification and reconfiguration events.
+- Security improvements.
 
 ## 16.0.1120.8, 2026/10/27
 *(Product Version: 16.0.1120.8)*

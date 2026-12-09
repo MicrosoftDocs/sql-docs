@@ -5,10 +5,10 @@ description: Learn how to configure a link between SQL Server and Azure SQL Mana
 author: danimir
 ms.author: danil
 ms.reviewer: vanto
-ms.date: 11/18/2026
+ms.date: 12/09/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: data-movement
-ms.custom: devx-track-azurepowershell, devx-track-azurecli, ignite-2023, build-2024
+ms.custom: devx-track-azurepowershell, devx-track-azurecli
 ms.topic: how-to
 ---
 
@@ -344,9 +344,11 @@ SELECT * FROM sys.certificates
 
 ### Validate the certificate chain
 
-Scheduled or unintentional changes to certificates can degrade the link. To avoid disruptions, it's important to periodically [validate the certificate chain](managed-instance-link-best-practices.md#validate-the-certificate-chain-on-sql-server) on SQL Server. 
+SQL Server must validate the certificate chain from SQL Managed Instance to accept automatically rotated endpoint certificates. If SQL Server can't validate and accept a replacement certificate, authentication between SQL Server and SQL Managed Instance fails and replication through the link stops.
 
-Skip this step if you're configuring a new link or have recently imported the certificates as described in the previous sections.
+Validation requires outbound internet connectivity from the SQL Server host. For validation commands, troubleshooting guidance, and manual certificate replacement in environments without the required internet access, see [Validate the certificate chain on SQL Server](managed-instance-link-best-practices.md#validate-the-certificate-chain-on-sql-server).
+
+Skip the validation commands if you're configuring a new link or recently imported the certificates as described in the previous sections. However, ensure that your environment supports certificate validation for subsequent automatic certificate rotations, or plan to import replacement certificates manually.
 
 ## Secure the database mirroring endpoint
 

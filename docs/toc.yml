@@ -7921,6 +7921,8 @@ items:
           href: relational-databases/security/encryption/sql-server-connector-maintenance-troubleshooting.md
         - name: SQL Server Connector logging
           href: relational-databases/security/encryption/sql-server-connector-registry-modification.md
+        - name: Upgrade SQL Server Connector for TDE
+          href: relational-databases/security/encryption/sql-server-connector-migrate-connector.md
       - name: Back up service master key
         href: relational-databases/security/encryption/back-up-the-service-master-key.md
       - name: Restore service master key

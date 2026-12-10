@@ -64,7 +64,7 @@ The following table lists features of Azure SQL Database that became generally a
 
 | Feature | GA Month | Details |
 | --- | --- | --- |
-| **AES keys for transparent data encryption** | The TDE protector for Azure SQL Database can now be backed by symmetric (AES) keys stored in Azure Key Vault Premium and Azure Key Vault Managed HSM, in addition to asymmetric (RSA) keys. For more information, see [Azure SQL transparent data encryption with customer-managed key](transparent-data-encryption-byok-overview.md). |
+| **AES keys for transparent data encryption** | November 2026 | The TDE protector for Azure SQL Database can now be backed by symmetric (AES) keys stored in Azure Key Vault Premium and Azure Key Vault Managed HSM, in addition to asymmetric (RSA) keys. For more information, see [Azure SQL transparent data encryption with customer-managed key](transparent-data-encryption-byok-overview.md). |
 | **Multiple geo-replicas for Hyperscale** | November 2026 | You can create up to four geo-replicas for Azure SQL Hyperscale. Learn more about [multiple geo-replicas for Hyperscale](service-tier-hyperscale-replicas.md?view=azuresql). |
 | **Restart a database or an elastic pool in the Azure portal** | November 2026 | You can [restart your SQL database or elastic pool](restart-database.md) from the Azure portal. |
 | **Approximate or fuzzy string matching** | November 2026 | Check if two strings are similar, and calculate the difference between two strings. Use this capability to identify strings that might be different because of character corruption. [What is fuzzy string matching?](/sql/relational-databases/fuzzy-string-match/overview) |

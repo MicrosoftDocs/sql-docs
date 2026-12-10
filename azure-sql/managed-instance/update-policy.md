@@ -72,7 +72,7 @@ When you use the **Always-up-to-date** update policy, consider the following poi
 
 ## Lifecycle of update policy
 
-The **SQL Server 2022** and **SQL Server 2025** update policies each have a five-year lifecycle, aligned with the mainstream support period of [SQL Server 2022](https://learn.microsoft.com/lifecycle/products/sql-server-2022) and [SQL Server 2025](https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2025), respectively.
+The **SQL Server 2022** and **SQL Server 2025** update policies each have a five-year lifecycle, aligned with the mainstream support period of [SQL Server 2022](https://learn.microsoft.com/lifecycle/products/sql-server-2022) and [SQL Server 2025](/lifecycle/products/sql-server-2025), respectively.
 At the end of this period, Microsoft automatically transitions any remaining instances using the expiring update policy to the update policy corresponding to the latest SQL Server major version available at that time. 
 
 > [!TIP]

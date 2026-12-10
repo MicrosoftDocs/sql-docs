@@ -314,6 +314,50 @@ For more information about business continuity choices, see [Overview of busines
 > [!NOTE]  
 > If you plan to use geo-restore as disaster-recovery solution, we recommend that you conduct periodic drills to verify application tolerance to any loss of recent data modifications, along with all operational aspects of the recovery procedure.
 
+
+### Network security perimeter and geo-restore (preview)
+
+> [!NOTE]  
+> A [network security perimeter](network-security-perimeter.md) (preview) applies to Azure SQL Database only. Azure SQL Managed Instance isn't an onboarded resource, so this section doesn't apply to it. For the current list, see [Onboarded private link resources](/azure/private-link/network-security-perimeter-concepts#onboarded-private-link-resources).
+
+When the source or target logical server is associated with a [network security perimeter](network-security-perimeter.md) (preview), the restore request is validated with the perimeter configuration. Geo-restore is a platform-managed operation and doesn't require a managed identity.
+
+When you submit the request, the service checks outbound access for the source logical server and inbound access on the target logical server, and then either starts the restore or blocks it. Because the source region might be unavailable, the outbound check runs in the source region's paired region. The inbound check runs in the target logical server's region.
+
+#### Supported configurations
+
+Geo-restore works in both transition and enforced mode. Transition mode records traffic but doesn't block it, so a geo-restore can succeed before any rules exist. You should still configure the required rules before you switch to enforced mode.
+
+In enforced mode, the service blocks a geo-restore that's missing a required rule. The rules you need depend on where each logical server is:
+
+| Source logical server | Target logical server | Access rules required |
+|---|---|---|
+| In a perimeter | In the same perimeter | None. Resources in the same perimeter can always reach each other. |
+| In a perimeter | In a different perimeter | Outbound rule for the source and inbound rule for the target. |
+| In a perimeter | Not in a perimeter | Outbound rule for the source. |
+| Not in a perimeter | In a perimeter | Inbound rule for the target. |
+| Not in a perimeter | Not in a perimeter | None. |
+
+#### Configure access rules for a geo-restore
+
+1. Associate the logical servers that take part in the geo-restore with their perimeters. They start in transition mode by default.
+1. If the source logical server is in a perimeter and the target logical server isn't in the same perimeter, add an outbound FQDN rule to the source logical server's perimeter profile that allows the target logical server's FQDN, for example `targetserver.database.windows.net`.
+1. If the target logical server is in a perimeter and the source logical server isn't in the same perimeter, add an inbound rule to the target logical server's perimeter profile. Geo-restore traffic to the target originates in Azure SQL's management layer rather than at the source logical server, so allow the source logical server's subscription ID or the `SqlManagement` service tag.
+1. Keep the logical servers in transition mode, start a test geo-restore, and confirm that it succeeds. Review the [network security perimeter diagnostic logs](/azure/private-link/network-security-perimeter-diagnostic-logs) to confirm that no unexpected denials were recorded.
+1. Switch to enforced mode only after you confirm that the required rules are configured correctly.
+
+#### Plan for a regional outage
+
+Geo-restore is usually needed when a region is unavailable, so set up perimeter associations and access rules ahead of time, and include geo-restore in your disaster recovery drills.
+
+> [!IMPORTANT]
+> Don't plan on changing the source logical server's perimeter rules during an outage. A rule update made while the source region is unavailable can succeed in the perimeter without reaching Azure SQL, so the geo-restore is still evaluated against the earlier rules and can be blocked. Outbound rules name the target by FQDN, so decide which logical server you'll restore to, and add its rules, before you need them.
+
+A geo-restore can also be affected if the region that hosts a perimeter or a key vault is unavailable. This condition matters if your database uses a [customer-managed TDE key](transparent-data-encryption-byok-overview.md), because the target logical server needs the key to restore the backup. To reduce this risk:
+
+- When possible, associate the key vault with the same perimeter profile as the logical server.
+- If the key vault and the logical server must be in separate perimeters, create those perimeters in different regions, so a single regional outage doesn't affect both.
+
 ## Restore database to another server
 
 You can use the following methods to restore a database to another server:

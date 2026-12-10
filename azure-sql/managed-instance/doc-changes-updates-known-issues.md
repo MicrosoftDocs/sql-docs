@@ -77,7 +77,10 @@ Dev/Test subscriptions don't include a service level agreement (SLA), and they s
 
 This problem is known, and we're working on a fix. After the fix is released, changing the subscription offer type to Dev/Test automatically sets the instance's maintenance window to the system default, so you can continue to manage the instance.
 
-**Workaround**: Change the subscription offer type back to the original production offer. After the subscription is restored to the production offer, you can manage the instance again.
+**Workaround**: Use one of the following options:
+
+- Change the subscription offer type back to the original production offer. After the change, you can manage the instance again. Depending on your billing account and agreement type, changing the offer type back to production might not be possible.
+- [Contact Microsoft Support](https://azure.microsoft.com/support/create-ticket/) to change the instance's maintenance window to the system default. Use this option if you want to keep the Dev/Test subscription, or if you can't change the offer type back to production.
 
 ### tempdb file layout might differ between replicas after a failed file operation
 

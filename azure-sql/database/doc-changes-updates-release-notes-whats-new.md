@@ -5,7 +5,7 @@ description: Learn about the new features and documentation improvements for Azu
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 11/30/2026
+ms.date: 12/10/2026
 ms.service: azure-sql-database
 ms.subservice: service-overview
 ms.topic: whats-new
@@ -64,6 +64,7 @@ The following table lists features of Azure SQL Database that became generally a
 
 | Feature | GA Month | Details |
 | --- | --- | --- |
+| **Measure synchronization lag for Azure SQL Database geo replicas in the Azure portal** | December 2026 | The *replication_lag_seconds* metric in Azure Monitor can be used to determine the length of time a secondary lags behind the primary database. For more information, see[Monitor Azure SQL Database with metrics and alerts](https://learn.microsoft.com/en-us/azure/azure-sql/database/monitoring-metrics-alerts?view=azuresql#use-metrics-to-monitor-databases-and-elastic-pools)
 | **AES keys for transparent data encryption** | November 2026 | The TDE protector for Azure SQL Database can now be backed by symmetric (AES) keys stored in Azure Key Vault Premium and Azure Key Vault Managed HSM, in addition to asymmetric (RSA) keys. For more information, see [Azure SQL transparent data encryption with customer-managed key](transparent-data-encryption-byok-overview.md). |
 | **Multiple geo-replicas for Hyperscale** | November 2026 | You can create up to four geo-replicas for Azure SQL Hyperscale. Learn more about [multiple geo-replicas for Hyperscale](service-tier-hyperscale-replicas.md?view=azuresql). |
 | **Restart a database or an elastic pool in the Azure portal** | November 2026 | You can [restart your SQL database or elastic pool](restart-database.md) from the Azure portal. |

@@ -18,6 +18,8 @@ The SqlPackage publish operation incrementally updates the schema of a target da
 
 [!INCLUDE [entra-id](../../includes/entra-id-hard-coded.md)]
 
+SqlPackage doesn't require signed `.dacpac` files. If you choose to enforce a signed-artifact workflow, verify the file's signature against an approved signer before publishing. SqlPackage doesn't perform this external verification. See [Secure SqlPackage output files](sqlpackage-secure-output-files.md).
+
 ## Command-line syntax
 
 **SqlPackage** initiates the actions specified using the parameters, properties, and SQLCMD variables specified on the command line.  

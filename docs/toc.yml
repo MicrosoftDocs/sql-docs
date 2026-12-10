@@ -8759,6 +8759,8 @@ items:
       href: tools/sqlpackage/cli-reference.md
     - name: SqlPackage in development pipelines
       href: tools/sqlpackage/sqlpackage-pipelines.md
+    - name: Secure SqlPackage output files
+      href: tools/sqlpackage/sqlpackage-secure-output-files.md
     - name: SqlPackage Actions
       items:
       - name: SqlPackage Extract

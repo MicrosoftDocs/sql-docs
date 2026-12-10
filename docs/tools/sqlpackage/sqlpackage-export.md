@@ -18,6 +18,8 @@ The SqlPackage Export action exports a connected database to a BACPAC file (.bac
 
 [!INCLUDE [entra-id](../../includes/entra-id-hard-coded.md)]
 
+Signing is optional. If you choose a signed-artifact workflow, sign the generated `.bacpac` after export and verify its signature before import. See [Secure SqlPackage output files](sqlpackage-secure-output-files.md).
+
 > [!NOTE]
 > SqlPackage export performs best for databases under 200GB. For larger databases, you may want to optimize the operation using properties available in this article and tips in [Troubleshooting with SqlPackage](./troubleshooting-issues-and-performance-with-sqlpackage.md) or alternatively achieve database portability through [data in parquet files](sqlpackage-with-data-in-parquet-files.md).
 

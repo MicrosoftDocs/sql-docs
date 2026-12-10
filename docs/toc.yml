@@ -12116,18 +12116,30 @@ items:
         href: relational-databases/system-dynamic-management-objects/change-tracking-sys-dm-tran-commit-table.md
     - name: Change event streaming
       items:
-      - name: sys.sp_enable_event_stream
-        href: relational-databases/system-stored-procedures/sys-sp-enable-event-stream-transact-sql.md
-      - name: sys.sp_disable_event_stream
-        href: relational-databases/system-stored-procedures/sys-sp-disable-event-stream-transact-sql.md
-      - name: sys.sp_create_event_stream_group
-        href: relational-databases/system-stored-procedures/sys-sp-create-event-stream-group-transact-sql.md
-      - name: sys.sp_drop_event_stream_group
-        href: relational-databases/system-stored-procedures/sys-sp-drop-event-stream-group-transact-sql.md
-      - name: sys.sp_add_object_to_event_stream_group
-        href: relational-databases/system-stored-procedures/sys-sp-add-object-to-event-stream-group-transact-sql.md
-      - name: sys.sp_remove_object_from_event_stream_group
-        href: relational-databases/system-stored-procedures/sys-sp-remove-object-from-event-stream-group-transact-sql.md
+      - name: sys.sp_enable_change_event_stream
+        href: relational-databases/system-stored-procedures/sys-sp-enable-change-event-stream-transact-sql.md
+      - name: sys.sp_disable_change_event_stream
+        href: relational-databases/system-stored-procedures/sys-sp-disable-change-event-stream-transact-sql.md
+      - name: sys.sp_create_change_event_stream_group
+        href: relational-databases/system-stored-procedures/sys-sp-create-change-event-stream-group-transact-sql.md
+      - name: sys.sp_drop_change_event_stream_group
+        href: relational-databases/system-stored-procedures/sys-sp-drop-change-event-stream-group-transact-sql.md
+      - name: sys.sp_add_object_to_change_event_stream_group
+        href: relational-databases/system-stored-procedures/sys-sp-add-object-to-change-event-stream-group-transact-sql.md
+      - name: sys.sp_remove_object_from_change_event_stream_group
+        href: relational-databases/system-stored-procedures/sys-sp-remove-object-from-change-event-stream-group-transact-sql.md
+      - name: sys.sp_help_change_event_stream
+        href: relational-databases/system-stored-procedures/sys-sp-help-change-event-stream-transact-sql.md
+      - name: sys.sp_help_change_event_stream_settings
+        href: relational-databases/system-stored-procedures/sys-sp-help-change-event-stream-settings-transact-sql.md
+      - name: sys.sp_help_change_event_stream_groups
+        href: relational-databases/system-stored-procedures/sys-sp-help-change-event-stream-groups-transact-sql.md
+      - name: sys.sp_help_change_event_stream_tables
+        href: relational-databases/system-stored-procedures/sys-sp-help-change-event-stream-tables-transact-sql.md
+      - name: sys.dm_change_event_stream_errors
+        href: relational-databases/system-dynamic-management-objects/sys-dm-change-event-stream-errors-transact-sql.md
+      - name: sys.dm_change_event_stream_log_scan_sessions
+        href: relational-databases/system-dynamic-management-objects/sys-dm-change-event-stream-log-scan-sessions-transact-sql.md
     - name: Common Language Runtime
       href: relational-databases/system-dynamic-management-objects/common-language-runtime-related-dynamic-management-views-transact-sql.md
       items:

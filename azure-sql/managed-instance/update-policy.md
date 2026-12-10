@@ -58,7 +58,7 @@ When you use the SQL Server 2022 update policy, consider the following points:
 - You might not have access to some of the latest SQL engine features and benefits available to Azure SQL Managed Instance with the **Always-up-to-date** update policy.
 
 > [!IMPORTANT]
-> - The **SQL Server 2022** update policy will reach **end of life in January 2028**, when [mainstream support for SQL Server 2022 ends](/lifecycle/products/sql-server-2022). After that, any remaining instances with **SQL Server 2022** update policy configured will be moved to the update policy for the latest major SQL Server release available at that time.
+> - The **SQL Server 2022** update policy reaches **end of life in January 2028**, when [mainstream support for SQL Server 2022 ends](/lifecycle/products/sql-server-2022). After that date, the update policy for any remaining instances with **SQL Server 2022** update policy configured moves to the update policy for the latest major SQL Server release available at that time.
 
 ## Always-up-to-date update policy
 

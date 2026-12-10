@@ -58,6 +58,7 @@ This article lists the currently known issues with [Azure SQL Managed Instance](
 | [Cross-database Service Broker dialogs need reinitialization after service tier upgrade](#cross-database-service-broker-dialogs-need-reinitialization-after-service-tier-upgrade) | August 2019 | Resolved | January 2020 |
 | [Impersonation of Microsoft Entra login types isn't supported](#impersonation-of-azure-ad-login-types-isnt-supported) | July 2019 | No Workaround | |
 | [Transactional replication must be reconfigured after geo-failover](#transactional-replication-must-be-reconfigured-after-geo-failover) | March 2019 | No Workaround | |
+| [Database restores might succeed after removing a customer-managed key](#database-restores-might-succeed-after-removing-a-customer-managed-key) | | No resolution | |
 | [Exceeding storage space with small database files](#exceeding-storage-space-with-small-database-files) | | Has workaround | |
 | [GUID values shown instead of database names](#guid-values-shown-instead-of-database-names) | | Has workaround | |
 | [Error logs aren't persisted](#error-logs-arent-persisted) | | No Workaround | |
@@ -259,6 +260,14 @@ WHERE database_id > 4;
 CLR modules in SQL Managed Instance and linked servers or distributed queries that reference a current instance sometimes can't resolve the IP of a local instance. This error is a transient issue.
 
 ## No resolution
+
+### Database restores might succeed after removing a customer-managed key
+
+After you remove a customer-managed key (CMK) from the target Azure SQL Managed Instance configuration, database restores that require that key might still succeed unexpectedly.
+
+A delay between the configuration update and key removal from the database engine can leave the key temporarily cached on the instance. Until removal completes, the engine might continue to use the key for restore operations.
+
+**Workaround:** No customer-side workaround is available. Don't rely on removing the key from the managed instance configuration to immediately prevent database restores.
 
 ### Incorrect UTC qualifier for the committime CES value
 

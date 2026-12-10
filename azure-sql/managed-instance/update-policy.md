@@ -76,7 +76,7 @@ The **SQL Server 2022** and **SQL Server 2025** update policies each have a five
 At the end of this period, Microsoft automatically transitions any remaining instances using the expiring update policy to the update policy corresponding to the latest SQL Server major version available at that time. 
 
 > [!TIP]
-> - We recommend changing your update policy before it expires. This gives you control over which update policy to move to and when to make the change, allowing you to align the transition with your application release schedules, maintenance windows, and other planned changes.
+> - We recommend changing your update policy before it expires. This recommendation gives you control over which update policy to move to and when to make the change. You can align the transition with your application release schedules, maintenance windows, and other planned changes.
 
 The **Always-up-to-date update** policy follows the [Modern Lifecycle Policy](/lifecycle/policies/modern) and has no fixed expiration date.
 

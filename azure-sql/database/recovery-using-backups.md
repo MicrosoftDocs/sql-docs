@@ -353,7 +353,7 @@ Geo-restore is usually needed when a region is unavailable, so set up perimeter 
 > [!IMPORTANT]
 > Don't plan on changing the source logical server's perimeter rules during an outage. A rule update made while the source region is unavailable can succeed in the perimeter without reaching Azure SQL, so the geo-restore is still evaluated against the earlier rules and can be blocked. Outbound rules name the target by FQDN, so decide which logical server you'll restore to, and add its rules, before you need them.
 
-A geo-restore can also be affected if the region that hosts a perimeter or a key vault is unavailable. This matters if your database uses a [customer-managed TDE key](transparent-data-encryption-byok-overview.md), because the target logical server needs the key to restore the backup. To reduce this risk:
+A geo-restore can also be affected if the region that hosts a perimeter or a key vault is unavailable. This condition matters if your database uses a [customer-managed TDE key](transparent-data-encryption-byok-overview.md), because the target logical server needs the key to restore the backup. To reduce this risk:
 
 - When possible, associate the key vault with the same perimeter profile as the logical server.
 - If the key vault and the logical server must be in separate perimeters, create those perimeters in different regions, so a single regional outage doesn't affect both.

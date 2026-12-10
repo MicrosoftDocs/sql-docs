@@ -5,7 +5,7 @@ description: Learn about the currently known issues with Azure SQL Managed Insta
 author: danimir
 ms.author: danil
 ms.reviewer: vanto
-ms.date: 11/18/2026
+ms.date: 12/10/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: service-overview
 ms.topic: troubleshooting-known-issue
@@ -23,6 +23,7 @@ This article lists the currently known issues with [Azure SQL Managed Instance](
 
 | Issue | Date discovered | Status | Date resolved |
 | --- | --- | --- | --- |
+| [Can't manage instance after changing subscription offer from production to Dev/Test with a non-default maintenance window](#cant-manage-instance-after-changing-subscription-offer-from-production-to-devtest-with-a-non-default-maintenance-window) | December 2026 | Has workaround | |
 | [Committime incorrectly appends Z suffix in change event streaming messages](#incorrect-utc-qualifier-for-the-committime-ces-value) | August 2026 | No resolution | |
 | [`tempdb` file layout might differ between replicas after a failed file operation](#tempdb-file-layout-might-differ-between-replicas-after-a-failed-file-operation) | July 2026 | Has workaround | |
 | [Linked server queries that use MSDASQL fail with error 7416](#linked-server-queries-that-use-msdasql-fail-with-error-7416) | April 2026 | Has workaround | |
@@ -69,6 +70,14 @@ This article lists the currently known issues with [Azure SQL Managed Instance](
 | Contained databases not supported in SQL Managed Instance | | Resolved | August 2019 |
 
 ## Has workaround
+
+### Can't manage instance after changing subscription offer from production to Dev/Test with a non-default maintenance window
+
+Dev/Test subscriptions don't include a service level agreement (SLA), and they support only the system default [maintenance window](../database/maintenance-window.md). If you change the offer type of the subscription that hosts your SQL managed instance from a production offer to a Dev/Test offer, and the instance is configured with a maintenance window other than the system default, you can no longer manage the instance. Management operations, such as scaling, updating instance settings, or changing the maintenance window, fail.
+
+This problem is known, and we're working on a fix. After the fix is released, changing the subscription offer type to Dev/Test automatically sets the instance's maintenance window to the system default, so you can continue to manage the instance.
+
+**Workaround**: Change the subscription offer type back to the original production offer. After the subscription is restored to the production offer, you can manage the instance again.
 
 ### tempdb file layout might differ between replicas after a failed file operation
 

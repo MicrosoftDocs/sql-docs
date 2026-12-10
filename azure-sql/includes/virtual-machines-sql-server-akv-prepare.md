@@ -1,8 +1,9 @@
 ---
 title: "Include file"
 description: "Include file"
-author: adbadram
-ms.author: diberry
+author: bluefooted
+ms.author: pamela
+ms.reviewer: diberry
 ms.date: 04/30/2018
 ms.service: azure-vm-sql-server
 ms.subservice: security

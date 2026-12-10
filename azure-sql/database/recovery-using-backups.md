@@ -320,7 +320,7 @@ For more information about business continuity choices, see [Overview of busines
 > [!NOTE]  
 > A [network security perimeter](network-security-perimeter.md) (preview) applies to Azure SQL Database only. Azure SQL Managed Instance isn't an onboarded resource, so this section doesn't apply to it. For the current list, see [Onboarded private link resources](/azure/private-link/network-security-perimeter-concepts#onboarded-private-link-resources).
 
-When the source or target logical server is associated with a [network security perimeter](network-security-perimeter.md) (preview), the perimeter validates the geo-restore request. Geo-restore is a platform-managed operation and doesn't require a managed identity.
+When the source or target logical server is associated with a [network security perimeter](network-security-perimeter.md) (preview), the restore request is validated with the perimeter configuration. Geo-restore is a platform-managed operation and doesn't require a managed identity.
 
 When you submit the request, the service checks outbound access for the source logical server and inbound access on the target logical server, and then either starts the restore or blocks it. Because the source region might be unavailable, the outbound check runs in the source region's paired region. The inbound check runs in the target logical server's region.
 

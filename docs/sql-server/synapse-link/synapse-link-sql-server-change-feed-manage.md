@@ -3,7 +3,7 @@ title: "Manage Azure Synapse Link for SQL Server and Azure SQL Database"
 description: Learn about managing the Azure Synapse Link change feed with T-SQL.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: imotiwala
+ms.reviewer: imotiwala, nanikolic
 ms.date: 10/31/2025
 ms.service: sql
 ms.subservice: data-movement

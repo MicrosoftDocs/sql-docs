@@ -79,12 +79,12 @@ When applicable, the descriptions in this section come from the [CloudEvent spec
 - **`segmentindex`**
   - Data type: Integer
   - Extension attribute
-  - Segment index, which denotes the position of the message within the logical message chunks. The segment index provides information about where the message stands in the sequence of logical message fragments. This field is always present. Use `logicalid`, `segmentindex`, and `finalsegment` fields to sort incoming events that represent a large SQL payload split according to the configured `max_message_size_kb` value.
+  - Segment index, which denotes the one-based position of the message within the logical message chunks. The first segment has a value of `1`, and each subsequent segment increments this value by `1`. This field is always present. Use `logicalid`, `segmentindex`, and `finalsegment` fields to sort incoming events that represent a large SQL payload split according to the configured `max_message_size_kb` value.
 
 - **`finalsegment`**
   - Data type: Boolean
   - Extension attribute
-  - Indicates whether this segment is the final segment of the sequence. This field is always present and helps to identify whether a SQL event was split into subevents according to the configured `max_message_size_kb` value.
+  - Indicates whether this segment is the final segment of the sequence. This field is always present and helps to identify whether a SQL event was split into subevents according to the configured `max_message_size_kb` value. For a split event, all segments except the last have a value of `false`, and the last has a value of `true`. An event that isn't split has `segmentindex: 1` and `finalsegment: true`.
 
 - **`data`**
   - Data type: Byte array
@@ -108,7 +108,7 @@ When applicable, the descriptions in this section come from the [CloudEvent spec
   "time": "2026-08-07T16:25:00.890Z",
   "datacontenttype": "application\/json",
   "operation": "INS",
-  "segmentindex": 0,
+  "segmentindex": 1,
   "finalsegment": true,
   "data": "{\"eventsource\":{\"db\":\"EmployeesDb\",\"schema\":\"dbo\",\"tbl\":\"Employees\",\"cols\":[{\"name\":\"Id\",\"type\":\"int\",\"index\":0},{\"name\":\"FirstName\",\"type\":\"nvarchar(50)\",\"index\":1},{\"name\":\"LastName\",\"type\":\"nvarchar(50)\",\"index\":2},{\"name\":\"SignupDate\",\"type\":\"datetime2(7)\",\"index\":3}],\"pkkey\":[{\"columnname\":\"Id\",\"value\":\"8\"}],\"transaction\":{\"commitlsn\":\"000000B1:000008A8:0007\",\"beginlsn\":\"000000B1:000008A8:0003\",\"sequencenumber\":1,\"finalevent\":false,\"committime\":\"2026-08-07T16:25:00.890Z\"}},\"eventrow\":{\"old\":\"{}\",\"current\":\"{\\\"Id\\\":\\\"8\\\",\\\"FirstName\\\":\\\"Nikola\\\",\\\"LastName\\\":\\\"Nikolic\\\",\\\"SignupDate\\\":\\\"2026-08-07 16:25:00.8833333\\\"}\"}}"
 }
@@ -126,7 +126,7 @@ When applicable, the descriptions in this section come from the [CloudEvent spec
   "time": "2026-08-07T16:30:10.123Z",
   "datacontenttype": "application\/json",
   "operation": "UPD",
-  "segmentindex": 0,
+  "segmentindex": 1,
   "finalsegment": true,
   "data": "{\"eventsource\":{\"db\":\"EmployeesDb\",\"schema\":\"dbo\",\"tbl\":\"Employees\",\"cols\":[{\"name\":\"Id\",\"type\":\"int\",\"index\":0},{\"name\":\"FirstName\",\"type\":\"nvarchar(50)\",\"index\":1},{\"name\":\"LastName\",\"type\":\"nvarchar(50)\",\"index\":2},{\"name\":\"SignupDate\",\"type\":\"datetime2(7)\",\"index\":3}],\"pkkey\":[{\"columnname\":\"Id\",\"value\":\"8\"}],\"transaction\":{\"commitlsn\":\"000000B1:00000930:0009\",\"beginlsn\":\"000000B1:00000930:0002\",\"sequencenumber\":1,\"finalevent\":false,\"committime\":\"2026-08-07T16:30:10.123Z\"}},\"eventrow\":{\"old\":\"{\\\"Id\\\":\\\"8\\\",\\\"FirstName\\\":\\\"Nikola\\\",\\\"LastName\\\":\\\"Nikolic\\\",\\\"SignupDate\\\":\\\"2026-08-07 16:25:00.8833333\\\"}\",\"current\":\"{\\\"Id\\\":\\\"8\\\",\\\"FirstName\\\":\\\"Nikola\\\",\\\"LastName\\\":\\\"Nikolic-Smith\\\",\\\"SignupDate\\\":\\\"2026-08-07 16:25:00.8833333\\\"}\"}}"
 }
@@ -144,7 +144,7 @@ When applicable, the descriptions in this section come from the [CloudEvent spec
   "time": "2026-08-07T16:35:42.450Z",
   "datacontenttype": "application\/json",
   "operation": "DEL",
-  "segmentindex": 0,
+  "segmentindex": 1,
   "finalsegment": true,
   "data": "{\"eventsource\":{\"db\":\"EmployeesDb\",\"schema\":\"dbo\",\"tbl\":\"Employees\",\"cols\":[{\"name\":\"Id\",\"type\":\"int\",\"index\":0},{\"name\":\"FirstName\",\"type\":\"nvarchar(50)\",\"index\":1},{\"name\":\"LastName\",\"type\":\"nvarchar(50)\",\"index\":2},{\"name\":\"SignupDate\",\"type\":\"datetime2(7)\",\"index\":3}],\"pkkey\":[{\"columnname\":\"Id\",\"value\":\"8\"}],\"transaction\":{\"commitlsn\":\"000000B1:00000970:0008\",\"beginlsn\":\"000000B1:00000970:0003\",\"sequencenumber\":1,\"finalevent\":false,\"committime\":\"2026-08-07T16:35:42.450Z\"}},\"eventrow\":{\"old\":\"{\\\"Id\\\":\\\"8\\\",\\\"FirstName\\\":\\\"Nikola\\\",\\\"LastName\\\":\\\"Nikolic-Smith\\\",\\\"SignupDate\\\":\\\"2026-08-07 16:25:00.8833333\\\"}\",\"current\":\"{}\"}}"
 }

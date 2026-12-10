@@ -23,6 +23,29 @@ To configure CES to Fabric Eventstream, see [Stream to Fabric Eventstream](/fabr
 
 [!INCLUDE [change-event-streaming-preview](../../../includes/change-event-streaming-preview.md)]
 
+## T-SQL surface area deprecation
+
+Use the CES-specific `change_event_stream` stored procedures and dynamic management views (DMVs) for new development. The earlier `event_stream` procedures and CES use of `change_feed` objects are deprecated and will be removed in a future release.
+
+The deprecated `event_stream` stored procedures temporarily continue to work and return a warning that identifies the replacement procedure. The deprecated `sp_help_change_feed*` procedures return a deprecation warning when CES is enabled. The deprecated DMVs temporarily continue to work but don't return a warning. The `change_feed` objects remain available for supported non-CES scenarios, including Fabric Mirroring and Azure Synapse Link.
+
+The replacement objects are available in Azure SQL Database, Azure SQL Managed Instance, and SQL database in Microsoft Fabric. In SQL Server 2025, install Cumulative Update 8 (CU8) or later.
+
+| Deprecated CES object | Replacement |
+| --- | --- |
+| [sys.sp_enable_event_stream](../../system-stored-procedures/sys-sp-enable-event-stream-transact-sql.md) | [sys.sp_enable_change_event_stream](../../system-stored-procedures/sys-sp-enable-change-event-stream-transact-sql.md) |
+| [sys.sp_disable_event_stream](../../system-stored-procedures/sys-sp-disable-event-stream-transact-sql.md) | [sys.sp_disable_change_event_stream](../../system-stored-procedures/sys-sp-disable-change-event-stream-transact-sql.md) |
+| [sys.sp_help_change_feed](../../system-stored-procedures/sp-help-change-feed.md) | [sys.sp_help_change_event_stream](../../system-stored-procedures/sys-sp-help-change-event-stream-transact-sql.md) |
+| [sys.sp_help_change_feed_settings](../../system-stored-procedures/sp-help-change-feed-settings.md) | [sys.sp_help_change_event_stream_settings](../../system-stored-procedures/sys-sp-help-change-event-stream-settings-transact-sql.md) |
+| [sys.sp_help_change_feed_table_groups](../../system-stored-procedures/sp-help-change-feed-table-groups.md) | [sys.sp_help_change_event_stream_groups](../../system-stored-procedures/sys-sp-help-change-event-stream-groups-transact-sql.md) |
+| [sys.sp_help_change_feed_table](../../system-stored-procedures/sp-help-change-feed-table.md) | [sys.sp_help_change_event_stream_tables](../../system-stored-procedures/sys-sp-help-change-event-stream-tables-transact-sql.md) |
+| [sys.sp_create_event_stream_group](../../system-stored-procedures/sys-sp-create-event-stream-group-transact-sql.md) | [sys.sp_create_change_event_stream_group](../../system-stored-procedures/sys-sp-create-change-event-stream-group-transact-sql.md) |
+| [sys.sp_drop_event_stream_group](../../system-stored-procedures/sys-sp-drop-event-stream-group-transact-sql.md) | [sys.sp_drop_change_event_stream_group](../../system-stored-procedures/sys-sp-drop-change-event-stream-group-transact-sql.md) |
+| [sys.sp_add_object_to_event_stream_group](../../system-stored-procedures/sys-sp-add-object-to-event-stream-group-transact-sql.md) | [sys.sp_add_object_to_change_event_stream_group](../../system-stored-procedures/sys-sp-add-object-to-change-event-stream-group-transact-sql.md) |
+| [sys.sp_remove_object_from_event_stream_group](../../system-stored-procedures/sys-sp-remove-object-from-event-stream-group-transact-sql.md) | [sys.sp_remove_object_from_change_event_stream_group](../../system-stored-procedures/sys-sp-remove-object-from-change-event-stream-group-transact-sql.md) |
+| [sys.dm_change_feed_errors](../../system-dynamic-management-objects/sys-dm-change-feed-errors.md) | [sys.dm_change_event_stream_errors](../../system-dynamic-management-objects/sys-dm-change-event-stream-errors-transact-sql.md) |
+| [sys.dm_change_feed_log_scan_sessions](../../system-dynamic-management-objects/sys-dm-change-feed-log-scan-sessions.md) | [sys.dm_change_event_stream_log_scan_sessions](../../system-dynamic-management-objects/sys-dm-change-event-stream-log-scan-sessions-transact-sql.md) |
+
 ## Procedure for change event streaming
 
 1. Use an existing or create a new [Azure Event Hubs](/azure/event-hubs/event-hubs-about) namespace and Event Hubs instance. The Event Hubs instance receives events.
@@ -114,7 +137,7 @@ To enable and configure change event streaming, change the database context to t
 
 1. If it's not already configured, set the database to the [full recovery model](../../backup-restore/recovery-models-sql-server.md#recovery-model-overview).
 1. Create a master key and a database scoped credential.
-1. Enable event streaming.
+1. Enable change event streaming.
 1. Create the stream group.
 1. Add one or more tables to the stream group.
 
@@ -135,7 +158,7 @@ The following table lists sample parameter values for the examples in this secti
 The examples also use the following values:
 
 - *[optional, if shared access policies via service key are used]* Primary or secondary key value taken from the shared access policy: `Secret = 'BVFnT3baC/K6I8xNZzio4AeoFt6nHeK0i+ZErNGsxiw='`
-- `EXEC sys.sp_add_object_to_event_stream_group N'myStreamGroup', N'dbo.myTable'`
+- `EXEC sys.sp_add_object_to_change_event_stream_group N'myStreamGroup', N'dbo.myTable'`
 
 ### Example: Stream to Azure Event Hubs from Azure SQL Database
 
@@ -163,17 +186,17 @@ CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<Password>';
 CREATE DATABASE SCOPED CREDENTIAL <CredentialName>
     WITH IDENTITY = 'Managed Identity'
 
-EXEC sys.sp_enable_event_stream
+EXEC sys.sp_enable_change_event_stream
 
-EXEC sys.sp_create_event_stream_group
+EXEC sys.sp_create_change_event_stream_group
     @stream_group_name =      N'<EventStreamGroupName>',
     @destination_type =       N'AzureEventHubs',
     @destination_location =   N'<AzureEventHubsHostName>:9093/<EventHubsInstance>',
-    @destination_credential = <CredentialName>,
+    @destination_credential = N'<CredentialName>',
     @max_message_size_kb =    <MaxMessageSize>,
     @partition_key_scheme =   N'<PartitionKeyScheme>'
 
-EXEC sys.sp_add_object_to_event_stream_group
+EXEC sys.sp_add_object_to_change_event_stream_group
     N'<EventStreamGroupName>',
     N'<SchemaName>.<TableName>'
 ```
@@ -194,17 +217,17 @@ CREATE DATABASE SCOPED CREDENTIAL <CredentialName>
     WITH IDENTITY = '<Azure Event Hubs SAS Policy name>',
     SECRET = '<Primary or Secondary key value>'
 
-EXEC sys.sp_enable_event_stream
+EXEC sys.sp_enable_change_event_stream
 
-EXEC sys.sp_create_event_stream_group
+EXEC sys.sp_create_change_event_stream_group
     @stream_group_name =      N'<EventStreamGroupName>',
     @destination_type =       N'AzureEventHubs',
     @destination_location =   N'<AzureEventHubsHostName>:9093/<EventHubsInstance>',
-    @destination_credential = <CredentialName>,
+    @destination_credential = N'<CredentialName>',
     @max_message_size_kb =    <MaxMessageSize>,
     @partition_key_scheme =   N'<PartitionKeyScheme>'
 
-EXEC sys.sp_add_object_to_event_stream_group
+EXEC sys.sp_add_object_to_change_event_stream_group
     N'<EventStreamGroupName>',
     N'<SchemaName>.<TableName>'
 ```
@@ -232,17 +255,17 @@ CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<Password>'
 CREATE DATABASE SCOPED CREDENTIAL <CredentialName>
     WITH IDENTITY = 'Managed Identity'
 
-EXEC sys.sp_enable_event_stream
+EXEC sys.sp_enable_change_event_stream
 
-EXEC sys.sp_create_event_stream_group
+EXEC sys.sp_create_change_event_stream_group
     @stream_group_name =      N'<EventStreamGroupName>',
     @destination_type =       N'AzureEventHubsApacheKafka',
     @destination_location =   N'<AzureEventHubsHostName>:<port>/<EventHubsInstance>', -- myEventHubsNamespace.servicebus.windows.net:9093/myEventHubsInstance
-    @destination_credential = <CredentialName>,
+    @destination_credential = N'<CredentialName>',
     @max_message_size_kb =    <MaxMessageSize>,
     @partition_key_scheme =   N'<PartitionKeyScheme>'
 
-EXEC sys.sp_add_object_to_event_stream_group
+EXEC sys.sp_add_object_to_change_event_stream_group
     N'<EventStreamGroupName>',
     N'<SchemaName>.<TableName>'
 ```
@@ -263,24 +286,24 @@ CREATE DATABASE SCOPED CREDENTIAL <CredentialName>
     WITH IDENTITY = '<Azure Event Hubs SAS Policy name>',
     SECRET = '<Primary or Secondary key value>' -- BVFnT3baC/K6I8xNZzio4AeoFt6nHeK0i+ZErNGsxiw=
 
-EXEC sys.sp_enable_event_stream
+EXEC sys.sp_enable_change_event_stream
 
-EXEC sys.sp_create_event_stream_group
+EXEC sys.sp_create_change_event_stream_group
     @stream_group_name =      N'<EventStreamGroupName>',  -- myStreamGroup
     @destination_type =       N'AzureEventHubsApacheKafka',
     @destination_location =   N'<AzureEventHubsHostName>:<port>/<EventHubsInstance>', -- myEventHubsNamespace.servicebus.windows.net:9093/myEventHubsInstance
-    @destination_credential = <CredentialName>,
+    @destination_credential = N'<CredentialName>',
     @max_message_size_kb =    <MaxMessageSize>,       -- 1024
     @partition_key_scheme =   N'<PartitionKeyScheme>'  -- N'None'
 
-EXEC sys.sp_add_object_to_event_stream_group
+EXEC sys.sp_add_object_to_change_event_stream_group
     N'<EventStreamGroupName>',
     N'<SchemaName>.<TableName>' -- dbo.myTable
 ```
 
 ---
 
-To confirm that streaming is enabled and to view the tables configured for a stream group, see [View CES configuration and function](#view-ces-configuration-and-function).
+To confirm that streaming is enabled and to view the tables configured for a stream group, see [View CES configuration and status](#view-ces-configuration-and-status).
 
 ## Message size and column truncation
 
@@ -288,7 +311,7 @@ Azure Event Hubs and Fabric Eventstream limit the maximum size of each message t
 
 If one or more streamed column values are larger than 1 MB, CES truncates each affected column value to 1 MB before it forms the outbound event. The 1 MB limit applies to each column value separately. This truncation is separate from message splitting. After truncating oversized column values, CES forms the outbound event, splits it into chunks as needed according to `@max_message_size_kb`, and sends each chunk to the destination.
 
-Set the [max text repl size](../../../database-engine/configure-windows/configure-the-max-text-repl-size-server-configuration-option.md) server configuration option to allow more than 65,536 bytes to be written to LOB columns when CES is enabled.
+In SQL Server and Azure SQL Managed Instance, set the [max text repl size](../../../database-engine/configure-windows/configure-the-max-text-repl-size-server-configuration-option.md) server configuration option to allow more than 65,536 bytes to be written to LOB columns when CES is enabled. This option isn't customer-configurable in Azure SQL Database or SQL database in Microsoft Fabric.
 
 For example, if a row has five columns and the first three column values are each larger than 1 MB, CES:
 
@@ -300,7 +323,9 @@ For example, if a row has five columns and the first three column values are eac
 > [!NOTE]
 > Column data truncation is unconditional. CES truncates each streamed column value larger than 1 MB and doesn't log errors or warnings when this truncation occurs.
 
-## View CES configuration and function
+<a id="view-ces-configuration-and-function"></a>
+
+## View CES configuration and status
 
 In [sys.databases](../../system-catalog-views/sys-databases-transact-sql.md), `is_event_stream_enabled = 1` indicates that change event streaming is enabled for the database.
 
@@ -312,7 +337,7 @@ FROM sys.databases
 WHERE is_event_stream_enabled = 1;
 ```
 
-In [sys.tables](../../system-catalog-views/sys-tables-transact-sql.md), `is_replicated = 1` indicates a table is streamed, and [sp_help_change_feed_table](../../system-stored-procedures/sp-help-change-feed-table.md) provides information about the table group and table metadata for change event streaming.
+In [sys.tables](../../system-catalog-views/sys-tables-transact-sql.md), `is_replicated = 1` indicates a table is streamed, and [sys.sp_help_change_event_stream_tables](../../system-stored-procedures/sys-sp-help-change-event-stream-tables-transact-sql.md) provides stream group and table metadata for change event streaming.
 
 The following query returns all tables with change event streaming enabled, and provides metadata information:
 
@@ -321,32 +346,34 @@ SELECT name,
        is_replicated
 FROM sys.tables;
 
-EXECUTE sp_help_change_feed_table
+EXECUTE sys.sp_help_change_event_stream_tables
     @source_schema = '<schema name>',
     @source_name = '<table name>';
 ```
 
-## CES stored procedures, system functions, and DMVs
+<a id="ces-stored-procedures-system-functions-and-dmvs"></a>
 
-The following table lists the stored procedures, system functions, and DMVs that you can use to configure, disable, and monitor change event streaming:
+## CES stored procedures and DMVs
+
+The following table lists the stored procedures and DMVs that you can use to configure, disable, and monitor change event streaming:
 
 | System object | Description |
 | --- | --- |
 | <center>**Configure CES**</center> | |
-| [sys.sp_enable_event_stream](../../system-stored-procedures/sys-sp-enable-event-stream-transact-sql.md) | Enables CES for the current user database. |
-| [sys.sp_create_event_stream_group](../../system-stored-procedures/sys-sp-create-event-stream-group-transact-sql.md) | Creates a stream group, which is a streaming configuration for a group of tables. The stream group also defines the destination and related details (such as authentication, message size, partitioning). The stream_group_id is automatically generated and displayed for the end user when the procedure completes. |
-| [sys.sp_add_object_to_event_stream_group](../../system-stored-procedures/sys-sp-add-object-to-event-stream-group-transact-sql.md) | Adds a table to the stream group. |
+| [sys.sp_enable_change_event_stream](../../system-stored-procedures/sys-sp-enable-change-event-stream-transact-sql.md) | Enables CES for the current user database. |
+| [sys.sp_create_change_event_stream_group](../../system-stored-procedures/sys-sp-create-change-event-stream-group-transact-sql.md) | Creates a stream group, including its destination, authentication, message size, partitioning, and encoding configuration. |
+| [sys.sp_add_object_to_change_event_stream_group](../../system-stored-procedures/sys-sp-add-object-to-change-event-stream-group-transact-sql.md) | Adds a table to the stream group. |
 | <center>**Disable CES**</center> | |
-| [sys.sp_remove_object_from_event_stream_group](../../system-stored-procedures/sys-sp-remove-object-from-event-stream-group-transact-sql.md) | Removes a table from the stream group. |
-| [sys.sp_drop_event_stream_group](../../system-stored-procedures/sys-sp-drop-event-stream-group-transact-sql.md) | Drops the stream group. The stream group must not be in use. |
-| [sys.sp_disable_event_stream](../../system-stored-procedures/sys-sp-disable-event-stream-transact-sql.md) | Disables CES for the current user database. |
+| [sys.sp_remove_object_from_change_event_stream_group](../../system-stored-procedures/sys-sp-remove-object-from-change-event-stream-group-transact-sql.md) | Removes a table from the stream group. |
+| [sys.sp_drop_change_event_stream_group](../../system-stored-procedures/sys-sp-drop-change-event-stream-group-transact-sql.md) | Drops the stream group. The stream group must not be in use. |
+| [sys.sp_disable_change_event_stream](../../system-stored-procedures/sys-sp-disable-change-event-stream-transact-sql.md) | Disables CES for the current user database. |
 | <center>**Monitor CES**</center> | |
-| [sys.dm_change_feed_errors](../../system-dynamic-management-objects/sys-dm-change-feed-errors.md) | Returns delivery errors. |
-| [sys.dm_change_feed_log_scan_sessions](../../system-dynamic-management-objects/sys-dm-change-feed-log-scan-sessions.md) | Returns information about log scan activity. |
-| [sys.sp_help_change_feed_settings](../../system-stored-procedures/sp-help-change-feed-settings.md) | Provides the status and information of configured change event streaming. |
-| [sys.sp_help_change_feed](../../system-stored-procedures/sp-help-change-feed.md) | Monitors the current configuration of the change stream. |
-| [sys.sp_help_change_feed_table_groups](../../system-stored-procedures/sp-help-change-feed-table-groups.md) | Returns metadata that is used to configure change event streaming groups. |
-| [sys.sp_help_change_feed_table](../../system-stored-procedures/sp-help-change-feed-table.md) | Provides the status and information of the streaming group and table metadata for change event streaming. |
+| [sys.dm_change_event_stream_errors](../../system-dynamic-management-objects/sys-dm-change-event-stream-errors-transact-sql.md) | Returns recent errors from the shared change-feed error history when CES is enabled. |
+| [sys.dm_change_event_stream_log_scan_sessions](../../system-dynamic-management-objects/sys-dm-change-event-stream-log-scan-sessions-transact-sql.md) | Returns shared log scan activity when CES is enabled. |
+| [sys.sp_help_change_event_stream_settings](../../system-stored-procedures/sys-sp-help-change-event-stream-settings-transact-sql.md) | Returns CES settings for the current database. |
+| [sys.sp_help_change_event_stream](../../system-stored-procedures/sys-sp-help-change-event-stream-transact-sql.md) | Returns the current stream group and table configuration. |
+| [sys.sp_help_change_event_stream_groups](../../system-stored-procedures/sys-sp-help-change-event-stream-groups-transact-sql.md) | Returns configured stream groups. |
+| [sys.sp_help_change_event_stream_tables](../../system-stored-procedures/sys-sp-help-change-event-stream-tables-transact-sql.md) | Returns configured tables and their state. |
 
 ## Transaction log growth
 
@@ -354,7 +381,7 @@ Because message delivery is guaranteed, the transaction log for a database that 
 
 To prevent this in Azure SQL Database and Azure SQL Managed Instance, when the transaction log size approaches the max defined limit, Microsoft might disable CES or kill long running transactions. For unmanaged SQL Server instances such as on-premises or on SQL Server on Azure VMs, you're responsible for monitoring the transaction log size and ensuring it doesn't reach the max defined limit, and manually disabling CES or killing long running transactions if needed.
 
-Once CES is disabled, or a long running transaction is killed, the transaction log is truncated to free up space. You must manually enable CES again after it has been disabled, or retry any long running transactions that were killed. Data changes made while CES was disabled aren't captured. Only changes made after CES is restarted are streamed.
+Once CES is disabled, or a long running transaction is killed, the transaction log is truncated to free up space. If CES was disabled, [enable CES](../../system-stored-procedures/sys-sp-enable-change-event-stream-transact-sql.md), [recreate the stream groups](../../system-stored-procedures/sys-sp-create-change-event-stream-group-transact-sql.md), and [add the source tables](../../system-stored-procedures/sys-sp-add-object-to-change-event-stream-group-transact-sql.md) to the appropriate groups. Enabling CES alone doesn't restore the removed configuration. Retry any long running transactions that were killed. Data changes made while CES was disabled aren't captured. CES streams changes for a table only after you enable CES and configure that table for streaming.
 
 The following is a list of typical scenarios that can lead to transaction log growth with CES enabled:
 
@@ -365,7 +392,7 @@ The following is a list of typical scenarios that can lead to transaction log gr
 - The destination throttles the incoming events. For example, Azure Event Hubs rate limits based on its SKU.
 - Long running transactions that generate a lot of log records and prevent log truncation.
 
-To ensure smooth operations, monitor the size of the transaction log and [CES delivery errors](../../system-dynamic-management-objects/sys-dm-change-feed-errors.md) regularly.
+To ensure smooth operations, monitor the size of the transaction log and [CES delivery errors](../../system-dynamic-management-objects/sys-dm-change-event-stream-errors-transact-sql.md) regularly.
 
 ## Performance
 
@@ -467,7 +494,7 @@ The following list describes column-level limitations:
   - **vector**
   - **xml**
   - User-defined types (UDT)
-- If one or more streamed column values are larger than 1 MB, CES truncates each affected column value to 1 MB before it forms the outbound event. This truncation is unconditional and doesn't log errors or warnings. Configure the [max text repl size](../../../database-engine/configure-windows/configure-the-max-text-repl-size-server-configuration-option.md) server configuration option to allow more than 65,536 bytes to be written to LOB columns when CES is enabled.
+- If one or more streamed column values are larger than 1 MB, CES truncates each affected column value to 1 MB before it forms the outbound event. This truncation is unconditional and doesn't log errors or warnings. In SQL Server and Azure SQL Managed Instance, configure the [max text repl size](../../../database-engine/configure-windows/configure-the-max-text-repl-size-server-configuration-option.md) server configuration option to allow more than 65,536 bytes to be written to LOB columns when CES is enabled. This option isn't customer-configurable in Azure SQL Database or SQL database in Microsoft Fabric.
 
 ### Permissions in the source database and data residency
 
@@ -481,8 +508,8 @@ The following list describes permissions and data residency limitations:
 
 The following list describes network and connectivity limitations:
 - Currently, CES can only stream to Azure Event Hubs public endpoints. Service endpoints and private endpoints aren't currently supported.
-- In Azure SQL Database, a [network security perimeter](/azure/azure-sql/database/network-security-perimeter) in enforced mode blocks the destination unless an outbound rule names its FQDN. Only FQDN-based rules work. Without the rule, `sp_create_event_stream_group` fails with error 23674, state 1, returned as error 23626.
-- After a perimeter rule change blocks the destination, an existing stream stops publishing and records error 23674 in [sys.dm_change_feed_errors](../../system-dynamic-management-objects/sys-dm-change-feed-errors.md). Perimeter changes take effect immediately, and the stream group itself doesn't change. Because the stream can't deliver, the transaction log can't truncate. For more information, see [Transaction log growth](#transaction-log-growth).
+- In Azure SQL Database, a [network security perimeter](/azure/azure-sql/database/network-security-perimeter) in enforced mode blocks the destination unless an outbound rule names its FQDN. Only FQDN-based rules work. Without the rule, `sys.sp_create_change_event_stream_group` fails with error 23674, state 1, returned as error 23626.
+- After a perimeter rule change blocks the destination, an existing stream stops publishing and records error 23674 in [sys.dm_change_event_stream_errors](../../system-dynamic-management-objects/sys-dm-change-event-stream-errors-transact-sql.md). Perimeter changes take effect immediately, and the stream group itself doesn't change. Because the stream can't deliver, the transaction log can't truncate. For more information, see [Transaction log growth](#transaction-log-growth).
 - When using the AMQP protocol on Azure SQL Managed Instance or SQL Server 2025 (for existing stream groups not yet migrated), set the Azure Event Hubs [Minimum TLS version](/azure/event-hubs/transport-layer-security-enforce-minimum-version) configuration option to 1.2. CES doesn't work with TLS 1.3 over the AMQP protocol.
 
 ## Related content

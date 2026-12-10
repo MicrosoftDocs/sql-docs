@@ -78,7 +78,7 @@ At the end of this period, Microsoft automatically transitions any remaining ins
 > [!TIP]
 > - We recommend changing your update policy before it expires. This recommendation gives you control over which update policy to move to and when to make the change. You can align the transition with your application release schedules, maintenance windows, and other planned changes.
 
-The **Always-up-to-date update** policy follows the [Modern Lifecycle Policy](/lifecycle/policies/modern) and has no fixed expiration date.
+The **Always-up-to-date** update policy follows the [Modern Lifecycle Policy](/lifecycle/policies/modern) and has no fixed expiration date.
 
 ## Feature comparison
 

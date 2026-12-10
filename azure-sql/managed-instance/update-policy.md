@@ -5,7 +5,7 @@ description: Use the update policy setting in Azure SQL Managed Instance to cont
 author: MladjoA
 ms.author: mlandzic
 ms.reviewer: vanto
-ms.date: 09/25/2026
+ms.date: 12/10/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: deployment-configuration
 ms.topic: how-to
@@ -55,8 +55,10 @@ When you use the SQL Server 2022 update policy, consider the following points:
 - You receive all the latest updates available for SQL Server 2022. 
 - You can [restore your database](restore-database-to-sql-server.md) to SQL Server 2022 from Azure SQL Managed Instance. 
 - You can configure a [link](managed-instance-link-disaster-recovery.md) for real-time data replication, bidirectional failover, and disaster recovery between SQL Server 2022 and Azure SQL Managed Instance. 
-- You might not have access to some of the latest SQL engine features and benefits available to Azure SQL Managed Instance with the **Always-up-to-date** update policy. 
-- The **SQL Server 2022** update policy is available until [mainstream support for SQL Server 2022 ends](/lifecycle/products/sql-server-2022). At that time, instances automatically move to the update policy for the latest major SQL Server release.
+- You might not have access to some of the latest SQL engine features and benefits available to Azure SQL Managed Instance with the **Always-up-to-date** update policy.
+
+> [!IMPORTANT]
+> - The **SQL Server 2022** update policy will reach **end of life in January 2028**, when [mainstream support for SQL Server 2022 ends](/lifecycle/products/sql-server-2022). After that, any remaining instances with **SQL Server 2022** update policy configured will be moved to the update policy for the latest major SQL Server release available at that time.
 
 ## Always-up-to-date update policy
 
@@ -67,6 +69,16 @@ When you use the **Always-up-to-date** update policy, consider the following poi
 - You can use all the new features and benefits available to Azure SQL Managed Instance. 
 - Once you enable the **Always-up-to-date** policy, you can't go back to the **SQL Server 2022**, or **SQL Server 2025** update policy for that instance.
 - You lose some of the benefits provided by database format alignment with SQL Server 2022 or [!INCLUDE [sssql25-md](../../docs/includes/sssql25-md.md)], such as the ability to restore your database to SQL Server 2022 or [!INCLUDE [sssql25-md](../../docs/includes/sssql25-md.md)], and bidirectional failover between your instance and SQL Server 2022 or [!INCLUDE [sssql25-md](../../docs/includes/sssql25-md.md)] with the [link](managed-instance-link-disaster-recovery.md) feature. 
+
+## Lifecycle of update policy
+
+The **SQL Server 2022** and **SQL Server 2025** update policies each have a five-year lifecycle, aligned with the mainstream support period of [SQL Server 2022](https://learn.microsoft.com/lifecycle/products/sql-server-2022) and [SQL Server 2025](https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2025), respectively.
+At the end of this period, Microsoft automatically transitions any remaining instances using the expiring update policy to the update policy corresponding to the latest SQL Server major version available at that time. 
+
+> [!TIP]
+> - We recommend changing your update policy before it expires. This gives you control over which update policy to move to and when to make the change, allowing you to align the transition with your application release schedules, maintenance windows, and other planned changes.
+
+The **Always-up-to-date update** policy follows the [Modern Lifecycle Policy](https://learn.microsoft.com/lifecycle/policies/modern) and has no fixed expiration date.
 
 ## Feature comparison
 

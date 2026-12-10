@@ -19,6 +19,8 @@ The SqlPackage Extract action reverse-engineers a schema of a connected database
 
 [!INCLUDE [entra-id](../../includes/entra-id-hard-coded.md)]
 
+Signing is optional. If you choose a signed-artifact workflow, sign the generated `.dacpac` after extraction and verify its signature before use. See [Secure SqlPackage output files](sqlpackage-secure-output-files.md).
+
 ## Command-line syntax
 
 **SqlPackage** initiates the actions specified using the parameters, properties, and SQLCMD variables specified on the command line. 

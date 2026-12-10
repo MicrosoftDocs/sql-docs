@@ -7,6 +7,7 @@ ms.reviewer: vanto
 ms.date: 08/15/2026
 ms.service: sql
 ms.topic: concept-article
+ai-usage: ai-assisted
 ms.custom:
   - ignite-2025
 monikerRange: "=sql-server-ver17 || =sql-server-linux-ver17 || =azuresqldb-current || =azuresqldb-mi-current || =fabric-sqldb"
@@ -48,12 +49,12 @@ For new stream groups, use `AzureEventHubs` when the platform supports it. For A
 
 ## How to migrate AMQP-configured stream groups to Kafka
 
-Existing CES groups configured with `AzureEventHubsAMQP` continue to publish messages by using the AMQP protocol until April 2027. Recreate your existing AMQP-configured stream groups in SQL Server 2025, Azure SQL Database, Azure SQL Managed Instance, or SQL database in Microsoft Fabric by using `AzureEventHubs` as the `destination_type` as soon as possible.
+Existing CES groups configured with `AzureEventHubsAMQP` continue to publish messages by using the AMQP protocol until April 2027. Recreate each AMQP-configured stream group with a Kafka destination as soon as possible. For Azure SQL Database and SQL database in Microsoft Fabric, use `AzureEventHubs` as the `destination_type`. For Azure SQL Managed Instance and SQL Server 2025, use `AzureEventHubsApacheKafka` until a future update adds support for `AzureEventHubs`.
 
 Use the following query to identify all configured stream groups:
 
 ```sql
-exec sp_help_change_event_stream_groups
+EXECUTE sys.sp_help_change_event_stream_groups;
 ```
 
 Save the configuration values for the stream groups that have `AzureEventHubsAMQP` in the **streaming_dest_type** column. You need these values when creating the new stream groups.
@@ -61,36 +62,41 @@ Save the configuration values for the stream groups that have `AzureEventHubsAMQ
 Use the following query to identify the tables in each stream group that you need to migrate: 
 
 ```sql
-exec sys.sp_help_change_event_stream_tables
+EXECUTE sys.sp_help_change_event_stream_tables;
 ```
 
 To migrate an AMQP-configured stream group to Kafka, follow these steps:
 
-1. Create a replacement stream by using the [sys.sp_create_event_stream_group](../../system-stored-procedures/sys-sp-create-event-stream-group-transact-sql.md) stored procedure. Specify `AzureEventHubs` as the `destination_type` parameter.
+1. Create a replacement stream by using the [sys.sp_create_change_event_stream_group](../../system-stored-procedures/sys-sp-create-change-event-stream-group-transact-sql.md) stored procedure. Specify the Kafka `destination_type` value for your platform: `AzureEventHubs` for Azure SQL Database and SQL database in Microsoft Fabric, or `AzureEventHubsApacheKafka` for Azure SQL Managed Instance and SQL Server 2025.
 
    The `destination_location` parameter expects port **9093**, such as the following example: `myEventHubsNamespace.servicebus.windows.net:9093/myEventHubsInstance`. 
 
    The Kafka protocol supports Microsoft Entra or service key authentication. SAS authentication is now unavailable for CES.
 
-1. Remove each table, one by one, from the old stream group by using [sys.sp_remove_object_from_event_stream_group](../../system-stored-procedures/sys-sp-remove-object-from-event-stream-group-transact-sql.md): 
+1. Remove each table, one by one, from the old stream group by using [sys.sp_remove_object_from_change_event_stream_group](../../system-stored-procedures/sys-sp-remove-object-from-change-event-stream-group-transact-sql.md):
 
    ```sql
-   exec sys.sp_remove_object_from_event_stream_group @stream_group_name = '<old_stream_group_name>', @object_name = '<schema.table_name>'
+   EXECUTE sys.sp_remove_object_from_change_event_stream_group
+       @stream_group_name = '<old_stream_group_name>',
+       @object_name = '<schema.table_name>';
    ```
 
-1. Add each table you removed from the old stream group to the new replacement stream group by using [sys.sp_add_object_to_event_stream_group](../../system-stored-procedures/sys-sp-add-object-to-event-stream-group-transact-sql.md):
+1. Add each table you removed from the old stream group to the new replacement stream group by using [sys.sp_add_object_to_change_event_stream_group](../../system-stored-procedures/sys-sp-add-object-to-change-event-stream-group-transact-sql.md):
 
    ```sql
-   exec sys.sp_add_object_to_event_stream_group @stream_group_name = '<new_stream_group_name>', @object_name = '<schema.table_name>'
+   EXECUTE sys.sp_add_object_to_change_event_stream_group
+       @stream_group_name = '<new_stream_group_name>',
+       @object_name = '<schema.table_name>';
    ```
 
-1. Once you add all tables to the new stream group, use [sys.sp_drop_event_stream_group](../../system-stored-procedures/sys-sp-drop-event-stream-group-transact-sql.md) to remove the old stream group. For details, review [configure CES](configure.md).
+1. Once you add all tables to the new stream group, use [sys.sp_drop_change_event_stream_group](../../system-stored-procedures/sys-sp-drop-change-event-stream-group-transact-sql.md) to remove the old stream group. For details, review [configure CES](configure.md).
 
    ```sql
-   exec sys.sp_drop_event_stream_group @stream_group_name = '<old_stream_group_name>'
+   EXECUTE sys.sp_drop_change_event_stream_group
+       @stream_group_name = '<old_stream_group_name>';
    ```
 
-1. Verify the new stream group is active by running `sp_help_change_event_stream_groups` and confirming it shows `AzureEventHubs` as the **streaming_dest_type**.
+1. Verify the new stream group is active by running `sys.sp_help_change_event_stream_groups`. Confirm that **streaming_dest_type** shows the Kafka value for your platform: `AzureEventHubs` for Azure SQL Database and SQL database in Microsoft Fabric, or `AzureEventHubsApacheKafka` for Azure SQL Managed Instance and SQL Server 2025.
 
 Repeat this process for every AMQP-configured stream group in your environment.
 
@@ -98,7 +104,7 @@ Repeat this process for every AMQP-configured stream group in your environment.
 
 CES scans and publishes changes from the log file the moment they are created but publishing latency can cause events to lag.  When you remove a table from a stream group, pending changes in the log file don't get published. As such, carefully coordinate moving tables between stream groups to avoid missing events.
 
-Before removing a table from a stream group, check the [sys.dm_change_feed_log_scan_sessions](../../system-dynamic-management-objects/sys-dm-change-feed-log-scan-sessions.md) DMV to ensure there are no pending changes to publish on the tables. If there are pending changes, wait until the process publishes them before removing the table from the old stream group and adding it to the new stream group.
+Before removing a table from a stream group, check the [sys.dm_change_event_stream_log_scan_sessions](../../system-dynamic-management-objects/sys-dm-change-event-stream-log-scan-sessions-transact-sql.md) DMV to ensure there are no pending changes to publish on the tables. If there are pending changes, wait until the process publishes them before removing the table from the old stream group and adding it to the new stream group.
 
 To mitigate the risk of missing events, use one of the following approaches:
 
@@ -160,5 +166,5 @@ For more information, see [Azure Event Hubs firewall configuration per protocol]
 - [Configure change event streaming (preview) to Azure Event Hubs](configure.md)
 - [JSON message format - change event streaming](message-format.md)
 - [Change event streaming FAQ](frequently-asked-questions-faq.yml)
-- [sys.dm_change_feed_log_scan_sessions (Transact-SQL)](../../system-dynamic-management-objects/sys-dm-change-feed-log-scan-sessions.md)
-- [Azure Event Hubs firewall configuration per protocol](/azure/event-hubs/event-hubs-faq#what-ports-do-i-need-to-open-on-the-firewall)
+- [sys.dm_change_event_stream_log_scan_sessions](../../system-dynamic-management-objects/sys-dm-change-event-stream-log-scan-sessions-transact-sql.md).
+- [Azure Event Hubs firewall configuration per protocol](/azure/event-hubs/event-hubs-faq#what-ports-do-i-need-to-open-on-the-firewall).

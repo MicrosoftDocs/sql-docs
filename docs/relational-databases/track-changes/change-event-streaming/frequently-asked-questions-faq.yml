@@ -2,7 +2,7 @@
 metadata:
   title: "Frequently Asked Questions (FAQ) for Change Event Streaming"
   description: "Find answers to common questions about the change event streaming feature for [!INCLUDE [sssql25-md](../../../includes/sssql25-md.md)]."
-  ms.date: 07/29/2026
+  ms.date: 09/01/2026
   ms.service: sql
   ms.topic: concept-article
   ai-usage: ai-assisted
@@ -43,12 +43,12 @@ sections:
       - question: How does CES handle schema changes, such as deleting a column?
         answer: CES includes the row schema with each event. If a DDL operation modifies the table (such as deleting, renaming, or adding a column), the next DML event reflects the updated schema. CES doesn't emit events for DDL operations themselves.
       - question: Are tables with LOB columns (for example, varchar(max)) supported by CES?
-        answer: Yes. CES supports tables with LOB columns. For each table configured for streaming, you can control whether the **old** row includes LOB column values by using [sys.sp_add_object_to_event_stream_group](../../system-stored-procedures/sys-sp-add-object-to-event-stream-group-transact-sql.md). Each streamed LOB value is still subject to the 1 MB per-column truncation limit. Configure the [max text repl size](../../../database-engine/configure-windows/configure-the-max-text-repl-size-server-configuration-option.md) server configuration option to allow more than 65,536 bytes to be written to LOB columns when CES is enabled.
+        answer: Yes. CES supports tables with LOB columns. For each table configured for streaming, you can control whether the **old** row includes LOB column values by using [sys.sp_add_object_to_change_event_stream_group](../../system-stored-procedures/sys-sp-add-object-to-change-event-stream-group-transact-sql.md). Each streamed LOB value is still subject to the 1 MB per-column truncation limit. In SQL Server and Azure SQL Managed Instance, configure the [max text repl size](../../../database-engine/configure-windows/configure-the-max-text-repl-size-server-configuration-option.md) server configuration option to allow more than 65,536 bytes to be written to LOB columns when CES is enabled. This option isn't customer-configurable in Azure SQL Database or SQL database in Microsoft Fabric.
       - question: What happens if a streamed column value is larger than 1 MB?
         answer: |
           If one or more streamed column values are larger than 1 MB, CES truncates each affected column value to 1 MB before it forms the outbound event. The limit applies to each column separately. For example, if a row has five columns and the first three column values are each larger than 1 MB, CES truncates each of those three values to 1 MB, forms the outbound event, splits the event into message chunks according to `@max_message_size_kb`, and sends each chunk to the destination.
 
-          Column data truncation is unconditional. CES doesn't log errors or warnings when this truncation occurs. Configure the [max text repl size](../../../database-engine/configure-windows/configure-the-max-text-repl-size-server-configuration-option.md) server configuration option to allow more than 65,536 bytes to be written to LOB columns when CES is enabled.
+          Column data truncation is unconditional. CES doesn't log errors or warnings when this truncation occurs. In SQL Server and Azure SQL Managed Instance, configure the [max text repl size](../../../database-engine/configure-windows/configure-the-max-text-repl-size-server-configuration-option.md) server configuration option to allow more than 65,536 bytes to be written to LOB columns when CES is enabled. This option isn't customer-configurable in Azure SQL Database or SQL database in Microsoft Fabric.
       - question: Does a table need a primary key to use CES?
         answer: No. CES doesn't require a primary key on the table.
       - question: How granular are CES events?
@@ -63,7 +63,7 @@ sections:
       - question: Which protocols does CES use to communicate with the destination?
         answer: CES supports Kafka and AMQP protocols for Azure Event Hubs and Fabric Eventstream. HTTPS isn't supported. Starting August 15, 2026, the AMQP protocol is deprecated for new stream groups on Azure SQL Database and SQL database in Microsoft Fabric. On these platforms, all newly created stream groups must use `AzureEventHubs` as the `destination_type`. This destination type uses the Kafka protocol. Azure SQL Managed Instance and SQL Server 2025 still accept `AzureEventHubsApacheKafka` and `AzureEventHubsAMQP` until a future update. For details, see [AMQP protocol deprecation](amqp-deprecation.md). If you use the AMQP protocol on existing stream groups, set the Azure Event Hubs [Minimum TLS version](/azure/event-hubs/transport-layer-security-enforce-minimum-version) configuration option to 1.2. CES doesn't work with TLS 1.3 over the AMQP protocol.
       - question: Can CES stream directly to Kafka?
-        answer: No. CES currently supports only Azure Event Hubs (AMQP and Kafka protocol) as the destination.
+        answer: No. CES doesn't stream directly to arbitrary Kafka clusters. CES supports Azure Event Hubs and Fabric Eventstream through their supported Azure Event Hubs-compatible endpoints.
       - question: Can CES stream to Fabric Eventstream?
         answer: Yes. You can connect CES to [Fabric Eventstream](/fabric/real-time-intelligence/event-streams/overview) by using the Azure Event Hubs-compatible custom input endpoint that eventstream provides. Configure CES with the eventstream connection string the same way you would configure it for Azure Event Hubs.
       - question: Does CES support Microsoft Entra managed identity for authentication with Azure Event Hubs and Fabric Eventstream?
@@ -79,7 +79,7 @@ sections:
         answer: No. CES isn't supported with [Fabric Mirrored Databases for SQL Server](/fabric/database/mirrored-database/sql-server).
       - question: What happens if CES is disabled? Does it resume from where it left off when reenabled?
         answer: |
-          If CES is disabled, it can't be resumed. You must manually reconfigure CES to continue streaming events. Data changes made while CES was disabled aren't captured. Only changes made after CES is restarted are streamed.
+          Disabling CES removes its configuration, including stream groups and their associations with source tables. To continue streaming, [enable CES](../../system-stored-procedures/sys-sp-enable-change-event-stream-transact-sql.md), [recreate the stream groups](../../system-stored-procedures/sys-sp-create-change-event-stream-group-transact-sql.md), and [add the source tables](../../system-stored-procedures/sys-sp-add-object-to-change-event-stream-group-transact-sql.md) to the appropriate groups. Enabling CES alone doesn't restore the configuration. Data changes made while CES was disabled aren't captured. CES streams changes for a table only after you enable CES and configure that table for streaming.
           CES guarantees *at least once* delivery. If CES fails to deliver a message, it continues to retry until the message is successfully delivered, or CES is disabled. If CES isn't disabled, failed deliveries prevent log truncation until the error condition is resolved, and the message is successfully delivered. If CES is disabled, log truncation resumes, and events that occur during the downtime aren't captured.
 
       - question: What happens if I do a restore (or another type of migration) of a database that was configured for CES?
@@ -89,8 +89,10 @@ sections:
       - question: How can I monitor CES activity (for example, events processed, errors)?
         answer: |
           Use the following system views to monitor CES activity:
-          - [sys.dm_change_feed_errors](../../system-dynamic-management-objects/sys-dm-change-feed-errors.md) for event delivery errors. 
-          - [sys.dm_change_feed_log_scan_sessions](../../system-dynamic-management-objects/sys-dm-change-feed-log-scan-sessions.md) for log scan activity.
+          - [sys.dm_change_event_stream_errors](../../system-dynamic-management-objects/sys-dm-change-event-stream-errors-transact-sql.md) for recent errors.
+          - [sys.dm_change_event_stream_log_scan_sessions](../../system-dynamic-management-objects/sys-dm-change-event-stream-log-scan-sessions-transact-sql.md) for log scan activity.
+
+          These views use shared change-feed history.
           
           In SQL Server 2025, you can create a CES-related xEvent session and get more details on CES activity and potential errors.
           
@@ -129,7 +131,10 @@ sections:
           xEvent debugging isn't supported for troubleshooting CES in Azure SQL Database.
 
           You can monitor Azure Event Hubs or Fabric Eventstream and use associated metrics and logs.
-      - question: How long are CES errors retained in sys.dm_change_feed_errors?
-        answer: The [sys.dm_change_feed_errors](../../system-dynamic-management-objects/sys-dm-change-feed-errors.md) error list auto-rotates. Newer errors push out earlier entries. Errors that stop occurring aren't removed from the list immediately; they remain until newer errors push them out or the list clears completely.
+      - question: How long are CES errors retained in sys.dm_change_event_stream_errors?
+        answer: |
+          <a id="how-long-are-ces-errors-retained-in-sys-dm-change-feed-errors"></a>
+
+          The [sys.dm_change_event_stream_errors](../../system-dynamic-management-objects/sys-dm-change-event-stream-errors-transact-sql.md) error list auto-rotates. Newer errors push out earlier entries. Errors that stop occurring aren't removed from the list immediately; they remain until newer errors push them out or the list clears completely.
       - question: Is there a limit to how many tables can be configured for streaming?
         answer: Yes. CES supports up to 4,096 stream groups, with up to 40,000 tables per group.

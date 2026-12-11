@@ -23,7 +23,7 @@ This article lists the currently known issues with [Azure SQL Managed Instance](
 
 | Issue | Date discovered | Status | Date resolved |
 | --- | --- | --- | --- |
-| [Can't manage instance after changing subscription offer from production to Dev/Test with a non-default maintenance window](#cant-manage-instance-after-changing-subscription-offer-from-production-to-devtest-with-a-non-default-maintenance-window) | December 2026 | No resolution | |
+| [Can't manage instance after changing subscription from production to Dev/Test with a non-default maintenance window](#cant-manage-instance-after-changing-subscription-from-production-to-devtest-with-a-non-default-maintenance-window) | December 2026 | No resolution | |
 | [Committime incorrectly appends Z suffix in change event streaming messages](#incorrect-utc-qualifier-for-the-committime-ces-value) | August 2026 | No resolution | |
 | [`tempdb` file layout might differ between replicas after a failed file operation](#tempdb-file-layout-might-differ-between-replicas-after-a-failed-file-operation) | July 2026 | Has workaround | |
 | [Linked server queries that use MSDASQL fail with error 7416](#linked-server-queries-that-use-msdasql-fail-with-error-7416) | April 2026 | Has workaround | |
@@ -262,13 +262,13 @@ CLR modules in SQL Managed Instance and linked servers or distributed queries th
 
 ## No resolution
 
-### Can't manage instance after changing subscription offer from production to Dev/Test with a non-default maintenance window
+### Can't manage instance after changing subscription from production to Dev/Test with a non-default maintenance window
 
-By default, Dev/Test subscriptions support only the system default [maintenance window](../database/maintenance-window.md), and they don't have service level agreements (SLAs) associated with them. If you change the offer type of the subscription that hosts your SQL managed instance from a production offer to a Dev/Test offer while the instance uses a maintenance window other than the system default, you might no longer be able to manage the instance. Management operations, such as scaling, updating instance settings, or changing the maintenance window, fail.
+By default, Dev/Test subscriptions support only the system default [maintenance window](../database/maintenance-window.md), and they don't have service level agreements (SLAs) associated with them. If you change your subscription from a production offer to Dev/Test while using a non-default maintenance window, management operations such as scaling, updating settings, or changing the maintenance window might fail.
 
-This problem is known, and we're working on a fix. After the fix is released, changing the subscription offer type to Dev/Test automatically sets the instance's maintenance window to the system default, so you can continue to manage the instance.
+This is a known issue, and we're working on a fix that automatically switches the maintenance window to the system default when a subscription changes to Dev/Test.
 
-If you changed your subscription offer type from production to Dev/Test, your instance uses a maintenance window other than the system default, and you can't manage the instance, [contact Microsoft Support](https://azure.microsoft.com/support/create-ticket/) to change the instance's maintenance window to the system default.
+If you're affected, [contact Microsoft Support](https://azure.microsoft.com/support/create-ticket/) to switch your maintenance window to the system default.
 
 ### Database restores might succeed after removing a customer-managed key
 

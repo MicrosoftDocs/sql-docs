@@ -3,7 +3,7 @@ title: "sys.sp_add_object_to_change_event_stream_group (Transact-SQL)"
 description: "Adds a table to a change event streaming group."
 author: nzagorac-ms
 ms.author: nzagorac
-ms.reviewer: mathoma, randolphwest
+ms.reviewer: nanikolic
 ms.date: 10/14/2026
 ms.service: sql
 ms.subservice: system-objects

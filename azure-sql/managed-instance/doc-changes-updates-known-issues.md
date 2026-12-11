@@ -5,7 +5,7 @@ description: Learn about the currently known issues with Azure SQL Managed Insta
 author: danimir
 ms.author: danil
 ms.reviewer: vanto
-ms.date: 11/18/2026
+ms.date: 12/11/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: service-overview
 ms.topic: troubleshooting-known-issue
@@ -23,6 +23,7 @@ This article lists the currently known issues with [Azure SQL Managed Instance](
 
 | Issue | Date discovered | Status | Date resolved |
 | --- | --- | --- | --- |
+| [Can't manage instance after changing subscription from production to Dev/Test with a non-default maintenance window](#cant-manage-instance-after-changing-subscription-from-production-to-devtest-with-a-non-default-maintenance-window) | December 2026 | No resolution | |
 | [Committime incorrectly appends Z suffix in change event streaming messages](#incorrect-utc-qualifier-for-the-committime-ces-value) | August 2026 | No resolution | |
 | [`tempdb` file layout might differ between replicas after a failed file operation](#tempdb-file-layout-might-differ-between-replicas-after-a-failed-file-operation) | July 2026 | Has workaround | |
 | [Linked server queries that use MSDASQL fail with error 7416](#linked-server-queries-that-use-msdasql-fail-with-error-7416) | April 2026 | Has workaround | |
@@ -260,6 +261,14 @@ WHERE database_id > 4;
 CLR modules in SQL Managed Instance and linked servers or distributed queries that reference a current instance sometimes can't resolve the IP of a local instance. This error is a transient issue.
 
 ## No resolution
+
+### Can't manage instance after changing subscription from production to Dev/Test with a non-default maintenance window
+
+By default, Dev/Test subscriptions support only the system default [maintenance window](maintenance-window.md) for Azure SQL Managed Instance, and they don't have service level agreements (SLAs) associated with them. If you change your subscription from a production offer to Dev/Test while using a non-default maintenance window, management operations such as scaling, updating settings, or changing the maintenance window might fail.
+
+This is a known issue, and we're working on a fix that automatically switches the maintenance window to the system default when a subscription changes to Dev/Test.
+
+If you're affected, [contact Microsoft Support](https://azure.microsoft.com/support/create-ticket/) to switch your maintenance window to the system default.
 
 ### Database restores might succeed after removing a customer-managed key
 

@@ -3,7 +3,7 @@ title: "sys.sp_help_change_event_stream_tables (Transact-SQL)"
 description: "Returns tables configured for change event streaming."
 author: nzagorac-ms
 ms.author: nzagorac
-ms.reviewer: mathoma, randolphwest
+ms.reviewer: nanikolic
 ms.date: 09/01/2026
 ms.service: sql
 ms.subservice: system-objects

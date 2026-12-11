@@ -3,7 +3,7 @@ title: "sys.dm_change_event_stream_log_scan_sessions (Transact-SQL)"
 description: "Returns log scan session history for monitoring and troubleshooting change event streaming."
 author: nzagorac-ms
 ms.author: nzagorac
-ms.reviewer: mathoma, randolphwest
+ms.reviewer: nanikolic
 ms.date: 09/01/2026
 ms.service: sql
 ms.subservice: system-objects

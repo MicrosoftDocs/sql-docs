@@ -105,7 +105,9 @@ To learn more, see [Reporting Services developer documentation](../reporting-ser
 
 ## Multitenant deployment considerations
 
-SQL Server Reporting Services (SSRS) is designed for use within a single organization and isn't intended for multitenant hosting scenarios that involve independent customer organizations. It doesn't provide security isolation between tenants. For multitenant scenarios, consider using the Power BI service or deploying separate report server instances for each tenant.
+SQL Server Reporting Services (SSRS) is designed for deployment within a single organization and isn't intended for multitenant hosting scenarios that serve independent external organizations from a shared instance. Folder permissions and role assignments manage access within a single organizational trust boundary, but a shared report server instance doesn't provide security isolation between tenants.
+
+If you need to serve multiple independent customer organizations, deploy a separate, isolated SSRS environment for each tenant, or evaluate the offerings available in the Power BI service.
 
 ## Related content
 

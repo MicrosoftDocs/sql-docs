@@ -29,9 +29,6 @@ helpviewer_keywords:
 
 SQL Server Reporting Services (SSRS) provides a set of on-premises tools and services to create, deploy, and manage paginated reports. Download [**SQL Server 2022 Reporting Services**](https://www.microsoft.com/download/details.aspx?id=104502) from the Microsoft Download Center, and then [install Reporting Services](../reporting-services/install-windows/install-reporting-services.md).
 
-> [!NOTE]
-> SQL Server Reporting Services (SSRS) isn't intended for multitenant scenarios.
-
 :::image type="content" source="../reporting-services/media/report-server-2022-coho-winery.png" alt-text="Screenshot of a SQL Server 2022 Reporting Services report.":::
 
 Looking for Power BI Report Server? See [What is Power BI Report Server?](/power-bi/report-server/get-started)
@@ -104,6 +101,10 @@ To learn more, see [The web portal of a report server - SSRS Native mode](../rep
 Extend and customize your reporting functionality with [!INCLUDE[ssRSnoversion](../includes/ssrsnoversion-md.md)] programming features. Use the SSRS APIs to integrate or extend data and report processing in your custom applications.
 
 To learn more, see [Reporting Services developer documentation](../reporting-services/reporting-services-developer-documentation.md).
+
+## Multitenant deployment considerations
+
+SQL Server Reporting Services (SSRS) is designed for use within a single organization and isn't intended for multitenant hosting scenarios involving independent customer organizations. It doesn't provide security isolation between tenants. For multitenant scenarios, consider using the Power BI service or deploying separate report server instances for each tenant.
 
 ## Related content
 

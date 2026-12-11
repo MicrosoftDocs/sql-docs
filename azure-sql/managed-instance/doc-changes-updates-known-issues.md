@@ -264,7 +264,7 @@ CLR modules in SQL Managed Instance and linked servers or distributed queries th
 
 ### Can't manage instance after changing subscription from production to Dev/Test with a non-default maintenance window
 
-By default, Dev/Test subscriptions support only the system default [maintenance window](../database/maintenance-window.md) for Azure SQL Managed Instance, and they don't have service level agreements (SLAs) associated with them. If you change your subscription from a production offer to Dev/Test while using a non-default maintenance window, management operations such as scaling, updating settings, or changing the maintenance window might fail.
+By default, Dev/Test subscriptions support only the system default [maintenance window](maintenance-window.md) for Azure SQL Managed Instance, and they don't have service level agreements (SLAs) associated with them. If you change your subscription from a production offer to Dev/Test while using a non-default maintenance window, management operations such as scaling, updating settings, or changing the maintenance window might fail.
 
 This is a known issue, and we're working on a fix that automatically switches the maintenance window to the system default when a subscription changes to Dev/Test.
 

@@ -3,7 +3,7 @@ title: "sys.sp_remove_object_from_change_event_stream_group (Transact-SQL)"
 description: "Removes a table from a change event streaming group."
 author: nzagorac-ms
 ms.author: nzagorac
-ms.reviewer: mathoma, randolphwest
+ms.reviewer: nanikolic
 ms.date: 08/14/2026
 ms.service: sql
 ms.subservice: system-objects

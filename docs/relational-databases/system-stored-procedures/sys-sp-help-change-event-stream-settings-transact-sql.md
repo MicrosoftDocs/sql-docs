@@ -3,7 +3,7 @@ title: "sys.sp_help_change_event_stream_settings (Transact-SQL)"
 description: "Returns change event streaming settings for the current database."
 author: nzagorac-ms
 ms.author: nzagorac
-ms.reviewer: mathoma, randolphwest
+ms.reviewer: nanikolic
 ms.date: 10/14/2026
 ms.service: sql
 ms.subservice: system-objects

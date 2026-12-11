@@ -3,7 +3,7 @@ title: "sys.sp_disable_change_event_stream (Transact-SQL)"
 description: "Disables change event streaming for the current database."
 author: nzagorac-ms
 ms.author: nzagorac
-ms.reviewer: mathoma, randolphwest
+ms.reviewer: nanikolic
 ms.date: 08/14/2026
 ms.service: sql
 ms.subservice: system-objects

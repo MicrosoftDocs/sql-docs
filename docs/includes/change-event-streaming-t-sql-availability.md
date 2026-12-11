@@ -1,6 +1,7 @@
 ---
 author: nzagorac-ms
 ms.author: nzagorac
+ms.reviewer: nanikolic
 ms.date: 08/14/2026
 ms.service: sql
 ms.topic: include

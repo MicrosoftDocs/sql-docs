@@ -8,6 +8,7 @@ ms.date: 06/16/2025
 ms.service: reporting-services
 ms.subservice: reporting-services
 ms.topic: overview
+ai-usage: ai-assisted
 ms.custom:
   - intro-overview
   - updatefrequency5
@@ -104,7 +105,7 @@ To learn more, see [Reporting Services developer documentation](../reporting-ser
 
 ## Multitenant deployment considerations
 
-SQL Server Reporting Services (SSRS) is designed for use within a single organization and isn't intended for multitenant hosting scenarios involving independent customer organizations. It doesn't provide security isolation between tenants. For multitenant scenarios, consider using the Power BI service or deploying separate report server instances for each tenant.
+SQL Server Reporting Services (SSRS) is designed for use within a single organization and isn't intended for multitenant hosting scenarios that involve independent customer organizations. It doesn't provide security isolation between tenants. For multitenant scenarios, consider using the Power BI service or deploying separate report server instances for each tenant.
 
 ## Related content
 

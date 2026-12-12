@@ -21,21 +21,21 @@ For the release notes for Report Viewer controls, see [Release notes for the Rep
 
 ## SQL Server 2022 Reporting Services
 
-## 16.0.1122.6, 2026/11/19
+## 16.0.9819.33617, 2026/11/19
 
 *(Product Version: 16.0.1122.6)*
 
 - Fixed an issue where the report server didn't always apply operating system default TLS protocol selection.
 - Security improvements.
 
-## 16.0.1121.4, 2026/11/13
+## 16.0.9813.1253, 2026/11/13
 
 *(Product Version: 16.0.1121.4)*
 
 - Improved subscription processing reliability when the report server service recycles.
 - Security improvements.
 
-## 16.0.1120.8, 2026/10/27
+## 16.0.9794.1244, 2026/10/27
 *(Product Version: 16.0.1120.8)*
 
 - Fixed an issue where cluster patching created duplicate SQL Server Agent jobs and prevented schedules from working.
@@ -44,7 +44,7 @@ For the release notes for Report Viewer controls, see [Release notes for the Rep
 - Improved report definition loading.
 - Improved report viewer hyperlink handling.
 
-## 16.0.1119.11, 2026/09/21
+## 16.0.9760.42787, 2026/09/21
 *(Product Version: 16.0.1119.11)*
 
 - Fixed an issue where some SSAS Multidimensional reports hung during query processing when dataset queries began with long multiline comments.

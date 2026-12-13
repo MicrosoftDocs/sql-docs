@@ -166,7 +166,7 @@ When upgrading to or deploying Pacemaker HA agent v2, create the new AG resource
 sudo pcs resource delete <NameForAGResource>
 ```
 
-This operation temporarily stops AG synchronization while the resource is being recreated. Deleting and recreating the Pacemaker AG resource doesn't delete the AG. After the resource is recreated, Pacemaker resumes management and AG synchronization automatically.
+This operation makes the AG databases unavailable until the new resource promotes a primary replica, because stopping the resource demotes the primary replica. Plan for downtime. Deleting the resource also deletes the colocation and ordering constraints that reference it, so re-create them after you create the `agv2` resource. Deleting and recreating the Pacemaker AG resource doesn't delete the AG. After the resource is recreated, Pacemaker promotes a primary replica, which can be a different replica than before, and resumes AG synchronization automatically.
 
 <a id="createIP"></a>
 
@@ -789,7 +789,7 @@ For more information, including `mssql-pcsag` service management and configurati
    sudo pcs resource delete <NameForAGResource>
    ```
 
-   This operation temporarily stops AG synchronization while the resource is being recreated. Deleting and recreating the Pacemaker AG resource doesn't delete the AG. After the resource is recreated, Pacemaker resumes management and AG synchronization automatically.
+   This operation makes the AG databases unavailable until the new resource promotes a primary replica, because stopping the resource demotes the primary replica. Plan for downtime. Deleting the resource also deletes the colocation and ordering constraints that reference it, so re-create them after you create the `agv2` resource. Deleting and recreating the Pacemaker AG resource doesn't delete the AG. After the resource is recreated, Pacemaker promotes a primary replica, which can be a different replica than before, and resumes AG synchronization automatically.
 
 [!INCLUDE [required-synchronized-secondaries-default](../../includes/cluster-required-synchronized-secondaries-default.md)]
 

@@ -557,7 +557,7 @@ Before disabling `EnableCsrfValidation`, configure your environment so legitimat
 
 #### Configure EnableCsrfValidation
 
-- **Catalog-wide (recommended):** Change `EnableCsrfValidation` on the **Advanced** page in SQL Server Management Studio, through the [SetSystemProperties](/dotnet/api/reportservice2010.reportingservice2010.setsystemproperties) SOAP method, or through the REST endpoint `PUT /api/v2.0/System/Properties`. This setting applies to every report server node sharing the catalog database.
+- **Catalog-wide (recommended):** Change `EnableCsrfValidation` on the **Advanced** page in SQL Server Management Studio, through the [SetSystemProperties](/dotnet/api/reportservice2010.reportingservice2010.setsystemproperties) SOAP method, or through the [Update System Properties](/rest/api/sql-server-reporting/system/update-system-properties) REST endpoint (`PATCH /api/v2.0/System/Properties`). This setting applies to every report server node sharing the catalog database.
 - **Node-local override:** To override the catalog database value on a single report server node, add `<Add Key="EnableCsrfValidation" Value="False" />` directly under `<Configuration>` in `RSReportServer.config`. An `RSReportServer.config` entry takes precedence over the catalog database value on that node.
 
 > [!IMPORTANT]

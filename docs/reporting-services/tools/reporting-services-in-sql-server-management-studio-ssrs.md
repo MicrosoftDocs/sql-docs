@@ -541,7 +541,7 @@ When `EnableCsrfValidation` is set to **True**, the report server protects state
 - Removes `application/x-www-form-urlencoded` formatters from portal OData v1.0 and v2.0 endpoints, and rejects browser-submittable content types (`application/x-www-form-urlencoded`, `text/plain`, and `multipart/form-data`, except supported OData v2 upload endpoints) on `POST` requests that omit browser origin headers. Non-browser REST API clients that send JSON or XML without browser origin headers continue to work.
 - Enforces JSON-only payloads and origin validation on custom or forms authentication logon `POST` requests.
 
-Missing, empty, or non-Boolean values keep CSRF validation enabled (**True**). Only an explicit value of **False** disables validation. When you disable validation, the report server logs startup warnings in the report server service trace log.
+If the property isn't set in the catalog database, or if its value is empty or non-Boolean, CSRF validation remains enabled (**True**). Only an explicit value of **False** disables validation. When you disable validation, the report server logs startup warnings in the web portal trace log in the `LogFiles` folder.
 
 When you change `EnableCsrfValidation`, the report server automatically restarts the affected web portal processes within about a minute. You don't need to restart the Report Server Windows service manually.
 
@@ -553,12 +553,12 @@ Before disabling `EnableCsrfValidation`, configure your environment so legitimat
   - Set [AccessControlAllowOrigin](#accesscontrolalloworigin) to an explicit comma-separated list of allowed origins (for example, `https://app.contoso.com`). A wildcard (`*`) doesn't allow cross-origin writes when CSRF validation is enabled.
   - Set [AccessControlAllowCredentials](#accesscontrolallowcredentials) to **True**.
   - Confirm that [AccessControlAllowMethods](#accesscontrolallowmethods) allows the HTTP methods your application uses, and that [AccessControlAllowHeaders](#accesscontrolallowheaders) includes any request headers sent in browser preflight requests (such as `Content-Type`).
-- **Reverse proxies:** If a reverse proxy rewrites the public scheme, host, or port so that browser `Origin` or `Referer` headers differ from the backend request URL, set `<UrlRoot>` in the `<Service>` section of `RSReportServer.config` to the public report server URL. For more information, see [RsReportServer.config configuration file](../report-server/rsreportserver-config-configuration-file.md#bkmk_service).
+- **Reverse proxies:** If a reverse proxy rewrites the public scheme, host, or port so that browser `Origin` or `Referer` headers differ from the backend request URL, set `<UrlRoot>` in the `<Service>` section of `RSReportServer.config` to the public report server URL. After you change `<UrlRoot>`, restart the Report Server Windows service so the web portal uses the new value. For more information, see [RsReportServer.config configuration file](../report-server/rsreportserver-config-configuration-file.md#bkmk_service).
 
 #### Configure EnableCsrfValidation
 
 - **Catalog-wide (recommended):** Change `EnableCsrfValidation` on the **Advanced** page in SQL Server Management Studio, through the [SetSystemProperties](/dotnet/api/reportservice2010.reportingservice2010.setsystemproperties) SOAP method, or through the [Update System Properties](/rest/api/sql-server-reporting/system/update-system-properties) REST endpoint (`PATCH /api/v2.0/System/Properties`). This setting applies to every report server node sharing the catalog database.
-- **Node-local override:** To override the catalog database value on a single report server node, add `<Add Key="EnableCsrfValidation" Value="False" />` directly under `<Configuration>` in `RSReportServer.config`. An `RSReportServer.config` entry takes precedence over the catalog database value on that node.
+- **Node-local override:** To override the catalog database value on a single report server node, add `<Add Key="EnableCsrfValidation" Value="False" />` directly under `<Configuration>` in `RSReportServer.config`. An `RSReportServer.config` entry takes precedence over the catalog database value on that node. If you remove the entry, the node uses the catalog database value.
 
 > [!IMPORTANT]
 > Keep `EnableCsrfValidation` set to **True** in production environments. Disable it only as a temporary fallback while you update a legacy reverse proxy or client application, because setting it to **False** removes browser cross-origin request protection for the web portal and logon endpoints.

@@ -2,7 +2,7 @@
 title: "Release notes for Reporting Services 2017 and later"
 description: Learn details about the changes in SQL Server Reporting Services (SSRS), for versions 2017 and later.
 ms.reviewer: petebro
-ms.date: 11/19/2026
+ms.date: 12/14/2026
 ms.service: reporting-services
 ms.subservice: reporting-services
 ms.topic: release-notes
@@ -20,6 +20,14 @@ This article describes changes in [!INCLUDE[ssnoversion](../includes/ssnoversion
 For the release notes for Report Viewer controls, see [Release notes for the Report Viewer controls for WebForms and WinForms of SSRS](application-integration/release-notes-ssrs-application-integration.md).
 
 ## SQL Server 2022 Reporting Services
+
+## 16.0.9840.37811, 2026/12/14
+
+*(Product Version: 16.0.1123.7)*
+
+- Fixed an issue where starting the report server service triggered unnecessary Windows Installer (`MsiInstaller`) verification and reconfiguration events.
+- Fixed an issue where upgrades discarded some custom application settings.
+- Security improvements.
 
 ## 16.0.9819.33617, 2026/11/19
 
@@ -167,6 +175,13 @@ Release Candidate 0 (RC 0)
 
 
 ## SQL Server 2019 Reporting Services
+
+## 15.0.9837.33750, 2026/12/14
+
+*(Product Version: 15.0.1106.2)*
+
+- Fixed an issue where exporting large reports to accessible PDF could produce corrupted files.
+- Security improvements.
 
 ## 15.0.9395.19445, 2025/09/24
 *(Product Version: 15.0.1105.34)*

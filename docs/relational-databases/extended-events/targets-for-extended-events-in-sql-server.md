@@ -4,11 +4,12 @@ description: This article explains different targets for Extended Events session
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: dfurman
-ms.date: 05/28/2026
+ms.date: 12/14/2026
+ai-usage: ai-assisted
 ms.service: sql
 ms.subservice: xevents
 ms.topic: concept-article
-monikerRange: "=azuresqldb-current || =azuresqldb-mi-current || >=sql-server-2017 || >=sql-server-linux-2017"
+monikerRange: "=azuresqldb-current || =azuresqldb-mi-current || >=sql-server-2017 || >=sql-server-linux-2017 || =fabric-sqldb"
 ---
 
 # Extended Events targets
@@ -31,6 +32,16 @@ The following table describes the availability of each target type in different 
 | [event_counter](#event_counter-target) | Yes | Yes | Yes |
 | [pair_matching](#pair_matching-target) | Yes | No | No |
 | [etw_classic_sync_target](#etw_classic_sync_target-target) | Yes | No | No |
+
+<!-- The following sentences repeat and rephrase the content in the preceding table for maximum context clarity. Keep this prose summary synchronized with the preceding table. -->
+
+- The [event_file](#event_file-target) target is available in SQL Server, Azure SQL Database, SQL database in Fabric, and Azure SQL Managed Instance.
+- The [ring_buffer](#ring_buffer-target) target is available in SQL Server, Azure SQL Database, SQL database in Fabric, and Azure SQL Managed Instance.
+- The [event_stream](#event_stream-target) target is available in SQL Server, Azure SQL Database, SQL database in Fabric, and Azure SQL Managed Instance.
+- The [histogram](#histogram-target) target is available in SQL Server, Azure SQL Database, SQL database in Fabric, and Azure SQL Managed Instance.
+- The [event_counter](#event_counter-target) target is available in SQL Server, Azure SQL Database, SQL database in Fabric, and Azure SQL Managed Instance.
+- The [pair_matching](#pair_matching-target) target is available in SQL Server, but it isn't available in Azure SQL Database, SQL database in Fabric, or Azure SQL Managed Instance.
+- The [etw_classic_sync_target](#etw_classic_sync_target-target) target is available in SQL Server, but it isn't available in Azure SQL Database, SQL database in Fabric, or Azure SQL Managed Instance.
 
 Unless noted differently, targets process the data they receive asynchronously.
 
@@ -72,6 +83,8 @@ The `event_file` target writes event session output from memory buffers to a dis
 ### Create an event session with event_file target in the local file system
 
 For a walkthrough for creating an event session using an `event_file` with local file storage, with SSMS or T-SQL, see [Quickstart: Extended Events](quick-start-extended-events-in-sql-server.md).
+
+The `event_file` target can't write to the local file system in Azure SQL Database, Azure SQL Managed Instance, or SQL database in Fabric. Use blobs in Azure Storage for these platforms.
 
 ### Create an event session with event_file target in Azure Storage
 
@@ -412,9 +425,12 @@ Each `histogram` target accepts data from a single source (an event field or an 
 
 Here's an example of creating an event session with a `histogram` target.
 
-To use this example in Azure SQL Database or SQL database in Fabric, replace `ON SERVER` with `ON DATABASE`.
+#### Example of histogram target in SQL Server and Azure SQL Managed Instance
+
+The following example applies to Azure SQL Managed Instance and SQL Server only. The `ON SERVER` scope and the `sqlos.system_thread_id` action aren't available in Azure SQL Database or SQL database in Fabric.
 
 ```sql
+-- For SQL Server or Azure SQL Managed Instance
 CREATE EVENT SESSION histogram_lock_acquired
 ON SERVER
 ADD EVENT sqlserver.lock_acquired
@@ -476,6 +492,65 @@ SELECT slot_value,
 FROM histogram;
 ```
 
+#### Example of histogram target in Azure SQL Database and SQL database in Fabric
+
+The following example uses a database-scoped event session and system objects for use in Azure SQL Database or SQL database in Fabric.
+
+```sql
+CREATE EVENT SESSION [histogram_lock_acquired] ON DATABASE
+ADD EVENT sqlserver.lock_acquired(
+    ACTION(sqlserver.thread_id))
+ADD TARGET package0.histogram(SET filtering_event_name=N'sqlserver.lock_acquired',slots=(16),source=N'sqlserver.thread_id')
+WITH (MAX_MEMORY=4096 KB,EVENT_RETENTION_MODE=ALLOW_SINGLE_EVENT_LOSS,MAX_DISPATCH_LATENCY=30 SECONDS,MAX_EVENT_SIZE=0 KB,MEMORY_PARTITION_MODE=NONE,TRACK_CAUSALITY=OFF,STARTUP_STATE=OFF)
+GO
+```
+
+In the `ADD TARGET ... (SET ...)` clause, the target parameter `SOURCE_TYPE` defaults to `1`, so the `histogram` target tracks an action.
+
+The `ADD EVENT ... (ACTION ...)` clause adds the `sqlserver.thread_id` action to the event. Set the `SOURCE` parameter to `sqlserver.thread_id` to use the system thread ID collected by this action as the source of data for the `histogram` target. The `histogram` target in this example counts the number of `lock_acquired` events for each system thread that acquires locks while the session is active.
+
+To start the event session, execute the following statement:
+
+```sql
+ALTER EVENT SESSION histogram_lock_acquired
+ON DATABASE
+STATE = START;
+```
+
+To view the collected histogram data in SSMS, expand the session node and select the `package0.histogram` target. The data is displayed in a two-column grid. Each row represents a bucket of distinct values and a count of occurrences.
+
+Here's how the data captured by the `histogram` target in this example might look. The values in the `value` column are `thread_id` values. For example, system thread 6540 acquires 236 locks.
+
+```output
+value   count
+-----   -----
+ 6540     236
+ 9308      91
+ 9668      74
+10144      49
+ 5244      44
+ 2396      28
+```
+
+Here's an example of reading the data from a `histogram` target with T-SQL:
+
+```sql
+WITH histogram_target
+AS (SELECT TRY_CAST (st.target_data AS XML) AS target_data
+    FROM sys.dm_xe_database_sessions AS s
+         INNER JOIN sys.dm_xe_database_session_targets AS st
+             ON s.address = st.event_session_address
+    WHERE s.name = 'histogram_lock_acquired'),
+ histogram
+AS (SELECT hb.slot.value('(@count)[1]', 'bigint') AS slot_count,
+           hb.slot.value('(value/text())[1]', 'nvarchar(max)') AS slot_value
+    FROM histogram_target AS ht
+CROSS APPLY ht.target_data.nodes('/HistogramTarget/Slot') AS hb(slot))
+SELECT slot_value,
+       slot_count
+FROM histogram;
+```
+
 ## event_counter target
 
 The `event_counter` target counts how many times each specified event occurs.
@@ -523,6 +598,8 @@ sqlserver      checkpoint_begin   4
 
 ## pair_matching target
 
+The `pair_matching` target is available only in SQL Server. The `pair_matching` target isn't available in Azure SQL Database, Azure SQL Managed Instance, or SQL database in Fabric.
+
 The `pair_matching` target enables you to detect start events that occur without a corresponding end event. For instance, you can find a `lock_acquired` event without a matching `lock_released` event, which might indicate that a long-running transaction is holding locks.
 
 Extended Events doesn't automatically match the start and end events. Instead, you define the matching logic in the `pair_matching` target specification in the `CREATE EVENT SESSION` statement. When a start and end event are matched, the target discards the pair but retains unmatched start events.
@@ -546,8 +623,6 @@ The following event session collects two events, `lock_acquired` and `lock_relea
 The sequence of comma-delimited fields assigned to `BEGIN_MATCHING_COLUMNS` and `END_MATCHING_COLUMNS` must be the same. No tabs or newlines are allowed between the fields mentioned in the comma-delimited value, although spaces are allowed.
 
 In the event session definition, we use an event predicate to collect only those events in the `tempdb` database where the `object_id` in the event matches the object ID of table `T1`. Adjust the predicate in the `WHERE` clause to use the object ID of your table.
-
-To use this example in Azure SQL Database or SQL database in Fabric, replace `ON SERVER` with `ON DATABASE`.
 
 ```sql
 CREATE EVENT SESSION pair_matching_lock_acquired_released
@@ -635,6 +710,10 @@ In SQL Server, Extended Events can interoperate with Event Tracing for Windows (
 - [Monitor System Activity Using Extended Events](monitor-system-activity-using-extended-events.md)
 
 This ETW target processes the data it receives synchronously.
+
+## Platform support
+
+Extended Events targets aren't available in Fabric Data Warehouse. In Fabric, consider [Workspace monitoring](/fabric/fundamentals/enable-workspace-monitoring). To get started, see [Monitor warehouse activity with workspace monitoring](/fabric/data-warehouse/warehouse-workspace-monitoring).
 
 ## Related content
 

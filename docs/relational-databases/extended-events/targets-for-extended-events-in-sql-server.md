@@ -711,10 +711,6 @@ In SQL Server, Extended Events can interoperate with Event Tracing for Windows (
 
 This ETW target processes the data it receives synchronously.
 
-## Platform support
-
-Extended Events targets aren't available in Fabric Data Warehouse. In Fabric, consider [Workspace monitoring](/fabric/fundamentals/enable-workspace-monitoring). To get started, see [Monitor warehouse activity with workspace monitoring](/fabric/data-warehouse/warehouse-workspace-monitoring).
-
 ## Related content
 
 - [Extended Events overview](extended-events.md)

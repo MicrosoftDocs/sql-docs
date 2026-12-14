@@ -52,7 +52,7 @@ Default immutability doesn't change your configured PITR retention period or cre
 
 Existing backup and restore workflows continue to work. To extend immutability to the full configured retention period, enable the optional lock.
 
-## Lock immutability to PITR retention (PrevieW)
+## Lock immutability to PITR retention (Preview)
 
 Enable **Lock immutability to configured PITR backup retention period** when you need immutability to match your configured PITR retention. This option is especially useful when your retention period is longer than seven days.
 

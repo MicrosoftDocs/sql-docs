@@ -63,6 +63,8 @@ For environments with many databases running heavy OLTP workloads, using server-
 
 ### Protect sensitive information in audit logs
 
+Audit records can contain sensitive data. Depending on the configured action groups (for example BATCH_COMPLETED_GROUP, which is part of the default configuration), the statement field can include the text of executed batches, queries, and stored procedure calls, along with any values they contain. This includes both literal values and parameter values, for example, in parameterized queries, stored procedure calls, and dynamic SQL. Auditing doesn't remove or mask these values before it writes audit records. 
+
 When dynamic SQL is constructed by concatenating input values directly into the SQL statement, those values become part of the statement text. If the statement is audited, sensitive information included in the statement text may therefore be captured in the audit log.
 
 To reduce the risk of exposing sensitive information, follow these best practices:
@@ -106,6 +108,7 @@ To reduce the risk of exposing sensitive information, follow these best practice
 - Logins are routed by the gateway to the specific instance where the database is located. With Microsoft Entra logins, the credentials are verified before attempting to use that user to sign into the requested database. In the case of failure, the requested database is never accessed, so no auditing occurs. With SQL logins, the credentials are verified on the requested data, so in this case they can be audited. Successful logins, which obviously reach the database, are audited in both cases.
 - After you've configured your auditing settings, you can turn on the new threat detection feature and configure emails to receive security alerts. When you use threat detection, you receive proactive alerts on anomalous database activities that can indicate potential security threats. For more information, see [SQL Advanced Threat Protection](threat-detection-overview.md).
 - After a database with auditing enabled is copied to another [logical server](logical-servers.md), you might receive an email notifying you that the audit failed. This is a known issue and auditing should work as expected on the newly copied database.
+
 
 ## Auditing in Azure Synapse Analytics
 

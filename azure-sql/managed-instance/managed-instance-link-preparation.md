@@ -5,13 +5,12 @@ description: Learn how to prepare your environment to create a link between SQL 
 author: danimir
 ms.author: danil
 ms.reviewer: vanto
-ms.date: 11/18/2026
+ms.date: 12/09/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: data-movement
 ms.topic: how-to
 ai-usage: ai-assisted
 ms.custom:
-  - ignite-2023
   - sfi-image-nochange
 ---
 
@@ -294,6 +293,16 @@ The following lists the resources that should be added to your allow list:
 - Service Endpoint
 
 Follow the steps in the [Configure SSMS for government clouds](#configure-ssms-for-government-clouds) section to access the **Tools** interface in SQL Server Management Studio (SSMS) and identify the specific URLs for the resources within your cloud you need to add to your allow list.
+
+### Internet access for certificate-chain validation
+
+SQL Server must validate the certificate chain from SQL Managed Instance to accept replacement endpoint certificates when SQL Managed Instance automatically rotates them. If validation fails, authentication between SQL Server and SQL Managed Instance can fail and replication through the link can stop.
+
+Certificate-chain validation requires outbound internet connectivity from the SQL Server host so that host operating system services can retrieve certificate-chain information and perform certificate revocation checks. Connectivity between SQL Server and SQL Managed Instance alone doesn't provide this access. If your environment restricts outbound connections, work with your network administrator to allow access to the certificate-validation endpoints required by the SQL Managed Instance certificate chain.
+
+After importing the SQL Managed Instance endpoint certificate and Azure-trusted root certificates during link configuration, follow the applicable guidance in [Validate the certificate chain on SQL Server](managed-instance-link-best-practices.md#validate-the-certificate-chain-on-sql-server).
+
+If your environment doesn't allow the required internet access, you must periodically import the current replacement SQL Managed Instance endpoint certificate manually as previously imported certificates expire. For instructions, see [Get the certificate public key from SQL Managed Instance and import it to SQL Server](managed-instance-link-configure-how-to-scripts.md#get-the-certificate-public-key-from-sql-managed-instance-and-import-it-to-sql-server).
 
 ## Test network connectivity
 

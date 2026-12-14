@@ -4,13 +4,14 @@ description: Learn how to automate database development tasks with SqlPackage. V
 author: cwebb-msft
 ms.author: chweb
 ms.reviewer: drskwier
-ms.date: 3/2/2025
+ms.date: 12/04/2026
 ms.service: sql
 ms.subservice: tools-other
 ms.topic: concept-article
 ms.collection:
   - data-tools
 ms.custom: sfi-ropc-nochange
+ai-usage: ai-assisted
 ---
 
 # SqlPackage
@@ -45,6 +46,14 @@ Database deployments are the process of updating a database schema to match a de
 - [DriftReport](sqlpackage-deploy-drift-report.md): Creates an XML report representing the changes applied to a registered database since it was last registered. 
   
 - [Script](sqlpackage-script.md): Creates a Transact-SQL incremental update script that updates the schema of a target to match the schema of a source. 
+
+## Package integrity and authenticity
+
+Signing is an optional way to protect the integrity and authenticity of your `.dacpac` and `.bacpac` files. SqlPackage doesn't require signed files. You can use an external tool to create a detached OpenPGP signature, or include the files in a signed NuGet package. A checksum alone doesn't establish authenticity when an attacker can replace both the file and its checksum.
+
+If you choose to enforce a signed-artifact workflow, verify signatures against an approved signer before passing files to SqlPackage, and configure that workflow to stop when verification fails or a required signature is missing. SqlPackage doesn't perform these external signing or verification steps. Signing doesn't encrypt database contents or replace deployment review.
+
+For procedures and trusted-signer configuration, see [Secure SqlPackage output files](sqlpackage-secure-output-files.md).
 
 ## Command-Line Syntax
 

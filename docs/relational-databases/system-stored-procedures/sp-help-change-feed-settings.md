@@ -3,11 +3,12 @@ title: "sys.sp_help_change_feed_settings (Transact-SQL)"
 description: "The sys.sp_help_change_feed_settings system stored procedure returns state information for Microsoft Fabric Mirroring."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: imotiwala, ajayj
+ms.reviewer: imotiwala, ajayj, nanikolic
 ms.date: 12/17/2025
 ms.service: fabric
 ms.subservice: system-objects
 ms.topic: "reference"
+ai-usage: ai-assisted
 ms.custom:
   - ignite-2025
 f1_keywords:
@@ -29,10 +30,12 @@ Provides the status and configuration of the [Fabric Mirrored Database](/fabric/
 
 This system stored procedure is used for:
 
-- [SQL database in Microsoft Fabric](/fabric/database/sql/overview)
-- [Microsoft Fabric mirrored databases](/fabric/database/mirrored-database/overview)
+- [Mirroring for SQL database in Microsoft Fabric](/fabric/database/sql/mirroring-overview)
+- [Microsoft Fabric mirrored databases](/fabric/mirroring/overview)
 - [Azure Synapse Link](../../sql-server/synapse-link/synapse-link-sql-server-change-feed-manage.md)
-- [What is change event streaming (preview)?](../track-changes/change-event-streaming/overview.md) introduced in [!INCLUDE [sssql25-md](../../includes/sssql25-md.md)] and Azure SQL Database.
+
+> [!IMPORTANT]
+> For **change event streaming (CES)**, use [sys.sp_help_change_event_stream_settings](sys-sp-help-change-event-stream-settings-transact-sql.md). Use of `sys.sp_help_change_feed_settings` for CES is deprecated and will be removed in a future release. During the transition, the deprecated procedure remains available for CES and raises a deprecation warning when CES is enabled. This procedure remains supported for the non-CES features listed in this article.
 
 :::image type="icon" source="../../includes/media/topic-link-icon.svg" border="false"::: [Transact-SQL syntax conventions](../../t-sql/language-elements/transact-sql-syntax-conventions-transact-sql.md)
 
@@ -49,20 +52,24 @@ None.
 
 ## Result set
 
+The result set includes the following four columns. For Azure Synapse Link and for CES, these are the only columns returned.
+
 | Column name | Data type | Description |
 | --- | --- | --- |
-| `maxtrans` | **int** | Maximum transactions to process in each cycle. The default is 10,000. |
-| `seqno` | **binary(10)** | Log Sequence Number (LSN) marker to track the last published LSN (log record). |
-| `schema_version` | **int** | Tracks current schema version of database. Determines whether a schema needs to be updated or not on startup. |
-| `pollinterval` | **int** | The frequency that the log is scanned for any new changes in seconds. |
-| `reseed_state` | **tinyint** | `0` = Normal.<br /><br />`1` = The database has started the process of reinitializing to Fabric. Transitionary state.<br /><br />`2` = The database is being reinitialized to Fabric and waiting for replication to restart. Transitionary state. When replication is established, reseed state moves to `0`.<br /><br />**Applies to**: Fabric Mirrored Database only. |
-| `destination_type` | **sysname** | Change event streaming destination type.<br /><br />`AzureEventHubsAmqp`<br />`AzureEventHubsKafka`<br /><br />Introduced in [!INCLUDE [sssql25-md](../../includes/sssql25-md.md)] |
-| `partition_scheme` | **tinyint** | Change event streaming partition scheme.<br /><br />`0` = None<br />`1` = Table group.<br />`2` = Table<br />`3` = Column<br /><br />Introduced in [!INCLUDE [sssql25-md](../../includes/sssql25-md.md)] |
-| `encoding` | **tinyint** | Change event streaming message encoding.<br /><br />`0` = JSON<br />`1` = Avro Binary<br /><br />Introduced in [!INCLUDE [sssql25-md](../../includes/sssql25-md.md)] |
-| `autoreseed` | **tinyint** | Whether or not automatic reseeding is enabled for the current database in Fabric Mirroring.<br /><br />`0` = Disabled<br />`1` = Enabled<br /><br />The autoreseed feature is disabled by default in SQL Server 2025. The autoreseed feature is enabled and can't be managed or disabled in Azure SQL Database and Azure SQL Managed Instance. For more information, see [Configure automatic reseed for Fabric mirrored databases from SQL Server](/fabric/database/mirrored-database/sql-server-configure-automatic-reseed). |
-| `autoreseedthreshold` | **tinyint** | If `autoreseed` is enabled, the transactions log usage percentage at which to trigger automatic reseed. The default is `70`. For SQL Server 2025 (Preview), this must be configured when `autoreseed` is enabled. |
-| `dynamicmaxtrans` | **int** | Whether or not the dynamic maximum transactions setting is enabled. The dynamic maximum transactions feature is enabled by default in SQL Server 2025 (Preview). The dynamic maximum transactions feature is enabled and can't be managed or disabled in Azure SQL Database and Azure SQL Managed Instance. Fabric mirroring always follows a maximum number of transactions to process in each scan cycle as defined by the `maxtrans` setting. When `dynamicmaxtrans` = `1`, Fabric mirroring dynamically adjusts the number of transactions to process per scan between configured values for `dynamicmaxtranslowerbound` and `maxtrans`. For more information, [Mirrored databases from SQL Server performance](/fabric/database/mirrored-database/sql-server-performance). |
-| `dynamicmaxtranslowerbound` | **int** | The lower bound for dynamic maxtrans setting for Fabric Mirroring. By default, the lower bound value is `200` but can be modified by [sys.sp_change_feed_configure_parameters](sp-change-feed-configure-parameters.md). |
+| `maxtrans` | **int** | Maximum number of transactions to process in each cycle. |
+| `seqno` | **binary(10)** | Log sequence number (LSN) marker that tracks the last published LSN (log record). |
+| `schema_version` | **int** | Tracks the current schema version of the database. Determines whether the schema needs to be updated on startup. |
+| `pollinterval` | **int** | The frequency, in seconds, at which the log is scanned for new changes. |
+
+For Fabric Mirroring, the procedure might also return the following columns, depending on the platform and metadata schema version. These columns don't apply to CES.
+
+| Column name | Data type | Description |
+| --- | --- | --- |
+| `reseed_state` | **tinyint** | `0` = Normal.<br /><br />`1` = The database starts reinitializing to Fabric. Transitional state.<br /><br />`2` = The database reinitializes to Fabric and waits for replication to restart. Transitional state. When replication starts, `reseed_state` returns to `0`. |
+| `autoreseed` | **nvarchar(11)** | Whether automatic reseeding is enabled for the current database in Fabric Mirroring.<br /><br />`0` = Disabled.<br />`1` = Enabled.<br /><br />The autoreseed feature is disabled by default in SQL Server 2025. The autoreseed feature is enabled and can't be managed or disabled in Azure SQL Database and Azure SQL Managed Instance. For more information, see [Configure automatic reseed for Fabric mirrored databases from SQL Server](/fabric/database/mirrored-database/sql-server-configure-automatic-reseed). |
+| `autoreseedthreshold` | **nvarchar(11)** | If `autoreseed` is enabled, the transaction log usage percentage at which to trigger automatic reseed. The default is `70`. For SQL Server 2025, configure this value when `autoreseed` is enabled. |
+| `dynamicmaxtrans` | **nvarchar(11)** | Whether the dynamic maximum transactions setting is enabled. The dynamic maximum transactions feature is enabled by default in SQL Server 2025. The dynamic maximum transactions feature is enabled and can't be managed or disabled in Azure SQL Database and Azure SQL Managed Instance. Fabric Mirroring follows the maximum number of transactions to process in each scan cycle defined by the `maxtrans` setting. When `dynamicmaxtrans` = `1`, Fabric Mirroring dynamically adjusts the number of transactions to process per scan between `dynamicmaxtranslowerbound` and `maxtrans`. For more information, see [Mirrored databases from SQL Server performance](/fabric/database/mirrored-database/sql-server-performance). |
+| `dynamicmaxtranslowerbound` | **nvarchar(11)** | The lower bound for the dynamic maximum transactions setting for Fabric Mirroring. The default is `200`. To change this value, use [sys.sp_change_feed_configure_parameters](sp-change-feed-configure-parameters.md). |
 
 ## Permissions
 
@@ -74,5 +81,6 @@ A user with `CONTROL` database permissions, **db_owner** database role membershi
 - [sys.sp_help_change_feed (Transact-SQL)](sp-help-change-feed.md)
 - [sys.sp_help_change_feed_table (Transact-SQL)](sp-help-change-feed-table.md)
 - [sys.sp_help_change_feed_table_groups (Transact-SQL)](sp-help-change-feed-table-groups.md)
+- [sys.sp_help_change_event_stream_settings (Transact-SQL)](sys-sp-help-change-event-stream-settings-transact-sql.md)
 - [sys.dm_change_feed_log_scan_sessions (Transact-SQL)](../system-dynamic-management-objects/sys-dm-change-feed-log-scan-sessions.md)
 - [sys.dm_change_feed_errors (Transact-SQL)](../system-dynamic-management-objects/sys-dm-change-feed-errors.md)

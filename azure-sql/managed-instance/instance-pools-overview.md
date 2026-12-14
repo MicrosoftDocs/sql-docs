@@ -9,8 +9,6 @@ ms.date: 03/31/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: service-overview
 ms.topic: concept-article
-ms.custom:
-  - ignite-2024
 ---
 # What is an instance pool? - Azure SQL Managed Instance
 [!INCLUDE[appliesto-sqlmi](../includes/appliesto-sqlmi.md)]

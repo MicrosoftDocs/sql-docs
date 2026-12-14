@@ -74,14 +74,14 @@ If you submit a pull request with significant changes to documentation, you rece
 This section provides more guidance on working in the `sql-docs` repository.
 
 > [!IMPORTANT]  
-> The information in this section is specific to `sql-docs`. If you're editing a SQL article in the Azure documentation, see [the Readme for the azure-docs repository on GitHub](https://github.com/MicrosoftDocs/azure-docs/blob/master/README.md).
+> The information in this section is specific to `sql-docs`. If you're editing a SQL article in the Azure documentation, see [the Readme for the azure-docs repository on GitHub](https://github.com/MicrosoftDocs/azure-docs/blob/main/README.md).
 
 The [sql-docs](https://github.com/MicrosoftDocs/sql-docs) repository uses several standard folders to organize the content.
 
 | Folder | Description |
 | --- | --- |
-| [docs](https://github.com/MicrosoftDocs/sql-docs/tree/live/docs) | Contains all published SQL Server content. Subfolders logically organize different areas of the content. |
-| [docs/includes](https://github.com/MicrosoftDocs/sql-docs/tree/live/docs/includes) | Contains include files. These files are blocks of content that can be included in one or more other articles. |
+| [docs](https://github.com/MicrosoftDocs/sql-docs/tree/main/docs) | Contains all published SQL Server content. Subfolders logically organize different areas of the content. |
+| [docs/includes](https://github.com/MicrosoftDocs/sql-docs/tree/main/docs/includes) | Contains include files. These files are blocks of content that can be included in one or more other articles. |
 | `./media` | Each folder can have one `media` subfolder for article images. The `media` folder in turn has subfolders with the same name as the articles that the image appears in. Images should be `.png` files with all lowercase letters and no spaces. |
 | `TOC.yml` | A table-of-contents file. Each subfolder has the option of using one `TOC.yml` file. |
 

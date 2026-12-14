@@ -11,7 +11,6 @@ ms.subservice: deployment-configuration
 ms.topic: how-to
 ai.usage: ai-assisted
 ms.custom:
-  - ignite-2023
   - sfi-image-nochange
 ---
 

@@ -10,7 +10,6 @@ ms.service: azure-sql-managed-instance
 ms.subservice: deployment-configuration
 ms.topic: how-to
 ms.custom:
-  - ignite-2023
   - sfi-image-nochange
 ---
 # Move Azure SQL Managed Instance across subnets

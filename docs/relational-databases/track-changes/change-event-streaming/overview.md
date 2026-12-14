@@ -7,6 +7,7 @@ ms.reviewer: vanto
 ms.date: 07/29/2026
 ms.service: sql
 ms.topic: overview
+ai-usage: ai-assisted
 ms.custom:
   - ignite-2025
 monikerRange: "=sql-server-ver17 || =sql-server-linux-ver17 || =azuresqldb-current || =azuresqldb-mi-current || =fabric-sqldb"
@@ -21,6 +22,8 @@ To get started with the feature, see [Configure change event streaming](configur
 
 [!INCLUDE [change-event-streaming-preview](../../../includes/change-event-streaming-preview.md)]
 
+> [!IMPORTANT]
+> Use the CES-specific `change_event_stream` stored procedures and dynamic management views (DMVs) for new development. The earlier `event_stream` procedures and CES use of `change_feed` objects are deprecated and will be removed in a future release. For the replacement object names and compatibility details, see [T-SQL surface area deprecation](configure.md#t-sql-surface-area-deprecation).
 
 ## Overview 
 

@@ -5,7 +5,7 @@ description: Learn about the new features and documentation improvements for Azu
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 11/30/2026
+ms.date: 12/10/2026
 ms.service: azure-sql-database
 ms.subservice: service-overview
 ms.topic: whats-new
@@ -39,7 +39,6 @@ The following table lists the features of Azure SQL Database that are currently 
 
 | Feature | Details |
 | --- | --- |
-| **AES keys for transparent data encryption** | The TDE protector for Azure SQL Database can now be backed by symmetric (AES) keys stored in Azure Key Vault Managed HSM, in addition to asymmetric (RSA) keys. For more information, see [Azure SQL transparent data encryption with customer-managed key](transparent-data-encryption-byok-overview.md). |
 | **Availability metric** | Availability is now a metric in the Azure Monitor metrics. Driven by a variety of user connection failures, you can [monitor and configure alerts on Azure SQL Database Availability](monitoring-metrics-alerts.md#availability-metric). |
 | **Azure SQL Database container** | Run the Azure SQL Database engine locally in a free container for development and testing, without an Azure subscription. For more information, see [Build with Azure SQL Database container](azure-sql-database-container-quickstart.md?view=azuresql&tabs=docker). |
 | **Change event streaming** | Capture and publish row-level DML changes (inserts, updates, and deletes) on tracked tables in near real-time. Change event streaming publishes each change to Azure Event Hubs or Fabric Eventstream as a CloudEvent that includes the row's current schema, previous values, and new values, serialized as either native JSON or Avro Binary. For more information, see [What is change event streaming (preview)?](/sql/relational-databases/track-changes/change-event-streaming/overview). |
@@ -56,7 +55,6 @@ The following table lists the features of Azure SQL Database that are currently 
 | **Multiple partner servers for failover groups** | You can [configure multiple partner (secondary) servers for failover groups](failover-group-sql-db.md#multiple-secondaries) in Azure SQL Database. |
 | **Network Security Perimeter** | [Azure Network Security Perimeter](network-security-perimeter.md) allows organizations to define a logical network isolation boundary for PaaS resources (for example, Azure Storage and SQL Database) that are deployed outside your organization's virtual networks. It restricts public network access to PaaS resources outside of the perimeter, and access can be exempted by using explicit access rules for public inbound and outbound. |
 | **Query Store for readable secondary replicas** | [Query Store for readable secondary replicas](/sql/relational-databases/performance/query-store-for-secondary-replicas) enables Query Store insights for workloads that run on secondary replicas. When enabled, secondary replicas stream query execution information (such as runtime and wait statistics) to the primary replica, where the data is persisted in Query Store and made visible across all replicas. |
-| **Regex-based dynamic data masking** | Use the `REGEXP_REPLACE` masking function to define pattern-driven masking rules for variable-length string data such as email addresses, phone numbers, and identifiers. For more information, see [Regex-based dynamic data masking in Azure SQL Database (preview)](dynamic-data-masking-regex.md). |
 | **Soft delete retention for logical server** | You can [configure a soft delete retention period](deleted-logical-server-restore.md) for a logical server and restore a deleted server within the retention period. |
 
 ## General availability (GA)
@@ -65,6 +63,9 @@ The following table lists features of Azure SQL Database that became generally a
 
 | Feature | GA Month | Details |
 | --- | --- | --- |
+| **Measure synchronization lag for Azure SQL Database geo replicas in the Azure portal** | December 2026 | Use the *replication_lag_seconds* metric in Azure Monitor to determine how long a secondary lags behind the primary database. For more information, see [Monitor Azure SQL Database with metrics and alerts](monitoring-metrics-alerts.md?view=azuresql#use-metrics-to-monitor-databases-and-elastic-pools). |
+| **Regex-based dynamic data masking** | November 2026 | Use the `REGEXP_REPLACE` masking function to define pattern-driven masking rules for variable-length string data such as email addresses, phone numbers, and identifiers. For more information, see [Regex-based dynamic data masking](dynamic-data-masking-regex.md). |
+| **AES keys for transparent data encryption** | November 2026 | The TDE protector for Azure SQL Database can now be backed by symmetric (AES) keys stored in Azure Key Vault Premium and Azure Key Vault Managed HSM, in addition to asymmetric (RSA) keys. For more information, see [Azure SQL transparent data encryption with customer-managed key](transparent-data-encryption-byok-overview.md). |
 | **Multiple geo-replicas for Hyperscale** | November 2026 | You can create up to four geo-replicas for Azure SQL Hyperscale. Learn more about [multiple geo-replicas for Hyperscale](service-tier-hyperscale-replicas.md?view=azuresql). |
 | **Restart a database or an elastic pool in the Azure portal** | November 2026 | You can [restart your SQL database or elastic pool](restart-database.md) from the Azure portal. |
 | **Approximate or fuzzy string matching** | November 2026 | Check if two strings are similar, and calculate the difference between two strings. Use this capability to identify strings that might be different because of character corruption. [What is fuzzy string matching?](/sql/relational-databases/fuzzy-string-match/overview) |

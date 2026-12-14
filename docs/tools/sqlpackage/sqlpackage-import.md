@@ -19,6 +19,8 @@ The SqlPackage Import action imports the schema and table data from a BACPAC fil
 
 [!INCLUDE [entra-id](../../includes/entra-id-hard-coded.md)]
 
+SqlPackage doesn't require signed `.bacpac` files. If you choose to enforce a signed-artifact workflow, verify the file's signature against an approved signer before importing. SqlPackage doesn't perform this external verification. See [Secure SqlPackage output files](sqlpackage-secure-output-files.md).
+
 > [!NOTE]
 > SqlPackage import performs best for databases under 200GB. For larger databases, you may want to optimize the operation using properties available in this article and tips in [Troubleshooting with SqlPackage](./troubleshooting-issues-and-performance-with-sqlpackage.md) or alternatively achieve database portability through [data in parquet files](sqlpackage-with-data-in-parquet-files.md).
 

@@ -13,7 +13,6 @@ ms.collection:
 ms.custom:
   - devx-track-azurepowershell
   - devx-track-azurecli
-  - ignite-2024
   - sfi-image-nochange
 ---
 

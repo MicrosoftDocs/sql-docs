@@ -9,7 +9,6 @@ ms.service: azure-sql-managed-instance
 ms.subservice: high-availability
 ms.topic: how-to
 ms.custom:
-  - ignite-2023
   - sfi-image-nochange
 ---
 

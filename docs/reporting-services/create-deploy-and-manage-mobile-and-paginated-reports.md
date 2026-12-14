@@ -8,6 +8,7 @@ ms.date: 06/16/2025
 ms.service: reporting-services
 ms.subservice: reporting-services
 ms.topic: overview
+ai-usage: ai-assisted
 ms.custom:
   - intro-overview
   - updatefrequency5
@@ -101,6 +102,12 @@ To learn more, see [The web portal of a report server - SSRS Native mode](../rep
 Extend and customize your reporting functionality with [!INCLUDE[ssRSnoversion](../includes/ssrsnoversion-md.md)] programming features. Use the SSRS APIs to integrate or extend data and report processing in your custom applications.
 
 To learn more, see [Reporting Services developer documentation](../reporting-services/reporting-services-developer-documentation.md).
+
+## Multitenant deployment considerations
+
+SQL Server Reporting Services (SSRS) is designed for deployment within a single organization and isn't intended for multitenant hosting scenarios that serve independent external organizations from a shared instance. Folder permissions and role assignments manage access within a single organizational trust boundary, but a shared report server instance doesn't provide security isolation between tenants.
+
+If you need to serve multiple independent customer organizations, deploy a separate, isolated SSRS environment for each tenant, or evaluate the offerings available in the Power BI service.
 
 ## Related content
 

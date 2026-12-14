@@ -386,7 +386,7 @@ GO
 
 ## Expired certificate
 
-It's possible for the certificate used for the link to expire. If the certificate expires, the link fails. To resolve this issue, [rotate the certificate](managed-instance-link-best-practices.md#rotate-certificate). 
+The certificate used for the link can expire. If the certificate expires, the link fails. To resolve this issue, [rotate the certificate](managed-instance-link-best-practices.md#rotate-endpoint-certificates).
 
 ## Database unavailable after server restart
 

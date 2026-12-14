@@ -2,7 +2,7 @@
 title: "Release notes for Reporting Services 2017 and later"
 description: Learn details about the changes in SQL Server Reporting Services (SSRS), for versions 2017 and later.
 ms.reviewer: petebro
-ms.date: 12/08/2026
+ms.date: 12/14/2026
 ms.service: reporting-services
 ms.subservice: reporting-services
 ms.topic: release-notes
@@ -21,14 +21,29 @@ For the release notes for Report Viewer controls, see [Release notes for the Rep
 
 ## SQL Server 2022 Reporting Services
 
-## 16.0.1123.6, YYYY/MM/DD (pending publication)
+## 16.0.9840.37811, 2026/12/14
 
-*(Product Version: 16.0.1123.6)*
+*(Product Version: 16.0.1123.7)*
 
-- Fixed an issue where starting the report server service queried the `Win32_Product` WMI class and triggered Windows Installer (`MsiInstaller`) product verification and reconfiguration events.
+- Fixed an issue where starting the report server service could trigger unnecessary Windows Installer (`MsiInstaller`) verification and reconfiguration events.
+- Fixed an issue where upgrades could discard some custom application settings.
 - Security improvements.
 
-## 16.0.1120.8, 2026/10/27
+## 16.0.9819.33617, 2026/11/19
+
+*(Product Version: 16.0.1122.6)*
+
+- Fixed an issue where the report server didn't always apply operating system default TLS protocol selection.
+- Security improvements.
+
+## 16.0.9813.1253, 2026/11/13
+
+*(Product Version: 16.0.1121.4)*
+
+- Improved subscription processing reliability when the report server service recycles.
+- Security improvements.
+
+## 16.0.9794.1244, 2026/10/27
 *(Product Version: 16.0.1120.8)*
 
 - Fixed an issue where cluster patching created duplicate SQL Server Agent jobs and prevented schedules from working.
@@ -37,7 +52,7 @@ For the release notes for Report Viewer controls, see [Release notes for the Rep
 - Improved report definition loading.
 - Improved report viewer hyperlink handling.
 
-## 16.0.1119.11, 2026/09/21
+## 16.0.9760.42787, 2026/09/21
 *(Product Version: 16.0.1119.11)*
 
 - Fixed an issue where some SSAS Multidimensional reports hung during query processing when dataset queries began with long multiline comments.
@@ -160,6 +175,13 @@ Release Candidate 0 (RC 0)
 
 
 ## SQL Server 2019 Reporting Services
+
+## 15.0.9837.33750, 2026/12/14
+
+*(Product Version: 15.0.1106.2)*
+
+- Fixed an issue where exporting large reports to accessible PDF could produce corrupted files.
+- Security improvements.
 
 ## 15.0.9395.19445, 2025/09/24
 *(Product Version: 15.0.1105.34)*

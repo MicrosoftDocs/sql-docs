@@ -4,13 +4,14 @@ description: Learn how to troubleshoot database development pipelines with SqlPa
 author: cwebb-msft
 ms.author: chweb
 ms.reviewer: drskwier
-ms.date: 06/27/2025
+ms.date: 12/04/2026
 ms.service: sql
 ms.subservice: tools-other
 ms.topic: how-to
 ms.collection:
   - data-tools
 ms.custom: sfi-ropc-nochange
+ai-usage: ai-assisted
 ---
 
 # SqlPackage in development pipelines
@@ -142,6 +143,19 @@ USER runner
 
 ENTRYPOINT ["./entrypoint.sh"]
 ```
+
+## Verify artifacts before deployment
+
+Signing and signature verification are optional steps that you can add to your pipeline to protect artifact integrity and authenticity. SqlPackage doesn't require signed artifacts and doesn't verify external OpenPGP or NuGet signatures for you.
+
+If you choose to enforce a signed-artifact workflow, use the following steps:
+
+1. Sign completed `.dacpac` or `.bacpac` files with a detached OpenPGP signature, or include them in a signed NuGet package.
+1. Download the signed artifacts and verify them against approved signer fingerprints stored in protected pipeline configuration.
+1. Stop the pipeline if a signature is missing, invalid, or from an unapproved signer. Don't ignore verification failures or fall back to unsigned files.
+1. Run SqlPackage only after verification succeeds, and protect the verified files against modification until use.
+
+For signing and verification examples, see [Secure SqlPackage output files](sqlpackage-secure-output-files.md).
 
 <a id="tracking-deployments"></a>
 

@@ -12,8 +12,6 @@ ms.topic: how-to
 ms.custom:
   - devx-track-azurecli
   - devx-track-azurepowershell
-  - ignite-2023
-  - build-2024
 ---
 
 # Copy or move a database - Azure SQL Managed Instance

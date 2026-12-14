@@ -11,7 +11,6 @@ ms.subservice: high-availability
 ms.topic: concept-article
 ms.custom:
   - azure-sql-split
-  - ignite-2023
 keywords:
   - "business continuity"
   - "cloud business continuity"

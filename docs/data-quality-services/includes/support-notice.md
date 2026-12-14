@@ -1,6 +1,7 @@
 ---
-author: adbadram
-ms.author: diberry
+author: bluefooted
+ms.author: pamela
+ms.reviewer: diberry
 ms.date: 04/21/2025
 ms.service: sql
 ms.subservice: data-quality-services

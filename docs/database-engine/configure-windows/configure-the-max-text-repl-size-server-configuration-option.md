@@ -9,6 +9,7 @@ ms.subservice: configuration
 ms.topic: how-to
 helpviewer_keywords:
   - "max text repl size option"
+ai-usage: ai-assisted
 ---
 # Server configuration: max text repl size
 
@@ -18,7 +19,9 @@ This article describes how to configure the `max text repl size` server configur
 
 ## Limitations
 
-This option applies to transactional replication and Change Data Capture (CDC). When a server is configured for both transactional replication and CDC, the specified value applies to both features. This option is ignored by both snapshot replication and merge replication.
+This option applies to transactional replication, change data capture (CDC), and change event streaming (CES). When a server is configured for both transactional replication and CDC, the specified value applies to both features. This option is ignored by both snapshot replication and merge replication.
+
+For CES on SQL Server and Azure SQL Managed Instance, this option applies to the LOB column types that CES supports. It doesn't change the 1 MB per-column truncation limit for streamed values. For supported types and limits, see [Column-level limitations](../../relational-databases/track-changes/change-event-streaming/configure.md#column-level-limitations). Customers can't configure this server option in Azure SQL Database or SQL database in Microsoft Fabric.
 
 ## Permissions
 

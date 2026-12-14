@@ -105,7 +105,6 @@ Defines the type of partitioning. *@partition_key_scheme* is **sysname**, with a
 | --- | --- |
 | `None` (default) | Partitioning isn't specified, so events are assigned to partitions by the [event hub using a round-robin strategy](/azure/event-hubs/event-hubs-features#mapping-of-events-to-partitions). This is the most performant option for maximizing CES outbound throughput when you don't need related events in the same partition. |
 | `StreamGroup` | All tables in the stream group send events to the same partition, effectively using one partition per stream group. This option might use fewer connections and threads when sending events. |
-| `Table` | Partitioning is done by table so that events from the same table in the stream group are guaranteed to be sent to the same partition. The partitioning key is the internal table identifier. |
 | `Column` | Partitioning is done by the value of the column specified by the *@partition_key_column_name* parameter. Events are assigned to partitions based on that column's value in the row for which the event is published. |
 
 Event Hubs maintains arrival order within each partition, not across partitions. With `None`, related events can be sent to different partitions. Keeping related events in one partition can reduce parallelism and outbound throughput. Actual throughput depends on your workload and destination capacity.

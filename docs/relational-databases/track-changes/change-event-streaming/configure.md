@@ -152,7 +152,7 @@ The following table lists sample parameter values for the examples in this secti
 | --- | --- | --- |
 | `@stream_group_name` | `N'myStreamGroup'` | Name of the event stream group. |
 | `@destination_location` | See Notes | The FQDN of the Azure Event Hubs namespace and instance name, including port 9093. Format: `<namespace>.servicebus.windows.net:9093/<instance>`. For Fabric Eventstream, use the [custom input endpoint](/fabric/real-time-intelligence/event-streams/stream-sql-change-events-to-eventstream#4-create-the-event-streaming-group). |
-| `@partition_key_scheme` | `N'None'` | (Default) Partitions are chosen round robin. Other options are `StreamGroup`, `Table`, and `Column`. |
+| `@partition_key_scheme` | `N'None'` | (Default) Partitions are chosen round robin. Other options are `StreamGroup` and `Column`. |
 | `@max_message_size_kb` | `256` | 256 KB is the default maximum message size. Align this value with your destination limits. |
 
 The examples also use the following values:

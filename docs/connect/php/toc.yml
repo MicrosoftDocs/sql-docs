@@ -32,11 +32,11 @@
     href: how-to-connect-on-a-specified-port.md
   - name: Connection pooling
     href: connection-pooling-microsoft-drivers-for-php-for-sql-server.md
-  - name: Disable Multiple Active Result Sets (MARS)
+  - name: Multiple Active Result Sets (MARS)
     href: how-to-disable-multiple-active-resultsets-mars.md
   - name: Support for LocalDB
     href: php-driver-for-sql-server-support-for-localdb.md
-  - name: Support for High Availability, disaster recovery
+  - name: High availability and disaster recovery
     href: php-driver-for-sql-server-support-for-high-availability-disaster-recovery.md
   - name: Idle connection resiliency
     href: connection-resiliency.md
@@ -133,19 +133,23 @@
     href: non-system-locale-settings.md
 - name: Errors and diagnostics
   items:
-  - name: Handling errors and warnings
+  - name: Handle errors and warnings
     href: handling-errors-and-warnings.md
     items:
     - name: Configure error and warning handling (SQLSRV)
       href: how-to-configure-error-and-warning-handling-using-the-sqlsrv-driver.md
     - name: Handle errors and warnings (SQLSRV)
       href: how-to-handle-errors-and-warnings-using-the-sqlsrv-driver.md
-  - name: Logging activity
+  - name: Log activity
     href: logging-activity.md
 - name: Deploy and operate
   items:
   - name: Performance tuning
     href: performance-tuning-php-sql-driver.md
+  - name: Develop and test with SQL Server containers
+    href: test-php-apps-sql-server-containers.md
+  - name: Automate tests
+    href: automate-tests-php-sql-driver.md
   - name: Troubleshooting
     href: troubleshooting-php-sql-driver.md
 - name: Reference

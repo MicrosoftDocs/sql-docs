@@ -25,8 +25,8 @@ For the release notes for Report Viewer controls, see [Release notes for the Rep
 
 *(Product Version: 16.0.1123.7)*
 
-- Fixed an issue where starting the report server service could trigger unnecessary Windows Installer (`MsiInstaller`) verification and reconfiguration events.
-- Fixed an issue where upgrades could discard some custom application settings.
+- Fixed an issue where starting the report server service triggered unnecessary Windows Installer (`MsiInstaller`) verification and reconfiguration events.
+- Fixed an issue where upgrades discarded some custom application settings.
 - Security improvements.
 
 ## 16.0.9819.33617, 2026/11/19

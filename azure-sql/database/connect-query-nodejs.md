@@ -5,7 +5,7 @@ description: How to use Node.js to create a program that connects to a database 
 author: cwebb-msft
 ms.author: chweb
 ms.reviewer: wiassaf, v-masebo
-ms.date: 06/13/2025
+ms.date: 12/08/2026
 ms.service: azure-sql
 ms.subservice: connect
 ms.topic: quickstart
@@ -183,4 +183,4 @@ Open a command prompt and create a folder named `sqltest`. Open the folder you c
 - [Configure Node.js apps](/azure/app-service/configure-language-nodejs)
 - [Quickstart: Create a JavaScript function in Azure using Visual Studio Code](/azure/azure-functions/create-first-function-vs-code-node)
 - [Use SQL bindings in JavaScript Azure Functions](/azure/azure-functions/functions-bindings-azure-sql?pivots=programming-language-javascript)
-- [Connect using Node.js `tedious` module for SQL Server](/sql/connect/node-js/node-js-driver-for-sql-server)
+- [Connect using Node.js `tedious` module for SQL Server](/sql/connect/node-js/tedious/node-js-driver-for-sql-server)

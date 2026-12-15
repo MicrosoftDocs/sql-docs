@@ -55,7 +55,7 @@ None.
 | `enabled` | **bit** | Indicates whether the stream group is enabled.<br /><br />`1` = Yes.<br />`0` = No. |
 | `destination_type` | **tinyint** or **smallint** | Numeric destination category. The returned data type depends on the metadata storage path: **tinyint** for user metadata or **smallint** for internal metadata.<br /><br />`1` = Change event streaming. |
 | `max_message_size_bytes` | **int** | Maximum message size, in bytes. |
-| `partition_scheme` | **tinyint** or **smallint** | Partitioning scheme configured for the stream group. The returned data type depends on the metadata storage path.<br /><br />`0` = None.<br />`1` = Stream group.<br />`2` = Table.<br />`3` = Column. |
+| `partition_scheme` | **tinyint** or **smallint** | Partitioning scheme configured for the stream group. The returned data type depends on the metadata storage path.<br /><br />`0` = None.<br />`1` = Stream group.<br />`3` = Column. |
 | `partition_column_name` | **sysname** | Column used for partitioning when column partitioning is configured. |
 | `encoding` | **tinyint** | Message encoding configured for the stream group.<br /><br />`1` = JSON.<br />`2` = Binary. |
 | `streaming_dest_type` | **sysname** | The streaming destination type name. This string is distinct from the numeric `destination_type` column. |

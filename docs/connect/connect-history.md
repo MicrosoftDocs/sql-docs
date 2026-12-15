@@ -62,7 +62,7 @@ Introduced in 2009 as an open-source project, the Microsoft Drivers for PHP for 
 
 ### Tedious
 
-Tedious is the open-source Node.js driver for SQL Server, and Microsoft contributes to it. To report issues, request features, or contribute, use the [tediousjs/tedious](https://github.com/tediousjs/tedious) repository. For more information, see [Node.js Driver for SQL Server](node-js/node-js-driver-for-sql-server.md).
+Tedious is the open-source Node.js driver for SQL Server, and Microsoft contributes to it. To report issues, request features, or contribute, use the [tediousjs/tedious](https://github.com/tediousjs/tedious) repository. For more information, see [Node.js driver for Microsoft SQL - Tedious](node-js/tedious/node-js-driver-for-sql-server.md).
 
 ## Python
 

@@ -254,7 +254,7 @@ Versions checked: Prisma ORM 7.10.1, Sequelize 7.0.0-alpha.48, and TypeORM 1.1.3
 
 **Bulk copy**
 
-- **Prisma ORM, Sequelize, and TypeORM:** None of the three uses the Tedious bulk load API. Create a Tedious or node-mssql connection and use its bulk load for large inserts. See [Node.js driver for SQL Server](node-js/node-js-driver-for-sql-server.md).
+- **Prisma ORM, Sequelize, and TypeORM:** None of the three uses the Tedious bulk load API. Create a Tedious or node-mssql connection and use its bulk load for large inserts. See [Node.js driver for Microsoft SQL - Tedious](node-js/tedious/node-js-driver-for-sql-server.md).
 
 <a id="node-tvp"></a>
 

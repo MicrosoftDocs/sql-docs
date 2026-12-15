@@ -4,10 +4,11 @@ description: Understand the different ways to secure SQL Server Linux containers
 author: AttinderPalSingh
 ms.author: atsingh
 ms.reviewer: amitkh
-ms.date: 05/07/2026
+ms.date: 12/14/2026
 ms.service: sql
 ms.subservice: linux
 ms.topic: how-to
+ai-usage: ai-assisted
 ms.custom:
   - engagement-fy23
   - linux-related-content
@@ -155,32 +156,32 @@ Following is an example of how the connection can be encrypted to [!INCLUDE [ssn
 
    In the previous code sample, `sql1` is the hostname of the SQL container, so when connecting to this container the name used in the connection string is going to be `sql1.contoso.com,5434`. You must also ensure that the folder path `/container/sql1/` already exists before running the previous command.
 
-1. Ensure you set the right permissions on the `mssql.key` and `mssql.pem` files, so you avoid errors when you mount the files to the [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)] container:
+1. Make the `mssql` user in the container (UID 10001) the owner of the `mssql.key` and `mssql.pem` files, and restrict access to that user. If you run the container as a different user, use that user's UID.
 
    ```bash
-   chmod 440 /container/sql1/mssql.pem
-   chmod 440 /container/sql1/mssql.key
+   sudo chown 10001:10001 /container/sql1/mssql.pem /container/sql1/mssql.key
+   sudo chmod 400 /container/sql1/mssql.pem /container/sql1/mssql.key
    ```
 
 1. Now create a `mssql.conf` file with the following content to enable server initiated encryption. For client initiated encryption, change the last line to `forceencryption = 0`.
 
    ```ini
    [network]
-   tlscert = /etc/ssl/certs/mssql.pem
-   tlskey = /etc/ssl/private/mssql.key
+   tlscert = /var/opt/mssql/tls/mssql.pem
+   tlskey = /var/opt/mssql/tls/mssql.key
    tlsprotocols = 1.2
    forceencryption = 1
    ```
 
    > [!NOTE]  
-   > For some Linux distributions, the path for storing the certificate and key could also be `/etc/pki/tls/certs/` and `/etc/pki/tls/private/` respectively. Verify the path before updating the `mssql.conf` for [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)] containers. The location you set in the `mssql.conf` is the location where [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)] in the container is going to search for the certificate and its key. In this case, that location is `/etc/ssl/certs/` and `/etc/ssl/private/`.
+   > The paths in `mssql.conf` are paths inside the container, where [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)] looks for the certificate and its key. Use a directory that the `mssql` user can read, such as `/var/opt/mssql/tls`. Don't use `/etc/ssl/private`. In the [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)] container images, only `root` can open that directory, so [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)] can't read the key, logs error 49939, and shuts down.
 
    The `mssql.conf` file is also created under the same folder location `/container/sql1/`. After running the above steps, you should have three files: `mssql.conf`, `mssql.key`, and `mssql.pem` in the `sql1` folder.
 
 1. Deploy the [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)] container with the following command (replace `<password>` with a valid password):
 
    ```bash
-   docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=<password>" -p 5434:1433 --name sql1 -h sql1 -v /container/sql1/mssql.conf:/var/opt/mssql/mssql.conf -v /container/sql1/mssql.pem:/etc/ssl/certs/mssql.pem -v /container/sql1/mssql.key:/etc/ssl/private/mssql.key -d mcr.microsoft.com/mssql/server:2019-latest
+   docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=<password>" -p 5434:1433 --name sql1 -h sql1 -v /container/sql1/mssql.conf:/var/opt/mssql/mssql.conf -v /container/sql1/mssql.pem:/var/opt/mssql/tls/mssql.pem -v /container/sql1/mssql.key:/var/opt/mssql/tls/mssql.key -d mcr.microsoft.com/mssql/server:2019-latest
    ```
 
    In the previous command, you mounted the `mssql.conf`, `mssql.pem`, and `mssql.key` files to the container and mapped the [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)] default port 1433 in the container to port 5434 on the host.

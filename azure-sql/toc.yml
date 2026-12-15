@@ -2067,7 +2067,7 @@
     - name: JDBC
       href: /sql/connect/jdbc/microsoft-jdbc-driver-for-sql-server
     - name: Node.js
-      href: /sql/connect/node-js/node-js-driver-for-sql-server
+      href: /sql/connect/node-js/tedious/node-js-driver-for-sql-server
     - name: ODBC
       href: /sql/connect/odbc/microsoft-odbc-driver-for-sql-server
     - name: PHP

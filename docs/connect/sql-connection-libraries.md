@@ -4,7 +4,7 @@ description: Choose a driver, provider, framework, or data access library for ap
 author: David-Engel
 ms.author: davidengel
 ms.reviewer: vanto
-ms.date: 12/05/2026
+ms.date: 12/08/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: overview
@@ -38,7 +38,7 @@ The following table lists the primary drivers and providers covered in this docu
 | C and C++ | [Microsoft OLE DB Driver for SQL Server](oledb/oledb-driver-for-sql-server.md) | Microsoft OLE DB provider. |
 | Go | [go-mssqldb](golang/microsoft-go-mssqldb-driver.md) | Official Microsoft Go driver that implements the standard `database/sql` interfaces. |
 | Java | [Microsoft JDBC Driver for SQL Server](jdbc/microsoft-jdbc-driver-for-sql-server.md) | Microsoft JDBC driver. |
-| Node.js | [Tedious](node-js/node-js-driver-for-sql-server.md) | Community-supported driver. Microsoft contributes to the project, but it doesn't come with Microsoft support. |
+| Node.js | [Tedious](node-js/tedious/node-js-driver-for-sql-server.md) | Community-supported driver. Microsoft contributes to the project, but it doesn't come with Microsoft support. |
 | PHP | [Microsoft Drivers for PHP for SQL Server](php/microsoft-php-driver-for-sql-server.md) | Microsoft SQLSRV and PDO_SQLSRV extensions. The extensions use Microsoft ODBC Driver for SQL Server. |
 | Python | [mssql-python](python/mssql-python/python-sql-driver-mssql-python.md) | Microsoft Python driver. |
 | Ruby | [TinyTDS](ruby/ruby-driver-for-sql-server.md) | Community-supported driver. Ruby and TinyTDS don't come with Microsoft support. |

@@ -16,9 +16,9 @@ ms.custom:
 
 [!INCLUDE [ssrs-previous-versions](../../includes/ssrs-previous-versions.md)]
 
-In this article, you learn about the SQL Server report server database connection and essential information about how it works. This information includes how to configure the connection and what considerations to keep in mind during configuration. 
+In this article, you learn how to configure the SQL Server connection that a report server uses to access its report server database, including credentials, encryption, and failover options.
 
-Each report server instance requires a connection to the report server database that stores the reports, shared data sources, resources, and metadata managed by the server. You can create the initial connection during a report server installation if you install the default configuration. In most cases, use the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] Configuration tool to configure the connection after the setup is complete. Modify the connection at any time to change the account type or reset credentials. For more information on how to create the database and configure the connection, see [Create a Native mode report server database (Report Server Configuration Manager)](../../reporting-services/install-windows/ssrs-report-server-create-a-native-mode-report-server-database.md).
+Each report server instance requires a connection to the report server database that stores the reports, shared data sources, resources, and metadata managed by the server. You can create the initial connection during a report server installation if you install the default configuration. In most cases, use the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] Configuration tool to configure the connection after setup is complete. Modify the connection at any time to change the account type or reset credentials. For more information on how to create the database and configure the connection, see [Create a Native mode report server database (Report Server Configuration Manager)](../../reporting-services/install-windows/ssrs-report-server-create-a-native-mode-report-server-database.md).
 
 ## When to configure a report server database connection
 
@@ -29,6 +29,7 @@ Configure a report server database connection in the following circumstances:
 - **Account changes**: When the user account or password that's used for the database connection changes.
    > [!NOTE]
    > Update the connection when the account information is stored in the `RSReportServer.config` file. If you use the service account, which uses Windows integrated security, the password isn't stored. For more information about changing accounts, see [Configure the report server service account (Report Server Configuration Manager)](../../reporting-services/install-windows/configure-the-report-server-service-account-ssrs-configuration-manager.md).
+- **Connection security changes**: When you need to change the catalog connection's encryption mode or update the configuration to meet SQL Server certificate requirements.
 - **Scale-out deployment**: If you configure a scale-out deployment, create multiple connections to a report server database. For more information about how to perform this multi-step operation, see [Configure a Native mode report server scale-out deployment (Report Server Configuration Manager)](../../reporting-services/install-windows/configure-a-native-mode-report-server-scale-out-deployment.md).
 
 ## How Reporting Services connects to the database engine
@@ -38,30 +39,87 @@ Report server access to a report server database depends on:
 - **Credentials and connection information**: Specified for the report server database and used exclusively by the report server.
 - **Encryption keys**: Necessary for storing and retrieving sensitive data. Created automatically when you configure the database for the first time. After you create the keys, you must update them if you change the Report Server service identity. For more information about working with encryption keys, see [Configure and manage encryption keys (Report Server Configuration Manager)](../../reporting-services/install-windows/ssrs-encryption-keys-manage-encryption-keys.md).
 
-The report server database is an internal component, accessed only by the report server. The credentials and connection information you specify for the report server database are used exclusively by the report server. Users who request reports don't require databases permissions or a database sign-in for the report server database.
+The report server database is an internal component that only the report server can access. The report server exclusively uses the credentials and connection information you specify for the report server database. Users who request reports don't need database permissions or a database sign-in for the report server database.
 
-[!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] uses **System.Data.SqlClient** to connect to the [!INCLUDE[ssDE](../../includes/ssde-md.md)] that hosts the report server database. If you use a local instance of the [!INCLUDE[ssDE](../../includes/ssde-md.md)], the report server establishes the connection by using shared memory. If you use a remote database server for the report server database, you might have to enable remote connections depending on the edition that you use. If you use the Enterprise edition, remote connections are enabled for TCP/IP by default.
+The report server uses a SQL Server client provider to connect to the [!INCLUDE[ssDE](../../includes/ssde-md.md)] that hosts the report server database. The provider and supported connection options depend on the report server release. A local connection can use shared memory. For remote connections, or when using the SQL high-availability connection options described in this article, configure TCP/IP connectivity to SQL Server.
 
-You can verify that the instance accepts remote connections by opening SQL Server Configuration Manager and confirming that the TCP/IP protocol is enabled for each service. Enabling remote connections also activates the necessary client and server protocols. To confirm that these protocols are enabled, open SQL Server Configuration Manager, go to **SQL Server Network Configuration** in the left pane, and choose **Protocols for MSSQLSERVER**. For more information, see [Enable or disable a server network protocol](../../database-engine/configure-windows/enable-or-disable-a-server-network-protocol.md) in [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)].
+You can verify that the instance accepts TCP/IP connections by opening SQL Server Configuration Manager. Go to **SQL Server Network Configuration** and choose **Protocols for MSSQLSERVER**, or the corresponding entry for your named instance. Confirm that **TCP/IP** is enabled. For more information, see [Enable or disable a server network protocol](../../database-engine/configure-windows/enable-or-disable-a-server-network-protocol.md) in [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)].
 
 ## Define a report server database connection
 
-To configure the connection, use the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] Configuration Manager tool or the **rsconfig** command line utility. A report server requires the following connection information:
+To configure the connection, use the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] Configuration Manager tool or the **rsconfig** command-line utility. A report server requires the following connection information:
 
 - **[!INCLUDE[ssDE](../../includes/ssde-md.md)] instance name**: The name of the [!INCLUDE[ssDE](../../includes/ssde-md.md)] instance hosting the report server database.
 - **Report server database name**: When creating a connection for the first time, you can create a new report server database or select an existing database. For more information, see [Create a report server database, Report Server Configuration Manager](../../reporting-services/install-windows/ssrs-report-server-create-a-report-server-database.md).
-- **Credential type**: You can use the service accounts, a Windows domain account, or [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] database sign-in credentials.
+- **Credential type**: Use the service account, a Windows domain account, or [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] database sign-in credentials.
 - **User name and password**: Required only if you're using Windows domain account or [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] sign-in credentials.
 
-The credentials you provide must be granted access to the report server database. If you use the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] Configuration tool, this step occurs automatically. For more information about the permissions required to access the database, see the [How Reporting Services connects to the database engine](#how-reporting-services-connects-to-the-database-engine) section in this article.
+The credentials you provide must have access to the report server database. If you use the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] Configuration tool, this step occurs automatically. For more information, see [Database permissions](#database-permissions).
+
+## Configure encryption and failover options
+
+> [!NOTE]
+> Power BI Report Server September 2026 and later versions include the Configuration Manager controls in this section. Earlier Power BI Report Server releases and SQL Server Reporting Services releases might not expose these controls. The options described here are Configuration Manager controls, not additional command-line switches for `rsconfig.exe`.
+
+In Power BI Report Server Configuration Manager, select **Database**, select **Change Database**, and create a new report server database or choose an existing one. On the page where you specify the SQL Server instance and connection credentials, select an encryption mode and, if appropriate, enable **MultiSubnetFailover** before selecting **Test Connection**.
+
+These settings apply to the SQL connection used by the wizard and the catalog connection it configures for the report server. Complete the wizard to save the configuration.
+
+> [!IMPORTANT]
+> These options control connections from Power BI Report Server to its catalog databases, normally named `ReportServer` and `ReportServerTempDB`. They don't configure browser-to-report-server HTTPS, connections to report data sources, or encryption of database files at rest. For incoming HTTPS connections, see [Configure TLS connections on a native mode report server](../security/configure-ssl-connections-on-a-native-mode-report-server.md).
+
+### Choose an encryption mode
+
+Transport Layer Security (TLS) protects SQL connection traffic in transit. Select one of the following modes:
+
+| Mode | Behavior | When to use |
+|---|---|---|
+| **Recommended** | During the connection test, first tries **Required (True)**. If that attempt fails with a SQL connection exception, tries **Optional (False)**. If the optional connection succeeds, the wizard displays a warning and selects Optional. It doesn't try Strict. | Use when you want the wizard to try required encryption first and can review a compatibility fallback. This choice doesn't guarantee encryption. |
+| **Required (True)** | Sets `Encrypt=True`, also called Mandatory encryption. Requires encrypted SQL traffic and, with the wizard's certificate-validation settings, a valid server certificate trusted by the computer making the connection and matching the SQL connection name. Doesn't fall back to Optional. | Use when encryption is required and you don't require the newer TDS 8.0 connection protocol. |
+| **Strict** | Sets `Encrypt=Strict`. Requires encryption using Tabular Data Stream (TDS) 8.0 and server certificate validation. The SQL endpoint must support TDS 8.0, such as a suitably configured SQL Server 2022 or later endpoint. Doesn't fall back to Required or Optional. | Use when you require Strict encryption, including when SQL Server is configured with **Force Strict Encryption**. |
+| **Optional (False)** | Sets `Encrypt=False`, also called Optional encryption. The client doesn't require full-connection encryption. SQL Server can still require encryption; otherwise, application traffic can be unencrypted. | Use only when you deliberately accept optional encryption for compatibility. This setting doesn't force encryption off at SQL Server. |
+
+> [!WARNING]
+> **Recommended** is a connection-selection step in the wizard, not a permanent automatic security mode. The wizard saves the resulting encryption setting. If Recommended selects Optional, the catalog connection can be unencrypted unless SQL Server requires encryption. The report server doesn't retry the Recommended selection process on every connection. If your policy requires encryption, select **Required (True)** or **Strict** and resolve connection or certificate errors instead of accepting the fallback.
+
+Strict uses TDS 8.0, but doesn't require TLS 1.3 specifically. TDS 8.0 can use TLS 1.2 or TLS 1.3, depending on client, server, and operating system capabilities and configuration. Selecting Strict in Configuration Manager doesn't enable **Force Strict Encryption** on SQL Server.
+
+For details about encryption modes and certificate validation, see [Encryption and certificate validation in Microsoft.Data.SqlClient](../../connect/ado-net/encryption-and-certificate-validation.md).
+
+### Configure a trusted SQL Server certificate
+
+To set up an encrypted connection with server identity validation:
+
+1. Configure SQL Server with a certificate that meets the [SQL Server certificate requirements](../../database-engine/configure-windows/certificate-requirements.md).
+1. Ensure that the certificate includes the name Power BI Report Server uses to connect. If you connect through an availability-group listener, the certificate must cover the listener name.
+1. Ensure that the Power BI Report Server computer trusts the issuing certificate authority and any required intermediate certificates. If you run Configuration Manager from a different computer, that computer must also trust the certificate chain for its connection tests.
+1. Select **Required (True)** or **Strict**, as appropriate, and test the connection before completing the wizard.
+
+If certificate validation fails, correct the trust chain, certificate name, or certificate validity problem. Don't treat an optional fallback as a resolution when encryption is required.
+
+For certificate setup instructions, see [Configure SQL Server encryption](../../database-engine/configure-windows/configure-sql-server-encryption.md).
+
+### Enable MultiSubnetFailover
+
+Select **Enable MultiSubnetFailover** when connecting to a catalog database through an Always On availability-group listener or a failover-cluster instance's virtual server name, particularly when the endpoint spans multiple subnets.
+
+This option sets `MultiSubnetFailover=True`. When the endpoint resolves to multiple IP addresses, the SQL client can attempt TCP connections to those addresses in parallel and use the first successful connection. It also accelerates TCP connection retries. This behavior can reduce connection delays when an address is unavailable after a failover.
+
+- Use the listener or virtual server name, rather than the name of an individual replica.
+- Configure TCP/IP connectivity and the required SQL Server ports.
+- Choose the encryption mode separately. MultiSubnetFailover doesn't enable or disable encryption.
+- Configure SQL Server high availability separately. This checkbox doesn't create an availability group or initiate a failover.
+- Allow for interrupted work during failover. The option helps establish connections; it doesn't preserve an in-flight report operation or transaction when its connection breaks.
+
+For supported endpoints, connection-string limitations, and reconnect behavior, see [High availability and disaster recovery with Microsoft.Data.SqlClient](../../connect/ado-net/sql/sqlclient-support-high-availability-disaster-recovery.md).
 
 ## Store database connection information
 
-[!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] stores and encrypts the connection information in the following `RSreportserver.config` settings. Use the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] Configuration tool or **rsconfig** utility to create encrypted values for these settings.
+[!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] stores and encrypts the connection information in the following `RSReportServer.config` settings. Use the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] Configuration tool or **rsconfig** utility to create encrypted values for these settings.
 
-Not all values are set for every connection type. If you configure the connection by using the default values for the service accounts to make the connection, \<**LogonUser**>, \<**LogonDomain**>, and \<**LogonCred**> are empty, as follows:
+Not all values are set for every connection type. If you configure the connection to use the service account, `LogonUser`, `LogonDomain`, and `LogonCred` are empty, as follows:
 
-```
+```xml
 <Dsn></Dsn>
 <ConnectionType></ConnectionType>
 <LogonUser></LogonUser>
@@ -84,7 +142,7 @@ There are three types of credentials that you can use in a connection to a repor
 
 ::: moniker range="<=sql-server-ver15"
 > [!NOTE]
-> When you use Azure SQL Managed Instance to host report server databases, SQL Server authentication is the only supported credential type. In addition, Managed Instance can't host report server instance.
+> When you use Azure SQL Managed Instance to host report server databases, SQL Server authentication is the only supported credential type. In addition, Managed Instance can't host a report server instance.
 ::: moniker-end
 
 ### Use Windows integrated security with the Report Server service account
@@ -103,22 +161,22 @@ You can specify a Windows user account for the report server connection to the r
 
 ### Use SQL Server sign-in credentials
 
-You can specify one set of [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] sign-in credentials to connect to the report server database. If you use [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] authentication, and the report server database is on a remote computer, use IPSec to help secure the transmission of data between the servers. If you use database sign-in credentials, update the report server database connection every time you change the password or the account.
+You can specify one set of [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] sign-in credentials to connect to the report server database. If you use [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] authentication and the report server database is on a remote computer, protect the connection with encryption. For the Power BI Report Server releases described in this article, see [Configure encryption and failover options](#configure-encryption-and-failover-options). If you use database sign-in credentials, update the report server database connection every time you change the password or the account.
 
 ## Database permissions
 
 Accounts used to connect to the report server database are granted the following roles:
 
 | Database | Role |
-|------|----------|
+|---|---|
 | `ReportServer` | `public`<br>`RSExecRole` |
-| `master`<br>`msdb`<br>`ReportServerTempDB` | `RSExecRole`|
+| `master`<br>`msdb`<br>`ReportServerTempDB` | `RSExecRole` |
 
 When you use the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] Configuration tool to create or modify the connection, these permissions are granted automatically. If you use the **rsconfig** utility, and you specify a different account for the connection, update the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] sign-in credentials for that new account. You can create script files in the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] Configuration tool that update the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] sign-in credentials for the report server.
 
 ## Verify the database name
 
-Use the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] Configuration tool to determine which report server database is used by a particular report server instance. To find the name, connect to the report server instance and open the Database Setup page.
+Use the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] Configuration tool to determine which report server database a particular report server instance uses. To find the name, connect to the report server instance and open the **Database** page.
 
 ## Use a different report server database or move a report server database
 
@@ -133,4 +191,7 @@ You can configure multiple report servers to use the same report server database
 - [Create a report server database, Report Server Configuration Manager](ssrs-report-server-create-a-report-server-database.md)
 - [Manage a Reporting Services native mode report server](../report-server/manage-a-reporting-services-native-mode-report-server.md)
 - [Configure the Report Server Service Account (Report Server Configuration Manager)](configure-the-report-server-service-account-ssrs-configuration-manager.md)
+- [Configure TLS connections on a native mode report server](../security/configure-ssl-connections-on-a-native-mode-report-server.md)
+- [Encryption and certificate validation in Microsoft.Data.SqlClient](../../connect/ado-net/encryption-and-certificate-validation.md)
+- [High availability and disaster recovery with Microsoft.Data.SqlClient](../../connect/ado-net/sql/sqlclient-support-high-availability-disaster-recovery.md)
 - [Reporting Services forum](https://go.microsoft.com/fwlink/?LinkId=620231)

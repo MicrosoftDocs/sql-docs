@@ -4,7 +4,7 @@ titleSuffix: SQL Server Full-Text Search
 description: Learn about SQL Server 2025 full-text index versions, behavior changes, migration steps, and component binaries.
 author: thesqlsith
 ms.author: derekw
-ms.date: 07/02/2026
+ms.date: 12/14/2026
 ms.service: sql
 ms.subservice: search
 ms.topic: upgrade-and-migration-article
@@ -295,23 +295,25 @@ Run the script in an admin PowerShell window, where `SourceBinn` is the path to 
 | Environment | Status | Action Required |
 | --- | --- | --- |
 | [!INCLUDE [sssql25-md](../../includes/sssql25-md.md)] and later versions | Version 1 binaries are removed from the SQL Server installation. Version 1 queries and populations fail after in-place upgrade. | Rebuild or recreate full-text indexes with version 2 components. If you need version 1 for compatibility, use version 1 only where supported. |
-| [!INCLUDE [ssazuremi](../../includes/ssazuremi-md.md)] on the SQL Server 2025 [update policy](/azure/azure-sql/managed-instance/update-policy#sql-server-2025-update-policy) | Version 1 deprecation is in staged rollout. Affected customers receive periodic email reminders before deprecation. | Rebuild or recreate full-text indexes with version 2 components before your instance is affected. If you can't upgrade immediately, contact Microsoft support. |
+| [!INCLUDE [ssazuremi](../../includes/ssazuremi-md.md)] on the SQL Server 2025 [update policy](/azure/azure-sql/managed-instance/update-policy#sql-server-2025-update-policy) | Starting January 16, 2027, full-text queries and populations that use version 1 indexes fail. | Rebuild or recreate full-text indexes with version 2 components before January 16, 2027. If you can't upgrade in time, contact Microsoft support. |
 | [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [ssazuremi](../../includes/ssazuremi-md.md)] on the "Always-up-to-date" update policy | Version 1 indexes are still supported today, but removal is planned. Newly created or rebuilt indexes will begin to default to using version 2. | Inventory version 1 indexes and plan rebuilds with version 2 components in advance to minimize downtime. |
 
 ### Azure SQL deprecation timeline
 
 **Applies to**: [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [ssazuremi](../../includes/ssazuremi-md.md)]
 
-[!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [ssazuremi](../../includes/ssazuremi-md.md)] don't remove version 1 binaries yet. These offerings undergo a staged deprecation to allow time for rebuilding existing indexes, starting with [!INCLUDE [ssazuremi](../../includes/ssazuremi-md.md)] on the SQL Server 2025 [update policy](/azure/azure-sql/managed-instance/update-policy#sql-server-2025-update-policy). Affected customers receive periodic email reminders in advance of deprecation.
+Starting January 16, 2027, version 1 full-text indexes stop working on [!INCLUDE [ssazuremi](../../includes/ssazuremi-md.md)] instances that use the SQL Server 2025 [update policy](/azure/azure-sql/managed-instance/update-policy#sql-server-2025-update-policy). Before that date, [find version 1 indexes](#find-version-1-indexes) and [rebuild them with version 2 components](#rebuild-existing-indexes-with-version-2-components).
 
-After version 1 is deprecated, queries on version 1 indexes fail with error message:
+This date doesn't apply to [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] or [!INCLUDE [ssazuremi](../../includes/ssazuremi-md.md)] instances that use the "Always-up-to-date" update policy. Affected customers receive periodic email reminders before support ends.
+
+When support ends, queries that use version 1 indexes fail with the following error:
 
 ```output
 Msg 30011, Level 16, State 1, Line 37
 Full-text index version 1 is not supported by this instance configuration. Rebuild or recreate the index with database scoped configuration FULLTEXT_INDEX_VERSION = 2. For more information, see https://aka.ms/fts-version-upgrade. If unable to upgrade, contact support for assistance.
 ```
 
-And populations fail with the following errors in the crawl log:
+Full-text populations fail with the following errors in the crawl log:
 
 ```output
 Error: 30011, Severity: 16, State: 1.

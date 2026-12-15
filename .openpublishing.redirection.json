@@ -67026,7 +67026,27 @@
     },
     {
       "source_path": "docs/connect/node-js/index.md",
-      "redirect_url": "/sql/connect/node-js/node-js-driver-for-sql-server",
+      "redirect_url": "/sql/connect/node-js/tedious/node-js-driver-for-sql-server",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/node-js/node-js-driver-for-sql-server.md",
+      "redirect_url": "/sql/connect/node-js/tedious/node-js-driver-for-sql-server",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/node-js/step-1-configure-development-environment-for-node-js-development.md",
+      "redirect_url": "/sql/connect/node-js/tedious/install",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/node-js/step-2-create-a-sql-database-for-node-js-development.md",
+      "redirect_url": "/sql/connect/node-js/tedious/quickstart",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/node-js/step-3-proof-of-concept-connecting-to-sql-using-node-js.md",
+      "redirect_url": "/sql/connect/node-js/tedious/quickstart",
       "redirect_document_id": false
     },
     {

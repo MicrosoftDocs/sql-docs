@@ -33,7 +33,7 @@ Both capabilities are integrated into the managed backup service. You don't need
 
 PITR retention determines how long backups are kept for point-in-time restore. Immutability determines how long those backups are protected against modification or deletion. The optional lock aligns these two protections.
 
-| Characteristic | Default immutability | Locked immutability aligned with PITR retention |
+| Characteristic | Default immutability (GA) | Locked immutability aligned with PITR retention (Preview)|
 | --- | --- | --- |
 | Enablement | Automatic; no configuration required | Optional; enable for the database |
 | Immutability period | Up to the most recent seven days of PITR backups | The configured PITR backup retention period |
@@ -44,7 +44,7 @@ PITR retention determines how long backups are kept for point-in-time restore. I
 
 This article describes immutability for PITR backups, which use the short-term retention policy. The PITR immutability lock doesn't configure long-term retention (LTR). For LTR backup immutability in Azure SQL Database, see [Backup immutability for long-term retention backups](database/backup-immutability.md).
 
-## Default PITR backup immutability
+## Default PITR backup immutability (GA)
 
 For supported databases, Azure SQL automatically applies immutability protection to up to the most recent seven days of PITR backups. You don't need to enable a setting, configure a policy, or lock retention to receive this protection.
 
@@ -52,7 +52,7 @@ Default immutability doesn't change your configured PITR retention period or cre
 
 Existing backup and restore workflows continue to work. To extend immutability to the full configured retention period, enable the optional lock.
 
-## Lock immutability to PITR retention
+## Lock immutability to PITR retention (Preview)
 
 Enable **Lock immutability to configured PITR backup retention period** when you need immutability to match your configured PITR retention. This option is especially useful when your retention period is longer than seven days.
 

@@ -20,14 +20,8 @@
   href: ../connect/jdbc/toc.yml
 - name: Node.js
   items:
-  - name: Node.js Driver for SQL Server
-    href: ../connect/node-js/node-js-driver-for-sql-server.md
-  - name: 'Step 1: Configure development environment'
-    href: ../connect/node-js/step-1-configure-development-environment-for-node-js-development.md
-  - name: 'Step 2: Create a SQL database'
-    href: ../connect/node-js/step-2-create-a-sql-database-for-node-js-development.md
-  - name: 'Step 3: Proof of concept connecting to SQL'
-    href: ../connect/node-js/step-3-proof-of-concept-connecting-to-sql-using-node-js.md
+  - name: Node.js driver for SQL Server - Tedious
+    href: ../connect/node-js/tedious/toc.yml
 - name: ODBC
   href: ../connect/odbc/toc.yml
 - name: OLE DB

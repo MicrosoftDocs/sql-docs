@@ -1,8 +1,8 @@
 ---
 title: Secure your Azure SQL Database
 description: Learn how to secure Azure SQL Database with best practices for protecting data, managing access, and defending against common threats.
-author: msmbaldwin
-ms.author: mbaldwin
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.service: azure-sql-database
 ms.subservice: security
 ms.topic: best-practice

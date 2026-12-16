@@ -4,7 +4,7 @@ description: "Reference for Tedious connection options, defaults, and Microsoft 
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, cmalhotra, singhsaura
-ms.date: 12/10/2026
+ms.date: 12/16/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: reference
@@ -139,6 +139,7 @@ Isolation level constants come from `require('tedious').ISOLATION_LEVEL`: `READ_
 | `useColumnNames` | `false` | Returns rows as key-value collections instead of arrays. |
 | `lowerCaseGuids` | `false` | Parses **uniqueidentifier** values with lowercase characters. |
 | `textsize` | `2147483647` | Size of **varchar(max)**, **nvarchar(max)**, **varbinary(max)**, **text**, **ntext**, and **image** values returned by `SELECT`. |
+| `vectorTypeSupport` | `'off'` | Sets how Tedious sends and returns **vector** values. `'v1'` uses `Float32Array`, and `'v2'` adds `Float16Array`. With `'off'`, **vector** columns return as JSON strings and `TYPES.Vector` parameters fail. For more information, see [vector](data-type-mappings.md#vector). |
 
 By default, handle rows through the `row` event instead of collecting the whole result. With `useColumnNames: false`, each row is an array of columns with `metadata` and `value`. With `useColumnNames: true`, columns are keyed by their returned names. Give duplicate column names distinct aliases when using name-based access.
 

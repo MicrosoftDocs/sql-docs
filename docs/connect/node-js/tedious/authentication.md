@@ -4,7 +4,7 @@ description: "Configure Microsoft Entra ID, SQL, and Windows NTLM authentication
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, cmalhotra, singhsaura
-ms.date: 12/08/2026
+ms.date: 12/16/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -33,7 +33,7 @@ Tedious supports nine authentication types. Tedious ignores any option that the 
 | [Access token](#access-token-authentication): `azure-active-directory-access-token` | `token` | You already acquired a Microsoft Entra access token. |
 | [SQL authentication](#sql-authentication): `default` | `userName`, `password` | You connect with a SQL login. |
 | [Windows NTLM](#windows-ntlm-authentication): `ntlm` | `userName`, `password`, `domain` | You connect to SQL Server with Windows NT LAN Manager (NTLM) credentials. `domain` is required. |
-| [Microsoft Entra password](#microsoft-entra-password-authentication): `azure-active-directory-password` | `userName`, `password`, `clientId`, `tenantId` | Legacy Microsoft Entra ID password authentication through a deprecated credential. `clientId` is required. |
+| [Microsoft Entra password](#microsoft-entra-password-authentication): `azure-active-directory-password` | `userName`, `password`, `clientId`, `tenantId` | Legacy Microsoft Entra ID password authentication through a deprecated credential. Deprecated in Tedious 20.5.0. `clientId` is required. |
 
 The `domain` option applies only to `ntlm`. Tedious uppercases the value you supply.
 
@@ -85,7 +85,7 @@ For credential-chain diagnostics, use [Azure Identity logging](/azure/developer/
 Tedious includes `@azure/identity` as a runtime dependency. Add it as a direct dependency of your application when your code imports credential classes, as in the credential-object example:
 
 ```bash
-npm install tedious@20.4.3 @azure/identity
+npm install tedious@20.6.0 @azure/identity
 ```
 
 <a id="use-defaultazurecredential"></a>
@@ -363,7 +363,7 @@ Tedious computes the NTLM Message Digest 4 (MD4) hash in JavaScript. You don't n
 ## Microsoft Entra password authentication
 
 > [!IMPORTANT]
-> Azure Identity's `UsernamePasswordCredential`, used by `azure-active-directory-password`, is deprecated. This flow doesn't support multifactor authentication (MFA). Use a [managed identity](#system-assigned-managed-identity) for an Azure-hosted app or another [credential object](#other-credential-objects) appropriate for your environment. For more information, see [Mandatory MFA and client libraries](/entra/identity/authentication/concept-mandatory-multifactor-authentication#client-libraries).
+> Tedious 20.5.0 deprecates `azure-active-directory-password`, and Azure Identity deprecates the `UsernamePasswordCredential` it uses. This flow doesn't support multifactor authentication (MFA). Use a [managed identity](#system-assigned-managed-identity) for an Azure-hosted app or another [credential object](#other-credential-objects) appropriate for your environment. For more information, see [Mandatory MFA and client libraries](/entra/identity/authentication/concept-mandatory-multifactor-authentication#client-libraries).
 
 ```javascript
 const config = {
@@ -388,6 +388,8 @@ const config = {
 `clientId` is required. The application registration needs public client flows enabled and `user_impersonation` permission for Azure SQL Database.
 
 This authentication type accepts only `userName`, `password`, `tenantId`, and `clientId`. The `domain` option applies only to Windows NTLM authentication.
+
+In Tedious 20.5.0 and later versions, a connection that logs in with this authentication type emits a deprecation warning with the code `TEDIOUS_DEP_AAD_PASSWORD`. Tedious emits the warning once per process. To stop the warning, move to `token-credential` with a [credential object](#pass-a-credential-object) that fits your environment.
 
 ## Related content
 

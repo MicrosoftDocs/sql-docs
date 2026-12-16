@@ -5,7 +5,7 @@ description: Diagnose Tedious connection timeouts, certificate failures, login e
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, cmalhotra, singhsaura
-ms.date: 12/07/2026
+ms.date: 12/16/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: troubleshooting
@@ -56,7 +56,7 @@ connection.execSql(request);
 ```output
 {
   node: 'v26.13.0',
-  tedious: '20.4.3',
+  tedious: '20.6.0',
   productVersion: '17.0.5045.3',
   edition: 'Enterprise Edition: Core-based Licensing (64-bit)',
   engineEdition: 3,
@@ -161,7 +161,7 @@ Tedious 20.0.4 and earlier versions send the `server` value as the TLS server na
 Tedious 20.0.5 and later versions omit SNI when `server` is an IP address. Upgrade Tedious:
 
 ```bash
-npm install tedious@20.4.3
+npm install tedious@20.6.0
 npm list tedious
 ```
 

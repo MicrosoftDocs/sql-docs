@@ -4,7 +4,7 @@ description: "Connect a Node.js application to Microsoft SQL with the Tedious dr
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, cmalhotra, singhsaura
-ms.date: 12/08/2026
+ms.date: 12/16/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: quickstart
@@ -36,7 +36,7 @@ mkdir sqltest
 cd sqltest
 npm init -y
 npm pkg set type=commonjs
-npm install tedious@20.4.3
+npm install tedious@20.6.0
 ```
 
 Create the files in this quickstart in the `sqltest` directory, and run `node` from that directory.
@@ -67,7 +67,7 @@ module.exports = {
 ```
 
 > [!IMPORTANT]
-> Don't commit credentials to source control. This example uses SQL authentication, which SQL database in Microsoft Fabric doesn't support. For local development with Fabric or Microsoft Entra ID on Azure SQL, replace the `authentication` object with `{ type: 'azure-active-directory-default' }` and sign in with an identity that has database access. Review the [credential-chain caveats](authentication.md#use-defaultazurecredential), and [select a specific credential for production](authentication.md#pass-a-credential-object).
+> Don't commit credentials to source control. This example uses SQL authentication, which SQL Database in Microsoft Fabric doesn't support. For local development with Fabric or Microsoft Entra ID on Azure SQL, replace the `authentication` object with `{ type: 'azure-active-directory-default' }` and sign in with an identity that has database access. Review the [credential-chain caveats](authentication.md#use-defaultazurecredential), and [select a specific credential for production](authentication.md#pass-a-credential-object).
 
 For more information about options and their defaults, see [Connection options](connection-options.md).
 

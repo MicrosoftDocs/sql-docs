@@ -122,7 +122,6 @@ Choosing a [maintenance window](maintenance-window.md) for Azure SQL Managed Ins
 - Mexico Central
 - North Central US
 - South Central US
-- West Central US
 - West US 2
 - West US 3
 

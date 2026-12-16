@@ -128,8 +128,6 @@ Choosing a [maintenance window](maintenance-window.md) for Azure SQL Managed Ins
 #### [Asia Pacific](#tab/asia1)
 
 - Australia East
-- Australia Southeast
-- Central India
 - China North 3
 - East Asia
 - India Central

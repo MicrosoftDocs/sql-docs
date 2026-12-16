@@ -5,7 +5,7 @@ description: How Tedious is supported, which SQL services and Node.js versions c
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, cmalhotra, singhsaura
-ms.date: 12/10/2026
+ms.date: 12/16/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -38,7 +38,7 @@ Tedious publishes releases to [npm](https://www.npmjs.com/package/tedious) and l
 
 The project doesn't publish a support window for earlier major versions. Fixes ship in the current major version. Tedious 19.2.2 shipped a few fixes on the same day as Tedious 20.0.0, but don't plan on further 19.x releases. Upgrade to the current major version to receive fixes.
 
-Read the release notes before you upgrade, and pin the version range in `package.json` so that a new major version doesn't install without review. A caret range, such as `"tedious": "^20.4.3"`, accepts minor and patch releases and stops at the next major version. For the changes in each version and the upgrade actions they need, see [What's new in Tedious](whats-new.md).
+Read the release notes before you upgrade, and pin the version range in `package.json` so that a new major version doesn't install without review. A caret range, such as `"tedious": "^20.6.0"`, accepts minor and patch releases and stops at the next major version. For the changes in each version and the upgrade actions they need, see [What's new in Tedious](whats-new.md).
 
 ## SQL version support
 

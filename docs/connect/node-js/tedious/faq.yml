@@ -6,14 +6,14 @@ metadata:
   author: dlevy-msft-sql
   ms.author: dlevy
   ms.reviewer: davidengel, cmalhotra, singhsaura
-  ms.date: 12/10/2026
+  ms.date: 12/16/2026
   ms.service: sql
   ms.subservice: connectivity
   ms.topic: faq
   ai-usage: ai-assisted
 title: Tedious driver frequently asked questions
 summary: |
-  This article answers frequently asked questions about Tedious, the Node.js driver for SQL Server, Azure SQL Database, Azure SQL Managed Instance, SQL database in Microsoft Fabric, Warehouse in Microsoft Fabric, and the SQL analytics endpoint in Microsoft Fabric. Each answer links to the article that covers the topic in detail. The answers apply to Tedious 20.4.3.
+  This article answers frequently asked questions about Tedious, the Node.js driver for SQL Server, Azure SQL Database, Azure SQL Managed Instance, SQL database in Microsoft Fabric, Warehouse in Microsoft Fabric, and the SQL analytics endpoint in Microsoft Fabric. Each answer links to the article that covers the topic in detail. The answers apply to Tedious 20.6.0.
 sections:
   - name: General
     questions:

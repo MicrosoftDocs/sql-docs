@@ -5,7 +5,7 @@ description: "Pass a set of rows to a stored procedure or a parameterized query 
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, cmalhotra, singhsaura
-ms.date: 12/02/2026
+ms.date: 12/16/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -71,7 +71,7 @@ Pass a TVP with `request.addParameter(name, TYPES.TVP, value)`. The value is an 
 | `columns` | Yes | Array of column descriptors, in the same order as the columns of the table type. |
 | `rows` | Yes | Array of rows, or an async iterable that yields rows. Each row is an array of values in column order. |
 
-Each column descriptor has `name` and `type` properties. Set `type` to a value from `TYPES`. Add `length` for string and binary types, and `precision` and `scale` for **decimal** and **numeric**. Match each descriptor to the table type column. The column name in the descriptor doesn't have to match the type, because Tedious doesn't send it and the server maps values by position.
+Each column descriptor has `name` and `type` properties. Set `type` to a value from `TYPES`. Add `length` for string and binary types, and `precision` and `scale` for **decimal** and **numeric**. For `TYPES.Vector` columns, set `length` to the number of dimensions. For more information, see [Bulk load and table-valued parameter columns](data-type-mappings.md#bulk-load-and-table-valued-parameter-columns). Match each descriptor to the table type column. The column name in the descriptor doesn't have to match the type, because Tedious doesn't send it and the server maps values by position.
 
 The following value describes `SalesLT.TediousTvpOrderLine` and carries three rows. The rest of the snippets in this article reuse `orderLines`:
 

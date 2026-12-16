@@ -5,7 +5,7 @@ description: "Reference for how Tedious maps SQL Server data types to TYPES cons
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, cmalhotra, singhsaura
-ms.date: 12/02/2026
+ms.date: 12/16/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: reference
@@ -16,7 +16,7 @@ ai-usage: ai-assisted
 
 Tedious uses two mappings. When you add a parameter, you pick one of the `TYPES` constants, and Tedious converts your JavaScript value to that SQL type. When you read a row, Tedious converts each column to a JavaScript value based on the column's type metadata.
 
-This article lists both mappings and shows where values change on the way through: large integers, decimal precision, time zones, and types that Tedious can't send as parameters.
+This article lists both mappings and shows where values change on the way through: large integers, decimal precision, time zones, vectors, and types that Tedious can't send as parameters.
 
 The snippets assume that you import `Request` and `TYPES` as shown in [Import TYPES](#import-types), and that `connection` is an open Tedious `Connection`. To set up a project and connection, see [Quickstart: Connect to Microsoft SQL from Node.js with Tedious](quickstart.md). The snippets that use only `SELECT` work in any database.
 
@@ -72,7 +72,7 @@ The **Metadata type** column is `column.metadata.type.name` for a nullable colum
 | **sql_variant** | `Variant`, not supported for parameters | `Variant` | Value of the base type |
 | **hierarchyid**, other CLR types | `UDT`, not supported for parameters | `UDT` | `Buffer` |
 | **json** | None. Send `NVarChar`. | `VarChar` | `string` |
-| **vector** | None. Send `NVarChar`. | `VarChar` | `string` |
+| **vector** | `Vector`, needs `vectorTypeSupport` | `Vector`, or `VarChar` when `vectorTypeSupport` is `'off'` or a **float16** column reads over version 1 | `Float32Array` or `Float16Array`, or a JSON `string` when the result is `VarChar` |
 | Table-valued parameter | `TVP` | Not applicable | Not applicable |
 
 For table-valued parameters, see [Table-valued parameters](table-valued-parameters.md).
@@ -277,43 +277,41 @@ The `nanosecondsDelta` value of `0.0004567` seconds is the remaining 456.7 micro
 
 Parameters default to scale 7 for `TYPES.Time`, `TYPES.DateTime2`, and `TYPES.DateTimeOffset`. Pass `scale` to match the column. For more information, see [datetime2](../../../t-sql/data-types/datetime2-transact-sql.md) and [time](../../../t-sql/data-types/time-transact-sql.md).
 
-## json and vector
+<a id="json-and-vector"></a>
 
-Tedious has no `TYPES.Json` or `TYPES.Vector`. Send both types as `TYPES.NVarChar` strings, and the server converts them on insert. Tedious returns both as strings with the metadata type `VarChar`. For **json**, the server sends UTF-8 text, so non-ASCII characters such as Greek text and emoji read back unchanged.
+## json
 
-A **vector** returns its values as a JSON array of floating-point numbers in exponent notation, so parse it with `JSON.parse`. With the default **float32** base type, the values are 32-bit floats, so `0.3` returns `0.30000001`. A **float16** vector stores half-precision values. For more information, see [Vector data type](../../../t-sql/data-types/vector-data-type.md).
+Tedious has no `TYPES.Json`. Send **json** values as `TYPES.NVarChar` strings, and the server converts them on insert. Tedious returns **json** as a string with the metadata type `VarChar`. The server sends UTF-8 text, so non-ASCII characters such as Greek text and emoji read back unchanged.
 
-The **json** and **vector** types need SQL Server 2025 (17.x) and later versions, Azure SQL Database, Azure SQL Managed Instance with the **SQL Server 2025** or **Always-up-to-date** [update policy](/azure/azure-sql/managed-instance/update-policy), or SQL database in Microsoft Fabric. The following Transact-SQL (T-SQL) statement creates a table with a **json** column and a **vector(3)** column. Creating the table needs `CREATE TABLE` permission in the database and `ALTER` permission on the `dbo` schema. For more information, see [CREATE TABLE](../../../t-sql/statements/create-table-transact-sql.md#permissions).
+The **json** type needs SQL Server 2025 (17.x) and later versions, Azure SQL Database, Azure SQL Managed Instance with the **SQL Server 2025** or **Always-up-to-date** [update policy](/azure/azure-sql/managed-instance/update-policy), or SQL database in Microsoft Fabric. The following Transact-SQL (T-SQL) statement creates a table with a **json** column. Creating the table needs `CREATE TABLE` permission in the database and `ALTER` permission on the `dbo` schema. For more information, see [CREATE TABLE](../../../t-sql/statements/create-table-transact-sql.md#permissions).
 
 ```sql
-CREATE TABLE dbo.DataTypeMappingsSample (id int PRIMARY KEY, doc json, embedding vector(3));
+CREATE TABLE dbo.DataTypeMappingsJson (id int PRIMARY KEY, doc json);
 ```
 
-Insert a row through `NVarChar` parameters:
+Insert a row through an `NVarChar` parameter:
 
 ```javascript
-const sql = 'INSERT INTO dbo.DataTypeMappingsSample (id, doc, embedding) VALUES (1, @doc, @embedding);';
+const sql = 'INSERT INTO dbo.DataTypeMappingsJson (id, doc) VALUES (1, @doc);';
 
 const request = new Request(sql, (err) => {
   if (err) console.error('Insert failed:', err.message);
 });
 
 request.addParameter('doc', TYPES.NVarChar, JSON.stringify({ name: 'Road Frame', colors: ['Black', 'Red'] }));
-request.addParameter('embedding', TYPES.NVarChar, JSON.stringify([0.1, 0.2, 0.3]));
 
 connection.execSql(request);
 ```
 
-Read the row back and parse both values:
+Read the row back and parse the value:
 
 ```javascript
-const request = new Request('SELECT doc, embedding FROM dbo.DataTypeMappingsSample WHERE id = 1;', (err) => {
+const request = new Request('SELECT doc FROM dbo.DataTypeMappingsJson WHERE id = 1;', (err) => {
   if (err) console.error('Query failed:', err.message);
 });
 
-request.on('row', ([doc, embedding]) => {
+request.on('row', ([doc]) => {
   console.log(doc.metadata.type.name, JSON.parse(doc.value));
-  console.log(embedding.metadata.type.name, embedding.value, JSON.parse(embedding.value));
 });
 
 connection.execSql(request);
@@ -321,16 +319,188 @@ connection.execSql(request);
 
 ```output
 VarChar { name: 'Road Frame', colors: [ 'Black', 'Red' ] }
-VarChar [1.0000000e-001,2.0000000e-001,3.0000001e-001] [ 0.1, 0.2, 0.30000001 ]
 ```
 
 Drop the table when you're done:
 
 ```sql
-DROP TABLE IF EXISTS dbo.DataTypeMappingsSample;
+DROP TABLE IF EXISTS dbo.DataTypeMappingsJson;
 ```
 
-For more information, see [json data type](../../../t-sql/data-types/json-data-type.md) and [vector data type](../../../t-sql/data-types/vector-data-type.md).
+For more information, see [json data type](../../../t-sql/data-types/json-data-type.md).
+
+## vector
+
+Tedious sends and returns **vector** values as JavaScript typed arrays. A **vector(n)** column maps to `Float32Array`, and a **vector(n, float16)** column maps to `Float16Array`. To use typed arrays and `TYPES.Vector`, set the `vectorTypeSupport` connection option in `config.options`:
+
+```javascript
+const config = {
+  server: '<server>',
+  authentication: { /* your authentication settings */ },
+  options: {
+    database: '<database>',
+    encrypt: true,
+    vectorTypeSupport: 'v1'
+  }
+};
+```
+
+`vectorTypeSupport` accepts three values:
+
+| Value | Columns return | `TYPES.Vector` parameters accept |
+| --- | --- | --- |
+| `'off'` (default) | JSON array text as `string`, with the metadata type `VarChar`. | Nothing. Tedious fails the request with `EVECTORNOTSUPPORTED`. |
+| `'v1'` | `Float32Array`, with the metadata type `Vector`. **float16** columns return JSON array text as `string`, with the metadata type `VarChar`. | `Float32Array` |
+| `'v2'` | `Float32Array` or `Float16Array`, with the metadata type `Vector`. If the connection negotiates only version 1, **float16** columns return JSON array text, as with `'v1'`. | `Float32Array` or `Float16Array` |
+
+During login, Tedious asks the server for the version you set, and the server acknowledges the highest version that both support. The **vector** type needs SQL Server 2025 (17.x) and later versions, Azure SQL Database, Azure SQL Managed Instance with the **SQL Server 2025** or **Always-up-to-date** [update policy](/azure/azure-sql/managed-instance/update-policy), or SQL database in Microsoft Fabric. It also needs the default `tdsVersion` of `7_4`. When the server doesn't support **vector**, `TYPES.Vector` parameters fail with `EVECTORNOTSUPPORTED`.
+
+The snippets in this section use the following table:
+
+```sql
+CREATE TABLE dbo.DataTypeMappingsVector (id int PRIMARY KEY, embedding vector(3) NULL);
+```
+
+### Send a vector parameter
+
+Pass `Float32Array` values to `TYPES.Vector`. Tedious takes the number of dimensions from the array:
+
+```javascript
+const sql = 'INSERT INTO dbo.DataTypeMappingsVector (id, embedding) VALUES (@id, @embedding);';
+
+const request = new Request(sql, (err) => {
+  if (err) console.error(err.code, err.message);
+});
+
+request.addParameter('id', TYPES.Int, 1);
+request.addParameter('embedding', TYPES.Vector, new Float32Array([0.5, 0.25, 0.125]));
+
+connection.execSql(request);
+```
+
+Tedious checks the value before it sends the request. A plain JavaScript array, an element that isn't a finite number, or a dimension count that doesn't match `length` fails with `EPARAM`. A **vector** holds 1 to 1,998 **float32** dimensions, or 1 to 3,996 **float16** dimensions.
+
+### Read a vector column
+
+Each **vector** column carries its dimension count and base type in `metadata.dimensions` and `metadata.baseType`:
+
+```javascript
+const request = new Request('SELECT embedding FROM dbo.DataTypeMappingsVector WHERE id = 1;', (err) => {
+  if (err) console.error('Query failed:', err.message);
+});
+
+request.on('row', ([embedding]) => {
+  const { type, dimensions, baseType } = embedding.metadata;
+  console.log(type.name, dimensions, baseType, embedding.value);
+});
+
+connection.execSql(request);
+```
+
+```output
+Vector 3 float32 Float32Array(3) [ 0.5, 0.25, 0.125 ]
+```
+
+The values `0.5`, `0.25`, and `0.125` read back exactly because each fits in a 32-bit float. A value such as `0.1` reads back as `0.10000000149011612`, the nearest 32-bit float.
+
+### Search by distance
+
+You can pass `TYPES.Vector` parameters directly to `VECTOR_DISTANCE`:
+
+```javascript
+const sql = `SELECT TOP (1) id, VECTOR_DISTANCE('cosine', embedding, @query) AS distance
+FROM dbo.DataTypeMappingsVector
+ORDER BY distance;`;
+
+const request = new Request(sql, (err) => {
+  if (err) console.error('Query failed:', err.message);
+});
+
+request.addParameter('query', TYPES.Vector, new Float32Array([1, 0.5, 0.25]));
+
+request.on('row', ([id, distance]) => {
+  console.log(id.value, distance.value);
+});
+
+connection.execSql(request);
+```
+
+```output
+1 0
+```
+
+The query vector points in the same direction as the stored vector, so the cosine distance is `0`. For more information, see [VECTOR_DISTANCE](../../../t-sql/functions/vector-distance-transact-sql.md).
+
+### Send NULL
+
+When the value is `null`, Tedious has no array to take the dimensions from. Pass the dimension count in `length`:
+
+```javascript
+request.addParameter('embedding', TYPES.Vector, null, { length: 3 });
+```
+
+Without `length`, the request fails with `EPARAM`, and the message says that the number of dimensions must be specified with the `length` option. Output parameters need `length` too. For a **float16** column, also pass `baseType: 'float16'`.
+
+### float16 vectors
+
+To send and read **vector(n, float16)** values, set `vectorTypeSupport` to `'v2'` and pass `Float16Array` values:
+
+```javascript
+request.addParameter('embedding', TYPES.Vector, new Float16Array([0.5, 0.25, 0.125]));
+```
+
+`Float16Array` is a global in Node.js 24 and later versions. On a Node.js version without it, such as Node.js 22, Tedious requests version 1 even when you set `'v2'`.
+
+The server must also acknowledge version 2. Azure SQL Database does. SQL Server 2025 (17.x) acknowledges version 1, so `Float16Array` parameters fail with `EVECTORNOTSUPPORTED`, and the message says that the server supports only version 1. With `vectorTypeSupport: 'v1'`, `Float16Array` parameters fail with `EVECTORNOTSUPPORTED` before Tedious sends them. When only version 1 is negotiated, **float16** columns in results return JSON array text with the metadata type `VarChar`, so parse them with `JSON.parse`. For more information about **float16**, see [Vector data type](../../../t-sql/data-types/vector-data-type.md).
+
+### Bulk load and table-valued parameter columns
+
+`TYPES.Vector` columns in a bulk load or a table-valued parameter need `length`, because Tedious declares the column before it reads any rows. For a **float16** column, also set `baseType: 'float16'`:
+
+```javascript
+bulkLoad.addColumn('embedding', TYPES.Vector, { length: 3, nullable: true });
+```
+
+```javascript
+columns: [
+  { name: 'id', type: TYPES.Int },
+  { name: 'embedding', type: TYPES.Vector, length: 3 }
+]
+```
+
+Without `length`, `addColumn` throws an error that says the number of dimensions must be specified with the `length` option. For more information, see [Bulk operations](bulk-operations.md) and [Table-valued parameters](table-valued-parameters.md).
+
+### Vectors as JSON text
+
+With the default `vectorTypeSupport` of `'off'`, the server returns each **vector** as a JSON array of floating-point numbers in exponent notation, so parse it with `JSON.parse`. To send a value, pass the JSON text as `TYPES.NVarChar`, and the server converts it on insert:
+
+```javascript
+const request = new Request('SELECT CAST(@embedding AS vector(3)) AS embedding;', (err) => {
+  if (err) console.error('Query failed:', err.message);
+});
+
+request.addParameter('embedding', TYPES.NVarChar, JSON.stringify([0.1, 0.2, 0.3]));
+
+request.on('row', ([embedding]) => {
+  console.log(embedding.metadata.type.name, embedding.value, JSON.parse(embedding.value));
+});
+
+connection.execSql(request);
+```
+
+```output
+VarChar [1.0000000e-001,2.0000000e-001,3.0000001e-001] [ 0.1, 0.2, 0.30000001 ]
+```
+
+The values are 32-bit floats, so `0.3` returns `0.30000001`.
+
+Drop the table when you're done:
+
+```sql
+DROP TABLE IF EXISTS dbo.DataTypeMappingsVector;
+```
+
+For more information, see [Vector data type](../../../t-sql/data-types/vector-data-type.md).
 
 ## Types you can't send as parameters
 

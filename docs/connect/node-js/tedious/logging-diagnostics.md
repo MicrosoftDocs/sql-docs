@@ -5,7 +5,7 @@ description: Trace Tedious connection states and protocol traffic with debug eve
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, cmalhotra, singhsaura
-ms.date: 12/07/2026
+ms.date: 12/16/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -119,7 +119,7 @@ traced.connect((err) => {
 The output adds packet headers and decoded messages between the state changes. This excerpt shows the prelogin exchange and the login record:
 
 ```output
-  PreLogin - version:20.4.3.0, encryption:0x01(ON), instopt:0x00, threadId:0x00000000, mars:0x00(OFF), traceId:<trace-id>
+  PreLogin - version:20.6.0.0, encryption:0x01(ON), instopt:0x00, threadId:0x00000000, mars:0x00(OFF), traceId:<trace-id>
 State change: Connecting -> SentPrelogin
 
 Sent

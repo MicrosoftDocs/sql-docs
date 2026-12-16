@@ -5,7 +5,7 @@ description: Features that the Tedious driver for Node.js doesn't support, with 
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, cmalhotra, singhsaura
-ms.date: 12/07/2026
+ms.date: 12/16/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: reference
@@ -16,7 +16,7 @@ ai-usage: ai-assisted
 
 This article lists features that Tedious doesn't support and what to do instead. Each item links to the article that covers the behavior in detail. Feature-specific limits, such as those for bulk load or streaming, are in the **Limitations** section of each feature article.
 
-The behavior described here applies to Tedious 20.4.3. For the changes in each release, see [What's new in Tedious](whats-new.md).
+The behavior described here applies to Tedious 20.6.0. For the changes in each release, see [What's new in Tedious](whats-new.md).
 
 ## Connections and sessions
 
@@ -100,9 +100,15 @@ Without options, each `TYPES.Decimal` or `TYPES.Numeric` parameter is declared a
 
 Tedious rejects `TYPES.Xml`, `TYPES.Variant`, and `TYPES.UDT` parameters with `EPARAM`. Send the value as a supported type, such as `TYPES.NVarChar` for **xml**, and let the server convert it. You can read these types from result sets. For more information, see [Types you can't send as parameters](data-type-mappings.md#types-you-cant-send-as-parameters).
 
-### No json or vector type constants
+<a id="no-json-or-vector-type-constants"></a>
 
-Tedious has no `TYPES.Json` or `TYPES.Vector`. Send both as `TYPES.NVarChar` strings. Both read back as strings. For more information, see [json and vector](data-type-mappings.md#json-and-vector).
+### No json type constant
+
+Tedious has no `TYPES.Json`. Send **json** values as `TYPES.NVarChar` strings. They read back as strings. For more information, see [json](data-type-mappings.md#json).
+
+### Vector support is off by default
+
+To send and read **vector** values as `Float32Array` through `TYPES.Vector`, set the `vectorTypeSupport` connection option to `'v1'` or `'v2'`. With the default of `'off'`, **vector** columns read back as JSON array text, and `TYPES.Vector` parameters fail with `EVECTORNOTSUPPORTED`. **float16** vectors need `'v2'`, Node.js 24 and later versions, and a server that acknowledges version 2. SQL Server 2025 (17.x) acknowledges version 1, and over version 1, **float16** columns read back as JSON array text. For more information, see [vector](data-type-mappings.md#vector).
 
 ### Date values hold milliseconds
 

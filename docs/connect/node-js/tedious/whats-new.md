@@ -5,7 +5,7 @@ description: Changes in each Tedious 20.x release, the breaking changes in Tedio
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, cmalhotra, singhsaura
-ms.date: 12/08/2026
+ms.date: 12/16/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: whats-new
@@ -16,7 +16,7 @@ ai-usage: ai-assisted
 
 This article summarizes the changes in Tedious 20.x and the breaking changes in each major version since 15.0.0. For every change in a release, see the [Tedious releases](https://github.com/tediousjs/tedious/releases) page. For the SQL services and Node.js versions that current releases support, see [Support and lifecycle for Tedious](support-lifecycle.md).
 
-The current release on npm is Tedious 20.4.3, published November 23, 2026.
+The current release on npm is Tedious 20.6.0, published December 16, 2026.
 
 ## Tedious 20.x
 
@@ -26,6 +26,8 @@ Tedious 20.0.0 was released on June 21, 2026. It requires Node.js 22 and later v
 
 | Version | Change |
 | --- | --- |
+| 20.6.0 | Tedious sends and returns **vector** values as `Float32Array` and `Float16Array` through `TYPES.Vector` and the `vectorTypeSupport` connection option. The default, `'off'`, keeps the earlier behavior. For more information, see [vector](data-type-mappings.md#vector). |
+| 20.5.0 | `azure-active-directory-password` authentication is deprecated. For more information, see [Move off password authentication](#move-off-password-authentication). |
 | 20.4.0 | `execSql`, `execSqlBatch`, `execute`, `callProcedure`, `prepare`, and `execBulkLoad` accept an experimental `signal` option. For more information, see [Cancel a request with an AbortSignal](#cancel-a-request-with-an-abortsignal). |
 | 20.3.0 | A **(max)** parameter value and the `rows` of a table-valued parameter can come from an async iterable, such as an async generator. For more information, see [Stream a parameter value](streaming-results.md#stream-a-parameter-value) and [Stream rows from an async source](table-valued-parameters.md#stream-rows-from-an-async-source). |
 | 20.2.0 | Tedious parses the `TABNAME` and `COLINFO` tokens that the server sends with browse-mode results. |
@@ -35,6 +37,7 @@ Tedious 20.0.0 was released on June 21, 2026. It requires Node.js 22 and later v
 
 | Version | Change |
 | --- | --- |
+| 20.6.0 | Tedious validates the property bytes and data length of each **sql_variant** value that the server sends. In versions 2.1.0 through 20.5.0, a malformed **sql_variant** value from a malicious or impersonated server can make the row parser loop forever and block the Node.js event loop. In 20.6.0, a malformed value fails the request and closes the connection. For more information, see [GHSA-wwm4-gmj2-446j](https://github.com/tediousjs/tedious/security/advisories/GHSA-wwm4-gmj2-446j). |
 | 20.4.1 | Tedious validates the packet size that the server sends. |
 | 20.3.8 | The `debug.payload` output for the Login7 packet prints the password as `********`. Earlier versions print the password in plain text. For more information, see [Logging and diagnostics](logging-diagnostics.md). |
 | 20.3.7 | Tedious rejects a server response that would downgrade the connection to unencrypted when encryption is required. |
@@ -42,10 +45,13 @@ Tedious 20.0.0 was released on June 21, 2026. It requires Node.js 22 and later v
 
 If you turn on `debug.payload` with a version earlier than 20.3.8, treat those logs as containing credentials.
 
+On versions earlier than 20.6.0, validate the server certificate so that an impersonated server can't send a malformed **sql_variant** value. Set `trustServerCertificate: false`, and use `encrypt: 'strict'` where the server supports it. For more information, see [Encryption and certificates](encryption-certificates.md).
+
 ### Bug fixes
 
 | Version | Change |
 | --- | --- |
+| 20.4.4 | When more than one of `cancel()`, the request timeout, and the `signal` option cancel a request, the first one decides the error the request completes with. A bulk load that's canceled before it runs doesn't send its `INSERT BULK` statement. |
 | 20.4.3 | Updates the `@azure/identity` dependency to 4.14.1. |
 | 20.4.2 | Escapes `]` in bulk load column names. |
 | 20.3.10 | Bulk load errors include the column and row that caused them. |
@@ -64,7 +70,11 @@ If you turn on `debug.payload` with a version earlier than 20.3.8, treat those l
 
 Versions 20.0.5, 20.2.1, 20.2.3, and 20.3.3 also include performance improvements to parsing and to bulk load serialization.
 
-Tedious 20.4.4, published December 1, 2026, fixes request cancellation and timeouts. It's published under the npm `next` tag, not `latest`, so `npm install tedious` still installs 20.4.3. To try it, run `npm install tedious@20.4.4`.
+### Move off password authentication
+
+Tedious 20.5.0 and later versions emit a deprecation warning with the code `TEDIOUS_DEP_AAD_PASSWORD` when a connection logs in with `azure-active-directory-password` authentication. Tedious emits the warning once per process. The authentication still works, but a later version of Tedious might remove it.
+
+To stop the warning, switch to `token-credential` authentication with a credential from `@azure/identity`. For the credential to choose, see [Authentication](authentication.md#use-password-authentication).
 
 ### Cancel a request with an AbortSignal
 
@@ -121,7 +131,7 @@ Tedious marks the `signal` option as experimental, so its behavior can change in
 1. Install the target version and confirm what npm resolved:
 
    ```bash
-   npm install tedious@20.4.3
+   npm install tedious@20.6.0
    npm list tedious
    ```
 

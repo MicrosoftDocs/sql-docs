@@ -118,17 +118,23 @@ Choosing a [maintenance window](maintenance-window.md) for Azure SQL Managed Ins
 - Chile Central
 - East US
 - East US 2
+- East US 3
 - Mexico Central
+- North Central US
 - South Central US
+- West Central US
 - West US 2
 - West US 3
 
 #### [Asia Pacific](#tab/asia1)
 
 - Australia East
+- Australia Southeast
 - Central India
 - China North 3
 - East Asia
+- India Central
+- India South Central
 - Indonesia Central
 - Japan East
 - Japan West
@@ -136,11 +142,13 @@ Choosing a [maintenance window](maintenance-window.md) for Azure SQL Managed Ins
 - Malaysia West
 - New Zealand North
 - Southeast Asia
+- Taiwan North
 
 #### [Europe, the Middle East, and Africa](#tab/emea1)
 
 - Austria East
 - Belgium Central
+- Denmark East
 - France Central
 - Germany West Central
 - Israel Central

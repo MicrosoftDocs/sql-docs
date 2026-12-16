@@ -5,7 +5,7 @@ description: Identify Tedious connection and request errors, read Microsoft SQL 
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, cmalhotra, singhsaura
-ms.date: 12/02/2026
+ms.date: 12/16/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -79,7 +79,9 @@ Request errors follow these rules:
 | `RequestError` | `ECANCEL` | You called `request.cancel()`. |
 | `RequestError` | `EINVALIDSTATE` | You started a request while the connection wasn't ready, for example while another request was running. |
 | `RequestError` | `ECLOSE` | The connection closed before the request completed. |
+| `RequestError` | `EVECTORNOTSUPPORTED` | A **vector** parameter, bulk load column, or table-valued parameter column needs a vector version that the connection didn't negotiate. Set `vectorTypeSupport`. For **float16** values, set `'v2'` and connect to a server that supports it. For more information, see [vector](data-type-mappings.md#vector). |
 | `ConnectionError` | `ELOGIN` | The server rejected the login. |
+| `ConnectionError` | `EVECTORSUPPORT` | The server acknowledged a vector version that Tedious didn't request. |
 | `ConnectionError` | `ESOCKET` | The network connection failed. `cause` holds the underlying error. |
 | `ConnectionError` | `ETIMEOUT` | The connection didn't open within `connectTimeout`. |
 

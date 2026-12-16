@@ -4,7 +4,7 @@ description: Install the Tedious driver, check Node.js version requirements, and
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, cmalhotra, singhsaura
-ms.date: 12/10/2026
+ms.date: 12/16/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -35,7 +35,7 @@ The current release requires Node.js 22.0.0 and later versions. Every earlier ma
 To confirm the requirement for the exact version you install, read the `engines` field in the package manifest:
 
 ```bash
-npm view tedious@20.4.3 engines
+npm view tedious@20.6.0 engines
 ```
 
 ## Create a project and install Tedious
@@ -49,7 +49,7 @@ mkdir sqltest
 cd sqltest
 npm init -y
 npm pkg set type=commonjs
-npm install tedious@20.4.3
+npm install tedious@20.6.0
 ```
 
 Keep `package.json` and `package-lock.json` in source control. On another machine or in continuous integration, run `npm ci` from the project directory to install the locked dependency tree. Run the checks and scripts in this article from that directory so Node.js can find the local package.
@@ -63,7 +63,7 @@ npm list tedious
 To update an existing project to the same version:
 
 ```bash
-npm install tedious@20.4.3
+npm install tedious@20.6.0
 ```
 
 ## TypeScript

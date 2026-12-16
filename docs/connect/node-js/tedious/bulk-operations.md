@@ -5,7 +5,7 @@ description: "Load many rows into a Microsoft SQL table from Node.js with the Te
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, cmalhotra, singhsaura
-ms.date: 12/08/2026
+ms.date: 12/16/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -73,7 +73,7 @@ Always pass the options object to `addColumn`, even when it's empty (`{}`). With
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `length` | None | Maximum length for string and binary types. Use `Infinity` for **nvarchar(max)**, **varchar(max)**, and **varbinary(max)**. |
+| `length` | None | Maximum length for string and binary types. Use `Infinity` for **nvarchar(max)**, **varchar(max)**, and **varbinary(max)**. Required for `TYPES.Vector` columns, where it sets the number of dimensions. |
 | `precision` | None | Precision for **decimal** and **numeric**. |
 | `scale` | None | Scale for **decimal**, **numeric**, and the time types. |
 | `nullable` | `true` | Whether the column accepts NULL. Set `false` for every column that the table declares `NOT NULL`. If you declare a column nullable that the table defines as `NOT NULL`, the server rejects the load with error 4816: `Invalid column type from bcp client for colid 1.` If you set `false` and send NULL, the server rejects the load with error 515. |

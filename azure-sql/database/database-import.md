@@ -4,8 +4,9 @@ titleSuffix: Azure SQL Database & Azure SQL Managed Instance
 description: Create a new database in Azure SQL Database or Azure SQL Managed Instance from a BACPAC file.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: hudequei, drskwier
-ms.date: 03/02/2026
+ms.reviewer: hudequei, dinethi
+ms.date: 12/16/2026
+ai-usage: ai-assisted
 ms.service: azure-sql
 ms.subservice: backup-restore
 ms.topic: quickstart
@@ -203,6 +204,42 @@ To cancel the import operation, you need to be a member of one of the following 
 - Currently, the Import/Export service doesn't support Microsoft Entra ID authentication when MFA is required.
 - Import\Export services only support SQL authentication and Microsoft Entra ID. Import\Export isn't compatible with Microsoft Identity application registration.
 
+## Network security perimeter (preview)
+
+> [!NOTE]  
+> A [network security perimeter](network-security-perimeter.md) (preview) applies to Azure SQL Database only. Azure SQL Managed Instance isn't an onboarded resource, so this section doesn't apply to it. For the current list, see [Onboarded private link resources](/azure/private-link/network-security-perimeter-concepts#onboarded-private-link-resources).
+
+Import and export move data between a database and Azure Blob Storage. The database makes an outbound connection to the storage account. When the logical server belongs to a perimeter, the perimeter evaluates that connection.
+
+The perimeter is checked when data transfers, not when the database is provisioned. An import can create the database successfully and then fail partway through.
+
+### Supported configurations
+
+| Storage account location | Access rules required | Authentication |
+| --- | --- | --- |
+| In the same perimeter as the logical server | None | [Managed identity required](/azure/private-link/network-security-perimeter-concepts#supported-access-rule-types) |
+| In a different but linked perimeter | [Outbound rule on the logical server](/azure/private-link/perimeter-links-overview#how-perimeter-links-work) | [Managed identity required](/azure/private-link/perimeter-links-overview#authentication) |
+| Not in a perimeter | Outbound rule on the logical server | Managed identity or SAS token |
+
+You can't reach a storage account in a different perimeter that isn't linked to the server's perimeter. Adding an outbound rule on the server doesn't help.
+
+In enforced mode, when the storage account isn't in a perimeter, add an outbound rule on the logical server's perimeter profile. Set **Destination type** to **FQDN** and use the storage account's fully qualified domain name. Don't use a wildcard destination, because it allows outbound access to every endpoint and defeats the perimeter you configured.
+
+Use a managed identity rather than a SAS token where you can. See [Import with managed identity authentication](#import-with-managed-identity-authentication-preview).
+
+### Limitations and behavior differences
+
+- An import that succeeds in transition mode can fail after you switch to enforced mode, because enforced mode blocks outbound traffic unless a rule allows it.
+- A permissive outbound rule without a managed identity might unblock a transfer, but don't rely on it in production.
+
+### Errors when a perimeter blocks a transfer
+
+| Error code | Message |
+| ---: | :--- |
+| 42121 | The Import/Export operation could not be completed because the outbound connection to the storage account is not allowed by the configured Network Security Perimeter rules. Please update the Network Security Perimeter configuration to allow outbound access to the storage account and retry the operation. |
+
+If you see this error, confirm the logical server's perimeter association and its outbound rules. Check the [network security perimeter diagnostic logs](/azure/private-link/network-security-perimeter-diagnostic-logs) for denied connections. Collect the request ID from the failed job before you contact support.
+
 ## Additional tools
 
 You can also use these wizards.
@@ -216,3 +253,4 @@ You can also use these wizards.
 - [Migrating from SQL Server to Azure SQL Database using BACPAC Files](https://techcommunity.microsoft.com/blog/azuresqlblog/migrating-from-sql-server-to-azure-sql-database-using-bacpac-files/305407)
 - [SQL Server database migration to Azure SQL Database](migrate-to-database-from-sql-server.md)
 - [Azure Storage Security Guide](/azure/storage/blobs/security-recommendations)
+- [Network security perimeter for Azure SQL Database (preview)](network-security-perimeter.md)

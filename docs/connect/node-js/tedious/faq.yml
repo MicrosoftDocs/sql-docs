@@ -6,7 +6,7 @@ metadata:
   author: dlevy-msft-sql
   ms.author: dlevy
   ms.reviewer: davidengel, cmalhotra, singhsaura
-  ms.date: 12/16/2026
+  ms.date: 12/17/2026
   ms.service: sql
   ms.subservice: connectivity
   ms.topic: faq
@@ -93,7 +93,7 @@ sections:
           `TYPES.Decimal` and `TYPES.Numeric` default to a scale of `0`, so `12.34` arrives as `12`. The rounding doesn't raise an error. Pass the precision and scale: `request.addParameter('price', TYPES.Decimal, 12.34, { precision: 10, scale: 2 })`. For more information, see [decimal, numeric, and money](data-type-mappings.md#decimal-numeric-and-money).
       - question: How do I get the ID of a row I inserted?
         answer: |
-          Add an `OUTPUT` clause to the `INSERT`, or select `SCOPE_IDENTITY()` in the same request as the `INSERT`. Tedious has no `insertId` property. `SCOPE_IDENTITY()` in a separate `execSql` request returns `NULL`, because each `execSql` request runs in its own scope. For more information, see [Migrate from a driver for another database](migrate-to-tedious.md#migrate-from-a-driver-for-another-database).
+          Add an `OUTPUT` clause to the `INSERT`, or select `SCOPE_IDENTITY()` in the same request as the `INSERT`. Tedious has no `insertId` property. `SCOPE_IDENTITY()` in a separate `execSql` request returns `NULL`, because each `execSql` request runs in its own scope. In a separate `execSqlBatch` request, it returns the identity from the last `execSqlBatch` insert on the connection, which might not be the row you just inserted. Warehouse and the SQL analytics endpoint in Microsoft Fabric don't support `OUTPUT`. For an example, see [Insert a row with parameters](quickstart.md#insert-a-row-with-parameters). For more information, see [Return changed rows with OUTPUT](queries-statements.md#return-changed-rows-with-output).
       - question: Can I use double quotes around identifiers?
         answer: |
           Yes. Tedious turns on `QUOTED_IDENTIFIER` by default, so `"Order"` is an identifier, not a string. Use single quotes for string literals. For more information, see [Session SET options](connection-options.md#session-set-options).

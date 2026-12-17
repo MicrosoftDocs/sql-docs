@@ -1,11 +1,11 @@
 ---
 title: "Queries and Statements with Tedious"
 titleSuffix: Microsoft SQL
-description: "Run Transact-SQL statements with Tedious by using Request, typed parameters, row events, output parameters, prepared statements, and cancellation."
+description: "Run Transact-SQL statements with Tedious by using Request, typed parameters, row events, OUTPUT clauses, output parameters, prepared statements, and cancellation."
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, cmalhotra, singhsaura
-ms.date: 12/02/2026
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -16,7 +16,7 @@ ai-usage: ai-assisted
 
 A Tedious `Request` holds one Transact-SQL (T-SQL) batch, its parameters, and a completion callback. The `Connection` method you call determines how Tedious sends it to the server. Rows arrive as events while the request runs, and the completion callback runs once after the last row.
 
-This article covers the raw `Connection` and `Request` API: how to choose between `execSql` and `execSqlBatch`, read rows, type parameters, read output parameters, reuse a prepared statement, and cancel a request. It ends with the same kind of query run through the pooled `query()` helper from the production baseline.
+This article covers the raw `Connection` and `Request` API: how to choose between `execSql` and `execSqlBatch`, read rows, type parameters, return changed rows with `OUTPUT`, read output parameters, reuse a prepared statement, and cancel a request. It ends with the same kind of query run through the pooled `query()` helper from the production baseline.
 
 The examples query the `SalesLT` tables in the AdventureWorksLT sample database. To set up a project and connection, see [Quickstart: Connect to Microsoft SQL from Node.js with Tedious](quickstart.md). Each snippet assumes an open `connection`, which is a Tedious `Connection` connected as in the quickstart, and `Request` and `TYPES` from `require('tedious')`. The last section uses the `query` helper from `app.js` in [Production baseline for Azure SQL](node-js-driver-for-sql-server.md#production-baseline-for-azure-sql). Snippets that use `await` run inside an async function.
 
@@ -212,6 +212,131 @@ rowCount: 6, rows returned: 2
 
 The total of `6` combines the `INSERT`, the `SELECT`, and the `UPDATE`, so it isn't the number of rows returned. Count `row` events when you need the number of rows the query returned. For more information, see [SET NOCOUNT](../../../t-sql/statements/set-nocount-transact-sql.md).
 
+## Return changed rows with OUTPUT
+
+Add the `OUTPUT` clause to `INSERT`, `UPDATE`, `DELETE`, or `MERGE` statements to get the changed rows back in the same request. `INSERTED` columns hold the values after the change, and `DELETED` columns hold the values before it. Tedious emits the `row` event once for each changed row, the same as for `SELECT` results. For more information, see [OUTPUT clause](../../../t-sql/queries/output-clause-transact-sql.md).
+
+Use `OUTPUT` with SQL Server, Azure SQL Database, Azure SQL Managed Instance, and SQL database in Microsoft Fabric. Warehouse and the SQL analytics endpoint in Microsoft Fabric don't support it. On those services, any request that uses `OUTPUT` fails, and the completion callback receives an error of type `RequestError` with the code `EREQUEST` and `number` `15868`.
+
+The examples in this section change a temporary copy of three products, so the sample data stays the same. Run them in order on the same connection, and start each one from the previous request's completion callback, as described in [Run one request at a time](#run-one-request-at-a-time). Create the copy with `execSqlBatch`, so that the temporary table lasts for the later requests on the connection:
+
+```javascript
+const setup = new Request(
+  `CREATE TABLE #prices (ProductID int PRIMARY KEY, ListPrice money);
+   INSERT INTO #prices (ProductID, ListPrice)
+   SELECT ProductID, ListPrice FROM SalesLT.Product WHERE ProductID IN (680, 708, 722);`,
+  (err) => {
+    if (err) {
+      console.error(err.message);
+    }
+  }
+);
+connection.execSqlBatch(setup);
+```
+
+The following `UPDATE` raises the price of each product under 500 and returns the old and new price of each changed row:
+
+```javascript
+const request = new Request(
+  `UPDATE #prices SET ListPrice = ListPrice + 10
+   OUTPUT INSERTED.ProductID, DELETED.ListPrice AS OldPrice, INSERTED.ListPrice AS NewPrice
+   WHERE ListPrice < @maxPrice;`,
+  (err, rowCount) => {
+    console.log(err ? err.message : `rowCount: ${rowCount}`);
+  }
+);
+request.addParameter('maxPrice', TYPES.Money, 500);
+request.on('row', (columns) => {
+  console.log(columns.map((column) => column.value).join(' | '));
+});
+request.on('doneInProc', (rowCount) => {
+  console.log(`statement: ${rowCount}`);
+});
+connection.execSql(request);
+```
+
+```output
+708 | 34.99 | 44.99
+722 | 337.22 | 347.22
+statement: 2
+rowCount: 2
+```
+
+Tedious emits the `doneInProc` event for the `UPDATE` after its last row. The event carries the number of changed rows, and `rowCount` in the completion callback matches it. `execSql` then emits the `doneProc` event for `sp_executesql`, and its `rowCount` argument is `undefined`. When you send the same statement with `execSqlBatch`, the count arrives on the `done` event instead of `doneInProc`.
+
+`OUTPUT` returns rows in no guaranteed order, and `OUTPUT` doesn't accept `ORDER BY`. To sort the changed rows, write them to a table variable and select from it with `ORDER BY`, as shown in the next section.
+
+With `SET NOCOUNT ON`, the changed rows still arrive as `row` events, but the `doneInProc` or `done` event after them carries `undefined` and `rowCount` is `0`. Count `row` events to get the number of changed rows.
+
+Use the `OUTPUT` rows and your count only after the completion callback reports no error. A statement with an `OUTPUT` clause can return rows even when it fails and rolls back, so discard those rows when `err` is set.
+
+### Write changed rows to a table variable
+
+Add `INTO` to the `OUTPUT` clause to write the changed rows to a table or table variable instead of returning them. No `row` events fire. `rowCount` still counts the changed rows, except with `SET NOCOUNT ON`, where it's `0`. To return the rows, select from the table variable in the same request:
+
+```javascript
+const sql = `
+  DECLARE @changed TABLE (ProductID int, NewPrice money);
+  UPDATE #prices SET ListPrice = ListPrice - 10
+  OUTPUT INSERTED.ProductID, INSERTED.ListPrice INTO @changed
+  WHERE ListPrice < @maxPrice;
+  SELECT ProductID, NewPrice FROM @changed ORDER BY ProductID;`;
+
+const request = new Request(sql, (err, rowCount) => {
+  console.log(err ? err.message : `rowCount: ${rowCount}`);
+});
+request.addParameter('maxPrice', TYPES.Money, 500);
+request.on('row', (columns) => {
+  console.log(columns.map((column) => column.value).join(' | '));
+});
+request.on('doneInProc', (rowCount) => {
+  console.log(`statement: ${rowCount}`);
+});
+connection.execSql(request);
+```
+
+```output
+statement: 2
+708 | 34.99
+722 | 337.22
+statement: 2
+rowCount: 4
+```
+
+The first `doneInProc` event is the `UPDATE`, which returns no rows. The `rowCount` of `4` adds the `UPDATE` count and the `SELECT` count, as in [Count affected rows](#count-affected-rows).
+
+Use `OUTPUT INTO` when the target table has enabled triggers for the statement's action. For example, `UPDATE ... OUTPUT` without `INTO` fails on a table with enabled `UPDATE` triggers, and the completion callback receives an error of type `RequestError` with the code `EREQUEST` and `number` `334`. `INSERT` triggers on the same table don't affect it. For more information, see [CREATE TRIGGER](../../../t-sql/statements/create-trigger-transact-sql.md).
+
+### Find out which action MERGE took
+
+In `MERGE` statements, add `$action` to the `OUTPUT` clause. It returns `INSERT`, `UPDATE`, or `DELETE` for each row, so you can tell which branch changed the row:
+
+```javascript
+const request = new Request(
+  `MERGE #prices AS target
+   USING (VALUES (708, 39.99), (711, 34.99)) AS source (ProductID, ListPrice)
+   ON target.ProductID = source.ProductID
+   WHEN MATCHED THEN UPDATE SET ListPrice = source.ListPrice
+   WHEN NOT MATCHED THEN INSERT (ProductID, ListPrice) VALUES (source.ProductID, source.ListPrice)
+   OUTPUT $action, INSERTED.ProductID, INSERTED.ListPrice;`,
+  (err, rowCount) => {
+    console.log(err ? err.message : `rowCount: ${rowCount}`);
+  }
+);
+request.on('row', (columns) => {
+  console.log(columns.map((column) => column.value).join(' | '));
+});
+connection.execSql(request);
+```
+
+```output
+UPDATE | 708 | 39.99
+INSERT | 711 | 34.99
+rowCount: 2
+```
+
+For more information about returning new identity values from `INSERT` statements, see [Insert a row with parameters](quickstart.md#insert-a-row-with-parameters).
+
 ## Run one request at a time
 
 One `Connection` runs one request at a time. If you call `execSql` while another request is still running, Tedious doesn't queue the second request. It calls the second request's completion callback with an error of type `RequestError` that has the code `EINVALIDSTATE`, and the first request continues.
@@ -387,6 +512,8 @@ Check errors with `err instanceof RequestError`, not `err.name`, because `err.na
 - `execSql` text runs in a nested scope, so temporary tables it creates aren't visible to later requests.
 - A prepared statement handle belongs to one connection.
 - Canceling a request doesn't roll back an open transaction.
+- `OUTPUT` without `INTO` fails on tables that have enabled triggers for the same action.
+- Warehouse and the SQL analytics endpoint in Microsoft Fabric don't support the `OUTPUT` clause.
 
 ## Related content
 

@@ -112,8 +112,6 @@ The user-defined name for the event session. *event_session_name* is alphanumeri
 
 Determines whether the event session is in the context of the server or database.
 
-When you execute the [CREATE EVENT SESSION](/sql/t-sql/statements/create-event-session-transact-sql), [ALTER EVENT SESSION](/sql/t-sql/statements/alter-event-session-transact-sql), and [DROP EVENT SESSION](/sql/t-sql/statements/drop-event-session-transact-sql) statements in [!INCLUDE[ssnoversion-md](../../includes/ssnoversion-md.md)] and [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], you use the `ON SERVER` clause. In Azure SQL Database, you use the `ON DATABASE` clause instead, because in Azure SQL Database event sessions are database-scoped. 
-
 - [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)] require `ON DATABASE`, and do not support `ON SERVER`.
 - [!INCLUDE[ssnoversion-md](../../includes/ssnoversion-md.md)] requires `ON SERVER`, and does not support `ON DATABASE`.
 - [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)] supports both `ON SERVER` and `ON DATABASE`, though `ON SERVER` is recommended.

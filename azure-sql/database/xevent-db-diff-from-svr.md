@@ -64,19 +64,22 @@ For more information about Extended Events targets supported in Azure SQL Databa
 
 ## Transact-SQL differences
 
-When you execute the [CREATE EVENT SESSION](/sql/t-sql/statements/create-event-session-transact-sql), [ALTER EVENT SESSION](/sql/t-sql/statements/alter-event-session-transact-sql), and [DROP EVENT SESSION](/sql/t-sql/statements/drop-event-session-transact-sql) statements in SQL Server and in Azure SQL Managed Instance, you use the `ON SERVER` clause. In Azure SQL Database, you use the `ON DATABASE` clause instead, because in Azure SQL Database event sessions are database-scoped.
+For [CREATE EVENT SESSION](/sql/t-sql/statements/create-event-session-transact-sql), [ALTER EVENT SESSION](/sql/t-sql/statements/alter-event-session-transact-sql), and [DROP EVENT SESSION](/sql/t-sql/statements/drop-event-session-transact-sql), SQL Server requires `ON SERVER`.
+
+- Azure SQL Database and SQL database in Fabric require `ON DATABASE`.
+- Azure SQL Managed Instance supports both `ON SERVER` and `ON DATABASE`. For most scenarios, use `ON SERVER`.
 
 ## Extended Events catalog views
 
 Extended Events provides several [catalog views](/sql/relational-databases/system-catalog-views/catalog-views-transact-sql). Catalog views tell you about event session *metadata* or *definition*. These views don't return information about instances of active event sessions.
 
-For list of catalog views for each platform, see [Extended Events Catalog Views](/sql/relational-databases/extended-events/extended-events#extended-events-catalog-views).
+For a list of catalog views for each platform, see [Extended Events Catalog Views](/sql/relational-databases/extended-events/extended-events#extended-events-catalog-views).
 
 ## Extended Events dynamic management views
 
 Extended Events provides several [dynamic management views (DMVs)](/sql/relational-databases/system-dynamic-management-views/extended-events-dynamic-management-views). DMVs return information about *started* event sessions.
 
-For list of DMVs for each platform, see [Extended Events Dynamic Management Views](/sql/relational-databases/extended-events/extended-events#extended-events-dynamic-management-views).
+For a list of DMVs for each platform, see [Extended Events Dynamic Management Views](/sql/relational-databases/extended-events/extended-events#extended-events-dynamic-management-views).
 
 ### Common DMVs
 

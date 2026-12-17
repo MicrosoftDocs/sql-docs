@@ -23,7 +23,7 @@ This article lists the currently known issues with [Azure SQL Managed Instance](
 
 | Issue | Date discovered | Status | Date resolved |
 | --- | --- | --- | --- |
-| [Can't manage instance after changing subscription from production to Dev/Test with a non-default maintenance window](#cant-manage-instance-after-changing-subscription-from-production-to-devtest-with-a-non-default-maintenance-window) | December 2026 | No resolution | |
+| [Can't manage instance after changing subscription from production to Dev/Test with a non-default maintenance window](#cant-manage-instance-after-changing-subscription-from-production-to-devtest-with-a-non-default-maintenance-window) | December 2026 | Has workaround | |
 | [Committime incorrectly appends Z suffix in change event streaming messages](#incorrect-utc-qualifier-for-the-committime-ces-value) | August 2026 | No resolution | |
 | [`tempdb` file layout might differ between replicas after a failed file operation](#tempdb-file-layout-might-differ-between-replicas-after-a-failed-file-operation) | July 2026 | Has workaround | |
 | [Linked server queries that use MSDASQL fail with error 7416](#linked-server-queries-that-use-msdasql-fail-with-error-7416) | April 2026 | Has workaround | |
@@ -70,6 +70,30 @@ This article lists the currently known issues with [Azure SQL Managed Instance](
 | Contained databases not supported in SQL Managed Instance | | Resolved | August 2019 |
 
 ## Has workaround
+
+### Can't manage instance after changing subscription from production to Dev/Test with a non-default maintenance window
+
+By default, Dev/Test subscriptions support only the system default [maintenance window](maintenance-window.md) for Azure SQL Managed Instance, and they don't have service level agreements (SLAs) associated with them. If you change your subscription from a production offer to Dev/Test while using a non-default maintenance window, management operations such as scaling, updating settings, or changing the maintenance window might fail.
+
+This is a known issue, and we're working on a fix that automatically switches the maintenance window to the system default when a subscription changes to Dev/Test.
+
+**Workaround**: If you're affected, try resetting the maintenance window as a standalone update by using Azure CLI or Azure PowerShell.
+
+Azure CLI:
+
+```azurecli
+az sql mi update --subscription "<subscription-id>" --resource-group "<resource-group>" --name "<instance-name>" --maint-config-id "SQL_Default"
+```
+
+Azure PowerShell:
+
+Ensure your active Azure PowerShell context points to the subscription that contains the instance.
+```azurepowershell
+Set-AzSqlInstance -ResourceGroupName "<resource-group>" -Name "<instance-name>" `
+  -MaintenanceConfigurationId "SQL_Default"
+```
+
+If the reset succeeds, retry the original operation. If the reset fails, [contact Microsoft Support](https://azure.microsoft.com/support/create-ticket/) to switch the maintenance window to the system default.
 
 ### tempdb file layout might differ between replicas after a failed file operation
 
@@ -261,14 +285,6 @@ WHERE database_id > 4;
 CLR modules in SQL Managed Instance and linked servers or distributed queries that reference a current instance sometimes can't resolve the IP of a local instance. This error is a transient issue.
 
 ## No resolution
-
-### Can't manage instance after changing subscription from production to Dev/Test with a non-default maintenance window
-
-By default, Dev/Test subscriptions support only the system default [maintenance window](maintenance-window.md) for Azure SQL Managed Instance, and they don't have service level agreements (SLAs) associated with them. If you change your subscription from a production offer to Dev/Test while using a non-default maintenance window, management operations such as scaling, updating settings, or changing the maintenance window might fail.
-
-This is a known issue, and we're working on a fix that automatically switches the maintenance window to the system default when a subscription changes to Dev/Test.
-
-If you're affected, [contact Microsoft Support](https://azure.microsoft.com/support/create-ticket/) to switch your maintenance window to the system default.
 
 ### Database restores might succeed after removing a customer-managed key
 

@@ -77,7 +77,7 @@ By default, Dev/Test subscriptions support only the system default [maintenance 
 
 This is a known issue, and we're working on a fix that automatically switches the maintenance window to the system default when a subscription changes to Dev/Test.
 
-**Workaround**: If you’re affected, try resetting the maintenance window as a standalone update using Azure CLI or Azure PowerShell.
+**Workaround**: If you're affected, try resetting the maintenance window as a standalone update by using Azure CLI or Azure PowerShell.
 
 Azure CLI:
 

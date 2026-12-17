@@ -87,7 +87,7 @@ az sql mi update --subscription "<subscription-id>" --resource-group "<resource-
 
 Azure PowerShell:
 
-Make sure your active Azure PowerShell context points to the subscription that contains the instance.
+Ensure your active Azure PowerShell context points to the subscription that contains the instance.
 ```azurepowershell
 Set-AzSqlInstance -ResourceGroupName "<resource-group>" -Name "<instance-name>" `
   -MaintenanceConfigurationId "SQL_Default"

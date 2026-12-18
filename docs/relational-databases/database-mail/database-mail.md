@@ -3,7 +3,7 @@ title: "Database Mail"
 description: "Database Mail"
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.date: 02/20/2026
+ms.date: 12/18/2026
 ms.service: sql
 ms.topic: concept-article
 helpviewer_keywords:
@@ -21,6 +21,9 @@ monikerRange: ">=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-cu
 
 > [!NOTE] 
 > Database Mail is available in [!INCLUDE[ssDEnoversion](../../includes/ssdenoversion-md.md)] and [Azure SQL Managed Instance](/azure/sql-database/sql-database-managed-instance-index), but not in Azure SQL Database and elastic pools. For more information on using Database Mail in [!INCLUDE[ssazuremi-md](../../includes/ssazuremi-md.md)], see [Automate management tasks using SQL Agent jobs in Azure SQL Managed Instance](/azure/azure-sql/managed-instance/job-automation-managed-instance).
+
+> [!IMPORTANT] 
+> Microsoft Exchange Online is retiring Basic authentication for SMTP AUTH during January 2027. Database Mail doesn't support OAuth 2.0 authentication, which is a modern alternative authentication method recommended by Exchange Online. If you use Database Mail with Exchange Online and Basic authentication, review your configuration and evaluate alternative email delivery solutions to avoid disruption. For more information about the retirement, see [the Exchange Online SMTP AUTH Basic authentication deprecation announcement](https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078).
 
 <a id="Benefits"></a>
 
@@ -134,6 +137,36 @@ To get started configuring SQL Agent to use Database Mail, see [Configure SQL Se
 [!INCLUDE [sssql25-md](../../includes/sssql25-md.md)] introduced [TDS 8.0](../security/networking/tds-8.md) support for Database Mail. The TDS 8.0 protocol provides enhanced security and encryption for data transmitted between SQL Server and client applications. This allows Database Mail to work in environments where TLS 1.3 encryption and TDS 8.0 are enforced.
 
 <a id="troubleshooting"></a>
+
+### Database Mail with Exchange Online
+
+Microsoft Exchange Online is retiring Basic authentication for SMTP AUTH in January 2027. Database Mail doesn't support OAuth 2.0 authentication for SMTP connections, and you should consider alternative solutions.
+
+To identify Database Mail accounts configured to use Basic authentication with Exchange Online, run the following query:
+
+```sql
+SELECT a.name AS account_name,
+       s.servername AS smtp_server,
+       s.port,
+       s.enable_ssl,
+       s.username
+FROM msdb.dbo.sysmail_account AS a
+JOIN msdb.dbo.sysmail_server AS s
+    ON a.account_id = s.account_id
+WHERE s.servername = 'smtp.office365.com'
+    AND s.use_default_credentials = 0
+    AND s.username IS NOT NULL
+    AND s.username <> ''
+```
+
+Depending on your requirements, consider the following alternatives:
+- Use a secure SMTP relay that handles modern authentication with Exchange Online on behalf of Database Mail. This approach typically doesn't require changes to existing application code or SQL Agent jobs.
+- On SQL Server 2025 or Azure SQL Managed Instance with the **SQL Server 2025** or **Always-up-to-date** [update policy](/azure/azure-sql/managed-instance/update-policy), use [sp_invoke_external_rest_endpoint](../system-stored-procedures/sp-invoke-external-rest-endpoint-transact-sql.md) to invoke external email delivery services instead of Database Mail. This approach requires code changes and enabling the stored procedure, which is disabled by default.
+- Move notification workflows outside the database engine using services such as Azure Logic Apps or Azure Functions.
+- Use Azure Monitor alerts and action groups for operational notifications based on available metrics and logs.
+
+When evaluating alternatives, consider authentication, network connectivity, message delivery reliability, and monitoring requirements. 
+For Azure SQL Managed Instance, also consider outbound SMTP connectivity restrictions and the availability of external REST endpoint invocation.
 
 ## Troubleshoot
 

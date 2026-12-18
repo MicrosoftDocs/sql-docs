@@ -1,7 +1,7 @@
 ---
 title: "OLE DB Connection Type"
 description: Use the information in this article about the OLE DB connection type to learn how to build a data source.
-ms.date: 09/25/2024
+ms.date: 12/18/2026
 ms.service: reporting-services
 ms.subservice: report-data
 ms.topic: concept-article
@@ -56,7 +56,9 @@ Provider=SQLNCLI10.1;Data Source=server; Initial Catalog=AdventureWorks
 -   [SQL Server Native Client &#40;OLE DB&#41;](../../relational-databases/native-client/ole-db/sql-server-native-client-ole-db.md)  
   
  For more information about specific OLE DB data providers, see [Data Sources Supported by Reporting Services &#40;SSRS&#41;](../../reporting-services/report-data/data-sources-supported-by-reporting-services-ssrs.md).  
-  
+
+> [!NOTE]
+> Beginning with the September 2026 version of Power BI Report Server, Setup no longer installs the Microsoft Access Database Engine. To use Access or Excel data sources, install the Access Database Engine on the report server. For release details, see [September 2026](/power-bi/report-server/changelog#september-2026).
   
 ##  <a name="HowTo"></a> How-To Topics  
  This section contains step-by-step instructions for working with data connections, data sources, and datasets.  

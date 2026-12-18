@@ -295,6 +295,8 @@
     items:
     - name: RsReportServer.config Configuration File
       href: ../reporting-services/report-server/rsreportserver-config-configuration-file.md
+    - name: Report server feature switches
+      href: ../reporting-services/report-server/report-server-feature-switches.md
     - name: ReportingServicesService Configuration File
       href: ../reporting-services/report-server/reportingservicesservice-configuration-file.md
     - name: RSReportDesigner Configuration File

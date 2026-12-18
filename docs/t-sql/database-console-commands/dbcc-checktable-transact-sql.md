@@ -82,7 +82,7 @@ Specifies that `DBCC CHECKTABLE` repair the found errors. To use a repair option
 
 - `REPAIR_REBUILD`
 
-  Performs repairs that have no possibility of data loss. This can include quick repairs, such as repairing missing rows in nonclustered indexes, and more time-consuming repairs, such as rebuilding an index.  
+  Performs repairs that can include quick repairs, such as repairing missing rows in nonclustered indexes, and more time-consuming repairs, such as rebuilding an index. A rebuild can lose rows without reporting the loss, for example when a page free space (PFS) page is damaged.  
 
   This argument doesn't repair errors involving FILESTREAM data.
 

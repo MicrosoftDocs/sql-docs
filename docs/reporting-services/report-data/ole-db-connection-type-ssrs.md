@@ -1,7 +1,7 @@
 ---
 title: "OLE DB Connection Type"
 description: Use the information in this article about the OLE DB connection type to learn how to build a data source.
-ms.date: 09/25/2024
+ms.date: 12/18/2026
 ms.service: reporting-services
 ms.subservice: report-data
 ms.topic: concept-article

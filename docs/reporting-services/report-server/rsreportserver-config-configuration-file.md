@@ -385,6 +385,8 @@ For more information on editing the file, see [Modify a Reporting Services confi
   
 ###  <a name="bkmk_rdlsandboxing"></a> RDLSandboxing  
  Specifies a Report Definition Language (RDL) mode. In this mode, you can help detect and restrict the use of specific types of report resources. This setting is relevant in scenarios where multiple tenants share a single Web farm of report servers. For more information, see [Enable and disable RDL sandboxing](../../reporting-services/report-server-sharepoint/enable-and-disable-rdl-sandboxing.md).  
+
+For feature switches in SQL Server 2022 Reporting Services (SSRS), see [Report server feature switches](report-server-feature-switches.md).
   
 ##  <a name="bkmk_MapTileServer"></a> MapTileServerConfiguration (RSReportServer.config file)  
  **MapTileServerConfiguration** defines configuration settings for [!INCLUDE[msCoName](../../includes/msconame-md.md)] Bing Maps Web Services that provides a tile background for a map report item in a report that is published on a report server. All child elements are required.  

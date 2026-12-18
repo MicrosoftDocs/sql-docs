@@ -658,7 +658,7 @@ In web applications, catch failures at the request boundary and return a generic
 | --- | --- |
 | `IMSSP` reports incompatible access-token options | Remove `Authentication` and all credential options. For PDO, use `null`, not empty-string constructor credentials. |
 | `IMSSP` reports an empty access token | Stop before connecting and repair token acquisition. Don't replace a missing token with a placeholder or anonymous connection. |
-| "Login failed for user '&lt;token-identified principal&gt;'" or `28000` | Check token tenant, SQL audience, expiry, identity, selected database, and database-user provisioning. A successfully issued token doesn't prove SQL authorization. |
+| "Login failed for user '&lt;token-identified principal&gt;'" or `28000` | Check token tenant, SQL audience, expiry, identity, selected database, and database-user provisioning. A successfully issued token doesn't prove SQL authorization. On Azure SQL Database, a wrong database name also fails with this error. |
 | `AADSTS` error or a required interactive challenge | Follow the identity provider's error and tenant policy. Use an approved sign-in flow; don't weaken multifactor authentication or conditional access to make password code work. |
 | Managed-identity endpoint unavailable or identity not found | Run on the intended host, enable/assign the identity, and check the host-specific selector. Don't substitute a developer token silently. |
 | Service principal sign-in fails | Check client ID, secret value and expiry, tenant, and database principal. Never log the secret to inspect it. |

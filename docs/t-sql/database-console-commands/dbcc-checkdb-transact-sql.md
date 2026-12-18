@@ -234,7 +234,7 @@ Running `DBCC CHECKDB` against `tempdb` doesn't perform any allocation or catalo
 
 1. `DBCC CHECKDB` creates an internal snapshot database.
 
-1. The internal snapshot database is created by using physical files. For example, for a database with `database_id = 10` that has three files `E:\Data\my_DB.mdf`, `E:\Data\my_DB.ndf`, and `E:\Data\my_DB.ldf`, the internal snapshot database is created using `E:\Data\my_DB.mdf_MSSQL_DBCC11` and `E:\Data\my_DB.ndf_MSSQL_DBCC11` files. The `database_id` of the snapshot is `database_id + 1`. Also note that the new files are created in the same folder using the naming convention `<filename.extension>_MSSQL_DBCC<database_id_of_snapshot>`. No sparse file is created for the transaction log.
+1. The internal snapshot database is created by using physical files. For example, for a database with `database_id = 10` that has three files `E:\Data\my_DB.mdf`, `E:\Data\my_DB.ndf`, and `E:\Data\my_DB.ldf`, the internal snapshot database is created using `E:\Data\my_DB.mdf_MSSQL_DBCC11` and `E:\Data\my_DB.ndf_MSSQL_DBCC11` files. The snapshot gets the lowest `database_id` that isn't in use on the instance (`11` in this example). Also note that the new files are created in the same folder using the naming convention `<filename.extension>_MSSQL_DBCC<database_id_of_snapshot>`. No sparse file is created for the transaction log.
 
 1. The new files are marked as [sparse files](/windows/win32/fileio/sparse-files) at the file system level. The *Size on Disk* used by the new files increases based on how much data is updated in the source database during the `DBCC CHECKDB` command. The *Size* of the new files is the same file as the `.mdf` or `.ndf` file.
 

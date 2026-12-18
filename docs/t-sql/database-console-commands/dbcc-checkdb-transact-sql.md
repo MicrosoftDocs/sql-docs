@@ -111,7 +111,7 @@ Specifies that `DBCC CHECKDB` repairs the errors found. Use the `REPAIR_*` optio
 
 - `REPAIR_REBUILD`
 
-  Performs repairs that have no possibility of data loss. This option might include quick repairs, such as repairing missing rows in nonclustered indexes, and more time-consuming repairs, such as rebuilding an index.
+  Performs repairs that might include quick repairs, such as repairing missing rows in nonclustered indexes, and more time-consuming repairs, such as rebuilding an index. A rebuild can lose rows without reporting the loss, for example when a page free space (PFS) page is damaged.
 
   This argument doesn't repair errors involving FILESTREAM data.
 

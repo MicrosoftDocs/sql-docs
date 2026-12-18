@@ -532,7 +532,7 @@ Configure the account, identity federation, and operating-system dependencies re
 
 With `ActiveDirectoryIntegrated`, ODBC can use ordinary Windows authentication when the server doesn't request federated authentication. Selecting this keyword or passing the database-user assertion alone doesn't prove Microsoft Entra token use. Confirm that the target is configured for Microsoft Entra authentication and check the identity provider's authentication records.
 
-The examples set `Driver` to ODBC Driver 18 for SQL Server. When ODBC Driver 17 and 18 are both installed, the PHP drivers use 17 unless `Driver` selects another version. For the selection order, see the `Driver` row in [Connection options](connection-options.md#table-of-connection-options).
+The integrated examples set `Driver` to ODBC Driver 18 for SQL Server. When ODBC Driver 17 and 18 are both installed, the PHP drivers use 17 unless `Driver` selects another version, and integrated sign-in through ODBC Driver 17 can fail with SQLSTATE `HY000`. For the selection order, see the `Driver` row in [Connection options](connection-options.md#table-of-connection-options).
 
 ### SQLSRV integrated example
 
@@ -662,10 +662,10 @@ In web applications, catch failures at the request boundary and return a generic
 | `AADSTS` error or a required interactive challenge | Follow the identity provider's error and tenant policy. Use an approved sign-in flow; don't weaken multifactor authentication or conditional access to make password code work. |
 | Managed-identity endpoint unavailable or identity not found | Run on the intended host, enable/assign the identity, and check the host-specific selector. Don't substitute a developer token silently. |
 | Service principal sign-in fails | Check client ID, secret value and expiry, tenant, and database principal. Never log the secret to inspect it. |
-| Integrated sign-in fails with SQLSTATE `HY000`, error `0`, and no message | Check which ODBC driver the connection used. Set `Driver` to ODBC Driver 18 for SQL Server, as the examples do. |
+| Integrated sign-in fails with SQLSTATE `HY000`, error `0`, and "An unknown error has occurred" from ODBC Driver 17 | Set `Driver` to ODBC Driver 18 for SQL Server, as the integrated examples do. |
 | Integrated sign-in fails on Linux/macOS | Check federation, ticket expiry, cache access, name resolution, and the worker's actual identity. An ordinary SQL Server Kerberos test doesn't prove Entra token acquisition. |
 | Works with one PHP API but not the other | Check array option versus DSN versus constructor placement. A token in PDO's attributes array isn't the `AccessToken` DSN keyword. |
-| Fabric connection fails or opens the wrong item | Recopy that item's connection details, check item/workspace access and database name, and disable MARS for Microsoft Fabric Warehouse. A wrong database name fails with error `40532` on SQL database in Fabric and with `18456` on Warehouse. Don't substitute the SQL analytics endpoint for SQL database. |
+| Fabric connection fails or opens the wrong item | Recopy that item's connection details, check item/workspace access and database name, and disable MARS for Microsoft Fabric Warehouse. A wrong database name fails with error `40532`, "Cannot open server", on SQL database in Fabric and with `18456` on Warehouse. Don't substitute the SQL analytics endpoint for SQL database. |
 | `08001`, `HYT00`, or certificate errors | Check network access, name resolution, host name, and certificate trust before changing the identity. Authentication and transport validation are separate. |
 | Connection succeeds but a query is denied | Grant the database principal the required operation. Don't infer query rights from Azure or Fabric administration rights alone. |
 

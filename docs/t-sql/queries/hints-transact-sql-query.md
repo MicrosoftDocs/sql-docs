@@ -363,7 +363,7 @@ The following hint names are supported:
 The list of all supported `USE HINT` names can be queried using the dynamic management view [sys.dm_exec_valid_use_hints](../../relational-databases/system-dynamic-management-objects/sys-dm-exec-valid-use-hints-transact-sql.md).
 
 > [!IMPORTANT]  
-> Some `USE HINT` hints might conflict with trace flags enabled at the global or session level, or database scoped configuration settings. In this case, the query level hint (`USE HINT`) always takes precedence. If a `USE HINT` conflicts with another query hint, or a trace flag enabled at the query level (such as by `QUERYTRACEON`), [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] will generate an error when trying to execute the query.
+> Some `USE HINT` hints might conflict with trace flags enabled at the global or session level, or database scoped configuration settings. In this case, the query level hint (`USE HINT`) usually takes precedence. There are exceptions: for example, trace flag 9471, enabled at the global or session level, takes precedence over `ASSUME_FULL_INDEPENDENCE_FOR_FILTER_ESTIMATES`. If a `USE HINT` conflicts with another query hint, or a trace flag enabled at the query level (such as by `QUERYTRACEON`), [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] will generate an error when trying to execute the query.
 
 <a id="use-plan"></a>
 

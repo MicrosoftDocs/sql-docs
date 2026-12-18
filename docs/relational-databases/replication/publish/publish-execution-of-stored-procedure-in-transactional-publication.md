@@ -1,8 +1,8 @@
 ---
 title: "Publish execution of stored procedure (Transactional)"
 description: Learn how to publish the execution of stored procedures using SQL Server Management Studio.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -40,4 +40,4 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Publishing Stored Procedure Execution in Transactional Replication](../../../relational-databases/replication/transactional/publishing-stored-procedure-execution-in-transactional-replication.md)
+- [Publishing Stored Procedure Execution in Transactional Replication](../transactional/publishing-stored-procedure-execution-in-transactional-replication.md)

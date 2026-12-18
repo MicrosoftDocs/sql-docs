@@ -3,7 +3,7 @@ title: "Max degree of parallelism & Policy-Based Management"
 description: Describes configuring a policy to verify the value of max degree of parallelism for Policy-Based Management for SQL Server.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 12/15/2023
 ms.service: sql
 ms.subservice: security
@@ -25,5 +25,5 @@ Recommendations to configure MAXDOP depend on the version of [!INCLUDE [ssNoVers
 
 ## Related content
 
-- [Configure the max degree of parallelism (server configuration option)](../../database-engine/configure-windows/configure-the-max-degree-of-parallelism-server-configuration-option.md)
-- [sp_configure (Transact-SQL)](../system-stored-procedures/sp-configure-transact-sql.md)
+- [Server configuration: max degree of parallelism](../../database-engine/configure-windows/configure-the-max-degree-of-parallelism-server-configuration-option.md)
+- [sys.sp_configure (Transact-SQL)](../system-stored-procedures/sp-configure-transact-sql.md)

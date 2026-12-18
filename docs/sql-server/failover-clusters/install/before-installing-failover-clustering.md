@@ -1,9 +1,9 @@
 ---
 title: "Before Installing Failover Clustering"
 description: This article describes planning considerations preparing to install a SQL Server failover cluster, including hardware, operating system, and configuration.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 12/16/2022
 ms.service: sql
 ms.subservice: failover-cluster-instance
@@ -261,7 +261,7 @@ The resource DLL for the [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md
 
 WSFC must be able to verify that the failover clustered instance is running by using the IsAlive check. This requires connecting to the server by using a trusted connection. By default, the account that runs the cluster service isn't configured as an administrator on nodes in the cluster, and the BUILTIN\Administrators group doesn't have permission to log into [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)]. These settings change only if you change permissions on the cluster nodes.
 
-Configure Domain Name Service (DNS) or Windows Internet Name Service (WINS). A DNS server or WINS server must be running in the environment where your [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] failover cluster will be installed. [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] Setup requires dynamic domain name service registration of the [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] IP interface virtual reference. DNS server configuration should allow cluster nodes to dynamically register an online IP address map to Network Name. If the dynamic registration can't be completed, the Setup fails, and the installation is rolled back. For more information, see [KB947048](https://mskb.pkisolutions.com/kb/947048) *(archived link)*.
+Configure Domain Name System (DNS) or Windows Internet Name Service (WINS). A DNS server or WINS server must be running in the environment where your [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] failover cluster will be installed. [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] Setup requires dynamic domain name service registration of the [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] IP interface virtual reference. DNS server configuration should allow cluster nodes to dynamically register an online IP address map to Network Name. If the dynamic registration can't be completed, the Setup fails, and the installation is rolled back. For more information, see [KB947048](https://mskb.pkisolutions.com/kb/947048) *(archived link)*.
 
 ## <a id="MSDTC"></a> Install Microsoft Distributed Transaction Coordinator (MSDTC)
 
@@ -286,14 +286,11 @@ The following rules are applied for an instance of MSDTC to be chosen by [!INCLU
 
 After you install the operating system and configure your cluster, you must configure MSDTC to work in a cluster by using the Cluster Administrator. Failure to cluster MSDTC won't block [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] Setup, but [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] application functionality may be affected if MSDTC isn't properly configured.
 
-## See also
+## Related content
 
 - [Hardware and software requirements for SQL Server 2025](../../install/hardware-and-software-requirements-for-installing-sql-server-2025.md)
-- [Check Parameters for the System Configuration Checker](../../../database-engine/install-windows/check-parameters-for-the-system-configuration-checker.md)
-- [Failover Cluster Instance Administration and Maintenance](../../../sql-server/failover-clusters/windows/failover-cluster-instance-administration-and-maintenance.md)
-
-## Next steps
-
+- [Check parameters for the System Configuration Checker](../../../database-engine/install-windows/check-parameters-for-the-system-configuration-checker.md)
+- [Failover Cluster Instance Administration and Maintenance](../windows/failover-cluster-instance-administration-and-maintenance.md)
 - [Use Cluster Shared Volumes in a failover cluster](/windows-server/failover-clustering/failover-cluster-csvs)
 - [Configure volume mount points on a server cluster in Windows Server](/troubleshoot/windows-server/high-availability/configure-volume-mount-points-server-cluser)
 - [Microsoft Windows Failover cluster resource dependencies in SQL Server](/troubleshoot/sql/failover-clusters/windows-failover-cluster-resource-depend)

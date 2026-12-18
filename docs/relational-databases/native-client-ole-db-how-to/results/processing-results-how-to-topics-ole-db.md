@@ -1,8 +1,8 @@
 ---
 title: Processing results how-to topics (Native Client OLE DB provider)
 description: "Processing Results How-to Topics (Native Client OLE DB provider)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/07/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -11,7 +11,7 @@ helpviewer_keywords:
   - "OLE DB, processing results"
 ---
 # Processing Results How-to Topics (Native Client OLE DB provider)
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   Processing results in an OLE DB application involves first determining the characteristics of the result set, and then retrieving the data into program variables. If the command executes a stored procedure, you also must know how to process return codes and output parameters from the stored procedures.  
   
@@ -25,7 +25,6 @@ helpviewer_keywords:
   
 -   [Fetch Rows from a Result Set &#40;OLE DB&#41;](../../../relational-databases/native-client-ole-db-how-to/results/fetch-rows-from-a-result-set-ole-db.md)  
   
-## See Also  
- [OLE DB How-to Topics](../../../relational-databases/native-client-ole-db-how-to/ole-db-how-to-topics.md)  
-  
-  
+## Related content
+
+- [OLE DB How-to Topics (Native Client OLE DB provider)](../ole-db-how-to-topics.md)

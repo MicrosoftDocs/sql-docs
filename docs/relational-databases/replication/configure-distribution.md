@@ -1,8 +1,8 @@
 ---
 title: "Configure Distribution"
 description: The SQL Server Distributor hosts the distribution database, which stores metadata and history for replication and transactions for transactional replication.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -64,5 +64,5 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Publish Data and Database Objects](../../relational-databases/replication/publish/publish-data-and-database-objects.md)
-- [Secure the Distributor](../../relational-databases/replication/security/secure-the-distributor.md)
+- [Publish Data and Database Objects](publish/publish-data-and-database-objects.md)
+- [Secure the Distributor](security/secure-the-distributor.md)

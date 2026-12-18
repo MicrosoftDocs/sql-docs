@@ -1,8 +1,8 @@
 ---
 title: Parameter and rowset metadata (Native Client OLE DB provider)
 description: "Metadata - Parameter and Rowset in SQL Server Native Client"
-author: markingmyname
-ms.author: maghan
+author: pochiraju
+ms.author: rajpo
 ms.date: "03/14/2017"
 ms.service: sql
 ms.topic: "reference"
@@ -10,7 +10,7 @@ helpviewer_keywords:
   - "metadata [OLE DB]"
 ---
 # Metadata - Parameter and Rowset in SQL Server Native Client
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   This topic provides information about the following type and type members, related to the OLE DB date and time enhancements.  
   
@@ -133,6 +133,6 @@ helpviewer_keywords:
   
  A new flag DBCOLUMNFLAGS_SS_ISVARIABLESCALE is provided in *dwFlags* to allow an application to determine the server type of columns, where *wType* is DBTYPE_DBTIMESTAMP. *bScale* must also be used to identify the server type.  
   
-## See Also  
- [Metadata &#40;OLE DB&#41;](./data-type-support-for-ole-db-date-and-time-improvements.md)  
-  
+## Related content
+
+- [SQL Server Native Client Data Type Support for OLE DB Date and Time Improvements](data-type-support-for-ole-db-date-and-time-improvements.md)

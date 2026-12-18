@@ -3,23 +3,23 @@ title: "sp_pdw_database_encryption (Azure Synapse Analytics)"
 description: sp_pdw_database_encryption enables transparent data encryption for an Azure Synapse Analytics appliance.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.topic: "reference"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azure-sqldw-latest"
+monikerRange: "=azure-sqldw-latest"
 ---
 # sp_pdw_database_encryption (Azure Synapse Analytics)
 
-[!INCLUDE [applies-to-version/asa-pdw](../../includes/applies-to-version/asa-pdw.md)]
+[!INCLUDE [asa-md](../../includes/applies-to-version/asa.md)]
 
 Use `sp_pdw_database_encryption` to enable transparent data encryption (TDE) for an [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] appliance. When `sp_pdw_database_encryption` set to `1`, use the `ALTER DATABASE` statement to encrypt a database by using TDE.
 
 ## Syntax
 
-Syntax for Azure Synapse Analytics and Analytics Platform System (PDW).
+Syntax for Azure Synapse Analytics.
 
 ```syntaxsql
 sp_pdw_database_encryption [ [ @enabled = ] enabled ]
@@ -63,4 +63,4 @@ EXECUTE sys.sp_pdw_database_encryption 1;
 ## Related content
 
 - [sp_pdw_database_encryption_regenerate_system_keys (Azure Synapse Analytics)](sp-pdw-database-encryption-regenerate-system-keys-sql-data-warehouse.md)
-- [sp_pdw_log_user_data_masking (Azure Synapse Analytics)](sp-pdw-log-user-data-masking-sql-data-warehouse.md)
+- [sp_pdw_log_user_data_mask (Azure Synapse Analytics)](sp-pdw-log-user-data-masking-sql-data-warehouse.md)

@@ -1,9 +1,9 @@
 ---
 title: Name Service Broker Objects
 description: "This topic describes considerations for naming service broker objects."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: maghan
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql
 ms.subservice: configuration
@@ -18,7 +18,7 @@ This article describes considerations for naming service broker objects. The con
 
 ## Public interface objects
 
-Contracts, services, and message types form the public interface of a Service Broker application. Because the names of these objects are contained in messages, naming conventions for these objects often follow Universal Resource Identifier (URI) naming conventions. This helps to ensure unique names for the objects.
+Contracts, services, and message types form the public interface of a Service Broker application. Because the names of these objects are contained in messages, naming conventions for these objects often follow Uniform Resource Identifier (URI) naming conventions. This helps to ensure unique names for the objects.
 
 Services names can also use the conventions to specify a network address in a route. In this case, the name of the service can be used in a transport route. For more information on routing, see [Service Broker routing](service-broker-routing.md).
 

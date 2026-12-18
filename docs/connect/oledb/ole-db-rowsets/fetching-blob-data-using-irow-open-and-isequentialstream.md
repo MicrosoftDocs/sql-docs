@@ -3,7 +3,7 @@ title: "Fetching BLOB Data Using IRow::Open and ISequentialStream"
 description: "Learn about fetching BLOB data using IRow::Open and ISequentialStream in OLE DB Driver for SQL Server with this example function."
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "06/14/2018"
 ms.service: sql
 ms.subservice: connectivity
@@ -17,7 +17,7 @@ helpviewer_keywords:
   - "BLOBs, fetching"
 ---
 # Fetching BLOB Data Using IRow::Open and ISequentialStream
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -76,8 +76,6 @@ HRESULT GetSequentialColumn(IRow* pUnkRow, ULONG iCol)
   
  Large data can be bound or retrieved by using the **ISequentialStream** interface. For bound columns, the status flag indicates if the data is truncated by setting DBSTATUS_S_TRUNCATED.  
   
-## See Also  
- [Fetching BLOB Data Using IRow](../../oledb/ole-db-rowsets/fetching-a-single-row-with-irow.md)  
-  
-  
+## Related content
 
+- [Fetching a Single Row with IRow (OLE DB Driver)](fetching-a-single-row-with-irow.md)

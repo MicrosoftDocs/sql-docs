@@ -1,8 +1,8 @@
 ---
 title: "Server Element (DTA)"
 description: In the dta utility, the Server element contains the identifying information for the server on which the databases reside that you want to tune.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.date: 03/01/2017
 ms.service: sql
 ms.subservice: tools-other
@@ -67,7 +67,6 @@ Contains the identifying information for the server on which the databases resid
 </Server  
 ```  
   
-## See Also  
- [XML Input File Reference &#40;Database Engine Tuning Advisor&#41;](../../tools/dta/xml-input-file-reference-database-engine-tuning-advisor.md)  
-  
-  
+## Related content
+
+- [XML Input File Reference (Database Engine Tuning Advisor)](xml-input-file-reference-database-engine-tuning-advisor.md)

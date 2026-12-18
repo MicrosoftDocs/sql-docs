@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_attachsubscription (Transact-SQL)"
 description: sp_attachsubscription attaches an existing subscription database to any Subscriber.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -154,4 +154,3 @@ Only members of the **sysadmin** fixed server role can execute `sp_attachsubscri
 ## Related content
 
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
-

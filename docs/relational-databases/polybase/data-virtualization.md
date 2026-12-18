@@ -1,8 +1,8 @@
 ---
 title: Virtualize external data
 description: This page details the steps for using the Create External Table wizard for ODBC Data sources
-author: markingmyname
-ms.author: maghan
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: hudequei
 ms.date: 12/13/2019
 ms.service: sql
@@ -28,7 +28,7 @@ Connect to the master instance by using the IP address/port number of the **sql-
 ![Virtualize Data wizard](media/data-virtualization/virtualize-data-wizard.png)
 ## Select a data source
 
-If you started the wizard from one of the databases, the destination drop-down box fills automatically. You also have the option to enter or change the destination database on this page. The external data source types supported by the wizard are SQL Server, Oracle, MongoDB, and Teradata.
+If you started the wizard from one of the databases, the destination dropdown list fills automatically. You also have the option to enter or change the destination database on this page. The external data source types supported by the wizard are SQL Server, Oracle, MongoDB, and Teradata.
 
 > [!NOTE]
 >SQL Server is highlighted by default.
@@ -84,6 +84,6 @@ If you select **Generate script**, you see the T-SQL query that's generated to c
 > [!NOTE]
 > **Generate script** should be visible only on the last page of the wizard. Currently, it shows on all pages.
 
-## Next steps
+## Related content
 
-For more information on SQL Server Big Data Clusters and related scenarios, see [Introducing [!INCLUDE[big-data-clusters-2019](../../includes/ssbigdataclusters-ss-nover.md)]](../../big-data-cluster/big-data-cluster-overview.md).
+- [Introducing [!INCLUDE[big-data-clusters-2019](../../includes/ssbigdataclusters-ss-nover.md)]](/previous-versions/sql/big-data-cluster/big-data-cluster-overview)

@@ -3,7 +3,7 @@ title: "OLE DB Driver for SQL Server Features"
 description: "Learn about features supported by the OLE DB Driver for SQL Server like database mirroring, asynchronous operation, Microsoft Entra ID, and others."
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "02/18/2022"
 ms.service: sql
 ms.subservice: connectivity
@@ -16,7 +16,7 @@ helpviewer_keywords:
   - "data access [OLE DB Driver for SQL Server], features"
 ---
 # OLE DB Driver for SQL Server Features
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -104,10 +104,8 @@ Discusses new authentication methods introduced in OLE DB driver 18.2.1 that hav
  [Idle Connection Resiliency](idle-connection-resiliency.md)  
  Discusses how OLE DB Driver for SQL Server supports idle connection resiliency.  
   
-## See Also  
- [OLE DB Driver for SQL Server](../../oledb/oledb-driver-for-sql-server.md)      
- [OLE DB How-to Topics](../../oledb/ole-db-how-to/ole-db-how-to-topics.md)   
- [Installing OLE DB Driver for SQL Server](../../oledb/applications/installing-oledb-driver-for-sql-server.md)  
-  
-  
+## Related content
 
+- [Microsoft OLE DB Driver for SQL Server](../oledb-driver-for-sql-server.md)
+- [OLE DB How-to articles](../ole-db-how-to/ole-db-how-to-topics.md)
+- [Installing OLE DB Driver for SQL Server](../applications/installing-oledb-driver-for-sql-server.md)

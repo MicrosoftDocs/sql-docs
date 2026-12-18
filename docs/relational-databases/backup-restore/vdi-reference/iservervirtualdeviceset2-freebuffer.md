@@ -2,8 +2,8 @@
 title: "IServerVirtualDeviceSet2::FreeBuffer"
 titleSuffix: SQL Server VDI reference
 description: "This article provides reference for the IServerVirtualDeviceSet2::FreeBuffer command."
-author: MashaMSFT
-ms.author: mathoma
+author: dnethi
+ms.author: dinethi
 ms.date: 08/30/2019
 ms.service: sql
 ms.subservice: backup-restore
@@ -40,6 +40,6 @@ This is the size of the buffer in bytes. This does not include any prefix zone r
 | NOERROR | The buffer is returned. |
 | VD_E_INVALID | A parameter was invalid. |
 
-## Next steps
+## Related content
 
-For more information, see the [SQL Server virtual device interface reference overview](reference-virtual-device-interface.md).
+- [Virtual device interface (VDI) reference](reference-virtual-device-interface.md)

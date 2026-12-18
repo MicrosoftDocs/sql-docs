@@ -23,21 +23,25 @@ ms.custom:
 > This article mentions third-party reference data services that were previously available from the Azure DataMarket. DataMarket and Data Services - including Melissa address data, for example - were discontinued after 12/31/2016. As a result, you can no longer run the examples in this article with the specified services from DataMarket. You can still use reference data services that are available directly online from third-party reference data providers.
 
 > [!WARNING]  
->  The composite domain attached to a reference data service is available in the domains drop-down list while mapping domains to the columns in the reference data service schema. Do not map the composite domain to a column in the reference data service schema; you must only map individual domains within a composite domain to the appropriate columns in the reference data service schema. Otherwise, it will result in an error.  
+>  The composite domain attached to a reference data service is available in the domains dropdown list while mapping domains to the columns in the reference data service schema. Do not map the composite domain to a column in the reference data service schema; you must only map individual domains within a composite domain to the appropriate columns in the reference data service schema. Otherwise, it will result in an error.  
   
  A reference data service schema can have a mandatory column that must be mapped with appropriate domain should you choose to use the reference data service. The mandatory column in a reference data schema is identified with "(M)" against the column name. For example, **AddressLine** is the mandatory schema column in **Melissa Data - Address Data** and **CompanyName** is the mandatory schema column in **Digital Trowel Inc. - Us companies and professional data for SQL users**.  
   
  In this topic, we will create four domains: **Address Line**, **City**, **State**, and **Zip**, under a composite domain, **Address Verification**, attach the composite domain to the **Melissa Data - Address Check** reference data service, and then map the individual domains within the composite domain to appropriate columns in the reference data service schema.  
   
-## Before You Begin  
-  
-###  <a name="Prerequisites"></a> Prerequisites  
+<a id="before-you-begin"></a>
+<a id="Prerequisites"></a>
+
+## Prerequisites
+
  You must have configured [!INCLUDE[ssDQSnoversion](../includes/ssdqsnoversion-md.md)] (DQS) to use reference data services. See [Configure DQS to Use Reference Data](../data-quality-services/configure-dqs-to-use-reference-data.md).  
-  
-###  <a name="Security"></a> Security  
-  
-#### Permissions  
- You must have the dqs_kb_editor role on the DQS_MAIN database to map domains to reference data.  
+
+<a id="Security"></a>
+<a id="Permissions"></a>
+
+## Permissions
+
+You must have the dqs_kb_editor role on the DQS_MAIN database to map domains to reference data.  
   
 ##  <a name="Map"></a> Map domains to reference data from Melissa Data  
   
@@ -83,8 +87,7 @@ ms.custom:
 ##  <a name="FollowUp"></a> Follow Up: After Mapping a Domain to Reference Data  
  Create a data quality project, and run the cleansing activity on your source data containing US addresses by comparing it against the knowledge base created in this topic. See [Cleanse Data Using Reference Data &#40;External&#41; Knowledge](../data-quality-services/cleanse-data-using-reference-data-external-knowledge.md).  
   
-## See Also  
- [Reference Data Services in DQS](../data-quality-services/reference-data-services-in-dqs.md)   
- [Data Cleansing](../data-quality-services/data-cleansing.md)  
-  
-  
+## Related content
+
+- [Reference Data Services in DQS](reference-data-services-in-dqs.md)
+- [Data Cleansing](data-cleansing.md)

@@ -27,7 +27,7 @@ helpviewer_keywords:
 |<xref:ReportService2010.ReportingService2010.GetSystemPermissions%2A>|Returns the user's system permissions. This method applies to native mode only.|  
 |<xref:ReportService2010.ReportingService2010.GetSystemPolicies%2A>|Returns the system policies, including groups and roles with which they're associated. This method applies to native mode only.|  
 |<xref:ReportService2010.ReportingService2010.InheritParentSecurity%2A>|Deletes the policies that are associated with a particular item in the report server database and sets the security policies for the item to be the same as its parent.|  
-|<xref:ReportService2010.ReportingService2010.IsSSLRequired%2A>|Returns a Boolean value that indicates whether the Transport Layer Security (TLS), previously known as Secure Sockets Layer (SSL), protocol is required to use the <xref:ReportService2010> end point.|  
+|<xref:ReportService2010.ReportingService2010.IsSSLRequired%2A>|Returns a Boolean value that indicates whether the Transport Layer Security (TLS), previously known as Secure Sockets Layer (SSL), protocol is required to use the <xref:ReportService2010> endpoint.|  
 |<xref:ReportService2010.ReportingService2010.ListRoles%2A>|Returns the names and descriptions of roles that the report server manages.|  
 |<xref:ReportExecution2005.ReportExecutionService.ListSecureMethods%2A>|Returns a list of Simple Object Access Protocol (SOAP) methods in the <xref:ReportExecution2005> endpoint that require a secure connection when invoked. The **SecureConnectionLevel** setting of the report server is used to determine which methods are returned.|  
 |<xref:ReportService2010.ReportingService2010.ListTasks%2A>|Returns the tasks that the report server manages.|  
@@ -37,7 +37,7 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Building Applications Using the Web Service and the .NET Framework](../../../reporting-services/report-server-web-service/net-framework/building-applications-using-the-web-service-and-the-net-framework.md)
-- [Report Server Web Service](../../../reporting-services/report-server-web-service/report-server-web-service.md)
-- [Report Server Web Service Methods](../../../reporting-services/report-server-web-service/methods/report-server-web-service-methods.md)
-- [Technical Reference &#40;SSRS&#41;](../../../reporting-services/technical-reference-ssrs.md)
+- [Building Applications Using the Web Service and the .NET Framework](../net-framework/building-applications-using-the-web-service-and-the-net-framework.md)
+- [Report Server Web service](../report-server-web-service.md)
+- [Report Server Web service methods](report-server-web-service-methods.md)
+- [Technical reference (SSRS)](../../technical-reference-ssrs.md)

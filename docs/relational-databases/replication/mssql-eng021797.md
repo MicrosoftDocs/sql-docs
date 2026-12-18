@@ -1,8 +1,8 @@
 ---
 title: "MSSQL_ENG021797"
 description: "MSSQL_ENG021797"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -51,4 +51,4 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Errors and Events Reference &#40;Replication&#41;](../../relational-databases/replication/errors-and-events-reference-replication.md)
+- [Errors and Events Reference (Replication)](errors-and-events-reference-replication.md)

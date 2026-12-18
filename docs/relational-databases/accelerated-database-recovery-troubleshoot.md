@@ -3,8 +3,8 @@ title: "Monitor and Troubleshoot Accelerated Database Recovery"
 description: "Monitor and troubleshoot accelerated database recovery and persistent version store"
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: derekw, dfurman, randolphwest
-ms.date: 04/18/2025
+ms.reviewer: derekw, dfurman
+ms.date: 11/02/2026
 ms.service: sql
 ms.subservice: backup-restore
 ms.topic: troubleshooting-general
@@ -14,6 +14,7 @@ helpviewer_keywords:
   - "accelerated database recovery [SQL Server], recovery-only"
   - "database recovery [SQL Server]"
 monikerRange: ">=sql-server-ver15 || >=sql-server-linux-ver15 || =azuresqldb-mi-current || =azuresqldb-current || =fabric-sqldb"
+ai-usage: ai-assisted
 ---
 
 # Monitor and troubleshoot accelerated database recovery
@@ -24,7 +25,7 @@ This article helps you monitor, diagnose, and resolve issues with [accelerated d
 
 ## Examine the size of the PVS
 
-Use the [sys.dm_tran_persistent_version_store_stats](system-dynamic-management-views/sys-dm-tran-persistent-version-store-stats.md) DMV to identify if the persistent version store (PVS) size is larger than expected.
+Use the [sys.dm_tran_persistent_version_store_stats](system-dynamic-management-objects/sys-dm-tran-persistent-version-store-stats.md) DMV to identify if the persistent version store (PVS) size is larger than expected.
 
 The following example diagnostic query shows the information about the current PVS size, the cleanup processes, and other details in all databases where PVS size is greater than zero:
 
@@ -124,13 +125,44 @@ Check the `pvs_percent_of_database_size` column to see the size of the PVS relat
 If the size of PVS is not decreasing, use the following troubleshooting steps to find and resolve the reason for large PVS size.
 
 > [!TIP]
-> Columns mentioned in the following troubleshooting steps refer to the columns in the result set of the diagnostic query in this section.
+> Unless otherwise noted, columns mentioned in the following troubleshooting steps refer to the columns in the result set of the diagnostic query in this section.
 
 Large PVS size might be caused by any of the following reasons:
 - [Long-running active transactions](#check-for-long-running-active-transactions)
-- [Long-running active snapshot scans](#check-for-long-running-active-transactions)
+- [Long-running active snapshot scans](#check-for-long-running-active-snapshot-scans)
 - [Long-running queries on secondary replicas](#check-for-long-running-queries-on-secondary-replicas)
 - [Aborted transactions](#check-for-large-number-of-aborted-transactions) 
+
+## Check for queries that read many row versions
+
+**Applies to**: [!INCLUDE [ssazure-sqldb](../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../includes/fabric-sqldb.md)]
+
+When PVS cleanup is delayed, version chains get longer, and more row versions are stored off-row instead of in-row. Queries that need earlier versions of rows read more versions and consume more CPU, even if their query plans don't change. For more information, see [CPU used to read row versions](sql-server-transaction-locking-and-row-versioning-guide.md#cpu-used-to-read-row-versions).
+
+To check whether cached queries read many row versions, use the `total_version_reads` column in [sys.dm_exec_query_stats](system-dynamic-management-objects/sys-dm-exec-query-stats-transact-sql.md):
+
+```sql
+SELECT TOP (10)
+       qs.total_version_reads,
+       qs.total_version_reads / qs.execution_count AS avg_version_reads,
+       qs.total_worker_time / qs.execution_count AS avg_worker_time_us,
+       qs.total_logical_reads / qs.execution_count AS avg_logical_reads,
+       qs.execution_count,
+       SUBSTRING(st.text,
+                 (qs.statement_start_offset / 2) + 1,
+                 ((CASE qs.statement_end_offset
+                       WHEN -1 THEN DATALENGTH(st.text)
+                       ELSE qs.statement_end_offset
+                   END - qs.statement_start_offset) / 2) + 1) AS statement_text
+FROM sys.dm_exec_query_stats AS qs
+CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) AS st
+WHERE qs.total_version_reads > 0
+ORDER BY qs.total_version_reads DESC;
+```
+
+To see version reads of currently executing requests, use the `version_reads` column in [sys.dm_exec_requests](system-dynamic-management-objects/sys-dm-exec-requests-transact-sql.md). To see version reads of a single statement broken down by version store type, use [SET STATISTICS IO](../t-sql/statements/set-statistics-io-transact-sql.md) or the actual execution plan. For all available metrics, see [Version read metrics](sql-server-transaction-locking-and-row-versioning-guide.md#version-read-metrics).
+
+If queries read many row versions while PVS size is growing, use the following troubleshooting steps to find what is delaying PVS cleanup. After PVS cleanup resumes and removes row versions that are no longer needed, version reads and the CPU time of the affected queries typically decrease.
 
 ## Check for long-running active transactions
 
@@ -212,7 +244,7 @@ To prevent PVS cleanup delays:
 
 If the database has secondary replicas, check if the secondary low watermark is advancing.
 
-A large value in the `pvs_off_row_page_skipped_low_water_mark` column might be an indication of a cleanup delay because of a long-running query on a secondary replica. In addition to holding up PVS cleanup, a long-running query on a secondary replica can also hold up [ghost cleanup](ghost-record-cleanup-process-guide.md).
+A large value in the `pvs_off_row_page_skipped_low_water_mark` column might be an indication of a cleanup delay because of a long-running query on a secondary replica. In addition to holding up PVS cleanup, a long-running query on a secondary replica can also hold up [ghost cleanup](ghost-row-cleanup-process-guide.md).
 
 You can use the following example queries on the primary replica to find if long-running queries on secondary replicas might be preventing PVS cleanup. If a write workload is running on the primary replica, but the value in the `low_water_mark_for_ghosts` column isn't increasing from one execution of the example query to the next, then PVS and ghost cleanup might be held up by a long-running query on a secondary replica.
 
@@ -233,7 +265,7 @@ WHERE is_local = 1
       is_primary_replica = 1;
 ```
 
-For more information, see the description of the `low_water_mark_for_ghosts` column in [sys.dm_hadr_database_replica_states](system-dynamic-management-views/sys-dm-hadr-database-replica-states-transact-sql.md).
+For more information, see the description of the `low_water_mark_for_ghosts` column in [sys.dm_hadr_database_replica_states](system-dynamic-management-objects/sys-dm-hadr-database-replica-states-transact-sql.md).
 
 # [SQL Database and SQL database in Fabric](#tab/sqldb)
 
@@ -252,7 +284,7 @@ WHERE is_local = 1
       is_primary_replica = 1;
 ```
 
-For more information, see the description of the `low_water_mark_for_ghosts` column in [sys.dm_database_replica_states](system-dynamic-management-views/sys-dm-database-replica-states-azure-sql-database.md).
+For more information, see the description of the `low_water_mark_for_ghosts` column in [sys.dm_database_replica_states](system-dynamic-management-objects/sys-dm-database-replica-states-azure-sql-database.md).
 
 ---
 
@@ -286,7 +318,7 @@ For example:
 EXEC sys.sp_persistent_version_cleanup [WideWorldImporters];
 ```
 
-An active transaction might prevent the PVS cleanup process from starting. If this occurs, the session running the `sys.sp_persistent_version_cleanup` stored procedure waits with the [PVS_CLEANUP_LOCK](./system-dynamic-management-views/sys-dm-os-wait-stats-transact-sql.md#pvs_cleanup_lock) wait type. You can wait for the transaction to complete, or you can consider killing the blocker session with an active transaction, if possible.
+An active transaction might prevent the PVS cleanup process from starting. If this occurs, the session running the `sys.sp_persistent_version_cleanup` stored procedure waits with the [PVS_CLEANUP_LOCK](system-dynamic-management-objects/sys-dm-os-wait-stats-transact-sql.md#pvs_cleanup_lock) wait type. You can wait for the transaction to complete, or you can consider killing the blocker session with an active transaction, if possible.
 
 ## Capture cleanup failures
 
@@ -296,10 +328,14 @@ Beginning with [!INCLUDE [sql-server-2022](../includes/sssql22-md.md)], notable 
 
 - In [!INCLUDE [sql-server-2025](../includes/sssql25-md.md)], when ADR in `tempdb` is enabled and temporary tables are created and dropped (or truncated) at a high rate, workload throughput might be substantially reduced because of latch contention on the `sys.sysseobjvalues` system table. This issue is under investigation. A fix is planned for a later release.
 
+## Supported platforms
+
+Accelerated database recovery isn't available in SQL Server 2017 or earlier versions, or in Fabric Data Warehouse.
+
 ## Related content
 
 - [Accelerated database recovery](accelerated-database-recovery-concepts.md)
 - [Manage accelerated database recovery](accelerated-database-recovery-management.md)
-- [sys.dm_tran_persistent_version_store_stats](system-dynamic-management-views/sys-dm-tran-persistent-version-store-stats.md)
-- [sys.sp_persistent_version_cleanup](system-stored-procedures/sys-sp-persistent-version-cleanup-transact-sql.md)
-- [sys.dm_tran_aborted_transactions](system-dynamic-management-views/sys-dm-tran-aborted-transactions.md)
+- [sys.dm_tran_persistent_version_store_stats (Transact-SQL)](system-dynamic-management-objects/sys-dm-tran-persistent-version-store-stats.md)
+- [sys.sp_persistent_version_cleanup (Transact-SQL)](system-stored-procedures/sys-sp-persistent-version-cleanup-transact-sql.md)
+- [sys.dm_tran_aborted_transactions (Transact-SQL)](system-dynamic-management-objects/sys-dm-tran-aborted-transactions.md)

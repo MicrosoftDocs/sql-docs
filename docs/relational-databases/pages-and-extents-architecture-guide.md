@@ -1,8 +1,8 @@
 ---
 title: "Page and Extent Architecture Guide"
 description: "This guide describes the data structures used by pages and extents in the database engine."
-author: rwestMSFT
-ms.author: randolphwest
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.reviewer: dfurman
 ms.date: 12/29/2025
 ms.service: sql
@@ -12,12 +12,12 @@ ms.custom:
 helpviewer_keywords:
   - "page and extent architecture guide"
   - "guide, page and extent architecture"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 
 # Page and extent architecture guide
 
-[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics PDW FabricSQLDB](../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics FabricSQLDB](../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 This guide describes the structure of pages and extents, and the organization of pages and extents within data files.
 
@@ -241,6 +241,6 @@ The DCM and BCM pages are stored at the same GAM intervals of approximately 4 Gi
 - [SQL Server I/O fundamentals](sql-server-storage-guide.md)
 - [sys.allocation_units (Transact-SQL)](system-catalog-views/sys-allocation-units-transact-sql.md)
 - [Heaps (Tables without Clustered Indexes)](indexes/heaps-tables-without-clustered-indexes.md#heap-structures)
-- [sys.dm_db_page_info (Transact-SQL)](system-dynamic-management-views/sys-dm-db-page-info-transact-sql.md)
+- [sys.dm_db_page_info (Transact-SQL)](system-dynamic-management-objects/sys-dm-db-page-info-transact-sql.md)
 - [Read data pages in the Database Engine](reading-pages.md)
 - [Write pages in the Database Engine](writing-pages.md)

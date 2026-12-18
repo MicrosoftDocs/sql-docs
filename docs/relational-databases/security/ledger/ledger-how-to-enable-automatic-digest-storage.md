@@ -3,7 +3,7 @@ title: Enable automatic digest storage
 description: This article discusses how to enable automatic digest storage in Azure SQL Database using the Azure portal, PowerShell, and the Azure CLI.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 02/07/2024
 ms.service: sql
 ms.subservice: security
@@ -179,5 +179,5 @@ For more information, see [ALTER DATABASE SCOPED CONFIGURATION (Transact-SQL)](.
 - [Ledger overview](ledger-overview.md)
 - [Digest management](ledger-digest-management.md)
 - [Verify a ledger table to detect tampering](ledger-verify-database.md)
-- [sys.database_ledger_digest_locations](../../system-catalog-views/sys-database-ledger-digest-locations-transact-sql.md)
-- [sp_verify_database_ledger_from_digest_storage](../../system-stored-procedures/sys-sp-verify-database-ledger-from-digest-storage-transact-sql.md)
+- [sys.database_ledger_digest_locations (Transact-SQL)](../../system-catalog-views/sys-database-ledger-digest-locations-transact-sql.md)
+- [sys.sp_verify_database_ledger_from_digest_storage (Transact-SQL)](../../system-stored-procedures/sys-sp-verify-database-ledger-from-digest-storage-transact-sql.md)

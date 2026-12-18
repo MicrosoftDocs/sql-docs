@@ -1,8 +1,8 @@
 ---
 title: "DELETE (Transact-SQL)"
 description: DELETE (Transact-SQL)
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "01/29/2025"
 ms.service: sql
 ms.subservice: t-sql
@@ -24,11 +24,11 @@ helpviewer_keywords:
   - "deleting data"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # DELETE (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricdw-fabricsqldb.md)]
 
   Removes one or more rows from a table or view in [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)].  
   
@@ -93,16 +93,6 @@ ON <join_condition>
 }  
 ```
 
-```syntaxsql
--- Syntax for Parallel Data Warehouse  
-  
-DELETE 
-    [ FROM [database_name . [ schema ] . | schema. ] table_name ]   
-    [ WHERE <search_condition> ]   
-    [ OPTION ( <query_options> [ ,...n ]  ) ]  
-[; ]  
-```  
-  
 ## Arguments
  WITH \<common_table_expression>  
  Specifies the temporary named result set, also known as common table expression, defined within the scope of the DELETE statement. The result set is derived from a SELECT statement.  
@@ -452,7 +442,7 @@ ORDER BY ProductModelID;
 GO  
 ```  
   
-## Examples: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]  
+## Examples: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
   
 ### K. Delete all rows from a table  
  The following example deletes all rows from the `Table1` table because a WHERE clause is not used to limit the number of rows deleted.  
@@ -529,13 +519,12 @@ FROM dbo.Table2
     WHERE dbo.Table2.ColA = 1;  
 ```
 
-## See Also
+## Related content
 
- [CREATE TRIGGER &#40;Transact-SQL&#41;](../../t-sql/statements/create-trigger-transact-sql.md)   
- [INSERT &#40;Transact-SQL&#41;](../../t-sql/statements/insert-transact-sql.md)   
- [SELECT &#40;Transact-SQL&#41;](../../t-sql/queries/select-transact-sql.md)   
- [TRUNCATE TABLE &#40;Transact-SQL&#41;](../../t-sql/statements/truncate-table-transact-sql.md)   
- [UPDATE &#40;Transact-SQL&#41;](../../t-sql/queries/update-transact-sql.md)   
- [WITH common_table_expression &#40;Transact-SQL&#41;](../../t-sql/queries/with-common-table-expression-transact-sql.md)   
- [@@ROWCOUNT &#40;Transact-SQL&#41;](../../t-sql/functions/rowcount-transact-sql.md)  
-  
+- [CREATE TRIGGER (Transact-SQL)](create-trigger-transact-sql.md)
+- [INSERT (Transact-SQL)](insert-transact-sql.md)
+- [SELECT (Transact-SQL)](../queries/select-transact-sql.md)
+- [TRUNCATE TABLE (Transact-SQL)](truncate-table-transact-sql.md)
+- [UPDATE (Transact-SQL)](../queries/update-transact-sql.md)
+- [WITH common_table_expression (Transact-SQL)](../queries/with-common-table-expression-transact-sql.md)
+- [@@ROWCOUNT (Transact-SQL)](../functions/rowcount-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: "Non-SQL Server Publishers"
 description: "Non-SQL Server Publishers"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -48,4 +48,4 @@ Publishing data from non- [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-m
   
 ## Related content
 
-- [Heterogeneous Database Replication](../../../relational-databases/replication/non-sql/heterogeneous-database-replication.md)
+- [Heterogeneous Database Replication](heterogeneous-database-replication.md)

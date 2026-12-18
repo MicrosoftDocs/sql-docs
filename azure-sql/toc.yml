@@ -4,8 +4,6 @@
   items:
   - name: What is Azure SQL?
     href: azure-sql-iaas-vs-paas-what-is-overview.md
-  - name: Azure SQL decision tree
-    href: azure-sql-decision-tree.md
   - name: Migrate to Azure SQL
     href: migration-guides/index.yml
   - name: Migrating SQL Server Workloads FAQ
@@ -24,8 +22,6 @@
       href: database/features-comparison.md
     - name: Multi-model features
       href: multi-model-features.md
-    - name: Temporal tables
-      href: temporal-tables.md
     - name: Scale up / down
       href: database/scale-resources.md
     - name: Read Scale-Out
@@ -38,6 +34,8 @@
         href: maintenance-window-azure-sql.md
     - name: Security
       items:
+      - name: Secure your Azure SQL Database
+        href: database/secure-database.md
       - name: Security overview
         displayName: compliance, fedramp, soc, fact, fisc, hitrust, pci, iso
         href: database/security-overview.md
@@ -46,8 +44,6 @@
       - name: Security controls by Azure Policy
         displayName: regulatory, compliance, standards, domains
         href: ./database/security-controls-policy.md
-      - name: Security baseline
-        href: /security/benchmark/azure/baselines/azure-sql-security-baseline?toc=/azure/azure-sql/toc.json&bc=/azure/bread/toc.json
       - name: Always Encrypted
         href: database/always-encrypted-landing.yml
       - name: Microsoft Defender for SQL
@@ -85,6 +81,24 @@
           href: database/transparent-data-encryption-byok-identity.md
         - name: Cross-tenant CMK
           href: database/transparent-data-encryption-byok-cross-tenant.md
+      - name: Ransomware recovery
+        items:
+        - name: Overview
+          href: database/ransomware-recovery-overview.md
+        - name: Step 0 - Protect
+          href: database/ransomware-recovery-protect.md
+        - name: Step 1 - Detect
+          href: database/ransomware-recovery-detect.md
+        - name: Step 2 - Contain
+          href: database/ransomware-recovery-contain.md
+        - name: Step 3 - Assess
+          href: database/ransomware-recovery-assess.md
+        - name: Step 4 - Restore
+          href: database/ransomware-recovery-restore.md
+        - name: Step 5 - Validate
+          href: database/ransomware-recovery-validate.md
+        - name: Step 6 - Harden
+          href: database/ransomware-recovery-harden.md
     - name: Business continuity
       displayName: Backup, back up, restore, recovery
       items:
@@ -102,6 +116,10 @@
         href: database/monitor-tune-overview.md
       - name: Intelligent Insights
         href: database/intelligent-insights-overview.md
+      - name: Fabric Database Hub
+        href: /fabric/database/hub/
+      - name: Monitor Microsoft SQL in Fabric
+        href: /fabric/database/hub/monitor-sql
       - name: Database watcher (preview)
         items:
         - name: Database watcher overview
@@ -156,7 +174,7 @@
     - name: Business continuity
       items:
       - name: Configure temporal retention policy
-        href: database/temporal-tables-retention-policy.md
+        href: /sql/relational-databases/tables/temporal/manage-retention
       - name: Configure long-term backup retention
         href: database/long-term-backup-retention-configure.md
     - name: Security
@@ -183,6 +201,8 @@
             href: database/authentication-aad-service-principal.md
           - name: Managed identity
             href: database/authentication-azure-ad-user-assigned-managed-identity.md
+          - name: Database-level managed identity
+            href: database/database-level-managed-identity.md
           - name: Microsoft Entra nonunique display names
             href: /sql/relational-databases/security/authentication-access/authentication-microsoft-entra-create-users-with-nonunique-names
           - name: Microsoft Entra server logins
@@ -233,6 +253,8 @@
       items:
       - name: Application development overview
         href: database/develop-overview.md
+      - name: Build apps with Azure SQL Dev Hub and AI coding agents
+        href: database/azure-sql-dev-hub.md
       - name: Working with JSON data
         href: database/json-features.md
       - name: Use Spark Connector
@@ -267,10 +289,16 @@
       href: database/sql-database-paas-overview.md
     - name: What's new?
       href: database/doc-changes-updates-release-notes-whats-new.md
-    - name: Azure SQL Database free offer
-      href: database/free-offer.md
-    - name: Azure SQL Database free offer FAQ
-      href: database/free-offer-faq.yml
+    - name: Free tier
+      items:
+      - name: Deploy a free database
+        href: database/free-tier.md
+      - name: Query sample data
+        href: database/free-tier-sample.md
+      - name: Upgrade to Hyperscale
+        href: database/free-tier-upgrade-to-hyperscale.md
+      - name: Frequently asked questions
+        href: database/free-tier-faq.yml
     - name: Intelligent applications and AI
       href: database/ai-artificial-intelligence-intelligent-applications.md
     - name: Copilot with Azure SQL Database
@@ -298,6 +326,8 @@
   - name: Quickstarts
     href: database/quickstart-content-reference-guide.md
     items:
+    - name: Build with Azure SQL Database container
+      href: database/azure-sql-database-container-quickstart.md
     - name: Create database
       items:
       - name: Azure portal, PowerShell, Az CLI
@@ -736,6 +766,8 @@
         href: database/identify-query-performance-issues.md
       - name: Use DMVs to monitor performance
         href: database/monitoring-with-dmvs.md
+      - name: Enable performance monitoring (preview)
+        href: database/enable-performance-monitoring-sql-database.md
       - name: Azure Monitor metrics and alerts for SQL Database
         href: database/monitoring-metrics-alerts.md
     - name: Hyperscale databases
@@ -814,6 +846,8 @@
       items:
       - name: Tune applications and databases for performance
         href: database/performance-guidance.md
+      - name: Improve performance by using a cache
+        href: database/how-to-cache.md
       - name: Use Query Performance Insights
         href: database/query-performance-insight-use.md
       - name: Enable automatic tuning
@@ -1149,6 +1183,8 @@
       items:
       - name: Secure your instance
         href: managed-instance/secure-managed-instance.md
+      - name: LTR backup immutability
+        href: managed-instance/backup-immutability.md
       - name: Always Encrypted
         href: database/always-encrypted-landing.yml
       - name: SQL Server Audit in Azure SQL Managed Instance
@@ -1475,6 +1511,8 @@
         href: managed-instance/managed-instance-link-configure-how-to-ssms.md
       - name: Configure link with scripts
         href: managed-instance/managed-instance-link-configure-how-to-scripts.md
+      - name: Extend an Always On availability group
+        href: managed-instance/managed-instance-link-extend-availability-group.md
       - name: Fail over a link
         href: managed-instance/managed-instance-link-failover-how-to.md
       - name: Migrate with the link
@@ -1669,7 +1707,7 @@
           href: virtual-machines/windows/storage-configuration-premium-ssd-v2.md
         - name: Azure Elastic SAN Storage
           href: virtual-machines/windows/storage-configuration-azure-elastic-san.md
-        - name: Place tempdb to ephemeral disk
+        - name: Place tempdb on ephemeral storage
           href: virtual-machines/windows/tempdb-ephemeral-storage.md
       - name: Optimize performance
         items:
@@ -1677,6 +1715,8 @@
           href: virtual-machines/windows/sql-assessment-for-sql-vm.md
         - name: Analyze I/O performance
           href: virtual-machines/windows/storage-performance-analysis.md
+        - name: Enable performance monitoring (preview)
+          href: virtual-machines/windows/enable-performance-monitoring-sql-vm.md
         - name: VM vCore customization
           href: virtual-machines/windows/vm-vcore-customization-for-sql.md
       - name: Security
@@ -1798,7 +1838,7 @@
         href: /cli/azure/azure-cli-reference-for-sql
       - name: T-SQL
         href: /sql/t-sql/language-reference
-      - name: SQL Server Drivers
+      - name: Microsoft SQL drivers and frameworks
         href: /sql/connect/sql-connection-libraries
       - name: REST
         href: /rest/api/
@@ -1979,6 +2019,8 @@
       href: database/monitoring-sql-database-azure-monitor-reference.md
     - name: Azure SQL Managed Instance
       href: managed-instance/monitoring-sql-managed-instance-azure-monitor-reference.md
+    - name: Performance monitoring telemetry (preview)
+      href: /fabric/database/hub/microsoft-sql-query-performance-monitoring-telemetry
   - name: Tools
     items:
     - name: SQL Server tools overview
@@ -2016,16 +2058,16 @@
     - name: Resource Manager templates for SQL
       displayName: ARM
       href: /azure/templates/microsoft.sql/allversions
-  - name: SQL Server drivers
+  - name: Microsoft SQL drivers and frameworks
     items:
-    - name: Connection drivers
+    - name: Overview
       href: /sql/connect/sql-connection-libraries
     - name: ADO.NET
       href: /sql/connect/ado-net/microsoft-ado-net-sql-server?view=sql-server-ver15&preserve-view=true
     - name: JDBC
       href: /sql/connect/jdbc/microsoft-jdbc-driver-for-sql-server
     - name: Node.js
-      href: /sql/connect/node-js/node-js-driver-for-sql-server
+      href: /sql/connect/node-js/tedious/node-js-driver-for-sql-server
     - name: ODBC
       href: /sql/connect/odbc/microsoft-odbc-driver-for-sql-server
     - name: PHP

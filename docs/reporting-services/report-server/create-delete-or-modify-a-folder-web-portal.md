@@ -19,7 +19,7 @@ ms.custom:
   
 1. Navigate to folder or subfolder where you want to locate the new folder. Select the **Home** folder by selecting the **Browse** button on the toolbar at the top left of the page to create it at the top of the folder hierarchy.  
   
-1. Select the **New** button on the top right of the report server toolbar, and then select **Folder** from the drop-down menu.  
+1. Select the **New** button on the top right of the report server toolbar, and then select **Folder** from the dropdown list.  
   
 1. In the **Create a new folder in (current folder name)** dialog box, enter the name of the new folder to be created. A folder name can include spaces, but can't include reserved characters that are used for URL encoding: \; \? \: \@ \& \= \+ \, \$ \/ \* \< \> \|. You also can't type a series of folder names to create several folders at once.  
   
@@ -51,9 +51,9 @@ ms.custom:
   
 1. Optionally, you can move or delete the folder by selecting **Move** or **Delete** at the top of the **Properties** page. For more information, see the [Move or delete an item (web portal)](../../reporting-services/report-server/move-or-delete-an-item-report-manager.md).  
   
-## Related content 
--  [Create, delete, or modify a folder (web portal)](create-delete-or-modify-a-folder-web-portal.md#create-delete-or-modify-a-folder---reporting-services)   
--  [Report server content management (SSRS native mode)](../../reporting-services/report-server/report-server-content-management-ssrs-native-mode.md)   
--  [Find, view, and manage reports &#40;Report Builder and SSRS &#41;](../../reporting-services/report-builder/finding-viewing-and-managing-reports-report-builder-and-ssrs.md)    
-  
+## Related content
+
+- [Create, delete, or modify a folder (web portal)](create-delete-or-modify-a-folder-web-portal.md#create-delete-or-modify-a-folder---reporting-services)
+- [Report server content management (SSRS native mode)](report-server-content-management-ssrs-native-mode.md)
+- [Find, view, and manage reports (Report Builder and SSRS)](../report-builder/finding-viewing-and-managing-reports-report-builder-and-ssrs.md)
 ::: moniker-end

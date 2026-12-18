@@ -1,8 +1,8 @@
 ---
 title: "Index Properties F1 Help"
 description: Index Properties F1 Help
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: "02/17/2017"
 ms.service: sql
 ms.subservice: table-view-index
@@ -24,19 +24,7 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
 
 
   The sections in this topic refer to various index properties that are available by using [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)] dialogs.  
-  
- **In This Topic:**  
-  
- [Index Properties General Page](#General)  
-  
- [Select (Index) Columns Dialog Box](#Columns)  
-  
- [Index Properties Storage Page](#Storage)  
-  
- [Index Properties Spatial Page](#Spatial)  
-  
- [Index Properties Filter Page](#Filter)  
-  
+
 ##  <a name="General"></a> Index Properties General Page  
  Use the General page to view or modify index properties for the selected table or view. The options for each page may change based on the type of index selected.  
   
@@ -292,10 +280,8 @@ The intermediate-level pages are filled to near capacity, leaving sufficient spa
  **Filter Expression**  
  Defines which data rows to include in the filtered index. For example, `StartDate > '20000101' AND EndDate IS NOT NULL'.`  
   
-## See Also  
- [Set Index Options](../../relational-databases/indexes/set-index-options.md)   
- [INDEXPROPERTY &#40;Transact-SQL&#41;](../../t-sql/functions/indexproperty-transact-sql.md)   
- [sys.indexes &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-indexes-transact-sql.md)  
-  
-  
+## Related content
 
+- [Set Index Options](set-index-options.md)
+- [INDEXPROPERTY (Transact-SQL)](../../t-sql/functions/indexproperty-transact-sql.md)
+- [sys.indexes (Transact-SQL)](../system-catalog-views/sys-indexes-transact-sql.md)

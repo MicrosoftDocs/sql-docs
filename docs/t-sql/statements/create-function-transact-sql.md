@@ -1,9 +1,9 @@
 ---
 title: "CREATE FUNCTION (Transact-SQL)"
 description: CREATE FUNCTION (Transact-SQL)
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest, wiassaf
+author: uc-msft
+ms.author: umajay
+ms.reviewer: wiassaf
 ms.date: 11/03/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -905,6 +905,6 @@ The definition of functions created by using the `ENCRYPTION` option can't be vi
 - [sys.sql_modules (Transact-SQL)](../../relational-databases/system-catalog-views/sys-sql-modules-transact-sql.md)
 - [sys.assembly_modules (Transact-SQL)](../../relational-databases/system-catalog-views/sys-assembly-modules-transact-sql.md)
 - [EXECUTE (Transact-SQL)](../language-elements/execute-transact-sql.md)
-- [CLR User-Defined Functions](../../relational-databases/clr-integration-database-objects-user-defined-functions/clr-user-defined-functions.md)
+- [CLR user-defined functions](../../relational-databases/clr-integration-database-objects-user-defined-functions/clr-user-defined-functions.md)
 - [EVENTDATA (Transact-SQL)](../functions/eventdata-transact-sql.md)
 - [CREATE SECURITY POLICY (Transact-SQL)](create-security-policy-transact-sql.md)

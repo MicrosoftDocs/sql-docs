@@ -1,18 +1,18 @@
 ---
 title: "Nondeterministic conversion of date literals"
 description: "Nondeterministic conversion of literal date strings into DATE values"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "11/19/2018"
 ms.service: sql
 ms.subservice: t-sql
 ms.topic: "reference"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
 ---
 # Nondeterministic conversion of literal date strings into DATE values
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 Use caution when allowing conversion of your CHARACTER strings into DATE data types. The reason is that such conversions are often _nondeterministic_.
 
@@ -135,23 +135,9 @@ Conversion of non-Unicode character data between collations is also considered n
 
 
 
-## See also
+## Related content
 
 - [Set a Session Language](../../relational-databases/collations/set-a-session-language.md)
-- [Date and Time Data Types and Functions (Transact-SQL)](../functions/date-and-time-data-types-and-functions-transact-sql.md)
+- [Date and time data types and functions (Transact-SQL)](../functions/date-and-time-data-types-and-functions-transact-sql.md)
 - [FORMAT (Transact-SQL)](../functions/format-transact-sql.md)
 - [ISDATE (Transact-SQL)](../functions/isdate-transact-sql.md)
-
-
-
-<!--
-This new article is linked-to by the following articles (at least initially on 2018/11/19).....
-...
-* docs/relational-databases/views/create-indexed-views.md
-* docs/relational-databases/indexes/indexes-on-computed-columns.md
-* docs/t-sql/functions/cast-and-convert-transact-sql.md
-...
-As a reaction to public PR 1279, this approach of creating a new article to link to is a better alternative than a docs/includes/ approach.
-GeneMi (MightyPen), 2018/11/19
--->
-

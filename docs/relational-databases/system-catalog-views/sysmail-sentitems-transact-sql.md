@@ -1,8 +1,8 @@
 ---
 title: "sysmail_sentitems (Transact-SQL)"
 description: sysmail_sentitems (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "06/10/2016"
 ms.service: sql
 ms.subservice: system-objects
@@ -58,7 +58,6 @@ dev_langs:
 ## Permissions  
  Granted to **sysadmin** fixed server role and **databasemailuserrole** database role. When executed by a member of the **sysadmin** fixed server role, this view shows all sent messages. All other users only see the messages that they sent.  
   
-## See Also  
- [Database Mail Messaging Objects](../../relational-databases/database-mail/database-mail-messaging-objects.md)  
-  
-  
+## Related content
+
+- [Database Mail Messaging Objects](../database-mail/database-mail-messaging-objects.md)

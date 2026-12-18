@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_1458"
 description: "MSSQLSERVER_1458"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -30,6 +30,6 @@ This messages indicates that the principal database encountered an error that ca
 ## User Action  
 Most cases of this error are self correcting. If the problem persists, restarting the database or server instance typically corrects the problem. For more information, look in the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] error log on each partner for the associated error that preceded this message.  
   
-## See Also  
-[Monitoring Database Mirroring &#40;SQL Server&#41;](~/database-engine/database-mirroring/monitoring-database-mirroring-sql-server.md)  
-  
+## Related content
+
+- [Monitoring Database Mirroring (SQL Server)](../../database-engine/database-mirroring/monitoring-database-mirroring-sql-server.md)

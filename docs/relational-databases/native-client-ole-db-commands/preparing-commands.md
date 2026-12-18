@@ -1,8 +1,8 @@
 ---
 title: Preparing commands (Native Client OLE DB provider)
 description: "Preparing Commands in SQL Server Native Client"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -14,7 +14,7 @@ helpviewer_keywords:
   - "command preparation [SQL Server Native Client]"
 ---
 # Preparing Commands in SQL Server Native Client
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   The [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client OLE DB provider supports command preparation for optimized multiple execution of a single command; however, command preparation generates overhead, and a consumer does not need to prepare a command to execute it more than once. In general, a command should be prepared if it will be executed more than three times.  
   
@@ -44,7 +44,6 @@ helpviewer_keywords:
   
  A command object has at most one temporary stored procedure in **tempdb**. Any existing temporary stored procedure represents the current command text of a specific command object.  
   
-## See Also  
- [Commands](../../relational-databases/native-client-ole-db-commands/commands.md)  
-  
-  
+## Related content
+
+- [SQL Server Native Client Commands](commands.md)

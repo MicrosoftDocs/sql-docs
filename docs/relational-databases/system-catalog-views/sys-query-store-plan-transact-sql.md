@@ -1,8 +1,8 @@
 ---
 title: "sys.query_store_plan (Transact-SQL)"
 description: The sys.query_store_plan view contains information about each execution plan associated with a query.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.reviewer: wiassaf
 ms.date: 05/26/2026
 ms.service: sql
@@ -174,4 +174,3 @@ ORDER BY last_execution_time DESC;
 - [sys.query_store_runtime_stats_interval (Transact-SQL)](sys-query-store-runtime-stats-interval-transact-sql.md)
 - [System catalog views (Transact-SQL)](catalog-views-transact-sql.md)
 - [Query Store stored procedures (Transact-SQL)](../system-stored-procedures/query-store-stored-procedures-transact-sql.md)
-

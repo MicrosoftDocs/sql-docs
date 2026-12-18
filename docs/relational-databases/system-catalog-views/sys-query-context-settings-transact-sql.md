@@ -1,8 +1,8 @@
 ---
 title: "sys.query_context_settings (Transact-SQL)"
 description: sys.query_context_settings contains information about the semantics affecting context settings associated with a query.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 05/26/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -29,7 +29,7 @@ Contains information about the semantics affecting context settings associated w
 | Column name | Data type | Description |
 | --- | --- | --- |
 | `context_settings_id` | **bigint** | Primary key. This value is exposed in Showplan XML for queries. |
-| `set_options` | **varbinary(8)** | Bit mask reflecting state of several SET options. For more information, see [sys.dm_exec_plan_attributes](../system-dynamic-management-views/sys-dm-exec-plan-attributes-transact-sql.md). |
+| `set_options` | **varbinary(8)** | Bit mask reflecting state of several SET options. For more information, see [sys.dm_exec_plan_attributes](../system-dynamic-management-objects/sys-dm-exec-plan-attributes-transact-sql.md). |
 | `language_id` | **smallint** | The ID of the language. For more information, see [sys.syslanguages](../system-compatibility-views/sys-syslanguages-transact-sql.md). |
 | `date_format` | **smallint** | The date format. For more information, see [SET DATEFORMAT](../../t-sql/statements/set-dateformat-transact-sql.md). |
 | `date_first` | **tinyint** | The date first value. For more information, see [SET DATEFIRST](../../t-sql/statements/set-datefirst-transact-sql.md). |
@@ -51,14 +51,14 @@ Requires the `VIEW DATABASE PERFORMANCE STATE` permission on the database.
 
 ## Related content
 
-- [sys.database_query_store_options](sys-database-query-store-options-transact-sql.md)
-- [sys.query_store_plan](sys-query-store-plan-transact-sql.md)
-- [sys.query_store_query](sys-query-store-query-transact-sql.md)
-- [sys.query_store_query_text](sys-query-store-query-text-transact-sql.md)
-- [sys.query_store_runtime_stats](sys-query-store-runtime-stats-transact-sql.md)
-- [sys.query_store_wait_stats](sys-query-store-wait-stats-transact-sql.md)
-- [sys.query_store_runtime_stats_interval](sys-query-store-runtime-stats-interval-transact-sql.md)
+- [sys.database_query_store_options (Transact-SQL)](sys-database-query-store-options-transact-sql.md)
+- [sys.query_store_plan (Transact-SQL)](sys-query-store-plan-transact-sql.md)
+- [sys.query_store_query (Transact-SQL)](sys-query-store-query-transact-sql.md)
+- [sys.query_store_query_text (Transact-SQL)](sys-query-store-query-text-transact-sql.md)
+- [sys.query_store_runtime_stats (Transact-SQL)](sys-query-store-runtime-stats-transact-sql.md)
+- [sys.query_store_wait_stats (Transact-SQL)](sys-query-store-wait-stats-transact-sql.md)
+- [sys.query_store_runtime_stats_interval (Transact-SQL)](sys-query-store-runtime-stats-interval-transact-sql.md)
 - [Monitor performance by using the Query Store](../performance/monitoring-performance-by-using-the-query-store.md)
 - [System catalog views (Transact-SQL)](catalog-views-transact-sql.md)
 - [Query Store stored procedures (Transact-SQL)](../system-stored-procedures/query-store-stored-procedures-transact-sql.md)
-- [sys.fn_stmt_sql_handle_from_sql_stmt](../system-functions/sys-fn-stmt-sql-handle-from-sql-stmt-transact-sql.md)
+- [sys.fn_stmt_sql_handle_from_sql_stmt (Transact-SQL)](../system-functions/sys-fn-stmt-sql-handle-from-sql-stmt-transact-sql.md)

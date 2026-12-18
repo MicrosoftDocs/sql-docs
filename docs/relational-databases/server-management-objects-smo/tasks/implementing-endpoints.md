@@ -1,8 +1,8 @@
 ---
 title: "Implementing Endpoints"
 description: "Implementing Endpoints"
-author: "markingmyname"
-ms.author: "maghan"
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/06/2017"
 ms.service: sql
 ms.topic: "reference"
@@ -124,7 +124,6 @@ $ep.Start()
 $ep.EndpointState;  
 ```  
   
-## See Also  
- [The Database Mirroring Endpoint &#40;SQL Server&#41;](../../../database-engine/database-mirroring/the-database-mirroring-endpoint-sql-server.md)  
-  
-  
+## Related content
+
+- [The database mirroring endpoint (SQL Server)](../../../database-engine/database-mirroring/the-database-mirroring-endpoint-sql-server.md)

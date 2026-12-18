@@ -3,7 +3,7 @@ title: "Map Oracle Schemas to SQL Server Schemas (OracleToSQL)"
 description: Learn how to either accept the default settings or customize SSMA for Oracle mappings between Oracle schemas and SQL Server.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/03/2025
 ms.service: sql
 ms.subservice: ssma
@@ -55,5 +55,5 @@ To revert to the default database and schema, under the **Schema Mapping** tab, 
 
 ## Related content
 
-- [Assess Oracle schemas for conversion (OracleToSQL)](assessing-oracle-schemas-for-conversion-oracletosql.md)
-- [Convert Oracle schemas (OracleToSQL)](converting-oracle-schemas-oracletosql.md)
+- [Assess Oracle schemas for conversion](assessing-oracle-schemas-for-conversion-oracletosql.md)
+- [Convert Oracle schemas](converting-oracle-schemas-oracletosql.md)

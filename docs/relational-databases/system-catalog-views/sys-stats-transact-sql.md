@@ -1,9 +1,9 @@
 ---
 title: "sys.stats (Transact-SQL)"
 description: The sys.stats system catalog view contains a row for each statistics object that exists for the tables, indexes, and indexed views in a SQL Server database.
-author: rwestMSFT
-ms.author: randolphwest
-ms.date: 10/02/2025
+author: dimitri-furman
+ms.author: dfurman
+ms.date: 09/30/2026
 ms.service: sql
 ms.subservice: system-objects
 ms.topic: reference
@@ -18,11 +18,11 @@ helpviewer_keywords:
   - "sys.stats catalog view"
 dev_langs:
   - TSQL
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # sys.stats (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSE FabricDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Contains a row for each statistics object that exists for the tables, indexes, and indexed views in the database in [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)]. Every index has a corresponding statistics row with the same name and ID (`index_id` = `stats_id`), but not every statistics row has a corresponding index.
 
@@ -33,7 +33,7 @@ For more information about statistics, see [Statistics](../statistics/statistics
 ::: moniker range="=fabric"
 
 > [!NOTE]  
-> For more information on statistics in [!INCLUDE [fabric](../../includes/fabric.md)], see [Statistics in Fabric Data Warehouse](/fabric/data-warehouse/statistics).
+> For more information about statistics in Fabric Data Warehouse and the SQL analytics endpoint, see [Statistics in Fabric Data Warehouse](/fabric/data-warehouse/statistics).
 
 ::: moniker-end
 
@@ -65,6 +65,11 @@ For more information about statistics, see [Statistics](../statistics/statistics
 
 The following examples return all the statistics and statistics columns for the `HumanResources.Employee` table.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -87,11 +92,10 @@ WHERE s.object_id = OBJECT_ID('HumanResources.Employee');
 - [Object catalog views (Transact-SQL)](object-catalog-views-transact-sql.md)
 - [System catalog views (Transact-SQL)](catalog-views-transact-sql.md)
 - [Querying the SQL Server System Catalog FAQ](querying-the-sql-server-system-catalog-faq.yml)
-- [sys.dm_db_stats_properties (Transact-SQL)](../system-dynamic-management-views/sys-dm-db-stats-properties-transact-sql.md)
-- [sys.dm_db_stats_histogram (Transact-SQL)](../system-dynamic-management-views/sys-dm-db-stats-histogram-transact-sql.md)
+- [sys.dm_db_stats_properties (Transact-SQL)](../system-dynamic-management-objects/sys-dm-db-stats-properties-transact-sql.md)
+- [sys.dm_db_stats_histogram (Transact-SQL)](../system-dynamic-management-objects/sys-dm-db-stats-histogram-transact-sql.md)
 - [sys.stats_columns (Transact-SQL)](sys-stats-columns-transact-sql.md)
 - [Statistics](../statistics/statistics.md)
-- [sp_updatestats (Transact-SQL)](../system-stored-procedures/sp-updatestats-transact-sql.md)
+- [sys.sp_updatestats (Transact-SQL)](../system-stored-procedures/sp-updatestats-transact-sql.md)
 - [CREATE STATISTICS (Transact-SQL)](../../t-sql/statements/create-statistics-transact-sql.md)
 - [Create statistics](../statistics/create-statistics.md)
-

@@ -1,8 +1,8 @@
 ---
 title: SQLCMD Variables in SQL Projects
 description: Dynamically set values in a SQL project at deployment.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.reviewer: drskwier
 ms.date: 03/11/2026
 ms.service: sql
@@ -131,4 +131,4 @@ SqlPackage /Action:Publish /SourceFile:AdventureWorks.dacpac /TargetConnectionSt
 
 - [SqlPackage Publish parameters, properties, and SQLCMD variables](../../sqlpackage/sqlpackage-publish.md)
 - [Tutorial: Create and deploy a SQL project](../tutorials/create-deploy-sql-project.md)
-- [Database Project Settings](../../../ssdt/database-project-settings.md)
+- [SQL projects properties](project-properties.md)

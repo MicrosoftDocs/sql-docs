@@ -1,9 +1,9 @@
 ---
 title: "table (Transact-SQL)"
 description: "table (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 04/05/2023
 ms.service: sql
 ms.subservice: t-sql
@@ -141,6 +141,11 @@ In general, you use table variables whenever possible except when there is a sig
 
 The following example creates a **table** variable that stores the values specified in the OUTPUT clause of the UPDATE statement. Two `SELECT` statements follow, which return the values in `@MyTableVar` and the results of the update operation in the `Employee` table. Results in the `INSERTED.ModifiedDate` column differ from the values in the `ModifiedDate` column in the `Employee` table. This difference is because the `AFTER UPDATE` trigger, which updates the value of `ModifiedDate` to the current date, is defined on the `Employee` table. However, the columns returned from `OUTPUT` reflect the data before triggers are fired. For more information, see [OUTPUT Clause (Transact-SQL)](../../t-sql/queries/output-clause-transact-sql.md).
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -215,12 +220,12 @@ To invoke the function, run this query.
 SELECT * FROM Sales.ufn_SalesByStore (602);
 ```
 
-## See also
+## Related content
 
 - [COLLATE (Transact-SQL)](../statements/collations.md)
-- [CREATE FUNCTION (Transact-SQL)](../../t-sql/statements/create-function-transact-sql.md)
-- [User-Defined Functions](../../relational-databases/user-defined-functions/user-defined-functions.md)
-- [CREATE TABLE (Transact-SQL)](../../t-sql/statements/create-table-transact-sql.md)
-- [DECLARE @local_variable (Transact-SQL)](../../t-sql/language-elements/declare-local-variable-transact-sql.md)
-- [Use Table-Valued Parameters (Database Engine)](../../relational-databases/tables/use-table-valued-parameters-database-engine.md)
-- [Query Hints (Transact-SQL)](../../t-sql/queries/hints-transact-sql-query.md)
+- [CREATE FUNCTION (Transact-SQL)](../statements/create-function-transact-sql.md)
+- [User-defined functions](../../relational-databases/user-defined-functions/user-defined-functions.md)
+- [CREATE TABLE (Transact-SQL)](../statements/create-table-transact-sql.md)
+- [DECLARE @local_variable (Transact-SQL)](../language-elements/declare-local-variable-transact-sql.md)
+- [Use table-valued parameters (Database Engine)](../../relational-databases/tables/use-table-valued-parameters-database-engine.md)
+- [Query hints (Transact-SQL)](../queries/hints-transact-sql-query.md)

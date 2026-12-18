@@ -3,7 +3,7 @@ title: "sys.fn_has_change_feed_permissions (Transact-SQL)"
 description: "The internal sys.fn_has_change_feed_permissions system function checks for permissions when enabling change feed publishing."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: imotiwala, ajayj
+ms.reviewer: imotiwala, ajayj, nanikolic
 ms.date: 05/01/2025
 ms.service: fabric
 ms.subservice: system-objects
@@ -60,5 +60,5 @@ Only **public** role membership is required to query this function.
 
 ## Related content
 
-- [sys.dm_change_feed_log_scan_sessions (Transact-SQL)](../system-dynamic-management-views/sys-dm-change-feed-log-scan-sessions.md)
-- [sys.dm_change_feed_errors (Transact-SQL)](../system-dynamic-management-views/sys-dm-change-feed-errors.md)
+- [sys.dm_change_feed_log_scan_sessions (Transact-SQL)](../system-dynamic-management-objects/sys-dm-change-feed-log-scan-sessions.md)
+- [sys.dm_change_feed_errors (Transact-SQL)](../system-dynamic-management-objects/sys-dm-change-feed-errors.md)

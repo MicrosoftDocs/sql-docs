@@ -55,7 +55,7 @@ For information about client driver versions that support using secure enclaves 
 > [!NOTE]
 > This step should be performed by the [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] computer administrator.
 
-To check if VBS is running, open the System Information tool by running `msinfo32.exe` and find the `Virtualization-based security` items towards the bottom of the System Summary.
+To check if VBS is running, open the System Information tool by running `msinfo32.exe` and find the `Virtualization-based security` items toward the bottom of the System Summary.
 
 ![Screenshot of System Information showing virtualization-based security status and configuration.](./media/always-encrypted-enclaves/msinfo32-vbs-status.png)
 
@@ -100,6 +100,9 @@ After changing the registry, restart the [!INCLUDE [ssnoversion-md](../../../inc
 
 If the computer is managed by your company, Group Policy or Microsoft Endpoint Manager may override any changes you make to these registry keys after restarting. Contact your IT help desk to see if they deploy policies that manage your VBS configuration.
 
-## Next steps
+## Next step
 
-- Once you've made sure your environment meets the above prerequisites, see [Configure the secure enclave in SQL Server](always-encrypted-enclaves-configure-enclave-type.md).
+Once you've made sure your environment meets the above prerequisites, see:
+
+> [!div class="nextstepaction"]
+> [Configure the secure enclave in SQL Server](always-encrypted-enclaves-configure-enclave-type.md)

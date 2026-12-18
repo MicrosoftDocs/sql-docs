@@ -3,7 +3,7 @@ title: "GRANT system object permissions (Transact-SQL)"
 description: Grants permissions on system objects such as system stored procedures, extended stored procedures, functions, and views.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 01/04/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -105,4 +105,4 @@ GO
 - [sys.system_objects (Transact-SQL)](../../relational-databases/system-catalog-views/sys-system-objects-transact-sql.md)
 - [sys.database_permissions (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-permissions-transact-sql.md)
 - [REVOKE System Object Permissions (Transact-SQL)](revoke-system-object-permissions-transact-sql.md)
-- [DENY System Object Permissions (Transact-SQL)](deny-system-object-permissions-transact-sql.md)
+- [DENY system object permissions (Transact-SQL)](deny-system-object-permissions-transact-sql.md)

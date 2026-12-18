@@ -3,7 +3,7 @@ title: "Running Stored Procedures (OLE DB)"
 description: Learn about the advantages of calling a stored procedure on the data source and the mechanisms that OLE DB Driver for SQL Server offers to return data.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "06/12/2018"
 ms.service: sql
 ms.subservice: connectivity
@@ -16,7 +16,7 @@ helpviewer_keywords:
   - "OLE DB Driver for SQL Server, stored procedures"
 ---
 # Stored Procedures - Running
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -48,8 +48,6 @@ helpviewer_keywords:
   
  The OLE DB Driver for SQL Server sets the DBPROP_OUTPUTPARAMETERAVAILABILITY property to DBPROPVAL_OA_ATROWRELEASE to indicate that return codes and output parameters are not returned until the result set is processed or released.  
   
-## See Also  
- [Stored Procedures](../../oledb/ole-db/stored-procedures.md)  
-  
-  
+## Related content
 
+- [Stored Procedures](stored-procedures.md)

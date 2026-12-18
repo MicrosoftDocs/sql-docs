@@ -1,8 +1,8 @@
 ---
 title: "Start and Use the Database Engine Tuning Advisor"
 description: Learn how to start and use Database Engine Tuning Advisor in SQL Server to create workloads, tune databases, and create XML input files.
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: "05/11/2021"
 ms.service: sql
 ms.subservice: performance
@@ -509,7 +509,8 @@ database_name.owner_name.table_name
  **Tuning Log**  
  Contains information regarding this tuning session. To print this log, right-click the log, and then select **Print**.  
   
-## See also  
- [View and work with the output from the Database Engine Tuning Advisor](../../relational-databases/performance/view-and-work-with-the-output-from-the-database-engine-tuning-advisor.md)   
- [dta utility](../../tools/dta/dta-utility.md)    
- [Tutorial: Database Engine Tuning Advisor](../../tools/dta/tutorial-database-engine-tuning-advisor.md)
+## Related content
+
+- [View and Work with the Output from the Database Engine Tuning Advisor (DTA)](view-and-work-with-the-output-from-the-database-engine-tuning-advisor.md)
+- [dta utility](../../tools/dta/dta-utility.md)
+- [Tutorial: Database Engine Tuning Advisor](../../tools/dta/tutorial-database-engine-tuning-advisor.md)

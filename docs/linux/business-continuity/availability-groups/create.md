@@ -1,15 +1,18 @@
 ---
-title: Create and Configure an Availability Group for SQL Server on Linux
+title: Create and Configure an Availability Group
+titleSuffix: SQL Server on Linux
 description: This tutorial shows how to create and configure availability groups for SQL Server on Linux, as well as create availability group endpoints and certificates.
-author: rwestMSFT
-ms.author: randolphwest
-ms.date: 08/11/2026
+author: AttinderPalSingh
+ms.author: atsingh
+ms.reviewer: amitkh
+ms.date: 09/14/2026
 ms.service: sql
 ms.subservice: linux
 ms.topic: install-set-up-deploy
 ms.custom:
   - linux-related-content
   - sfi-image-nochange
+ai-usage: ai-assisted
 ---
 
 # Create and configure an availability group for SQL Server on Linux
@@ -23,17 +26,17 @@ The tutorial includes the following tasks:
 > [!div class="checklist"]
 > - Enable availability groups.
 > - Create availability group endpoints and certificates.
-> - Use [!INCLUDE [ssmanstudiofull-md](../../../includes/ssmanstudiofull-md.md)] (SSMS) or Transact-SQL to create an availability group.
+> - Use [!INCLUDE [ssmanstudiofull-md](../../../includes/ssmanstudiofull-md.md)] (SSMS) or Transact-SQL (T-SQL) to create an availability group.
 > - Create the [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] login and permissions for Pacemaker.
 > - Create availability group resources in a Pacemaker cluster (External type only).
 
 ## Prerequisites
 
-Deploy the Pacemaker high availability cluster. For more information, see [Deploy a Pacemaker cluster for SQL Server on Linux](../failover-cluster-instance/deploy-pacemaker-cluster.md).
+If you plan to create an availability group with a cluster type of External, deploy the Pacemaker high availability cluster. For more information, see [Deploy a Pacemaker cluster for SQL Server on Linux](../failover-cluster-instance/deploy-pacemaker-cluster.md).
 
 ## Enable the availability groups feature
 
-Unlike on Windows, you can't use PowerShell or [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] Configuration Manager to enable the availability groups (AG) feature. On Linux, you can enable the availability groups feature in two ways: use the **`mssql-conf`** utility, or edit the `mssql.conf` file manually.
+Unlike on Windows, you can't use PowerShell or [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] Configuration Manager to enable the availability groups (AG) feature. On Linux, you can enable the availability groups feature in two ways: use the [mssql-conf utility](../../configure/mssql-conf.md), or edit the `mssql.conf` file manually.
 
 > [!IMPORTANT]  
 > You must enable the AG feature for configuration-only replicas, even on [!INCLUDE [ssexpress-md](../../../includes/ssexpress-md.md)].
@@ -68,10 +71,10 @@ sudo systemctl restart mssql-server
 
 An availability group uses TCP endpoints for communication. Under Linux, SQL Server supports endpoints for an AG only if you use certificates for authentication. You must restore the certificate from one instance on all other instances that participate as replicas in the same AG. You need the certificate process even for a configuration-only replica.
 
-You can only create endpoints and restore certificates by using Transact-SQL. You can also use non-[!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)]-generated certificates. You also need a process to manage and replace any certificates that expire.
+You can only create endpoints and restore certificates by using T-SQL. You can also use non-[!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)]-generated certificates. You also need a process to manage and replace any certificates that expire.
 
 > [!IMPORTANT]  
-> If you plan to use the [!INCLUDE [ssmanstudiofull-md](../../../includes/ssmanstudiofull-md.md)] wizard to create the AG, you still need to create and restore the certificates by using Transact-SQL on Linux.
+> If you plan to use the [!INCLUDE [ssmanstudiofull-md](../../../includes/ssmanstudiofull-md.md)] wizard to create the AG, you still need to create and restore the certificates by using T-SQL on Linux.
 
 For full syntax on the options available for the various commands (including security), see:
 
@@ -309,7 +312,7 @@ This example creates certificates for a three-node configuration. The instance n
 
 ## Create the availability group
 
-This section shows how to use [!INCLUDE [ssmanstudiofull-md](../../../includes/ssmanstudiofull-md.md)] (SSMS) or Transact-SQL to create the availability group for [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)].
+This section shows how to use [!INCLUDE [ssmanstudiofull-md](../../../includes/ssmanstudiofull-md.md)] (SSMS) or T-SQL to create the availability group for [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)].
 
 ### Use SQL Server Management Studio
 
@@ -333,11 +336,11 @@ This section shows how to create an AG with a cluster type of External by using 
 
 1. All three instances appear on the **Specify Replicas** dialog. If you use a cluster type of External, for the secondary replica that is a true secondary, make sure the availability mode matches that of the primary replica and set the failover mode to External. For the configuration-only replica, select an availability mode of Configuration only.
 
-   The following example shows an AG with two replicas, a cluster type of External, and a configuration-only replica.
+   The following example shows an AG with two full replicas, a cluster type of External, and one configuration-only replica.
 
    :::image type="content" source="media/create/readable-secondary.png" alt-text="Screenshot of Create Availability Group showing the readable secondary option." lightbox="media/create/readable-secondary.png":::
 
-   The following example shows an AG with two replicas, a cluster type of None, and a configuration-only replica.
+   The following example shows an AG with two full replicas, a cluster type of None, and one configuration-only replica.
 
    :::image type="content" source="media/create/replicas-page.png" alt-text="Screenshot of Create Availability Group showing the Replicas page." lightbox="media/create/replicas-page.png":::
 
@@ -347,7 +350,7 @@ This section shows how to create an AG with a cluster type of External by using 
 
    :::image type="content" source="media/create/listener.png" alt-text="Screenshot of Create Availability Group showing the listener option." lightbox="media/create/listener.png":::
 
-1. If you create a listener for readable scenarios, SSMS allows the creation of read-only routing in the wizard. You can also add it later by using SSMS or Transact-SQL. To add read-only routing now:
+1. If you create a listener for readable scenarios, SSMS allows the creation of read-only routing in the wizard. You can also add it later by using SSMS or T-SQL. To add read-only routing now:
 
    1. Select the **Read-Only Routing** tab.
 
@@ -367,18 +370,17 @@ This section shows how to create an AG with a cluster type of External by using 
 
 ### Use Transact-SQL
 
-This section shows examples of creating an AG by using Transact-SQL. You can configure the listener and read-only routing after creating the AG. You can modify the AG itself by using `ALTER AVAILABILITY GROUP`, but you can't change the cluster type in [!INCLUDE [sssql17-md](../../../includes/sssql17-md.md)]. If you didn't mean to create an AG with a cluster type of External, you must delete it and recreate it with a cluster type of None.
+This section shows examples of creating an AG by using T-SQL. You can configure the listener and read-only routing after creating the AG. You can modify the AG itself by using [ALTER AVAILABILITY GROUP](../../../t-sql/statements/alter-availability-group-transact-sql.md), but you can't change the cluster type in [!INCLUDE [sssql17-md](../../../includes/sssql17-md.md)]. If you didn't mean to create an AG with a cluster type of External, you must delete it and recreate it with a cluster type of None.
 
 For more information and other options, see:
 
 - [CREATE AVAILABILITY GROUP](../../../t-sql/statements/create-availability-group-transact-sql.md)
-- [ALTER AVAILABILITY GROUP](../../../t-sql/statements/alter-availability-group-transact-sql.md)
 - [Configure read-only routing for an Always On availability group](../../../database-engine/availability-groups/windows/configure-read-only-routing-for-an-availability-group-sql-server.md)
 - [Configure a listener for an Always On availability group](../../../database-engine/availability-groups/windows/create-or-configure-an-availability-group-listener-sql-server.md)
 
-#### Example A: Two replicas with a configuration-only replica (External cluster type)
+#### Example A: Two full replicas with a configuration-only replica (External cluster type)
 
-This example shows how to create a two-replica AG that uses a configuration-only replica.
+This example shows how to create an AG with two full replicas and one configuration-only replica.
 
 1. Execute the following statement on the primary replica node, which contains the read/write copy of the databases. This example uses automatic seeding.
 
@@ -388,7 +390,7 @@ This example shows how to create a two-replica AG that uses a configuration-only
    FOR DATABASE <DBName>
    REPLICA ON
    N'LinAGN1' WITH (
-      ENDPOINT_URL = N' TCP://LinAGN1.FullyQualified.Name:5022',
+      ENDPOINT_URL = N'TCP://LinAGN1.FullyQualified.Name:5022',
       FAILOVER_MODE = EXTERNAL,
       AVAILABILITY_MODE = SYNCHRONOUS_COMMIT
    ),
@@ -433,7 +435,7 @@ This example shows you how to configure read-only routing as part of the initial
 
    ```sql
    CREATE AVAILABILITY GROUP [<AGName>] WITH (CLUSTER_TYPE = EXTERNAL)
-   FOR DATABASE < DBName > REPLICA ON
+   FOR DATABASE <DBName> REPLICA ON
        N'LinAGN1' WITH (
            ENDPOINT_URL = N'TCP://LinAGN1.FullyQualified.Name:5022',
            FAILOVER_MODE = EXTERNAL,
@@ -502,7 +504,7 @@ This example shows you how to configure read-only routing as part of the initial
 
 #### Example C: Two replicas with read-only routing (None cluster type)
 
-This example creates a two-replica configuration that uses a cluster type of None. Use this configuration for the read-scale scenario where you don't expect failover. This step creates the listener that is the primary replica and configures read-only routing with round-robin functionality.
+This example creates a two-replica configuration that uses a cluster type of None. Use this configuration for the read-scale scenario where you don't expect failover. This step creates the listener for the primary replica and configures read-only routing with round-robin functionality.
 
 1. Execute the following statement on the node that acts as the primary replica, and contains the fully read/write copy of the databases. This example uses automatic seeding.
 
@@ -511,12 +513,12 @@ This example creates a two-replica configuration that uses a cluster type of Non
    WITH (CLUSTER_TYPE = NONE)
    FOR DATABASE <DBName> REPLICA ON
        N'LinAGN1' WITH (
-           ENDPOINT_URL = N'TCP://LinAGN1.FullyQualified.Name: <PortOfEndpoint>',
+           ENDPOINT_URL = N'TCP://LinAGN1.FullyQualified.Name:<PortOfEndpoint>',
            FAILOVER_MODE = MANUAL,
            AVAILABILITY_MODE = ASYNCHRONOUS_COMMIT,
            PRIMARY_ROLE(
                ALLOW_CONNECTIONS = READ_WRITE,
-               READ_ONLY_ROUTING_LIST = (('LinAGN1.FullyQualified.Name'.'LinAGN2.FullyQualified.Name'))
+               READ_ONLY_ROUTING_LIST = (('LinAGN1.FullyQualified.Name', 'LinAGN2.FullyQualified.Name'))
            ),
            SECONDARY_ROLE(
                ALLOW_CONNECTIONS = ALL,
@@ -550,7 +552,7 @@ This example creates a two-replica configuration that uses a cluster type of Non
      - `PortOfInstance` is the port number for the instance of [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)].
    - `ListenerName` is a placeholder name that's different from any of the underlying replicas.
    - `PrimaryReplicaIPAddress` is the IP address of the primary replica.
-     - `SubnetMask` is the subnet mask of `IPAddress`. In [!INCLUDE [sssql19-md](../../../includes/sssql19-md.md)] and previous versions, this value is `255.255.255.255`. In [!INCLUDE [sssql22-md](../../../includes/sssql22-md.md)] and later versions, this value is `0.0.0.0`.
+       - `SubnetMask` is the subnet mask of `PrimaryReplicaIPAddress`. In [!INCLUDE [sssql19-md](../../../includes/sssql19-md.md)] and previous versions, this value is `255.255.255.255`. In [!INCLUDE [sssql22-md](../../../includes/sssql22-md.md)] and later versions, this value is `0.0.0.0`.
 
 1. Join the secondary replica to the AG and initiate automatic seeding.
 
@@ -599,7 +601,7 @@ A Pacemaker high availability cluster that uses [!INCLUDE [ssnoversion-md](../..
    sudo chmod 400 /var/opt/mssql/secrets/passwd
    ```
 
-1. Repeat Steps 1-5 on the other servers that serve as replicas.
+1. Repeat Steps 1-3 on the other servers that serve as replicas.
 
 ## Create the availability group resources in the Pacemaker cluster (External only)
 
@@ -608,7 +610,7 @@ After you create an AG in [!INCLUDE [ssnoversion-md](../../../includes/ssnoversi
 The AG resource you create is a type of resource called a *clone*. The AG resource has copies on each node, and one controlling resource called the *promoted* resource. The *promoted* resource corresponds to the server that hosts the primary replica. The other resources host secondary replicas (regular or configuration-only), and they can be promoted in a failover.
 
 > [!NOTE]  
-> In [!INCLUDE [sssql25-md](../../../includes/sssql25-md.md)] with Cumulative Update (CU) 3 and later versions, Pacemaker HA agent v2 (Preview) is available for Red Hat Enterprise Linux (RHEL) and Ubuntu through the `mssql-server-ha` package. You can evaluate Pacemaker HA agent v2 in nonproduction deployments. The existing Pacemaker HA agent (v1) is still fully supported for production deployments. For more information, see [Pacemaker HA agent v2 (Preview)](#pacemaker-ha-agent-v2-preview).
+> In [!INCLUDE [sssql25-md](../../../includes/sssql25-md.md)] with Cumulative Update (CU) 3 and later versions, Pacemaker HA agent v2 (preview) is available for Red Hat Enterprise Linux (RHEL) and Ubuntu through the `mssql-server-ha` package. You can evaluate Pacemaker HA agent v2 in nonproduction deployments. The existing Pacemaker HA agent (v1) remains fully supported for production deployments. For more information, see [Pacemaker HA agent v2 (preview)](#pacemaker-ha-agent-v2-preview).
 
 ### [Red Hat Enterprise Linux (RHEL) and Ubuntu](#tab/ru)
 
@@ -646,7 +648,9 @@ The AG resource you create is a type of resource called a *clone*. The AG resour
 
    In this example, `NameForIPResource` is the name for the IP resource, and `NameForAGResource` is the name for the AG resource.
 
-#### Pacemaker HA agent v2 (Preview)
+#### Pacemaker HA agent v2 (preview)
+
+[!INCLUDE [ss-linux-cluster-pacemaker-ha-agent-v2](../../includes/cluster-pacemaker-ha-agent-v2.md)]
 
 Pacemaker HA agent v2 uses a service-based architecture. The agent runs as a dedicated system service named `mssql-pcsag`, which is responsible for handling SQL Server-specific high availability operations and communication with Pacemaker.
 
@@ -669,33 +673,27 @@ Although Pacemaker and `mssql-pcsag` are separate components, they operate toget
 > [!NOTE]  
 > Restarting the `mssql-pcsag` service doesn't restart SQL Server. Similarly, restarting SQL Server doesn't automatically restart the Pacemaker HA agent. Verify that both services are running during troubleshooting.
 
-Pacemaker HA agent v2 introduces reliability and performance improvements over the previous agent, including:
+Pacemaker HA agent v2 also supports flexible automatic failover policies, including configuration of [failure-condition level](../../../database-engine/availability-groups/windows/configure-flexible-automatic-failover-policy.md#failure-condition-level) and [health-check timeout](../../../database-engine/availability-groups/windows/configure-flexible-automatic-failover-policy.md#HCtimeout).
 
-- Improved failover performance to reduce both planned and unplanned failover times.
-
-- Support for flexible automatic failover policies, including configuration of [failure-condition level](../../../database-engine/availability-groups/windows/configure-flexible-automatic-failover-policy.md#failure-condition-level) and [health-check timeout](../../../database-engine/availability-groups/windows/configure-flexible-automatic-failover-policy.md#HCtimeout).
-
-  Example: The following Transact-SQL statement changes the failure-condition level of an existing availability group named AG1 to level 2:
+- **Example**: The following T-SQL statement changes the failure-condition level of an existing availability group named AG1 to level 2:
 
   ```sql
   ALTER AVAILABILITY GROUP AG1 SET (FAILURE_CONDITION_LEVEL = 2);
   ```
 
-  Example: The following Transact-SQL statement changes the health-check timeout threshold of an existing availability group named AG1 to 60,000 milliseconds (60 seconds).
+- **Example**: The following T-SQL statement changes the health-check timeout threshold of an existing availability group named AG1 to 60,000 milliseconds (60 seconds).
 
   ```sql
   ALTER AVAILABILITY GROUP AG1 SET (HEALTH_CHECK_TIMEOUT = 60000);
   ```
 
-  Example: After applying the configuration, use the following Transact-SQL statement to verify the configured failure-condition level and health-check timeout for availability groups.
+- **Example**: After applying the configuration, use the following T-SQL statement to verify the configured failure-condition level and health-check timeout for availability groups.
 
   ```sql
   SELECT failure_condition_level,
          health_check_timeout
   FROM sys.availability_groups;
   ```
-
-- Support for TLS 1.3 for communication between the Pacemaker cluster and SQL Server.
 
 1. Create the AG resource in Pacemaker by using Pacemaker HA agent v2: (`ocf:mssql:agv2`)
 

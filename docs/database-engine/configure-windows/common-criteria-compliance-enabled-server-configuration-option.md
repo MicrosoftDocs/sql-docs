@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: common criteria compliance enabled"
 description: Learn how to enable Common Criteria compliance. See how to comply with Common Criteria evaluation assurance level 2 (EAL2) and 4+ (EAL4+) for EU cybersecurity certification scheme on Common Criteria (EUCC) certification approval. A world-wide compliance obligation across regulated industries and authorities.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: dianas
 ms.date: 01/22/2026
 ms.service: sql
@@ -43,7 +43,7 @@ Login times that are made available on a per-session basis each time a user succ
 - The last unsuccessful login time
 - The number of attempts between the last successful login and the current login
 
-To view these login statistics, query [sys.dm_exec_sessions](../../relational-databases/system-dynamic-management-views/sys-dm-exec-sessions-transact-sql.md).
+To view these login statistics, query [sys.dm_exec_sessions](../../relational-databases/system-dynamic-management-objects/sys-dm-exec-sessions-transact-sql.md).
 
 ### Column `GRANT` shouldn't override table `DENY`
 

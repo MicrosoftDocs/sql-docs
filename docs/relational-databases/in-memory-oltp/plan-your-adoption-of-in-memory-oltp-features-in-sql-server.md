@@ -1,8 +1,8 @@
 ---
 title: "Plan adoption of in-memory OLTP "
 description: Learn how the adoption of In-Memory OLTP features in SQL Server affects other aspects of your business system.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 12/15/2023
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -286,4 +286,4 @@ You can make your Transact-SQL scripts more robust against a possible transactio
 
 ## Related content
 
-- [In-Memory OLTP (In-Memory Optimization)](./overview-and-usage-scenarios.md)
+- [In-Memory OLTP overview and usage scenarios](overview-and-usage-scenarios.md)

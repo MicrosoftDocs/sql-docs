@@ -1,8 +1,8 @@
 ---
 title: "IMultipleResults, multiple result sets"
 description: "Using IMultipleResults to Process Multiple Result Sets in SQL Server Native Client"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -14,7 +14,7 @@ helpviewer_keywords:
   - "multiple-rowset results"
 ---
 # Using IMultipleResults to Process Multiple Result Sets in SQL Server Native Client
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   Consumers use the **IMultipleResults** interface to process results returned by [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client OLE DB provider command execution. When the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client OLE DB provider submits a command for execution, [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] executes the statements and returns any results.  
   
@@ -43,7 +43,6 @@ COMPUTE
 > [!NOTE]  
 >  When you use [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] cursors, command execution creates the cursor. [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] returns success or failure on the cursor creation; therefore, the round trip to the instance of [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] is complete upon the return from command execution. Each **GetNextRows** call then becomes a round trip. In this way, multiple active command objects can exist, each processing a rowset that is the result of a fetch from the server cursor. For more information, see [Rowsets and SQL Server Cursors](../../relational-databases/native-client-ole-db-rowsets/rowsets-and-sql-server-cursors.md).  
   
-## See Also  
- [Commands](../../relational-databases/native-client-ole-db-commands/commands.md)  
-  
-  
+## Related content
+
+- [SQL Server Native Client Commands](commands.md)

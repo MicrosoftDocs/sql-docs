@@ -1,9 +1,9 @@
 ---
 title: Offload Backups to Secondary Availability Group Replica
 description: Learn about the different supported backup types when offloading backups to a secondary replica of an Always On availability group.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: dinethi, randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: dinethi
 ms.date: 11/18/2025
 ms.service: sql
 ms.subservice: availability-groups
@@ -32,7 +32,7 @@ The [!INCLUDE [ssHADR](../../../includes/sshadr-md.md)] active secondary capabil
 
 ## Backup types supported on secondary replicas
 
-To perform a full database backup on a secondary replica, you must take a [Copy-only backups](../../../relational-databases/backup-restore/copy-only-backups-sql-server.md), since copy-only backups don't impact the log chain or clear the differential bitmap. Consider:
+To perform a full database backup on a secondary replica, you must take a [Copy-only backups](../../../relational-databases/backup-restore/copy-only-backups-sql-server.md), since copy-only backups don't affect the log chain or clear the differential bitmap. Consider:
 
 - Copy-only backups don't prevent the truncation of the transaction log on other replicas.
 
@@ -79,7 +79,7 @@ Performing backups on a secondary replica to offload the backup workload from th
 ## Related content
 
 - [Configure backups on secondary replicas of an Always On availability group](configure-backup-on-availability-replicas-sql-server.md)
-- [sys.fn_hadr_backup_is_preferred_replica](../../../relational-databases/system-functions/sys-fn-hadr-backup-is-preferred-replica-transact-sql.md)
+- [sys.fn_hadr_backup_is_preferred_replica (Transact-SQL)](../../../relational-databases/system-functions/sys-fn-hadr-backup-is-preferred-replica-transact-sql.md)
 - [Use the Maintenance Plan Wizard](../../../relational-databases/maintenance-plans/use-the-maintenance-plan-wizard.md)
 - [Implement Jobs](/ssms/agent/implement-jobs)
 - [What is an Always On availability group?](overview-of-always-on-availability-groups-sql-server.md)

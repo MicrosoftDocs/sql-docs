@@ -1,8 +1,8 @@
 ---
 title: "About OLE DB Properties"
 description: "About SQL Server Native Client OLE DB Properties"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -14,7 +14,7 @@ helpviewer_keywords:
   - "property values [SQL Server Native Client]"
 ---
 # About SQL Server Native Client OLE DB Properties
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   Consumers set property values to request specific object behavior. For example, consumers use properties to specify the interfaces to be exposed by a rowset. Consumers get the property values to determine the capabilities of an object, such as a rowset, a session, or a data source object.  
   
@@ -38,7 +38,7 @@ helpviewer_keywords:
   
 7.  Calling a method to set properties and passing the count and the array of DBPROPSET structures.  
   
-## See Also  
- [Creating a SQL Server Native Client OLE DB Provider Application](../../relational-databases/native-client-ole-db-provider/creating-a-sql-server-native-client-ole-db-provider-application.md)   
- [Properties (OLE DB)](/previous-versions/windows/desktop/ms722734(v=vs.85))  
-  
+## Related content
+
+- [Creating a SQL Server Native Client OLE DB Provider Application](creating-a-sql-server-native-client-ole-db-provider-application.md)
+- [Properties (OLE DB)](/previous-versions/windows/desktop/ms722734(v=vs.85))

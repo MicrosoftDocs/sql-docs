@@ -1,8 +1,8 @@
 ---
 title: "@@DATEFIRST (Transact-SQL)"
 description: "@@DATEFIRST (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "09/18/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -30,10 +30,10 @@ helpviewer_keywords:
   - "options [SQL Server], date"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
-# &#x40;&#x40;DATEFIRST (Transact-SQL)
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+# @@DATEFIRST (Transact-SQL)
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 This function returns the current value of [SET DATEFIRST](../../t-sql/statements/set-datefirst-transact-sql.md), for a specific session.
   
@@ -62,7 +62,7 @@ GO
 
 For a U.S. English environment, @@DATEFIRST defaults to 7 (Sunday).
   
-This language setting impacts character string interpretation as SQL Server converts those strings to date values for database storage. This setting also impacts display of date values stored in the database. This setting does not impact the storage format of date data.
+This language setting affects character string interpretation as SQL Server converts those strings to date values for database storage. This setting also affects display of date values stored in the database. This setting does not affect the storage format of date data.
 
 This example first sets the language to `Italian`. The statement `SELECT @@DATEFIRST;` returns `1`. The next statement sets the language to  is then set to `us_english`. The final statement, `SELECT @@DATEFIRST;` returns `7`.
   
@@ -93,8 +93,7 @@ First Day         Today
 5                 2  
 ```  
   
-## Example
- [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]  
+## Examples: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
   
 ```sql
 SELECT @@DATEFIRST;  
@@ -103,8 +102,3 @@ SELECT @@DATEFIRST;
 ## Related content
 
 - [Date and time data types and functions (Transact-SQL)](date-and-time-data-types-and-functions-transact-sql.md)
-
-  
-  
-
-

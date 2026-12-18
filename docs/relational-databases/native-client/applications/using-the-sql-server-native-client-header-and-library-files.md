@@ -1,8 +1,8 @@
 ---
 title: "Header and Library Files"
 description: Learn how to use the SQL Server Native Client header and library files to develop an application. Copy required files to your development environment.
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -21,7 +21,7 @@ helpviewer_keywords:
   - "SQLNCLI, library files"
 ---
 # Using the SQL Server Native Client Header and Library Files
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-and-odbc](../../../includes/snac-removed-oledb-and-odbc.md)]
@@ -36,7 +36,7 @@ helpviewer_keywords:
   
  In addition to the [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] Native Client header file, there is also a sqlncli11.lib library file which is the export library for [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] Bulk Copy Program (BCP) functionality for ODBC.  
   
- The [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] Native Client header file is backwards compatible with both the sqloledb.h and odbcss.h header files used with Microsoft Data Access Components (MDAC), but does not contain CLSIDs for SQLOLEDB (the OLE DB provider for [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] included with MDAC) or symbols for XML functionality (which is not supported by [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] Native Client).  
+ The [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] Native Client header file is backward compatible with both the sqloledb.h and odbcss.h header files used with Microsoft Data Access Components (MDAC), but does not contain CLSIDs for SQLOLEDB (the OLE DB provider for [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] included with MDAC) or symbols for XML functionality (which is not supported by [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] Native Client).  
   
  ODBC applications cannot reference the [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] Native Client header (sqlncli.h) and odbcss.h in the same program. Even if you are not using any of the features introduced in [!INCLUDE[ssVersion2005](../../../includes/ssversion2005-md.md)], the [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] Native Client header file will work in place of the older odbcss.h.  
   
@@ -96,7 +96,6 @@ include "sqlncli.h";
   
  For more information, see Performing [Performing Bulk Copy Operations](../../../relational-databases/native-client/features/performing-bulk-copy-operations.md).  
   
-## See Also  
- [Building Applications with SQL Server Native Client](../../../relational-databases/native-client/applications/building-applications-with-sql-server-native-client.md)  
-  
-  
+## Related content
+
+- [Building Applications with SQL Server Native Client](building-applications-with-sql-server-native-client.md)

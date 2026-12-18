@@ -1,8 +1,8 @@
 ---
 title: "Add or Edit Filter"
 description: "Add or Edit Filter"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -29,7 +29,7 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 1.  **Select the table to filter**  
   
-     If you are editing an existing filter, the table selection cannot be changed. If you are adding a new filter, select a table from the drop-down list box. Tables appear in the list box only if they were selected on the **Articles** page and do not already have a row filter. If a table has a row filter and you want to define a new one:  
+     If you are editing an existing filter, the table selection cannot be changed. If you are adding a new filter, select a table from the dropdown list. Tables appear in the list box only if they were selected on the **Articles** page and do not already have a row filter. If a table has a row filter and you want to define a new one:  
   
     1.  Click **Cancel** on the **Add Filter** dialog box.  
   
@@ -56,9 +56,9 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Create a Publication](../../relational-databases/replication/publish/create-a-publication.md)
-- [View and Modify Publication Properties](../../relational-databases/replication/publish/view-and-modify-publication-properties.md)
-- [Filter Published Data](../../relational-databases/replication/publish/filter-published-data.md)
-- [Join Filters](../../relational-databases/replication/merge/join-filters.md)
-- [Parameterized Row Filters](../../relational-databases/replication/merge/parameterized-filters-parameterized-row-filters.md)
-- [Publish Data and Database Objects](../../relational-databases/replication/publish/publish-data-and-database-objects.md)
+- [Create a publication](publish/create-a-publication.md)
+- [View and Modify Publication Properties](publish/view-and-modify-publication-properties.md)
+- [Filter Published Data](publish/filter-published-data.md)
+- [Join Filters](merge/join-filters.md)
+- [Parameterized Filters - Parameterized Row Filters](merge/parameterized-filters-parameterized-row-filters.md)
+- [Publish Data and Database Objects](publish/publish-data-and-database-objects.md)

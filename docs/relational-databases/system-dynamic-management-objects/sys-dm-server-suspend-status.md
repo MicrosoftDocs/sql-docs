@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_server_suspend_status (Transact-SQL)"
 description: Reference documentation to explain sys.dm_server_suspend_status (Transact-SQL) dynamic management view.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "09/29/2022"
 ms.service: sql
 ms.subservice: system-objects
@@ -39,8 +39,8 @@ Principals must have the **VIEW SERVER PERFORMANCE STATE** permission.
   
 [!INCLUDE[ssCatViewPerm](../../includes/sscatviewperm-md.md)] For more information, see [Metadata Visibility Configuration](../security/metadata-visibility-configuration.md).  
   
-## See Also
+## Related content
 
- [BACKUP (Transact-SQL)](../../t-sql/statements/backup-transact-sql.md)
- [DATABASEPROPERTYEX (Transact-SQL)](../../t-sql/functions/databasepropertyex-transact-sql.md)
- [SERVERPROPERTY (Transact-SQL)](../../t-sql/functions/serverproperty-transact-sql.md)
+- [BACKUP (Transact-SQL)](../../t-sql/statements/backup-transact-sql.md)
+- [DATABASEPROPERTYEX (Transact-SQL)](../../t-sql/functions/databasepropertyex-transact-sql.md)
+- [SERVERPROPERTY (Transact-SQL)](../../t-sql/functions/serverproperty-transact-sql.md)

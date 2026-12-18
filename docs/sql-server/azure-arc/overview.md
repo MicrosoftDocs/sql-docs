@@ -3,8 +3,8 @@ title: Overview
 description: Feature overview. Explains how you can manage instances of SQL Server enabled by Azure Arc.
 author: pochiraju
 ms.author: rajpo
-ms.reviewer: randolphwest
-ms.date: 05/19/2026
+ms.reviewer: vanto
+ms.date: 10/07/2026
 ai-usage: ai-assisted
 ms.topic: concept-article
 ms.custom: references_regions
@@ -53,7 +53,7 @@ You can optimize the configuration of your SQL Server instances for best perform
 
 [!INCLUDE [entra-id](../../includes/entra-id.md)]
 
-Azure Arc enabled SQL Servers can utilize Microsoft Entra ID for authentication. This feature brings a modern centralized identity and access management solution to SQL Server. This feature requires [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] or later.
+Azure Arc enabled SQL Server instances can use Microsoft Entra ID for authentication. This feature brings a modern centralized identity and access management solution to SQL Server. This feature requires [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] or later.
 
 Microsoft Entra authentication provides greatly enhanced security over traditional username and password-based authentication, which is **not recommended**. For more information about the risks and challenges passwords pose, refer to ["What's the solution to the growing problem of passwords?"](https://news.microsoft.com/features/whats-solution-growing-problem-passwords-says-microsoft/).
 
@@ -76,7 +76,7 @@ Microsoft Purview provides a unified data governance solution to help manage and
 
 ## Pay-as-you-go for SQL Server
 
-Now, with [!INCLUDE [ssazurearc](../../includes/ssazurearc.md)], you have the option of purchasing SQL Server using a 'pay-as-you-go' model instead of purchasing licenses. This model is a great alternative if you're looking to save costs on SQL Server instances that have variable demand for compute capacity over time. For example, when you can turn off a SQL Server at night or on weekends, or even just scale down the number of cores used during less busy times. It's also a great option if you only plan to use a SQL Server for a short period of time and then won't need it anymore. Pay-as-you-go, billed through Azure, is now available for all versions of SQL Server from 2012 to 2022.
+By using [!INCLUDE [ssazurearc](../../includes/ssazurearc.md)], you can purchase SQL Server by using a pay-as-you-go model instead of purchasing licenses. This model helps you save costs on SQL Server instances that have variable demand for compute capacity over time. For example, when you can turn off a SQL Server at night or on weekends, or scale down the number of cores used during less busy times. It's also useful if you only plan to use a SQL Server for a short period of time and then don't need it anymore. Pay-as-you-go, billed through Azure, is available for SQL Server 2012 and later versions.
 
 > [!NOTE]
 > On Linux, certain PAYG features aren't available, including automatic passive instance detection and connected user verification. All SQL Server instances on Linux are billed as active. For details, see [Manage licensing and billing](manage-license-billing.md).
@@ -106,7 +106,7 @@ Organizations can also build custom KQL dashboards and alerts over custom tables
 - Continuous running on a default schedule of once per week
 - Availability for all SQL Server editions
 
-Migration assessment is for SQL Servers located in various environments, including your data center, edge sites, or any public cloud or hosting provider. It is available for any instance of SQL Server that is enabled by Azure Arc.
+Migration assessment is for SQL Server instances located in various environments, including your data center, edge sites, or any public cloud or hosting provider. It is available for any instance of SQL Server that is enabled by Azure Arc.
 
 For details, review [Configure SQL best practices assessment - SQL Server enabled by Azure Arc](assess.md).
 
@@ -192,11 +192,11 @@ For VMware vSphere–based environments, review [Support on VMware](#support-on-
 
 ## Related content
 
-- [Learn about the prerequisites to connect your SQL Server to Azure Arc](prerequisites.md)
-- [SQL Server enabled by Azure Arc deployment options](deployment-options.md)
+- [Prerequisites - SQL Server enabled by Azure Arc](prerequisites.md)
+- [Deployment options for SQL Server enabled by Azure Arc](deployment-options.md)
 - [Learn more about Microsoft Defender for Cloud](/azure/defender-for-cloud/defender-for-sql-usage)
 - [Learn more about Microsoft Purview](/azure/purview/register-scan-azure-arc-enabled-sql-server)
 - [Azure Arc-enabled servers Run Command](/azure/azure-arc/servers/run-command)
 - [Tutorial: Send data to Azure Monitor Logs with Logs ingestion API](/azure/azure-monitor/logs/tutorial-logs-ingestion-api)
 - [Azure Automation Runbooks](/azure/automation/automation-runbook-types)
-- [Security overview | SQL Server enabled by Azure Arc](security-overview.md)
+- [Security &#124; SQL Server enabled by Azure Arc](security-overview.md)

@@ -3,7 +3,7 @@ title: "ISSAsynchStatus::Abort (OLE DB driver)"
 description: "Learn how the ISSAsynchStatus::Abort method cancels an asynchronously executing operation in OLE DB Driver for SQL Server."
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "06/14/2018"
 ms.service: sql
 ms.subservice: connectivity
@@ -16,7 +16,7 @@ apiname: "ISSAsynchStatus::Abort (OLE DB)"
 apitype: "COM"
 ---
 # ISSAsynchStatus::Abort (OLE DB)
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -70,8 +70,6 @@ HRESULT Abort(
   
  Calling `ISSAsynchStatus::Abort` and passing a value for *eOperation* other than DBASYNCHOP_OPEN returns S_OK. This value doesn't imply that the operation completed or was canceled.  
   
-## See Also  
- [Performing Asynchronous Operations](../../oledb/features/performing-asynchronous-operations.md)  
-  
-  
+## Related content
 
+- [Performing Asynchronous Operations](../features/performing-asynchronous-operations.md)

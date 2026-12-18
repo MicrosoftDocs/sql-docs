@@ -3,8 +3,8 @@ title: "Delete a Stored Procedure"
 description: Learn how to delete a stored procedure in SQL Server by using SQL Server Management Studio or Transact-SQL.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
-ms.date: 09/28/2022
+ms.reviewer: vanto
+ms.date: 09/30/2026
 ms.service: sql
 ms.subservice: stored-procedures
 ms.topic: how-to
@@ -14,11 +14,11 @@ helpviewer_keywords:
   - "removing stored procedures"
   - "stored procedures [SQL Server], deleting"
   - "deleting stored procedures"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # Delete a stored procedure
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricdw-fabricsqldb.md)]
 
 This article describes how to delete a stored procedure in [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)] by using [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)] or [!INCLUDE[tsql](../../includes/tsql-md.md)].
 
@@ -26,9 +26,11 @@ This article describes how to delete a stored procedure in [!INCLUDE [ssnoversio
 
  Deleting a procedure can cause dependent objects and scripts to fail when the objects and scripts are not updated to reflect the removal of the procedure. However, if a new procedure of the same name and the same parameters is created to replace the one that was deleted, other objects that reference it will still process successfully. For more information, see [View the Dependencies of a Stored Procedure](../../relational-databases/stored-procedures/view-the-dependencies-of-a-stored-procedure.md).
 
-## <a id="Permissions"></a> Permissions
+<a id="Permissions"></a>
 
- Requires ALTER permission on the schema to which the procedure belongs, or CONTROL permission on the procedure.
+## Permissions
+
+Requires ALTER permission on the schema to which the procedure belongs, or CONTROL permission on the procedure.
 
 ## <a id="SSMSProcedure"></a> Use SQL Server Management Studio
 
@@ -72,11 +74,11 @@ This article describes how to delete a stored procedure in [!INCLUDE [ssnoversio
 
 1. Remove references to the procedure from any dependent objects and scripts.
 
-## See also
+## Related content
 
-- [Create a Stored Procedure](../../relational-databases/stored-procedures/create-a-stored-procedure.md)
-- [Modify a Stored Procedure](../../relational-databases/stored-procedures/modify-a-stored-procedure.md)
-- [Rename a Stored Procedure](../../relational-databases/stored-procedures/rename-a-stored-procedure.md)
-- [View the Definition of a Stored Procedure](../../relational-databases/stored-procedures/view-the-definition-of-a-stored-procedure.md)
-- [View the Dependencies of a Stored Procedure](../../relational-databases/stored-procedures/view-the-dependencies-of-a-stored-procedure.md)
+- [Create a stored procedure](create-a-stored-procedure.md)
+- [Modify a stored procedure](modify-a-stored-procedure.md)
+- [Rename a Stored Procedure](rename-a-stored-procedure.md)
+- [View the definition of a stored procedure](view-the-definition-of-a-stored-procedure.md)
+- [View the Dependencies of a Stored Procedure](view-the-dependencies-of-a-stored-procedure.md)
 - [DROP PROCEDURE (Transact-SQL)](../../t-sql/statements/drop-procedure-transact-sql.md)

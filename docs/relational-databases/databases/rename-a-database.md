@@ -3,7 +3,7 @@ title: Rename a Database
 description: Learn how to rename a user-defined database in SQL Server, Azure SQL Database, or Azure SQL Managed Instance.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 08/07/2025
 ms.service: sql
 ms.topic: how-to
@@ -19,7 +19,7 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
 This article describes how to rename a user-defined database in [!INCLUDE [ssnoversion](../../includes/ssnoversion-md.md)], [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], or [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], by using [!INCLUDE [ssManStudioFull](../../includes/ssmanstudiofull-md.md)] (SSMS) or [!INCLUDE [tsql](../../includes/tsql-md.md)] (T-SQL). The name of the database can include any characters that follow the rules for identifiers.
 
 > [!NOTE]  
-> To rename a database in Azure Synapse Analytics or Parallel Data Warehouse, use the [RENAME (Transact-SQL)](../../t-sql/statements/rename-transact-sql.md) statement.
+> To rename a database in Azure Synapse Analytics, use the [RENAME (Transact-SQL)](../../t-sql/statements/rename-transact-sql.md) statement.
 
 ## Limitations
 
@@ -109,11 +109,11 @@ After renaming a database in [!INCLUDE [ssnoversion](../../includes/ssnoversion-
 
 ## Reset your default database after rename
 
-If the database you're renaming was set as the default database of a [!INCLUDE [ssnoversion](../../includes/ssnoversion-md.md)] login, they might encounter Error 4064, `Can't open user default database`. Use the following command to change the default to the renamed database:
+If the database you're renaming was set as the default database of a [!INCLUDE [ssnoversion](../../includes/ssnoversion-md.md)] login, they might encounter Error 4064, `Can't open user default database`. 
+
+Connect to the `master` database and use the following example command to change the default to the renamed database:
 
 ```sql
-USE [master]
-GO
 ALTER LOGIN [login] WITH DEFAULT_DATABASE=[new-database-name];
 GO
 ```
@@ -121,4 +121,4 @@ GO
 ## Related content
 
 - [ALTER DATABASE (Transact-SQL)](../../t-sql/statements/alter-database-transact-sql.md)
-- [Database Identifiers](database-identifiers.md)
+- [Database identifiers](database-identifiers.md)

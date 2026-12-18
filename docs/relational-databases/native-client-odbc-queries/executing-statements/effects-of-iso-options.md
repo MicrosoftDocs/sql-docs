@@ -1,8 +1,8 @@
 ---
 title: "Effects of ISO Options"
 description: "Effects of ISO Options"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -15,7 +15,7 @@ helpviewer_keywords:
   - "statements [ODBC], ISO options"
 ---
 # Effects of ISO Options
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   The ODBC standard is closely matched to the ISO standard, and ODBC applications expect standard behavior from an ODBC driver. To make its behavior conform more closely with that defined in the ODBC standard, the [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] Native Client ODBC driver always uses any ISO options available in the version of SQL Server with which it connects.  
   
@@ -33,9 +33,8 @@ helpviewer_keywords:
   
  To allow the driver to know the current state of SET options, ODBC applications should not use the [!INCLUDE[tsql](../../../includes/tsql-md.md)] SET statement to set these options. They should only set these options using either the data source or the connection options. If the application issues SET statements, the driver can generate incorrect SQL statements.  
   
-## See Also  
- [Executing Statements &#40;ODBC&#41;](../../../relational-databases/native-client-odbc-queries/executing-statements/executing-statements-odbc.md)   
- [SQLDriverConnect](../../../relational-databases/native-client-odbc-api/sqldriverconnect.md)   
- [SQLBrowseConnect](../../../relational-databases/native-client-odbc-api/sqlbrowseconnect.md)  
-  
-  
+## Related content
+
+- [Executing Statements (ODBC)](executing-statements-odbc.md)
+- [SQLDriverConnect](../../native-client-odbc-api/sqldriverconnect.md)
+- [SQLBrowseConnect](../../native-client-odbc-api/sqlbrowseconnect.md)

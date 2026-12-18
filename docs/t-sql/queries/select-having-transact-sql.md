@@ -3,7 +3,7 @@ title: "HAVING (Transact-SQL)"
 description: "SELECT - HAVING (Transact-SQL)"
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 02/02/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -20,11 +20,11 @@ helpviewer_keywords:
   - "HAVING clause, about HAVING clause"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # SELECT - HAVING clause (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Specifies a search condition for a group or an aggregate. You can use `HAVING` only with the `SELECT` statement. Typically, you use `HAVING` with a `GROUP BY` clause. When you don't use `GROUP BY`, there's an implicit single, aggregated group.
 
@@ -52,6 +52,11 @@ You can't use the **text**, **image**, and **ntext** data types in a `HAVING` cl
 
 The following example uses a `HAVING` clause to retrieve the total for each `SalesOrderID` from the `SalesOrderDetail` table that exceeds `$100000.00`.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2025;
 GO
@@ -64,7 +69,7 @@ HAVING SUM(LineTotal) > 100000.00
 ORDER BY SalesOrderID;
 ```
 
-## Examples: Azure Synapse Analytics and Analytics Platform System (PDW)
+## Examples: Azure Synapse Analytics
 
 ### B. Retrieve total sales exceeding a given value
 

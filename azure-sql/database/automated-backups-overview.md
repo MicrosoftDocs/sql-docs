@@ -4,8 +4,8 @@ titleSuffix: Azure SQL Database
 description: Learn how Azure SQL Database automatically backs up all databases and provides a point-in-time restore capability.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: mathoma, danil, dinethi
-ms.date: 07/13/2026
+ms.reviewer: danil, dinethi
+ms.date: 11/10/2026
 ms.service: azure-sql-database
 ms.subservice: backup-restore
 ms.topic: concept-article
@@ -263,6 +263,9 @@ When restoring a Hyperscale database from an LTR backup, the read scale property
 
 You can enable long-term retention for Hyperscale databases created or migrated from other service tiers. If you attempt to enable LTR for a Hyperscale database where it isn't yet supported, you receive the following error: "An error has occurred while enabling Long-term backup retention for this database. Please reach out to Microsoft support to enable long-term backup retention." In this case, contact Microsoft support and create a support ticket to resolve.
 
+> [!NOTE]
+> LTR backups depend on successful full backups. A full transaction log can prevent a scheduled full backup, which can prevent an LTR backup. Change data capture (CDC), and other features that prevent transaction log truncation, can delay an LTR backup, which only succeeds after the full backup succeeds. Evaluate features that prevent transaction log truncation and consider temporarily disabling them until backup operations recover.
+
 ## Backup storage costs
 
 The price for backup storage varies and depends on your [purchasing model (DTU or vCore)](purchasing-models.md), chosen backup storage redundancy option, and region. You pay for backup storage based on gigabytes consumed per month, at the same rate for all backups. 
@@ -357,9 +360,6 @@ Backups are automatically deleted after the retention period expires.
 If the default retention doesn't meet your compliance requirements, change the PITR retention period. For more information, see [Change the PITR backup retention period](automated-backups-change-settings.md#change-short-term-retention-policy).
 
 When you migrate your database from a DTU-based service tier to a vCore-based service tier, the migration preserves the PITR retention to ensure that your application's data recovery policy isn't compromised. 
-
-> [!NOTE]
-> For steps to delete personal data in Azure SQL Database backups to support your obligations under the GDPR, see [Change automated backup settings](automated-backups-change-settings.md). For general information about GDPR, see the [GDPR section of the Microsoft Trust Center](https://www.microsoft.com/trust-center/privacy/gdpr-overview) and the [GDPR section of the Service Trust portal](https://servicetrust.microsoft.com/ViewPage/GDPRGetStarted).
 
 ## Use Azure Policy to enforce backup storage redundancy
 

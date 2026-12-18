@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_io_backup_tapes (Transact-SQL)"
 description: sys.dm_io_backup_tapes (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "02/27/2023"
 ms.service: sql
 ms.subservice: system-objects
@@ -50,6 +50,7 @@ dev_langs:
 
 Requires VIEW SERVER PERFORMANCE STATE permission on the server.
 
-## See also  
- [Dynamic Management Views and Functions &#40;Transact-SQL&#41;](system-dynamic-management-objects.md)   
- [I/O Related Dynamic Management Views and Functions &#40;Transact-SQL&#41;](i-o-related-dynamic-management-views-and-functions-transact-sql.md)
+## Related content
+
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
+- [I/O Related Dynamic Management Views and Functions (Transact-SQL)](i-o-related-dynamic-management-views-and-functions-transact-sql.md)

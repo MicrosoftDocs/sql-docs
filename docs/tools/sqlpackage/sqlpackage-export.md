@@ -1,9 +1,9 @@
 ---
 title: SqlPackage Export
 description: Learn how to automate database development tasks with SqlPackage Export. View examples and available parameters, properties, and SQLCMD variables.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: drskwier, maghan
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: drskwier
 ms.date: 07/28/2025
 ms.service: sql
 ms.subservice: tools-other
@@ -17,6 +17,8 @@ ms.custom: sfi-ropc-blocked
 The SqlPackage Export action exports a connected database to a BACPAC file (.bacpac). By default, data for all tables will be included in the .bacpac file. Optionally, you can specify only a subset of tables for which to export data. The Export action is part of the [database portability](sqlpackage.md#portability) functionality of SqlPackage. For an export to be transactionally consistent, you must ensure either that no write activity is occurring during the export, or that you're exporting from a [transactionally consistent copy](/azure/azure-sql/database/database-copy) of your database.
 
 [!INCLUDE [entra-id](../../includes/entra-id-hard-coded.md)]
+
+Signing is optional. If you choose a signed-artifact workflow, sign the generated `.bacpac` after export and verify its signature before import. See [Secure SqlPackage output files](sqlpackage-secure-output-files.md).
 
 > [!NOTE]
 > SqlPackage export performs best for databases under 200GB. For larger databases, you may want to optimize the operation using properties available in this article and tips in [Troubleshooting with SqlPackage](./troubleshooting-issues-and-performance-with-sqlpackage.md) or alternatively achieve database portability through [data in parquet files](sqlpackage-with-data-in-parquet-files.md).
@@ -108,8 +110,8 @@ SqlPackage /Action:Export /TargetFile:"C:\AdventureWorksLT.bacpac" /UniversalAut
 |**/p:**|VerifyExtraction=(BOOLEAN 'True')|Specifies whether the extracted schema model should be verified. If set to true, schema validation rules are run on the dacpac or bacpac.|
 |**/p:**|VerifyFullTextDocumentTypesSupported=(BOOLEAN 'False')|Specifies whether the supported full-text document types for Microsoft Azure SQL Database v12 should be verified.|
 
-## Next Steps
+## Related content
 
-- Learn more about [SqlPackage](sqlpackage.md)
-- [Troubleshooting with SqlPackage](./troubleshooting-issues-and-performance-with-sqlpackage.md)
-- [Export to Azure Blob Storage](sqlpackage-with-data-in-parquet-files.md)
+- [SqlPackage](sqlpackage.md)
+- [Troubleshoot issues and performance with SqlPackage](troubleshooting-issues-and-performance-with-sqlpackage.md)
+- [SqlPackage with data in Parquet files (preview)](sqlpackage-with-data-in-parquet-files.md)

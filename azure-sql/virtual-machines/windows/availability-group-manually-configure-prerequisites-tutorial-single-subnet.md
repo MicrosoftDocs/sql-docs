@@ -3,7 +3,7 @@ title: "Tutorial: Prerequisites for a Single-Subnet Availability Group"
 description: "This tutorial shows how to configure the prerequisites for creating a SQL Server Always On availability group on Azure virtual machines in a single subnet."
 author: AbdullahMSFT
 ms.author: amamun
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 09/22/2025
 ms.service: azure-vm-sql-server
 ms.subservice: hadr
@@ -77,7 +77,7 @@ To create the virtual network in the Azure portal, follow these steps:
 1. Search for **virtual network** in the **Marketplace** search box, and then choose the **Virtual network** tile from Microsoft. Select **Create**.
 1. On the **Create virtual network** page, enter the following information on the **Basics** tab:
    1. Under **Project details**, for **Subscription**, choose the appropriate Azure subscription. For **Resource group**, select the resource group that you created previously, such as **SQL-HA-RG**.
-   1. Under **Instance details**, provide a name for your virtual network, such as **autoHAVNET**. In the dropdown list, choose the same region that you chose for your resource group.
+   1. Under **Instance details**, provide a name for your virtual network, such as **autoHAVNET**. In the dropdown list, choose the same region you selected for your resource group.
 
    :::image type="content" source="./media/availability-group-manually-configure-prerequisites-tutorial-single-subnet/03-create-vnet-basics.png" alt-text="Screenshot of the Azure portal that shows providing basic details for a creating a virtual network." lightbox="./media/availability-group-manually-configure-prerequisites-tutorial-single-subnet/03-create-vnet-basics.png":::
 
@@ -513,7 +513,7 @@ To add failover clustering features, complete the following steps on both SQL Se
 
 ### Tune network thresholds for a failover cluster
 
-When you're running Windows failover cluster nodes in Azure VMs with SQL Server availability groups, change the cluster setting to a more relaxed monitoring state. This change makes the cluster more stable and reliable. For details, see [IaaS with SQL Server: Tuning failover cluster network thresholds](/windows-server/troubleshoot/iaas-sql-failover-cluster).
+When you're running Windows Server failover cluster nodes in Azure VMs with SQL Server availability groups, change the cluster setting to a more relaxed monitoring state. This change makes the cluster more stable and reliable. For details, see [IaaS with SQL Server: Tuning failover cluster network thresholds](/windows-server/troubleshoot/iaas-sql-failover-cluster).
 
 <a id="endpoint-firewall"></a>
 

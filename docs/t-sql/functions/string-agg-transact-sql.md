@@ -1,9 +1,9 @@
 ---
 title: "STRING_AGG (Transact-SQL)"
 description: STRING_AGG concatenates the values of string expressions and places separator values between them.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 07/16/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -90,6 +90,11 @@ Null values are ignored and the corresponding separator isn't added. To return a
 ### A. Generate list of names separated in new lines
 
 The following example produces a list of names in a single result cell, separated with carriage returns.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;
@@ -268,5 +273,4 @@ Here's the trimmed result set.
 - [STUFF (Transact-SQL)](stuff-transact-sql.md)
 - [CONCAT (Transact-SQL)](concat-transact-sql.md)
 - [CONCAT_WS (Transact-SQL)](concat-ws-transact-sql.md)
-- [Aggregate Functions (Transact-SQL)](aggregate-functions-transact-sql.md)
-
+- [Aggregate functions (Transact-SQL)](aggregate-functions-transact-sql.md)

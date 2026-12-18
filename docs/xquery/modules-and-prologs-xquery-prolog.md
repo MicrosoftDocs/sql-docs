@@ -1,8 +1,8 @@
 ---
 title: "XQuery Prolog"
 description: Learn about the XQuery prolog that contains a series of declarations and definitions which create the required environment for query processing.
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "08/09/2016"
 ms.service: sql
 ms.subservice: xml
@@ -91,7 +91,6 @@ FROM  Production.ProductModel
 WHERE ProductModelID=19   
 ```  
   
-## See Also  
- [Add Namespaces to Queries with WITH XMLNAMESPACES](../relational-databases/xml/add-namespaces-to-queries-with-with-xmlnamespaces.md)  
-  
-  
+## Related content
+
+- [Add namespaces to queries using WITH XMLNAMESPACES](../relational-databases/xml/add-namespaces-to-queries-with-with-xmlnamespaces.md)

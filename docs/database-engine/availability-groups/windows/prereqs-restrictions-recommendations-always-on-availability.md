@@ -1,9 +1,9 @@
 ---
 title: "Availability Group: Prerequisites, Restrictions, and Recommendations"
 description: A description of the prerequisites, restrictions, and recommendations for deploying an Always On availability group to SQL Server.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 11/18/2025
 ms.service: sql
 ms.subservice: availability-groups
@@ -310,7 +310,7 @@ For information about [!INCLUDE [ssHADR](../../../includes/sshadr-md.md)] suppor
 
   - Don't use the Failover Cluster Manager to fail over availability groups. You must use [!INCLUDE [tsql](../../../includes/tsql-md.md)] or [!INCLUDE [ssManStudioFull](../../../includes/ssmanstudiofull-md.md)].
 
-- **Don't add resources or alter dependencies associated to availability group role**. We don't recommend placing any additional resources (including user or third-party) into the availability group role or altering the role dependencies as these changes can negatively impact failover performance.
+- **Don't add resources or alter dependencies associated to availability group role**. We don't recommend placing any additional resources (including user or third-party) into the availability group role or altering the role dependencies as these changes can negatively affect failover performance.
 
 <a id="RequirementsAG"></a>
 

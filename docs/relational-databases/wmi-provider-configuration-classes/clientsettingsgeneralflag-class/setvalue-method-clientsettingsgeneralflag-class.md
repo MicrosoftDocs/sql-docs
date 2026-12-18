@@ -1,8 +1,8 @@
 ---
 title: "SetValue Method (ClientSettingsGeneralFlag)"
 description: "SetValue Method (ClientSettingsGeneralFlag Class)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/03/2017"
 ms.service: sql
 ms.subservice: wmi
@@ -39,6 +39,6 @@ object.SetValue(Value)
   
 ## Remarks  
   
-## See Also  
- [Configure Client Protocols](../../../database-engine/configure-windows/configure-client-protocols.md)  
-  
+## Related content
+
+- [Configure client protocols](../../../database-engine/configure-windows/configure-client-protocols.md)

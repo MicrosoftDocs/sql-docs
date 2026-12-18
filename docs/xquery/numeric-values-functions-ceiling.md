@@ -1,8 +1,8 @@
 ---
 title: "ceiling Function (XQuery)"
 description: Learn how to use the XQuery ceiling() function to return the smallest number without a fractional part that is not less than the value of the function argument.
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "03/03/2017"
 ms.service: sql
 ms.subservice: xml
@@ -90,8 +90,7 @@ ProductModelID Result
   
 -   The **ceiling()** function maps all integer values to xs:decimal.  
   
-## See Also  
- [floor Function &#40;XQuery&#41;](../xquery/numeric-values-functions-floor.md)   
- [round Function &#40;XQuery&#41;](../xquery/numeric-values-functions-round.md)  
-  
-  
+## Related content
+
+- [Numeric Values Functions - floor](numeric-values-functions-floor.md)
+- [Numeric Values Functions - round](numeric-values-functions-round.md)

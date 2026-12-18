@@ -1,10 +1,10 @@
 ---
 title: Maintain Indexes Optimally to Improve Performance and Reduce Resource Utilization
 description: This article describes index maintenance concepts, and a recommended strategy to maintain indexes.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: dfurman, randolphwest
-ms.date: 03/11/2026
+author: thesqlsith
+ms.author: derekw
+ms.reviewer: dfurman
+ms.date: 10/27/2026
 ms.service: sql
 ms.subservice: table-view-index
 ms.topic: how-to
@@ -30,12 +30,12 @@ helpviewer_keywords:
   - "index defragmenting [SQL Server]"
   - "LOB data [SQL Server], defragmenting"
   - "clustered indexes, defragmenting"
-monikerRange: ">=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-current || =azuresqldb-mi-current || >=aps-pdw-2016 || =fabric-sqldb"
+monikerRange: ">=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-current || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 
 # Optimize index maintenance to improve query performance and reduce resource consumption
 
-[!INCLUDE [SQL Server Azure SQL Database PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-fabricsqldb.md)]
 
 This article helps you decide when and how to perform index maintenance. It covers concepts such as index fragmentation and page density, and their impact on query performance and resource consumption. It describes two index maintenance methods: [reorganizing an index](#reorganize-an-index) and [rebuilding an index](#rebuild-an-index). The article also suggests an index maintenance [strategy](#index-maintenance-strategy) that balances potential performance improvements against resource consumption required for maintenance.
 
@@ -44,7 +44,7 @@ This article helps you decide when and how to perform index maintenance. It cove
 
 ## Concepts: index fragmentation and page density
 
-What is **index fragmentation** and how it impacts performance:
+What is **index fragmentation** and how it affects performance:
 
 - In B-tree (rowstore) indexes, fragmentation exists when indexes have pages in which the logical ordering within the index, based on the key values of the index, doesn't match the physical ordering of index pages.
 
@@ -54,13 +54,13 @@ What is **index fragmentation** and how it impacts performance:
 - For queries that read many pages using full or range index scans, heavily fragmented indexes can degrade query performance when additional I/O is required to read the data. Instead of a few large I/O requests, the query would require many small I/O requests to read the same amount of data.
 - When the storage subsystem provides better sequential I/O performance than random I/O performance, index fragmentation can degrade performance because more random I/O is required to read fragmented indexes.
 
-What is **page density** (also known as page fullness) and how it impacts performance:
+What is **page density** (also known as page fullness) and how it affects performance:
 
 - Each [page](../pages-and-extents-architecture-guide.md#pages) in the database can contain a variable number of rows. If rows take all space on a page, page density is 100%. If a page is empty, page density is 0%. If a page with 100% density is split in two pages to accommodate a new row, the density of the two new pages is approximately 50%.
-- When page density is low, more pages are required to store the same amount of data. This means that more I/O is necessary to read and write this data, and more memory is necessary to cache this data. When memory is limited, fewer pages required by a query are cached, causing even more disk I/O. Consequently, low page density negatively impacts performance.
-- When [!INCLUDE [ssDE-md](../../includes/ssde-md.md)] adds rows to a page during index creation, rebuild, or reorganization, it doesn't fill the page fully if the [fill factor](specify-fill-factor-for-an-index.md) for the index is set to a value other than 100 (or 0, which is equivalent in this context). This causes lower page density, and similarly adds I/O overhead and negatively impacts performance.
+- When page density is low, more pages are required to store the same amount of data. This means that more I/O is necessary to read and write this data, and more memory is necessary to cache this data. When memory is limited, fewer pages required by a query are cached, causing even more disk I/O. Consequently, low page density negatively affects performance.
+- When [!INCLUDE [ssDE-md](../../includes/ssde-md.md)] adds rows to a page during index creation, rebuild, or reorganization, it doesn't fill the page fully if the [fill factor](specify-fill-factor-for-an-index.md) for the index is set to a value other than 100 (or 0, which is equivalent in this context). This causes lower page density, and similarly adds I/O overhead and negatively affects performance.
 - Low page density can increase the number of intermediate B-tree levels. This moderately increases CPU and I/O cost of finding leaf level pages in index scans and seeks.
-- When the Query Optimizer compiles a query plan, it considers the cost of I/O needed to read the data required by the query. With low page density, there are more pages to read, therefore the cost of I/O is higher. This can impact query plan choice. For example, as page density decreases over time due to page splits, the optimizer can compile a different plan for the same query, with a different performance and resource consumption profile.
+- When the Query Optimizer compiles a query plan, it considers the cost of I/O needed to read the data required by the query. With low page density, there are more pages to read, therefore the cost of I/O is higher. This can affect query plan choice. For example, as page density decreases over time due to page splits, the optimizer can compile a different plan for the same query, with a different performance and resource consumption profile.
 
 > [!TIP]  
 > In many workloads, increasing page density results in a greater positive performance impact than reducing fragmentation.
@@ -71,7 +71,7 @@ What is **page density** (also known as page fullness) and how it impacts perfor
 
 Both fragmentation and page density are among the factors to consider when deciding whether to perform index maintenance, and which maintenance method to use.
 
-Fragmentation is defined differently for [rowstore](clustered-and-nonclustered-indexes-described.md) and [columnstore](columnstore-indexes-overview.md) indexes. For rowstore indexes, [sys.dm_db_index_physical_stats()](../system-dynamic-management-views/sys-dm-db-index-physical-stats-transact-sql.md) lets you determine fragmentation and page density in a specific index or in multiple indexes. For partitioned indexes, `sys.dm_db_index_physical_stats()` provides this information for each partition.
+Fragmentation is defined differently for [rowstore](clustered-and-nonclustered-indexes-described.md) and [columnstore](columnstore-indexes-overview.md) indexes. For rowstore indexes, [sys.dm_db_index_physical_stats()](../system-dynamic-management-objects/sys-dm-db-index-physical-stats-transact-sql.md) lets you determine fragmentation and page density in a specific index or in multiple indexes. For partitioned indexes, `sys.dm_db_index_physical_stats()` provides this information for each partition.
 
 The result set returned by `sys.dm_db_index_physical_stats` includes the following columns:
 
@@ -80,7 +80,7 @@ The result set returned by `sys.dm_db_index_physical_stats` includes the followi
 | `avg_fragmentation_in_percent` | Logical fragmentation (out-of-order pages in the index). |
 | `avg_page_space_used_in_percent` | Average page density. |
 
-For compressed row groups in columnstore indexes, fragmentation is defined as the ratio of deleted rows to total rows, expressed as a percentage. [sys.dm_db_column_store_row_group_physical_stats](../system-dynamic-management-views/sys-dm-db-column-store-row-group-physical-stats-transact-sql.md) lets you determine the number of total and deleted rows per row group in a specific index, all indexes on a table, or all indexes in a database.
+For compressed row groups in columnstore indexes, fragmentation is defined as the ratio of deleted rows to total rows, expressed as a percentage. [sys.dm_db_column_store_row_group_physical_stats](../system-dynamic-management-objects/sys-dm-db-column-store-row-group-physical-stats-transact-sql.md) lets you determine the number of total and deleted rows per row group in a specific index, all indexes on a table, or all indexes in a database.
 
 The result set returned by `sys.dm_db_column_store_row_group_physical_stats` includes the following columns:
 
@@ -109,14 +109,11 @@ You can reduce index fragmentation and increase page density by using one of the
 - Reorganize an index
 - Rebuild an index
 
-> [!TIP]  
-> For a low overhead alternative to index reorganize and rebuild, see [Automatic index compaction (preview)](automatic-index-compaction.md).
-
 For [partitioned](../partitions/partitioned-tables-and-indexes.md) indexes, you can use either of the following methods on all partitions or a single partition of an index.
 
 ### Reorganize an index
 
-Reorganizing an index is less resource intensive than rebuilding an index. For that reason it should be your preferred index maintenance method, unless there's a specific reason to use index rebuild. Reorganize is always an online operation. This means long-term object-level locks aren't held and queries or updates to the underlying table can continue during the `ALTER INDEX ... REORGANIZE` operation.
+Reorganizing an index is less resource intensive than rebuilding an index. For that reason it should be your preferred index maintenance method, unless there's a specific reason to use index rebuild. Reorganize is always an online operation. This means long-term object-level locks aren't held and queries or updates to the underlying table can continue during the `ALTER INDEX ... REORGANIZE` operation. However, on a heavily fragmented index, or on an index with low page density, reorganize can generate more transaction log than a rebuild.
 
 - For [rowstore indexes](clustered-and-nonclustered-indexes-described.md), the [!INCLUDE [ssDE-md](../../includes/ssde-md.md)] defragments only the leaf level of clustered and nonclustered indexes on tables and views. It physically reorders the leaf-level pages to match the logical order of the leaf nodes, left to right. Reorganizing also compacts index pages to make page density equal to the [fill factor](specify-fill-factor-for-an-index.md) of the index. To view the fill factor setting, use [sys.indexes](../system-catalog-views/sys-indexes-transact-sql.md). For syntax examples, see [Examples - Rowstore reorganize](../../t-sql/statements/alter-index-transact-sql.md#examples-rowstore-indexes).
 - When using [columnstore indexes](columnstore-indexes-overview.md), the delta store can end up with multiple small row groups after inserting, updating, and deleting data over time. Reorganizing a columnstore index forces delta store row groups into compressed row groups in columnstore, and combines smaller compressed row groups into larger row groups. The reorganize operation also physically removes rows that are marked as deleted in the columnstore. Reorganizing a columnstore index can require additional CPU resources to compress data. While the operation is running, performance can slow. However, once data is compressed, query performance improves. For syntax examples, see [Examples - Columnstore reorganize](../../t-sql/statements/alter-index-transact-sql.md#examples-columnstore-indexes).
@@ -282,7 +279,10 @@ There are specific but uncommon scenarios when one-time or periodic index mainte
   - [Manage file space for databases in Azure SQL Managed Instance](/azure/azure-sql/managed-instance/file-space-manage)
 
 > [!TIP]  
-> If you determine that index maintenance is necessary for your [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [ssazuremi](../../includes/ssazuremi-md.md)] workloads, you should either reorganize indexes, or use online index rebuild. This lets query workloads access tables while indexes are being rebuilt.
+> For a low overhead alternative to the traditional index maintenance (index reorganize and rebuild), see [Automatic index compaction](automatic-index-compaction.md).
+
+> [!TIP]  
+> If you determine that the traditional index maintenance is necessary for your [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [ssazuremi](../../includes/ssazuremi-md.md)] workloads, you should either reorganize indexes, or use online index rebuild. This approach lets query workloads access tables while indexes are being rebuilt.
 >
 > Additionally, making the operation resumable lets you avoid restarting it from the beginning if it gets interrupted by a planned or unplanned database failover. Using resumable index operations is particularly important when indexes are large.
 
@@ -345,7 +345,7 @@ dbo          ProspectiveBuyer      PK_ProspectiveBuyer_ProspectiveBuyerKey  CLUS
 dbo          DimCustomer           IX_DimCustomer_CustomerAlternateKey      NONCLUSTERED  0                            99.5197553743514               78          IN_ROW_DATA
 ```
 
-For more information, see [sys.dm_db_index_physical_stats](../system-dynamic-management-views/sys-dm-db-index-physical-stats-transact-sql.md).
+For more information, see [sys.dm_db_index_physical_stats](../system-dynamic-management-objects/sys-dm-db-index-physical-stats-transact-sql.md).
 
 ### Check the fragmentation of a columnstore index
 

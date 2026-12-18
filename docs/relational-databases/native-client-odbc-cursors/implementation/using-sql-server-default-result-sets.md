@@ -1,8 +1,8 @@
 ---
 title: "Using SQL Server Default Result Sets"
 description: "Using SQL Server Default Result Sets"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -16,7 +16,7 @@ helpviewer_keywords:
   - "ODBC applications, cursors"
 ---
 # Using SQL Server Default Result Sets
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   The default ODBC cursor attributes are:  
   
@@ -38,7 +38,6 @@ szErrorMsg: "[Microsoft][SQL Server Native Client]
                 Connection is busy with results for another hstmt."  
 ```  
   
-## See Also  
- [How Cursors Are Implemented](../../../relational-databases/native-client-odbc-cursors/implementation/how-cursors-are-implemented.md)  
-  
-  
+## Related content
+
+- [How Cursors Are Implemented](how-cursors-are-implemented.md)

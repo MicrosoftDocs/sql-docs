@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_cryptographic_provider_algorithms (Transact-SQL)"
 description: sys.dm_cryptographic_provider_algorithms (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "06/10/2016"
 ms.service: sql
 ms.subservice: system-objects
@@ -55,6 +55,7 @@ SELECT * FROM sys.dm_cryptographic_provider_algorithms(1234567);
 GO  
 ```  
   
-## See Also  
- [Extensible Key Management &#40;EKM&#41;](../security/encryption/extensible-key-management-ekm.md)   
- [Security-Related Dynamic Management Views and Functions &#40;Transact-SQL&#41;](security-related-dynamic-management-views-and-functions-transact-sql.md)
+## Related content
+
+- [Extensible Key Management (EKM)](../security/encryption/extensible-key-management-ekm.md)
+- [Security-Related Dynamic Management Views and Functions (Transact-SQL)](security-related-dynamic-management-views-and-functions-transact-sql.md)

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpsubscriptionerrors (Transact-SQL)"
 description: sp_helpsubscriptionerrors returns all transactional replication errors for a given subscription.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -87,5 +87,5 @@ Only members of the **sysadmin** fixed server role or **db_owner** fixed databas
 
 ## Related content
 
-- [sp_helpsubscription (Transact-SQL)](sp-helpsubscription-transact-sql.md)
-- [sp_helpsubscription_properties (Transact-SQL)](sp-helpsubscription-properties-transact-sql.md)
+- [sys.sp_helpsubscription (Transact-SQL)](sp-helpsubscription-transact-sql.md)
+- [sys.sp_helpsubscription_properties (Transact-SQL)](sp-helpsubscription-properties-transact-sql.md)

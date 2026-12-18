@@ -1,8 +1,8 @@
 ---
 title: "Specify Synchronization Schedules"
 description: Learn how to specify synchronization schedules in SQL Server by using SQL Server Management Studio, Transact-SQL, or Replication Management Objects.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -21,16 +21,6 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   This topic describes how to specify synchronization schedules in [!INCLUDE[ssnoversion](../../includes/ssnoversion-md.md)] by using [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)], [!INCLUDE[tsql](../../includes/tsql-md.md)], or Replication Management Objects (RMO). When you create a subscription, you can define a synchronization schedule that controls when the replication agent for the subscription will run. If you do not specify scheduling parameters, the subscription will use the default schedule.  
   
  Subscriptions are synchronized by the Distribution Agent (for snapshot and transactional replication) or the Merge Agent (for merge replication). Agents can run continuously, run on demand, or run on a schedule.  
-  
- **In This Topic**  
-  
--   **To specify synchronization schedules, using:**  
-  
-     [SQL Server Management Studio](#SSMSProcedure)  
-  
-     [Transact-SQL](#TsqlProcedure)  
-  
-     [Replication Management Objects (RMO)](#RMOProcedure)  
   
 ##  <a name="SSMSProcedure"></a> Using SQL Server Management Studio  
  Specify synchronization schedules on the **Synchronization Schedule** page of the New Subscription Wizard. For more information about accessing this wizard, see [Create a Push Subscription](../../relational-databases/replication/create-a-push-subscription.md) and [Create a Pull Subscription](../../relational-databases/replication/create-a-pull-subscription.md).  
@@ -53,7 +43,7 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 #### To specify synchronization schedules  
   
-1.  On the **SynchronizationSchedule** page of the New Subscription Wizard, select one of the following values from the **Agent Schedule** drop-down list for each subscription you are creating:  
+1.  On the **SynchronizationSchedule** page of the New Subscription Wizard, select one of the following values from the **Agent Schedule** dropdown list for each subscription you are creating:  
   
     -   **Run continuously**  
   
@@ -77,7 +67,7 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 5.  On the **Schedules** page of the **Job Properties - \<JobName>** dialog box, click **Edit.**  
   
-6.  In the **Job Schedule Properties** dialog box, select a value from the **Schedule Type** drop-down list:  
+6.  In the **Job Schedule Properties** dialog box, select a value from the **Schedule Type** dropdown list:  
   
     -   To specify that the agent should run continuously, select **Start automatically when SQL Server Agent starts**.  
   
@@ -99,7 +89,7 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 4.  On the **Schedules** page of the **Job Properties - \<JobName>** dialog box, click **Edit.**  
   
-5.  In the **Job Schedule Properties** dialog box, select a value from the **Schedule Type** drop-down list:  
+5.  In the **Job Schedule Properties** dialog box, select a value from the **Schedule Type** dropdown list:  
   
     -   To specify that the agent should run continuously, select **Start automatically when SQL Server Agent starts**.  
   
@@ -121,7 +111,7 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 4.  On the **Schedules** page of the **Job Properties - \<JobName>** dialog box, click **Edit.**  
   
-5.  In the **Job Schedule Properties** dialog box, select a value from the **Schedule Type** drop-down list:  
+5.  In the **Job Schedule Properties** dialog box, select a value from the **Schedule Type** dropdown list:  
   
     -   To specify that the agent should run continuously, select **Start automatically when SQL Server Agent starts**.  
   
@@ -321,8 +311,8 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Replication Security Best Practices](../../relational-databases/replication/security/replication-security-best-practices.md)
-- [Subscribe to Publications](../../relational-databases/replication/subscribe-to-publications.md)
-- [Synchronize a Push Subscription](../../relational-databases/replication/synchronize-a-push-subscription.md)
-- [Synchronize a Pull Subscription](../../relational-databases/replication/synchronize-a-pull-subscription.md)
-- [Synchronize Data](../../relational-databases/replication/synchronize-data.md)
+- [Replication Security Best Practices](security/replication-security-best-practices.md)
+- [Subscribe to Publications](subscribe-to-publications.md)
+- [Synchronize a Push Subscription](synchronize-a-push-subscription.md)
+- [Synchronize a Pull Subscription](synchronize-a-pull-subscription.md)
+- [Synchronize Data](synchronize-data.md)

@@ -19,7 +19,7 @@ monikerRange: "=azure-sqldw-latest"
 ---
 # SET RECOMMENDATIONS (Transact-SQL)
 
-[!INCLUDE [asa](../../includes/applies-to-version/asa-dedicated-sqlpool-only.md)]
+[!INCLUDE [asa-md](../../includes/applies-to-version/asa-dedicated-sqlpool-only.md)]
 
 [!INCLUDE [synapse-fabric-migration](../../includes/synapse-fabric-migration.md)]
 
@@ -89,6 +89,6 @@ SELECT @recommendation;
 GO
 ```
 
-## Next steps
+## Related content
 
 - [Distribution Advisor in Azure Synapse SQL](/azure/synapse-analytics/sql/distribution-advisor)

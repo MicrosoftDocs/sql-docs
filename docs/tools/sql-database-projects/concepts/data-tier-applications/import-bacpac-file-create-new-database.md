@@ -1,9 +1,9 @@
 ---
 title: "Import a BACPAC File to Create a New Database"
 description: "Import a BACPAC File to create a new database."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: drskwier, wiassaf, maghan
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: drskwier, wiassaf
 ms.date: 03/11/2025
 ms.service: sql
 ms.subservice: sql-database-projects
@@ -48,7 +48,7 @@ Import a `.bacpac` file - to create a copy of the original database, with the da
 1. the **Deploy Database to Microsoft Azure SQL Database** Wizard in SQL Server Management Studio to deploy a database between an instance of the [!INCLUDE [ssDE](../../../../includes/ssde-md.md)] and a [!INCLUDE [ssazure-sqldb](../../../../includes/ssazure-sqldb.md)] server, or between two [!INCLUDE [ssazure-sqldb](../../../../includes/ssazure-sqldb.md)] servers
 1. the **SqlPackage** command-line utility
 
-## Before You Begin
+## Before you begin
 
 The import process builds a new database in two stages.
 
@@ -295,7 +295,7 @@ More information on the available parameters and properties can be found in the 
 
 ## Related content
 
-- [Import a BACPAC file to create a new Azure SQL database](/azure/azure-sql/database/database-import)
+- [Quickstart: Import a BACPAC file to a database in Azure SQL Database or Azure SQL Managed Instance](/azure/azure-sql/database/database-import)
 - [Data-tier applications (DAC) overview](overview.md)
 - [Export a BACPAC file](export-bacpac-file.md)
 - [SqlPackage](../../../sqlpackage/sqlpackage.md)

@@ -3,7 +3,7 @@ title: Use the system_health session
 description: The system_health Extended Events session is included with SQL Server. This session collects system data to troubleshoot database engine performance.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest, dfurman
+ms.reviewer: dfurman
 ms.date: 07/16/2025
 ms.service: sql
 ms.subservice: xevents
@@ -81,6 +81,6 @@ There's no built-in `system_health` Extended Event session in [!INCLUDE [ssazure
 
 - [Extended Events overview](extended-events.md)
 - [Database Engine events and errors](../errors-events/database-engine-events-and-errors.md)
-- [Messages (for errors) Catalog Views - sys.messages](../system-catalog-views/messages-for-errors-catalog-views-sys-messages.md)
+- [Messages (for errors) catalog views - sys.messages](../system-catalog-views/messages-for-errors-catalog-views-sys-messages.md)
 - [Extended Events Tools](extended-events-tools.md)
 - [sys.fn_xe_file_target_read_file (Transact-SQL)](../system-functions/sys-fn-xe-file-target-read-file-transact-sql.md)

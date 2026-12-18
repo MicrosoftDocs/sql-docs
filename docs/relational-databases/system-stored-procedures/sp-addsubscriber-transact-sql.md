@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_addsubscriber (Transact-SQL)"
 description: sp_addsubscriber adds a new Subscriber to a Publisher, enabling it to receive publications.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -246,6 +246,6 @@ Only members of the **sysadmin** fixed server role can execute `sp_addsubscriber
 
 - [Create a push subscription](../replication/create-a-push-subscription.md)
 - [Create a Pull Subscription](../replication/create-a-pull-subscription.md)
-- [sp_changesubscriber (Transact-SQL)](sp-changesubscriber-transact-sql.md)
-- [sp_dropsubscriber (Transact-SQL)](sp-dropsubscriber-transact-sql.md)
-- [sp_helpsubscriberinfo (Transact-SQL)](sp-helpsubscriberinfo-transact-sql.md)
+- [sys.sp_changesubscriber (Transact-SQL)](sp-changesubscriber-transact-sql.md)
+- [sys.sp_dropsubscriber (Transact-SQL)](sp-dropsubscriber-transact-sql.md)
+- [sys.sp_helpsubscriberinfo (Transact-SQL)](sp-helpsubscriberinfo-transact-sql.md)

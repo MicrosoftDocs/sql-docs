@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpmergearticle (Transact-SQL)"
 description: "Returns information about an article. This stored procedure is executed at the Publisher on the publication database or at a republishing Subscriber on the subscription database."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -104,7 +104,7 @@ Only members of the **db_owner** fixed database role in the publication database
 ## Related content
 
 - [View and Modify Article Properties](../replication/publish/view-and-modify-article-properties.md)
-- [sp_addmergearticle (Transact-SQL)](sp-addmergearticle-transact-sql.md)
-- [sp_changemergearticle (Transact-SQL)](sp-changemergearticle-transact-sql.md)
-- [sp_dropmergearticle (Transact-SQL)](sp-dropmergearticle-transact-sql.md)
+- [sys.sp_addmergearticle (Transact-SQL)](sp-addmergearticle-transact-sql.md)
+- [sys.sp_changemergearticle (Transact-SQL)](sp-changemergearticle-transact-sql.md)
+- [sys.sp_dropmergearticle (Transact-SQL)](sp-dropmergearticle-transact-sql.md)
 - [Replication stored procedures (Transact-SQL)](replication-stored-procedures-transact-sql.md)

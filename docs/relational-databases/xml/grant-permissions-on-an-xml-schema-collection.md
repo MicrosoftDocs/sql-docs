@@ -1,9 +1,9 @@
 ---
 title: "Grant Permissions on an XML Schema Collection"
 description: Learn how to grant permissions to create an XML schema collection and also to grant permissions on an XML schema collection object.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -71,12 +71,12 @@ The scenarios in the following examples illustrate how XML schema permissions wo
 
 The following example shows how to grant permissions so that a principal can create an XML schema collection. The example creates a sample database and a test user, `TestLogin1`. `TestLogin1` is then given `ALTER` permission on the relational schema and given `CREATE XML SCHEMA COLLECTION` permission on the database. With these permissions, `TestLogin1` succeeds in creating a sample XML schema collection.
 
+Connect directly to intended sample database and run the following code sample.
+
 ```sql
 SETUSER;
 GO
-USE master;
-GO
-CREATE LOGIN TestLogin1 WITH password='SQLSvrPwd1';
+CREATE LOGIN TestLogin1 WITH password='<strong password>';
 GO
 CREATE DATABASE SampleDBForSchemaPermissions;
 GO
@@ -114,8 +114,6 @@ GO
 -- Final cleanup
 SETUSER;
 GO
-USE master;
-GO
 DROP DATABASE SampleDBForSchemaPermissions;
 GO
 DROP LOGIN TestLogin1;
@@ -130,8 +128,6 @@ The example creates a test database and a login, `TestLogin1`. `TestLogin1` crea
 
 ```sql
 SETUSER
-GO
-USE master;
 GO
 CREATE LOGIN TestLogin1 WITH password='SQLSvrPwd1';
 GO
@@ -232,8 +228,6 @@ GO
 -- Final cleanup
 SETUSER;
 GO
-USE master;
-GO
 DROP DATABASE SampleDBForSchemaPermissions;
 GO
 DROP LOGIN TestLogin1;
@@ -247,9 +241,7 @@ A user must have ALTER permission to modify an existing XML schema collection in
 ```sql
 SETUSER;
 GO
-USE master;
-GO
-CREATE LOGIN TestLogin1 WITH password='SQLSvrPwd1';
+CREATE LOGIN TestLogin1 WITH password='<strong password>';
 GO
 CREATE DATABASE SampleDBForSchemaPermissions;
 GO
@@ -307,8 +299,6 @@ GO
 -- Final cleanup
 SETUSER;
 GO
-USE master;
-GO
 DROP DATABASE SampleDBForSchemaPermissions;
 GO
 DROP LOGIN TestLogin1;
@@ -332,9 +322,9 @@ This example does the following:
 - `TestLogin2` becomes the owner of the XML schema collection in `myOtherDBSchema`, without changing the relational schema of the XML schema collection.
 
 ```sql
-CREATE LOGIN TestLogin1 with password='SQLSvrPwd1';
+CREATE LOGIN TestLogin1 with password='<strong password>';
 GO
-CREATE LOGIN TestLogin2 with password='SQLSvrPwd2';
+CREATE LOGIN TestLogin2 with password='<strong password>';
 GO
 CREATE DATABASE SampleDBForSchemaPermissions;
 GO
@@ -425,8 +415,6 @@ GO
 -- Final cleanup
 SETUSER;
 GO
-USE master;
-GO
 DROP DATABASE SampleDBForSchemaPermissions;
 GO
 DROP LOGIN TestLogin1;
@@ -441,8 +429,6 @@ The following example shows how to grant VIEW DEFINITION permissions for an XML 
 ```sql
 SETUSER;
 GO
-USE master;
-GO
 IF EXISTS( SELECT * FROM sysdatabases WHERE name='permissionsDB' )
    DROP DATABASE permissionsDB;
 GO
@@ -451,7 +437,7 @@ IF EXISTS( SELECT * FROM sys.sql_logins WHERE name='schemaUser' )
 GO
 CREATE DATABASE permissionsDB;
 GO
-CREATE LOGIN schemaUser WITH PASSWORD='Pass#123',DEFAULT_DATABASE=permissionsDB;
+CREATE LOGIN schemaUser WITH PASSWORD='<password>',DEFAULT_DATABASE=permissionsDB;
 GO
 GRANT CONNECT SQL TO schemaUser;
 GO
@@ -502,10 +488,9 @@ SELECT XML_SCHEMA_NAMESPACE(N'dbo',N'MySC');
 GO
 ```
 
-## See also
+## Related content
 
-- [XML Data &#40;SQL Server&#41;](../../relational-databases/xml/xml-data-sql-server.md)
-- [Compare Typed XML to Untyped XML](../../relational-databases/xml/compare-typed-xml-to-untyped-xml.md)
-- [XML Schema Collections &#40;SQL Server&#41;](../../relational-databases/xml/xml-schema-collections-sql-server.md)
-- [Requirements and Limitations for XML Schema Collections on the Server](../../relational-databases/xml/requirements-and-limitations-for-xml-schema-collections-on-the-server.md)
-
+- [XML data (SQL Server)](xml-data-sql-server.md)
+- [Compare typed XML to untyped XML](compare-typed-xml-to-untyped-xml.md)
+- [XML schema collections (SQL Server)](xml-schema-collections-sql-server.md)
+- [Requirements and limitations for XML schema collections on the server](requirements-and-limitations-for-xml-schema-collections-on-the-server.md)

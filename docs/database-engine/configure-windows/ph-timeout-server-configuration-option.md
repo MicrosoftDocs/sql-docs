@@ -1,8 +1,8 @@
 ---
 title: "Server configuration: PH timeout"
 description: "Learn about the PH timeout option. See how it limits the time that the full-text protocol handler allots for connecting to a SQL Server database."
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -34,4 +34,4 @@ When attempting to fetch a data row, if the protocol handler can't connect to SQ
 - [Full-Text Search](../../relational-databases/search/full-text-search.md)
 - [RECONFIGURE (Transact-SQL)](../../t-sql/language-elements/reconfigure-transact-sql.md)
 - [Server configuration options](server-configuration-options-sql-server.md)
-- [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)

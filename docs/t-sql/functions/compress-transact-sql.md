@@ -1,9 +1,9 @@
 ---
 title: "COMPRESS (Transact-SQL)"
 description: "The COMPRESS function compresses the input expression, using the Gzip algorithm."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 08/28/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -110,4 +110,3 @@ WHERE datemodified < @startOfYear;
 ## Related content
 
 - [DECOMPRESS (Transact-SQL)](decompress-transact-sql.md)
-

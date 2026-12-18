@@ -1,8 +1,8 @@
 ---
 title: "Connect to a Microsoft Azure Subscription"
 description: Register an Azure Blob Storage container with your instance of SQL Server, which creates a shared access signature, stored access policy, and SQL Server Credential.
-author: MashaMSFT
-ms.author: mathoma
+author: dnethi
+ms.author: dinethi
 ms.date: 12/04/2023
 ms.service: sql
 ms.subservice: backup-restore
@@ -43,4 +43,4 @@ Button will generate a stored access policy and shared access signature and then
   
 ## Related content
 
-- [SQL Server backup to URL for Microsoft Azure Blob Storage](sql-server-backup-to-url.md)
+- [SQL Server backup to URL for Azure Blob Storage](sql-server-backup-to-url.md)

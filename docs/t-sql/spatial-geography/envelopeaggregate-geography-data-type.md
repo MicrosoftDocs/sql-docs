@@ -25,7 +25,7 @@ Returns a bounding object for a given set of **geography** objects. The resultin
   
 ## Syntax  
   
-```  
+```sql  
   
 EnvelopeAggregate ( geography_operand )  
 ```  
@@ -50,6 +50,11 @@ EnvelopeAggregate ( geography_operand )
 ## Examples  
  The following example performs a `EnvelopeAggregate` on a set of **geography** location points within a city.  
   
+ ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+ > [!NOTE]
+ > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+ ::: moniker-end
+
  ```sql
  USE AdventureWorks2022  
  GO  
@@ -60,7 +65,6 @@ EnvelopeAggregate ( geography_operand )
  GROUP BY City;
  ```  
   
-## See Also  
- [Extended Static Geography Methods](../../t-sql/spatial-geography/extended-static-geography-methods.md)  
-  
-  
+## Related content
+
+- [Extended Static Geography Methods](extended-static-geography-methods.md)

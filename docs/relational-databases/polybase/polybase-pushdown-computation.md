@@ -2,8 +2,8 @@
 title: "Pushdown Computations in PolyBase"
 titleSuffix: SQL Server
 description: Enable pushdown computation to improve performance of queries on your Hadoop cluster. You can select a subset of rows/columns in an external table for pushdown.
-author: markingmyname
-ms.author: maghan
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: nathansc, hudequei
 ms.date: 02/10/2026
 ms.service: sql
@@ -365,7 +365,7 @@ OPTION (DISABLE EXTERNALPUSHDOWN);
 
 ## Related content
 
-- [Data virtualization with PolyBase in SQL Server](overview.md)
+- [PolyBase overview](overview.md)
 - [How to tell if external pushdown occurred](polybase-how-to-tell-pushdown-computation.md)
 - [Configure PolyBase to access external data in S3-compatible object storage](polybase-configure-s3-compatible.md)
 - [Virtualize parquet file in a S3-compatible object storage with PolyBase](polybase-virtualize-parquet-file.md)

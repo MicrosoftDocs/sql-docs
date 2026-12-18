@@ -1,9 +1,9 @@
 ---
 title: "SAP ASE to SQL Server: Migration guide"
 description: "This guide teaches you how to migrate your SAP ASE databases to Microsoft SQL Server by using SQL Server Migration Assistant for SAP ASE (SSMA for SAP ASE)."
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: abhims14
+ms.author: abhishekum
+ms.reviewer: vanto
 ms.date: 01/15/2024
 ms.service: sql
 ms.subservice: migration-guide
@@ -49,7 +49,7 @@ To create an assessment:
 
 ### Validate the type mappings
 
-Before you perform a schema conversion, validate the default datatype mappings or change them based on requirements. You can go to the **Tools** menu and select **Project Settings**, or you can change type mapping for each table by selecting the table in **SAP ASE Metadata Explorer**.
+Before you perform a schema conversion, validate the default data type mappings or change them based on requirements. You can go to the **Tools** menu and select **Project Settings**, or you can change type mapping for each table by selecting the table in **SAP ASE Metadata Explorer**.
 
 ### Convert the schema
 

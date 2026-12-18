@@ -1,8 +1,8 @@
 ---
 title: "sys.fn_servershareddrives (Transact-SQL)"
 description: "sys.fn_servershareddrives (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 05/26/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -24,7 +24,7 @@ dev_langs:
   Returns the names of shared drives used by the clustered server.  
   
 > [!IMPORTANT]  
->  This  [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] system function is included for backward compatibility. We recommend that you use [sys.dm_io_cluster_valid_path_names &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-views/sys-dm-io-cluster-valid-path-names-transact-sql.md) instead.  
+>  This  [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] system function is included for backward compatibility. We recommend that you use [sys.dm_io_cluster_valid_path_names &#40;Transact-SQL&#41;](../system-dynamic-management-objects/sys-dm-io-cluster-valid-path-names-transact-sql.md) instead.  
   
  :::image type="icon" source="../../includes/media/topic-link-icon.svg" border="false"::: [Transact-SQL syntax conventions](../../t-sql/language-elements/transact-sql-syntax-conventions-transact-sql.md)  
   
@@ -69,9 +69,8 @@ SELECT * FROM fn_servershareddrives();
   
  n  
   
-## See Also  
- [sys.dm_io_cluster_valid_path_names &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-views/sys-dm-io-cluster-valid-path-names-transact-sql.md)   
- [sys.dm_io_cluster_shared_drives &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-views/sys-dm-io-cluster-shared-drives-transact-sql.md)   
- [sys.fn_virtualservernodes &#40;Transact-SQL&#41;](../../relational-databases/system-functions/sys-fn-virtualservernodes-transact-sql.md)  
-  
-  
+## Related content
+
+- [sys.dm_io_cluster_valid_path_names (Transact-SQL)](../system-dynamic-management-objects/sys-dm-io-cluster-valid-path-names-transact-sql.md)
+- [sys.dm_io_cluster_shared_drives (Transact-SQL)](../system-dynamic-management-objects/sys-dm-io-cluster-shared-drives-transact-sql.md)
+- [sys.fn_virtualservernodes (Transact-SQL)](sys-fn-virtualservernodes-transact-sql.md)

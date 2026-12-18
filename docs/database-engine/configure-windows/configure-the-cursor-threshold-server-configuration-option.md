@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: cursor threshold"
 description: Learn about the cursor threshold option. See how its value affects whether SQL Server generates cursor keysets asynchronously, and find out how to configure it.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -88,5 +88,5 @@ The setting takes effect immediately without restarting the server.
 - [@@CURSOR_ROWS (Transact-SQL)](../../t-sql/functions/cursor-rows-transact-sql.md)
 - [RECONFIGURE (Transact-SQL)](../../t-sql/language-elements/reconfigure-transact-sql.md)
 - [Server configuration options](server-configuration-options-sql-server.md)
-- [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
 - [UPDATE STATISTICS (Transact-SQL)](../../t-sql/statements/update-statistics-transact-sql.md)

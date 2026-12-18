@@ -1,8 +1,8 @@
 ---
 title: "ISSAsynchStatus::GetStatus (Native Client OLE DB provider)"
 description: "ISSAsynchStatus::GetStatus (Native Client OLE DB provider)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -13,7 +13,7 @@ apiname: "ISSAsynchStatus::GetStatus (OLE DB)"
 apitype: "COM"
 ---
 # ISSAsynchStatus::GetStatus (Native Client OLE DB Provider)
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT]
 > [!INCLUDE[snac-removed-oledb-only](../../includes/snac-removed-oledb-only.md)]
@@ -115,8 +115,7 @@ HRESULT GetStatus(
   
  Calling **ISSAsynchStatus::GetStatus** on an initialized data source object or a populated rowset, or passing a value for *eOperation* other than DBASYNCHOP_OPEN, returns S_OK with *pulProgress* and *pulProgressMax* set to the same value. If **ISSAsynchStatus::GetStatus** is called on an object created from the execution of a command that updates, deletes, or inserts rows, both *pulProgress* and *pulProgressMax* indicate the total number of rows affected by the command.  
   
-## See Also  
- [Performing Asynchronous Operations](../../relational-databases/native-client/features/performing-asynchronous-operations.md)   
- [ISSAsynchStatus &#40;OLE DB&#41;](../../relational-databases/native-client-ole-db-interfaces/issasynchstatus-ole-db.md)  
-  
-  
+## Related content
+
+- [Performing Asynchronous Operations in SQL Server Native Client](../native-client/features/performing-asynchronous-operations.md)
+- [ISSAsynchStatus (Native Client OLE DB Provider)](issasynchstatus-ole-db.md)

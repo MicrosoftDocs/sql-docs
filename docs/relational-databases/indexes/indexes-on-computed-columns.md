@@ -1,9 +1,9 @@
 ---
 title: Indexes on computed columns
 description: Learn how to create indexes on computed columns
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: thesqlsith
+ms.author: derekw
+ms.reviewer: vanto
 ms.date: 10/14/2022
 ms.service: sql
 ms.subservice: table-view-index
@@ -121,9 +121,8 @@ This option enables you to create an index on a computed column when [!INCLUDE[s
 > [!NOTE]  
 > You can't create a [filtered index](create-filtered-indexes.md) on a computed column.
 
-## Next steps
+## Related content
 
-- [COLUMNPROPERTY (Transact-SQL)](../../t-sql/functions/columnproperty-transact-sql.md)  
-- [CREATE TABLE (Transact-SQL)](../../t-sql/statements/create-table-transact-sql.md)  
+- [COLUMNPROPERTY (Transact-SQL)](../../t-sql/functions/columnproperty-transact-sql.md)
+- [CREATE TABLE (Transact-SQL)](../../t-sql/statements/create-table-transact-sql.md)
 - [ALTER TABLE (Transact-SQL)](../../t-sql/statements/alter-table-transact-sql.md)
-

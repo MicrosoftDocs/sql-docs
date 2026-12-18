@@ -3,7 +3,7 @@ title: "EDGE_ID_FROM_PARTS (Transact-SQL)"
 description: "EDGE_ID_FROM_PARTS (Transact-SQL)"
 author: "WilliamDAssafMSFT"
 ms.author: "wiassaf"
-ms.date: 08/16/2022
+ms.date: 08/25/2026
 ms.service: sql
 ms.subservice: t-sql
 ms.topic: reference
@@ -19,9 +19,10 @@ dev_langs:
 monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # EDGE_ID_FROM_PARTS (Transact-SQL)
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance FabricSQLDB](../../includes/applies-to-version/sqlserver2017-asdb-asdbmi-fabricsqldb.md)]
 
-Returns the character representation (JSON) of the edge ID for a given object ID and graph ID.
+[!INCLUDE [SQL Server 2017 Azure SQL Database Azure SQL Managed Instance SQL database in Fabric](../../includes/applies-to-version/sqlserver2017-asdb-asdbmi-fabricsqldb.md)]
+
+In SQL Graph tables, the `EDGE_ID_FROM_PARTS` function returns the character representation (JSON) of the edge ID for a given object ID and graph ID.
 
 ## Syntax  
   
@@ -50,6 +51,8 @@ Returns an **nvarchar(1000)** character representation (JSON) of the edge ID. Th
 - `EDGE_ID_FROM_PARTS` is useful in cases involving bulk insert of data into an edge table, when the source data has a suitable natural or surrogate key with an integer data type.
 - The value returned from `EDGE_ID_FROM_PARTS` can be used to populate the `$edge_id` column in an edge table.
 - For `EDGE_ID_FROM_PARTS` to return valid character representation (JSON) of an edge ID, the `object_id` parameter must correspond to an existing edge table. The `graph_id` parameter can be any valid integer, but it need not exist in that edge table. If any of these checks fail, `EDGE_ID_FROM_PARTS` returns NULL.
+
+Graph tables were introduced in SQL Server 2017. The `EDGE_ID_FROM_PARTS` function isn't available in SQL Server 2016 or in Fabric Data Warehouse.
   
 ## Examples
 
@@ -69,12 +72,11 @@ FROM OPENROWSET (BULK 'person_likes_restaurant.csv',
 ;
 ```  
 
-## See also  
+## Related content
 
-- [SQL Graph Architecture](../../relational-databases/graphs/sql-graph-architecture.md)  
-- [SQL Graph Database Sample](../../relational-databases/graphs/sql-graph-sample.md)
-- [OPENROWSET Bulk Rowset Provider](../../relational-databases/import-export/bulk-import-large-object-data-with-openrowset-bulk-rowset-provider.md)
-- [NODE_ID_FROM_PARTS](./node-id-from-parts-transact-sql.md)
-- [GRAPH_ID_FROM_EDGE_ID](./graph-id-from-edge-id-transact-sql.md)
-- [GRAPH_ID_FROM_NODE_ID](./graph-id-from-node-id-transact-sql.md)
-
+- [SQL Graph Architecture](../../relational-databases/graphs/sql-graph-architecture.md)
+- [Create a graph database and run some pattern matching queries using T-SQL](../../relational-databases/graphs/sql-graph-sample.md)
+- [Bulk import large-object data with OPENROWSET Bulk Rowset Provider (SQL Server)](../../relational-databases/import-export/bulk-import-large-object-data-with-openrowset-bulk-rowset-provider.md)
+- [NODE_ID_FROM_PARTS (Transact-SQL)](node-id-from-parts-transact-sql.md)
+- [GRAPH_ID_FROM_EDGE_ID (Transact-SQL)](graph-id-from-edge-id-transact-sql.md)
+- [GRAPH_ID_FROM_NODE_ID (Transact-SQL)](graph-id-from-node-id-transact-sql.md)

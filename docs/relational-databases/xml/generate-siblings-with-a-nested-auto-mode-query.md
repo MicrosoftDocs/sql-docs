@@ -1,9 +1,9 @@
 ---
 title: "Generate Siblings with a Nested AUTO Mode Query"
 description: Learn how to generate XML siblings by using a nested AUTO mode query as an alternative to using EXPLICIT mode.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -163,7 +163,6 @@ Because the `TYPE` directive returns a query result as **xml** type, you can que
     FOR XML AUTO, TYPE ) as T(XmlCol);
     ```
 
-## See also
+## Related content
 
-- [Use Nested FOR XML Queries](../../relational-databases/xml/use-nested-for-xml-queries.md)
-
+- [Use nested FOR XML queries](use-nested-for-xml-queries.md)

@@ -2,8 +2,8 @@
 title: "IClientVirtualDeviceSet2::GetConfiguration"
 titleSuffix: SQL Server VDI reference
 description: "This article provides reference for the IClientVirtualDeviceSet2::GetConfiguration command."
-author: MashaMSFT
-ms.author: mathoma
+author: dnethi
+ms.author: dinethi
 ms.date: 08/30/2019
 ms.service: sql
 ms.subservice: backup-restore
@@ -45,6 +45,6 @@ Upon successful execution, this contains the configuration selected by the serve
 
 This function blocks in an Alertable state. After successful invocation, the devices in the virtual device set may be opened.
 
-## Next steps
+## Related content
 
-For more information, see the [SQL Server virtual device interface reference overview](reference-virtual-device-interface.md).
+- [Virtual device interface (VDI) reference](reference-virtual-device-interface.md)

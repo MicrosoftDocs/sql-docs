@@ -3,7 +3,7 @@ title: "INTO Clause (Transact-SQL)"
 description: "SELECT - INTO Clause (Transact-SQL)"
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 02/02/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -28,11 +28,11 @@ helpviewer_keywords:
   - "row additions [SQL Server], INTO clause"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # SELECT - INTO clause (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricdw-fabricsqldb.md)]
 
 The `SELECT...INTO` statement creates a new table in the default filegroup and inserts the resulting rows from the query into it. For the complete `SELECT` syntax, see [SELECT](select-transact-sql.md).
 
@@ -204,6 +204,9 @@ WHERE name = 'AddressID';
 ### D. Create a table by specifying columns from a remote data source
 
 The following example demonstrates three methods of creating a new table on the local server from a remote data source. The example begins by creating a link to the remote data source. The linked server name, `MyLinkServer,` is then specified in the `FROM` clause of the first `SELECT...INTO` statement and in the `OPENQUERY` function of the second `SELECT...INTO` statement. The third `SELECT...INTO` statement uses the `OPENDATASOURCE` function, which specifies the remote data source directly instead of using the linked server name.
+
+> [!NOTE]
+> This linked server example doesn't apply to [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] or [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)]. The linked-server setup, four-part names, `OPENQUERY`, and `OPENDATASOURCE` aren't supported in [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] or [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
 
 ```sql
 USE master;

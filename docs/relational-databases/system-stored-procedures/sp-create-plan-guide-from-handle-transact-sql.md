@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_create_plan_guide_from_handle (Transact-SQL)"
 description: sp_create_plan_guide_from_handle creates one or more plan guides from a query plan in the plan cache.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -42,13 +42,13 @@ The name of the plan guide. *@name* is **sysname**, with no default. Plan guide 
 
 #### [ @plan_handle = ] *plan_handle*
 
-Identifies a batch in the plan cache. *@plan_handle* is **varbinary(64)**, with no default. *@plan_handle* can be obtained from the [sys.dm_exec_query_stats](../system-dynamic-management-views/sys-dm-exec-query-stats-transact-sql.md) dynamic management view.
+Identifies a batch in the plan cache. *@plan_handle* is **varbinary(64)**, with no default. *@plan_handle* can be obtained from the [sys.dm_exec_query_stats](../system-dynamic-management-objects/sys-dm-exec-query-stats-transact-sql.md) dynamic management view.
 
 #### [ @statement_start_offset = ] *statement_start_offset*
 
 Identifies the starting position of the statement within the batch of the specified *@plan_handle*. *@statement_start_offset* is **int**, with a default of `NULL`.
 
-The statement offset corresponds to the `statement_start_offset` column in the [sys.dm_exec_query_stats](../system-dynamic-management-views/sys-dm-exec-query-stats-transact-sql.md) dynamic management view.
+The statement offset corresponds to the `statement_start_offset` column in the [sys.dm_exec_query_stats](../system-dynamic-management-objects/sys-dm-exec-query-stats-transact-sql.md) dynamic management view.
 
 When `NULL` is specified or a statement offset isn't specified, a plan guide is created for each statement in the batch using the query plan for the specified plan handle. The resulting plan guides are equivalent to plan guides that use the `USE PLAN` query hint to force the use of a specific plan.
 
@@ -148,9 +148,9 @@ The following example creates a plan guide for two statements within a multistat
 ## Related content
 
 - [Database Engine stored procedures (Transact-SQL)](database-engine-stored-procedures-transact-sql.md)
-- [sys.dm_exec_query_stats (Transact-SQL)](../system-dynamic-management-views/sys-dm-exec-query-stats-transact-sql.md)
+- [sys.dm_exec_query_stats (Transact-SQL)](../system-dynamic-management-objects/sys-dm-exec-query-stats-transact-sql.md)
 - [Plan Guides](../performance/plan-guides.md)
-- [sp_create_plan_guide (Transact-SQL)](sp-create-plan-guide-transact-sql.md)
-- [sys.dm_exec_sql_text (Transact-SQL)](../system-dynamic-management-views/sys-dm-exec-sql-text-transact-sql.md)
-- [sys.dm_exec_text_query_plan (Transact-SQL)](../system-dynamic-management-views/sys-dm-exec-text-query-plan-transact-sql.md)
-- [sp_control_plan_guide (Transact-SQL)](sp-control-plan-guide-transact-sql.md)
+- [sys.sp_create_plan_guide (Transact-SQL)](sp-create-plan-guide-transact-sql.md)
+- [sys.dm_exec_sql_text (Transact-SQL)](../system-dynamic-management-objects/sys-dm-exec-sql-text-transact-sql.md)
+- [sys.dm_exec_text_query_plan (Transact-SQL)](../system-dynamic-management-objects/sys-dm-exec-text-query-plan-transact-sql.md)
+- [sys.sp_control_plan_guide (Transact-SQL)](sp-control-plan-guide-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_2518"
 description: "MSSQLSERVER_2518"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -30,6 +30,6 @@ This informational message indicates that the query processor could not provide 
 ## User Action  
 Enable CLR and rerun the DBCC statement.  
   
-## See Also  
-[Enabling CLR Integration](~/relational-databases/clr-integration/clr-integration-enabling.md)  
-  
+## Related content
+
+- [Enable CLR integration](../clr-integration/clr-integration-enabling.md)

@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: media retention"
 description: Learn about the media retention option. See how to use it to specify how long SQL Server retains transaction log and database backups.
-author: rwestMSFT
-ms.author: randolphwest
+author: dnethi
+ms.author: dinethi
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -89,4 +89,4 @@ The setting takes effect immediately without restarting the server.
 - [BACKUP (Transact-SQL)](../../t-sql/statements/backup-transact-sql.md)
 - [RECONFIGURE (Transact-SQL)](../../t-sql/language-elements/reconfigure-transact-sql.md)
 - [Server configuration options](server-configuration-options-sql-server.md)
-- [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: "Modify an Index"
 description: Modify an Index
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: "02/17/2017"
 ms.service: sql
 ms.subservice: table-view-index
@@ -22,15 +22,7 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
   
 > [!IMPORTANT]  
 >  Indexes created as the result of a PRIMARY KEY or UNIQUE constraint cannot be modified by using this method. Instead, the constraint must be modified.  
-  
- **In This Topic**  
-  
--   **To modify an index, using:**  
-  
-     [SQL Server Management Studio](#SSMSProcedure)  
-  
-     [Transact-SQL](#TsqlProcedure)  
-  
+
 ##  <a name="SSMSProcedure"></a> Using SQL Server Management Studio  
   
 #### To modify an index  
@@ -65,13 +57,12 @@ The following example uses ALTER INDEX to set several options on the index `AK_S
   
 1.  To add, remove, or change the position of an index column, you must drop and recreate the index.  
   
-## See Also  
- [CREATE INDEX &#40;Transact-SQL&#41;](../../t-sql/statements/create-index-transact-sql.md)   
- [ALTER INDEX &#40;Transact-SQL&#41;](../../t-sql/statements/alter-index-transact-sql.md)   
- [INDEXPROPERTY &#40;Transact-SQL&#41;](../../t-sql/functions/indexproperty-transact-sql.md)   
- [sys.indexes &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-indexes-transact-sql.md)   
- [sys.index_columns &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-index-columns-transact-sql.md)   
- [Set Index Options](../../relational-databases/indexes/set-index-options.md)   
- [Rename Indexes](../../relational-databases/indexes/rename-indexes.md)  
-  
-  
+## Related content
+
+- [CREATE INDEX (Transact-SQL)](../../t-sql/statements/create-index-transact-sql.md)
+- [ALTER INDEX (Transact-SQL)](../../t-sql/statements/alter-index-transact-sql.md)
+- [INDEXPROPERTY (Transact-SQL)](../../t-sql/functions/indexproperty-transact-sql.md)
+- [sys.indexes (Transact-SQL)](../system-catalog-views/sys-indexes-transact-sql.md)
+- [sys.index_columns (Transact-SQL)](../system-catalog-views/sys-index-columns-transact-sql.md)
+- [Set Index Options](set-index-options.md)
+- [Rename Indexes](rename-indexes.md)

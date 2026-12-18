@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpdistributor (Transact-SQL)"
 description: "Lists information about the Distributor, distribution database, working directory, and SQL Server Agent user account."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -170,5 +170,5 @@ The following result set columns are returned to all users.
 ## Related content
 
 - [View and Modify Distributor and Publisher Properties](../replication/view-and-modify-distributor-and-publisher-properties.md)
-- [sp_adddistpublisher (Transact-SQL)](sp-adddistpublisher-transact-sql.md)
-- [sp_dropdistpublisher (Transact-SQL)](sp-dropdistpublisher-transact-sql.md)
+- [sys.sp_adddistpublisher (Transact-SQL)](sp-adddistpublisher-transact-sql.md)
+- [sys.sp_dropdistpublisher (Transact-SQL)](sp-dropdistpublisher-transact-sql.md)

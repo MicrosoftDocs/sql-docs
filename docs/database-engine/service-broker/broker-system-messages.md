@@ -1,9 +1,9 @@
 ---
 title: Broker System Messages
 description: "Service Broker uses three system message types to communicate status and error information from Service Broker."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: maghan
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql
 ms.subservice: configuration

@@ -25,8 +25,11 @@ You can create a unique constraint in [!INCLUDE [ssnoversion](../../includes/ssn
   
 > [!NOTE]
 > For information on unique constraints in Azure Synapse Analytics, see [Primary key, foreign key, and unique key in Azure Synapse Analytics](/azure/sql-data-warehouse/sql-data-warehouse-table-constraints).
-  
-## <a id="Security"></a> <a name="Permissions"></a> Permissions
+
+<a id="Security"></a>
+<a id="Permissions"></a>
+
+## Permissions
 
 Requires ALTER permission on the table.  
 
@@ -40,7 +43,7 @@ Requires ALTER permission on the table.
   
 1. In the **Indexes/Keys** dialog box, select **Add**.  
   
-1. In the grid under **General**, select **Type** and choose **Unique Key** from the dropdown list box to the right of the property, and then select **Close**.  
+1. In the grid under **General**, select **Type** and choose **Unique Key** from the dropdown list to the right of the property, and then select **Close**.  
   
 1. On the **File** menu, select **Save _table name_**.  
 
@@ -54,6 +57,11 @@ Requires ALTER permission on the table.
   
 1. Copy and paste the following example into the query window and select **Execute**. The example creates the table `TransactionHistoryArchive4` and creates a unique constraint on the column `TransactionID`.  
   
+    ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+    > [!NOTE]
+    > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+    ::: moniker-end
+
     ```sql  
     USE AdventureWorks2022;  
     GO  
@@ -122,4 +130,4 @@ Requires ALTER permission on the table.
 
 - [ALTER TABLE (Transact-SQL)](../../t-sql/statements/alter-table-transact-sql.md)
 - [CREATE TABLE (Transact-SQL)](../../t-sql/statements/create-table-transact-sql.md)
-- [table_constraint (Transact-SQL)](../../t-sql/statements/alter-table-table-constraint-transact-sql.md)
+- [ALTER TABLE table_constraint (Transact-SQL)](../../t-sql/statements/alter-table-table-constraint-transact-sql.md)

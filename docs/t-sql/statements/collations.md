@@ -1,8 +1,8 @@
 ---
 title: "COLLATE (Transact-SQL)"
 description: "The COLLATE statement sets the collation of a database or table column, or casts a collation to character string expression, in the SQL Database Engine."
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.reviewer: wiassaf
 ms.date: 03/03/2025
 ms.service: sql
@@ -18,12 +18,12 @@ helpviewer_keywords:
   - "COLLATE clause"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 
 # COLLATE (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricdw-fabricsqldb.md)]
 
 Defines a collation of a database or table column, or a collation cast operation when applied to character string expression. Collation name can be either a Windows collation name or a SQL collation name. If not specified during database creation, the database is assigned the default collation of the instance of [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)]. If not specified during table column creation, the column is assigned the default collation of the database.
 
@@ -191,12 +191,11 @@ For additional examples that use **COLLATE**, see [CREATE DATABASE](../../t-sql/
 
 ## Related content
 
-- [ALTER TABLE](../../t-sql/statements/alter-table-transact-sql.md)
-- [Collation and Unicode Support](../../relational-databases/collations/collation-and-unicode-support.md)
-- [Collation Precedence](../../t-sql/statements/collation-precedence-transact-sql.md)
-- [Constants](../../t-sql/data-types/constants-transact-sql.md)
-- [CREATE DATABASE](../../t-sql/statements/create-database-transact-sql.md)
-- [CREATE TABLE](../../t-sql/statements/create-table-transact-sql.md)
-- [DECLARE @local_variable](../../t-sql/language-elements/declare-local-variable-transact-sql.md)
-- [Table data type](../../t-sql/data-types/table-transact-sql.md)
-
+- [ALTER TABLE (Transact-SQL)](alter-table-transact-sql.md)
+- [Collation and Unicode support](../../relational-databases/collations/collation-and-unicode-support.md)
+- [Collation precedence](collation-precedence-transact-sql.md)
+- [Constants (Transact-SQL)](../data-types/constants-transact-sql.md)
+- [CREATE DATABASE](create-database-transact-sql.md)
+- [CREATE TABLE (Transact-SQL)](create-table-transact-sql.md)
+- [DECLARE @local_variable (Transact-SQL)](../language-elements/declare-local-variable-transact-sql.md)
+- [table (Transact-SQL)](../data-types/table-transact-sql.md)

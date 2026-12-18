@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_server_accelerator_status (Transact-SQL)"
 description: "sys.dm_server_accelerator_status returns information about integrated offload and acceleration solutions that are available to the current instance of SQL Server."
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.reviewer: david.pless, wiassaf
 ms.date: 08/17/2022
 ms.service: sql
@@ -47,11 +47,10 @@ The `sys.dm_server_accelerator_status` lists available accelerators for your ver
 
 For documentation and support for mode_reason_desc values, see [Intel&reg; QuickAssist Technologies (QAT)](https://developer.intel.com/quickassist).
   
-## Next steps
+## Related content
 
- - [Hardware offload enabled configuration option](../../database-engine/configure-windows/hardware-offload-enable-configuration-option.md)
- - [Integrated acceleration and offloading](../integrated-acceleration/overview.md)
- - [BACKUP (Transact-SQL)](../../t-sql/statements/backup-transact-sql.md)
- - [RESTORE Statements (Transact-SQL)](../../t-sql/statements/restore-statements-transact-sql.md)
- - [ALTER SERVER CONFIGURATION (Transact-SQL)](../../t-sql/statements/alter-server-configuration-transact-sql.md)
-  
+- [Server configuration: hardware offload enabled](../../database-engine/configure-windows/hardware-offload-enable-configuration-option.md)
+- [Integrated acceleration and offloading](../integrated-acceleration/overview.md)
+- [BACKUP (Transact-SQL)](../../t-sql/statements/backup-transact-sql.md)
+- [RESTORE Statements (Transact-SQL)](../../t-sql/statements/restore-statements-transact-sql.md)
+- [ALTER SERVER CONFIGURATION (Transact-SQL)](../../t-sql/statements/alter-server-configuration-transact-sql.md)

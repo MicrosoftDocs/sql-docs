@@ -1,9 +1,9 @@
 ---
 title: "T-SQL Tutorial: Delete database objects"
 description: "This short lesson removes the objects that you created in Lesson 1 and Lesson 2, and then drops the database."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 04/19/2023
 ms.service: sql
 ms.subservice: t-sql
@@ -12,11 +12,11 @@ ms.custom:
   - ignite-2025
 helpviewer_keywords:
   - "deleting database objects"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # Lesson 3: Delete database objects
 
-[!INCLUDE[sql-asdb-asdbmi-pdw-fabricsqldb](../includes/applies-to-version/sql-asdb-asdbmi-pdw-fabricsqldb.md)]
+[!INCLUDE[sql-asdb-asdbmi-fabricsqldb](../includes/applies-to-version/sql-asdb-asdbmi-fabricsqldb.md)]
 
 > [!NOTE]  
 > The [Get Started Querying with Transact-SQL](/training/paths/get-started-querying-with-transact-sql/) learning path provides more in-depth content, along with practical examples.
@@ -24,6 +24,11 @@ monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=s
 This short lesson removes the objects that you created in Lesson 1 and Lesson 2, and then drops the database.
 
 Before you delete objects, make sure you are in the correct database:
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE TestData;
@@ -89,6 +94,11 @@ GO
 
 You can't remove the `TestData` database while you are in the database; therefore, first switch context to another database, and then use the `DROP` statement to remove the `TestData` database:
 
+  ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+  > [!NOTE]
+  > In [!INCLUDE [ssazure-sqldb](../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to the `master` database and run the rest of the code sample.
+  ::: moniker-end
+
   ```sql
   USE MASTER;
   GO
@@ -98,8 +108,8 @@ You can't remove the `TestData` database while you are in the database; therefor
 
 This concludes the Writing [!INCLUDE[tsql](../includes/tsql-md.md)] Statements tutorial. Remember, this tutorial is a brief overview and it doesn't describe all the options to the statements that are used. Designing and creating an efficient database structure and configuring secure access to the data requires a more complex database than that shown in this tutorial.
 
-## Next steps
+## Related content
 
-- [Back Up and Restore of SQL Server Databases](../relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases.md)
-- [Maintenance Plans](../relational-databases/maintenance-plans/maintenance-plans.md)
-- [sp_configure (Transact-SQL)](../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [Back up and restore of SQL Server databases](../relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases.md)
+- [Maintenance plans](../relational-databases/maintenance-plans/maintenance-plans.md)
+- [sys.sp_configure (Transact-SQL)](../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)

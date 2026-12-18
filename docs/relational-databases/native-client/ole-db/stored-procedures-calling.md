@@ -1,8 +1,8 @@
 ---
 title: "Calling a Stored Procedure (OLE DB)"
 description: "Stored Procedures - Calling in SQL Server Native Client"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -17,7 +17,7 @@ helpviewer_keywords:
   - "SQL Server Native Client OLE DB provider, stored procedures"
 ---
 # Stored Procedures - Calling in SQL Server Native Client
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-only](../../../includes/snac-removed-oledb-only.md)]
@@ -121,7 +121,6 @@ helpviewer_keywords:
 EXECUTE SalesByCategory 'Produce', '1995'  
 ```  
   
-## See Also  
- [Stored Procedures](../../../relational-databases/native-client/ole-db/stored-procedures.md)  
-  
-  
+## Related content
+
+- [Stored Procedures in SQL Server Native Client](stored-procedures.md)

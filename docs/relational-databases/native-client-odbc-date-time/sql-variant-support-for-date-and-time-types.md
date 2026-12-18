@@ -1,8 +1,8 @@
 ---
 title: "sql_variant Support for Date and Time Types"
 description: "sql_variant Support for Date and Time Types"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/03/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -11,7 +11,7 @@ helpviewer_keywords:
   - "sql_variant data type"
 ---
 # sql_variant Support for Date and Time Types
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   This topic describes how the **sql_variant** data type supports enhanced date and time functionality.  
   
@@ -50,7 +50,6 @@ helpviewer_keywords:
 |SQL_C_SS_TIME2|time|SQL_CA_SS_VARIANT_SQL_TYPE is ignored|  
 |SQL_C_SS_TIMESTAMPOFFSET|datetimeoffset|SQL_CA_SS_VARIANT_SQL_TYPE is ignored|  
   
-## See Also  
- [Date and Time Improvements &#40;ODBC&#41;](../../relational-databases/native-client-odbc-date-time/date-and-time-improvements-odbc.md)  
-  
-  
+## Related content
+
+- [Date and Time Improvements (ODBC)](date-and-time-improvements-odbc.md)

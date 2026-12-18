@@ -1,9 +1,9 @@
 ---
 title: Backup to URL Best Practices and Troubleshooting for Microsoft Azure Blob Storage
 description: Learn about best practices and troubleshooting tips for SQL Server backup and restores to Azure Blob Storage.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dnethi
+ms.author: dinethi
+ms.reviewer: vanto
 ms.date: 06/23/2026
 ms.service: sql
 ms.subservice: backup-restore
@@ -190,6 +190,6 @@ BackupIoRequest::ReportIoError: write failure on backup device 'https://storagea
 
 ## Related content
 
-- [Restore from backups stored in Azure](restoring-from-backups-stored-in-microsoft-azure.md)
+- [Restoring From Backups Stored in Microsoft Azure](restoring-from-backups-stored-in-microsoft-azure.md)
 - [BACKUP (Transact-SQL)](../../t-sql/statements/backup-transact-sql.md)
-- [RESTORE statements (Transact-SQL)](../../t-sql/statements/restore-statements-transact-sql.md)
+- [RESTORE Statements (Transact-SQL)](../../t-sql/statements/restore-statements-transact-sql.md)

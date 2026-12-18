@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_dbmmonitorchangemonitoring (Transact-SQL)"
 description: sp_dbmmonitorchangemonitoring changes the value of a database mirroring monitoring parameter.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -75,7 +75,7 @@ EXECUTE sp_dbmmonitorchangemonitoring 1, 5;
 ## Related content
 
 - [Monitoring Database Mirroring (SQL Server)](../../database-engine/database-mirroring/monitoring-database-mirroring-sql-server.md)
-- [sp_dbmmonitoraddmonitoring (Transact-SQL)](sp-dbmmonitoraddmonitoring-transact-sql.md)
+- [sys.sp_dbmmonitoraddmonitoring (Transact-SQL)](sp-dbmmonitoraddmonitoring-transact-sql.md)
 - [sp_dbmmonitordropmonitoring (Transact-SQL)](sp-dbmmonitordropmonitoring-transact-sql.md)
 - [sp_dbmmonitorhelpmonitoring (Transact-SQL)](sp-dbmmonitorhelpmonitoring-transact-sql.md)
-- [sp_dbmmonitorresults (Transact-SQL)](sp-dbmmonitorresults-transact-sql.md)
+- [sys.sp_dbmmonitorresults (Transact-SQL)](sp-dbmmonitorresults-transact-sql.md)

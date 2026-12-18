@@ -1,8 +1,8 @@
 ---
 title: "Troubleshoot Orphaned Users"
 description: Orphaned users occur when a database user login no longer exists in the `master` database. This article discusses how to identify and resolve orphaned users.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 02/23/2026
 ms.service: sql
 ms.subservice: high-availability
@@ -15,11 +15,11 @@ helpviewer_keywords:
   - "failover [SQL Server], managing metadata"
   - "database mirroring [SQL Server], metadata"
   - "users [SQL Server], orphaned"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017"
 ---
 # Troubleshoot orphaned users (SQL Server)
 
-[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 Users are orphaned in [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] when a database user is based on a login in the `master` database but the login no longer exists in `master`. This can occur when the login is deleted or when the database is moved to another server on which the login doesn't exist. This article describes how to find orphaned users and remap them to logins.
 
@@ -53,7 +53,7 @@ Users are orphaned in [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)]
 
 ## Detect orphaned users
 
-**For [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] and PDW**
+**For [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)]**
 
 To detect orphaned users in [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] based on missing [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] authentication logins, run the following statement in the user database:
 
@@ -98,7 +98,7 @@ In the `master` database, use the [CREATE LOGIN](../../t-sql/statements/create-l
 
 ```sql
 CREATE LOGIN <login_name>
-WITH PASSWORD = '<use_a_strong_password_here>',
+WITH PASSWORD = '<password>',
 SID = <SID>;
 ```
 
@@ -111,7 +111,7 @@ ALTER USER <user_name> WITH Login = <login_name>;
  When you re-create a missing login, the user can access the database by using the password provided. The user can then change the password of the login account by using the `ALTER LOGIN` statement:
 
 ```sql
-ALTER LOGIN <login_name> WITH PASSWORD = '<enterStrongPasswordHere>';
+ALTER LOGIN <login_name> WITH PASSWORD = '<new-password>';
 ```
 
 > [!IMPORTANT]
@@ -139,5 +139,5 @@ For more information, see [sp_change_users_login (Transact-SQL)](../../relationa
 - [sys.database_principals (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-principals-transact-sql.md)
 - [sys.server_principals (Transact-SQL)](../../relational-databases/system-catalog-views/sys-server-principals-transact-sql.md)
 - [sys.sql_logins (Transact-SQL)](../../relational-databases/system-catalog-views/sys-sql-logins-transact-sql.md)
-- [sp_change_users_login (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-change-users-login-transact-sql.md)
+- [sys.sp_change_users_login (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-change-users-login-transact-sql.md)
 - [Make your database portable by using contained databases](../../relational-databases/security/contained-database-users-making-your-database-portable.md)

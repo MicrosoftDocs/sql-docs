@@ -1,9 +1,9 @@
 ---
 title: "Install: PowerShell Desired State Configuration"
 description: "Install SQL Server by using PowerShell DSC and learn about the initial setup of a standalone instance of SQL Server 2017 on Windows Server 2016."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/03/2025
 ms.service: sql
 ms.subservice: install
@@ -214,5 +214,5 @@ PS C:\> & sqlcmd -S $env:COMPUTERNAME
 ## Related content
 
 - [Windows PowerShell Desired State Configuration Overview](/powershell/dsc/overview)
-- [Install and configure SQL Server on Windows from the command prompt](install-sql-server-from-the-command-prompt.md)
+- [Install, configure, or uninstall SQL Server on Windows from the command prompt](install-sql-server-from-the-command-prompt.md)
 - [Install SQL Server using a configuration file](install-sql-server-using-a-configuration-file.md)

@@ -1,8 +1,8 @@
 ---
 title: "MIN_ACTIVE_ROWVERSION (Transact-SQL)"
 description: "MIN_ACTIVE_ROWVERSION (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "03/03/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -126,9 +126,7 @@ GO
 --0x00000000000007E5  
 ```  
   
-## See Also  
- [@@DBTS &#40;Transact-SQL&#41;](../../t-sql/functions/dbts-transact-sql.md)   
- [rowversion &#40;Transact-SQL&#41;](../../t-sql/data-types/rowversion-transact-sql.md)  
-  
-  
+## Related content
 
+- [@@DBTS (Transact-SQL)](dbts-transact-sql.md)
+- [rowversion (Transact-SQL)](../data-types/rowversion-transact-sql.md)

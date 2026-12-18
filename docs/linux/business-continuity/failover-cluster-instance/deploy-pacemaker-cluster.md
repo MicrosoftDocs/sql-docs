@@ -1,10 +1,11 @@
 ---
-title: Deploy a Pacemaker Cluster for SQL Server on Linux
+title: Deploy a Pacemaker Cluster
+titleSuffix: SQL Server on Linux
 description: Learn to deploy a Linux Pacemaker cluster for a SQL Server Always On availability group (AG) or failover cluster instance (FCI).
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: amitkh, atsingh
-ms.date: 01/15/2026
+author: AttinderPalSingh
+ms.author: atsingh
+ms.reviewer: amitkh
+ms.date: 09/14/2026
 ms.service: sql
 ms.subservice: linux
 ms.topic: install-set-up-deploy
@@ -12,6 +13,7 @@ ms.custom:
   - intro-deployment
   - linux-related-content
   - sfi-image-nochange
+ai-usage: ai-assisted
 ---
 # Deploy a Pacemaker cluster for SQL Server on Linux
 
@@ -26,7 +28,7 @@ This tutorial describes the tasks required to deploy a Linux Pacemaker cluster f
 > - Install the high availability add-on and install Pacemaker.
 > - Prepare the nodes for Pacemaker (RHEL and Ubuntu only).
 > - Create the Pacemaker cluster.
-> - Install the SQL Server HA and SQL Server Agent packages.
+> - Install the SQL Server HA package.
 
 > [!NOTE]  
 > Starting in [!INCLUDE [sssql25-md](../../../includes/sssql25-md.md)], SUSE Linux Enterprise Server (SLES) isn't supported.
@@ -41,57 +43,7 @@ Use the following syntax to install the packages that make up the high availabil
 
 ### [Red Hat Enterprise Linux (RHEL)](#tab/rhel)
 
-1. Register the server using the following syntax. You're prompted for a valid username and password.
-
-   ```bash
-   sudo subscription-manager register
-   ```
-
-1. List the available pools for registration.
-
-   ```bash
-   sudo subscription-manager list --available
-   ```
-
-   For **RHEL 10**, use the following command:
-
-   ```bash
-   sudo subscription-manager repos --list
-   ```
-
-   From the list of available pools, note the pool ID for the high availability subscription.
-
-1. Run the following command to associate RHEL high availability with the subscription. In this example, `<PoolId>` is the pool ID for the high availability subscription from the previous step.
-
-   ```bash
-   sudo subscription-manager attach --pool=<PoolID>
-   ```
-
-1. Enable the repository to use the high availability add-on.
-
-   **RHEL 7**
-
-   ```bash
-   sudo subscription-manager repos --enable=rhel-ha-for-rhel-7-server-rpms
-   ```
-
-   **RHEL 8**
-
-   ```bash
-   sudo subscription-manager repos --enable=rhel-8-for-x86_64-highavailability-rpms
-   ```
-
-   **RHEL 9**
-
-   ```bash
-   sudo subscription-manager repos --enable=rhel-9-for-x86_64-highavailability-rpms
-   ```
-
-   **RHEL 10**
-
-   ```bash
-   sudo subscription-manager repos --enable=rhel-10-for-x86_64-highavailability-rpms
-   ```
+[!INCLUDE [ss-linux-cluster-pacemaker-rhel-ha-subscription](../../includes/cluster-pacemaker-rhel-ha-subscription.md)]
 
 1. Install Pacemaker.
 
@@ -108,14 +60,6 @@ Install the High Availability pattern in YaST, or install it as part of the main
 
 ### [Ubuntu](#tab/ubuntu)
 
-**Ubuntu 20.04**
-
-```bash
-sudo apt-get install pacemaker pcs fence-agents resource-agents
-```
-
-**Ubuntu 22.04** and later versions
-
 ```bash
 sudo apt-get install pacemaker pcs fence-agents resource-agents-base resource-agents-common resource-agents-extra
 ```
@@ -124,7 +68,7 @@ sudo apt-get install pacemaker pcs fence-agents resource-agents-base resource-ag
 
 ## Prepare the nodes for Pacemaker (RHEL and Ubuntu only)
 
-Pacemaker uses a user named `hacluster` that you create on the distribution. On RHEL and Ubuntu, the HA add-on installation creates this user.
+Pacemaker uses a user named `hacluster`. On RHEL and Ubuntu, the HA add-on installation creates this user.
 
 1. On each server that will serve as a node in the Pacemaker cluster, create the password for a user that the cluster uses. The examples use the name `hacluster`, but you can use any name. All nodes in the Pacemaker cluster must use the same name and password.
 
@@ -148,7 +92,7 @@ Pacemaker uses a user named `hacluster` that you create on the distribution. On 
 1. Enable the Pacemaker service on each possible node in the Pacemaker cluster.
 
    ```bash
-   sudo systemctl start pacemaker
+   sudo systemctl enable pacemaker
    ```
 
    On Ubuntu, you see the following error.
@@ -157,7 +101,7 @@ Pacemaker uses a user named `hacluster` that you create on the distribution. On 
    pacemaker Default-Start contains no runlevels, aborting.
    ```
 
-   This error is a known issue. Despite the error, enabling the Pacemaker service is successful. This bug will be fixed in a future update.
+   This error is a known issue. Despite the error, enabling the Pacemaker service is successful.
 
 1. Next, create and start the Pacemaker cluster. There's one difference between RHEL and Ubuntu at this step. While on both distributions, installing `pcs` configures a default configuration file for the Pacemaker cluster, on RHEL, running this command removes any existing configuration and creates a new cluster.
 
@@ -169,33 +113,13 @@ This section describes how to create and configure the cluster for each Linux di
 
 ### [Red Hat Enterprise Linux (RHEL)](#tab/rhel)
 
-1. Authorize the nodes. In these examples, `<NodeX>` is the name of each node.
-
-   **RHEL 7**
-
-   Replace `<password>` with the password for `hacluster`.
-
-   ```bash
-   sudo pcs cluster auth <Node1 Node2 ... NodeN> -u hacluster -p <password>
-   ```
-
-   **RHEL 8** and later versions
-
-   Manually enter the username and password for `hacluster` when prompted.
+1. Authorize the nodes. In these examples, `<NodeX>` is the name of each node. Manually enter the username and password for `hacluster` when prompted.
 
    ```bash
    sudo pcs host auth <Node1> <Node2> <Node3>
    ```
 
 1. Create the cluster. In this example, `PMClusterName` is the name you assign to the Pacemaker cluster.
-
-   **RHEL 7**
-
-   ```bash
-   sudo pcs cluster setup --name <PMClusterName> <Node1> <Node2> <Node3>
-   ```
-
-   **RHEL 8** and later versions
 
    ```bash
    sudo pcs cluster setup <PMClusterName> <Node1> <Node2> <Node3>
@@ -285,16 +209,6 @@ Configuring Ubuntu is similar to RHEL. However, there's one major difference: in
    sudo pcs cluster destroy
    ```
 
-1. Create the cluster. In this example, `PMClusterName` is the name you assign to the Pacemaker cluster, and `Nodelist` is the list of node names separated by a space.
-
-   **Ubuntu 20.04**
-
-   ```bash
-   sudo pcs cluster setup --name <PMClusterName Nodelist> --start --all --enable
-   ```
-
-   **Ubuntu 22.04** and later versions
-
 1. Authorize the nodes. In this example, `NodeX` is the name of the node.
 
    ```bash
@@ -306,7 +220,13 @@ Configuring Ubuntu is similar to RHEL. However, there's one major difference: in
    ```bash
    sudo pcs cluster setup <PMClusterName Nodelist>
    ```
-   
+
+1. Start the cluster on all nodes.
+
+   ```bash
+   sudo pcs cluster start --all
+   ```
+
 1. Enable the cluster to start when the computer starts.
 
    ```bash
@@ -323,11 +243,9 @@ Configuring Ubuntu is similar to RHEL. However, there's one major difference: in
 
 ## Install the SQL Server HA
 
-Use the following commands to install the SQL Server HA package and [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] Agent, if they aren't installed already. If you install the HA package after installing [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)], you must restart [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] for the change to take effect. These instructions assume that the repositories for the Microsoft packages are already set up, since [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] should be installed at this point.
+Use the following commands to install the SQL Server HA package if it isn't installed already. If you install the HA package after installing [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)], you must restart [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] for the change to take effect. These instructions assume that the repositories for the Microsoft packages are already set up, since [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] should be installed at this point.
 
-- If you don't use [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] Agent for log shipping or any other use, you don't need to start or configure it.
-
-- The other optional packages for [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] on Linux, [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] Full-Text Search (**mssql-server-fts**) and [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] Integration Services (**mssql-server-is**), aren't required for high availability, either for an FCI or an AG.
+- The other optional packages for [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] on Linux, [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] Full-Text Search (`mssql-server-fts`) and [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] Integration Services (`mssql-server-is`), aren't required for high availability, either for an FCI or an AG.
 
 ### [Red Hat Enterprise Linux (RHEL)](#tab/rhel)
 
@@ -360,7 +278,7 @@ In this tutorial, you learned how to deploy a Pacemaker cluster for SQL Server o
 > - Install the high availability add-on and install Pacemaker.
 > - Prepare the nodes for Pacemaker (RHEL and Ubuntu only).
 > - Create the Pacemaker cluster.
-> - Install the SQL Server HA and SQL Server Agent packages.
+> - Install the SQL Server HA package.
 
 To create and configure an availability group for SQL Server on Linux, see:
 

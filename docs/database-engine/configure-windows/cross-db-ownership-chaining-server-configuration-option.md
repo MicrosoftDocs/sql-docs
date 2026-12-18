@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: cross db ownership chaining"
 description: "Learn how to use the cross db ownership chaining option in SQL Server. View considerations for turning cross-database ownership chaining on and off."
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 11/19/2025
 ms.service: sql
 ms.subservice: configuration
@@ -63,5 +63,5 @@ You should avoid enabling cross-database ownership chaining at the instance leve
 - [ALTER DATABASE (Transact-SQL)](../../t-sql/statements/alter-database-transact-sql.md)
 - [CREATE DATABASE](../../t-sql/statements/create-database-transact-sql.md)
 - [Server configuration options](server-configuration-options-sql-server.md)
-- [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
 - [RECONFIGURE (Transact-SQL)](../../t-sql/language-elements/reconfigure-transact-sql.md)

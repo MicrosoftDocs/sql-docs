@@ -1,8 +1,8 @@
 ---
 title: "Date Time in SQL versions (ODBC)"
 description: "Enhanced Date and Time Type Behavior with Previous SQL Server Versions (ODBC)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: 12/18/2019
 ms.service: sql
 ms.subservice: native-client
@@ -11,7 +11,7 @@ helpviewer_keywords:
   - "date/time [ODBC], enhanced behavior with earlier SQL Server versions"
 ---
 # Enhanced Date and Time Type Behavior with Previous SQL Server Versions (ODBC)
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   This topic describes the expected behavior when a client application that uses enhanced date and time features communicates with a version of [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] earlier than [!INCLUDE[sql2008-md](../../includes/sql2008-md.md)], and when a client application using Microsoft Data Access Components, Windows Data Access Components, or a version of [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client earlier than [!INCLUDE[sql2008-md](../../includes/sql2008-md.md)] sends commands to a server that supports enhanced date and time features.  
   
@@ -53,7 +53,7 @@ helpviewer_keywords:
   
 -   Using a new type to gain additional fractional seconds precision or accuracy.  
   
--   Switching to datetime2 because this is the preferred date and time datatype.  
+-   Switching to datetime2 because this is the preferred date and time data type.  
   
 ### Column Metadata Returned by SQLColumns, SQLProcedureColumns, and SQLSpecialColumns  
  The following column values are returned for date/time types:  
@@ -101,5 +101,6 @@ helpviewer_keywords:
 ## Down-Level Server Behavior  
  When connected to a server instance of an earlier version that [!INCLUDE[sql2008-md](../../includes/sql2008-md.md)], any attempt to use the new server types or associated metadata codes and descriptor fields will result in SQL_ERROR being returned. A diagnostic record will be generated with SQLSTATE HY004 and the message "Invalid SQL data type for server version on connection", or with 07006 and "Restricted data type attribute violation".  
   
-## See Also  
- [Date and Time Improvements &#40;ODBC&#41;](../../relational-databases/native-client-odbc-date-time/date-and-time-improvements-odbc.md)  
+## Related content
+
+- [Date and Time Improvements (ODBC)](date-and-time-improvements-odbc.md)

@@ -1,8 +1,8 @@
 ---
 title: Configure the Windows Firewall to Allow SQL Server Access
 description: Learn how to configure the Windows Firewall to allow access to an instance of the SQL Server through the firewall.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 05/19/2025
 ms.service: sql
 ms.subservice: install
@@ -326,4 +326,4 @@ To verify which ports are listening, display active TCP connections and IP stati
 ## Related content
 
 - [Service overview and network port requirements for Windows](/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements)
-- [Azure SQL Database and Azure Synapse IP firewall rules](/azure/azure-sql/database/firewall-configure)
+- [Azure SQL Database IP firewall rules](/azure/azure-sql/database/firewall-configure)

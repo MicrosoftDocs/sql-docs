@@ -1,9 +1,9 @@
 ---
 title: "Specify Field and Row Terminators (SQL Server)"
 description: Field terminators and row terminators indicate to programs that read the data file where one field or row ends and another field or row begins.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: maghan
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: vanto
 ms.date: 03/30/2025
 ms.service: sql
 ms.subservice: data-movement
@@ -14,11 +14,11 @@ helpviewer_keywords:
   - "data formats [SQL Server], terminators"
   - "row terminators [SQL Server]"
   - "terminators [SQL Server]"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # Specify field and row terminators (SQL Server)
 
-[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics PDW Fabric SE Fabric DW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics Fabric SE Fabric DW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 For character data fields, optional terminating characters allow you to mark the end of each field in a data file with a *field terminator* and the end of each row with a *row terminator*. Terminating characters are one way to indicate to programs that read the data file where one field or row ends and another field or row begins.
 
@@ -199,6 +199,11 @@ The following example bulk imports the `Department-c-t.txt` data file using a `B
 
 In [!INCLUDE [ssManStudioFull](../../includes/ssmanstudiofull-md.md)] Query Editor, execute the following code:
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -214,9 +219,9 @@ GO
 
 ## Related content
 
-- [bcp Utility](../../tools/bcp-utility.md)
+- [bcp utility](../../tools/bcp/bcp-utility.md)
 - [BULK INSERT (Transact-SQL)](../../t-sql/statements/bulk-insert-transact-sql.md)
 - [OPENROWSET (Transact-SQL)](../../t-sql/functions/openrowset-transact-sql.md)
-- [Specify Field Length by Using bcp (SQL Server)](specify-field-length-by-using-bcp-sql-server.md)
+- [Specify field length by using bcp (SQL Server)](specify-field-length-by-using-bcp-sql-server.md)
 - [Specify prefix length in data files using bcp (SQL Server)](specify-prefix-length-in-data-files-by-using-bcp-sql-server.md)
 - [Specify file storage type using bcp (SQL Server)](specify-file-storage-type-by-using-bcp-sql-server.md)

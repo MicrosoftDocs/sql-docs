@@ -2,13 +2,14 @@
 title: Use Visual Studio Code to connect and query
 titleSuffix: Azure SQL Database & SQL Managed Instance
 description: Learn how to connect to Azure SQL Database or Azure SQL Managed Instance by using Visual Studio Code. Then, run Transact-SQL (T-SQL) statements to query and edit data.
-author: dzsquared
-ms.author: drskwier
-ms.reviewer: wiassaf, mathoma, randolphwest, maghan
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: wiassaf
 ms.date: 01/10/2025
 ms.service: azure-sql
 ms.subservice: connect
 ms.topic: quickstart
+ai-usage: ai-assisted
 keywords: connect to sql database
 monikerRange: "=azuresql||=azuresql-db||=azuresql-mi"
 ms.custom:
@@ -20,9 +21,11 @@ ms.custom:
 
 [!INCLUDE [appliesto-sqldb-sqlmi](../includes/appliesto-sqldb-sqlmi.md)]
 
-[Visual Studio Code](https://code.visualstudio.com/docs) is a graphical code editor for Linux, macOS, and Windows. It supports extensions, including the [mssql extension](https://aka.ms/mssql-marketplace) for querying SQL Server, Azure SQL Database, Azure SQL Managed Instance, [SQL database in Microsoft Fabric](/fabric/database/sql/connect), and other platforms. In this quickstart, you use Visual Studio Code to connect to Azure SQL Database or Azure SQL Managed Instance and then run Transact-SQL statements to query, insert, update, and delete data.
+[Visual Studio Code](https://code.visualstudio.com/docs) is a graphical code editor for Linux, macOS, and Windows. It supports extensions, including the [MSSQL extension](/sql/tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code) for querying SQL Server, Azure SQL Database, Azure SQL Managed Instance, [SQL database in Microsoft Fabric](/fabric/database/sql/connect), and other platforms. In this quickstart, you use Visual Studio Code to connect to Azure SQL Database or Azure SQL Managed Instance and then run Transact-SQL statements to query, insert, update, and delete data.
 
 ## Prerequisites
+
+- **Optional free tier path**: For a new development or sample database, review the [Azure SQL Database free tier](free-tier.md) and provision a database through that offer. You can also [create it in the MSSQL extension](/sql/tools/visual-studio-code-extensions/mssql/mssql-azure-integration). Use that database throughout this quickstart, then follow [Query an existing free tier database](#query-an-existing-free-tier-database) instead of the Adventure Works examples. Review eligibility, monthly limits, and pause or paid-overage behavior before creating resources.
 
 - A database in Azure SQL Database or Azure SQL Managed Instance. You can use one of these quickstarts to create and then configure a database in Azure SQL Database:
 
@@ -37,7 +40,7 @@ ms.custom:
   | | | Restore or import Adventure Works from a [BACPAC](database-import.md) file from [GitHub](https://github.com/Microsoft/sql-server-samples/tree/master/samples/databases/adventure-works) |
 
   > [!IMPORTANT]  
-  > The scripts in this article are written to use the Adventure Works database. With a SQL Managed Instance, you must either import the Adventure Works database into an instance database or modify the scripts in this article to use the Wide World Importers database.
+  > The Adventure Works scripts in this article require the sample tables. A new, empty free tier database doesn't contain them. Don't restore or import a database for the free tier path; use [Query an existing free tier database](#query-an-existing-free-tier-database) instead. With a SQL Managed Instance, you must either import the Adventure Works database into an instance database or modify the scripts in this article to use the Wide World Importers database.
 
 ## Install Visual Studio Code
 
@@ -49,17 +52,17 @@ To configure Visual Studio Code for connecting to Azure SQL Database or Azure SQ
 
 ### Windows
 
-Load the [mssql extension](https://aka.ms/mssql-marketplace) by following these steps:
+Load the [MSSQL extension](/sql/tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code) by following these steps:
 
 1. Open Visual Studio Code.
 1. Open the Extensions pane (or **Ctrl + Shift + X**).
 1. Search for `sql` and then install the **SQL Server (mssql)** extension.
 
-For additional installation guidance, see [mssql for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=ms-mssql.mssql).
+For additional installation guidance, see [MSSQL extension for Visual Studio Code](/sql/tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code).
 
 ### macOS
 
-For macOS, you need to install OpenSSL, which is a prerequisite for .NET Core that mssql extension uses. Open your terminal and enter the following commands to install **brew** and **OpenSSL**.
+For macOS, you need to install OpenSSL, which is a prerequisite for .NET Core that the MSSQL extension uses. Open your terminal and enter the following commands to install **brew** and **OpenSSL**.
 
 ```sql
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
@@ -72,13 +75,13 @@ ln -s /usr/local/opt/openssl/lib/libssl.1.0.0.dylib /usr/local/lib/
 
 ### Linux (Ubuntu)
 
-Load the [mssql extension](https://aka.ms/mssql-marketplace) by following these steps:
+Load the [MSSQL extension](/sql/tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code) by following these steps:
 
 1. Open Visual Studio Code.
 1. Open the Extensions pane (or **Ctrl + Shift + X**).
 1. Search for `sql` and then install the **SQL Server (mssql)** extension.
 
-For additional installation guidance, see [mssql for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=ms-mssql.mssql).
+For additional installation guidance, see [MSSQL extension for Visual Studio Code](/sql/tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code).
 
 ## Get server connection information
 
@@ -117,10 +120,10 @@ Use Visual Studio Code to establish a connection to your server.
 
 1. Follow the prompts to specify the new profile's connection properties. After specifying each value, press **Enter** to continue.
 
-   | Property       | Suggested value | Description  |
+   | Property       | Suggested value | Description  |
    | --- | --- | --- |
    | **Server name** | The fully qualified server name | Something like: `<Contoso-server-name>.database.windows.net`. |
-   | **Database name** | mySampleDatabase | The database to connect to. |
+   | **Database name** | Your database name | For the free tier path, enter the name of the free database you already provisioned. For the Adventure Works path, enter the database that contains the sample tables, such as `mySampleDatabase`. |
    | **Authentication** | SQL Login | This tutorial uses SQL Authentication. |
    | **User name** | User name | The user name of the server admin account used to create the server. |
    | **Password (SQL Login)** | Password | The password of the server admin account used to create the server. |
@@ -129,7 +132,26 @@ Use Visual Studio Code to establish a connection to your server.
 
    If successful, a notification appears saying your profile is created and connected.
 
+## Query an existing free tier database
+
+Use this path if you connected to a new, empty Azure SQL Database free tier database.
+
+1. Run this query in the editor:
+
+   ```sql
+   SELECT DB_NAME() AS current_database;
+   ```
+
+1. Confirm that the result is the name of the free database you provisioned, not `master` or another database. If it doesn't match, reconnect to the intended database before continuing.
+1. Follow [Create a table](/sql/tools/visual-studio-code-extensions/mssql/mssql-run-first-query#create-a-table), **Insert rows**, and **View the data** in the MSSQL first-query quickstart. These steps create `dbo.Authors` and query its five sample rows in your existing database. You need permission to create the table and modify its data. Skip that quickstart's generic **Create a database** step; `CREATE DATABASE Library` doesn't provision a free tier database.
+1. Follow that quickstart's [Clean up resources](/sql/tools/visual-studio-code-extensions/mssql/mssql-run-first-query#clean-up-resources) instructions to remove only the sample table you created, after checking the database and table ownership. Don't drop your free database.
+1. [Track your remaining allowance](free-tier.md#track-free-usage) and review [pause and overage behavior](free-tier.md#considerations-and-limitations). Disconnect query editors and Object Explorer when you're done. Open connections can prevent idle auto-pause; disconnecting doesn't restore usage already consumed.
+
+You can continue building in the same database. Query completion doesn't establish workload compatibility or guarantee that future usage stays within the free allowance. Don't run the following Adventure Works examples unless you separately chose the sample-database path and have its required tables.
+
 ## Query data
+
+The remaining query, insert, update, and delete examples use Adventure Works, not the empty free tier database path.
 
 Run the following [SELECT](/sql/t-sql/queries/select-transact-sql) Transact-SQL statement to query for the top 20 products by category.
 

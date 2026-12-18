@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_dropsubscriber (Transact-SQL)"
 description: sp_dropsubscriber removes the Subscriber designation from a registered server.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -74,9 +74,9 @@ Only members of the **sysadmin** fixed server role can execute `sp_dropsubscribe
 
 - [Delete a Push Subscription](../replication/delete-a-push-subscription.md)
 - [Delete a Pull Subscription](../replication/delete-a-pull-subscription.md)
-- [sp_addsubscriber (Transact-SQL)](sp-addsubscriber-transact-sql.md)
-- [sp_changesubscriber (Transact-SQL)](sp-changesubscriber-transact-sql.md)
-- [sp_helpdistributor (Transact-SQL)](sp-helpdistributor-transact-sql.md)
-- [sp_helpserver (Transact-SQL)](sp-helpserver-transact-sql.md)
-- [sp_helpsubscriberinfo (Transact-SQL)](sp-helpsubscriberinfo-transact-sql.md)
+- [sys.sp_addsubscriber (Transact-SQL)](sp-addsubscriber-transact-sql.md)
+- [sys.sp_changesubscriber (Transact-SQL)](sp-changesubscriber-transact-sql.md)
+- [sys.sp_helpdistributor (Transact-SQL)](sp-helpdistributor-transact-sql.md)
+- [sys.sp_helpserver (Transact-SQL)](sp-helpserver-transact-sql.md)
+- [sys.sp_helpsubscriberinfo (Transact-SQL)](sp-helpsubscriberinfo-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

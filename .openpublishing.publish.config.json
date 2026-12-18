@@ -56,7 +56,7 @@
   "notification_subscribers": [],
   "branches_to_filter": [],
   "git_repository_url_open_to_public_contributors": "https://github.com/MicrosoftDocs/sql-docs",
-  "git_repository_branch_open_to_public_contributors": "live",
+  "git_repository_branch_open_to_public_contributors": "main",
   "skip_source_output_uploading": false,
   "need_preview_pull_request": true,
   "dependent_repositories": [
@@ -189,6 +189,7 @@
     ".openpublishing.redirection.azure-sql.json",
     ".openpublishing.redirection.azure-data-studio.json",
     ".openpublishing.redirection.data-migration.json",
+    ".openpublishing.redirection.parallel-data-warehouse.json",
     ".openpublishing.redirection.powershell.json",
     ".openpublishing.redirection.ssms.json",
     ".openpublishing.redirection.stretch-database.json",

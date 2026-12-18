@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: network packet size"
 description: Learn how to set the packet size that SQL Server uses when transferring requests and results between clients and servers.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -115,4 +115,4 @@ If the application's connection string contains a value for the network packet s
 
 - [RECONFIGURE (Transact-SQL)](../../t-sql/language-elements/reconfigure-transact-sql.md)
 - [Server configuration options](server-configuration-options-sql-server.md)
-- [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)

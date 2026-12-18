@@ -1,8 +1,8 @@
 ---
 title: "Control behavior of triggers & constraints in synchronization"
 description: Learn how to prevent triggers from executing or constraints from being enforced during the synchronization of a SQL Server Replication Publication.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -37,4 +37,4 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Create Tables &#40;Database Engine&#41;](../../relational-databases/tables/create-tables-database-engine.md)
+- [Create tables (Database Engine)](../tables/create-tables-database-engine.md)

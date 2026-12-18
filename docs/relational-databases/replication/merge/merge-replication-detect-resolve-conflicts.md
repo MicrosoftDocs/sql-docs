@@ -1,9 +1,9 @@
 ---
 title: How Merge Replication Detects and Resolves Conflicts
 description: Learn how merge replication resolves when a change made at one node could conflict with a change made to the same data at another node.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 07/18/2025
 ms.service: sql
 ms.subservice: replication
@@ -130,10 +130,10 @@ The Merge Agent raises these conflicts when it can't apply a particular change. 
 - [Merge replication](merge-replication.md)
 - [MSmerge_conflicts_info (Transact-SQL)](../../system-tables/msmerge-conflicts-info-transact-sql.md)
 - [MSmerge_contents (Transact-SQL)](../../system-tables/msmerge-contents-transact-sql.md)
-- [sp_addmergepublication (Transact-SQL)](../../system-stored-procedures/sp-addmergepublication-transact-sql.md)
-- [sp_helpmergearticleconflicts (Transact-SQL)](../../system-stored-procedures/sp-helpmergearticleconflicts-transact-sql.md)
-- [sp_helpmergeconflictrows (Transact-SQL)](../../system-stored-procedures/sp-helpmergeconflictrows-transact-sql.md)
-- [sp_helpmergedeleteconflictrows (Transact-SQL)](../../system-stored-procedures/sp-helpmergedeleteconflictrows-transact-sql.md)
+- [sys.sp_addmergepublication (Transact-SQL)](../../system-stored-procedures/sp-addmergepublication-transact-sql.md)
+- [sys.sp_helpmergearticleconflicts (Transact-SQL)](../../system-stored-procedures/sp-helpmergearticleconflicts-transact-sql.md)
+- [sys.sp_helpmergeconflictrows (Transact-SQL)](../../system-stored-procedures/sp-helpmergeconflictrows-transact-sql.md)
+- [sys.sp_helpmergedeleteconflictrows (Transact-SQL)](../../system-stored-procedures/sp-helpmergedeleteconflictrows-transact-sql.md)
 - [Control Behavior of Triggers and Constraints in Synchronization](../control-behavior-of-triggers-and-constraints-in-synchronization.md)
 - [Advanced Merge Replication - Conflict Detection and Resolution](advanced-merge-replication-conflict-detection-and-resolution.md)
 - [Republish Data](../republish-data.md)

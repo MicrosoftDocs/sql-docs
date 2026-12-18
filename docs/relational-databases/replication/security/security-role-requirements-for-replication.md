@@ -1,8 +1,8 @@
 ---
 title: "Security Role Requirements for Replication"
 description: Learn about the authentication level necessary for common replication setup tasks and for common replication maintenance tasks in SQL Server.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -46,5 +46,5 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Replication Security Best Practices](../../../relational-databases/replication/security/replication-security-best-practices.md)
-- [View and modify replication security settings](../../../relational-databases/replication/security/view-and-modify-replication-security-settings.md)
+- [Replication Security Best Practices](replication-security-best-practices.md)
+- [View and modify replication security settings](view-and-modify-replication-security-settings.md)

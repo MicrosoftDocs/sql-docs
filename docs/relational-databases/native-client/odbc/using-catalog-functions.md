@@ -1,8 +1,8 @@
 ---
 title: "Using Catalog Functions"
 description: "Using Catalog Functions"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -16,7 +16,7 @@ helpviewer_keywords:
   - "functions [ODBC]"
 ---
 # Using Catalog Functions
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-and-odbc](../../../includes/snac-removed-oledb-and-odbc.md)]
@@ -69,13 +69,12 @@ helpviewer_keywords:
   
      Must be present at execution time. sqlncli11.dll is distributed with the [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] Native Client ODBC driver.  
   
-## See Also  
- [SQL Server Native Client &#40;ODBC&#41;](../../../relational-databases/native-client/odbc/sql-server-native-client-odbc.md)   
- [SQLColumnPrivileges](../../../relational-databases/native-client-odbc-api/sqlcolumnprivileges.md)   
- [SQLColumns](../../../relational-databases/native-client-odbc-api/sqlcolumns.md)   
- [SQLPrimaryKeys](../../../relational-databases/native-client-odbc-api/sqlprimarykeys.md)   
- [SQLTablePrivileges](../../../relational-databases/native-client-odbc-api/sqltableprivileges.md)   
- [SQLTables](../../../relational-databases/native-client-odbc-api/sqltables.md)   
- [SQLStatistics](../../../relational-databases/native-client-odbc-api/sqlstatistics.md)  
-  
-  
+## Related content
+
+- [SQL Server Native Client (ODBC)](sql-server-native-client-odbc.md)
+- [SQLColumnPrivileges](../../native-client-odbc-api/sqlcolumnprivileges.md)
+- [SQLColumns](../../native-client-odbc-api/sqlcolumns.md)
+- [SQLPrimaryKeys](../../native-client-odbc-api/sqlprimarykeys.md)
+- [SQLTablePrivileges](../../native-client-odbc-api/sqltableprivileges.md)
+- [SQLTables](../../native-client-odbc-api/sqltables.md)
+- [SQLStatistics](../../native-client-odbc-api/sqlstatistics.md)

@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_exec_query_memory_grants (Transact-SQL)"
 description: sys.dm_exec_query_memory_grants (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "02/24/2023"
 ms.service: sql
 ms.subservice: system-objects
@@ -18,17 +18,17 @@ helpviewer_keywords:
   - "sys.dm_exec_query_memory_grants dynamic management view"
 dev_langs:
   - "TSQL"
-monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || >=aps-pdw-2016 || =azure-sqldw-latest || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =azure-sqldw-latest || =fabric-sqldb"
 ---
 # sys.dm_exec_query_memory_grants (Transact-SQL)
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
   Returns information about all queries that have requested and are waiting for a memory grant or have been given a memory grant. Queries that do not require a memory grant will not appear in this view. For example, sort and hash join operations have memory grants for query execution, while queries without an `ORDER BY` clause will not have a memory grant.  
   
- In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], dynamic management views cannot expose information that would impact database containment or expose information about other databases the user has access to. To avoid exposing this information, every row that contains data that doesn't belong to the connected tenant is filtered out. In addition, the values in the columns `scheduler_id`, `wait_order`, `pool_id`, `group_id` are filtered; the column value is set to NULL.  
+ In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], dynamic management views cannot expose information that would affect database containment or expose information about other databases the user has access to. To avoid exposing this information, every row that contains data that doesn't belong to the connected tenant is filtered out. In addition, the values in the columns `scheduler_id`, `wait_order`, `pool_id`, `group_id` are filtered; the column value is set to NULL.  
   
 > [!NOTE]  
-> To call this from [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] or [!INCLUDE[ssPDW](../../includes/sspdw-md.md)], use the name `sys.dm_pdw_nodes_exec_query_memory_grants`. [!INCLUDE[synapse-analytics-od-unsupported-syntax](../../includes/synapse-analytics-od-unsupported-syntax.md)]
+> To call this from [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)], use the name `sys.dm_pdw_nodes_exec_query_memory_grants`. [!INCLUDE[synapse-analytics-od-unsupported-syntax](../../includes/synapse-analytics-od-unsupported-syntax.md)]
   
 |**Column name**|**Data type**|**Description**|  
 |-----------------|---------------|-----------------|  
@@ -56,7 +56,7 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
 |**pool_id**|**int**|ID of the resource pool that this workload group belongs to.|  
 |**is_small**|**tinyint**|When set to 1, indicates that this grant uses the small resource semaphore. When set to 0, indicates that a regular semaphore is used.|  
 |**ideal_memory_kb**|**bigint**|Size, in kilobytes (KB), of the memory grant to fit everything into physical memory. This is based on the cardinality estimate.|  
-|**pdw_node_id**|**int**|The identifier for the node that this distribution is on.<br /><br /> **Applies to**: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)], [!INCLUDE[ssPDW](../../includes/sspdw-md.md)] |  
+|**pdw_node_id**|**int**|The identifier for the node that this distribution is on.<br /><br /> **Applies to**: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] |  
 |**reserved_worker_count**|**bigint**|Number of reserved [worker threads](../thread-and-task-architecture-guide.md#sql-server-task-scheduling).<br /><br />**Applies to**: [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] (Starting with [!INCLUDE[sssql16-md](../../includes/sssql16-md.md)]) and [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] |  
 |**used_worker_count**|**bigint**|Number of [worker threads](../thread-and-task-architecture-guide.md#sql-server-task-scheduling) used at this moment.<br /><br />**Applies to**: [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] (Starting with [!INCLUDE[sssql16-md](../../includes/sssql16-md.md)]) and [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)]|  
 |**max_used_worker_count**|**bigint**|Maximum number of [worker threads](../thread-and-task-architecture-guide.md#sql-server-task-scheduling) used up to this moment.<br /><br />**Applies to**: [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] (Starting with [!INCLUDE[sssql16-md](../../includes/sssql16-md.md)]) and [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)]|  
@@ -67,7 +67,9 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
 On [!INCLUDE[ssNoVersion_md](../../includes/ssnoversion-md.md)], requires `VIEW SERVER STATE` permission.   
 On [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], requires the `VIEW DATABASE STATE` permission in the database.   
    
-### Permissions for SQL Server 2022 and later
+<a id="permissions-for-sql-server-2022-and-later"></a>
+
+### Permissions for SQL Server 2022 and later versions
 
 Requires VIEW SERVER PERFORMANCE STATE permission on the server.
 
@@ -94,12 +96,10 @@ Requires VIEW SERVER PERFORMANCE STATE permission on the server.
     
     <sup>1</sup> In this scenario, the wait type is typically RESOURCE_SEMAPHORE. For more information, see [sys.dm_os_wait_stats &#40;Transact-SQL&#41;](sys-dm-os-wait-stats-transact-sql.md). 
   
--   Search cache for queries with memory grants using [sys.dm_exec_cached_plans &#40;Transact-SQL&#41;](sys-dm-exec-cached-plans-transact-sql.md) and [sys.dm_exec_query_plan &#40;Transact-SQL&#41;](sys-dm-exec-query-plan-transact-sql.md)  
+-   Search cache for queries with memory grants using [sys.dm_exec_cached_plans &#40;Transact-SQL&#41;](sys-dm-exec-cached-plans-transact-sql.md) and [sys.dm_exec_query_plan &#40;Transact-SQL&#41;](sys-dm-exec-query-plan-transact-sql.md). Connect to a sample or test database, and then run the code sample.
   
     ```sql  
     -- retrieve every query plan from the plan cache  
-    USE master;  
-    GO  
     SELECT * FROM sys.dm_exec_cached_plans cp CROSS APPLY sys.dm_exec_query_plan(cp.plan_handle);  
     GO  
     ```  
@@ -132,11 +132,11 @@ Requires VIEW SERVER PERFORMANCE STATE permission on the server.
     GO
     ```
   
-## See also 
+## Related content
 
- - [sys.dm_exec_query_resource_semaphores &#40;Transact-SQL&#41;](sys-dm-exec-query-resource-semaphores-transact-sql.md)     
- - [sys.dm_os_wait_stats &#40;Transact-SQL&#41;](sys-dm-os-wait-stats-transact-sql.md)     
- - [Execution Related Dynamic Management Views and Functions &#40;Transact-SQL&#41;](execution-related-dynamic-management-views-and-functions-transact-sql.md)    
- - [Thread and Task Architecture Guide](../thread-and-task-architecture-guide.md)   
- - [MSSQLSERVER_701](../errors-events/mssqlserver-701-database-engine-error.md)
- - [Troubleshoot out of memory errors with Azure SQL Database](/azure/azure-sql/database/troubleshoot-memory-errors-issues)
+- [sys.dm_exec_query_resource_semaphores (Transact-SQL)](sys-dm-exec-query-resource-semaphores-transact-sql.md)
+- [sys.dm_os_wait_stats (Transact-SQL)](sys-dm-os-wait-stats-transact-sql.md)
+- [Execution Related Dynamic Management Views and Functions (Transact-SQL)](execution-related-dynamic-management-views-and-functions-transact-sql.md)
+- [Thread and task architecture guide](../thread-and-task-architecture-guide.md)
+- [MSSQLSERVER_701](../errors-events/mssqlserver-701-database-engine-error.md)
+- [Troubleshoot out of memory errors with Azure SQL Database and Fabric SQL database](/azure/azure-sql/database/troubleshoot-memory-errors-issues)

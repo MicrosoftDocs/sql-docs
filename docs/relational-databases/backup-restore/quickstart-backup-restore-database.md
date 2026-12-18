@@ -2,9 +2,9 @@
 title: "Quickstart: Back Up and Restore a Database by Using SSMS"
 titleSuffix: SQL Server
 description: Learn how to create a new database, create a backup of the database, and restore the backup in SQL Server by using SSMS.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest, markingmyname
+author: dnethi
+ms.author: dinethi
+ms.reviewer: vanto
 ms.date: 08/21/2025
 ms.update-cycle: 365-days
 ms.service: sql
@@ -152,7 +152,7 @@ GO
 - [Restore SQL Server databases on Azure VMs](/azure/backup/restore-sql-database-azure-vm)
 - [Quickstart: Restore a database to Azure SQL Managed Instance with SSMS](/azure/azure-sql/managed-instance/restore-sample-database-quickstart)
 - [Restore a database from a backup in Azure SQL Database](/azure/azure-sql/database/recovery-using-backups)
-- [Back Up and Restore of SQL Server Databases](back-up-and-restore-of-sql-server-databases.md)
+- [Back up and restore of SQL Server databases](back-up-and-restore-of-sql-server-databases.md)
 - [SQL Server backup to URL for Azure Blob Storage](sql-server-backup-to-url.md)
 - [Create a full database backup](create-a-full-database-backup-sql-server.md)
-- [Restore a database backup using SSMS](restore-a-database-backup-using-ssms.md)
+- [Restore a Database Backup Using SSMS](restore-a-database-backup-using-ssms.md)

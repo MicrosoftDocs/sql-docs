@@ -1,8 +1,8 @@
 ---
 title: "sys.bandwidth_usage (Azure SQL Database)"
 description: sys.bandwidth_usage (Azure SQL Database)
-author: rwestMSFT
-ms.author: randolphwest
+author: bluefooted
+ms.author: pamela
 ms.date: "03/30/2022"
 ms.service: azure-sql-database
 ms.topic: "reference"
@@ -23,28 +23,23 @@ monikerRange: "=azuresqldb-current"
 [!INCLUDE[Azure SQL Database](../../includes/applies-to-version/asdb.md)]
 
 >[!IMPORTANT]
-> This view is unused and is preserved for backwards compatibility.
+> This view is unused and is preserved for backward compatibility.
   
  The **sys.bandwidth_usage** view contains the following columns.  
   
 |Column Name|Description|  
 |-----------------|-----------------|  
-|**time**| This column is unused and is preserved for backwards compatibility.|  
-|**database_name**|This column is unused and is preserved for backwards compatibility.|  
-|**direction**|This column is unused and is preserved for backwards compatibility.|  
-|**class**|This column is unused and is preserved for backwards compatibility.|  
-|**time_period**|This column is unused and is preserved for backwards compatibility.|  
-|**quantity**|This column is unused and is preserved for backwards compatibility.|  
+|**time**| This column is unused and is preserved for backward compatibility.|  
+|**database_name**|This column is unused and is preserved for backward compatibility.|  
+|**direction**|This column is unused and is preserved for backward compatibility.|  
+|**class**|This column is unused and is preserved for backward compatibility.|  
+|**time_period**|This column is unused and is preserved for backward compatibility.|  
+|**quantity**|This column is unused and is preserved for backward compatibility.|  
   
-## See also
+## Related content
 
-- [Azure SQL Database and Azure Synapse Analytics connectivity architecture](/azure/azure-sql/database/connectivity-architecture)
-- [Diagnose and troubleshoot high CPU on Azure SQL Database](/azure/azure-sql/database/high-cpu-diagnose-troubleshoot)
-
-## Next steps
-
-Learn more about Azure SQL Database in the following articles:
-
-- [Azure SQL Database Catalog Views](azure-sql-database-catalog-views.md)
+- [Connectivity architecture](/azure/azure-sql/database/connectivity-architecture)
+- [Diagnose and troubleshoot high CPU on Azure SQL Database and SQL database in Microsoft Fabric](/azure/azure-sql/database/high-cpu-diagnose-troubleshoot)
+- [Azure SQL Database and SQL database in Fabric catalog views](azure-sql-database-catalog-views.md)
 - [sys.database_connection_stats (Azure SQL Database)](sys-database-connection-stats-azure-sql-database.md)
-- [Troubleshooting connectivity issues and other errors with Azure SQL Database and Azure SQL Managed Instance](/azure/azure-sql/database/troubleshoot-common-errors-issues)
+- [Troubleshoot connectivity issues and other errors](/azure/azure-sql/database/troubleshoot-common-errors-issues)

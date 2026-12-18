@@ -1,8 +1,8 @@
 ---
 title: "SqlXmlAdapter Object (SQLXML)"
 description: Learn about the SqlXmlAdapter object that provides methods that facilitate interaction with the dataset in the .NET Framework.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: xml
@@ -46,8 +46,7 @@ public SqlXmlAdapter(
                      )   
 ```  
   
-## See Also  
- [SqlXmlCommand Object &#40;SQLXML Managed Classes&#41;](../../../relational-databases/sqlxml-annotated-xsd-schemas-xpath-queries/net-framework-classes/sqlxml-managed-classes-sqlxmlcommand-object.md)   
- [SqlXmlParameter Object &#40;SQLXML Managed Classes&#41;](../../../relational-databases/sqlxml-annotated-xsd-schemas-xpath-queries/net-framework-classes/sqlxml-managed-classes-sqlxmlparameter-object.md)  
-  
-  
+## Related content
+
+- [SQLXML Managed Classes - SqlXmlCommand Object](sqlxml-managed-classes-sqlxmlcommand-object.md)
+- [SQLXML Managed Classes - SqlXmlParameter Object](sqlxml-managed-classes-sqlxmlparameter-object.md)

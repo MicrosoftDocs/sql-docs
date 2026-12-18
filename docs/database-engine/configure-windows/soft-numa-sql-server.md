@@ -1,8 +1,8 @@
 ---
 title: "Soft-NUMA (SQL Server)"
 description: Learn about soft-NUMA in SQL Server 2014 SP2 and newer versions. See how to use automatic soft-NUMA and how to manually configure SQL Server to use soft-NUMA.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -127,13 +127,13 @@ You can use the following DMVs to view the current state and configuration of so
 
 - [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md): Displays the current value (`0` or `1`) for SOFTNUMA.
 
-- [sys.dm_os_sys_info (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-os-sys-info-transact-sql.md): The     `softnuma_configuration` and `softnuma_configuration_desc` columns display the current configuration values.
+- [sys.dm_os_sys_info (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-os-sys-info-transact-sql.md): The     `softnuma_configuration` and `softnuma_configuration_desc` columns display the current configuration values.
 
 While you can view the running value for automatic soft-NUMA using [sp_configure](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md), you can't change its value using `sp_configure`. You must use the [ALTER SERVER CONFIGURATION](../../t-sql/statements/alter-server-configuration-transact-sql.md) statement with the `SET SOFTNUMA` argument.
 
 ## Related content
 
 - [Map TCP IP Ports to NUMA Nodes (SQL Server)](map-tcp-ip-ports-to-numa-nodes-sql-server.md)
-- [affinity mask (server configuration option)](affinity-mask-server-configuration-option.md)
+- [Server configuration: affinity mask](affinity-mask-server-configuration-option.md)
 - [ALTER SERVER CONFIGURATION (Transact-SQL)](../../t-sql/statements/alter-server-configuration-transact-sql.md)
-- [sys.dm_os_nodes (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-os-nodes-transact-sql.md)
+- [sys.dm_os_nodes (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-os-nodes-transact-sql.md)

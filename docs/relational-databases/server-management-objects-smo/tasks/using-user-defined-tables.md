@@ -1,8 +1,8 @@
 ---
 title: "Using User-Defined Tables"
 description: "Using User-Defined Tables"
-author: "markingmyname"
-ms.author: "maghan"
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/06/2017"
 ms.service: sql
 ms.topic: "reference"
@@ -247,8 +247,7 @@ $udf.TextBody = "BEGIN RETURN (GETDATE());end"
 $udf.Create()           
 ```  
   
-## See Also  
- <xref:Microsoft.SqlServer.Management.Smo.FileGroup>   
- [Database Files and Filegroups](../../../relational-databases/databases/database-files-and-filegroups.md)   
-  
-  
+## Related content
+
+- <xref:Microsoft.SqlServer.Management.Smo.FileGroup>
+- [Database files and filegroups](../../databases/database-files-and-filegroups.md)

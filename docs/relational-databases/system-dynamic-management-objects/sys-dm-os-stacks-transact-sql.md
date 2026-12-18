@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_os_stacks (Transact-SQL)"
 description: sys.dm_os_stacks (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "02/27/2023"
 ms.service: sql
 ms.subservice: system-objects
@@ -48,5 +48,6 @@ On SQL Database **Basic**, **S0**, and **S1** service objectives, and for databa
 
 Requires VIEW SERVER PERFORMANCE STATE permission on the server.
 
-## See also  
-  [SQL Server Operating System Related Dynamic Management Views &#40;Transact-SQL&#41;](sql-server-operating-system-related-dynamic-management-views-transact-sql.md)
+## Related content
+
+- [SQL Server Operating System related dynamic management views (Transact-SQL)](sql-server-operating-system-related-dynamic-management-views-transact-sql.md)

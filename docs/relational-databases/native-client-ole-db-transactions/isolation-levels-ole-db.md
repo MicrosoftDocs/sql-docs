@@ -1,8 +1,8 @@
 ---
 title: "Isolation Levels (Native Client OLE DB provider)"
 description: "Isolation Levels (Native Client OLE DB provider)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -14,7 +14,7 @@ helpviewer_keywords:
   - "SQL Server Native Client OLE DB provider, transactions"
 ---
 # Isolation Levels (Native Client OLE DB Provider)
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] clients can control transaction-isolation levels for a connection. To control transaction-isolation level, the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client OLE DB provider consumer uses:  
   
@@ -31,7 +31,6 @@ helpviewer_keywords:
 > [!NOTE]  
 >  [!INCLUDE[ssVersion2005](../../includes/ssversion2005-md.md)] introduced snapshot isolation level. For more information, see [Working with Snapshot Isolation](../../relational-databases/native-client/features/working-with-snapshot-isolation.md).  
   
-## See Also  
- [Transactions](../../relational-databases/native-client-ole-db-transactions/transactions.md)  
-  
-  
+## Related content
+
+- [Transactions in SQL Server Native Client](transactions.md)

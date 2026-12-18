@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_dropserver (Transact-SQL)"
 description: Removes a server from the list of known remote and linked servers on the local instance of SQL Server.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -71,8 +71,8 @@ EXECUTE sp_dropserver 'ACCOUNTS', 'droplogins';
 ## Related content
 
 - [Security stored procedures (Transact-SQL)](security-stored-procedures-transact-sql.md)
-- [sp_addserver (Transact-SQL)](sp-addserver-transact-sql.md)
-- [sp_dropremotelogin (Transact-SQL)](sp-dropremotelogin-transact-sql.md)
-- [sp_helpremotelogin (Transact-SQL)](sp-helpremotelogin-transact-sql.md)
-- [sp_helpserver (Transact-SQL)](sp-helpserver-transact-sql.md)
+- [sys.sp_addserver (Transact-SQL)](sp-addserver-transact-sql.md)
+- [sys.sp_dropremotelogin (Transact-SQL)](sp-dropremotelogin-transact-sql.md)
+- [sys.sp_helpremotelogin (Transact-SQL)](sp-helpremotelogin-transact-sql.md)
+- [sys.sp_helpserver (Transact-SQL)](sp-helpserver-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

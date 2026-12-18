@@ -368,7 +368,7 @@ Additionally, even without setting this connection string to 'false', from **v8.
 
 There are currently two limitations:
 
-1. With this connection property set to `false`, the driver will only accept the default string literal format of each temporal datatype, for example:
+1. With this connection property set to `false`, the driver will only accept the default string literal format of each temporal data type, for example:
 
     `DATE: YYYY-MM-DD`
 
@@ -835,6 +835,6 @@ Implementation Notes and Limitations:
 | `void setTimeWithTimezoneFormat(DateTimeFormatter dateTimeFormatter)` | Sets the format for parsing Time data from the file as `java.sql.Types.TIME_WITH_TIMEZONE`. |
 | `void setTimeWithTimezoneFormat(String timeFormat)` | Sets the format for parsing Time data from the file as `java.sql.Types.TIME_WITH_TIMEZONE`. |
   
-## See also  
+## Related content
 
-[Overview of the JDBC driver](overview-of-the-jdbc-driver.md)  
+- [Overview of the JDBC driver](overview-of-the-jdbc-driver.md)

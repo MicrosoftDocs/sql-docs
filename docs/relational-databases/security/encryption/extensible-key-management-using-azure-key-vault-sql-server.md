@@ -3,7 +3,7 @@ title: Extensible Key Management Using Azure Key Vault
 description: Use the SQL Server Connector for Extensible Key Management with Azure Key Vault for SQL Server.
 author: jaszymas
 ms.author: jaszymas
-ms.reviewer: vanto, randolphwest
+ms.reviewer: vanto
 ms.date: 10/06/2025
 ms.service: sql
 ms.subservice: security
@@ -62,4 +62,4 @@ For use scenarios, see [Use SQL Server Connector with SQL Encryption Features](u
 
 ## Related content
 
-- [SQL Server Connector Maintenance & Troubleshooting](sql-server-connector-maintenance-troubleshooting.md)
+- [SQL Server Connector maintenance and troubleshooting](sql-server-connector-maintenance-troubleshooting.md)

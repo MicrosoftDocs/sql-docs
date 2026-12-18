@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_dropuser (Transact-SQL)"
 description: sp_dropuser removes a database user from the current database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -72,7 +72,7 @@ GO
 ## Related content
 
 - [Security stored procedures (Transact-SQL)](security-stored-procedures-transact-sql.md)
-- [sp_grantdbaccess (Transact-SQL)](sp-grantdbaccess-transact-sql.md)
+- [sys.sp_grantdbaccess (Transact-SQL)](sp-grantdbaccess-transact-sql.md)
 - [DROP USER (Transact-SQL)](../../t-sql/statements/drop-user-transact-sql.md)
-- [sp_revokedbaccess (Transact-SQL)](sp-revokedbaccess-transact-sql.md)
+- [sys.sp_revokedbaccess (Transact-SQL)](sp-revokedbaccess-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

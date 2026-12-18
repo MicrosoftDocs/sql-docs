@@ -1,8 +1,8 @@
 ---
 title: "Fetch and Update Rowsets (ODBC)"
 description: "Fetch and Update Rowsets (ODBC)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -11,7 +11,7 @@ helpviewer_keywords:
   - "rowsets [ODBC]"
 ---
 # Fetch and Update Rowsets (ODBC)
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
     
 ### To fetch and update rowsets  
@@ -36,6 +36,6 @@ helpviewer_keywords:
   
 6.  Optionally, execute a positioned UPDATE or DELETE statement, specifying the cursor name (available from [SQLGetCursorName](../../../relational-databases/native-client-odbc-api/sqlgetcursorname.md)) and using a different statement handle on the same connection.  
   
-## See Also  
- [Using Cursors How-to Topics &#40;ODBC&#41;](../../../relational-databases/native-client-odbc-how-to/cursors/using-cursors-how-to-topics-odbc.md)  
-  
+## Related content
+
+- [Using Cursors How-to Topics (ODBC)](using-cursors-how-to-topics-odbc.md)

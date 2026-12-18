@@ -51,7 +51,7 @@ helpviewer_keywords:
   
     |Attribute|Description|  
     |---------------|-----------------|  
-    |**Name**|Provide a unique name for the data provider, for example, **MyNETDataProvider**. The maximum length for the **Name** attribute is 255 characters. The name must be unique among all entries within the **Extension** element of a configuration file. The value you include here appears in the drop-down list of data source types when you create a new data source.|  
+    |**Name**|Provide a unique name for the data provider, for example, **MyNETDataProvider**. The maximum length for the **Name** attribute is 255 characters. The name must be unique among all entries within the **Extension** element of a configuration file. The value you include here appears in the dropdown list of data source types when you create a new data source.|  
     |**Type**|Enter a comma-separated list that includes the fully qualified namespace of the class that implements the <xref:System.Data.IDbConnection> interface, followed by the name of the [!INCLUDE[dnprdnshort](../../includes/dnprdnshort-md.md)] data provider assembly (not including the .dll file name extension).|  
   
      For example, the entry might resemble the following for a DLL deployed to the report server bin directory:  
@@ -124,7 +124,7 @@ helpviewer_keywords:
   
     |Attribute|Description|  
     |---------------|-----------------|  
-    |**Name**|Provide a unique name for the data provider, for example, **MyNETDataProvider**. The maximum length for the **Name** attribute is 255 characters. The name must be unique among all entries within the **Extension** element of a configuration file. The value that you include here appears in the drop-down list of data source types when you create a new data source.|  
+    |**Name**|Provide a unique name for the data provider, for example, **MyNETDataProvider**. The maximum length for the **Name** attribute is 255 characters. The name must be unique among all entries within the **Extension** element of a configuration file. The value that you include here appears in the dropdown list of data source types when you create a new data source.|  
     |**Type**|Enter a comma-separated list that includes the fully qualified namespace of the class that implements the <xref:System.Data.IDbConnection> interface, followed by the name of the [!INCLUDE[dnprdnshort](../../includes/dnprdnshort-md.md)] data provider assembly (not including the .dll file name extension).|  
   
      For example, the entry might resemble the following for a DLL deployed to the [!INCLUDE[vsprvs](../../includes/vsprvs-md.md)] PrivateAssemblies directory:  
@@ -193,7 +193,7 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Configure and Administer a Report Server &#40;SSRS Native Mode&#41;](../../reporting-services/report-server/configure-and-administer-a-report-server-ssrs-native-mode.md)
-- [Implementing a Data Processing Extension](../../reporting-services/extensions/data-processing/implementing-a-data-processing-extension.md)
-- [Reporting Services Configuration Files](../../reporting-services/report-server/reporting-services-configuration-files.md)
-- [Code Access Security in Reporting Services](../../reporting-services/extensions/secure-development/code-access-security-in-reporting-services.md)
+- [Configure and administer a report server (SSRS native mode)](../report-server/configure-and-administer-a-report-server-ssrs-native-mode.md)
+- [Implement a data processing extension](../extensions/data-processing/implementing-a-data-processing-extension.md)
+- [Reporting Services configuration files](../report-server/reporting-services-configuration-files.md)
+- [Code access security in Reporting Services](../extensions/secure-development/code-access-security-in-reporting-services.md)

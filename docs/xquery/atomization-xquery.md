@@ -1,9 +1,9 @@
 ---
 title: "Atomization (XQuery)"
 description: Learn about the process of atomization in XQuery in which the typed values of an item are extracted.
-author: rothja
-ms.author: jroth
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 09/26/2025
 ms.service: sql
 ms.subservice: xml
@@ -73,6 +73,6 @@ Atomization also occurs in comparison expression parameters passed to functions,
 
 ## Related content
 
-- [XQuery Basics](xquery-basics.md)
+- [XQuery basics](xquery-basics.md)
 - [Comparison Expressions (XQuery)](comparison-expressions-xquery.md)
 - [XQuery Functions against the xml Data Type](xquery-functions-against-the-xml-data-type.md)

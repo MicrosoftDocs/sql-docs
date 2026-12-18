@@ -1,8 +1,8 @@
 ---
 title: "Replication Developer Documentation"
 description: Programming interfaces and concepts for building applications that configure, maintain, and monitor SQL Server replication topologies.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 02/24/2026
 ms.service: sql
 ms.subservice: replication
@@ -47,5 +47,5 @@ The following programming interfaces are available for developing replication ap
 
 ## Related content
 
-- [SQL Server replication](../sql-server-replication.md)
+- [SQL Server Replication](../sql-server-replication.md)
 - [Replication stored procedures (Transact-SQL)](../../system-stored-procedures/replication-stored-procedures-transact-sql.md)

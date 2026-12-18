@@ -1,8 +1,8 @@
 ---
 title: SQL Server Service Broker
 description: Learn about Service Broker. See how it provides native support for messaging in the SQL Server Database Engine and Azure SQL Managed Instance.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/23/2025
 ms.service: sql
 ms.subservice: configuration
@@ -47,7 +47,7 @@ The messages in the queues can be fetched using the Transact-SQL `RECEIVE` comma
 
 ```sql
 /*
-In this example, the initiator must then use ON CONTRACT [DEFAULT] and a MESSAGE TYPE [DEFAULT]. [DEFAULT] is a delimited identifier for the built‑in contract and isn't a T‑SQL keyword, so it must be bracketed or quoted.
+In this example, the initiator must then use ON CONTRACT [DEFAULT] and a MESSAGE TYPE [DEFAULT]. [DEFAULT] is a delimited identifier for the built-in contract and isn't a T-SQL keyword, so it must be bracketed or quoted.
 */
 CREATE QUEUE dbo.ExpenseQueue;
 GO
@@ -110,7 +110,7 @@ For more information about [!INCLUDE [ssSB](../../includes/sssb-md.md)], see:
 - [Data Definition Language statements](../../t-sql/statements/statements.md) for `CREATE`, `ALTER`, and `DROP` statements
 - [Transact-SQL statements](../../t-sql/statements/statements.md)
 - [Service Broker Catalog Views (Transact-SQL)](../../relational-databases/system-catalog-views/service-broker-catalog-views-transact-sql.md)
-- [Service Broker Related Dynamic Management Views (Transact-SQL)](../../relational-databases/system-dynamic-management-views/service-broker-related-dynamic-management-views-transact-sql.md)
+- [Service Broker Related Dynamic Management Views (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/service-broker-related-dynamic-management-views-transact-sql.md)
 - [ssbdiagnose utility (Service Broker)](../../tools/ssbdiagnose/ssbdiagnose-utility-service-broker.md)
 
 You can also refer to the [previously published documentation](/previous-versions/sql/sql-server-2008-r2/bb522893(v=sql.105)) for [!INCLUDE [ssSB](../../includes/sssb-md.md)] concepts and for development and management tasks.
@@ -153,7 +153,7 @@ For more information, see [Service Broker with Always On Availability Groups (SQ
 
 ## Related content
 
-- [event notifications](../../relational-databases/service-broker/event-notifications.md)
-- [implement event notifications](../../relational-databases/service-broker/implement-event-notifications.md)
-- [configure dialog security](../../relational-databases/service-broker/configure-dialog-security-for-event-notifications.md)
-- [get more information](../../relational-databases/service-broker/get-information-about-event-notifications.md)
+- [Event notifications](../../relational-databases/service-broker/event-notifications.md)
+- [Implement Event Notifications](../../relational-databases/service-broker/implement-event-notifications.md)
+- [Configure Dialog Security for Event Notifications](../../relational-databases/service-broker/configure-dialog-security-for-event-notifications.md)
+- [Get Information About Event Notifications](../../relational-databases/service-broker/get-information-about-event-notifications.md)

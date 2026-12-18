@@ -3,7 +3,7 @@ title: Create an FCI with Azure Shared Disks
 description: Use Azure shared disks to create a failover cluster instance (FCI) with SQL Server on Azure Virtual Machines.
 author: AbdullahMSFT
 ms.author: amamun
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 03/31/2026
 ms.service: azure-vm-sql-server
 ms.subservice: hadr
@@ -54,7 +54,7 @@ To attach the shared disk to your SQL Server VMs, follow these steps:
 1. Select the VM in the Azure portal that you'll attach the shared disk to.
 1. Select **Disks** in the **Settings** pane.
 1. Select **Attach existing disks** to attach the shared disk to the VM.
-1. Choose the shared disk from the **Disk name** dropdown.
+1. Choose the shared disk from the **Disk name** dropdown list.
 1. Select **Save**.
 1. Repeat these steps for every cluster node SQL Server VM.
 
@@ -79,7 +79,9 @@ To initialize the disks for your SQL Server VM, follow these steps:
 1. When the formatting is complete, select **OK**.
 1. Repeat these steps on each SQL Server VM that you want to use in the FCI.
 
-## Create Windows Failover Cluster
+<a id="create-windows-failover-cluster"></a>
+
+## Create a Windows Server failover cluster
 
 The steps to create your Windows Server Failover Cluster differ between single subnet and multi-subnet environments. To create your cluster, follow the steps in the tutorial for either a [multi-subnet scenario](availability-group-manually-configure-tutorial-multi-subnet.md#add-failover-cluster-feature) or a [single subnet scenario](availability-group-manually-configure-tutorial-single-subnet.md#create-the-cluster). Though these tutorials create an availability group, the steps to create the cluster are the same for a failover cluster instance.
 

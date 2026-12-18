@@ -1,8 +1,8 @@
 ---
 title: "CREATE EXTERNAL MODEL (Transact-SQL)"
 description: CREATE EXTERNAL MODEL (Transact-SQL) for creating an external model object that contains the location, authentication method, and purpose of an AI model inference endpoint.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.reviewer: bspendolini
 ms.date: 01/06/2026
 ms.service: sql
@@ -527,7 +527,7 @@ Finally, delete the `C:/onnx_runtime` directory.
 - [DROP EXTERNAL MODEL (Transact-SQL)](drop-external-model-transact-sql.md)
 - [AI_GENERATE_EMBEDDINGS (Transact-SQL)](../functions/ai-generate-embeddings-transact-sql.md)
 - [AI_GENERATE_CHUNKS (Transact-SQL)](../functions/ai-generate-chunks-transact-sql.md)
-- [sys.external_models](../../relational-databases/system-catalog-views/sys-external-models-transact-sql.md)
+- [sys.external_models (Transact-SQL)](../../relational-databases/system-catalog-views/sys-external-models-transact-sql.md)
 - [Create and deploy an Azure OpenAI in Azure AI Foundry Models resource](/azure/ai-services/openai/how-to/create-resource)
 - [Server configuration options](../../database-engine/configure-windows/server-configuration-options-sql-server.md)
 - [Role-based access control for Azure OpenAI in Azure AI Foundry Models](/azure/ai-services/openai/how-to/role-based-access-control)

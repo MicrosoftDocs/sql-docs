@@ -1,8 +1,8 @@
 ---
 title: "SQL Server XTP Garbage Collection object"
 description: Learn about the SQL Server XTP Garbage Collection performance object, which contains counters related to the In-Memory OLTP engine's garbage collector.
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: 12/04/2023
 ms.service: sql
 ms.subservice: performance
@@ -38,7 +38,7 @@ helpviewer_keywords:
   
 ## Example
 
-You begin to explore the query performance counters in this object using this T-SQL query on the [sys.dm_os_performance_counters](../system-dynamic-management-views/sys-dm-os-performance-counters-transact-sql.md) dynamic management view:
+You begin to explore the query performance counters in this object using this T-SQL query on the [sys.dm_os_performance_counters](../system-dynamic-management-objects/sys-dm-os-performance-counters-transact-sql.md) dynamic management view:
 
 ```sql
 SELECT * FROM sys.dm_os_performance_counters
@@ -48,4 +48,4 @@ WHERE object_name LIKE '%XTP Garbage Collection%';
 ## Related content
 
 - [In-Memory OLTP overview and usage scenarios](../in-memory-oltp/overview-and-usage-scenarios.md)
-- [SQL Server XTP (In-Memory OLTP) Performance Counters](sql-server-xtp-in-memory-oltp-performance-counters.md)
+- [SQL Server XTP (In-memory OLTP) Performance Counters](sql-server-xtp-in-memory-oltp-performance-counters.md)

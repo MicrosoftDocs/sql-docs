@@ -41,7 +41,7 @@ helpviewer_keywords:
   
 6.  In the **Name for staging tables** field, type the updated name for the staging table.  
   
-7.  For the **Transaction Log Type** field, choose the updated transaction log type in the drop-down list.  
+7.  For the **Transaction Log Type** field, choose the updated transaction log type in the dropdown list.  
   
      For more information, see [Change the Entity Transaction Log Type &#40;Master Data Services&#41;](../master-data-services/change-the-entity-transaction-log-type-master-data-services.md)  
   
@@ -66,7 +66,8 @@ helpviewer_keywords:
   
  ![Icon for OK status](../master-data-services/media/mds-statusicon-ok.png "Icon for OK status")  
   
-## See Also  
- [Explicit Hierarchies &#40;Master Data Services&#41;](../master-data-services/explicit-hierarchies-master-data-services.md)   
- [Delete an Entity &#40;Master Data Services&#41;](../master-data-services/delete-an-entity-master-data-services.md)   
- [Entities &#40;Master Data Services&#41;](../master-data-services/entities-master-data-services.md)
+## Related content
+
+- [Explicit Hierarchies (Master Data Services)](explicit-hierarchies-master-data-services.md)
+- [Delete an Entity (Master Data Services)](delete-an-entity-master-data-services.md)
+- [Entities (Master Data Services)](entities-master-data-services.md)

@@ -3,7 +3,7 @@ title: "ODBC API reference"
 description: "Comprehensive reference for ODBC API functions organized by category, including connection, statement execution, data retrieval, and catalog functions."
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: randolphwest, davidengel, sunilbs, mcimfl
+ms.reviewer: davidengel, sunilbs, mcimfl
 ms.date: 02/05/2026
 ms.service: sql
 ms.subservice: connectivity
@@ -188,6 +188,6 @@ These functions manage transaction boundaries, controlling when changes are comm
 
 ## Related content
 
-- [ODBC overview](../odbc-overview.md)
-- [Developing applications](../develop-app/developing-applications.md)
-- [ODBC Programmer's reference](../odbc-programmer-s-reference.md)
+- [ODBC Overview](../odbc-overview.md)
+- [Developing Applications](../develop-app/developing-applications.md)
+- [ODBC Programmer's Reference](../odbc-programmer-s-reference.md)

@@ -78,7 +78,7 @@ helpviewer_keywords:
   
 -   Source of report data: The type of data being accessed; for example, relational database, multidimensional database, flat file, or XML. This column answers the question: "What types of data can [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] use for a report?"  
   
--   [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] Data Source Type: One of the data source types you see in the drop-down list when you define a data source in [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)]. This list is populated from installed and registered DPEs and data providers. This column answers the question: "What data source type do I select from the drop-down list when I create a report data source?"  
+-   [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] Data Source Type: One of the data source types you see in the dropdown list when you define a data source in [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)]. This list is populated from installed and registered DPEs and data providers. This column answers the question: "What data source type do I select from the dropdown list when I create a report data source?"  
   
 -   Name of Data Processing Extension/Data Provider: The [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] data processing extension or other data provider that corresponds to the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] data source type selected. This column answers the question: "When I select a data source type, which corresponding data processing extension or data provider is used?"  
   
@@ -100,7 +100,6 @@ helpviewer_keywords:
 | [!INCLUDE [ssSDS](../../includes/sssds-md.md)] | [Microsoft Azure SQL Database](#Azure) | Built-in [!INCLUDE [ssRSnoversion](../../includes/ssrsnoversion-md.md)] data processing extension | Extends System.Data.SqlClient | N/A | N/A | [!INCLUDE [ssSDS](../../includes/sssds-md.md)] | Yes | Yes |
 | SQL Managed Instance | [Microsoft Azure SQL Database](#Azure) | Built-in [!INCLUDE [ssRSnoversion](../../includes/ssrsnoversion-md.md)] data processing extension | Extends System.Data.SqlClient | N/A | N/A | SQL Managed Instance | Yes | Yes |
 | Azure Synapse Analytics | [Microsoft Azure SQL Database](#Azure) | Built-in [!INCLUDE [ssRSnoversion](../../includes/ssrsnoversion-md.md)] data processing extension | Extends System.Data.SqlClient | N/A | N/A | Azure Synapse Analytics | Yes | Yes |
-| [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] appliance | [Microsoft Parallel Data Warehouse](#PWD) | Deprecated [!INCLUDE [ssRSnoversion](../../includes/ssrsnoversion-md.md)] data processing extension | N/A | N/A | N/A | [!INCLUDE [ssDWfull](../../includes/ssdwfull-md.md)] | No | No |
 | [!INCLUDE [ssASnoversion](../../includes/ssasnoversion-md.md)] multidimensional or tabular database | [Microsoft SQL Server Analysis Services](#AnalysisServices) | Built-in [!INCLUDE [ssRSnoversion](../../includes/ssrsnoversion-md.md)] data processing extension | Uses ADOMD.NET | Yes | Yes | SQL Server 2012 [!INCLUDE [ssASnoversion](../../includes/ssasnoversion-md.md)] and later | Yes | Yes |
 | Power BI Premium dataset (Starting with Reporting Services 2019 and Power BI Report Server January 2020) | [Microsoft SQL Server Analysis Services](#AnalysisServices) | Built-in [!INCLUDE [ssRSnoversion](../../includes/ssrsnoversion-md.md)] data processing extension | Uses ADOMD.NET | Yes | Yes | SQL Server 2019 [!INCLUDE [ssASnoversion](../../includes/ssasnoversion-md.md)] and later | Yes | Yes |
 | Azure Analysis Services<br />(Starting with Reporting Services 2017) | [Microsoft SQL Server Analysis Services](#AnalysisServices) | Built-in [!INCLUDE [ssRSnoversion](../../includes/ssrsnoversion-md.md)] data processing extension | Uses ADOMD.NET | Yes | Yes | SQL Server 2017 [!INCLUDE [ssASnoversion](../../includes/ssasnoversion-md.md)] and later | Yes | Yes |
@@ -153,11 +152,6 @@ helpviewer_keywords:
  If you use the query designer in graphical mode, the query is analyzed and possibly rewritten. A text-based query designer is also available for writing queries. Use the text-based query designer when you want to control the exact [!INCLUDE[tsql](../../includes/tsql-md.md)] syntax that is used for a query.   
   
  Retrieving data from [!INCLUDE[ssSDS](../../includes/sssds-md.md)], Azure Synapse Analytics and [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] is similar, but there are a few requirements that apply only to [!INCLUDE[ssSDS](../../includes/sssds-md.md)]. For more information, see [Azure SQL Connection Type &#40;SSRS&#41;](../../reporting-services/report-data/sql-azure-connection-type-ssrs.md).  
-  
- [Return to Data sources table](#DataSourcesTable)  
-  
-###  <a name="PWD"></a> Microsoft SQL Server Parallel Data Warehouse Processing Extension  
-This data source has been deprecated. Use the SQL Server data source type to connect to Microsoft Analytics Platform (APS).
   
  [Return to Data sources table](#DataSourcesTable)  
   
@@ -311,6 +305,6 @@ This data source has been deprecated. Use the SQL Server data source type to con
   
 ## Related content
 
-- [Create data connection strings - Report Builder & SSRS](../../reporting-services/report-data/data-connections-data-sources-and-connection-strings-report-builder-and-ssrs.md)
-- [Report Datasets &#40;SSRS&#41;](../../reporting-services/report-data/report-datasets-ssrs.md)
+- [Create data connection strings in Report Builder](data-connections-data-sources-and-connection-strings-report-builder-and-ssrs.md)
+- [Report Datasets (SSRS)](report-datasets-ssrs.md)
 - [Try the Reporting Services forum](/answers/search.html?c=&f=&includeChildren=&q=ssrs+OR+reporting+services&redirect=search%2fsearch&sort=relevance&type=question+OR+idea+OR+kbentry+OR+answer+OR+topic+OR+user)

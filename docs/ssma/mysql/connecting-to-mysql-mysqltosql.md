@@ -3,7 +3,7 @@ title: "Connecting to MySQL (MySQLToSQL)"
 description: Learn how to connect to a target MySQL database to migrate a MySQL database. SSMA obtains metadata about databases in Azure SQL Database.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 11/19/2024
 ms.service: sql
 ms.subservice: ssma
@@ -60,7 +60,7 @@ When you connect to a database, SSMA reads the database metadata, and then adds 
 
    1. In the **Password** box, enter the password for the specified user name.
 
-1. **SSL:** If you want to securely connect to MySQL, make use of TLS or Secure Socket Layer (SSL) by checking the **SSL** checkbox.
+1. **SSL:** If you want to securely connect to MySQL, make use of TLS or Secure Sockets Layer (SSL) by checking the **SSL** checkbox.
 
 1. **Configure:** Use this option to configure the connection to MySQL through TLS/SSL. To enable **Configure**, SSL must be set to **True**.
 
@@ -110,5 +110,5 @@ Metadata about the MySQL database isn't automatically refreshed. The metadata in
 
 ## Related content
 
-- [Migrating MySQL Databases to SQL Server - Azure SQL Database (MySQLToSQL)](migrating-mysql-databases-to-sql-server-azure-sql-db-mysqltosql.md)
-- [Connecting to SQL Server (MySQLToSQL)](connecting-to-sql-server-mysqltosql.md)
+- [Migrating MySQL Databases to SQL Server - Azure SQL Database](migrating-mysql-databases-to-sql-server-azure-sql-db-mysqltosql.md)
+- [Connecting to SQL Server](connecting-to-sql-server-mysqltosql.md)

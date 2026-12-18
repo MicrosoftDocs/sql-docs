@@ -1,8 +1,8 @@
 ---
 title: "Data type support for date and time improvements (Native Client OLE DB provider)"
 description: "Data type support for date and time improvements (Native Client OLE DB provider)"
-author: markingmyname
-ms.author: maghan
+author: pochiraju
+ms.author: rajpo
 ms.date: "03/14/2017"
 ms.service: sql
 ms.topic: "reference"
@@ -11,7 +11,7 @@ helpviewer_keywords:
   - "OLE DB, date/time improvements"
 ---
 # SQL Server Native Client Data Type Support for OLE DB Date and Time Improvements
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   This topic provides information about OLE DB ( [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client) types that support [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] date/time data types.  
   
@@ -171,7 +171,6 @@ enum SQLVARENUM {
   
  When an application specifies DBTYPE_DBTIMESTAMP in *wType*, it can override the mapping to **datetime2** by supplying a type name in *pwszTypeName*. If **datetime** is specified, *bScale* must be 3. If **smalldatetime** is specified, *bScale* must be 0. If *bScale* is not consistent with *wType* and *pwszTypeName*, DB_E_BADSCALE is returned.  
   
-## See Also  
- [Date and Time Improvements &#40;OLE DB&#41;](../../relational-databases/native-client-ole-db-date-time/date-and-time-improvements-ole-db.md)  
-  
-  
+## Related content
+
+- [SQL Server Native Client Date and Time Improvements (OLE DB)](date-and-time-improvements-ole-db.md)

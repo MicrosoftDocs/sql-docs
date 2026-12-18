@@ -3,7 +3,7 @@ title: OLE DB Driver for SQL Server Support for LocalDB
 description: Learn how to connect to a lightweight version of SQL Server, called LocalDB, using OLE DB Driver for SQL Server.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: 04/20/2021
 ms.service: sql
 ms.subservice: connectivity
@@ -11,7 +11,7 @@ ms.topic: "reference"
 ---
 # OLE DB Driver for SQL Server Support for LocalDB
 
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -38,6 +38,6 @@ SERVER=(localdb)\v11.0
 
  If necessary, you can create a LocalDB instance with sqllocaldb.exe. You can also use sqlcmd.exe to add and modify databases in a LocalDB instance. For example, `sqlcmd -S (localdb)\v11.0`.
 
-## See Also
+## Related content
 
-[OLE DB Driver for SQL Server Features](oledb-driver-for-sql-server-features.md)
+- [OLE DB Driver for SQL Server Features](oledb-driver-for-sql-server-features.md)

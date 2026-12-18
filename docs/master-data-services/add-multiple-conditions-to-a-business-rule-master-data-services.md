@@ -38,23 +38,23 @@ helpviewer_keywords:
   
 2.  From the menu bar, point to **Manage** and click **Business Rules**.  
   
-3.  On the **Business Rules/** page, from the **Model** drop-down list, select a model.  
+3.  On the **Business Rules/** page, from the **Model** dropdown list, select a model.  
   
-4.  From the **Entity** drop-down list, select an entity.  
+4.  From the **Entity** dropdown list, select an entity.  
   
-5.  From the **Member Types** drop-down list, select a type of member.  
+5.  From the **Member Types** dropdown list, select a type of member.  
   
 6.  Click the row for the business rule you want to edit.  
   
 7.  Click **Edit**.  
   
-8.  Under the **If** block, on the left side from the logical operator drop-down list select **AND/OR/ NOT**.  
+8.  Under the **If** block, from the logical operator dropdown list on the left, select **AND/OR/NOT**.  
   
 9. Click **Add**. A panel will be displayed.  
   
-10. From the **Attribute** drop-down list, select an attribute.  
+10. From the **Attribute** dropdown list, select an attribute.  
   
-11. From the **Operator** drop-down list, select a condition.  
+11. From the **Operator** dropdown list, select a condition.  
   
 12. Complete any required fields.  
   
@@ -68,7 +68,8 @@ helpviewer_keywords:
     > [!TIP]  
     >  You can select multiple conditions and right-click to group them inside a logical operator, or to ungroup conditions inside a specific logical operator.  
   
-## See Also  
- [Business Rules &#40;Master Data Services&#41;](../master-data-services/business-rules-master-data-services.md)   
- [Change a Business Rule Name &#40;Master Data Services&#41;](../master-data-services/change-a-business-rule-name-master-data-services.md)   
- [Configure Business Rules to Send Notifications &#40;Master Data Services&#41;](../master-data-services/configure-business-rules-to-send-notifications-master-data-services.md)
+## Related content
+
+- [Business Rules (Master Data Services)](business-rules-master-data-services.md)
+- [Change a Business Rule Name (Master Data Services)](change-a-business-rule-name-master-data-services.md)
+- [Configure Business Rules to Send Notifications (Master Data Services)](configure-business-rules-to-send-notifications-master-data-services.md)

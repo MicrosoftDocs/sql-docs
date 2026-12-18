@@ -1,9 +1,9 @@
 ---
 title: "Query Store Stored Procedures (Transact-SQL)"
 description: "Query Store stored procedures (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -39,4 +39,3 @@ This section contains the following stored procedures used to configure the Quer
 
 - [Query Store catalog views (Transact-SQL)](../system-catalog-views/query-store-catalog-views-transact-sql.md)
 - [Monitor performance by using the Query Store](../performance/monitoring-performance-by-using-the-query-store.md)
-

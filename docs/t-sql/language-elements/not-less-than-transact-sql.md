@@ -1,8 +1,8 @@
 ---
 title: "!&lt; (Not Less Than) (Transact-SQL)"
 description: "!&lt; (Not Less Than) (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/13/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -41,8 +41,7 @@ expression !< expression
 ## Result Types  
  **Boolean**  
   
-## See Also  
- [Data Types &#40;Transact-SQL&#41;](../../t-sql/data-types/data-types-transact-sql.md)   
- [Operators &#40;Transact-SQL&#41;](../../t-sql/language-elements/operators-transact-sql.md)  
-  
-  
+## Related content
+
+- [Data types (Transact-SQL)](../data-types/data-types-transact-sql.md)
+- [Operators (Transact-SQL)](operators-transact-sql.md)

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_addmergearticle (Transact-SQL)"
 description: Adds an article to an existing merge publication.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -443,7 +443,7 @@ Requires membership in the **sysadmin** fixed server role or the **db_owner** fi
 - [Define an Article](../replication/publish/define-an-article.md)
 - [Publish Data and Database Objects](../replication/publish/publish-data-and-database-objects.md)
 - [Replicate Identity Columns](../replication/publish/replicate-identity-columns.md)
-- [sp_changemergearticle (Transact-SQL)](sp-changemergearticle-transact-sql.md)
-- [sp_dropmergearticle (Transact-SQL)](sp-dropmergearticle-transact-sql.md)
-- [sp_helpmergearticle (Transact-SQL)](sp-helpmergearticle-transact-sql.md)
+- [sys.sp_changemergearticle (Transact-SQL)](sp-changemergearticle-transact-sql.md)
+- [sys.sp_dropmergearticle (Transact-SQL)](sp-dropmergearticle-transact-sql.md)
+- [sys.sp_helpmergearticle (Transact-SQL)](sp-helpmergearticle-transact-sql.md)
 - [Replication stored procedures (Transact-SQL)](replication-stored-procedures-transact-sql.md)

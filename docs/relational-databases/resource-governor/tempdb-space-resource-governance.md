@@ -1,10 +1,10 @@
 ---
 title: Tempdb Space Resource Governance
 description: Use Resource Governor to prevent runaway workloads from consuming a large amount of space in tempdb.
-author: WilliamDAssafMSFT
-ms.author: wiassaf
+author: dimitri-furman
+ms.author: dfurman
 ms.reviewer: dfurman
-ms.date: 06/02/2026
+ms.date: 10/30/2026
 ms.service: sql
 ms.topic: concept-article
 ms.custom:
@@ -51,12 +51,12 @@ On a given [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] instance, 
 
 ### Percent limit configuration
 
-When you run the `ALTER RESOURCE GOVERNOR RECONFIGURE` statement, percent limits take effect according to the following table:
+Percent limits require specific `tempdb` configuration, as described in the following table. When you run the `ALTER RESOURCE GOVERNOR RECONFIGURE` statement, percent limits only take effect when the requirements are satisfied:
 
-| Configuration | Description | Tempdb maximum size (100%) | Percent limit in effect |
+| Configuration | Settings | Tempdb maximum size (100%) | Percent limit in effect |
 | --- | --- | --- | --- |
-| - `GROUP_MAX_TEMPDB_DATA_MB` isn't set<br />- For all data files, `MAXSIZE` isn't `UNLIMITED`<br />- For all data files, `FILEGROWTH` isn't zero | `tempdb` data files can autogrow up to their maximum size | The sum of `MAXSIZE` values for all data files | Yes |
-| - `GROUP_MAX_TEMPDB_DATA_MB` isn't set<br />- For all data files, `MAXSIZE` is `UNLIMITED`<br />- For all data files, `FILEGROWTH` is zero | `tempdb` data files are pregrown to their intended sizes and can't grow further | The sum of `SIZE` values for all data files | Yes |
+| `tempdb` data files can autogrow up to their maximum size | - `GROUP_MAX_TEMPDB_DATA_MB` isn't set<br />- For all data files, `MAXSIZE` isn't `UNLIMITED`<br />- For all data files, `FILEGROWTH` isn't zero | The sum of `MAXSIZE` values for all data files | Yes |
+| `tempdb` data files are pregrown to their intended sizes and can't grow further | - `GROUP_MAX_TEMPDB_DATA_MB` isn't set<br />- For all data files, `MAXSIZE` is `UNLIMITED`<br />- For all data files, `FILEGROWTH` is zero | The sum of `SIZE` values for all data files | Yes |
 | All other configurations | | | No |
 
 To view your `tempdb` configuration, see the [View tempdb data file configuration](#view-tempdb-data-file-configuration) example.
@@ -75,9 +75,11 @@ When using percent limits, consider the following:
 
 > [!NOTE]
 > For a new [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] instance, data file `MAXSIZE` is `UNLIMITED` and `FILEGROWTH` is greater than zero, which means that percent limits aren't effective. To use percent limits, you must either:
+>
 > - Pregrow `tempdb` data files to their intended sizes and set `FILEGROWTH` to zero.
 > - Set the `MAXSIZE` of each data file to a limited value.
-> - For each `tempdb` data file volume, make sure that the sum of `MAXSIZE` values for files on the volume is less than or equal to the available disk space on the volume. For example, if a volume has 100 GB of free space and has two `tempdb` data files, make the `MAXSIZE` of each file 50 GB or less.
+>
+> For each `tempdb` data file volume, make sure that the sum of `MAXSIZE` values for files on the volume is less than or equal to the available disk space on the volume. For example, if a volume has 100 GB of free space and has two `tempdb` data files, make the `MAXSIZE` of each file 50 GB or less.
 
 ## How it works
 
@@ -92,16 +94,16 @@ This section describes `tempdb` space resource governance in detail.
   would exceed the limit set for workload group 'workload-group-name'".
   ```
 
-    When a request is aborted with error 1138, the value in the `total_tempdb_data_limit_violation_count` column of the [sys.dm_resource_governor_workload_groups](../system-dynamic-management-views/sys-dm-resource-governor-workload-groups-transact-sql.md) dynamic management view (DMV) is incremented by one, and the `tempdb_data_workload_group_limit_reached` extended event fires.
+    When a request is aborted with error 1138, the value in the `total_tempdb_data_limit_violation_count` column of the [sys.dm_resource_governor_workload_groups](../system-dynamic-management-objects/sys-dm-resource-governor-workload-groups-transact-sql.md) dynamic management view (DMV) is incremented by one, and the `tempdb_data_workload_group_limit_reached` extended event fires.
 - Resource governor keeps track of all `tempdb` usage that can be attributed to a workload group, including temporary tables, variables (including table variables), table-valued parameters, nontemporary tables, cursors, and `tempdb` usage during query processing, such as spools, spills, worktables, and workfiles.
 
     Space consumption for global temporary tables and nontemporary tables in `tempdb` is accounted under the workload group that inserts the first row into the table, even if sessions in other workload groups add, modify, or remove rows in the same table.
 - The configured `tempdb` consumption limits for each workload group are exposed in the [sys.resource_governor_workload_groups](../system-catalog-views/sys-resource-governor-workload-groups-transact-sql.md) catalog view, in the `group_max_tempdb_data_mb` and `group_max_tempdb_data_percent` columns.
 
-    The current consumption and the peak consumption of `tempdb` space by a workload group are exposed in the [sys.dm_resource_governor_workload_groups](../system-dynamic-management-views/sys-dm-resource-governor-workload-groups-transact-sql.md) DMV, in the `tempdb_data_space_kb` and `peak_tempdb_data_space_kb` columns respectively.
+    The current consumption and the peak consumption of `tempdb` space by a workload group are exposed in the [sys.dm_resource_governor_workload_groups](../system-dynamic-management-objects/sys-dm-resource-governor-workload-groups-transact-sql.md) DMV, in the `tempdb_data_space_kb` and `peak_tempdb_data_space_kb` columns respectively.
 
     > [!TIP]
-    > `tempdb_data_space_kb` and `peak_tempdb_data_space_kb` columns in [sys.dm_resource_governor_workload_groups](../system-dynamic-management-views/sys-dm-resource-governor-workload-groups-transact-sql.md) are maintained even if no limits on `tempdb` space consumption are set.
+    > `tempdb_data_space_kb` and `peak_tempdb_data_space_kb` columns in [sys.dm_resource_governor_workload_groups](../system-dynamic-management-objects/sys-dm-resource-governor-workload-groups-transact-sql.md) are maintained even if no limits on `tempdb` space consumption are set.
     >
     > You can create the classifier function and workload groups without setting any limits initially. Monitor `tempdb` usage by each group over time to establish representative usage patterns, and then set limits as required.
 
@@ -113,12 +115,14 @@ This section describes `tempdb` space resource governance in detail.
 
 ### Differences with session-level space tracking
 
-The [sys.dm_db_session_space_usage](../system-dynamic-management-views/sys-dm-db-session-space-usage-transact-sql.md) DMV provides `tempdb` space allocation and deallocation statistics for each session. Even if there's only one session in a workload group, space usage statistics from this DMV might not match exactly the statistics from the [sys.dm_resource_governor_workload_groups](../system-dynamic-management-views/sys-dm-resource-governor-workload-groups-transact-sql.md) view, for the following reasons:
+The [sys.dm_db_session_space_usage](../system-dynamic-management-objects/sys-dm-db-session-space-usage-transact-sql.md) DMV provides `tempdb` space allocation and deallocation statistics for each session. Even if there's only one session in a workload group, space usage statistics from this DMV might not match exactly the statistics from the [sys.dm_resource_governor_workload_groups](../system-dynamic-management-objects/sys-dm-resource-governor-workload-groups-transact-sql.md) view, for the following reasons:
 
 - Unlike `sys.dm_resource_governor_workload_groups`, `sys.dm_db_session_space_usage`:
-    - Doesn't reflect `tempdb` space usage by the currently running tasks. Statistics in `sys.dm_db_session_space_usage` are updated when a task completes. Statistics in `sys.dm_resource_governor_workload_groups` are updated continuously.
+    - Doesn't reflect `tempdb` space usage by the currently running tasks. Statistics in `sys.dm_db_session_space_usage` are updated when a task completes. Statistics in `sys.dm_resource_governor_workload_groups` are updated continuously. To obtain the `tempdb` space usage by the in-progress tasks associated with a session, use [sys.dm_db_task_space_usage](../system-dynamic-management-objects/sys-dm-db-task-space-usage-transact-sql.md).
   - Doesn't track index allocation map (IAM) pages. For more information, see [Page and extent architecture guide](../pages-and-extents-architecture-guide.md).
-- After rows are deleted, or when a table, index, or partition is dropped or truncated, the database engine deallocates the data pages. The deallocation might be synchronous or performed by an asynchronous background process. `sys.dm_resource_governor_workload_groups` reflects these page deallocations as they occur, even if the session that caused these deallocations was closed and is no longer present in `sys.dm_db_session_space_usage`.
+- As rows are deleted, or when a table, index, or partition is dropped or truncated, the database engine deallocates the data pages. The deallocation might occur synchronously as part of the statement, or it might be deferred and performed asynchronously by a system session. `sys.dm_db_session_space_usage` reports both the synchronous deallocations, and the queued deferred deallocations that might not have completed yet when you query this view. `sys.dm_resource_governor_workload_groups` reports these page deallocations as they occur, even if the session that caused these deallocations was closed and is no longer present in `sys.dm_db_session_space_usage`.
+
+For more information, see the [View an approximate session tempdb space usage](#view-an-approximate-session-tempdb-space-usage) example.
 
 ## Best practices for tempdb space resource governance
 
@@ -188,6 +192,53 @@ CROSS APPLY (
 ) AS tf;
 ```
 
+### View an approximate session tempdb space usage
+
+This example shows you how to find the top contributors to the `tempdb` space usage within a workload group.
+
+The query reports the `tempdb` user space usage by a session in megabytes, and also reports it as a percentage of the total `tempdb` space usage by a workload group. The reported usage is approximate. For more information, see [Differences with session-level space tracking](#differences-with-session-level-space-tracking).
+
+```sql
+WITH task_space AS
+(
+SELECT database_id,
+       session_id,
+       SUM(user_objects_alloc_page_count - user_objects_dealloc_page_count) AS user_net_pages
+FROM sys.dm_db_task_space_usage
+WHERE database_id = 2
+GROUP BY database_id, session_id
+),
+session_space AS
+(
+SELECT s.session_id,
+       s.user_objects_alloc_page_count - s.user_objects_dealloc_page_count 
+       - s.user_objects_deferred_dealloc_page_count + COALESCE(t.user_net_pages, 0)
+       AS user_net_pages
+FROM sys.dm_db_session_space_usage AS s
+LEFT HASH JOIN task_space AS t
+ON t.database_id = s.database_id
+   AND
+   t.session_id = s.session_id
+WHERE s.database_id = 2
+)
+SELECT u.session_id,
+       s.login_time,
+       g.name AS workload_group_name,
+       s.login_name,
+       s.host_name,
+       s.program_name,
+       CAST(u.user_net_pages * 8.0 / 1024 AS decimal(19, 3)) AS user_tempdb_usage_mb,
+       CAST(u.user_net_pages * 8.0 * 100.0 / NULLIF(g.tempdb_data_space_kb, 0) AS decimal(19, 2))
+       AS approximate_group_usage_percent
+FROM session_space AS u
+INNER JOIN sys.dm_exec_sessions AS s
+ON s.session_id = u.session_id
+LEFT JOIN sys.dm_resource_governor_workload_groups AS g
+ON g.group_id = s.group_id
+WHERE s.is_user_process = 1
+ORDER BY user_tempdb_usage_mb DESC, u.session_id;
+```
+
 ## Next step
 
 > [!div class="nextstepaction"]
@@ -201,5 +252,5 @@ CROSS APPLY (
 - [CREATE WORKLOAD GROUP (Transact-SQL)](../../t-sql/statements/create-workload-group-transact-sql.md)
 - [ALTER WORKLOAD GROUP (Transact-SQL)](../../t-sql/statements/alter-workload-group-transact-sql.md)
 - [DROP WORKLOAD GROUP (Transact-SQL)](../../t-sql/statements/drop-workload-group-transact-sql.md)
-- [sys.resource_governor_workload_groups](../system-catalog-views/sys-resource-governor-workload-groups-transact-sql.md)
-- [sys.dm_resource_governor_workload_groups](../system-dynamic-management-views/sys-dm-resource-governor-workload-groups-transact-sql.md)
+- [sys.resource_governor_workload_groups (Transact-SQL)](../system-catalog-views/sys-resource-governor-workload-groups-transact-sql.md)
+- [sys.dm_resource_governor_workload_groups (Transact-SQL)](../system-dynamic-management-objects/sys-dm-resource-governor-workload-groups-transact-sql.md)

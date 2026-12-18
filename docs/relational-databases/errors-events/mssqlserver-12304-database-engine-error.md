@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_12304"
 description: "MSSQLSERVER_12304"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -27,6 +27,6 @@ helpviewer_keywords:
 ## User Action  
 Do not use a memory-optimized table type that uses the identity property with any of its columns.  
   
-## See Also  
-[In-Memory OLTP &#40;In-Memory Optimization&#41;](~/relational-databases/in-memory-oltp/in-memory-oltp-in-memory-optimization.md)  
-  
+## Related content
+
+- [In-Memory OLTP &#40;In-Memory Optimization&#41;](~/relational-databases/in-memory-oltp/in-memory-oltp-in-memory-optimization.md)

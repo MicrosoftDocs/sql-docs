@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_2516"
 description: "MSSQLSERVER_2516"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -30,6 +30,6 @@ This informational message is returned when error MSSQLEngine_2515 is repaired.
 ## User Action  
 Perform a full database backup.  
   
-## See Also  
-[Create a Full Database Backup &#40;SQL Server&#41;](~/relational-databases/backup-restore/create-a-full-database-backup-sql-server.md)  
-  
+## Related content
+
+- [Create a full database backup](../backup-restore/create-a-full-database-backup-sql-server.md)

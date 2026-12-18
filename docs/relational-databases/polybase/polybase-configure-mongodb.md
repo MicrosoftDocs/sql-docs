@@ -1,9 +1,9 @@
 ---
 title: "Access External Data: MongoDB - PolyBase"
 description: The article explains how to use PolyBase on a SQL Server instance to query external data in MongoDB. Create external tables to reference the external data.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: hudequei, randolphwest
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: hudequei
 ms.date: 01/28/2026
 ms.service: sql
 ms.subservice: polybase
@@ -189,4 +189,4 @@ WITH (
 ## Related content
 
 - [PolyBase Transact-SQL reference](polybase-t-sql-objects.md)
-- [Data virtualization with PolyBase in SQL Server](overview.md)
+- [PolyBase overview](overview.md)

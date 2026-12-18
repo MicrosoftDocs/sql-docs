@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_2533"
 description: "MSSQLSERVER_2533"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -53,6 +53,6 @@ REPAIR will deallocate the page. If the page was from an in-row data allocation 
 > [!CAUTION]  
 > This repair may cause data loss.  
   
-## See Also  
-[MSSQLSERVER_2534](~/relational-databases/errors-events/mssqlserver-2534-database-engine-error.md)  
-  
+## Related content
+
+- [MSSQLSERVER_2534](mssqlserver-2534-database-engine-error.md)

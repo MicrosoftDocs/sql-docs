@@ -1,8 +1,8 @@
 ---
 title: "Configure cluster quorum NodeWeight settings"
 description: Describes how to configure the NodeWeight settings for a member node in a Windows Server Failover Cluster.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: failover-cluster-instance
@@ -22,10 +22,12 @@ helpviewer_keywords:
   
 -   [Related Content](#RelatedContent)  
   
-##  <a name="BeforeYouBegin"></a> Before You Start  
-  
-###  <a name="Prerequisites"></a> Prerequisites  
- This feature is supported only in [!INCLUDE[winserver2008](../../../includes/winserver2008-md.md)] or later versions.  
+<a id="BeforeYouBegin"></a>
+<a id="Prerequisites"></a>
+
+## Prerequisites
+
+This feature is supported only in [!INCLUDE[winserver2008](../../../includes/winserver2008-md.md)] or later versions.  
   
 > [!IMPORTANT]  
 >  In order to use NodeWeight settings, the following hotfix must be applied to all servers in the WSFC cluster:  
@@ -34,13 +36,16 @@ helpviewer_keywords:
   
 > [!TIP]  
 >  If this hotfix is not installed, the examples in this topic will return empty or NULL values for NodeWeight.  
-  
-###  <a name="Security"></a> Security  
- The user must be a domain account that is member of the local Administrators group on each node of the WSFC cluster.  
+
+<a id="Security"></a>
+
+## Security
+
+The user must be a domain account that is member of the local Administrators group on each node of the WSFC cluster.  
   
 ##  <a name="PowerShellProcedure"></a> Using Powershell  
   
-##### To configure NodeWeight settings  
+### To configure NodeWeight settings  
   
 1.  Start an elevated Windows PowerShell via **Run as Administrator**.  
   
@@ -70,7 +75,7 @@ $nodes | Format-Table -property NodeName, State, NodeWeight
 > [!NOTE]  
 >  The cluster.exe utility is deprecated in the [!INCLUDE[winserver2008r2](../../../includes/winserver2008r2-md.md)] release.  Please use PowerShell with Failover Clustering for future development.  The cluster.exe utility will be removed in the next release of Windows Server. For more information, see [Mapping Cluster.exe Commands to Windows PowerShell Cmdlets for Failover Clusters](https://technet.microsoft.com/library/ee619744\(WS.10\).aspx).  
   
-##### To configure NodeWeight settings  
+### To configure NodeWeight settings  
   
 1.  Start an elevated Command Prompt via **Run as Administrator**.  
   
@@ -83,14 +88,12 @@ $nodes | Format-Table -property NodeName, State, NodeWeight
 cluster.exe Cluster001 node AlwaysOnSrv1 /prop NodeWeight=0  
 ```  
   
-##  <a name="RelatedContent"></a> Related Content  
-  
--   [View Events and Logs for a Failover Cluster](https://technet.microsoft.com/library/cc772342\(WS.10\).aspx)  
-  
--   [Get-ClusterLog Failover Cluster Cmdlet](/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ee461045(v=technet.10))  
-  
-## See Also  
- [WSFC Quorum Modes and Voting Configuration &#40;SQL Server&#41;](../../../sql-server/failover-clusters/windows/wsfc-quorum-modes-and-voting-configuration-sql-server.md)   
- [View Cluster Quorum NodeWeight Settings](../../../sql-server/failover-clusters/windows/view-cluster-quorum-nodeweight-settings.md)   
- [Failover Cluster Cmdlets in Windows PowerShell Listed by Task Focus](https://technet.microsoft.com/library/ee619761\(WS.10\).aspx)  
-  
+<a id="RelatedContent"></a>
+
+## Related content
+
+- [View Events and Logs for a Failover Cluster](https://technet.microsoft.com/library/cc772342\(WS.10\).aspx)
+- [Get-ClusterLog Failover Cluster Cmdlet](/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ee461045(v=technet.10))
+- [WSFC Quorum Modes and Voting Configuration (SQL Server)](wsfc-quorum-modes-and-voting-configuration-sql-server.md)
+- [View Cluster Quorum NodeWeight Settings](view-cluster-quorum-nodeweight-settings.md)
+- [Failover Cluster Cmdlets in Windows PowerShell Listed by Task Focus](https://technet.microsoft.com/library/ee619761\(WS.10\).aspx)

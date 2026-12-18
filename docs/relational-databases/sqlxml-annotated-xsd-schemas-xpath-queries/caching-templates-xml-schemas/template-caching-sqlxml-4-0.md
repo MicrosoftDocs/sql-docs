@@ -1,8 +1,8 @@
 ---
 title: "Template Caching (SQLXML)"
 description: Learn how to significantly improve performance when executing templates by using template caching in SQLXML 4.0.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/04/2017"
 ms.service: sql
 ms.subservice: xml
@@ -35,8 +35,7 @@ HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\MSSQLServer\Client\SQLXML4\TemplateCacheSi
 > [!NOTE]  
 >  Template parameters and command properties are not cached.  
   
-## See Also  
- [Schema Caching &#40;SQLXML 4.0&#41;](../../../relational-databases/sqlxml-annotated-xsd-schemas-xpath-queries/caching-templates-xml-schemas/schema-caching-sqlxml-4-0.md)   
- [XSL Caching &#40;SQLXML 4.0&#41;](../../../relational-databases/sqlxml-annotated-xsd-schemas-xpath-queries/caching-templates-xml-schemas/xsl-caching-sqlxml-4-0.md)  
-  
-  
+## Related content
+
+- [Schema Caching (SQLXML 4.0)](schema-caching-sqlxml-4-0.md)
+- [XSL Caching (SQLXML 4.0)](xsl-caching-sqlxml-4-0.md)

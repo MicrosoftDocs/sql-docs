@@ -1,9 +1,9 @@
 ---
 title: Use sqlcmd with Scripting Variables
 description: Learn how to use scripting variables to make a script that can be used in multiple scenarios.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: dlevy
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: mahyon
 ms.date: 07/02/2025
 ms.service: sql
 ms.subservice: tools-other
@@ -30,11 +30,11 @@ helpviewer_keywords:
   - "scripts [SQL Server], command prompt"
   - "RESET command"
   - "GO command"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =fabric-sqldb"
 ---
 # Use sqlcmd with scripting variables
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 The [sqlcmd utility](sqlcmd-utility.md) lets you enter Transact-SQL statements, system procedures, and script files.
 
@@ -75,6 +75,11 @@ sqlcmd -l 60
 ```
 
 You can also use the `-v` option to set a scripting variable that exists in a script. In the following script (the file name is `testscript.sql`), `ColumnName` is a scripting variable.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;
@@ -153,6 +158,11 @@ Variables that are defined by using `SET` are part of the **cmd.exe** environmen
 ### A. Use the setvar command in a script
 
 Many **sqlcmd** options can be controlled in a script by using the **setvar** command. In the following example, the script `test.sql` is created in which the `SQLCMDLOGINTIMEOUT` variable is set to `60` seconds and another scripting variable, `server`, is set to `testserver`. The following code is in `test.sql`.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 :setvar SQLCMDLOGINTIMEOUT 60
@@ -350,10 +360,10 @@ These statements return the row.
 ## Related content
 
 - [Learn more about sqlcmd (Go) utility on GitHub](https://github.com/microsoft/go-sqlcmd)
-- [Quickstart: Run SQL Server Linux container images with Docker](../../linux/quickstart-install-connect-docker.md)
+- [Quickstart: Run SQL Server Linux container images with Docker](../../linux/install-upgrade/quickstart-install-docker.md)
 - [Start the sqlcmd utility](sqlcmd-start-utility.md)
 - [Execute T-SQL from a script file with sqlcmd](sqlcmd-run-transact-sql-script-files.md)
-- [use the utility](sqlcmd-use-utility.md)
+- [Use sqlcmd](sqlcmd-use-utility.md)
 - [Use sqlcmd with scripting variables](sqlcmd-use-scripting-variables.md)
 - [Connect to SQL Server with sqlcmd](sqlcmd-connect-database-engine.md)
 - [Edit SQLCMD scripts with Query Editor](/ssms/scripting/sqlcmd-scripts-query-editor)

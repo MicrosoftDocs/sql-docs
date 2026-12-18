@@ -1,9 +1,9 @@
 ---
 title: "Enumeration Facets"
 description: Learn how SQL Server uses enumeration facets to validate XML schemas.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -41,7 +41,6 @@ CREATE XML SCHEMA COLLECTION MySampleCollection AS '
 GO
 ```
 
-## See also
+## Related content
 
-- [Requirements and Limitations for XML Schema Collections on the Server](../../relational-databases/xml/requirements-and-limitations-for-xml-schema-collections-on-the-server.md)
-
+- [Requirements and limitations for XML schema collections on the server](requirements-and-limitations-for-xml-schema-collections-on-the-server.md)

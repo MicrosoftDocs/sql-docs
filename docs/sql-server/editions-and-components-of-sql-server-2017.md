@@ -2,9 +2,9 @@
 title: "Editions and Supported Features"
 titleSuffix: SQL Server 2017
 description: This article describes features supported by the various editions of SQL Server 2017, which accommodate different performance, runtime, and price requirements.
-author: "rwestMSFT"
-ms.author: "randolphwest"
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 11/27/2025
 ms.service: sql
 ms.subservice: release-landing
@@ -259,7 +259,7 @@ The Developer edition continues to support only 1 client for [SQL Server Distrib
 
 <sup>1</sup> For more information, see [Considerations for installing SQL Server using SysPrep](../database-engine/install-windows/considerations-for-installing-sql-server-using-sysprep.md).
 
-<sup>2</sup> On Linux, PowerShell scripts are supported, from Windows computers targeting SQL Servers on Linux.
+<sup>2</sup> On Linux, PowerShell scripts are supported, from Windows computers targeting SQL Server instances on Linux.
 
 <sup>3</sup> With trace flag.
 

@@ -1,8 +1,8 @@
 ---
 title: "Prepared Execution"
 description: "Prepared Execution"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -16,7 +16,7 @@ helpviewer_keywords:
   - "statements [ODBC], prepared execution"
 ---
 # Prepared Execution
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   The ODBC API defines prepared execution as a way to reduce the parsing and compiling overhead associated with repeatedly executing a [!INCLUDE[tsql](../../../includes/tsql-md.md)] statement. The application builds a character string containing a SQL statement and then executes it in two stages. It calls [SQLPrepare Function](../../../odbc/reference/syntax/sqlprepare-function.md) once to have the statement parsed and compiled into an execution plan by the [!INCLUDE[ssDE](../../../includes/ssde-md.md)]. It then calls **SQLExecute** for each execution of the prepared execution plan. This saves the parsing and compiling overhead on each execution. Prepared execution is commonly used by applications to repeatedly execute the same, parameterized SQL statement.  
   
@@ -36,6 +36,6 @@ helpviewer_keywords:
   
  Some early ODBC applications used **SQLPrepare** any time [SQLBindParameter](../../../relational-databases/native-client-odbc-api/sqlbindparameter.md) was used. **SQLBindParameter** does not require the use of **SQLPrepare**, it can be used with **SQLExecDirect**. For example, use **SQLExecDirect** with **SQLBindParameter** to retrieve the return code or output parameters from a stored procedure that is only executed one time. Do not use **SQLPrepare** with **SQLBindParameter** unless the same statement will be executed multiple times.  
   
-## See Also  
- [Executing Statements &#40;ODBC&#41;](../../../relational-databases/native-client-odbc-queries/executing-statements/executing-statements-odbc.md)  
-  
+## Related content
+
+- [Executing Statements (ODBC)](executing-statements-odbc.md)

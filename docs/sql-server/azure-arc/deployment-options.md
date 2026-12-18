@@ -3,7 +3,7 @@ title: Deployment Options
 description: Explains different ways to deploy SQL Server enabled by Azure Arc.
 author: pochiraju
 ms.author: rajpo
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 07/03/2025
 ms.topic: install-set-up-deploy
 ---
@@ -42,4 +42,4 @@ Be sure to review the basic [prerequisites](prerequisites.md) before you deploy 
 
 ## Related content
 
-- [Prerequisites](prerequisites.md)
+- [Prerequisites - SQL Server enabled by Azure Arc](prerequisites.md)

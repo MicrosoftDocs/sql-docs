@@ -1,9 +1,9 @@
 ---
 title: "View the Windows Application Log (Windows)"
 description: When SQL Server is configured to use the Windows application log, each session writes events to that log. Learn how to view the Windows application log.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: maghan
+author: thesqlsith
+ms.author: derekw
+ms.reviewer: vanto
 ms.date: 12/26/2024
 ms.service: sql
 ms.subservice: performance
@@ -43,4 +43,4 @@ helpviewer_keywords:
 
 ## Related content
 
-- [View the SQL Server error log (SQL Server Management Studio)](../../relational-databases/performance/view-the-sql-server-error-log-sql-server-management-studio.md)
+- [View the SQL Server error log in SQL Server Management Studio (SSMS)](view-the-sql-server-error-log-sql-server-management-studio.md)

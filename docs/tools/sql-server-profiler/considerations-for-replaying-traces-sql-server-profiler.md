@@ -2,8 +2,8 @@
 title: Considerations for Replaying Traces
 titleSuffix: SQL Server Profiler
 description: Find out which operations, stored procedures, templates, and log activities prevent SQL Server Profiler from replaying traces.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.date: 06/05/2025
 ms.service: sql
 ms.subservice: profiler
@@ -32,10 +32,10 @@ For information about what permissions are required to replay a trace, see [Perm
 
 ## Related content
 
-- [bcp Utility](../bcp-utility.md)
+- [bcp utility](../bcp/bcp-utility.md)
 - [SQL Server Event Class Reference](../../relational-databases/event-classes/sql-server-event-class-reference.md)
-- [sp_getbindtoken](../../relational-databases/system-stored-procedures/sp-getbindtoken-transact-sql.md)
-- [sp_bindsession](../../relational-databases/system-stored-procedures/sp-bindsession-transact-sql.md)
+- [sp_getbindtoken (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-getbindtoken-transact-sql.md)
+- [sp_bindsession (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-bindsession-transact-sql.md)
 - [BULK INSERT (Transact-SQL)](../../t-sql/statements/bulk-insert-transact-sql.md)
 - [READTEXT (Transact-SQL)](../../t-sql/queries/readtext-transact-sql.md)
 - [WRITETEXT (Transact-SQL)](../../t-sql/queries/writetext-transact-sql.md)

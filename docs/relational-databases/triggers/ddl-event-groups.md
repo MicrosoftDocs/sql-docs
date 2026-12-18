@@ -1,8 +1,8 @@
 ---
 title: "DDL Event Groups"
 description: "DDL Event Groups"
-author: rwestMSFT
-ms.author: randolphwest
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.date: "03/28/2018"
 ms.service: sql
 ms.topic: concept-article
@@ -308,10 +308,8 @@ FROM DirectReports
 ORDER BY sort;  
 ```  
   
-## See Also  
- [Event Notifications](../../relational-databases/service-broker/event-notifications.md)   
- [DDL Triggers](../../relational-databases/triggers/ddl-triggers.md)   
- [DDL Events](../../relational-databases/triggers/ddl-events.md)  
-  
-  
+## Related content
 
+- [Event notifications](../service-broker/event-notifications.md)
+- [DDL triggers](ddl-triggers.md)
+- [DDL Events](ddl-events.md)

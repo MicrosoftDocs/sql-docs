@@ -1,8 +1,8 @@
 ---
 title: "Profiling ODBC Driver Performance"
 description: "Profiling ODBC Driver Performance"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/17/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -18,7 +18,7 @@ helpviewer_keywords:
   - "statistical information [ODBC]"
 ---
 # Profiling ODBC Driver Performance
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-and-odbc](../../../includes/snac-removed-oledb-and-odbc.md)]
@@ -113,7 +113,7 @@ ErrorMsg: [Microsoft][SQL Server Native Client]
 |msExecutionTime|Cumulative amount of time the driver spent processing after SQL_PERF_START, including the time spent waiting for replies from the server.|  
 |msNetworkServerTime|Cumulative amount of time the driver spent waiting for replies from the server.|  
   
-## See Also  
- [SQL Server Native Client &#40;ODBC&#41;](../../../relational-databases/native-client/odbc/sql-server-native-client-odbc.md)   
- [Profiling ODBC Driver Performance How-to Topics &#40;ODBC&#41;](../../../relational-databases/native-client-odbc-how-to/profiling-odbc-driver-performance-odbc.md)  
-  
+## Related content
+
+- [SQL Server Native Client (ODBC)](sql-server-native-client-odbc.md)
+- [Profiling ODBC Driver Performance (ODBC)](../../native-client-odbc-how-to/profiling-odbc-driver-performance-odbc.md)

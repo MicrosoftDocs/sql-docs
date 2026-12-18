@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: backup compression default"
 description: "Find out about the backup compression default option. See how it determines whether SQL Server creates compressed backups by default, and learn how to set it."
-author: rwestMSFT
-ms.author: randolphwest
+author: dnethi
+ms.author: dinethi
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -107,5 +107,5 @@ The setting takes effect immediately without restarting the server.
 - [BACKUP (Transact-SQL)](../../t-sql/statements/backup-transact-sql.md)
 - [Server configuration options](server-configuration-options-sql-server.md)
 - [RECONFIGURE (Transact-SQL)](../../t-sql/language-elements/reconfigure-transact-sql.md)
-- [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
 - [Backup overview (SQL Server)](../../relational-databases/backup-restore/backup-overview-sql-server.md)

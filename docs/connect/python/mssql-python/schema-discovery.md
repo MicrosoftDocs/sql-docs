@@ -3,6 +3,7 @@ title: Schema Discovery with mssql-python
 description: Learn how to retrieve database metadata including tables, columns, procedures, keys, and indexes using the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
+ms.reviewer: vanto
 ms.date: 07/01/2026
 ms.service: sql
 ms.subservice: connectivity
@@ -386,6 +387,6 @@ describe_table(conn, "Product")
 
 ## Related content
 
-- [Execute queries](executing-queries.md)
-- [Retrieve data](retrieving-data.md)
-- [Cursor management](cursor-management.md)
+- [Execute queries with mssql-python](executing-queries.md)
+- [Retrieve data with mssql-python](retrieving-data.md)
+- [Manage cursors and result sets](cursor-management.md)

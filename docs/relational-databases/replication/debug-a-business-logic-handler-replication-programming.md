@@ -1,8 +1,8 @@
 ---
 title: "Debug business logic handler (Replication Programming)"
 description: Learn how to use a business logic handler to invoke custom business logic when a Merge Subscription is synchronized.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -77,4 +77,4 @@ dev_langs:
   
 ## Related content
 
-- [Implement a Business Logic Handler for a Merge Article](../../relational-databases/replication/implement-a-business-logic-handler-for-a-merge-article.md)
+- [Implement a Business Logic Handler for a Merge Article](implement-a-business-logic-handler-for-a-merge-article.md)

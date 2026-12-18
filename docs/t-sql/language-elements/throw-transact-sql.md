@@ -1,8 +1,8 @@
 ---
 title: "THROW (Transact-SQL)"
 description: THROW raises an exception and transfers execution to a CATCH block of a TRY...CATCH construct.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 07/26/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -16,11 +16,11 @@ helpviewer_keywords:
   - "THROW statement"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # THROW (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Raises an exception and transfers execution to a `CATCH` block of a [TRY...CATCH](try-catch-transact-sql.md) construct.
 
@@ -93,9 +93,9 @@ The record does not exist.
 
 The following example shows how to use the `THROW` statement to raise the last thrown exception again.
 
+Connect to a desired sample or test database to run these code samples.
+
 ```sql
-USE tempdb;
-GO
 CREATE TABLE dbo.TestRethrow
 (    ID INT PRIMARY KEY
 );
@@ -151,6 +151,6 @@ This is a test message with one numeric parameter (`500`), one string parameter 
 - [FORMATMESSAGE (Transact-SQL)](../functions/formatmessage-transact-sql.md)
 - [ERROR_MESSAGE (Transact-SQL)](../functions/error-message-transact-sql.md)
 - [ERROR_NUMBER (Transact-SQL)](../functions/error-number-transact-sql.md)
-- [&#x40;&#x40;ERROR (Transact-SQL)](../functions/error-transact-sql.md)
+- [@@ERROR (Transact-SQL)](../functions/error-transact-sql.md)
 - [XACT_STATE (Transact-SQL)](../functions/xact-state-transact-sql.md)
 - [SET XACT_ABORT (Transact-SQL)](../statements/set-xact-abort-transact-sql.md)

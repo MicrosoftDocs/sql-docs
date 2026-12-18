@@ -1,9 +1,9 @@
 ---
 title: "sys.dm_db_objects_impacted_on_version_change"
 titleSuffix: Azure SQL Database & SQL database in Fabric
-description: The sys.dm_db_objects_impacted_on_version_change DMV provides an early warning system to determine objects that will be impacted by a major release upgrade.
-author: rwestMSFT
-ms.author: randolphwest
+description: The sys.dm_db_objects_impacted_on_version_change DMV provides an early warning system to determine objects that will be affected by a major release upgrade.
+author: bluefooted
+ms.author: pamela
 ms.reviewer: wiassaf
 ms.date: 09/11/2025
 ms.service: azure-sql-database
@@ -26,7 +26,7 @@ monikerRange: "=azuresqldb-current || =fabric-sqldb"
 
 [!INCLUDE[Azure SQL Database Azure SQL Managed Instance FabricSQLDB](../../includes/applies-to-version/asdb-asmi-fabricsqldb.md)]
 
-  The `sys.dm_db_objects_impacted_on_version_change` DMV provides an early warning system to determine objects that will be impacted by a major release upgrade in [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)]. You can use the view either before or after the upgrade to get a full enumeration of affected objects. You will need to query this view in each database to get a full accounting across the entire server.
+  The `sys.dm_db_objects_impacted_on_version_change` DMV provides an early warning system to determine objects that will be affected by a major release upgrade in [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)]. You can use the view either before or after the upgrade to get a full enumeration of affected objects. You will need to query this view in each database to get a full accounting across the entire server.
 
 | Column name |Data Type|Description|    
 | ----------------- |---------------|-----------------|    

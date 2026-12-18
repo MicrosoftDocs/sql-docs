@@ -1,8 +1,8 @@
 ---
 title: "SQLGetTypeInfo"
 description: "SQLGetTypeInfo"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/17/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -12,7 +12,7 @@ helpviewer_keywords:
 apitype: "DLLExport"
 ---
 # SQLGetTypeInfo
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   The [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client ODBC driver reports the additional column USERTYPE in the result set of **SQLGetTypeInfo**. USERTYPE reports the DB-Library data type definition and is useful to developers porting existing DB-Library applications to ODBC.  
   
@@ -37,7 +37,7 @@ apitype: "DLLExport"
 ## SQLGetTypeInfo Support for Large CLR UDTs  
  **SQLGetTypeInfo** supports large CLR user-defined types (UDTs). For more information, see [Large CLR User-Defined Types &#40;ODBC&#41;](../../relational-databases/native-client/odbc/large-clr-user-defined-types-odbc.md).  
   
-## See Also  
- [SQLGetTypeInfo Function](../../odbc/reference/syntax/sqlgettypeinfo-function.md)   
- [ODBC API Implementation Details](../../relational-databases/native-client-odbc-api/odbc-api-implementation-details.md)  
-  
+## Related content
+
+- [SQLGetTypeInfo Function](../../odbc/reference/syntax/sqlgettypeinfo-function.md)
+- [ODBC API implementation details](odbc-api-implementation-details.md)

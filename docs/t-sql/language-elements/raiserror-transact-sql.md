@@ -1,8 +1,8 @@
 ---
 title: "RAISERROR (Transact-SQL)"
 description: RAISERROR generates an error message and initiates error processing for the session.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 11/22/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -27,12 +27,12 @@ helpviewer_keywords:
   - "messages [SQL Server], RAISERROR statement"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 
 # RAISERROR (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 > [!NOTE]  
 > The `RAISERROR` statement doesn't honor `SET XACT_ABORT`. New applications should use `THROW` instead of `RAISERROR`.
@@ -52,7 +52,7 @@ RAISERROR ( { msg_id | msg_str | @local_variable }
     [ WITH option [ , ...n ] ]
 ```
 
-Syntax for Azure Synapse Analytics and Parallel Data Warehouse:
+Syntax for Azure Synapse Analytics:
 
 ```syntaxsql
 RAISERROR ( { msg_str | @local_variable }
@@ -299,11 +299,11 @@ GO
 - [What are the SQL database functions?](../functions/functions.md)
 - [DECLARE @local_variable (Transact-SQL)](declare-local-variable-transact-sql.md)
 - [PRINT (Transact-SQL)](print-transact-sql.md)
-- [sp_addmessage (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-addmessage-transact-sql.md)
-- [sp_dropmessage (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-dropmessage-transact-sql.md)
-- [sys.messages (Transact-SQL)](../../relational-databases/system-catalog-views/messages-for-errors-catalog-views-sys-messages.md)
+- [sys.sp_addmessage (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-addmessage-transact-sql.md)
+- [sys.sp_dropmessage (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-dropmessage-transact-sql.md)
+- [Messages (for errors) catalog views - sys.messages](../../relational-databases/system-catalog-views/messages-for-errors-catalog-views-sys-messages.md)
 - [xp_logevent (Transact-SQL)](../../relational-databases/system-stored-procedures/xp-logevent-transact-sql.md)
-- [&#x40;&#x40;ERROR (Transact-SQL)](../functions/error-transact-sql.md)
+- [@@ERROR (Transact-SQL)](../functions/error-transact-sql.md)
 - [ERROR_LINE (Transact-SQL)](../functions/error-line-transact-sql.md)
 - [ERROR_MESSAGE (Transact-SQL)](../functions/error-message-transact-sql.md)
 - [ERROR_NUMBER (Transact-SQL)](../functions/error-number-transact-sql.md)

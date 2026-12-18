@@ -1,8 +1,8 @@
 ---
 title: "CREATE VIEW (Transact-SQL)"
 description: "CREATE VIEW creates a virtual table whose contents are defined by a query."
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: 04/09/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -35,12 +35,12 @@ helpviewer_keywords:
   - "maximum number of columns per view"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 
 # CREATE VIEW (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
   Creates a virtual table whose contents (columns and rows) are defined by a query. Use this statement to create a view of the data in one or more tables in the database. For example, a view can be used for the following purposes:  
 
@@ -71,7 +71,7 @@ AS select_statement
 }
 ```  
 
-Syntax for Azure Synapse Analytics and Parallel Data Warehouse.
+Syntax for Azure Synapse Analytics.
 
 ```syntaxsql
 CREATE VIEW [ schema_name . ] view_name [  ( column_name [ ,...n ] ) ]   
@@ -511,7 +511,7 @@ INSERT dbo.all_supplier_view VALUES ('1', 'CaliforniaCorp'), ('5', 'BraziliaLtd'
 GO  
 ```  
 
-## Examples: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]
+## Examples: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
 <a id="f-creating-a-simple-view"></a>
 
@@ -533,18 +533,18 @@ ON (fis.SalesTerritoryKey=dst.SalesTerritoryKey);
 
 ## Related content
 
-- [ALTER TABLE (Transact-SQL)](../../t-sql/statements/alter-table-transact-sql.md)
-- [ALTER VIEW (Transact-SQL)](../../t-sql/statements/alter-view-transact-sql.md)
-- [DELETE (Transact-SQL)](../../t-sql/statements/delete-transact-sql.md)
-- [DROP VIEW (Transact-SQL)](../../t-sql/statements/drop-view-transact-sql.md)
-- [INSERT (Transact-SQL)](../../t-sql/statements/insert-transact-sql.md)
-- [Create a Stored Procedure](../../relational-databases/stored-procedures/create-a-stored-procedure.md)
-- [sys.dm_sql_referenced_entities (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-sql-referenced-entities-transact-sql.md)
-- [sys.dm_sql_referencing_entities (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-sql-referencing-entities-transact-sql.md)
-- [sp_help (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-help-transact-sql.md)
-- [sp_helptext (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-helptext-transact-sql.md)
-- [sp_refreshview (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-refreshview-transact-sql.md)
-- [sp_rename (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-rename-transact-sql.md)
+- [ALTER TABLE (Transact-SQL)](alter-table-transact-sql.md)
+- [ALTER VIEW (Transact-SQL)](alter-view-transact-sql.md)
+- [DELETE (Transact-SQL)](delete-transact-sql.md)
+- [DROP VIEW (Transact-SQL)](drop-view-transact-sql.md)
+- [INSERT (Transact-SQL)](insert-transact-sql.md)
+- [Create a stored procedure](../../relational-databases/stored-procedures/create-a-stored-procedure.md)
+- [sys.dm_sql_referenced_entities (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-sql-referenced-entities-transact-sql.md)
+- [sys.dm_sql_referencing_entities (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-sql-referencing-entities-transact-sql.md)
+- [sys.sp_help (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-help-transact-sql.md)
+- [sys.sp_helptext (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-helptext-transact-sql.md)
+- [sys.sp_refreshview (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-refreshview-transact-sql.md)
+- [sys.sp_rename (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-rename-transact-sql.md)
 - [sys.views (Transact-SQL)](../../relational-databases/system-catalog-views/sys-views-transact-sql.md)
-- [UPDATE (Transact-SQL)](../../t-sql/queries/update-transact-sql.md)
-- [EVENTDATA (Transact-SQL)](../../t-sql/functions/eventdata-transact-sql.md)
+- [UPDATE (Transact-SQL)](../queries/update-transact-sql.md)
+- [EVENTDATA (Transact-SQL)](../functions/eventdata-transact-sql.md)

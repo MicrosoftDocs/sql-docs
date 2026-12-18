@@ -3,7 +3,7 @@ title: Install R packages with sqlmlutils
 description: Learn how to use sqlmlutils to install new R packages to an instance of SQL Server Machine Learning Services.
 author: VanMSFT
 ms.author: vanto
-ms.date: 12/15/2020
+ms.date: 09/10/2026
 ms.service: sql
 ms.subservice: machine-learning
 ms.topic: how-to
@@ -291,8 +291,9 @@ library(sqlmlutils)
 help("sql_install.packages")
 ```
 
-## Next steps
+## Related content
 
-- For information about installed R packages, see [Get R package information](r-package-information.md)
-- For help in working with R packages, see [Tips for using R packages](tips-for-using-r-packages.md)
-- For more information about SQL Server Machine Learning Services, see [What is SQL Server Machine Learning Services (Python and R)?](../sql-server-machine-learning-services.md)
+- [Get R package information](r-package-information.md)
+- [Tips for using R packages](tips-for-using-r-packages.md)
+- [Install Python packages with sqlmlutils](install-additional-python-packages-on-sql-server.md)
+- [What is SQL Server Machine Learning Services with Python and R?](../sql-server-machine-learning-services.md)

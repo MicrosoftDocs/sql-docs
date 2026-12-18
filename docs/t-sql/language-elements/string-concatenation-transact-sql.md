@@ -1,8 +1,8 @@
 ---
 title: "+ (String concatenation) (Transact-SQL)"
 description: "+ (String concatenation) (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 06/03/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -18,12 +18,12 @@ helpviewer_keywords:
   - "+ (string concatenation)"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 
 # + (String concatenation) (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 An operator in a string expression that concatenates two or more character or binary strings, columns, or a combination of strings and column names into one expression (a string operator). For example `SELECT 'book'+'case';` returns `bookcase`.
 
@@ -172,7 +172,7 @@ y
 16000
 ```
 
-## Examples: [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE [ssPDW](../../includes/sspdw-md.md)]
+## Examples: [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
 [!INCLUDE [article-uses-adventureworks](../../includes/article-uses-adventureworks.md)]
 
@@ -200,13 +200,13 @@ Welcker, B.        Vice President of Sales
 ## Related content
 
 - [&#124;&#124; (String concatenation) (Transact-SQL)](string-concatenation-pipes-transact-sql.md)
-- [+= (String Concatenation Assignment) (Transact-SQL)](string-concatenation-equal-transact-sql.md)
+- [+= (String concatenation assignment) (Transact-SQL)](string-concatenation-equal-transact-sql.md)
 - [ALTER DATABASE (Transact-SQL)](../statements/alter-database-transact-sql.md)
 - [CAST and CONVERT (Transact-SQL)](../functions/cast-and-convert-transact-sql.md)
 - [Data type conversion (Database Engine)](../data-types/data-type-conversion-database-engine.md)
 - [Data types (Transact-SQL)](../data-types/data-types-transact-sql.md)
 - [Expressions (Transact-SQL)](expressions-transact-sql.md)
-- [Built-in Functions (Transact-SQL)](../functions/functions.md)
+- [What are the SQL database functions?](../functions/functions.md)
 - [Operators (Transact-SQL)](operators-transact-sql.md)
 - [SELECT (Transact-SQL)](../queries/select-transact-sql.md)
 - [SET Statements (Transact-SQL)](../statements/set-statements-transact-sql.md)

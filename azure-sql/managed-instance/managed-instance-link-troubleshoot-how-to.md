@@ -2,14 +2,15 @@
 title: Troubleshoot issues with the link
 titleSuffix: Azure SQL Managed Instance
 description: Learn how to troubleshoot common issues with a link between SQL Server and Azure SQL Managed Instance.
-author: djordje-jeremic
-ms.author: djjeremi
-ms.reviewer: mathoma, danil
-ms.date: 06/25/2026
+author: danimir
+ms.author: danil
+ms.reviewer: vanto
+ms.date: 11/18/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: data-movement
 ms.custom: 
 ms.topic: how-to
+ai-usage: ai-assisted
 ---
 # Troubleshoot link - Azure SQL Managed Instance
 
@@ -23,7 +24,7 @@ Many issues with creating the link can be resolved by [checking the network](#te
 
 ## Initial seeding
 
-When establishing a link between SQL Server and Azure SQL Managed Instance, there's an initial seeding phase before data replication starts. The initial seeding phase is the longest and most expensive part of the operation. Once initial seeding completes data is synchronized, and only subsequent data changes are replicated. The time it takes for the initial seeding to complete depends on the size of data, workload intensity on the primary databases, and the speed of the link between networks of the primary and secondary replicas. 
+When you establish a link between SQL Server and Azure SQL Managed Instance, an initial seeding phase occurs before data replication starts. During initial seeding, the primary replica transfers a full backup of the database to the secondary replica and restores it there. The database is in the `RESTORING` state on the secondary replica and isn't available for use during this phase. The initial seeding phase is the longest and most expensive part of the operation. When initial seeding finishes, the database becomes available in read-only mode on the secondary replica, and only subsequent data changes are replicated. The time it takes for initial seeding to finish depends on the size of the data, workload intensity on the primary databases, and the speed of the link between the primary and secondary replica networks.
 
 If the speed of the link between the two instances is slower than what is necessary, the time to seed is likely to be noticeably affected. You can use the stated seeding speed, total size of data, and the link speed to estimate how long the initial seeding phase will take before data replication starts. For example, for a single 100-GB database, the initial seed phase would take about 1.2 hours if the link is capable of pushing 84 GB per hour, and if there are no other databases being seeded to a different link. If the link can only transfer 10 GB per hour, then seeding a 100-GB database can take about 10 hours. If there are multiple databases to replicate via multiple links, seeding will be executed in parallel, and, when combined with a slow link speed, the initial seeding phase might take considerably longer, especially if the parallel seeding of data from all databases exceeds the available link bandwidth.
 
@@ -150,6 +151,19 @@ Some possible *replicaState* values are:
 
 For a complete list of link state properties, review the [Distributed Availability Groups - GET](/rest/api/sql/distributed-availability-groups/get?view=rest-sql-2024-05-01-preview&tabs=HTTP&preserve-view=true#definitions) REST API command. 
 
+## Troubleshoot multiple-database link mode
+
+Multiple-database link mode replicates all databases in a SQL Server Always On availability group through a single Managed Instance link. You can extend an existing availability group or create a new one. This mode isn't enabled by default. To learn how to enable and configure it, see [Extend an Always On availability group to Azure SQL Managed Instance](managed-instance-link-extend-availability-group.md).
+
+Each database progresses through seeding and replication individually. Use the following stored procedures on supported SQL Server versions to check database-level health and resolve issues:
+
+- `sys.sp_milink_check`: Provides replication health information for individual databases. Use it to determine whether a database is in the seeding or replication phase and identify whether progress has stopped.
+- `sys.sp_milink_reseed`: Restarts seeding for an individual database when seeding isn't progressing, without requiring you to remove and re-add the database to the availability group.
+- `sys.sp_milink_repair`: Repairs replication for an individual database when replication isn't progressing.
+
+> [!NOTE]
+> If these stored procedures aren't available on your SQL Server instance, verify that you installed the required cumulative update (CU). For supported SQL Server versions and required updates, see [Multiple-database link supportability](managed-instance-link-extend-availability-group.md#supportability).
+
 ## Planned failover times out
 
 If the secondary replica is unable to keep up with the changes on the primary replica and lags behind, planned failover can time out and fail with an error. 
@@ -186,9 +200,20 @@ When you first create a [link](managed-instance-link-feature-overview.md), the f
 
 If a transaction log backup occurs on the primary replica during initial seeding of the full backup, the transaction log truncates. Link creation fails with error 1412 since the data in the transaction log necessary for initial seeding is no longer available. If you see error 1412 in the SQL Server error log on Azure SQL Managed Instance, then you must [drop](managed-instance-link-configure-how-to-ssms.md#drop-a-link) and recreate the link.
 
-To preemptively avoid this issue, pause transaction log backups during the initial seeding phase. 
+On builds that support it, use [trace flag 12381](#prevent-premature-log-truncation-with-trace-flag-12381) to prevent premature log truncation. On earlier builds, pause transaction log backups during the initial seeding phase.
 
 If transaction log backups are necessary during the initial seeding phase, especially for very large databases, you can choose to [manually prevent log truncation](#manual-prevention-of-log-truncation) or automate the process with a T-SQL script to auto-pause log backups in critical phases, and when it's safe.
+
+#### Prevent premature log truncation with trace flag 12381
+
+On SQL Server builds that support trace flag `12381`, enable it before creating links, especially when seeding large databases or many databases in multiple-database link mode. Errors 1408 or 1412 in the SQL Managed Instance error log during seeding can indicate that required log records were truncated. Use the flag to prevent that truncation when recreating the affected link. It doesn't repair an already failed link or resolve unrelated replication errors.
+
+While the flag is enabled, you can continue taking transaction log backups, but the required log records remain retained and aren't made reusable by log truncation. Log truncation is different from shrinking the physical log file.
+
+> [!WARNING]
+> Monitor transaction log usage, growth rate, and free disk space on SQL Server while trace flag 12381 is enabled. Retained log records can fill the transaction log or its disk. Disable the flag as soon as seeding finishes for all links being created. Don't leave it enabled for ongoing replication.
+
+Continue regular transaction log backups after seeding finishes. For instructions to enable and disable trace flags, see [DBCC TRACEON](/sql/t-sql/database-console-commands/dbcc-traceon-transact-sql) and [DBCC TRACEOFF](/sql/t-sql/database-console-commands/dbcc-traceoff-transact-sql).
 
 #### Manual prevention of log truncation
 
@@ -361,7 +386,7 @@ GO
 
 ## Expired certificate
 
-It's possible for the certificate used for the link to expire. If the certificate expires, the link fails. To resolve this issue, [rotate the certificate](managed-instance-link-best-practices.md#rotate-certificate). 
+The certificate used for the link can expire. If the certificate expires, the link fails. To resolve this issue, [rotate the certificate](managed-instance-link-best-practices.md#rotate-endpoint-certificates).
 
 ## Database unavailable after server restart
 

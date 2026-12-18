@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpsrvrole (Transact-SQL)"
 description: sp_helpsrvrole Returns a list of the SQL Server fixed server roles.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -105,7 +105,7 @@ EXECUTE sp_helpsrvrole 'diskadmin';
 
 - [Security stored procedures (Transact-SQL)](security-stored-procedures-transact-sql.md)
 - [Server-level roles](../security/authentication-access/server-level-roles.md)
-- [sp_addsrvrolemember (Transact-SQL)](sp-addsrvrolemember-transact-sql.md)
-- [sp_dropsrvrolemember (Transact-SQL)](sp-dropsrvrolemember-transact-sql.md)
-- [sp_helpsrvrolemember (Transact-SQL)](sp-helpsrvrolemember-transact-sql.md)
+- [sys.sp_addsrvrolemember (Transact-SQL)](sp-addsrvrolemember-transact-sql.md)
+- [sys.sp_dropsrvrolemember (Transact-SQL)](sp-dropsrvrolemember-transact-sql.md)
+- [sys.sp_helpsrvrolemember (Transact-SQL)](sp-helpsrvrolemember-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

@@ -1,9 +1,9 @@
 ---
 title: "Request schemas as results with XMLDATA & XMLSCHEMA"
 description: Learn how to use the XMLDATA and XMLSCHEMA options in RAW mode with the FOR XML clause to request an XML-DATA schema or an XSD schema in the query result.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -21,6 +21,9 @@ helpviewer_keywords:
 The following query returns the XML-DATA schema that describes the document structure.
 
 ## Example
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;
@@ -120,7 +123,6 @@ This is the result:
 <row xmlns="urn:example.com" ProductModelID="119" Name="Bike Wash" />
 ```
 
-## See also
+## Related content
 
-- [Use RAW Mode with FOR XML](../../relational-databases/xml/use-raw-mode-with-for-xml.md)
-
+- [Use RAW mode with FOR XML](use-raw-mode-with-for-xml.md)

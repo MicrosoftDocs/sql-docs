@@ -1,15 +1,15 @@
 ---
 title: "BLOB Data to SQL, IROWSETFASTLOAD, ISEQUENTIALSTREAM"
 description: "Send BLOB Data to SQL SERVER Using IROWSETFASTLOAD and ISEQUENTIALSTREAM in (Native Client OLE DB)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
 ms.topic: "reference"
 ---
 # Send BLOB Data to SQL SERVER Using IROWSETFASTLOAD and ISEQUENTIALSTREAM in (Native Client OLE DB)
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   This sample shows how to use IRowsetFastLoad to stream varying length BLOB data per row.  
   
@@ -34,9 +34,10 @@ ms.topic: "reference"
  Compile with ole32.lib oleaut32.lib and execute the following C++ code listing. This application connects to your computer's default [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] instance. On some Windows operating systems, you will need to change (localhost) or (local) to the name of your [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] instance. To connect to a named instance, change the connection string from L"(local)" to L"(local)\\\name" , where name is the named instance. By default, [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Express installs to a named instance. Make sure your INCLUDE environment variable includes the directory that contains sqlncli.h.  
   
  Execute the third ( [!INCLUDE[tsql](../../includes/tsql-md.md)]) code listing to delete the table used by the application.  
-  
+
+ Connect to a sample or test database, and then run the code sample. In the C++ code, modify `pwszProviderString` to provide your server name and database name.
+
 ```sql
-use master  
 create table fltest(col1 int, col2 int, col3 image)  
 ```  
   
@@ -229,7 +230,7 @@ void wmain() {
    LPWSTR pwszDataSource = NULL;  
    LPWSTR pwszUserID = NULL;  
    LPWSTR pwszPassword = NULL;  
-   LPWSTR pwszProviderString = L"server=(local);trusted_connection=yes;";  
+   LPWSTR pwszProviderString = L"server=(local);database=<your database>;trusted_connection=yes;";
   
    IDBInitialize * pIDBInitialize = NULL;  
    IDBCreateSession * pIDBCrtSess = NULL;  
@@ -468,8 +469,9 @@ void wmain() {
 }  
 ```  
   
+ Connect to the same database used for setup and the C++ connection, and run the following code sample to drop the `fltest` table.
+
 ```sql
-use master  
 drop table fltest  
 ```  
   

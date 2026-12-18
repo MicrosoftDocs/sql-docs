@@ -1,8 +1,8 @@
 ---
 title: "Article Options for Merge Replication"
 description: "Article Options for Merge Replication"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -35,4 +35,4 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Publish Data and Database Objects](../../../relational-databases/replication/publish/publish-data-and-database-objects.md)
+- [Publish Data and Database Objects](../publish/publish-data-and-database-objects.md)

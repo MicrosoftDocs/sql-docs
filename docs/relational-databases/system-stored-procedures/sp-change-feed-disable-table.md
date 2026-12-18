@@ -3,7 +3,7 @@ title: "sys.sp_change_feed_disable_table (Transact-SQL)"
 description: "The internal sys.sp_change_feed_disable_table system stored procedure disables a table in the change feed."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest, ajayj, imotiwala
+ms.reviewer: ajayj, imotiwala, nanikolic
 ms.date: 06/19/2026
 ms.service: fabric
 ms.subservice: system-objects
@@ -73,5 +73,5 @@ A user with `CONTROL` database permissions, **db_owner** database role membershi
 - [sys.sp_help_change_feed (Transact-SQL)](sp-help-change-feed.md)
 - [sys.sp_help_change_feed_table (Transact-SQL)](sp-help-change-feed-table.md)
 - [sys.sp_change_feed_configure_parameters (Transact-SQL)](sp-change-feed-configure-parameters.md)
-- [sys.dm_change_feed_log_scan_sessions (Transact-SQL)](../system-dynamic-management-views/sys-dm-change-feed-log-scan-sessions.md)
-- [sys.dm_change_feed_errors (Transact-SQL)](../system-dynamic-management-views/sys-dm-change-feed-errors.md)
+- [sys.dm_change_feed_log_scan_sessions (Transact-SQL)](../system-dynamic-management-objects/sys-dm-change-feed-log-scan-sessions.md)
+- [sys.dm_change_feed_errors (Transact-SQL)](../system-dynamic-management-objects/sys-dm-change-feed-errors.md)

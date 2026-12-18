@@ -18,18 +18,21 @@ ms.custom:
 
   In [!INCLUDE[ssDQSnoversion](../includes/ssdqsnoversion-md.md)] (DQS), you can import data quality knowledge gathered during the cleansing process in a data quality cleansing project or an Integration Services package containing the DQS Cleansing component into a domain. This ensures that trusted knowledge is not lost, and that the knowledge base is continually improved.  
   
-##  <a name="BeforeYouBegin"></a> Before You Begin  
-  
-###  <a name="Prerequisites"></a> Prerequisites  
-  
+<a id="BeforeYouBegin"></a>
+<a id="Prerequisites"></a>
+
+## Prerequisites
+
 -   To import cleansing project values into a domain, the domain must have been used in the cleansing project in Data Quality Client or in the Integration Services package containing a DQS Cleansing component.  
   
 -   The cleansing project in Data Quality Client or the Integration Services package containing the DQS Cleansing component must have successfully completed.  
   
-###  <a name="Security"></a> Security  
-  
-####  <a name="Permissions"></a> Permissions  
- You must have the dqs_kb_editor or the dqs_administrator role on the DQS_MAIN database to import data quality knowledge gathered during the cleansing process into a domain.  
+<a id="Security"></a>
+<a id="Permissions"></a>
+
+## Permissions
+
+You must have the dqs_kb_editor or the dqs_administrator role on the DQS_MAIN database to import data quality knowledge gathered during the cleansing process into a domain.  
   
 ##  <a name="Import"></a> Import Cleansing Project Values  
   
@@ -46,7 +49,7 @@ ms.custom:
   
 5.  In the **Import Project Values** dialog box:  
   
-    -   Select **All** in the **Imported** drop-down list to display all projects, or **No** to display only projects whose values have not been imported yet.  
+    -   Select **All** in the **Imported** dropdown list to display all projects, or **No** to display only projects whose values have not been imported yet.  
   
     -   Select the project that you want to import values from.  
   
@@ -106,8 +109,7 @@ ms.custom:
   
 -   You can import values from a project only when the knowledge base has a state of in-work and the knowledge base is locked by the user who is importing.  
   
-## See Also  
- [Data Cleansing](../data-quality-services/data-cleansing.md)   
- [DQS Cleansing Transformation](../integration-services/data-flow/transformations/dqs-cleansing-transformation.md)  
-  
-  
+## Related content
+
+- [Data Cleansing](data-cleansing.md)
+- [DQS Cleansing Transformation](../integration-services/data-flow/transformations/dqs-cleansing-transformation.md)

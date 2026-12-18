@@ -1,8 +1,8 @@
 ---
 title: "CREATE FULLTEXT CATALOG (Transact-SQL)"
 description: CREATE FULLTEXT CATALOG (Transact-SQL)
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "05/24/2022"
 ms.service: sql
 ms.subservice: t-sql
@@ -96,6 +96,9 @@ User must have CREATE FULLTEXT CATALOG permission on the database, or be a membe
 
 The following example creates a full-text catalog and also a full-text index.
   
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql  
 USE AdventureWorks2022;  
 GO  
@@ -105,12 +108,9 @@ CREATE FULLTEXT INDEX ON HumanResources.JobCandidate(Resume) KEY INDEX PK_JobCan
 GO  
 ```  
   
-## See Also
+## Related content
 
-- [sys.fulltext_catalogs &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-fulltext-catalogs-transact-sql.md)   
-- [ALTER FULLTEXT CATALOG &#40;Transact-SQL&#41;](../../t-sql/statements/alter-fulltext-catalog-transact-sql.md)   
-- [DROP FULLTEXT CATALOG &#40;Transact-SQL&#41;](../../t-sql/statements/drop-fulltext-catalog-transact-sql.md)   
-- [Full-Text Search](../../relational-databases/search/full-text-search.md)   
- 
-  
-  
+- [sys.fulltext_catalogs (Transact-SQL)](../../relational-databases/system-catalog-views/sys-fulltext-catalogs-transact-sql.md)
+- [ALTER FULLTEXT CATALOG (Transact-SQL)](alter-fulltext-catalog-transact-sql.md)
+- [DROP FULLTEXT CATALOG (Transact-SQL)](drop-fulltext-catalog-transact-sql.md)
+- [Full-Text Search](../../relational-databases/search/full-text-search.md)

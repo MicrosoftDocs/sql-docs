@@ -3,7 +3,7 @@ title: "sys.xp_grantlogin (Transact-SQL)"
 description: "Grants a Windows group or user access to SQL Server."
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -60,11 +60,11 @@ Requires membership in the **securityadmin** fixed server role. Changing the *@l
 
 ## Related content
 
-- [sp_denylogin (Transact-SQL)](sp-denylogin-transact-sql.md)
-- [sp_grantlogin (Transact-SQL)](sp-grantlogin-transact-sql.md)
+- [sys.sp_denylogin (Transact-SQL)](sp-denylogin-transact-sql.md)
+- [sys.sp_grantlogin (Transact-SQL)](sp-grantlogin-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
 - [General extended stored procedures (Transact-SQL)](general-extended-stored-procedures-transact-sql.md)
 - [xp_enumgroups (Transact-SQL)](xp-enumgroups-transact-sql.md)
 - [xp_loginconfig (Transact-SQL)](xp-loginconfig-transact-sql.md)
-- [xp_logininfo (Transact-SQL)](xp-logininfo-transact-sql.md)
-- [sp_revokelogin (Transact-SQL)](sp-revokelogin-transact-sql.md)
+- [sys.xp_logininfo (Transact-SQL)](xp-logininfo-transact-sql.md)
+- [sys.sp_revokelogin (Transact-SQL)](sp-revokelogin-transact-sql.md)

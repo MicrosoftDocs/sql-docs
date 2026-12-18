@@ -3,7 +3,8 @@ title: Retrieve Data with mssql-python
 description: Learn how to fetch query results using fetchone, fetchmany, fetchall, and row iteration with the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/01/2026
+ms.reviewer: vanto
+ms.date: 11/02/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -168,6 +169,8 @@ The `cursor.rowcount` attribute indicates:
 - For SELECT: Returns -1 after `execute()` until fetching begins. Once you start fetching, it reflects the cumulative number of rows fetched so far.
 - For INSERT/UPDATE/DELETE: Number of rows affected.
 
+After `nextset()` advances to another result, `rowcount` reflects the new result instead of the first statement in the batch. A SELECT result starts at `-1` before fetching, and a data-modification result reports its own affected-row count. For a complete mixed-result example, see [Track each result in a batch](cursor-management.md#track-each-result-in-a-batch).
+
 ```python
 cursor.execute("SELECT * FROM Production.Product")
 print(f"Rows returned: {cursor.rowcount}")
@@ -290,7 +293,7 @@ with mssql_python.connect(connection_string) as conn:
 
 ## Related content
 
-- [Execute queries](executing-queries.md)
-- [Data type mappings](data-type-mappings.md)
-- [Custom type converters](custom-type-converters.md)
-- [Cursor management](cursor-management.md)
+- [Execute queries with mssql-python](executing-queries.md)
+- [Data type mappings for mssql-python](data-type-mappings.md)
+- [Custom type converters with mssql-python](custom-type-converters.md)
+- [Manage cursors and result sets](cursor-management.md)

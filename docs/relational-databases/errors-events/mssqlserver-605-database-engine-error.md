@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_605"
 description: "MSSQLSERVER_605"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -76,13 +76,13 @@ If the 605 error is not transient, the problem is severe and must be corrected b
   
 If the problem is not hardware related, perform one of the following tasks:  
   
-1.  Restore the database from a known clean backup. You can leverage the page restore backup feature to restore just the damaged pages.  
+1.  Restore the database from a known clean backup. You can use the page restore backup feature to restore just the damaged pages.  
   
 2.  Run DBCC CHECKDB with the REPAIR clause recommended by the DBCC CHECKDB operation performed in step 3 to repair the corruption. If running DBCC CHECKDB with one of the REPAIR clauses does not correct the problem, contact your primary support provider. Have the output from DBCC CHECKDB available for review.  
   
     > [!CAUTION]  
     > If you are not sure what effect DBCC CHECKDB with a REPAIR clause has on your data, contact your primary support provider before running this statement.  
   
-## See Also  
-[DBCC CHECKTABLE &#40;Transact-SQL&#41;](~/t-sql/database-console-commands/dbcc-checktable-transact-sql.md)  
-  
+## Related content
+
+- [DBCC CHECKTABLE (Transact-SQL)](../../t-sql/database-console-commands/dbcc-checktable-transact-sql.md)

@@ -1,9 +1,9 @@
 ---
 title: "FIRST_VALUE (Transact-SQL)"
 description: Returns the first value in an ordered set of values.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: kendalv, randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: kendalv
 ms.date: 12/23/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -18,12 +18,12 @@ helpviewer_keywords:
   - "analytic functions, FIRST_VALUE"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 
 # FIRST_VALUE (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-edge-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-edge-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-edge-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-edge-fabricse-fabricdw-fabricsqldb.md)]
 
 Returns the first value in an ordered set of values.
 
@@ -75,6 +75,11 @@ The same type as *scalar_expression*.
 ### A. Use FIRST_VALUE over a query result set
 
 The following example uses `FIRST_VALUE` to return the name of the product that is the least expensive in a given product category.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;
@@ -145,5 +150,4 @@ Accounts Receivable Specialist      Walton                    62            Poe
 ## Related content
 
 - [LAST_VALUE (Transact-SQL)](last-value-transact-sql.md)
-- [SELECT - OVER Clause (Transact-SQL)](../queries/select-over-clause-transact-sql.md)
-
+- [SELECT - OVER clause (Transact-SQL)](../queries/select-over-clause-transact-sql.md)

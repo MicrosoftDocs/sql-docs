@@ -1,8 +1,8 @@
 ---
 title: "Other Annotations (SQLXML)"
 description: View a list of SQLXML annotations with a description of how each one is interpreted by XML Bulk Load.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: xml
@@ -33,7 +33,6 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
  **sql:key-fields**  
  XML Bulk Load always ignores this annotation.  
   
-## See Also  
- [Annotation Interpretation &#40;SQLXML 4.0&#41;](../../../relational-databases/sqlxml-annotated-xsd-schemas-xpath-queries/bulk-load-xml/annotation-interpretation-sqlxml-4-0.md)  
-  
-  
+## Related content
+
+- [Annotation Interpretation (SQLXML 4.0)](annotation-interpretation-sqlxml-4-0.md)

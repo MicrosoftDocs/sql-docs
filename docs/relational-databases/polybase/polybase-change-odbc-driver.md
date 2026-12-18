@@ -1,9 +1,9 @@
 ---
 title: "PolyBase: How to Change SQL Server Driver Version"
 description: Learn how to change the SQL Server driver version for PolyBase.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest, hudequei
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: hudequei
 ms.date: 06/11/2025
 ms.service: sql
 ms.subservice: polybase

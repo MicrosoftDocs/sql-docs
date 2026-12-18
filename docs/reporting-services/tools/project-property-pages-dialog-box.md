@@ -17,7 +17,7 @@ helpviewer_keywords:
 
   Use the project property pages to configure deployment properties for a Report Server project. To open this dialog box, from the **Project** menu, select _\<Report Project Name>_**Properties**.  
   
- After you define configuration properties, you can select a configuration from the **Solution Configurations** drop-down list on the toolbar.  
+ After you define configuration properties, you can select a configuration from the **Solution Configurations** dropdown list on the toolbar.  
 
 :::image type="content" source="../../reporting-services/reports/media/ssrs-project-properties.png" alt-text="Screenshot of the Property Pages properties.":::
 
@@ -78,7 +78,7 @@ helpviewer_keywords:
 ## Related content
 
 - [Publish reports](/previous-versions/sql/sql-server-2016/ms159615(v=sql.130))
-- [Publish a report to a SharePoint library](../../reporting-services/reports/publish-a-report-to-a-sharepoint-library.md)
-- [Set deployment properties &#40;Reporting Services&#41;](../../reporting-services/tools/set-deployment-properties-reporting-services.md)
-- [Report Designer F1 help](../../reporting-services/tools/report-designer-f1-help.md)
+- [Publish a Report to a SharePoint Library](../reports/publish-a-report-to-a-sharepoint-library.md)
+- [Set deployment properties (Reporting Services)](set-deployment-properties-reporting-services.md)
+- [Report Designer F1 Help](report-designer-f1-help.md)
 - [Try asking the Reporting Services forum](https://go.microsoft.com/fwlink/?LinkId=620231)

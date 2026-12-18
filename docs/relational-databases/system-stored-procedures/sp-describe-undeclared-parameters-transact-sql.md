@@ -1,9 +1,9 @@
 ---
 title: "sp_describe_undeclared_parameters (Transact-SQL)"
 description: Returns a result set that contains metadata about undeclared parameters in a Transact-SQL batch.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -270,6 +270,5 @@ WHERE object_id = @id OR NAME = @name', @params = N'@id int';
 ## Related content
 
 - [sp_describe_first_result_set (Transact-SQL)](sp-describe-first-result-set-transact-sql.md)
-- [sys.dm_exec_describe_first_result_set (Transact-SQL)](../system-dynamic-management-views/sys-dm-exec-describe-first-result-set-transact-sql.md)
-- [sys.dm_exec_describe_first_result_set_for_object (Transact-SQL)](../system-dynamic-management-views/sys-dm-exec-describe-first-result-set-for-object-transact-sql.md)
-
+- [sys.dm_exec_describe_first_result_set (Transact-SQL)](../system-dynamic-management-objects/sys-dm-exec-describe-first-result-set-transact-sql.md)
+- [sys.dm_exec_describe_first_result_set_for_object (Transact-SQL)](../system-dynamic-management-objects/sys-dm-exec-describe-first-result-set-for-object-transact-sql.md)

@@ -1,9 +1,9 @@
 ---
 title: Create instances of XML data
 description: Learn how to create instances of XML data using bulk load, constant assignments, the SELECT statement and FOR XML clause, or by type casting string instances.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 08/08/2024
 ms.service: sql
 ms.subservice: xml
@@ -252,4 +252,3 @@ The enhanced [OPENROWSET](../../t-sql/functions/openrowset-transact-sql.md) func
 - [xml Data Type Methods](../../t-sql/xml/xml-data-type-methods.md)
 - [XML Data Modification Language (XML DML)](../../t-sql/xml/xml-data-modification-language-xml-dml.md)
 - [XML data (SQL Server)](xml-data-sql-server.md)
-

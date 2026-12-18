@@ -2,8 +2,8 @@
 title: "sys.dm_geo_replication_link_status"
 titleSuffix: Azure SQL Database and Azure SQL Managed Instance
 description: Contains a row for each replication link between primary and secondary databases in a geo-replication partnership for Azure SQL Database and Azure SQL Managed Instance.
-author: rwestMSFT
-ms.author: randolphwest
+author: bluefooted
+ms.author: pamela
 ms.reviewer: wiassaf
 ms.date: 02/26/2026
 ms.service: azure-sql-database
@@ -70,7 +70,7 @@ FROM sys.dm_geo_replication_link_status;
 
 - [sys.dm_database_replica_states (Azure SQL Database)](sys-dm-database-replica-states-azure-sql-database.md)
 - [sys.geo_replication_links (Azure SQL Database)](../system-views/sys-geo-replication-links-azure-sql-database.md)
-- [sys.dm_operation_status (Azure SQL Database)](sys-dm-operation-status-azure-sql-database.md)
-- [sp_wait_for_database_copy_sync](../system-stored-procedures/sp-wait-for-database-copy-sync-transact-sql.md)
+- [sys.dm_operation_status](sys-dm-operation-status-azure-sql-database.md)
+- [sp_wait_for_database_copy_sync (Active geo-replication)](../system-stored-procedures/sp-wait-for-database-copy-sync-transact-sql.md)
 - [Active geo-replication](/azure/azure-sql/database/active-geo-replication-overview)
-- [Auto-failover groups overview & best practices (Azure SQL Database)](/azure/azure-sql/database/auto-failover-group-sql-db)
+- [Failover groups overview & best practices (Azure SQL Database)](/azure/azure-sql/database/failover-group-sql-db)

@@ -1,9 +1,9 @@
 ---
 title: "Set database recovery model"
 description: Learn how to switch a SQL Server database from one recovery model to another by using SQL Server Management Studio or Transact-SQL.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dnethi
+ms.author: dinethi
+ms.reviewer: vanto
 ms.date: 09/27/2024
 ms.service: sql
 ms.subservice: backup-restore
@@ -27,7 +27,9 @@ A *recovery model* is a database property that controls how transactions are log
 
 For an in-depth explanation, see [recovery models](recovery-models-sql-server.md).
 
-## <a id="BeforeYouBegin"></a> Before you begin
+<a id="BeforeYouBegin"></a>
+
+## Prerequisites
 
 - [Back up the transaction log](back-up-a-transaction-log-sql-server.md) **before** switching from the [full recovery or bulk-logged recovery model](recovery-models-sql-server.md).
 
@@ -134,7 +136,7 @@ Your backup strategy remains the same: continue performing periodic database, lo
 - [ALTER DATABASE (Transact-SQL)](../../t-sql/statements/alter-database-transact-sql.md)
 - [sys.databases (Transact-SQL)](../system-catalog-views/sys-databases-transact-sql.md)
 - [Maintenance plans](../maintenance-plans/maintenance-plans.md)
-- [Create a Full Database Backup](create-a-full-database-backup-sql-server.md)
+- [Create a full database backup](create-a-full-database-backup-sql-server.md)
 - [Back up a transaction log](back-up-a-transaction-log-sql-server.md)
 - [Create a Job](/ssms/agent/create-a-job)
 - [Disable or Enable a Job](/ssms/agent/disable-or-enable-a-job)

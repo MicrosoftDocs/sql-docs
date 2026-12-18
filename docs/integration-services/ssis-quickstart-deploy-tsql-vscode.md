@@ -18,9 +18,10 @@ Visual Studio Code is a code editor for Windows, macOS, and Linux that supports 
 
 ## Prerequisites
 
-Before you start, make sure you have installed the latest version of Visual Studio Code and loaded the `mssql` extension. To download these tools, see the following pages:
--   [Download Visual Studio Code](https://code.visualstudio.com/Download)
--   [mssql extension](https://marketplace.visualstudio.com/items?itemName=ms-mssql.mssql)
+Before you start, make sure you have installed the latest version of Visual Studio Code and loaded the [MSSQL extension for Visual Studio Code](../tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code.md). To download these tools, see the following pages:
+
+- [Download Visual Studio Code](https://code.visualstudio.com/Download)
+- [MSSQL extension](https://marketplace.visualstudio.com/items?itemName=ms-mssql.mssql)
 
 ## Supported platforms
 
@@ -40,7 +41,7 @@ To enable `mssql` commands and T-SQL IntelliSense, set the language mode to **SQ
 
 2. Click **Plain Text** in the lower right-hand corner of the status bar.
  
-3. In the **Select language mode** drop-down menu that opens, select or enter **SQL**, and then press **ENTER** to set the language mode to SQL. 
+3. In the **Select language mode** dropdown list that opens, select or enter **SQL**, and then press **ENTER** to set the language mode to SQL. 
 
 ## Supported authentication method
 
@@ -92,17 +93,16 @@ EXEC catalog.deploy_project @folder_name = '<target_folder>',
     @operation_id = @operation_id out
 ```
 
-## Next steps
-- Consider other ways to deploy a package.
-    - [Deploy an SSIS package with SSMS](./ssis-quickstart-deploy-ssms.md)
-    - [Deploy an SSIS package with Transact-SQL (SSMS)](./ssis-quickstart-deploy-tsql-ssms.md)
-    - [Deploy an SSIS package from the command prompt](./ssis-quickstart-deploy-cmdline.md)
-    - [Deploy an SSIS package with PowerShell](ssis-quickstart-deploy-powershell.md)
-    - [Deploy an SSIS package with C#](./ssis-quickstart-deploy-dotnet.md) 
-- Run a deployed package. To run a package, you can choose from several tools and languages. For more info, see the following articles:
-    - [Run an SSIS package with SSMS](./ssis-quickstart-run-ssms.md)
-    - [Run an SSIS package with Transact-SQL (SSMS)](./ssis-quickstart-run-tsql-ssms.md)
-    - [Run an SSIS package with Transact-SQL (VS Code)](ssis-quickstart-run-tsql-vscode.md)
-    - [Run an SSIS package from the command prompt](./ssis-quickstart-run-cmdline.md)
-    - [Run an SSIS package with PowerShell](ssis-quickstart-run-powershell.md)
-    - [Run an SSIS package with C#](./ssis-quickstart-run-dotnet.md) 
+## Related content
+
+- [Deploy an SSIS project with SQL Server Management Studio (SSMS)](ssis-quickstart-deploy-ssms.md)
+- [Deploy an SSIS project from SSMS with Transact-SQL](ssis-quickstart-deploy-tsql-ssms.md)
+- [Deploy an SSIS project from the command prompt with ISDeploymentWizard.exe](ssis-quickstart-deploy-cmdline.md)
+- [Deploy an SSIS project with PowerShell](ssis-quickstart-deploy-powershell.md)
+- [Deploy an SSIS project with C# code in a .NET app](ssis-quickstart-deploy-dotnet.md)
+- [Run an SSIS package with SQL Server Management Studio (SSMS)](ssis-quickstart-run-ssms.md)
+- [Run an SSIS package from SSMS with Transact-SQL](ssis-quickstart-run-tsql-ssms.md)
+- [Run an SSIS package from Visual Studio Code with Transact-SQL](ssis-quickstart-run-tsql-vscode.md)
+- [Run an SSIS package from the command prompt with DTExec.exe](ssis-quickstart-run-cmdline.md)
+- [Run an SSIS package with PowerShell](ssis-quickstart-run-powershell.md)
+- [Run an SSIS package with C# code in a .NET app](ssis-quickstart-run-dotnet.md)

@@ -1,8 +1,8 @@
 ---
 title: "contains Function (XQuery)"
 description: Learn about using the contains function in an XQuery to determine whether a specified string value contains the specified substring value.
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: xml
@@ -99,7 +99,6 @@ where CatalogDescription.exist('
   
  `</Prod>`  
   
-## See Also  
- [XQuery Functions against the xml Data Type](../xquery/xquery-functions-against-the-xml-data-type.md)  
-  
-  
+## Related content
+
+- [XQuery Functions against the xml Data Type](xquery-functions-against-the-xml-data-type.md)

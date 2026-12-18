@@ -1,8 +1,8 @@
 ---
 title: Upgrade to the Latest Version of SQL Server
 description: Step-by-step guidance for modernizing your data assets
-author: rwestMSFT
-ms.author: randolphwest
+author: abhims14
+ms.author: abhishekum
 ms.reviewer: ajithkr
 ms.date: 04/27/2026
 ms.service: sql
@@ -67,6 +67,6 @@ After the data migrates to the target environment, all the applications that for
 
 ## Related content
 
-- [Compare SQL data migration tools](/sql/sql-server/migrate/dma-azure-migrate-compare-migration-tools)
+- [Compare SQL data migration tools](../compare-sql-migration-tools.md)
 - [Services and tools for data migration](/azure/dms/dms-tools-matrix)
 - [Azure Database Migration Guide](/data-migration/)

@@ -1,8 +1,8 @@
 ---
 title: "Rename Failover Cluster Instance"
 description: This article describes how to rename a SQL Server instance that is part of a failover cluster, which differs from renaming a stand-alone instance.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "12/13/2019"
 ms.service: sql
 ms.subservice: failover-cluster-instance
@@ -73,6 +73,6 @@ helpviewer_keywords:
   
 -   Update the Jobsteps that depend on server name. For more information, see [Manage Job Steps](/ssms/agent/manage-job-steps).  
   
-## See Also  
- [Rename a Computer that Hosts a Stand-Alone Instance of SQL Server](../../../database-engine/install-windows/rename-a-computer-that-hosts-a-stand-alone-instance-of-sql-server.md)  
-  
+## Related content
+
+- [Rename a computer that hosts a stand-alone instance of SQL Server](../../../database-engine/install-windows/rename-a-computer-that-hosts-a-stand-alone-instance-of-sql-server.md)

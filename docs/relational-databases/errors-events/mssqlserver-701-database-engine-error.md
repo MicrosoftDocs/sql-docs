@@ -1,9 +1,9 @@
 ---
 title: "MSSQLSERVER_701"
 description: "MSSQLSERVER_701"
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: wiassaf, randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: wiassaf
 ms.date: 06/12/2024
 ms.service: sql
 ms.subservice: supportability
@@ -43,7 +43,7 @@ Internal memory pressure refers to low memory availability caused by factors ins
 
 ### Internal memory pressure, coming from SQL Server component(s)
 
-Internal memory pressure coming from components inside SQL Server Engine can also lead to error 701. There are hundreds of components, tracked via [sys.dm_os_memory_clerks](../system-dynamic-management-views/sys-dm-os-memory-clerks-transact-sql.md), that allocate memory in SQL Server. You must identify which memory clerk(s) are responsible for the largest memory allocations to be able to resolve this further. For example, if you find that the OBJECTSTORE_LOCK_MANAGER memory clerk is showing the large memory allocation, you need to further understand why the Lock Manager is consuming so much memory. You might find there are queries that acquire a large number of locks and optimize them by using indexes, or shorten transactions that hold locks for long periods, or check if lock escalation is disabled. Each memory clerk or component has a unique way of accessing and using memory. For more information, see [sys.dm_os_memory_clerks](../system-dynamic-management-views/sys-dm-os-memory-clerks-transact-sql.md) and their descriptions.
+Internal memory pressure coming from components inside SQL Server Engine can also lead to error 701. There are hundreds of components, tracked via [sys.dm_os_memory_clerks](../system-dynamic-management-objects/sys-dm-os-memory-clerks-transact-sql.md), that allocate memory in SQL Server. You must identify which memory clerk(s) are responsible for the largest memory allocations to be able to resolve this further. For example, if you find that the OBJECTSTORE_LOCK_MANAGER memory clerk is showing the large memory allocation, you need to further understand why the Lock Manager is consuming so much memory. You might find there are queries that acquire a large number of locks and optimize them by using indexes, or shorten transactions that hold locks for long periods, or check if lock escalation is disabled. Each memory clerk or component has a unique way of accessing and using memory. For more information, see [sys.dm_os_memory_clerks](../system-dynamic-management-objects/sys-dm-os-memory-clerks-transact-sql.md) and their descriptions.
 
 ## User action
 
@@ -53,7 +53,7 @@ The following list outlines general steps that will help in troubleshooting memo
 
 ### Diagnostic tools and capture
 
-The diagnostics tools that will allow you to collect troubleshooting data are **Performance Monitor**, **[sys.dm_os_memory_clerks](../system-dynamic-management-views/sys-dm-os-memory-clerks-transact-sql.md)**, and **[DBCC MEMORYSTATUS](/troubleshoot/sql/performance/dbcc-memorystatus-monitor-memory-usage)**.
+The diagnostics tools that will allow you to collect troubleshooting data are **Performance Monitor**, **[sys.dm_os_memory_clerks](../system-dynamic-management-objects/sys-dm-os-memory-clerks-transact-sql.md)**, and **[DBCC MEMORYSTATUS](/troubleshoot/sql/performance/dbcc-memorystatus-monitor-memory-usage)**.
 
 Configure and collect the following counters with Performance Monitor:
 
@@ -186,7 +186,9 @@ The following actions can free some memory and make it available to [!INCLUDE [s
 
 - Check the query workload: number of concurrent sessions, currently executing queries and see if there are less critical applications that can be stopped temporarily or moved to another SQL Server.
 
-- If you're running SQL Server on a virtual machine (VM), ensure the memory for the VM isn't overcommitted. For ideas on how to configure memory for VMs, see this blog [Virtualization – Overcommitting memory and how to detect it within the VM](https://techcommunity.microsoft.com/t5/running-sap-applications-on-the/virtualization-8211-overcommitting-memory-and-how-to-detect-it/ba-p/367623) and [Troubleshooting ESX/ESXi virtual machine performance issues (memory overcommitment)](https://kb.vmware.com/s/article/2001003#Memory)
+- If you're running SQL Server on a virtual machine (VM), ensure the memory for the VM isn't overcommitted. For ideas on how to configure memory for VMs, see:
+  - [Virtualization - Overcommitting memory and how to detect it within the VM](https://techcommunity.microsoft.com/t5/running-sap-applications-on-the/virtualization-8211-overcommitting-memory-and-how-to-detect-it/ba-p/367623)
+  - [Troubleshooting ESX/ESXi virtual machine performance issues (memory overcommitment)](https://kb.vmware.com/s/article/2001003#Memory)
 
 - You can run the following DBCC commands to free several [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] memory caches.
 

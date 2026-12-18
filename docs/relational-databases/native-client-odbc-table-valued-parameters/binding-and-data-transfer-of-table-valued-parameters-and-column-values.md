@@ -1,8 +1,8 @@
 ---
 title: Data Transfer of Table-Valued Parameters
 description: Describe Data Transfer of Table-Valued Parameters
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: 07/01/2020
 ms.service: sql
 ms.subservice: native-client
@@ -11,7 +11,7 @@ ms.topic: "reference"
 
 # Binding and Data Transfer of Table-Valued Parameters and Column Values
 
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 Table-valued parameters (TVP), like other parameters, must be bound before they're passed to the server. The application binds table-valued parameters the same way it binds other parameters: using SQLBindParameter or equivalent calls to SQLSetDescField or SQLSetDescRec. The server data type for a table-valued parameter is SQL_SS_TABLE. The C type can be specified either as SQL_C_DEFAULT or SQL_C_BINARY.  
 
@@ -88,6 +88,6 @@ For variable row binding, rows are transferred in batches at execution time, and
 
 6. Calls SQLParamData again. If there are any data-at-execution parameters among the table-valued parameter columns, these are identified by the value *ValuePtrPtr* returned by SQLParamData. When all column values are available, SQLParamData returns the *ParameterValuePtr* value for the table-valued parameter, and the application begins again.  
 
-## Next steps
+## Related content
 
-[Table-Valued Parameters ODBC](../../relational-databases/native-client-odbc-table-valued-parameters/table-valued-parameters-odbc.md)
+- [Table-Valued Parameters (ODBC)](table-valued-parameters-odbc.md)

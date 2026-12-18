@@ -1,8 +1,8 @@
 ---
 title: "Changing Passwords Programmatically"
 description: "Changing SQL Server Native Client Passwords Programmatically"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -20,7 +20,7 @@ helpviewer_keywords:
   - "modifying passwords"
 ---
 # Changing SQL Server Native Client Passwords Programmatically
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-and-odbc](../../../includes/snac-removed-oledb-and-odbc.md)]
@@ -111,6 +111,6 @@ helpviewer_keywords:
   
  The [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] Native Client ODBC driver returns SQL_ERROR in four cases for this feature: password expiration, password policy conflict, account lockout, and when the old password property is set while using Windows Authentication. The driver returns the appropriate error messages to the user when [SQLGetDiagField](../../../relational-databases/native-client-odbc-api/sqlgetdiagfield.md) is invoked.  
   
-## See Also  
- [SQL Server Native Client Features](../../../relational-databases/native-client/features/sql-server-native-client-features.md)  
-  
+## Related content
+
+- [SQL Server Native Client Features](sql-server-native-client-features.md)

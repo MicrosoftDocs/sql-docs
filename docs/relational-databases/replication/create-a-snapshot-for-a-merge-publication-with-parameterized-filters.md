@@ -1,8 +1,8 @@
 ---
 title: "Create snapshot with parameterized filters (Merge)"
 description: Learn how to create a snapshot for a Merge Publication using parameterized filters.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -414,6 +414,6 @@ PAUSE
   
 ## Related content
 
-- [Parameterized Row Filters](../../relational-databases/replication/merge/parameterized-filters-parameterized-row-filters.md)
-- [Replication System Stored Procedures Concepts](../../relational-databases/replication/concepts/replication-system-stored-procedures-concepts.md)
-- [Replication Security Best Practices](../../relational-databases/replication/security/replication-security-best-practices.md)
+- [Parameterized Filters - Parameterized Row Filters](merge/parameterized-filters-parameterized-row-filters.md)
+- [Replication System Stored Procedures Concepts](concepts/replication-system-stored-procedures-concepts.md)
+- [Replication Security Best Practices](security/replication-security-best-practices.md)

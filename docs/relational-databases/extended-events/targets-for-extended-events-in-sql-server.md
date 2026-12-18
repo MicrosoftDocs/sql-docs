@@ -3,12 +3,13 @@ title: Extended Events Targets
 description: This article explains different targets for Extended Events sessions. Learn about target abilities in gathering and reporting data.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: dfurman, randolphwest
-ms.date: 05/28/2026
+ms.reviewer: dfurman
+ms.date: 12/16/2026
+ai-usage: ai-assisted
 ms.service: sql
 ms.subservice: xevents
 ms.topic: concept-article
-monikerRange: "=azuresqldb-current || =azuresqldb-mi-current || >=sql-server-2017 || >=sql-server-linux-2017"
+monikerRange: "=azuresqldb-current || =azuresqldb-mi-current || >=sql-server-2017 || >=sql-server-linux-2017 || =fabric-sqldb"
 ---
 
 # Extended Events targets
@@ -32,6 +33,16 @@ The following table describes the availability of each target type in different 
 | [pair_matching](#pair_matching-target) | Yes | No | No |
 | [etw_classic_sync_target](#etw_classic_sync_target-target) | Yes | No | No |
 
+<!-- The following sentences repeat and rephrase the content in the preceding table for maximum context clarity. Keep this prose summary synchronized with the preceding table. -->
+
+- The [event_file](#event_file-target) target is available in SQL Server, Azure SQL Database, SQL database in Fabric, and Azure SQL Managed Instance.
+- The [ring_buffer](#ring_buffer-target) target is available in SQL Server, Azure SQL Database, SQL database in Fabric, and Azure SQL Managed Instance.
+- The [event_stream](#event_stream-target) target is available in SQL Server, Azure SQL Database, SQL database in Fabric, and Azure SQL Managed Instance.
+- The [histogram](#histogram-target) target is available in SQL Server, Azure SQL Database, SQL database in Fabric, and Azure SQL Managed Instance.
+- The [event_counter](#event_counter-target) target is available in SQL Server, Azure SQL Database, SQL database in Fabric, and Azure SQL Managed Instance.
+- The [pair_matching](#pair_matching-target) target is available in SQL Server, but it isn't available in Azure SQL Database, SQL database in Fabric, or Azure SQL Managed Instance.
+- The [etw_classic_sync_target](#etw_classic_sync_target-target) target is available in SQL Server, but it isn't available in Azure SQL Database, SQL database in Fabric, or Azure SQL Managed Instance.
+
 Unless noted differently, targets process the data they receive asynchronously.
 
 To make the most use of this article, you should:
@@ -49,7 +60,7 @@ The `event_file` target writes event session output from memory buffers to a dis
 
 - You can optionally specify the `MAX_FILE_SIZE` parameter. It defines the maximum size in megabytes (MB) to which the file can grow before a new file is created.
 
-- You can optionally specify the `MAX_ROLLOVER_FILES` option to choose the maximum number of files to retain in the file system in addition to the current file. The default value is `UNLIMITED`. When `MAX_ROLLOVER_FILES` is evaluated, if the number of files exceeds the `MAX_ROLLOVER_FILES` setting, the older files are deleted.
+- You can optionally specify `MAX_ROLLOVER_FILES` to limit the number of `.xel` files. The limit includes the current file. The default is 5 for the files retained on the local file system and unlimited for blobs in Azure Storage; 0 retains only the current file. As new files are created, older files are deleted to enforce the limit.
 
 > [!NOTE]
 >
@@ -72,6 +83,8 @@ The `event_file` target writes event session output from memory buffers to a dis
 ### Create an event session with event_file target in the local file system
 
 For a walkthrough for creating an event session using an `event_file` with local file storage, with SSMS or T-SQL, see [Quickstart: Extended Events](quick-start-extended-events-in-sql-server.md).
+
+The `event_file` target can't write to the local file system in Azure SQL Database, Azure SQL Managed Instance, or SQL database in Fabric. Use blobs in Azure Storage for these platforms.
 
 ### Create an event session with event_file target in Azure Storage
 
@@ -315,18 +328,21 @@ You know that the contents of the ring buffer are omitted during conversion to X
 
 ### Create an event session with a ring_buffer target
 
-Here's an example of creating an event session with a `ring_buffer` target to collect the `lock_acquired` events, limiting the total number of events in the ring buffer to 100. In this example, the `MAX_MEMORY` parameter appears twice: once to set the `ring_buffer` target memory to 1,024 KB, and once to set the event session buffer memory to 2 MB.
+The following examples create an event session with a `ring_buffer` target to collect `lock_acquired` events, limiting the total number of events in the ring buffer to 100. In each example, the `MAX_MEMORY` parameter appears twice: once to set the `ring_buffer` target memory to 1,024 KB, and once to set the event session buffer memory to 2 MB.
 
-To use this example in Azure SQL Database or SQL database in Fabric, replace `ON SERVER` with `ON DATABASE`.
+#### Example of ring_buffer target in SQL Server and Azure SQL Managed Instance
+
+In SQL Server and Azure SQL Managed Instance, use a server-scoped (`ON SERVER`) event session. The `ring_buffer` target in this example collects `lock_acquired` events in memory.
 
 ```sql
+-- For SQL Server or Azure SQL Managed Instance
 CREATE EVENT SESSION ring_buffer_lock_acquired
 ON SERVER
 ADD EVENT sqlserver.lock_acquired
 ADD TARGET package0.ring_buffer
 (
-SET MAX_EVENTS_LIMIT = 100,
-    MAX_MEMORY = 1024
+    SET MAX_EVENTS_LIMIT = 100,
+        MAX_MEMORY = 1024
 )
 WITH
 (
@@ -338,6 +354,7 @@ WITH
 To start the event session, execute the following statement:
 
 ```sql
+-- For SQL Server or Azure SQL Managed Instance
 ALTER EVENT SESSION ring_buffer_lock_acquired
 ON SERVER
 STATE = START;
@@ -345,36 +362,105 @@ STATE = START;
 
 <a id="view-event-session-data-in-a-ring_buffer-target"></a>
 
-To view the collected event data in the ring buffer in SSMS, expand the session node and select the `package0.ping_buffer` target. The data is displayed in XML.
+To view the collected ring buffer data:
 
-To see event data from a `ring_buffer` target in a relational rowset while the session is active, you use [XQuery](../../xquery/xquery-language-reference-sql-server.md) expressions to convert XML to relational data. For example:
+- In SSMS, expand the session node in **Object Explorer** and select the `package0.ring_buffer` target. SSMS displays the data as XML.
+- In T-SQL, read the ring buffer data with `sys.dm_xe_sessions` and `sys.dm_xe_session_targets`. The following query uses [XQuery](../../xquery/xquery-language-reference-sql-server.md) to return each event's timestamp, name, and XML while the event session is active:
+
+    ```sql
+    -- For SQL Server or Azure SQL Managed Instance
+    ;WITH
+    /* An XML document representing memory buffer contents */
+    RingBuffer AS
+    (
+        SELECT CAST (xst.target_data AS XML) AS TargetData
+        FROM sys.dm_xe_session_targets AS xst
+             INNER JOIN sys.dm_xe_sessions AS xs
+                 ON xst.event_session_address = xs.address
+        WHERE xs.name = N'ring_buffer_lock_acquired'
+    ),
+    /* A row for each event in the buffer, represented as an XML fragment */
+    EventNode AS
+    (
+        SELECT CAST (NodeData.query('.') AS XML) AS EventInfo
+        FROM RingBuffer AS rb
+        CROSS APPLY rb.TargetData.nodes('/RingBufferTarget/event') AS n(NodeData)
+    )
+
+    /* A relational rowset formed by using the XQuery value method */
+    SELECT EventInfo.value('(event/@timestamp)[1]','datetimeoffset') AS timestamp,
+           EventInfo.value('(event/@name)[1]','sysname') AS event_name,
+           EventInfo.value('(event/data/text)[1]','nvarchar(max)') AS lock_resource_type,
+           EventInfo.value('(event/data/text)[2]','nvarchar(max)') AS lock_mode,
+           EventInfo AS event_data_xml
+    FROM EventNode
+    ORDER BY timestamp DESC;
+    ```
+
+#### Example of ring_buffer target in Azure SQL Database and SQL database in Fabric
+
+In Azure SQL Database and SQL database in Fabric, use a database-scoped (`ON DATABASE`) event session. Run the statements in the user database where you want to collect `lock_acquired` events.
 
 ```sql
-;WITH
-/* An XML document representing memory buffer contents */
-RingBuffer AS
+-- For Azure SQL Database and SQL database in Fabric
+CREATE EVENT SESSION ring_buffer_lock_acquired
+ON DATABASE
+ADD EVENT sqlserver.lock_acquired
+ADD TARGET package0.ring_buffer
 (
-    SELECT CAST (xst.target_data AS XML) AS TargetData
-    FROM sys.dm_xe_session_targets AS xst
-         INNER JOIN sys.dm_xe_sessions AS xs
-             ON xst.event_session_address = xs.address
-    WHERE xs.name = N'ring_buffer_lock_acquired'
-),
-/* A row for each event in the buffer, represented as an XML fragment */
-EventNode AS
-(
-    SELECT CAST (NodeData.query('.') AS XML) AS EventInfo
-    FROM RingBuffer AS rb
-    CROSS APPLY rb.TargetData.nodes('/RingBufferTarget/event') AS n(NodeData)
+    SET MAX_EVENTS_LIMIT = 100,
+        MAX_MEMORY = 1024
 )
-
-/* A relational rowset formed by using the XQuery value method */
-SELECT EventInfo.value('(event/@timestamp)[1]','datetimeoffset') AS timestamp,
-       EventInfo.value('(event/@name)[1]','sysname') AS event_name,
-       EventInfo.value('(event/data/value)[1]','nvarchar(max)') AS sql_batch_text
-FROM EventNode
-ORDER BY timestamp DESC;
+WITH
+(
+    MAX_MEMORY = 2 MB,
+    MAX_DISPATCH_LATENCY = 3 SECONDS
+);
 ```
+
+To start the event session, execute the following statement:
+
+```sql
+-- For Azure SQL Database and SQL database in Fabric
+ALTER EVENT SESSION ring_buffer_lock_acquired
+ON DATABASE
+STATE = START;
+```
+
+To view the collected ring buffer data:
+
+- In SSMS, expand the session node in **Object Explorer** and select the `package0.ring_buffer` target. SSMS displays the data as XML.
+- In T-SQL, read the ring buffer data with `sys.dm_xe_database_sessions` and `sys.dm_xe_database_session_targets`. The following query uses [XQuery](../../xquery/xquery-language-reference-sql-server.md) to return each event's timestamp, name, and XML while the event session is active:
+
+    ```sql
+    -- For Azure SQL Database and SQL database in Fabric
+    ;WITH
+    /* An XML document representing memory buffer contents */
+    RingBuffer AS
+    (
+        SELECT CAST (xst.target_data AS XML) AS TargetData
+        FROM sys.dm_xe_database_session_targets AS xst
+             INNER JOIN sys.dm_xe_database_sessions AS xs
+                 ON xst.event_session_address = xs.address
+        WHERE xs.name = N'ring_buffer_lock_acquired'
+    ),
+    /* A row for each event in the buffer, represented as an XML fragment */
+    EventNode AS
+    (
+        SELECT CAST (NodeData.query('.') AS XML) AS EventInfo
+        FROM RingBuffer AS rb
+        CROSS APPLY rb.TargetData.nodes('/RingBufferTarget/event') AS n(NodeData)
+    )
+
+    /* A relational rowset formed by using the XQuery value method */
+    SELECT EventInfo.value('(event/@timestamp)[1]','datetimeoffset') AS timestamp,
+           EventInfo.value('(event/@name)[1]','sysname') AS event_name,
+           EventInfo.value('(event/data/text)[1]','nvarchar(max)') AS lock_resource_type,
+           EventInfo.value('(event/data/text)[2]','nvarchar(max)') AS lock_mode,
+           EventInfo AS event_data_xml
+    FROM EventNode
+    ORDER BY timestamp DESC;
+    ```
 
 ## event_stream target
 
@@ -410,11 +496,14 @@ Each `histogram` target accepts data from a single source (an event field or an 
 
 ### Create an event session with a histogram target
 
-Here's an example of creating an event session with a `histogram` target.
+Here's an example of creating an event session with a `histogram` target. The following examples count `lock_acquired` events by thread ID.
 
-To use this example in Azure SQL Database or SQL database in Fabric, replace `ON SERVER` with `ON DATABASE`.
+#### Example of histogram target in SQL Server and Azure SQL Managed Instance
+
+In SQL Server and Azure SQL Managed Instance, use a server-scoped (`ON SERVER`) session. The `histogram` target in this example counts the number of `lock_acquired` events for each system thread (the `sqlos.system_thread_id` action) that acquires locks while the session is active. 
 
 ```sql
+-- For SQL Server or Azure SQL Managed Instance
 CREATE EVENT SESSION histogram_lock_acquired
 ON SERVER
 ADD EVENT sqlserver.lock_acquired
@@ -425,26 +514,43 @@ ADD TARGET package0.histogram
 (
     SET FILTERING_EVENT_NAME = N'sqlserver.lock_acquired',
         SLOTS = 16,
-        SOURCE = N'sqlos.system_thread_id',
-        SOURCE_TYPE = 1
+        SOURCE = N'sqlos.system_thread_id'
 );
 ```
-
-In the `ADD TARGET ... (SET ...)` clause, the target parameter `SOURCE_TYPE` is set to `1`, which means that the `histogram` target tracks an action.
-
-The `ADD EVENT ... (ACTION ...)` clause adds the `sqlos.system_thread_id` action to the event. The `SOURCE` parameter is set to `sqlos.system_thread_id` to use the system thread ID collected by this action as the source of data for the `histogram` target. The `histogram` target in this example counts the number of `lock_acquired` events for each system thread that acquires locks while the session is active.
 
 To start the event session, execute the following statement:
 
 ```sql
+-- For SQL Server or Azure SQL Managed Instance
 ALTER EVENT SESSION histogram_lock_acquired
 ON SERVER
 STATE = START;
 ```
 
-To view the collected histogram data in SSMS, expand the session node and select the `package0.histogram` target. The data is displayed in a two-column grid. Each row represents a bucket of distinct values and a count of occurrences.
+To view the collected histogram data:
 
-Here's how the data captured by the `histogram` target in this example might look. The values in the `value` column are `system_thread_id` values. For instance, a total of 236 locks were acquired by system thread 6540.
+- In SSMS, you can see the histogram data via the **Object Explorer**. Expand the session node and select the `package0.histogram` target. The data is displayed in a two-column grid. Each row represents a bucket of distinct values and a count of occurrences.
+- In T-SQL, you can see the histogram data with `sys.dm_xe_sessions` and `sys.dm_xe_session_targets`:
+
+    ```sql
+    -- For SQL Server or Azure SQL Managed Instance
+    WITH histogram_target
+    AS (SELECT TRY_CAST (st.target_data AS XML) AS target_data
+        FROM sys.dm_xe_sessions AS s
+             INNER JOIN sys.dm_xe_session_targets AS st
+                 ON s.address = st.event_session_address
+        WHERE s.name = 'histogram_lock_acquired'),
+     histogram
+    AS (SELECT hb.slot.value('(@count)[1]', 'bigint') AS slot_count,
+               hb.slot.value('(value/text())[1]', 'nvarchar(max)') AS slot_value
+        FROM histogram_target AS ht
+    CROSS APPLY ht.target_data.nodes('/HistogramTarget/Slot') AS hb(slot))
+    SELECT slot_value,
+           slot_count
+    FROM histogram;
+    ```
+
+Here's an example of reading the data from a `histogram` target with T-SQL:
 
 ```output
 value   count
@@ -457,23 +563,65 @@ value   count
  2396      28
 ```
 
-Here's an example of reading the data from a `histogram` target with T-SQL:
+#### Example of histogram target in Azure SQL Database and SQL database in Fabric
+
+In Azure SQL Database and SQL database in Fabric, use a database-scoped event session. The `histogram` target in this example counts the number of `lock_acquired` events for each system thread (the `sqlserver.thread_id` action) that acquires locks while the session is active. 
 
 ```sql
-WITH histogram_target
-AS (SELECT TRY_CAST (st.target_data AS XML) AS target_data
-    FROM sys.dm_xe_sessions AS s
-         INNER JOIN sys.dm_xe_session_targets AS st
-             ON s.address = st.event_session_address
-    WHERE s.name = 'event-session-name-placeholder'),
- histogram
-AS (SELECT hb.slot.value('(@count)[1]', 'bigint') AS slot_count,
-           hb.slot.value('(value/text())[1]', 'nvarchar(max)') AS slot_value
-    FROM histogram_target AS ht
-CROSS APPLY ht.target_data.nodes('/HistogramTarget/Slot') AS hb(slot))
-SELECT slot_value,
-       slot_count
-FROM histogram;
+--For Azure SQL Database and SQL database in Fabric
+CREATE EVENT SESSION [histogram_lock_acquired] ON DATABASE
+ADD EVENT sqlserver.lock_acquired(
+    ACTION(sqlserver.thread_id))
+ADD TARGET package0.histogram
+(
+    SET FILTERING_EVENT_NAME=N'sqlserver.lock_acquired',
+        SLOTS = 16,
+        SOURCE = N'sqlserver.thread_id'
+);
+```
+
+To start the event session, execute the following statement:
+
+```sql
+--For Azure SQL Database and SQL database in Fabric
+ALTER EVENT SESSION histogram_lock_acquired
+ON DATABASE
+STATE = START;
+```
+
+To view the collected histogram data:
+
+- In SSMS, you can see the histogram data via the **Object Explorer**. Expand the session node and select the `package0.histogram` target. The data is displayed in a two-column grid. Each row represents a bucket of distinct values and a count of occurrences.
+- In T-SQL, you can see the histogram data with `sys.dm_xe_sessions` and `sys.dm_xe_session_targets`:
+
+    ```sql
+    --For Azure SQL Database and SQL database in Fabric
+    WITH histogram_target
+    AS (SELECT TRY_CAST (st.target_data AS XML) AS target_data
+        FROM sys.dm_xe_database_sessions AS s
+             INNER JOIN sys.dm_xe_database_session_targets AS st
+                 ON s.address = st.event_session_address
+        WHERE s.name = 'histogram_lock_acquired'),
+     histogram
+    AS (SELECT hb.slot.value('(@count)[1]', 'bigint') AS slot_count,
+               hb.slot.value('(value/text())[1]', 'nvarchar(max)') AS slot_value
+        FROM histogram_target AS ht
+    CROSS APPLY ht.target_data.nodes('/HistogramTarget/Slot') AS hb(slot))
+    SELECT slot_value,
+           slot_count
+    FROM histogram;
+    ```
+
+Here's an example of reading the data from a `histogram` target with T-SQL:
+
+```output
+value   count
+-----   -----
+65752	70838
+69492	62596
+94540	1563
+88776	808
+78908	664
 ```
 
 ## event_counter target
@@ -484,7 +632,7 @@ The `event_counter` target has no parameters and processes the data it receives 
 
 ### Create an event session with an event_counter target
 
-Here's an example of creating an event session with a `event_counter` target. The session counts the first four `checkpoint_begin` events and then stops counting because its predicate limits the number of events sent to targets to four. You can generate the `checkpoint_begin` event for this example by executing the `CHECKPOINT` command.
+Here's an example of creating an event session with an `event_counter` target. The session counts the first four `checkpoint_begin` events and then stops counting because its predicate limits the number of events sent to targets to four. You can generate the `checkpoint_begin` event for this example by executing the `CHECKPOINT` command.
 
 To use this example in Azure SQL Database or SQL database in Fabric, replace `ON SERVER` with `ON DATABASE`.
 
@@ -523,11 +671,15 @@ sqlserver      checkpoint_begin   4
 
 ## pair_matching target
 
+The `pair_matching` target is available only in SQL Server. The `pair_matching` target isn't available in Azure SQL Database, Azure SQL Managed Instance, or SQL database in Fabric.
+
 The `pair_matching` target enables you to detect start events that occur without a corresponding end event. For instance, you can find a `lock_acquired` event without a matching `lock_released` event, which might indicate that a long-running transaction is holding locks.
 
 Extended Events doesn't automatically match the start and end events. Instead, you define the matching logic in the `pair_matching` target specification in the `CREATE EVENT SESSION` statement. When a start and end event are matched, the target discards the pair but retains unmatched start events.
 
-### Create an event session with an pair_matching target
+<a id="create-an-event-session-with-an-pair-matching-target"></a>
+
+### Create an event session with a pair_matching target
 
 For this example, we create an example table named `T1`, insert three rows, and obtain the `object_id` value for this table. For simplicity, we create the table in the `tempdb` database in this example. If you use a different database, adjust the database name in the T-SQL example code that follows.
 
@@ -546,8 +698,6 @@ The following event session collects two events, `lock_acquired` and `lock_relea
 The sequence of comma-delimited fields assigned to `BEGIN_MATCHING_COLUMNS` and `END_MATCHING_COLUMNS` must be the same. No tabs or newlines are allowed between the fields mentioned in the comma-delimited value, although spaces are allowed.
 
 In the event session definition, we use an event predicate to collect only those events in the `tempdb` database where the `object_id` in the event matches the object ID of table `T1`. Adjust the predicate in the `WHERE` clause to use the object ID of your table.
-
-To use this example in Azure SQL Database or SQL database in Fabric, replace `ON SERVER` with `ON DATABASE`.
 
 ```sql
 CREATE EVENT SESSION pair_matching_lock_acquired_released
@@ -602,7 +752,7 @@ UPDATE T1
 
 Examine the output from each target of the `pair_matching_lock_acquired_released` event session in SSMS.
 
-The `event_counter` target has the following output, showing that one lock remains not released. However, this target doesn't show any details this lock.
+The `event_counter` target has the following output, showing that one lock remains not released. However, this target doesn't show any details of each lock.
 
 ```output
 package_name   event_name      count

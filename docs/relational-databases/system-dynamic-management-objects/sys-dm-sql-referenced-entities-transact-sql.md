@@ -1,9 +1,9 @@
 ---
 title: "sys.dm_sql_referenced_entities (Transact-SQL)"
 description: sys.dm_sql_referenced_entities (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
-ms.date: "05/01/2019"
+author: dimitri-furman
+ms.author: dfurman
+ms.date: "08/21/2026"
 ms.service: sql
 ms.subservice: system-objects
 ms.topic: "reference"
@@ -44,7 +44,7 @@ Returns one row for each user-defined entity that is referenced by name in the d
 
 ## Syntax  
   
-```  
+```sql  
 sys.dm_sql_referenced_entities (  
     ' [ schema_name. ] referencing_entity_name ' ,
     ' <referencing_class> ' )  
@@ -107,6 +107,9 @@ sys.dm_sql_referenced_entities (
  Returns error 2020 when column dependencies cannot be resolved. This error does not prevent the query from returning object-level dependencies.  
   
 ## Remarks  
+
+ The `sys.dm_sql_referenced_entities` dynamic management view isn't supported in Fabric Data Warehouse.
+
  This function can be executed in the context of the any database to return the entities that reference a server-level DDL trigger.  
   
  The following table lists the types of entities for which dependency information is created and maintained. Dependency information is not created or maintained for rules, defaults, temporary tables, temporary stored procedures, or system objects.  
@@ -142,6 +145,11 @@ sys.dm_sql_referenced_entities (
 ### A. Return entities that are referenced by a database-level DDL trigger  
  The following example returns the entities (tables and columns) that are referenced by the database-level DDL trigger `ddlDatabaseTriggerLog`.  
   
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql  
 USE AdventureWorks2022;  
 GO  
@@ -325,6 +333,7 @@ SELECT
  Employee      Gender              0           1          0
  ```
   
-## See Also  
- [sys.dm_sql_referencing_entities &#40;Transact-SQL&#41;](sys-dm-sql-referencing-entities-transact-sql.md)   
- [sys.sql_expression_dependencies &#40;Transact-SQL&#41;](../system-catalog-views/sys-sql-expression-dependencies-transact-sql.md)
+## Related content
+
+- [sys.dm_sql_referencing_entities (Transact-SQL)](sys-dm-sql-referencing-entities-transact-sql.md)
+- [sys.sql_expression_dependencies (Transact-SQL)](../system-catalog-views/sys-sql-expression-dependencies-transact-sql.md)

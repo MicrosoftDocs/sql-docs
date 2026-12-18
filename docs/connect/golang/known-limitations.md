@@ -1,9 +1,9 @@
 ---
 title: "go-mssqldb Limitations"
 description: "Known limitations, unsupported features, and constraints of the go-mssqldb driver."
-author: dlevy-msft
+author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/13/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: reference
@@ -83,7 +83,7 @@ The driver is a pure Go implementation and doesn't use or depend on unixODBC, Fr
 
 ## Named pipe connections
 
-Named pipe connections might require specific file system permissions on the pipe endpoint. On Linux, the SMB client must be configured for named pipe access.
+Named pipe connections work only when the Go application runs on Windows. On Linux and macOS, the driver returns an error for the `np` protocol. Named pipe connections might also require specific permissions on the pipe endpoint.
 
 ## Float precision
 
@@ -93,6 +93,6 @@ Go's `float64` type provides approximately 15-16 significant decimal digits. SQL
 
 ## Related content
 
-- [Support and lifecycle](support-lifecycle.md)
-- [What's new](whats-new.md)
-- [Troubleshooting](troubleshooting.md)
+- [go-mssqldb support and lifecycle](support-lifecycle.md)
+- [What's new in go-mssqldb](whats-new.md)
+- [Troubleshoot the go-mssqldb driver](troubleshooting.md)

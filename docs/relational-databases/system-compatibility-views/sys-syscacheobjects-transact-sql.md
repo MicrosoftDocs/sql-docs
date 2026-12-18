@@ -1,8 +1,8 @@
 ---
 title: "sys.syscacheobjects (Transact-SQL)"
 description: "sys.syscacheobjects (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "06/10/2016"
 ms.service: sql
 ms.subservice: system-objects
@@ -50,8 +50,6 @@ dev_langs:
 |**sqlbytes**|**int**|Length in bytes of the procedure definition or batch submitted.|  
 |**sql**|**nvarchar(3900)**|Module definition or the first 3900 characters of the batch submitted.|  
   
-## See Also  
- [Compatibility Views &#40;Transact-SQL&#41;](~/relational-databases/system-compatibility-views/system-compatibility-views-transact-sql.md)  
-  
-  
+## Related content
 
+- [System Compatibility Views (Transact-SQL)](system-compatibility-views-transact-sql.md)

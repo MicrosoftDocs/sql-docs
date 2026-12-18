@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helplogreader_agent (Transact-SQL)"
 description: Returns properties of the Log Reader Agent job for the publication database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -65,5 +65,5 @@ Only members of the **sysadmin** fixed server role at the Publisher or members o
 ## Related content
 
 - [View and modify replication security settings](../replication/security/view-and-modify-replication-security-settings.md)
-- [sp_addlogreader_agent (Transact-SQL)](sp-addlogreader-agent-transact-sql.md)
-- [sp_changelogreader_agent (Transact-SQL)](sp-changelogreader-agent-transact-sql.md)
+- [sys.sp_addlogreader_agent (Transact-SQL)](sp-addlogreader-agent-transact-sql.md)
+- [sys.sp_changelogreader_agent (Transact-SQL)](sp-changelogreader-agent-transact-sql.md)

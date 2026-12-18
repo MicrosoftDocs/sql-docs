@@ -1,8 +1,8 @@
 ---
 title: "View User-defined Functions"
 description: "View User-defined Functions"
-author: rwestMSFT
-ms.author: randolphwest
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.date: "06/28/2022"
 ms.service: sql
 ms.topic: language-reference
@@ -75,6 +75,11 @@ Using `sys.sql_expression_dependencies` to find all the dependencies on a functi
 1. Copy and paste one of the following examples into the query window and select **Execute**.
 
    The following code sample gets the function name, definition, and relevant properties.
+
+   ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+   > [!NOTE]
+   > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+   ::: moniker-end
 
    ```sql
    USE AdventureWorks2022;

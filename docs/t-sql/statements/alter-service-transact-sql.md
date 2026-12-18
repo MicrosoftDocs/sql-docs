@@ -1,9 +1,9 @@
 ---
 title: "ALTER SERVICE (Transact-SQL)"
 description: ALTER SERVICE (Transact-SQL)
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 04/12/2022
 ms.service: sql
 ms.subservice: t-sql
@@ -102,8 +102,8 @@ ALTER AUTHORIZATION ON SERVICE::[//Adventure-Works.com/Expenses] TO dbo ;
 GO
 ```
 
-## See also
+## Related content
 
-- [CREATE SERVICE &#40;Transact-SQL&#41;](../../t-sql/statements/create-service-transact-sql.md)
-- [DROP SERVICE &#40;Transact-SQL&#41;](../../t-sql/statements/drop-service-transact-sql.md)
-- [EVENTDATA &#40;Transact-SQL&#41;](../../t-sql/functions/eventdata-transact-sql.md)  
+- [CREATE SERVICE (Transact-SQL)](create-service-transact-sql.md)
+- [DROP SERVICE (Transact-SQL)](drop-service-transact-sql.md)
+- [EVENTDATA (Transact-SQL)](../functions/eventdata-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: "Improve Access to Trace Data"
 description: "Improve Access to Trace Data"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.date: "03/01/2017"
 ms.service: sql
 ms.topic: how-to
@@ -31,8 +31,7 @@ helpviewer_keywords:
   
 5.  Click **OK** to save the change.  
   
-## See Also  
- [Start SQL Server Profiler](../../tools/sql-server-profiler/start-sql-server-profiler.md)   
- [SQL Server Profiler](../../tools/sql-server-profiler/sql-server-profiler.md)  
-  
-  
+## Related content
+
+- [Run SQL Server Profiler](../../tools/sql-server-profiler/start-sql-server-profiler.md)
+- [SQL Server Profiler](../../tools/sql-server-profiler/sql-server-profiler.md)

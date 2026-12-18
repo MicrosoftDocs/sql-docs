@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_help_fulltext_columns (Transact-SQL)"
 description: sp_help_fulltext_columns returns the columns designated for full-text indexing.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -86,6 +86,6 @@ GO
 ## Related content
 
 - [COLUMNPROPERTY (Transact-SQL)](../../t-sql/functions/columnproperty-transact-sql.md)
-- [sp_fulltext_column (Transact-SQL)](sp-fulltext-column-transact-sql.md)
-- [sp_help_fulltext_columns_cursor (Transact-SQL)](sp-help-fulltext-columns-cursor-transact-sql.md)
+- [sys.sp_fulltext_column (Transact-SQL)](sp-fulltext-column-transact-sql.md)
+- [sys.sp_help_fulltext_columns_cursor (Transact-SQL)](sp-help-fulltext-columns-cursor-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

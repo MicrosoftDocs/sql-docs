@@ -11,7 +11,7 @@ ms.custom:
 # Tutorial: Add a pie chart to your report (Report Builder)
 In this tutorial, you create pie chart in a Reporting Services paginated report. You add percentages and combine small slices into a single slice.
 
-Pie and doughnut charts display data as a proportion of the whole. They have no axes. When you add a numeric field to a pie chart, the chart calculates the percentage of each value to the total.  
+Pie and donut charts display data as a proportion of the whole. They have no axes. When you add a numeric field to a pie chart, the chart calculates the percentage of each value to the total.  
 
 This illustration shows the pie chart you create in this tutorial. 
 
@@ -206,7 +206,7 @@ Your report is saved on the report server.
   
 ## Related content
 
-- [Report Builder tutorials](../reporting-services/report-builder-tutorials.md)
-- [Report Builder in SQL Server](../reporting-services/report-builder/report-builder-in-sql-server.md)
-- [Charts in a paginated report (Report Builder)](../reporting-services/report-design/charts-report-builder-and-ssrs.md)
-- [Sparklines and data bars in a paginated report (Report Builder)](../reporting-services/report-design/sparklines-and-data-bars-report-builder-and-ssrs.md)
+- [Report Builder tutorials](report-builder-tutorials.md)
+- [Microsoft Report Builder in SQL Server](report-builder/report-builder-in-sql-server.md)
+- [Charts in a paginated report (Report Builder)](report-design/charts-report-builder-and-ssrs.md)
+- [Sparklines and data bars in a paginated report (Report Builder)](report-design/sparklines-and-data-bars-report-builder-and-ssrs.md)

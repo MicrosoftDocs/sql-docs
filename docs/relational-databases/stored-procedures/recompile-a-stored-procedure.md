@@ -3,7 +3,7 @@ title: "Recompile a Stored Procedure"
 description: Learn details about how to recompile a stored procedure by using Transact-SQL.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.date: "12/01/2022"
+ms.date: 09/30/2026
 ms.service: sql
 ms.subservice: stored-procedures
 ms.topic: how-to
@@ -14,16 +14,17 @@ helpviewer_keywords:
   - "WITH RECOMPILE clause"
   - "recompiling stored procedures"
   - "stored procedures [SQL Server], recompiling"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # Recompile a Stored Procedure
-[!INCLUDE [SQL Server Azure SQL Database PDW-fabric](../../includes/applies-to-version/sql-asdb-asdbmi-pdw-fabricsqldb.md)]
+
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance FabricDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-fabricdw-fabricsqldb.md)]
 
 This article describes how to recompile a stored procedure in [!INCLUDE[ssnoversion](../../includes/ssnoversion-md.md)] by using [!INCLUDE[tsql](../../includes/tsql-md.md)]. There are three ways to do this: `WITH RECOMPILE` option in the procedure definition or when the procedure is called, the RECOMPILE query hint on individual statements, or by using the `sp_recompile` system stored procedure. 
 
-##  <a name="BeforeYouBegin"></a> Before You Begin  
-  
-###  <a name="Recommendations"></a> Recommendations  
+<a id="BeforeYouBegin"></a>
+
+## Recommendations
   
 -   When a procedure is compiled for the first time or recompiled, the procedure's query plan is optimized for the current state of the database and its objects. If a database undergoes significant changes to its data or structure, recompiling a procedure updates and optimizes the procedure's query plan for those changes. This can improve the procedure's processing performance.  
   
@@ -38,21 +39,22 @@ This article describes how to recompile a stored procedure in [!INCLUDE[ssnovers
 > [!NOTE]
 > In Azure Synapse Analytics dedicated and serverless pools, stored procedures are not pre-compiled code, and so cannot be recompiled. For more information, see [Using stored procedures for dedicated SQL pools in Azure Synapse Analytics](/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-develop-stored-procedures).
 
-###  <a name="Security"></a> Security  
-  
-####  <a name="Permissions"></a> Permissions  
+<a id="Security"></a>
+<a id="Permissions"></a>
 
-#### WITH RECOMPILE option  
+## Permissions
+
+### WITH RECOMPILE option
 
 If this option is used when the procedure definition is created, it requires CREATE PROCEDURE permission in the database and ALTER permission on the schema in which the procedure is being created.  
   
 If this option is used in an EXECUTE statement, it requires EXECUTE permissions on the procedure. Permissions are not required on the EXECUTE statement itself but execute permissions are required on the procedure referenced in the EXECUTE statement. For more information, see [EXECUTE &#40;Transact-SQL&#41;](../../t-sql/language-elements/execute-transact-sql.md).  
   
-#### RECOMPILE query hint  
+### RECOMPILE query hint
 
  This feature is used when the procedure is created and the hint is included in [!INCLUDE[tsql](../../includes/tsql-md.md)] statements in the procedure. Therefore, it requires CREATE PROCEDURE permission in the database and ALTER permission on the schema in which the procedure is being created.  
   
-#### sp_recompile system stored procedure  
+### sp_recompile system stored procedure
 
  Requires ALTER permission on the specified procedure.  
   
@@ -63,6 +65,11 @@ If this option is used in an EXECUTE statement, it requires EXECUTE permissions 
 1. From the **Standard** bar, select **New Query**.  
   
 1. Copy and paste the following example into the query window and select **Execute**. This example creates the procedure definition.  
+
+   ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+   > [!NOTE]
+   > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+   ::: moniker-end
 
    ```sql
    USE AdventureWorks2022;  
@@ -105,13 +112,15 @@ EXEC sp_recompile N'dbo.uspProductByVendor';
 GO
 ```  
   
-## Next steps
+## Platform support
 
- [Create a Stored Procedure](../../relational-databases/stored-procedures/create-a-stored-procedure.md)   
- [Modify a Stored Procedure](../../relational-databases/stored-procedures/modify-a-stored-procedure.md)   
- [Rename a Stored Procedure](../../relational-databases/stored-procedures/rename-a-stored-procedure.md)   
- [View the Definition of a Stored Procedure](../../relational-databases/stored-procedures/view-the-definition-of-a-stored-procedure.md)   
- [View the Dependencies of a Stored Procedure](../../relational-databases/stored-procedures/view-the-dependencies-of-a-stored-procedure.md)   
- [DROP PROCEDURE &#40;Transact-SQL&#41;](../../t-sql/statements/drop-procedure-transact-sql.md)  
-  
-  
+In Fabric Data Warehouse, use `EXECUTE ... WITH RECOMPILE` to recompile a stored procedure. The `RECOMPILE` query hint and `sp_recompile` aren't supported in Fabric Data Warehouse.
+
+## Related content
+
+- [Create a stored procedure](create-a-stored-procedure.md)
+- [Modify a stored procedure](modify-a-stored-procedure.md)
+- [Rename a Stored Procedure](rename-a-stored-procedure.md)
+- [View the definition of a stored procedure](view-the-definition-of-a-stored-procedure.md)
+- [View the Dependencies of a Stored Procedure](view-the-dependencies-of-a-stored-procedure.md)
+- [DROP PROCEDURE (Transact-SQL)](../../t-sql/statements/drop-procedure-transact-sql.md)

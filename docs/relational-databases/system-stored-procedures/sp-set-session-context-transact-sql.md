@@ -3,7 +3,7 @@ title: "sp_set_session_context (Transact-SQL)"
 description: sp_set_session_context sets a key-value pair in the session context.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -66,9 +66,9 @@ Any user can set a session context for their session.
 
 Like other stored procedures, only literals and variables (not expressions or function calls) can be passed as parameters.
 
-The total size of the session context is limited to 1 MB. If you set a value that causes this limit to be exceeded, the statement fails. You can monitor overall memory usage in [sys.dm_os_memory_objects](../system-dynamic-management-views/sys-dm-os-memory-objects-transact-sql.md).
+The total size of the session context is limited to 1 MB. If you set a value that causes this limit to be exceeded, the statement fails. You can monitor overall memory usage in [sys.dm_os_memory_objects](../system-dynamic-management-objects/sys-dm-os-memory-objects-transact-sql.md).
 
-You can monitor overall memory usage by querying [sys.dm_os_memory_cache_counters](../system-dynamic-management-views/sys-dm-os-memory-cache-counters-transact-sql.md) as follows:
+You can monitor overall memory usage by querying [sys.dm_os_memory_cache_counters](../system-dynamic-management-objects/sys-dm-os-memory-cache-counters-transact-sql.md) as follows:
 
 ```sql
 SELECT *
@@ -122,4 +122,3 @@ The following example shows how to set and retrieve a session context key named 
 - [Row-level security](../security/row-level-security.md)
 - [CONTEXT_INFO (Transact-SQL)](../../t-sql/functions/context-info-transact-sql.md)
 - [SET CONTEXT_INFO (Transact-SQL)](../../t-sql/statements/set-context-info-transact-sql.md)
-

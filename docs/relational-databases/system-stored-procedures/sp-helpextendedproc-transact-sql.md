@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpextendedproc (Transact-SQL)"
 description: Reports the currently defined extended stored procedures and the name of the dynamic-link library (DLL) to which the procedure (function) belongs.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -87,6 +87,6 @@ GO
 
 ## Related content
 
-- [sp_addextendedproc (Transact-SQL)](sp-addextendedproc-transact-sql.md)
-- [sp_dropextendedproc (Transact-SQL)](sp-dropextendedproc-transact-sql.md)
+- [sys.sp_addextendedproc (Transact-SQL)](sp-addextendedproc-transact-sql.md)
+- [sys.sp_dropextendedproc (Transact-SQL)](sp-dropextendedproc-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

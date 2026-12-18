@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_drop_agent_profile (Transact-SQL)"
 description: Drops a profile from the MSagent_profiles table. This stored procedure is executed at the Distributor on any database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -53,7 +53,7 @@ Only members of the **sysadmin** fixed server role can execute `sp_drop_agent_pr
 
 ## Related content
 
-- [sp_add_agent_profile (Transact-SQL)](sp-add-agent-profile-transact-sql.md)
-- [sp_change_agent_profile (Transact-SQL)](sp-change-agent-profile-transact-sql.md)
-- [sp_help_agent_profile (Transact-SQL)](sp-help-agent-profile-transact-sql.md)
+- [sys.sp_add_agent_profile (Transact-SQL)](sp-add-agent-profile-transact-sql.md)
+- [sys.sp_change_agent_profile (Transact-SQL)](sp-change-agent-profile-transact-sql.md)
+- [sys.sp_help_agent_profile (Transact-SQL)](sp-help-agent-profile-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

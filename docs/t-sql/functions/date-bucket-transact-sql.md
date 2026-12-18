@@ -1,8 +1,8 @@
 ---
 title: "DATE_BUCKET (Transact-SQL)"
 description: DATE_BUCKET returns the date-time value corresponding to the start of each date-time bucket from a defined origin timestamp.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.reviewer: kendalv, jovanpop
 ms.date: 12/17/2025
 ms.service: sql
@@ -328,4 +328,3 @@ SELECT DATE_BUCKET(HOUR, 2, @date, @origin);
 - [CAST and CONVERT (Transact-SQL)](cast-and-convert-transact-sql.md)
 - [Date and time types](../data-types/date-and-time-types.md)
 - [Date and time data types and functions (Transact-SQL)](date-and-time-data-types-and-functions-transact-sql.md)
-

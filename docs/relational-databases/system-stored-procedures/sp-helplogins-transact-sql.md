@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helplogins (Transact-SQL)"
 description: sp_helplogins provides information about logins and the users associated with them in each database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -105,6 +105,6 @@ John        pubs     John       User
 ## Related content
 
 - [Security stored procedures (Transact-SQL)](security-stored-procedures-transact-sql.md)
-- [sp_helpdb (Transact-SQL)](sp-helpdb-transact-sql.md)
-- [sp_helpuser (Transact-SQL)](sp-helpuser-transact-sql.md)
+- [sys.sp_helpdb (Transact-SQL)](sp-helpdb-transact-sql.md)
+- [sys.sp_helpuser (Transact-SQL)](sp-helpuser-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

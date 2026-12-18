@@ -3,7 +3,7 @@ title: Configure Security for Disaster Recovery
 description: Learn the security considerations for configuring and managing security after a database restore or a failover to a secondary server.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer:  mathoma, vanto
+ms.reviewer:  vanto
 ms.date: 06/10/2025
 ms.service: azure-sql-database
 ms.subservice: high-availability
@@ -82,7 +82,7 @@ The last step is to go to the target server, or servers, and generate the logins
 
 ```sql
 CREATE LOGIN [<login name>]
-WITH PASSWORD = '<login password>',
+WITH PASSWORD = '<password>',
 SID = 0x1234 /*replace 0x1234 with the desired login SID*/
 ```
 

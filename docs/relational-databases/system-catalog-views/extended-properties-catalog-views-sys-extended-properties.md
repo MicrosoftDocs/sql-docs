@@ -1,8 +1,8 @@
 ---
 title: "sys.extended_properties (Transact-SQL)"
 description: Extended properties catalog views - sys.extended_properties
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 04/25/2024
 ms.service: sql
 ms.subservice: system-objects
@@ -16,11 +16,11 @@ helpviewer_keywords:
   - "sys.extended_properties catalog view"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric"
+monikerRange: "=azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric"
 ---
 # Extended properties catalog views - sys.extended_properties
 
-[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics PDW Fabric SE Fabric DW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw.md)]
+[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics Fabric SE Fabric DW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw.md)]
 
 Returns a row for each extended property in the current database.
 
@@ -40,8 +40,7 @@ Returns a row for each extended property in the current database.
 ## Related content
 
 - [System catalog views (Transact-SQL)](catalog-views-transact-sql.md)
-- [System catalog views (Transact-SQL)](catalog-views-transact-sql.md)
 - [sys.fn_listextendedproperty (Transact-SQL)](../system-functions/sys-fn-listextendedproperty-transact-sql.md)
-- [sp_addextendedproperty (Transact-SQL)](../system-stored-procedures/sp-addextendedproperty-transact-sql.md)
-- [sp_dropextendedproperty (Transact-SQL)](../system-stored-procedures/sp-dropextendedproperty-transact-sql.md)
-- [sp_updateextendedproperty (Transact-SQL)](../system-stored-procedures/sp-updateextendedproperty-transact-sql.md)
+- [sys.sp_addextendedproperty (Transact-SQL)](../system-stored-procedures/sp-addextendedproperty-transact-sql.md)
+- [sys.sp_dropextendedproperty (Transact-SQL)](../system-stored-procedures/sp-dropextendedproperty-transact-sql.md)
+- [sys.sp_updateextendedproperty (Transact-SQL)](../system-stored-procedures/sp-updateextendedproperty-transact-sql.md)

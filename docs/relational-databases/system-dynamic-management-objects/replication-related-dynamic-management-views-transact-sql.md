@@ -1,8 +1,8 @@
 ---
 title: "Replication Related Dynamic Management Views (Transact-SQL)"
 description: Replication Related Dynamic Management Views (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/15/2017"
 ms.service: sql
 ms.subservice: system-objects
@@ -31,5 +31,6 @@ dev_langs:
     :::column-end:::
 :::row-end:::
 
-## See Also  
- [Dynamic Management Views and Functions &#40;Transact-SQL&#41;](system-dynamic-management-objects.md)
+## Related content
+
+- [System dynamic management views and functions](system-dynamic-management-objects.md)

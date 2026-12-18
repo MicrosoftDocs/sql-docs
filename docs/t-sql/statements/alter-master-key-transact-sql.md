@@ -26,11 +26,11 @@ helpviewer_keywords:
   - "DROP ENCRYPTION BY SERVICE MASTER KEY phrase"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # ALTER MASTER KEY (Transact-SQL)
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 Changes the properties of a database master key.
 
@@ -76,10 +76,10 @@ ALTER MASTER KEY <alter_option>
     DROP ENCRYPTION BY { PASSWORD = 'password' }
 ```
 
-Syntax for [!INCLUDE [ssazuresynapse_md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[sspdw-md](../../includes/sspdw-md.md)]
+Syntax for [!INCLUDE [ssazuresynapse_md](../../includes/ssazuresynapse-md.md)]
 
 ```syntaxsql
--- Syntax for Azure Synapse Analytics and Analytics Platform System
+-- Syntax for Azure Synapse Analytics
 
 ALTER MASTER KEY <alter_option>
 
@@ -121,32 +121,37 @@ Requires CONTROL permission on the database. If the database master key is encry
 
 ## Examples
 
-The following example creates a new database master key for `AdventureWorks` and reencrypts the keys below it in the encryption hierarchy. Replace `<secure password>` with a strong, unique password.
+The following example creates a new database master key for `AdventureWorks` and reencrypts the keys below it in the encryption hierarchy. Replace `<password>` with a strong, unique password.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;
-ALTER MASTER KEY REGENERATE WITH ENCRYPTION BY PASSWORD = '<secure password>';
+ALTER MASTER KEY REGENERATE WITH ENCRYPTION BY PASSWORD = '<password>';
 GO
 ```
 
-## Examples: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]
+## Examples: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
-The following example creates a new database master key for `AdventureWorksPDW2012` and re-encrypts the keys below it in the encryption hierarchy. Replace `<secure password>` with a strong, unique password.
+The following example creates a new database master key for `AdventureWorksPDW2012` and re-encrypts the keys below it in the encryption hierarchy. Replace `<password>` with a strong, unique password.
 
 ```sql
 USE master;
-ALTER MASTER KEY REGENERATE WITH ENCRYPTION BY PASSWORD = '<secure password>';
+ALTER MASTER KEY REGENERATE WITH ENCRYPTION BY PASSWORD = '<password>';
 GO
 ```
 
 ## Related content
 
-- [CREATE MASTER KEY](../../t-sql/statements/create-master-key-transact-sql.md)
-- [OPEN MASTER KEY](../../t-sql/statements/open-master-key-transact-sql.md)
-- [CLOSE MASTER KEY](../../t-sql/statements/close-master-key-transact-sql.md)
-- [BACKUP MASTER KEY](../../t-sql/statements/backup-master-key-transact-sql.md)
-- [RESTORE MASTER KEY](../../t-sql/statements/restore-master-key-transact-sql.md)
-- [DROP MASTER KEY](../../t-sql/statements/drop-master-key-transact-sql.md)
-- [Encryption Hierarchy](../../relational-databases/security/encryption/encryption-hierarchy.md)
-- [CREATE DATABASE](../../t-sql/statements/create-database-transact-sql.md)
-- [Database Detach and Attach](../../relational-databases/databases/database-detach-and-attach-sql-server.md)
+- [CREATE MASTER KEY (Transact-SQL)](create-master-key-transact-sql.md)
+- [OPEN MASTER KEY (Transact-SQL)](open-master-key-transact-sql.md)
+- [CLOSE MASTER KEY (Transact-SQL)](close-master-key-transact-sql.md)
+- [BACKUP MASTER KEY (Transact-SQL)](backup-master-key-transact-sql.md)
+- [RESTORE MASTER KEY (Transact-SQL)](restore-master-key-transact-sql.md)
+- [DROP MASTER KEY (Transact-SQL)](drop-master-key-transact-sql.md)
+- [Encryption hierarchy](../../relational-databases/security/encryption/encryption-hierarchy.md)
+- [CREATE DATABASE](create-database-transact-sql.md)
+- [Database detach and attach (SQL Server)](../../relational-databases/databases/database-detach-and-attach-sql-server.md)

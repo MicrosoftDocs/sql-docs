@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_help_fulltext_system_components (Transact-SQL)"
 description: sp_help_fulltext_system_components returns information for the registered word-breakers, filter, and protocol handlers.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -149,7 +149,7 @@ GO
 
 ## Related content
 
-- [View or change registered filters and word breakers](../search/view-or-change-registered-filters-and-word-breakers.md)
-- [Configure and manage word breakers and stemmers for search (SQL Server)](../search/configure-and-manage-word-breakers-and-stemmers-for-search.md)
-- [Configure and Manage Filters for Search](../search/configure-and-manage-filters-for-search.md)
+- [Customize filters and word breakers](../search/view-or-change-registered-filters-and-word-breakers.md)
+- [Configure and manage word breakers and stemmers](../search/configure-and-manage-word-breakers-and-stemmers-for-search.md)
+- [Configure and manage filters](../search/configure-and-manage-filters-for-search.md)
 - [Full-Text Search and Semantic Search stored procedures (Transact-SQL)](full-text-search-and-semantic-search-stored-procedures-transact-sql.md)

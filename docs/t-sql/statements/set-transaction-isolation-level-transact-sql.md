@@ -1,9 +1,9 @@
 ---
 title: "SET TRANSACTION ISOLATION LEVEL (Transact-SQL)"
 description: SET TRANSACTION ISOLATION LEVEL (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: wiassaf, randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: wiassaf
 ms.date: 09/26/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -26,11 +26,11 @@ helpviewer_keywords:
   - "transactions [SQL Server], isolation levels"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # SET TRANSACTION ISOLATION LEVEL (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 Controls the locking and row versioning behavior of [!INCLUDE [tsql](../../includes/tsql-md.md)] statements issued by a connection to [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)].
 
@@ -50,7 +50,7 @@ SET TRANSACTION ISOLATION LEVEL
     }
 ```
 
-Syntax for Azure Synapse Analytics and Parallel Data Warehouse.
+Syntax for Azure Synapse Analytics.
 
 ```syntaxsql
 SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
@@ -170,6 +170,11 @@ FILESTREAM-enabled databases support the following transaction isolation levels.
 ## Examples
 
 The following example sets the `TRANSACTION ISOLATION LEVEL` for the session. For each [!INCLUDE [tsql](../../includes/tsql-md.md)] statement that follows, [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] holds all of the shared locks until the end of the transaction.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

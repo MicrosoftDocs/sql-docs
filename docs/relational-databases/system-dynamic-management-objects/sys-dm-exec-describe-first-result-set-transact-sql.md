@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_exec_describe_first_result_set (Transact-SQL)"
 description: sys.dm_exec_describe_first_result_set describes the metadata of the first result set for a statement as a parameter.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 12/12/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -135,6 +135,11 @@ You can adapt the examples in the [sp_describe_first_result_set](../system-store
 
 The following code returns information about the results of a [!INCLUDE [tsql](../../includes/tsql-md.md)] statement.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE @AdventureWorks2025;
 
@@ -183,6 +188,6 @@ FROM sys.dm_exec_describe_first_result_set(
 
 ## Related content
 
-- [sp_describe_first_result_set](../system-stored-procedures/sp-describe-first-result-set-transact-sql.md)
-- [sp_describe_undeclared_parameters](../system-stored-procedures/sp-describe-undeclared-parameters-transact-sql.md)
-- [sys.dm_exec_describe_first_result_set_for_object](sys-dm-exec-describe-first-result-set-for-object-transact-sql.md)
+- [sp_describe_first_result_set (Transact-SQL)](../system-stored-procedures/sp-describe-first-result-set-transact-sql.md)
+- [sp_describe_undeclared_parameters (Transact-SQL)](../system-stored-procedures/sp-describe-undeclared-parameters-transact-sql.md)
+- [sys.dm_exec_describe_first_result_set_for_object (Transact-SQL)](sys-dm-exec-describe-first-result-set-for-object-transact-sql.md)

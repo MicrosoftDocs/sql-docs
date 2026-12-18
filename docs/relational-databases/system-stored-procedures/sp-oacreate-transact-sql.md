@@ -1,9 +1,9 @@
 ---
 title: "sp_OACreate (Transact-SQL)"
 description: sp_OACreate creates an instance of an OLE object.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -145,5 +145,5 @@ GO
 ## Related content
 
 - [OLE Automation stored procedures (Transact-SQL)](ole-automation-stored-procedures-transact-sql.md)
-- [Ole Automation Procedures (server configuration option)](../../database-engine/configure-windows/ole-automation-procedures-server-configuration-option.md)
+- [Server configuration: Ole Automation Procedures](../../database-engine/configure-windows/ole-automation-procedures-server-configuration-option.md)
 - [OLE Automation Sample Script](../stored-procedures/ole-automation-sample-script.md)

@@ -1,8 +1,8 @@
 ---
 title: "sql:variable() Function (XQuery)"
 description: "Learn how to use the XQuery Extension function sql:variable() to expose a variable that contains a SQL relational value inside an XQuery expression."
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: xml
@@ -83,11 +83,11 @@ WHERE ProductID=771
          ListPrice="3399.99" DiscountPrice="2500" />  
 ```  
   
-## See Also  
- [SQL Server XQuery Extension Functions](./xquery-extension-functions-sql-column.md)   
- [Compare Typed XML to Untyped XML](../relational-databases/xml/compare-typed-xml-to-untyped-xml.md)   
- [XML Data &#40;SQL Server&#41;](../relational-databases/xml/xml-data-sql-server.md)   
- [Create Instances of XML Data](../relational-databases/xml/create-instances-of-xml-data.md)   
- [xml Data Type Methods](../t-sql/xml/xml-data-type-methods.md)   
- [XML Data Modification Language &#40;XML DML&#41;](../t-sql/xml/xml-data-modification-language-xml-dml.md)  
-  
+## Related content
+
+- [XQuery Extension Functions - sql:column()](xquery-extension-functions-sql-column.md)
+- [Compare typed XML to untyped XML](../relational-databases/xml/compare-typed-xml-to-untyped-xml.md)
+- [XML data (SQL Server)](../relational-databases/xml/xml-data-sql-server.md)
+- [Create instances of XML data](../relational-databases/xml/create-instances-of-xml-data.md)
+- [xml Data Type Methods](../t-sql/xml/xml-data-type-methods.md)
+- [XML Data Modification Language (XML DML)](../t-sql/xml/xml-data-modification-language-xml-dml.md)

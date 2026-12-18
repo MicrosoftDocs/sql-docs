@@ -3,7 +3,7 @@ title: "Parse (geography data type)"
 description: Returns a geography instance from an Open Geospatial Consortium (OGC) Well-Known Text (WKT) representation.
 author: MladjoA
 ms.author: mlandzic
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 05/10/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -65,4 +65,4 @@ SELECT @g.ToString();
 ## Related content
 
 - [Extended Static Geography Methods](extended-static-geography-methods.md)
-- [STGeomFromText (geography Data Type)](stgeomfromtext-geography-data-type.md)
+- [STGeomFromText (geography data type)](stgeomfromtext-geography-data-type.md)

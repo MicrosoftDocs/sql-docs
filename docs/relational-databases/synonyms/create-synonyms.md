@@ -1,8 +1,8 @@
 ---
 title: "Create Synonyms"
 description: "Create Synonyms"
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "02/01/2022"
 ms.service: sql
 ms.subservice: t-sql
@@ -19,10 +19,13 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
 # Create Synonyms
 [!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-fabricsqldb.md)]
   This article describes how to create a synonym in [!INCLUDE[ssnoversion](../../includes/ssnoversion-md.md)] by using [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)] or [!INCLUDE[tsql](../../includes/tsql-md.md)].  
-  
-###  <a name="Security"></a> Security  
- To create a synonym in a given schema, a user must have CREATE SYNONYM permission and either own the schema or have ALTER SCHEMA permission. The CREATE SYNONYM permission is a grantable permission.  
-   
+
+<a id="Security"></a>
+
+## Security
+
+To create a synonym in a given schema, a user must have CREATE SYNONYM permission and either own the schema or have ALTER SCHEMA permission. The CREATE SYNONYM permission is a grantable permission.  
+
 ##  <a name="SSMSProcedure"></a> Use SQL Server Management Studio  
   
 ### Create a Synonym  
@@ -65,11 +68,11 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
 3.  Copy and paste the following examples into the query window and select **Execute**.  
   
 ###  <a name="TsqlExample"></a> Example (Transact-SQL)  
- The following example creates a synonym for an existing table in the [!INCLUDE[ssSampleDBobject](../../includes/sssampledbobject-md.md)] database. The synonym is then used in subsequent examples.  
+ The following example creates a synonym for an existing table in the [!INCLUDE[ssSampleDBobject](../../includes/sssampledbobject-md.md)] database. The synonym is then used in subsequent examples. 
+
+ Connect to a sample or test database, and then run the code sample. These code samples use the `AdventureWorks2022` sample database.
   
 ```sql  
-USE tempdb;  
-GO  
 CREATE SYNONYM MyAddressType  
 FOR AdventureWorks2022.Person.AddressType;  
 GO  
@@ -78,8 +81,6 @@ GO
  The following example inserts a row into the base table that is referenced by the `MyAddressType` synonym.  
   
 ```sql  
-USE tempdb;  
-GO  
 INSERT INTO MyAddressType (Name)  
 VALUES ('Test');  
 GO  
@@ -88,13 +89,10 @@ GO
  The following example demonstrates how a synonym can be referenced in dynamic SQL.  
   
 ```sql  
-USE tempdb;  
-GO  
 EXECUTE ('SELECT Name FROM MyAddressType');  
 GO  
 ```  
 
-## Next steps
+## Related content
 
 - [CREATE SYNONYM (Transact-SQL)](../../t-sql/statements/create-synonym-transact-sql.md)
-

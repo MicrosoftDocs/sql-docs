@@ -1,9 +1,9 @@
 ---
 title: Drop XML indexes
 description: Learn how the DROP INDEX Transact-SQL statement can be used to drop existing primary or secondary XML and non-XML indexes.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -96,7 +96,6 @@ AND    si.object_id=object_id('T');
 
 This query returns the column name on which the specified XML index is created.
 
-## See also
+## Related content
 
-- [XML indexes &#40;SQL Server&#41;](xml-indexes-sql-server.md)
-
+- [XML indexes (SQL Server)](xml-indexes-sql-server.md)

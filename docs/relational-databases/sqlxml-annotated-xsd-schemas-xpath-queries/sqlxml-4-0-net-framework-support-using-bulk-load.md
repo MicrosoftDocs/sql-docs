@@ -1,8 +1,8 @@
 ---
 title: "Using SQLXML Bulk Load in the .NET Environment"
 description: Learn how to use the SQLXML 4.0 Bulk Load COM object in the .NET environment to bulk load XML data into a database.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/04/2017"
 ms.service: sql
 ms.subservice: xml
@@ -141,7 +141,6 @@ ms.custom: sfi-ropc-nochange
   
      This creates the managed wrapper DLL (SQLXMLBULKLOADLib.dll) that you can use in the .NET Framework project. In the .NET Framework, you add project reference to the newly created DLL.  
   
-## See Also  
- [Performing Bulk Load of XML Data &#40;SQLXML 4.0&#41;](../../relational-databases/sqlxml-annotated-xsd-schemas-xpath-queries/bulk-load-xml/performing-bulk-load-of-xml-data-sqlxml-4-0.md)  
-  
-  
+## Related content
+
+- [Performing Bulk Load of XML Data (SQLXML 4.0)](bulk-load-xml/performing-bulk-load-of-xml-data-sqlxml-4-0.md)

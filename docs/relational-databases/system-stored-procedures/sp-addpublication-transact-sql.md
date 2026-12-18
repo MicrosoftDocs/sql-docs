@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_addpublication (Transact-SQL)"
 description: sp_addpublication creates a snapshot or transactional publication.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -455,11 +455,11 @@ Only members of the **sysadmin** fixed server role or **db_owner** fixed databas
 
 ## Related content
 
-- [sp_addlogreader_agent (Transact-SQL)](sp-addlogreader-agent-transact-sql.md)
-- [sp_addpublication_snapshot (Transact-SQL)](sp-addpublication-snapshot-transact-sql.md)
-- [sp_changepublication (Transact-SQL)](sp-changepublication-transact-sql.md)
-- [sp_droppublication (Transact-SQL)](sp-droppublication-transact-sql.md)
-- [sp_helppublication (Transact-SQL)](sp-helppublication-transact-sql.md)
-- [sp_replicationdboption (Transact-SQL)](sp-replicationdboption-transact-sql.md)
+- [sys.sp_addlogreader_agent (Transact-SQL)](sp-addlogreader-agent-transact-sql.md)
+- [sys.sp_addpublication_snapshot (Transact-SQL)](sp-addpublication-snapshot-transact-sql.md)
+- [sys.sp_changepublication (Transact-SQL)](sp-changepublication-transact-sql.md)
+- [sys.sp_droppublication (Transact-SQL)](sp-droppublication-transact-sql.md)
+- [sys.sp_helppublication (Transact-SQL)](sp-helppublication-transact-sql.md)
+- [sys.sp_replicationdboption (Transact-SQL)](sp-replicationdboption-transact-sql.md)
 - [Publish Data and Database Objects](../replication/publish/publish-data-and-database-objects.md)
 - [Replication stored procedures (Transact-SQL)](replication-stored-procedures-transact-sql.md)

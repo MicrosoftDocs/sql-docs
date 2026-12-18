@@ -3,7 +3,7 @@ title: ADD SENSITIVITY CLASSIFICATION (Transact-SQL)
 description: Adds metadata about the sensitivity classification to one or more database columns.
 author: Madhumitatripathy
 ms.author: matripathy
-ms.reviewer: vanto, randolphwest
+ms.reviewer: vanto
 ms.date: 08/06/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -134,4 +134,4 @@ WITH (
 - [DROP SENSITIVITY CLASSIFICATION (Transact-SQL)](drop-sensitivity-classification-transact-sql.md)
 - [sys.sensitivity_classifications (Transact-SQL)](../../relational-databases/system-catalog-views/sys-sensitivity-classifications-transact-sql.md)
 - [Permissions (Database Engine)](../../relational-databases/security/permissions-database-engine.md)
-- [Getting started with SQL Information Protection](/azure/azure-sql/database/data-discovery-and-classification-overview)
+- [Data Discovery & Classification](/azure/azure-sql/database/data-discovery-and-classification-overview)

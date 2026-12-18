@@ -22,10 +22,10 @@ helpviewer_keywords:
   - "database usernames [SQL Server]"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # USER_NAME (Transact-SQL)
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Returns a database user name from a specified identification number, or the current user name. 
   
@@ -134,7 +134,7 @@ Zelig
 dbo  
 ```  
   
-## Examples: [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE [ssPDW](../../includes/sspdw-md.md)]
+## Examples: [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
   
 ### E. Use USER_NAME without an ID
 
@@ -170,12 +170,11 @@ User7
 
 - [SUSER_NAME (Transact-SQL)](suser-name-transact-sql.md)
 - [SUSER_SNAME (Transact-SQL)](suser-sname-transact-sql.md)
-- [ALTER TABLE (Transact-SQL)](../../t-sql/statements/alter-table-transact-sql.md)   
-- [CREATE TABLE (Transact-SQL)](../../t-sql/statements/create-table-transact-sql.md)   
-- [CURRENT_TIMESTAMP (Transact-SQL)](../../t-sql/functions/current-timestamp-transact-sql.md)   
-- [CURRENT_USER (Transact-SQL)](../../t-sql/functions/current-user-transact-sql.md)   
-- [SESSION_USER (Transact-SQL)](../../t-sql/functions/session-user-transact-sql.md)   
-- [System Functions (Transact-SQL)](../../relational-databases/system-functions/system-functions-category-transact-sql.md)   
-- [SYSTEM_USER (Transact-SQL)](../../t-sql/functions/system-user-transact-sql.md)  
-- [sys.database_principals (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-principals-transact-sql.md).  
-
+- [ALTER TABLE (Transact-SQL)](../statements/alter-table-transact-sql.md)
+- [CREATE TABLE (Transact-SQL)](../statements/create-table-transact-sql.md)
+- [CURRENT_TIMESTAMP (Transact-SQL)](current-timestamp-transact-sql.md)
+- [CURRENT_USER (Transact-SQL)](current-user-transact-sql.md)
+- [SESSION_USER (Transact-SQL)](session-user-transact-sql.md)
+- [System Functions by category for Transact-SQL](../../relational-databases/system-functions/system-functions-category-transact-sql.md)
+- [SYSTEM_USER (Transact-SQL)](system-user-transact-sql.md)
+- [sys.database_principals (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-principals-transact-sql.md)

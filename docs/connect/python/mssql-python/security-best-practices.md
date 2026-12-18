@@ -3,7 +3,8 @@ title: Security Best Practices for mssql-python Applications
 description: Learn security best practices for building SQL Server applications with the mssql-python driver, including authentication, parameterized queries, and data protection.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/16/2026
+ms.reviewer: vanto
+ms.date: 08/28/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -229,7 +230,7 @@ conn = mssql_python.connect(
 
 ### Protect sensitive data at the server level
 
-[Always Encrypted](../../../relational-databases/security/encryption/always-encrypted-database-engine.md) isn't currently configurable through mssql-python connection string keywords. If you need Always Encrypted, use [pyodbc with the ODBC Driver for SQL Server](../../odbc/using-always-encrypted-with-the-odbc-driver.md), which supports it. While they don't provide the same level of protection, you can use SQL Server features like [dynamic data masking](../../../relational-databases/security/dynamic-data-masking.md) and [row-level security](../../../relational-databases/security/row-level-security.md) to protect sensitive columns.
+You can't currently configure [Always Encrypted](../../../relational-databases/security/encryption/always-encrypted-database-engine.md) through mssql-python connection string keywords. [Dynamic data masking](../../../relational-databases/security/dynamic-data-masking.md) and [row-level security](../../../relational-databases/security/row-level-security.md) can protect sensitive columns, though neither provides the same level of protection.
 
 ```python
 employee_id = 1
@@ -446,8 +447,8 @@ def handle_database_error(error: Exception) -> str:
 
 ## Related content
 
-- [Encryption and certificates](encryption-certificates.md)
-- [Microsoft Entra authentication](entra-authentication.md)
-- [Container and local development](container-local-development.md)
-- [Error handling](error-handling.md)
-- [SQL Server security documentation](../../../relational-databases/security/security-center-for-sql-server-database-engine-and-azure-sql-database.md)
+- [Encryption and TLS with mssql-python](encryption-certificates.md)
+- [Microsoft Entra authentication with mssql-python](entra-authentication.md)
+- [Container and local development with mssql-python](container-local-development.md)
+- [Error handling and SQLSTATE codes for mssql-python](error-handling.md)
+- [Security for SQL Server Database Engine and Azure SQL Database](../../../relational-databases/security/security-center-for-sql-server-database-engine-and-azure-sql-database.md)

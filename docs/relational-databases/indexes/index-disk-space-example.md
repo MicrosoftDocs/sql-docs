@@ -1,9 +1,9 @@
 ---
 title: "Index Disk Space Example"
 description: Index Disk Space Example
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: thesqlsith
+ms.author: derekw
+ms.reviewer: vanto
 ms.date: 09/22/2025
 ms.service: sql
 ms.subservice: table-view-index
@@ -117,4 +117,3 @@ This example doesn't consider any additional temporary disk space required in `t
 
 - [Disk space requirements for index DDL operations](disk-space-requirements-for-index-ddl-operations.md)
 - [Transaction log disk space for index operations](transaction-log-disk-space-for-index-operations.md)
-

@@ -3,7 +3,7 @@ title: "Manage Azure Synapse Link for SQL Server and Azure SQL Database"
 description: Learn about managing the Azure Synapse Link change feed with T-SQL.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: imotiwala
+ms.reviewer: imotiwala, nanikolic
 ms.date: 10/31/2025
 ms.service: sql
 ms.subservice: data-movement
@@ -52,7 +52,7 @@ EXECUTE sys.sp_help_change_feed
 
 ### Review change feed errors
 
-To review errors in the [Azure Synapse Link change feed](synapse-link-sql-server-change-feed.md), use the dynamic management view [sys.dm_change_feed_errors](../../relational-databases/system-dynamic-management-views/sys-dm-change-feed-errors.md). This DMV will show errors from last 32 sessions. One session might include multiple errors, for example, retry attempts on landing zone failures. This DMV will also show errors faced during snapshot and incremental change publish process.
+To review errors in the [Azure Synapse Link change feed](synapse-link-sql-server-change-feed.md), use the dynamic management view [sys.dm_change_feed_errors](../../relational-databases/system-dynamic-management-objects/sys-dm-change-feed-errors.md). This DMV will show errors from last 32 sessions. One session might include multiple errors, for example, retry attempts on landing zone failures. This DMV will also show errors faced during snapshot and incremental change publish process.
 
 ```sql
 SELECT * FROM sys.dm_change_feed_errors;
@@ -60,7 +60,7 @@ SELECT * FROM sys.dm_change_feed_errors;
 
 ### View current activity
 
-To view the current activity, use the dynamic management view [sys.dm_change_feed_log_scan_sessions](../../relational-databases/system-dynamic-management-views/sys-dm-change-feed-log-scan-sessions.md), which returns activity for the Azure Synapse Link fo SQL change feed.
+To view the current activity, use the dynamic management view [sys.dm_change_feed_log_scan_sessions](../../relational-databases/system-dynamic-management-objects/sys-dm-change-feed-log-scan-sessions.md), which returns activity for the Azure Synapse Link fo SQL change feed.
 
 ```sql
 SELECT * FROM sys.dm_change_feed_log_scan_sessions;
@@ -110,15 +110,12 @@ EXECUTE sys.sp_change_feed_disable_table
 GO
 ```
 
-## See also
+## Related content
 
 - [What is Azure Synapse Link for SQL?](/azure/synapse-analytics/synapse-link/sql-synapse-link-overview)
-- [What's new in SQL Server 2022?](../what-s-new-in-sql-server-2022.md)
+- [What's new in SQL Server 2022](../what-s-new-in-sql-server-2022.md)
 - [Azure Synapse Link for SQL Server](/azure/synapse-analytics/synapse-link/sql-server-2022-synapse-link)
 - [Azure Synapse Link for Azure SQL Database](/azure/synapse-analytics/synapse-link/sql-database-synapse-link)
 - [Azure Synapse Link for Azure Cosmos DB](/azure/cosmos-db/synapse-link)
 - [Azure Synapse Link for Dataverse](/powerapps/maker/data-platform/export-to-data-lake)
-
-## Next steps
-
 - [Get started with Azure Synapse Link for SQL Server](/azure/synapse-analytics/synapse-link/connect-synapse-link-sql-server-2022)

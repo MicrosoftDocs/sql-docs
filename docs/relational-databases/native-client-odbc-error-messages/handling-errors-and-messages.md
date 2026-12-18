@@ -1,8 +1,8 @@
 ---
 title: "Handling Errors and Messages"
 description: Learn about what diagnostic information is returned when an application calls an ODBC function, including success or failure and detailed information.
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/17/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -18,7 +18,7 @@ helpviewer_keywords:
   - "messages [ODBC]"
 ---
 # Handling Errors and Messages
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   When an application calls an ODBC function, the driver executes the function and returns diagnostic information in two ways: A return code indicates the overall success or failure of an ODBC function, and diagnostic records provide detailed information about the function. Diagnostic records include a header record and status records. At least one diagnostic record, the header record, is returned even if the function succeeds.  
   
@@ -46,6 +46,6 @@ helpviewer_keywords:
   
 -   [Error Messages](../../relational-databases/native-client-odbc-error-messages/error-messages.md)  
   
-## See Also  
- [SQL Server Native Client &#40;ODBC&#41;](../../relational-databases/native-client/odbc/sql-server-native-client-odbc.md)  
-  
+## Related content
+
+- [SQL Server Native Client (ODBC)](../native-client/odbc/sql-server-native-client-odbc.md)

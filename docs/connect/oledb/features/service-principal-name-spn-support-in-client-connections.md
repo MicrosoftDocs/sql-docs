@@ -3,7 +3,7 @@ title: Service Principal Name (SPN) Support in Client Connections
 description: Learn about how SQL Server supports Service Principal Name in client connections. See the most common usage scenarios.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: 04/20/2021
 ms.service: sql
 ms.subservice: connectivity
@@ -105,7 +105,7 @@ For syntax-specific information, see the following articles:
 
 - [Service Principal Names &#40;SPNs&#41; in Client Connections &#40;OLE DB&#41;](../ole-db/service-principal-names-spns-in-client-connections-ole-db.md)
 
-## See Also
+## Related content
 
-[OLE DB Driver for SQL Server Features](oledb-driver-for-sql-server-features.md)  
-[Register a Service Principal Name for Kerberos Connections](../../../database-engine/configure-windows/register-a-service-principal-name-for-kerberos-connections.md)  
+- [OLE DB Driver for SQL Server Features](oledb-driver-for-sql-server-features.md)
+- [Register a Service Principal Name for Kerberos connections](../../../database-engine/configure-windows/register-a-service-principal-name-for-kerberos-connections.md)

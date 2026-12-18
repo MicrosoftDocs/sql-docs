@@ -3,7 +3,7 @@ title: "Troubleshoot best practices assessment"
 description: "Describes how to troubleshoot best practices assessment on SQL Server enabled by Azure Arc."
 author: nhebbar2011
 ms.author: nhebbar
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 08/07/2024
 ms.topic: troubleshooting
 ---
@@ -38,9 +38,9 @@ The Azure monitor agent log is at:
 
 You might encounter the following issues when you enable best practices assessment.
 
-## No Log Analytics workspace is available in the dropdown list menu
+## No Log Analytics workspace is available in the dropdown list
 
-:::image type="content" source="media/assess/sql-best-practices-assessment-no-workspace.png" alt-text="Screenshot showing the error message when no value is visible in the Log Analytics workspace selector dropdown." lightbox="media/assess/sql-best-practices-assessment-no-workspace.png":::
+:::image type="content" source="media/assess/sql-best-practices-assessment-no-workspace.png" alt-text="Screenshot showing the error message when no value is visible in the Log Analytics workspace selector dropdown list." lightbox="media/assess/sql-best-practices-assessment-no-workspace.png":::
 
 Ensure that the user configuring SQL BPA must have Log Analytics Contributor role on the resource group or subscription of the Log Analytics workspace. The list of prerequisites can be found in the [best practices assessment](assess.md#prerequisites) article.
 
@@ -191,8 +191,8 @@ For more assistance, create a support ticket with Microsoft and attach the log f
 
 ## Related content
 
-- [Configure SQL best practices assessment - SQL Server enabled by Azure Arc](assess.md)
-- [View SQL Azure Arc inventory](view-inventory.md)
+- [Configure best practices assessment for SQL Server enabled by Azure Arc](assess.md)
+- [Manage inventory of SQL Server resources with Azure Arc](view-inventory.md)
 - [Configure SQL Server enabled by Azure Arc](manage-configuration.md)
 - [Use activity logs with SQL Server enabled by Azure Arc](activity-logs.md)
 - [Data collection and reporting for SQL Server enabled by Azure Arc](data-collection.md)

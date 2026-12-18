@@ -1,9 +1,9 @@
 ---
 title: "Manage Change Tracking"
 description: "Manage Change Tracking (SQL Server)"
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: roblescarlos, bspendolini
+author: WilliamDAssafMSFT
+ms.author: wiassaf
+ms.reviewer: vanto
 ms.date: 08/21/2025
 ms.service: sql
 ms.topic: concept-article
@@ -114,7 +114,7 @@ sp_spaceused 'sys.syscommittab'
 - [ALTER TABLE (Transact-SQL)](../../t-sql/statements/alter-table-transact-sql.md)
 - [Database Properties (ChangeTracking Page)](../databases/database-properties-changetracking-page.md)
 - [ALTER DATABASE SET options (Transact-SQL)](../../t-sql/statements/alter-database-transact-sql-set-options.md)
-- [sys.change_tracking_databases (Transact-SQL)](../system-catalog-views/change-tracking-catalog-views-sys-change-tracking-databases.md)
-- [sys.change_tracking_tables (Transact-SQL)](../system-catalog-views/change-tracking-catalog-views-sys-change-tracking-tables.md)
+- [Change Tracking Catalog Views - sys.change_tracking_databases](../system-catalog-views/change-tracking-catalog-views-sys-change-tracking-databases.md)
+- [Change Tracking Catalog Views - sys.change_tracking_tables](../system-catalog-views/change-tracking-catalog-views-sys-change-tracking-tables.md)
 - [About Change Tracking (SQL Server)](about-change-tracking-sql-server.md)
 - [Work with Change Data](work-with-change-data-sql-server.md)

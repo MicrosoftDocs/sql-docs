@@ -3,7 +3,7 @@ title: In-memory technologies
 description: In-memory technologies greatly improve the performance of transactional and analytics workloads in Azure SQL Managed Instance.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 12/13/2023
 ms.service: azure-sql-managed-instance
 ms.subservice: performance
@@ -96,7 +96,7 @@ For details about monitoring in-memory OLTP storage utilization and configuring 
 
 ### Change hardware configuration or vCore count
 
-Downgrading your hardware configuration or vCore count can negatively impact your SQL managed instance.
+Downgrading your hardware configuration or vCore count can negatively affect your SQL managed instance.
 
 Data in memory-optimized tables must fit within the in-memory OLTP storage limit for your hardware configuration and vCore count. If you try to scale-down to a setting that doesn't have enough available in-memory OLTP storage, the operation fails.
 

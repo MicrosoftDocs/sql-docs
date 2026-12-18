@@ -1,8 +1,8 @@
 ---
 title: DBTS (Transact-SQL)
 description: "@@DBTS (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "09/18/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -19,7 +19,7 @@ dev_langs:
   - "TSQL"
 ---
 
-# &#x40;&#x40;DBTS (Transact-SQL)
+# @@DBTS (Transact-SQL)
 
 [!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-fabricsqldb.md)]
 
@@ -44,17 +44,17 @@ Changes to the transaction isolation levels do  not affect the @@DBTS function.
 ## Examples  
 This example returns the current **timestamp** from the [!INCLUDE[ssSampleDBnormal](../../includes/sssampledbnormal-md.md)] database.
   
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql
 USE AdventureWorks2022;  
 GO  
 SELECT @@DBTS;  
 ```  
   
-## See also
+## Related content
 
-[Cursor Concurrency &#40;ODBC&#41;](../../relational-databases/native-client-odbc-cursors/properties/cursor-concurrency-odbc.md)  
-[Data Types &#40;Transact-SQL&#41;](../../t-sql/data-types/data-types-transact-sql.md)  
-[MIN_ACTIVE_ROWVERSION &#40;Transact-SQL&#41;](../../t-sql/functions/min-active-rowversion-transact-sql.md)
-  
-  
-
+- [Cursor Concurrency (ODBC)](../../relational-databases/native-client-odbc-cursors/properties/cursor-concurrency-odbc.md)
+- [Data types (Transact-SQL)](../data-types/data-types-transact-sql.md)
+- [MIN_ACTIVE_ROWVERSION (Transact-SQL)](min-active-rowversion-transact-sql.md)

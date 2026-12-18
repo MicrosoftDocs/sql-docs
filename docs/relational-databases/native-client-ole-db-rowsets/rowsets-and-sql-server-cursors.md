@@ -1,8 +1,8 @@
 ---
 title: Rowsets and SQL Server cursors (Native Client OLE DB provider)
 description: "Rowsets and SQL Server Cursors (Native Client OLE DB provider)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -15,7 +15,7 @@ helpviewer_keywords:
   - "cursors [OLE DB]"
 ---
 # Rowsets and SQL Server Cursors (Native Client OLE DB provider)
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] returns result sets to consumers using two methods:  
   
@@ -143,7 +143,6 @@ helpviewer_keywords:
   
  Regardless of the method used to populate the rowset and form the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] cursor block, the cursor block is active until the next row-fetching method is executed on the rowset.  
   
-## See Also  
- [Rowsets](../../relational-databases/native-client-ole-db-rowsets/rowsets.md)  
-  
-  
+## Related content
+
+- [Rowsets (Native Client OLE DB provider)](rowsets.md)

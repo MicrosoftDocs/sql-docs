@@ -1,8 +1,8 @@
 ---
 title: "Distribution Database"
 description: In SQL Server, the distribution database stores metadata and history data for all types of replication, and transactions for transactional replication.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -31,6 +31,6 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Configure Distribution](../../relational-databases/replication/configure-distribution.md)
-- [Configure Publishing and Distribution](../../relational-databases/replication/configure-publishing-and-distribution.md)
-- [View and Modify Distributor and Publisher Properties](../../relational-databases/replication/view-and-modify-distributor-and-publisher-properties.md)
+- [Configure Distribution](configure-distribution.md)
+- [Configure Publishing and Distribution](configure-publishing-and-distribution.md)
+- [View and Modify Distributor and Publisher Properties](view-and-modify-distributor-and-publisher-properties.md)

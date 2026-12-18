@@ -1,8 +1,8 @@
 ---
 title: SQL Tools Overview
 description: SQL query and management tools for SQL Server, Azure SQL (Azure SQL database, Azure SQL managed instance, SQL virtual machines), and Azure Synapse Analytics.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.reviewer: erinstellato, iqrashaikh, mbarickman, drskwier, roblescarlos
 ms.date: 03/09/2026
 ms.service: sql
@@ -13,12 +13,12 @@ ms.collection:
 ms.custom:
   - ignite-2025
 ai-usage: ai-assisted
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =fabric-sqldb"
 ---
 
 # SQL tools overview
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 To manage your database, you need a tool. Whether your databases run in the cloud, on Windows, on macOS, or on [Linux](../linux/sql-server-linux-overview.md), your tool doesn't need to run on the same platform as the database.
 
@@ -69,7 +69,7 @@ These tools are available for Windows only.
 - [Feedback: SQL Server](https://feedback.azure.com/d365community/forum/04fe6ee0-3b25-ec11-b6e6-000d3a4f0da0)
 - [Feedback: SqlPackage and DacFx](https://github.com/microsoft/dacfx)
 - [Feedback: sql-action GitHub action](https://github.com/azure/sql-action)
-- [Roadmap: MSSQL extension in Visual Studio Code](https://github.com/microsoft/vscode-mssql/wiki/roadmap)
+- [Roadmap: MSSQL extension for Visual Studio Code](https://github.com/microsoft/vscode-mssql/wiki/roadmap)
 - [Roadmap: SQL Server Management Studio](/ssms/roadmap)
 - [What's happening with Azure Data Studio](whats-happening-azure-data-studio.md)
 

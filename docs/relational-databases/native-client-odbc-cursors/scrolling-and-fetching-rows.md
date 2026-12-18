@@ -1,8 +1,8 @@
 ---
 title: "Scrolling and Fetching Rows"
 description: "Scrolling and Fetching Rows"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -19,7 +19,7 @@ helpviewer_keywords:
   - "ODBC cursors, scrolling rows"
 ---
 # Scrolling and Fetching Rows
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   To use a scrollable cursor, an ODBC application must:  
   
@@ -51,7 +51,6 @@ helpviewer_keywords:
   
 -   [Bookmarking Rows in ODBC](../../relational-databases/native-client-odbc-cursors/scrolling-and-fetching-rows-bookmarking-rows-in-odbc.md)  
   
-## See Also  
- [Using Cursors &#40;ODBC&#41;](../../relational-databases/native-client-odbc-cursors/using-cursors-odbc.md)  
-  
-  
+## Related content
+
+- [Using Cursors (ODBC)](using-cursors-odbc.md)

@@ -1,9 +1,9 @@
 ---
 title: "Maintenance Plans Node (Object Explorer)"
 description: Maintenance Plans Node (Object Explorer)
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 03/27/2023
 ms.service: sql
 ms.subservice: supportability
@@ -18,6 +18,6 @@ f1_keywords:
 
 This section contains the F1 Help for the **Maintenance Plans** node of Object Explorer in [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)].
 
-## See also
+## Related content
 
-- [Maintenance Plans](maintenance-plans.md)
+- [Maintenance plans](maintenance-plans.md)

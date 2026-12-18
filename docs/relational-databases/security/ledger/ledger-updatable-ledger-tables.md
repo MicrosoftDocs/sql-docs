@@ -3,7 +3,7 @@ title: "Updatable ledger tables"
 description: This article provides information on updatable ledger tables, ledger schema, and ledger views.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 05/23/2023
 ms.service: sql
 ms.subservice: security
@@ -75,4 +75,4 @@ The ledger view's schema mirrors the columns defined in the updatable ledger and
 
 - [Create and use updatable ledger tables](ledger-how-to-updatable-ledger-tables.md)
 - [Create and use append-only ledger tables](ledger-how-to-append-only-ledger-tables.md)
-- [How to migrate data from regular tables to ledger tables](ledger-how-to-migrate-data-to-ledger-tables.md)
+- [Migrate data from regular tables to ledger tables](ledger-how-to-migrate-data-to-ledger-tables.md)

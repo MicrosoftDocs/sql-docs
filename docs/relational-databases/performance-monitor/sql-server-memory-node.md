@@ -1,8 +1,8 @@
 ---
 title: "SQL Server, Memory Node object"
 description: Learn about the Memory Node object, which provides counters to monitor server memory usage on NUMA nodes in SQL Server.
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: 12/04/2023
 ms.service: sql
 ms.subservice: performance
@@ -28,7 +28,7 @@ ms.topic: reference
 
 ## Example
 
-You begin to explore the query performance counters in this object using this T-SQL query on the [sys.dm_os_performance_counters](../system-dynamic-management-views/sys-dm-os-performance-counters-transact-sql.md) dynamic management view:
+You begin to explore the query performance counters in this object using this T-SQL query on the [sys.dm_os_performance_counters](../system-dynamic-management-objects/sys-dm-os-performance-counters-transact-sql.md) dynamic management view:
 
 ```sql
 SELECT * FROM sys.dm_os_performance_counters
@@ -39,4 +39,4 @@ WHERE object_name LIKE '%Memory Node%';
 
 - [Monitor Resource Usage (Performance Monitor)](monitor-resource-usage-system-monitor.md)
 - [SQL Server, Buffer Manager object](sql-server-buffer-manager-object.md)
-- [sys.dm_os_performance_counters (Transact-SQL)](../system-dynamic-management-views/sys-dm-os-performance-counters-transact-sql.md)
+- [sys.dm_os_performance_counters (Transact-SQL)](../system-dynamic-management-objects/sys-dm-os-performance-counters-transact-sql.md)

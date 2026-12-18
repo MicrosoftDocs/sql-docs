@@ -3,7 +3,7 @@ title: "sys.sp_addrolemember (Transact-SQL)"
 description: Adds a database user, database role, Windows login, or Windows group to a database role in the current database.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -17,11 +17,11 @@ helpviewer_keywords:
   - "sp_addrolemember"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # sys.sp_addrolemember (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 Adds a database user, database role, Windows login, or Windows group to a database role in the current database.
 
@@ -86,6 +86,11 @@ The following example adds the Windows login `Contoso\Mary5` to the [!INCLUDE [s
 
 Because `Contoso\Mary5` is known as the database user `Mary5` in the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database, the user name `Mary5` must be specified. The statement fails unless a `Contoso\Mary5` login exists. Test by using a login from your domain.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -102,37 +107,11 @@ The following example adds the database user `Mary5` to the `Production` databas
 EXECUTE sp_addrolemember 'Production', 'Mary5';
 ```
 
-## Examples: Analytics Platform System (PDW)
-
-### C. Add a Windows login
-
-The following example adds the login `LoginMary` to the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database as user `UserMary`. The user `UserMary` is then added to the `Production` role.
-
-> [!NOTE]  
-> Because the login `LoginMary` is known as the database user `UserMary` in the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database, the user name `UserMary` must be specified. The statement will fail unless a `Mary5` login exists. Logins and users usually have the same name. This example uses different names to differentiate the actions affecting the login vs. the user.
-
-```sql
--- Uses AdventureWorks2022
-CREATE USER UserMary FOR LOGIN LoginMary;
-GO
-
-EXECUTE sp_addrolemember 'Production', 'UserMary';
-```
-
-### D. Add a database user
-
-The following example adds the database user `UserMary` to the `Production` database role in the current database.
-
-```sql
-EXECUTE sp_addrolemember 'Production', 'UserMary';
-```
-
 ## Related content
 
 - [Security stored procedures (Transact-SQL)](security-stored-procedures-transact-sql.md)
-- [sp_addsrvrolemember (Transact-SQL)](sp-addsrvrolemember-transact-sql.md)
-- [sp_droprolemember (Transact-SQL)](sp-droprolemember-transact-sql.md)
-- [sp_grantdbaccess (Transact-SQL)](sp-grantdbaccess-transact-sql.md)
+- [sys.sp_addsrvrolemember (Transact-SQL)](sp-addsrvrolemember-transact-sql.md)
+- [sys.sp_droprolemember (Transact-SQL)](sp-droprolemember-transact-sql.md)
+- [sys.sp_grantdbaccess (Transact-SQL)](sp-grantdbaccess-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
 - [Database-level roles](../security/authentication-access/database-level-roles.md)
-

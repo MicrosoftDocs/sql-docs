@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_unsetapprole (Transact-SQL)"
 description: Deactivates an application role and reverts to the previous security context.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -84,7 +84,7 @@ GO
 
 ## Related content
 
-- [sp_setapprole (Transact-SQL)](sp-setapprole-transact-sql.md)
+- [sys.sp_setapprole (Transact-SQL)](sp-setapprole-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
 - [Security stored procedures (Transact-SQL)](security-stored-procedures-transact-sql.md)
 - [CREATE APPLICATION ROLE (Transact-SQL)](../../t-sql/statements/create-application-role-transact-sql.md)

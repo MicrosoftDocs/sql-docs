@@ -3,7 +3,7 @@ title: "Project Settings (Type Mapping) (Db2ToSQL)"
 description: Customize how SSMA converts Db2 data types into SQL Server data types.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 09/24/2024
 ms.service: sql
 ms.subservice: ssma
@@ -276,4 +276,4 @@ The following table contains the default type mapping for local variables.
 
 ## Related content
 
-- [User interface reference (Db2ToSQL)](user-interface-reference-db2tosql.md)
+- [User interface reference](user-interface-reference-db2tosql.md)

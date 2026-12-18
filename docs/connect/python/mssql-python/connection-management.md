@@ -3,7 +3,8 @@ title: Manage Connections with mssql-python
 description: Learn how to open, close, and manage database connections using context managers, autocommit, and connection attributes with mssql-python.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/31/2026
+ms.reviewer: vanto
+ms.date: 11/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -145,20 +146,29 @@ print(cursor.fetchone().Name)
 
 ## Connection timeout
 
-Set the connection timeout to control how long the driver waits to establish a connection before raising an error. A reasonable connection timeout is important for applications deployed in environments with unreliable networks or for failing fast when a server is unreachable:
+The driver has two independent timeouts. Setting one doesn't affect the other.
+
+| Setting | What it bounds | Default |
+| --- | --- | --- |
+| `timeout` argument to `connect()` | The authentication attempt, including the network connection. Sets `SQL_ATTR_LOGIN_TIMEOUT`. | `0`, which uses the driver default |
+| `Connection.timeout` property | Each statement that the connection runs. | `0`, which disables the query timeout |
 
 ```python
-# At connection time (in seconds)
+# Bound the authentication attempt (in seconds)
 conn = mssql_python.connect(connection_string, timeout=30)
 
-# Or after connection
+# Bound each statement that this connection runs
 conn.timeout = 60
-print(conn.timeout)  # 60
 ```
 
-A timeout of `0` means no timeout (wait indefinitely). Define reasonable timeouts in production; a hung connection attempt with no timeout blocks the calling thread permanently.
+If you set `SQL_ATTR_LOGIN_TIMEOUT` in `attrs_before`, that value takes precedence over the `timeout` argument.
 
-If the target is [Azure SQL Database serverless](/azure/azure-sql/database/serverless-tier-overview) with auto-pause enabled, use at least `60`. An auto-paused database resumes on the first connect, and the resume can take 30 to 60 seconds or more. A shorter timeout expires before the resume completes and the connect attempt fails.
+For a pooled connection, the driver also uses the login timeout to limit the check it runs before it reuses the connection. If the login timeout is zero or not set, the check uses 15 seconds. If you already set a shorter `SQL_ATTR_CONNECTION_TIMEOUT` on the connection, the check uses your value. The timeout applies to each request in the check, not to the check as a whole. If the check fails, the driver opens a new connection with its own login, so `connect()` can take longer than the login timeout. For more information, see [Connection health checks](connection-pooling.md#connection-health-checks).
+
+> [!NOTE]
+> Microsoft Entra ID token acquisition happens before the driver connects, so the authentication timeout doesn't bound it.
+
+If the target is [Azure SQL Database serverless](/azure/azure-sql/database/serverless-tier-overview) with auto-pause enabled, use at least `60`. An auto-paused database resumes on the first connection attempt, and a shorter timeout expires before the resume completes. The attempt can also fail with error 40613 while the database resumes, so the application must retry. For more information, see [Auto-pause and auto-resume](/azure/azure-sql/database/serverless-tier-auto-pause-resume).
 
 ## Connection attributes
 
@@ -245,38 +255,51 @@ cursor.execute(
 
 ## Encoding and decoding
 
-Configure text encoding for SQL statements and results. The default settings work for most applications. Change them only if you connect to a server that uses a non-UTF-8 encoding for `char`/`varchar` columns. The encoding a server uses depends on the [column collation](../../../relational-databases/collations/collation-and-unicode-support.md):
+The driver always sends Transact-SQL (T-SQL) statements and `str` parameters to the server as UTF-16LE and binds text parameters as `SQL_C_WCHAR`. You can't change the outbound encoding. The `setencoding()` method records the values you request but doesn't change what the driver sends:
+
+- Calling `setencoding()` with no arguments restores the defaults.
+- A valid request that differs from UTF-16LE with `SQL_WCHAR`, such as `encoding='utf-8'` or `ctype=mssql_python.SQL_CHAR`, emits `UserWarning` and has no effect. A request that explicitly names UTF-16LE with `SQL_WCHAR` doesn't warn. The `getencoding()` method still reports the requested values.
 
 ```python
-# Set encoding for outbound text
-conn.setencoding(encoding='utf-8')
+import warnings
 
-# Get current encoding settings
-settings = conn.getencoding()
-print(settings)  # {'encoding': 'utf-8', 'ctype': ...}
+with warnings.catch_warnings(record=True) as caught:
+    warnings.simplefilter("always")
+    conn.setencoding(encoding="utf-8")
+print(caught[0].category.__name__)  # UserWarning
 
-# Set decoding for inbound text from specific SQL types
+conn.setencoding()  # Restore the defaults
+print(conn.getencoding())  # {'encoding': 'utf-16le', 'ctype': -8}
+```
+
+Configure decoding for text that the server returns. By default, the driver requests **char** and **varchar** data as UTF-16LE with `SQL_WCHAR`, so values decode correctly regardless of the [column collation](../../../relational-databases/collations/collation-and-unicode-support.md) and its code page. Most applications don't need to change the decoding settings. Calling `setdecoding()` with only the SQL type restores the default:
+
+```python
+# Decode char and varchar data as UTF-8 instead of the default
 conn.setdecoding(mssql_python.SQL_CHAR, encoding='utf-8')
+
+# Restore the default
+conn.setdecoding(mssql_python.SQL_CHAR)
 
 # Get current decoding settings
 settings = conn.getdecoding(mssql_python.SQL_CHAR)
-print(settings)
+print(settings)  # {'encoding': 'utf-16le', 'ctype': -8}
 ```
 
 Default encodings:
 
-| Direction | SQL type | Default encoding |
-| ----------- | ---------- | ------------------ |
-| Outbound (str) | SQL_WCHAR | `utf-16le` |
-| Inbound | SQL_CHAR | `utf-8` |
-| Inbound | SQL_WCHAR | `utf-16le` |
-| Inbound | SQL_WMETADATA | `utf-16le` |
+| Direction | SQL type | Default encoding | Change with |
+| --- | --- | --- | --- |
+| Outbound (str) | SQL_WCHAR | `utf-16le` | Can't be changed |
+| Inbound | SQL_CHAR | `utf-16le` | `setdecoding()` |
+| Inbound | SQL_WCHAR | `utf-16le` | `setdecoding()` |
+| Inbound | SQL_WMETADATA | `utf-16le` | `setdecoding()` |
 
 ## Best practices
 
 - **Use context managers** (`with` blocks) for all connections in application code. They guarantee cleanup even when exceptions occur.
 - **Use connection pooling** for better performance (enabled by default). See [Connection pooling](connection-pooling.md).
-- **Set appropriate timeouts** for your network environment. A 30-second timeout suits most cloud deployments; increase it for cross-region or VPN connections. Use at least `60` for [Azure SQL Database serverless](/azure/azure-sql/database/serverless-tier-overview) with auto-pause enabled, because an auto-paused database can take 30 to 60 seconds or more to resume on the first connect.
+- **Set appropriate timeouts** for your network environment. A 30-second timeout suits most cloud deployments; increase it for cross-region or VPN connections. Use at least `60` for [Azure SQL Database serverless](/azure/azure-sql/database/serverless-tier-overview) with auto-pause enabled, because an auto-paused database resumes on the first connection attempt.
 - **Set `MultiSubnetFailover=yes` in the connection string** when the target is Azure SQL Database, Azure SQL Managed Instance, SQL database in Microsoft Fabric, an availability group listener, or a failover cluster instance. It's safe on single-IP targets, so leave it on for all Microsoft SQL family TCP endpoints.
 - **Use `autocommit=False`** (the default) for data modification scenarios where you need transactional atomicity.
 - **Use `autocommit=True`** for DDL operations, read-only queries, and admin scripts.
@@ -284,7 +307,7 @@ Default encodings:
 
 ## Related content
 
-- [Connection strings](connection-strings.md)
-- [Connection pooling](connection-pooling.md)
-- [Transaction management](transaction-management.md)
-- [Cursor management](cursor-management.md)
+- [Connection strings for mssql-python](connection-strings.md)
+- [Connection pooling with mssql-python](connection-pooling.md)
+- [Transaction management with mssql-python](transaction-management.md)
+- [Manage cursors and result sets](cursor-management.md)

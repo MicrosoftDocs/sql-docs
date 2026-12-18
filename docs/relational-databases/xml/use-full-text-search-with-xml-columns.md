@@ -1,9 +1,9 @@
 ---
 title: "Use Full-Text Search with XML Columns"
 description: Learn how to create a full-text index of XML columns and perform a full-text search of XML values using SQL.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -59,6 +59,6 @@ The word "ran" in the document matches the search condition because of stemming.
 
 When XML is decomposed into relational columns by using AXSD that are full-text indexed, XPath queries that occur over the XML view don't perform full-text search on the underlying tables.
 
-## See also
+## Related content
 
-- [XML Indexes &#40;SQL Server&#41;](../../relational-databases/xml/xml-indexes-sql-server.md)
+- [XML indexes (SQL Server)](xml-indexes-sql-server.md)

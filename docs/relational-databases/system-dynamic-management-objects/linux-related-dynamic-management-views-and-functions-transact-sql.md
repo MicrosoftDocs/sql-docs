@@ -1,8 +1,8 @@
 ---
 title: "Linux Related Dynamic Management Views and Functions (Transact-SQL)"
 description: Linux related dynamic management views and functions (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 01/13/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -32,5 +32,5 @@ These objects provide detailed CPU statistics, real-time network interface activ
 
 - [Performance best practices: Storage, kernel, CPU, and network for SQL Server on Linux](../../linux/configure/performance-best-practices-operating-system.md)
 - [Performance best practices: SQL Server memory on Linux](../../linux/configure/performance-best-practices-sql-server-memory.md)
-- [System dynamic management views](system-dynamic-management-objects.md)
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
 - [Transact-SQL reference (Database Engine)](../../t-sql/language-reference.md)

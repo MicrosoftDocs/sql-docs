@@ -1,9 +1,9 @@
 ---
 title: Creating and Running a SQL Server Unit Test
 description: Learn how to create a SQL Server unit test. Walk through the steps of setting up a test that detects an error in a stored procedure.
-author: dzsquared
-ms.author: drskwier
-ms.reviewer: randolphwest
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: vanto
 ms.date: 09/09/2025
 ms.service: sql
 ms.subservice: ssdt
@@ -311,7 +311,7 @@ By default, when you press **F5**, you deploy (or publish) the database to a Loc
 
 1. Select the check boxes for all five stored procedures: **Sales.uspCancelOrder**, **Sales.uspFillOrder**, **Sales.uspNewCustomer**, **Sales.uspPlaceNewOrder**, and **Sales.uspShowOrderDetails**.
 
-1. In **Project** dropdown list, select **Create a new C# test project**.
+1. In the **Project** dropdown list, select **Create a new C# test project**.
 
 1. Accept the default names for the project name and class name, and select **OK**.
 
@@ -1169,5 +1169,5 @@ To create and verify a negative test, you must perform the following tasks:
 
 - [Create and define SQL Server unit tests](creating-and-defining-sql-server-unit-tests.md)
 - [Verify database code by using SQL Server unit tests](verifying-database-code-by-using-sql-server-unit-tests.md)
-- [How to: Create an Empty SQL Server Unit Test](how-to-create-an-empty-sql-server-unit-test.md)
+- [How to: Create an empty SQL Server unit test](how-to-create-an-empty-sql-server-unit-test.md)
 - [How to: Configure SQL Server unit test execution](how-to-configure-sql-server-unit-test-execution.md)

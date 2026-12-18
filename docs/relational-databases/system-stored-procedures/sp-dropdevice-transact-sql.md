@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_dropdevice (Transact-SQL)"
 description: Drops a database device or backup device from SQL Server instance, deleting the entry from master.dbo.sysdevices.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -72,7 +72,7 @@ EXECUTE sp_dropdevice 'tapedump1';
 
 - [Backup Devices (SQL Server)](../backup-restore/backup-devices-sql-server.md)
 - [Delete a Backup Device (SQL Server)](../backup-restore/delete-a-backup-device-sql-server.md)
-- [sp_addumpdevice (Transact-SQL)](sp-addumpdevice-transact-sql.md)
-- [sp_helpdb (Transact-SQL)](sp-helpdb-transact-sql.md)
-- [sp_helpdevice (Transact-SQL)](sp-helpdevice-transact-sql.md)
+- [sys.sp_addumpdevice (Transact-SQL)](sp-addumpdevice-transact-sql.md)
+- [sys.sp_helpdb (Transact-SQL)](sp-helpdb-transact-sql.md)
+- [sys.sp_helpdevice (Transact-SQL)](sp-helpdevice-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

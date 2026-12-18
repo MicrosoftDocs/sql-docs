@@ -1,8 +1,8 @@
 ---
 title: "Large CLR User-Defined Types (OLE DB)"
 description: "Large CLR User-Defined Types in SQL Server Native Client (OLE DB)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -11,7 +11,7 @@ helpviewer_keywords:
   - "large CLR user-defined types [OLE DB]"
 ---
 # Large CLR User-Defined Types in SQL Server Native Client (OLE DB)
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-only](../../../includes/snac-removed-oledb-only.md)]
@@ -165,8 +165,6 @@ helpviewer_keywords:
   
  When **DataTypeCompatibility** (SSPROP_INIT_DATATYPECOMPATIBILITY) is set to "80", large UDT types appear to clients in the same way that they appear for down-level clients.  
   
-## See Also  
- [Large CLR User-Defined Types](~/relational-databases/native-client/features/large-clr-user-defined-types.md)  
-  
-  
+## Related content
 
+- [Large CLR User-Defined Types in SQL Server Native Client](../features/large-clr-user-defined-types.md)

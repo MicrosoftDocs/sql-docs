@@ -1,9 +1,9 @@
 ---
 title: "Update Statistics Task (Maintenance Plan)"
 description: Learn how to update SQL Server information about the data in the tables and indexes by using the Use the Update Statistics Task.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 03/27/2023
 ms.service: sql
 ms.subservice: supportability
@@ -127,8 +127,8 @@ This task executes the `UPDATE STATISTICS` statement.
 
   Provide a password to use when authenticating. This option isn't available.
 
-## See also
+## Related content
 
 - [UPDATE STATISTICS (Transact-SQL)](../../t-sql/statements/update-statistics-transact-sql.md)
-- [sp_updatestats](../../relational-databases/system-stored-procedures/sp-updatestats-transact-sql.md)
+- [sys.sp_updatestats (Transact-SQL)](../system-stored-procedures/sp-updatestats-transact-sql.md)
 - [Adaptive Index Defrag](https://github.com/Microsoft/tigertoolbox/tree/master/AdaptiveIndexDefrag)

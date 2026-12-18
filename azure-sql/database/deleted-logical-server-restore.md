@@ -4,7 +4,7 @@ titleSuffix: Azure SQL Database
 description: Learn about restoring a deleted logical server in Azure SQL Database.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: dinethi, jaypatel, mathoma
+ms.reviewer: dinethi, jaypatel
 ms.date: 05/27/2026
 ms.service: azure-sql-database
 ms.subservice: backup-restore
@@ -20,7 +20,7 @@ This article explains how to configure soft delete retention for your [logical s
 After you enable soft delete retention, you can list and restore a deleted logical server to its original state during the retention window. You can configure a soft delete retention period for your logical server and restore a deleted server by using the Azure portal, PowerShell, or the Azure CLI.
 
 > [!IMPORTANT]  
-> The ability to configure a soft delete retention period and restore a deleted logical server is currently in [preview](doc-changes-updates-release-notes-whats-new.md#preview). Any logical server older than two years automatically has a soft delete retention period of seven days. Logical servers less than two years old have soft delete retention disabled by default.
+> The ability to configure a soft delete retention period and restore a deleted logical server is currently in [preview](doc-changes-updates-release-notes-whats-new.md#preview). Any logical server older than 90 days automatically has a soft delete retention period of seven days as a way to protect the server from accidental deletion. You can remove this protection if you don't need it, as described later in this article.
 
 ## Overview
 
@@ -208,7 +208,7 @@ To restore a soft-deleted logical server in the Azure portal:
 
    1. Select the **Subscription** from the dropdown list.
    1. Select the **Location** of the deleted server from the dropdown list.
-   1. Select a **Deleted server** from the dropdown list. The dropdown shows all soft-deleted servers available to restore within their specified retention period.
+   1. Select a **Deleted server** from the dropdown list. The dropdown list shows all soft-deleted servers available to restore within their specified retention period.
 
    :::image type="content" source="media/deleted-logical-server-restore/restore-deleted-server.png" alt-text="Screenshot of the restore deleted server pane in the Azure portal." lightbox="media/deleted-logical-server-restore/restore-deleted-server.png":::
 

@@ -1,8 +1,8 @@
 ---
 title: "Specify article types (Replication SP)"
 description: Use Replication stored procedures to specify an article type programmatically when you define an article for SQL Server Replication.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -102,5 +102,5 @@ dev_langs:
   
 ## Related content
 
-- [Replication System Stored Procedures Concepts](../../../relational-databases/replication/concepts/replication-system-stored-procedures-concepts.md)
-- [Publish Data and Database Objects](../../../relational-databases/replication/publish/publish-data-and-database-objects.md)
+- [Replication System Stored Procedures Concepts](../concepts/replication-system-stored-procedures-concepts.md)
+- [Publish Data and Database Objects](publish-data-and-database-objects.md)

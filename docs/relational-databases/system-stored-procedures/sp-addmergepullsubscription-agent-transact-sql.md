@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_addmergepullsubscription_agent (Transact-SQL)"
 description: Adds a new agent job used to schedule synchronization of a pull subscription to a merge publication.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -420,8 +420,8 @@ Only members of the **sysadmin** fixed server role or **db_owner** fixed databas
 
 - [Create a Pull Subscription](../replication/create-a-pull-subscription.md)
 - [Subscribe to Publications](../replication/subscribe-to-publications.md)
-- [sp_addmergepullsubscription (Transact-SQL)](sp-addmergepullsubscription-transact-sql.md)
-- [sp_changemergepullsubscription (Transact-SQL)](sp-changemergepullsubscription-transact-sql.md)
-- [sp_dropmergepullsubscription (Transact-SQL)](sp-dropmergepullsubscription-transact-sql.md)
-- [sp_helpmergepullsubscription (Transact-SQL)](sp-helpmergepullsubscription-transact-sql.md)
-- [sp_helpsubscription_properties (Transact-SQL)](sp-helpsubscription-properties-transact-sql.md)
+- [sys.sp_addmergepullsubscription (Transact-SQL)](sp-addmergepullsubscription-transact-sql.md)
+- [sys.sp_changemergepullsubscription (Transact-SQL)](sp-changemergepullsubscription-transact-sql.md)
+- [sys.sp_dropmergepullsubscription (Transact-SQL)](sp-dropmergepullsubscription-transact-sql.md)
+- [sys.sp_helpmergepullsubscription (Transact-SQL)](sp-helpmergepullsubscription-transact-sql.md)
+- [sys.sp_helpsubscription_properties (Transact-SQL)](sp-helpsubscription-properties-transact-sql.md)

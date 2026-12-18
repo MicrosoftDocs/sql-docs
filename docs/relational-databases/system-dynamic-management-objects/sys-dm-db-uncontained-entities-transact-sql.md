@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_db_uncontained_entities (Transact-SQL)"
 description: sys.dm_db_uncontained_entities (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: system-objects
@@ -76,5 +76,6 @@ LEFT JOIN sys.objects AS SO
     ON UE.major_id = SO.object_id;  
 ```  
   
-## See Also  
- [Contained Databases](../databases/contained-databases.md)
+## Related content
+
+- [Contained Databases](../databases/contained-databases.md)

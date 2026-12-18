@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_refreshsqlmodule (Transact-SQL)"
 description: sp_refreshsqlmodule updates the metadata for the specified non-schema-bound object.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -82,6 +82,11 @@ Additionally, for modules that are defined with the `EXECUTE AS` clause, `IMPERS
 The following example refreshes a user-defined function. The example creates an alias data type, `mytype`, and a user-defined function, `to_upper`, that uses `mytype`. Then, `mytype` is renamed to `myoldtype`, and a new `mytype` is created that's a different definition. The `dbo.to_upper` function is refreshed so that it references the new implementation of `mytype`, instead of the old one.
 
 In the first step, create an alias type.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;
@@ -187,6 +192,5 @@ GO
 
 ## Related content
 
-- [sp_refreshview (Transact-SQL)](sp-refreshview-transact-sql.md)
+- [sys.sp_refreshview (Transact-SQL)](sp-refreshview-transact-sql.md)
 - [Database Engine stored procedures (Transact-SQL)](database-engine-stored-procedures-transact-sql.md)
-

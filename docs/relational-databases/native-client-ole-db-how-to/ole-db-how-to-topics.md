@@ -1,8 +1,8 @@
 ---
 title: How-to topics (Native Client OLE DB provider)
 description: "OLE DB How-to Topics (Native Client OLE DB provider)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -11,7 +11,7 @@ helpviewer_keywords:
   - "OLE DB, how-to topics"
 ---
 # OLE DB How-to Topics (Native Client OLE DB provider)
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   To use the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client OLE DB provider, you have to understand how to make a connection to the server, execute the command, and process the results.  
   
@@ -49,7 +49,6 @@ helpviewer_keywords:
   
 -   [Use Table-Valued Parameters &#40;OLE DB&#41;](../../relational-databases/native-client-ole-db-how-to/use-table-valued-parameters-ole-db.md)  
   
-## See Also  
- [SQL Server Native Client Programming](../../relational-databases/native-client/sql-server-native-client-programming.md)  
-  
-  
+## Related content
+
+- [SQL Server Native Client Programming](../native-client/sql-server-native-client-programming.md)

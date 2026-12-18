@@ -1,11 +1,11 @@
 ---
 title: Azure Private Link
-titleSuffix: Azure SQL Database & Azure Synapse Analytics
+titleSuffix: Azure SQL Database
 description: Overview of private endpoint feature.
-author: VanMSFT
-ms.author: vanto
-ms.reviewer: wiassaf, vanto, mathoma, randolphwest
-ms.date: 07/29/2026
+author: sravanisaluru
+ms.author: srsaluru
+ms.reviewer: pivanho, vanto
+ms.date: 10/05/2026
 ms.service: azure-sql-database
 ms.subservice: security
 ms.topic: overview
@@ -13,11 +13,12 @@ ms.custom:
   - sqldbrb=1
   - fasttrack-edit
   - sfi-image-nochange
+monikerRange: "=azuresql || =azuresql-db"
 ---
 
-# Azure Private Link for Azure SQL Database and Azure Synapse Analytics
+# Azure Private Link for Azure SQL Database
 
-[!INCLUDE [appliesto-sqldb-asa](../includes/appliesto-sqldb-asa-formerly-sqldw.md)]
+[!INCLUDE [appliesto-sqldb](../includes/appliesto-sqldb.md)]
 
 > [!div class="op_single_selector"]
 > - [Azure SQL Database](private-endpoint-overview.md?view=azuresql-db&preserve-view=true)
@@ -26,13 +27,15 @@ ms.custom:
 [Azure Private Link](/azure/private-link/private-link-overview) allows you to connect to various PaaS services in Azure via a **private endpoint**. For a list of PaaS services that support Private Link functionality, go to the [Private Link Documentation](/azure/private-link/availability) page. A private endpoint is a private IP address within a specific [VNet](/azure/virtual-network/virtual-networks-overview) and subnet.
 
 > [!IMPORTANT]  
-> This article applies to both Azure SQL Database and [dedicated SQL pool (formerly SQL DW)](/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-overview-what-is) in Azure Synapse Analytics. These settings apply to all SQL Database and dedicated SQL pool (formerly SQL DW) databases associated with the server. For simplicity, the term 'database' refers to both databases in Azure SQL Database and Azure Synapse Analytics. Likewise, any references to 'server' is referring to the [logical server](logical-servers.md) that hosts Azure SQL Database and dedicated SQL pool (formerly SQL DW) in Azure Synapse Analytics. This article does *not* apply to Azure SQL Managed Instance or dedicated SQL pools in Azure Synapse Analytics workspaces.
+> This article applies to Azure SQL Database. These settings apply to all databases associated with the [logical server](logical-servers.md). This article doesn't apply to Azure SQL Managed Instance.
 >
 > Always use the fully qualified domain name (FQDN) of the server (`<server>.database.windows.net`) in connection strings for all client drivers and tools. Login attempts made directly to the private IP address or using the private link FQDN (`<server>.privatelink.database.windows.net`) fail. This behavior is by design because the private endpoint routes traffic to the SQL Gateway, which requires the correct FQDN to route logins successfully.
 
 <a id="how-to-set-up-private-link-for-azure-sql-database"></a>
 
 ## How to set up Private Link
+
+To connect to Azure SQL Database via Private Link, first you create and approve the private endpoint in the virtual network in which you want to make that resource available. 
 
 ### Creation process
 
@@ -48,9 +51,7 @@ Once the network admin creates the Private Endpoint (PE), the SQL admin can mana
 
 1. Navigate to the server resource in the [Azure portal](https://portal.azure.com).
 
-1. Navigate to the private endpoint approval page:
-    - In the **SQL server** resource, under **Security**, select **Networking**. Select the **Private access** tab.
-    - In Synapse workspace, under **Security** in the resource menu, select **Private endpoint connections**.
+1. In the **SQL server** resource, under **Security**, select **Networking**. Select the **Private access** tab. 
 
 1. The page shows the following:
 
@@ -92,16 +93,21 @@ Azure Private Link for Azure SQL Database now supports IPv6 connectivity, in pre
 
 For configuration requirements and step-by-step guidance, see [Configure Azure Private Link over IPv6 (preview)](/azure/private-link/private-link-ipv6).
 
-## Disable public access to your logical server
+## Use Redirect connection policy with private endpoints
 
-In Azure SQL Database logical SQL server, assume you want to disable all public access to your logical server and allow connections only from your virtual network.
+Use private endpoints with the [Redirect connection policy](connectivity-connection-policy.md) for reduced latency, improved throughput, and better connection reliability. To use Redirect, configure your clients and networks to meet the following prerequisites:
 
-First, ensure that your private endpoint connections are enabled and configured. Then, to disable public access to your logical server:
+- Allow **inbound** flows to the virtual network hosting the private endpoint over port range 1433 through 65535.
+- Allow **outbound** flows from all networks hosting your database clients to the virtual network hosting the private endpoint over port range 1433 through 65535.
 
-1. Go to the **Networking** page of your logical server.
-1. Select the **Deny public network access** checkbox.
+After meeting the prerequisites, you need to explicitly [Change the connection policy to Redirect](connectivity-settings.md#change-the-connection-policy). If you set the connection policy to Redirect before setting up the private endpoint, you might have to toggle the connection policy after setting up the private endpoint.
 
-   :::image type="content" source="media/private-endpoint/pec-deny-public-access.png" alt-text="Screenshot that shows how to disable public network access for the private endpoint connection." lightbox="media/private-endpoint/pec-deny-public-access.png":::
+Use the **latest version of drivers that have redirect support built in**. Redirect support is included in ODBC, OLE DB, .NET SqlClient Data Provider, Core .NET SqlClient Data Provider, and JDBC (version 9.4 or above) drivers. Connections originating from all other drivers are proxied. See [SQL Connectivity and Drivers](https://learn.microsoft.com/sql/connect/).
+
+> [!NOTE]
+> Changing the connection policy to Redirect affects all clients at once. Ensure your client fleet is configured to allow the required traffic flows over the port ranges shown in the preceding section. If you can't adjust some clients or networks for Redirect, set the connection policy to Proxy. This setting impairs the performance and reliability of all connections to that logical server.
+>
+> Don't use the Default connection policy with private endpoints. Always try to configure your clients and networks for Redirect and only use Proxy as an alternative.
 
 ## Test connectivity to SQL Database from an Azure VM in same virtual network
 
@@ -116,7 +122,10 @@ For this scenario, assume you've created an Azure Virtual Machine (VM) running a
    - Nmap
    - [SQL Server Management Studio (SSMS)](https://aka.ms/ssms)
 
-### Check connectivity using Telnet
+> [!NOTE]  
+> Use the **Fully Qualified Domain Name (FQDN)** of the server in connection strings for your clients (`<server>.database.windows.net`). Login attempts made directly to the IP address or by using the private link FQDN (`<server>.privatelink.database.windows.net`) fail. This behavior is by design, since private endpoint routes traffic to the SQL Gateway in the region. You need to specify the correct FQDN for logins to succeed.
+
+### [Telnet](#tab/telnet)
 
 [Telnet Client](/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc754293%28v%3dws.10%29) is a Windows feature that can be used to test connectivity. Depending on the version of the Windows OS, you might need to enable this feature explicitly.
 
@@ -130,13 +139,15 @@ When Telnet connects successfully, it outputs a blank screen at the command wind
 
 :::image type="content" source="media/private-endpoint/telnet-result.png" alt-text="Diagram of the Telnet window with blank screen." lightbox="media/private-endpoint/telnet-result.png":::
 
+### [PowerShell](#tab/powershell)
+
 Use PowerShell command to check the connectivity:
 
 ```powershell
 Test-NetConnection -computer myserver.database.windows.net -port 1433
 ```
 
-### Check Connectivity using PsPing
+### [PsPing](#tab/psping)
 
 **[PsPing](/sysinternals/downloads/PsPing)** can be used as follows to check that the private endpoint is listening for connections on port 1433.
 
@@ -160,7 +171,7 @@ Connecting to 10.9.0.4:1433: from 10.6.0.4:49958: 2.28ms
 
 The output show that **PsPing** could ping the private IP address associated with the private endpoint.
 
-### Check connectivity using Nmap
+### [nmap](#tab/nmap)
 
 Nmap (Network Mapper) is a free and open-source tool used for network discovery and security auditing. For more information and the download link, visit https://Nmap.org. You can use this tool to ensure that the private endpoint is listening for connections on port 1433.
 
@@ -180,12 +191,9 @@ Nmap done: 256 IP addresses (1 host up) scanned in 207.00 seconds
 
 The result shows that one IP address is up; which corresponds to the IP address for the private endpoint.
 
-### Check connectivity using SQL Server Management Studio (SSMS)
+### [SSMS](#tab/ssms)
 
-> [!NOTE]  
-> Use the **Fully Qualified Domain Name (FQDN)** of the server in connection strings for your clients (`<server>.database.windows.net`). Any login attempts made directly to the IP address or using the private link FQDN (`<server>.privatelink.database.windows.net`) shall fail. This behavior is by design, since private endpoint routes traffic to the SQL Gateway in the region and the correct FQDN needs to be specified for logins to succeed.
-
-Follow the steps here to use [SSMS to connect to the SQL Database](connect-query-ssms.md). After you connect to the SQL Database using SSMS, the following query shall reflect client_net_address that matches the private IP address of the Azure VM you're connecting from:
+Follow the steps in [SQL Server Management Studio to connect to the SQL Database](connect-query-ssms.md). After you connect to the SQL Database by using SSMS, run the following query to see `client_net_address` that matches the private IP address of the Azure VM you're connecting from:
 
 ```sql
 SELECT client_net_address
@@ -193,24 +201,18 @@ FROM sys.dm_exec_connections
 WHERE session_id = @@SPID;
 ```
 
-## Use Redirect connection policy with private endpoints
+---
 
-We recommend that customers use the private link with the **Redirect connection policy** for reduced latency and improved throughput. For connections to use this mode, clients need to meet the following prerequisites:
+## Disable public access to your logical server
 
-- Allow **inbound** communication to the VNET hosting the private endpoint to port range 1433 to 65535.
+In Azure SQL Database logical SQL server, you can disable all public access to your logical server and allow connections only from your virtual network.
 
-- Allow **outbound** communication from the VNET hosting the client to port range 1433 to 65535.
+First, ensure that your private endpoint connections are enabled and configured. Then, to disable public access to your logical server:
 
-- Use the **latest version of drivers that have redirect support built in.** Redirect support is included in ODBC, OLE DB, .NET SqlClient Data Provider, Core .NET SqlClient Data Provider, and JDBC (version 9.4 or above) drivers. Connections originating from all other drivers are proxied.
+1. Go to the **Networking** page of your logical server.
+1. Select the **Deny public network access** checkbox.
 
-After meeting the prerequisite, clients need to explicitly [choose **Redirect** connection policy](connectivity-architecture.md#connection-policy). If the connection policy has been set to **Redirect** before the private endpoint was set up, you might have to toggle the connection policy after setting up the private endpoint.
-
-If it isn't feasible to modify the firewall settings to allow outbound access on the 1433-65535 port range, an alternative solution is to change the connection policy to **Proxy**.
-
-Existing private endpoints using **Default** connection policy will be using the Proxy connection policy with port 1433. The reason for doing this is to avoid any disruption to client traffic from reaching SQL Database due to requisite port ranges for redirection not being open.
-
-> [!NOTE]
-> For dedicated SQL pools, the connection policy when using private endpoints is always **Proxy**. Changing the setting won't affect dedicated SQL pools when using private endpoints.
+   :::image type="content" source="media/private-endpoint/pec-deny-public-access.png" alt-text="Screenshot that shows how to disable public network access for the private endpoint connection." lightbox="media/private-endpoint/pec-deny-public-access.png":::
 
 ## On-premises connectivity over private peering
 
@@ -244,17 +246,13 @@ To establish connectivity from an on-premises environment to the database in SQL
 
 Consider [DNS configuration scenarios](/azure/private-link/private-endpoint-dns#dns-configuration-scenarios) as well, as the FQDN of the service can resolve to the public IP address.
 
-## Connect from Azure Synapse Analytics to Azure Storage using PolyBase and the COPY statement
-
-PolyBase and the COPY statement are commonly used to load data into Azure Synapse Analytics from Azure Storage accounts. If the Azure Storage account that you're loading data from limits access only to a set of virtual network subnets via Private Endpoints, Service Endpoints, or IP-based firewalls, the connectivity from PolyBase and the COPY statement to the account will break. For enabling both import and export scenarios with Azure Synapse Analytics connecting to Azure Storage that's secured to a virtual network, see [Impact of using virtual network service endpoints with Azure Storage](vnet-service-endpoint-rule-overview.md#impact-of-using-virtual-network-service-endpoints-with-azure-storage).
-
 ## Data exfiltration prevention
 
 Data exfiltration in Azure SQL Database is when a user, such as a database admin is able extract data from one system and move it another location or system outside the organization. For example, the user moves the data to a storage account owned by a non-Microsoft entity.
 
 Consider a scenario with a user running SQL Server Management Studio (SSMS) inside an Azure virtual machine connecting to a database in SQL Database. This database is in the West US data center. The following example shows how to limit access with public endpoints on SQL Database using network access controls.
 
-1. Disable all Azure service traffic to SQL Database via the public endpoint by setting Allow Azure Services to **OFF**. Ensure no IP addresses are allowed in the server and database level firewall rules. For more information, see [Azure SQL Database and Azure Synapse Analytics network access controls](network-access-controls-overview.md).
+1. Disable all Azure service traffic to SQL Database through the public endpoint by setting **Allow Azure Services** to **OFF**. Ensure that no IP addresses are allowed in the server and database level firewall rules. For more information, see [Azure SQL Database network access controls](network-access-controls-overview.md).
 1. Only allow traffic to the database in SQL Database using the Private IP address of the VM. For more information, see the articles on [Service Endpoint](vnet-service-endpoint-rule-overview.md) and [virtual network firewall rules](firewall-configure.md).
 1. On the Azure VM, narrow down the scope of outgoing connection by using [Network Security Groups (NSGs)](/azure/virtual-network/manage-network-security-group) and Service Tags as follows.
    - Specify an NSG rule to allow traffic for Service Tag = SQL.WestUs - only allowing connection to SQL Database in West US.
@@ -264,9 +262,13 @@ At the end of this setup, the Azure VM can connect only to a database in SQL Dat
 
 With Private Link, customers can now set up network access controls like NSGs to restrict access to the private endpoint. Individual Azure PaaS resources are then mapped to specific private endpoints. A malicious insider can only access the mapped PaaS resource (for example a database in SQL Database) and no other resource.
 
+## Private endpoints in Azure Synapse Analytics
+
+For information about private endpoints in Azure Synapse Analytics, see [Private endpoints](/azure/synapse-analytics/sql/private-endpoint-overview).
+
 ## Related content
 
 - [An overview of Azure SQL Database and SQL Managed Instance security capabilities](security-overview.md)
-- [Azure SQL Database and Azure Synapse Analytics connectivity architecture](connectivity-architecture.md)
+- [Azure SQL Database connectivity architecture](connectivity-architecture.md)
 - [Web app with private connectivity to Azure SQL database](/azure/architecture/example-scenario/private-web-app/private-web-app)
 - [Modifiable configuration reference for Azure SQL Database](modifiable-configuration-reference.md)

@@ -4,7 +4,7 @@ description: Learn how to use Always Encrypted with the JDBC driver to encrypt s
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, machavan, sunilbs
-ms.date: 07/31/2024
+ms.date: 12/08/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -60,7 +60,7 @@ Azure Key Vault is a convenient option to store and manage column master keys fo
 > [!NOTE]
 > The Azure Key Vault provider built in to the JDBC driver supports both [Vaults and Managed HSMs in Azure Key Vault](/azure/key-vault/keys/about-keys).
 
-To use the Azure Key Vault store provider, an application developer must create the vault and the keys in Azure Key Vault and create an App registration in [Microsoft Entra ID (formerly Azure Active Directory)](connecting-using-azure-active-directory-authentication.md). The registered application must be granted Get, Decrypt, Encrypt, Unwrap Key, Wrap Key, and Verify permissions in the Access policies defined for the key vault created for use with Always Encrypted. For more information on how to set up the key vault and create a column master key, see [Azure Key Vault—Step by Step](/archive/blogs/kv/azure-key-vault-step-by-step) and [Creating Column Master Keys in Azure Key Vault](../../relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted.md#creating-column-master-keys-in-azure-key-vault).
+To use the Azure Key Vault store provider, an application developer must create the vault and the keys in Azure Key Vault and create an App registration in [Microsoft Entra ID (formerly Azure Active Directory)](connecting-using-azure-active-directory-authentication.md). The registered application must be granted Get, Decrypt, Encrypt, Unwrap Key, Wrap Key, and Verify permissions in the Access policies defined for the key vault created for use with Always Encrypted. For more information on how to set up the key vault and create a column master key, see [Azure Key Vault-Step by Step](/archive/blogs/kv/azure-key-vault-step-by-step) and [Creating Column Master Keys in Azure Key Vault](../../relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted.md#creating-column-master-keys-in-azure-key-vault).
 
 For Azure Key Vault provider, the JDBC driver validates the column master key path against the list of trusted endpoints. As of version 8.2.2, this list is configurable: create a `mssql-jdbc.properties` file in the working directory of the application, set the `AKVTrustedEndpoints` property to a semicolon-delimited list. If the value begins with a semicolon, it extends the default list. Otherwise, it replaces the default list.
 
@@ -210,7 +210,7 @@ WITH VALUES
 ```
 
 > [!IMPORTANT]
-> While the other keystore providers in this article are available on all platforms supported by the driver, the `SQLServerColumnEncryptionCertificateStoreProvider` implementation of the JDBC driver is available on Windows operating systems only. It has a dependency on the `mssql-jdbc_auth-<version>-<arch>.dll` that is available in the driver package. To use this provider, copy the `mssql-jdbc_auth-<version>-<arch>.dll` file to a directory on the Windows system path on the computer where the JDBC driver is installed. Alternatively you can set the java.library.path system property to specify the directory of the `mssql-jdbc_auth-<version>-<arch>.dll`. If you are running a 32-bit Java Virtual Machine (JVM), use the `mssql-jdbc_auth-<version>-x86.dll` file in the x86 folder, even if the operating system is the x64 version. If you are running a 64-bit JVM on a x64 processor, use the `mssql-jdbc_auth-<version>-x64.dll` file in the x64 folder. For example, if you use the 32-bit JVM and the JDBC driver is installed in the default directory, you can specify the location of the DLL with the following virtual machine (VM) argument when the Java application is started:
+> While the other keystore providers in this article are available on all platforms supported by the driver, the `SQLServerColumnEncryptionCertificateStoreProvider` implementation of the JDBC driver is available on Windows operating systems only. It depends on the `mssql-jdbc_auth-<version>.<arch>.dll` file that's available in the driver package. To use this provider, copy the `mssql-jdbc_auth-<version>.<arch>.dll` file to a directory on the Windows system path on the computer where the JDBC driver is installed. Alternatively, you can set the `java.library.path` system property to specify the directory of the `mssql-jdbc_auth-<version>.<arch>.dll`. If you're running a 32-bit Java Virtual Machine (JVM), use the `mssql-jdbc_auth-<version>.x86.dll` file in the x86 folder, even if the operating system is the x64 version. If you're running a 64-bit JVM on an x64 processor, use the `mssql-jdbc_auth-<version>.x64.dll` file in the x64 folder. For example, if you use the 32-bit JVM and the JDBC driver is installed in the default directory, you can specify the location of the DLL by using the following virtual machine (VM) argument when the Java application starts:
 `-Djava.library.path=C:\Microsoft JDBC Driver <version> for SQL Server\sqljdbc_<version>\enu\auth\x86`
 
 ### Use Java Key Store provider
@@ -255,7 +255,7 @@ If the keystore is of type PKCS12, the keytool utility doesn't prompt for a key 
 
 You can also export a certificate from the Windows Certificate store in .pfx format and use that with the **`SQLServerColumnEncryptionJavaKeyStoreProvider`**. The exported certificate can also be imported to the Java Key Store as a JKS keystore type.
 
-After you create the keytool entry, create the column master key metadata in the database, which needs the keystore provider name and the key path. For more information on how to create column master key meta data, see [CREATE COLUMN MASTER KEY](../../t-sql/statements/create-column-master-key-transact-sql.md). For `SQLServerColumnEncryptionJavaKeyStoreProvider`, the key path is just the alias of the key and the name of the `SQLServerColumnEncryptionJavaKeyStoreProvider` is `MSSQL_JAVA_KEYSTORE`. You can also query this name with the `getName()` public API of the `SQLServerColumnEncryptionJavaKeyStoreProvider` class.
+After you create the keytool entry, create the column master key metadata in the database, which needs the keystore provider name and the key path. For more information on how to create column master key metadata, see [CREATE COLUMN MASTER KEY](../../t-sql/statements/create-column-master-key-transact-sql.md). For `SQLServerColumnEncryptionJavaKeyStoreProvider`, the key path is just the alias of the key and the name of the `SQLServerColumnEncryptionJavaKeyStoreProvider` is `MSSQL_JAVA_KEYSTORE`. You can also query this name with the `getName()` public API of the `SQLServerColumnEncryptionJavaKeyStoreProvider` class.
 
 The T-SQL syntax to create the column master key is:
 
@@ -280,7 +280,7 @@ WITH
 ```
 
 > [!NOTE]
-> The built-in SQL Server management Studio functionality cannot create column master key definitions for the Java Key Store. T-SQL commands must be used programmatically.
+> SQL Server Management Studio can't create column master key definitions for the Java Key Store. Use T-SQL statements instead.
 
 ### Create a column encryption key for the Java Key Store
 
@@ -640,7 +640,7 @@ This example inserts a row into the Patients table. Note the following items:
 // <Insert keystore-specific code here>
 try (Connection sourceConnection = DriverManager.getConnection(connectionUrl);
         PreparedStatement insertStatement = sourceConnection.prepareStatement("INSERT INTO [dbo].[Patients] VALUES (?, ?, ?, ?)")) {
-    insertStatement.setString(1, "795-73-9838");
+    insertStatement.setString(1, "987-65-4320");
     insertStatement.setString(2, "Catherine");
     insertStatement.setString(3, "Abel");
     insertStatement.setDate(4, Date.valueOf("1996-09-10"));
@@ -668,7 +668,7 @@ The following example demonstrates filtering data based on encrypted values and 
 try (Connection connection = DriverManager.getConnection(connectionUrl);
         PreparedStatement selectStatement = connection
                 .prepareStatement("\"SELECT [SSN], [FirstName], [LastName], [BirthDate] FROM [dbo].[Patients] WHERE SSN = ?;\"");) {
-    selectStatement.setString(1, "795-73-9838");
+    selectStatement.setString(1, "987-65-4320");
     ResultSet rs = selectStatement.executeQuery();
     while (rs.next()) {
         System.out.println("SSN: " + rs.getString("SSN") + ", FirstName: " + rs.getString("FirstName") + ", LastName:"
@@ -749,7 +749,7 @@ To prevent such errors, make sure:
 - you use prepared statements and parameters to send data targeting encrypted columns. The following example shows a query that incorrectly filters by a literal/constant on an encrypted column (SSN), instead of passing the literal inside as a parameter. This query will fail:
 
 ```java
-ResultSet rs = connection.createStatement().executeQuery("SELECT * FROM Customers WHERE SSN='795-73-9838'");
+ResultSet rs = connection.createStatement().executeQuery("SELECT * FROM Customers WHERE SSN='987-65-4320'");
 ```
 
 ## Force encryption on input parameters
@@ -853,6 +853,6 @@ With `SQLServerBulkCopy`, you can copy data that is already encrypted and stored
 > [!NOTE]
 > Use caution when specifying `AllowEncryptedValueModifications` as this option may lead to corrupting the database because the Microsoft JDBC Driver for SQL Server doesn't check if the data is indeed encrypted or if it is correctly encrypted with the same encryption type, algorithm, and key as the target column.
 
-## See also
+## Related content
 
-[Always Encrypted (Database Engine)](../../relational-databases/security/encryption/always-encrypted-database-engine.md)
+- [Always Encrypted](../../relational-databases/security/encryption/always-encrypted-database-engine.md)

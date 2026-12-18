@@ -1,8 +1,8 @@
 ---
 title: "Connect to Server (Oracle), Login"
 description: "Connect to Server (Oracle), Login"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -34,4 +34,4 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Glossary of Terms for Oracle Publishing](../../relational-databases/replication/non-sql/glossary-of-terms-for-oracle-publishing.md)
+- [Glossary of Terms for Oracle Publishing](non-sql/glossary-of-terms-for-oracle-publishing.md)

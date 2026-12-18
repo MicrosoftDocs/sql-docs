@@ -170,7 +170,7 @@ f1_keywords:
 ###  <a name="Tiles"></a> What is a Bing map tile background?  
  To add a geographic image background to your map, select the Bing map tile background option. The report processor downloads tiles from Bing Maps Web Services for the map area and resolution that you specify on this wizard page. You can specify one of the following tile types:  
   
--   **Road.** Display a road map style with white background.  
+-   **Road.** Display a roadmap style with white background.  
   
 -   **Aerial.** Display an aerial view only. No text is displayed in this mode.  
   
@@ -242,6 +242,6 @@ f1_keywords:
   
 ## Related content
 
-- [Troubleshoot Reports: Map Reports &#40;Report Builder and SSRS&#41;](../../reporting-services/report-design/troubleshoot-reports-map-reports-report-builder-and-ssrs.md)
-- [Plan a Map Report &#40;Report Builder and SSRS&#41;](../../reporting-services/report-design/plan-a-map-report-report-builder-and-ssrs.md)
-- [Maps &#40;Report Builder and SSRS&#41;](../../reporting-services/report-design/maps-report-builder-and-ssrs.md)
+- [Troubleshoot reports: map reports in a paginated report (Report Builder)](troubleshoot-reports-map-reports-report-builder-and-ssrs.md)
+- [Plan a map paginated report (Report Builder)](plan-a-map-report-report-builder-and-ssrs.md)
+- [Maps in a paginated report (Report Builder)](maps-report-builder-and-ssrs.md)

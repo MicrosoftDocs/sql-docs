@@ -3,7 +3,7 @@ title: "Install SSMA components on SQL Server (SybaseToSQL)"
 description: Install components on the server that runs SQL Server to support SAP ASE database conversion with SSMA, including the SSMA extension pack and Sybase providers.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: "04/24/2026"
 ms.service: sql
 ms.subservice: ssma
@@ -118,5 +118,5 @@ The following instructions provide the basic installation steps for installing S
 
 ## Related content
 
-- [Install SSMA for Sybase client (SybaseToSQL)](../../ssma/sybase/installing-ssma-for-sybase-client-sybasetosql.md)
-- [Migrating Sybase ASE Databases to SQL Server - Azure SQL Database (SybaseToSQL)](../../ssma/sybase/migrating-sybase-ase-databases-to-sql-server-azure-sql-db-sybasetosql.md)
+- [Install SSMA for Sybase client](installing-ssma-for-sybase-client-sybasetosql.md)
+- [Migrating SAP ASE databases to SQL Server - Azure SQL Database](migrating-sybase-ase-databases-to-sql-server-azure-sql-db-sybasetosql.md)

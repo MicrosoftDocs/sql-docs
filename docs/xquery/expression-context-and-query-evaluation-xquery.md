@@ -1,8 +1,8 @@
 ---
 title: "Expression Context and Query Evaluation (XQuery)"
 description: Learn how information from the static and dynamic context of an XQuery expression is used to analyze and evaluate it.
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "03/17/2017"
 ms.service: sql
 ms.subservice: xml
@@ -181,9 +181,8 @@ dev_langs:
   
 -   The **fn:collection()** function is not supported.  
   
-## See Also  
- [XQuery Basics](../xquery/xquery-basics.md)   
- [Compare Typed XML to Untyped XML](../relational-databases/xml/compare-typed-xml-to-untyped-xml.md)   
- [XML Schema Collections &#40;SQL Server&#41;](../relational-databases/xml/xml-schema-collections-sql-server.md)  
-  
-  
+## Related content
+
+- [XQuery basics](xquery-basics.md)
+- [Compare typed XML to untyped XML](../relational-databases/xml/compare-typed-xml-to-untyped-xml.md)
+- [XML schema collections (SQL Server)](../relational-databases/xml/xml-schema-collections-sql-server.md)

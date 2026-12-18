@@ -3,7 +3,7 @@ title: "Connect to Sybase (SybaseToSQL)"
 description: Connect to the SAP ASE instance to begin migration using SSMA for Sybase (SAP ASE). Use the Connect to Sybase dialog box.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 07/10/2023
 ms.service: sql
 ms.subservice: ssma
@@ -101,6 +101,6 @@ Connection parameters for various providers are as follows:
 
    This is an advanced mode option.
 
-## Next steps
+## Related content
 
-- The next step in the migration process is to [Connect to SQL Server](connect-to-sql-server-sybasetosql.md).
+- [Connect to SQL Server](connect-to-sql-server-sybasetosql.md)

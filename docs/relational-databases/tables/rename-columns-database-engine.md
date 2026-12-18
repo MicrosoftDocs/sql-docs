@@ -3,7 +3,7 @@ title: "Rename Columns (Database Engine)"
 description: Learn how to rename a table column in the SQL Server Database Engine with SQL Server Management Studio or Transact-SQL.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 08/07/2025
 ms.service: sql
 ms.subservice: table-view-index
@@ -74,4 +74,4 @@ For more information, see [sp_rename](../system-stored-procedures/sp-rename-tran
 
 - [Modify columns](modify-columns-database-engine.md)
 - [sys.sql_expression_dependencies (Transact-SQL)](../system-catalog-views/sys-sql-expression-dependencies-transact-sql.md)
-- [sp_rename (Transact-SQL)](../system-stored-procedures/sp-rename-transact-sql.md)
+- [sys.sp_rename (Transact-SQL)](../system-stored-procedures/sp-rename-transact-sql.md)

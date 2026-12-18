@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpindex (Transact-SQL)"
 description: sp_helpindex reports information about the indexes on a table or view.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -68,6 +68,11 @@ Requires membership in the **public** role.
 
 The following example reports on the types of indexes on the `Customer` table in [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)].
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -83,4 +88,3 @@ GO
 - [sys.index_columns (Transact-SQL)](../system-catalog-views/sys-index-columns-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
 - [UPDATE STATISTICS (Transact-SQL)](../../t-sql/statements/update-statistics-transact-sql.md)
-

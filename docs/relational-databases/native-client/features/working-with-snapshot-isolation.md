@@ -1,8 +1,8 @@
 ---
 title: "Working with Snapshot Isolation"
 description: "Working with Snapshot Isolation in SQL Server Native Client"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -22,7 +22,7 @@ helpviewer_keywords:
   - "SQLSetConnectAttr function"
 ---
 # Working with Snapshot Isolation in SQL Server Native Client
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-and-odbc](../../../includes/snac-removed-oledb-and-odbc.md)]
@@ -64,8 +64,7 @@ helpviewer_keywords:
   
  For information about how snapshot isolation is supported in transactions, see [Cursor Transaction Isolation Level](../../../relational-databases/native-client-odbc-cursors/properties/cursor-transaction-isolation-level.md).  
   
-## See Also  
- [SQL Server Native Client Features](../../../relational-databases/native-client/features/sql-server-native-client-features.md)   
- [Rowset Properties and Behaviors](../../../relational-databases/native-client-ole-db-rowsets/rowset-properties-and-behaviors.md)  
-  
-  
+## Related content
+
+- [SQL Server Native Client Features](sql-server-native-client-features.md)
+- [Rowset Properties and Behaviors (Native Client OLE DB provider)](../../native-client-ole-db-rowsets/rowset-properties-and-behaviors.md)

@@ -1,8 +1,8 @@
 ---
 title: "Supported Version and Edition Upgrades (SQL Server 2022)"
 description: The supported version and edition upgrades for SQL Server 2022.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 06/16/2025
 ms.service: sql
 ms.subservice: install
@@ -134,7 +134,7 @@ For step-by-step instructions on how to perform an edition upgrade, see [Upgrade
 | Upgrade from | Upgrade to |
 | --- | --- |
 | [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Enterprise (Server+CAL and Core) <sup>2</sup> | [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Enterprise |
-| [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Evaluation Enterprise <sup>2</sup> | [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Enterprise (Server+CAL or Core License)<br /><br />[!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Standard<br /><br />[!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Developer<br /><br />[!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Web<br /><br />Upgrading from Evaluation (a free edition) to any of the paid editions is supported for stand-alone installations, but isn't supported for clustered installations. This limitation doesn't apply to stand-alone instances installed on a Windows Failover Cluster participating in an availability group. |
+| [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Evaluation Enterprise <sup>2</sup> | [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Enterprise (Server+CAL or Core License)<br /><br />[!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Standard<br /><br />[!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Developer<br /><br />[!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Web<br /><br />Upgrading from Evaluation (a free edition) to any of the paid editions is supported for stand-alone installations, but isn't supported for clustered installations. This limitation doesn't apply to stand-alone instances installed on a Windows Server failover cluster participating in an availability group. |
 | [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Standard <sup>2</sup> | [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Enterprise (Server+CAL or Core License) |
 | [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Developer <sup>2</sup> | [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Enterprise (Server+CAL or Core License)<br /><br />[!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Web<br /><br />[!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Standard |
 | [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Web | [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Enterprise (Server+CAL or Core License)<br /><br />[!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Standard |
@@ -162,4 +162,4 @@ Additionally you can also perform an edition upgrade between [!INCLUDE [sssql22-
 - [Hardware and software requirements for SQL Server 2022](../../sql-server/install/hardware-and-software-requirements-for-installing-sql-server-2022.md)
 - [Upgrade SQL Server](upgrade-sql-server.md)
 - [Upgrade the Database Engine](upgrade-database-engine.md)
-- [Upgrade to a different edition of SQL Server (Setup)](upgrade-downgrade-sql-server-edition-setup.md)
+- [In-place change of a SQL Server edition (Setup)](upgrade-downgrade-sql-server-edition-setup.md)

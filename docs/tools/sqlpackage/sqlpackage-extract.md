@@ -1,8 +1,8 @@
 ---
 title: SqlPackage Extract
 description: Learn how to automate database development tasks with SqlPackage Extract. View examples and available parameters, properties, and SQLCMD variables.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.reviewer: drskwier
 ms.date: 06/03/2026
 ms.service: sql
@@ -18,6 +18,8 @@ ms.custom:
 The SqlPackage Extract action reverse-engineers a schema of a connected database to a DACPAC file (`.dacpac`) or a SQL project (`.sqlproj` and `.sql` files). By default, data isn't included in the `.dacpac` file. To include data with the database schema, use the Extract properties `ExtractAllTableData` or `TableData`, or create a `.bacpac` file with the [Export action](sqlpackage-export.md).
 
 [!INCLUDE [entra-id](../../includes/entra-id-hard-coded.md)]
+
+Signing is optional. If you choose a signed-artifact workflow, sign the generated `.dacpac` after extraction and verify its signature before use. See [Secure SqlPackage output files](sqlpackage-secure-output-files.md).
 
 ## Command-line syntax
 
@@ -142,7 +144,7 @@ SqlPackage /at:$($AccessToken_Object.Token) /Action:Extract /TargetFile:"C:\Adve
 |**/p:**|TempDirectoryForTableData=(STRING)|Specifies the temporary directory used to buffer table data before being written to the package file.|
 |**/p:**|VerifyExtraction=(BOOLEAN 'False')|Specifies whether the extracted schema model should be verified.|
 
-## Next Steps
+## Related content
 
-- Learn more about [SqlPackage](sqlpackage.md)
-- [Troubleshooting with SqlPackage](./troubleshooting-issues-and-performance-with-sqlpackage.md)
+- [SqlPackage](sqlpackage.md)
+- [Troubleshoot issues and performance with SqlPackage](troubleshooting-issues-and-performance-with-sqlpackage.md)

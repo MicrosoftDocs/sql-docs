@@ -1,8 +1,8 @@
 ---
 title: "Replicate Identity Columns"
 description: In SQL Server, replication handles identity columns across all publication and subscription types. Manage columns manually or have replication manage them.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -39,7 +39,7 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 -   Manual. Used for snapshot and transactional replication without updates at the Subscriber, peer-to-peer transactional replication, or if your application must control identity ranges programmatically. If you specify manual management, you must ensure that ranges are assigned to the Publisher and each Subscriber and that new ranges are assigned if the initial ranges are used. Replication sets the NOT FOR REPLICATION option on the identity column at the Subscriber.  
   
--   None. This option is recommended only for backwards compatibility with earlier versions of [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] and is available only from the stored procedure interface for transactional publications.  
+-   None. This option is recommended only for backward compatibility with earlier versions of [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] and is available only from the stored procedure interface for transactional publications.  
   
  To specify an identity range management option, see [Manage Identity Columns](../../../relational-databases/replication/publish/manage-identity-columns.md).  
   
@@ -119,8 +119,8 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [BACKUP &#40;Transact-SQL&#41;](../../../t-sql/statements/backup-transact-sql.md)
-- [DBCC CHECKIDENT &#40;Transact-SQL&#41;](../../../t-sql/database-console-commands/dbcc-checkident-transact-sql.md)
-- [IDENT_CURRENT &#40;Transact-SQL&#41;](../../../t-sql/functions/ident-current-transact-sql.md)
-- [IDENTITY &#40;Property&#41; &#40;Transact-SQL&#41;](../../../t-sql/statements/create-table-transact-sql-identity-property.md)
-- [sp_adjustpublisheridentityrange &#40;Transact-SQL&#41;](../../../relational-databases/system-stored-procedures/sp-adjustpublisheridentityrange-transact-sql.md)
+- [BACKUP (Transact-SQL)](../../../t-sql/statements/backup-transact-sql.md)
+- [DBCC CHECKIDENT (Transact-SQL)](../../../t-sql/database-console-commands/dbcc-checkident-transact-sql.md)
+- [IDENT_CURRENT (Transact-SQL)](../../../t-sql/functions/ident-current-transact-sql.md)
+- [CREATE TABLE (Transact-SQL) IDENTITY (Property)](../../../t-sql/statements/create-table-transact-sql-identity-property.md)
+- [sys.sp_adjustpublisheridentityrange (Transact-SQL)](../../system-stored-procedures/sp-adjustpublisheridentityrange-transact-sql.md)

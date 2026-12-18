@@ -1,8 +1,8 @@
 ---
 title: "Set Distribution retention period"
 description: Set the retention period for data within the Distribution Database in SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -28,5 +28,5 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
 
 ## Related content
 
-- [Configure Distribution](../../relational-databases/replication/configure-distribution.md)
-- [Subscription Expiration and Deactivation](../../relational-databases/replication/subscription-expiration-and-deactivation.md)
+- [Configure Distribution](configure-distribution.md)
+- [Subscription Expiration and Deactivation](subscription-expiration-and-deactivation.md)

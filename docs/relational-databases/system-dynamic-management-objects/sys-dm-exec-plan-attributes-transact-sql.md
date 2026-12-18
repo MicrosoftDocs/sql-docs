@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_exec_plan_attributes (Transact-SQL)"
 description: sys.dm_exec_plan_attributes (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "02/24/2023"
 ms.service: sql
 ms.subservice: system-objects
@@ -54,11 +54,11 @@ From the above table, **attribute** can have the following values:
 |objectid|**int**|One of the main keys used for looking up an object in the cache. This is the object ID stored in [sys.objects](../system-catalog-views/sys-objects-transact-sql.md) for database objects (procedures, views, triggers, and so on). For plans of type "Adhoc" or "Prepared", it is an internal hash of the batch text.|  
 |dbid|**int**|Is the ID of the database containing the entity the plan refers to.<br /><br /> For ad hoc or prepared plans, it is the database ID from which the batch is executed.|  
 |dbid_execute|**int**|For system objects stored in the **Resource** database, the database ID from which the cached plan is executed. For all other cases, it is 0.|  
-|user_id|**int**|Value of -2 indicates that the batch submitted does not depend on implicit name resolution and can be shared among different users. This is the preferred method. Any other value represents the user ID of the user submitting the query in the database.| 
+|user_id|**int**|Value of -2 indicates that the batch submitted does not depend on implicit name resolution and can be shared among different users. This is the preferred method. For ad hoc and prepared batches that depend on implicit name resolution, this value is the user's default schema ID, or 0 if the configured default schema doesn't exist. For stored procedure plans, it's the ID of the procedure's schema.|
 |language_id|**smallint**|ID of the language of the connection that created the cache object. For more information, see [sys.syslanguages &#40;Transact-SQL&#41;](../system-compatibility-views/sys-syslanguages-transact-sql.md).|  
 |date_format|**smallint**|Date format of the connection that created the cache object. For more information, see [SET DATEFORMAT &#40;Transact-SQL&#41;](../../t-sql/statements/set-dateformat-transact-sql.md).|  
 |date_first|**tinyint**|Date first value. For more information, see [SET DATEFIRST &#40;Transact-SQL&#41;](../../t-sql/statements/set-datefirst-transact-sql.md).|  
-|compat_level|**tinyint**|Represents the compatibility level set in the database in whose context the query plan was compiled. The compatibility level returned is the compatibility level of the current database context for adhoc statements, and is unaffected by the query hint [QUERY_OPTIMIZER_COMPATIBILITY_LEVEL_n](../../t-sql/queries/hints-transact-sql-query.md). For statements contained in a stored procedure or function it corresponds to the compatibility level of the database in which the stored procedure or function is created.| 
+|compat_level|**tinyint**|Represents the compatibility level set in the database in whose context the query plan was compiled. The compatibility level returned is the compatibility level of the current database context for ad hoc statements, and is unaffected by the query hint [QUERY_OPTIMIZER_COMPATIBILITY_LEVEL_n](../../t-sql/queries/hints-transact-sql-query.md). For statements contained in a stored procedure or function it corresponds to the compatibility level of the database in which the stored procedure or function is created.| 
 |status|**int**|Internal status bits that are part of the cache lookup key.|  
 |required_cursor_options|**int**|Cursor options specified by the user such as the cursor type.|  
 |acceptable_cursor_options|**int**|Cursor options that [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] may implicitly convert to in order to support the execution of the statement. For example, the user may specify a dynamic cursor, but the query optimizer is permitted to convert this cursor type to a static cursor.|  
@@ -174,9 +174,10 @@ PIVOT (MAX(ecpa.value) FOR ecpa.attribute IN ("set_options", "sql_handle")) AS p
 GO  
 ```  
   
-## See Also  
- [Dynamic Management Views and Functions &#40;Transact-SQL&#41;](system-dynamic-management-objects.md)   
- [Execution Related Dynamic Management Views and Functions &#40;Transact-SQL&#41;](execution-related-dynamic-management-views-and-functions-transact-sql.md)   
- [sys.dm_exec_cached_plans &#40;Transact-SQL&#41;](sys-dm-exec-cached-plans-transact-sql.md)   
- [sys.databases &#40;Transact-SQL&#41;](../system-catalog-views/sys-databases-transact-sql.md)   
- [sys.objects &#40;Transact-SQL&#41;](../system-catalog-views/sys-objects-transact-sql.md)
+## Related content
+
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
+- [Execution Related Dynamic Management Views and Functions (Transact-SQL)](execution-related-dynamic-management-views-and-functions-transact-sql.md)
+- [sys.dm_exec_cached_plans (Transact-SQL)](sys-dm-exec-cached-plans-transact-sql.md)
+- [sys.databases (Transact-SQL)](../system-catalog-views/sys-databases-transact-sql.md)
+- [sys.objects (Transact-SQL)](../system-catalog-views/sys-objects-transact-sql.md)

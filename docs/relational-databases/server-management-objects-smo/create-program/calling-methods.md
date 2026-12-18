@@ -1,8 +1,8 @@
 ---
 title: "Calling Methods"
 description: "Calling Methods"
-author: "markingmyname"
-ms.author: "maghan"
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/06/2017"
 ms.service: sql
 ms.topic: "reference"
@@ -250,8 +250,7 @@ foreach ( r in d.Rows) {
 }   
 ```  
   
-## See Also  
- <xref:Microsoft.SqlServer.Management.Smo.Server>   
- <xref:Microsoft.SqlServer.Management.Common.ServerConnection>  
-  
-  
+## Related content
+
+- <xref:Microsoft.SqlServer.Management.Smo.Server>
+- <xref:Microsoft.SqlServer.Management.Common.ServerConnection>

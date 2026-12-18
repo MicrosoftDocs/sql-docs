@@ -3,6 +3,7 @@ title: Implement Pagination with mssql-python
 description: Learn how to implement efficient pagination patterns when querying large datasets using the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
+ms.reviewer: vanto
 ms.date: 07/16/2026
 ms.service: sql
 ms.subservice: connectivity
@@ -449,6 +450,6 @@ class PaginatedQuery:
 
 ## Related content
 
-- [Executing queries](executing-queries.md)
-- [Retrieving data](retrieving-data.md)
-- [Connection pooling](connection-pooling.md)
+- [Execute queries with mssql-python](executing-queries.md)
+- [Retrieve data with mssql-python](retrieving-data.md)
+- [Connection pooling with mssql-python](connection-pooling.md)

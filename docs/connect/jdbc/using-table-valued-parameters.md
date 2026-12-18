@@ -284,7 +284,7 @@ This class represents an in-memory data table to be used with table-valued param
 | public void addColumnMetadata(String columnName, int sqlType) | Adds metadata for the specified column.              |
 | public void addColumnMetadata(SQLServerDataColumn column)     | Adds metadata for the specified column.              |
 | public void addRow(Object... values)                          | Adds one row of data to the data table.              |
-| public Map\<Integer, SQLServerDataColumn> getColumnMetadata() | Retrieves column meta data of this data table.       |
+| public Map\<Integer, SQLServerDataColumn> getColumnMetadata() | Retrieves column metadata of this data table.       |
 | public void clear()                                           | Clears this data table.                              |
 
 ### SQLServerDataColumn
@@ -303,7 +303,7 @@ This class represents an interface that users can implement to stream data to a 
   
 | Name                                                    | Description                                                                                             |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| public SQLServerMetaData getColumnMetaData(int column); | Retrieves the column meta data of the given column index.                                               |
+| public SQLServerMetaData getColumnMetaData(int column); | Retrieves the column metadata of the given column index.                                               |
 | public int getColumnCount();                            | Retrieves the total number of columns.                                                                  |
 | public Object[] getRowData();                           | Retrieves the data for the current row as an array of Objects.                                          |
 | public boolean next();                                  | Moves to the next row. Returns True if the move is successful and there's a next row, false otherwise. |
@@ -328,6 +328,6 @@ The following methods have been added to this class to support passing of table-
 | public final void setStructured(String parameterName, String tvpName, ResultSet tvpResultSet)             | Populates a table-valued parameter passed to a stored procedure with a ResultSet retrieved from another table. parameterName is the name of the parameter, tvpName is the name of the type TVP, and tvpResultSet is the source result set object.                                                                              |
 | public final void setStructured(String parameterName, String tvpName, ISQLServerDataRecord tvpDataRecord) | Populates a table-valued parameter passed to a stored procedure with an ISQLServerDataRecord object. ISQLServerDataRecord is used for streaming data and the user decides how to use it. parameterName is the name of the parameter, tvpName is the name of the type TVP, and tvpDataRecord is an ISQLServerDataRecord object. |
 
-## See also
+## Related content
 
-[Overview of the JDBC driver](overview-of-the-jdbc-driver.md)
+- [Overview of the JDBC driver](overview-of-the-jdbc-driver.md)

@@ -1,9 +1,9 @@
 ---
 title: Service Broker Programming Concepts
 description: "Service Broker introduces concepts that are unique to developing a Service Broker application."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: maghan
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql
 ms.subservice: configuration
@@ -28,4 +28,4 @@ Service Broker introduces concepts that are unique to developing a Service Broke
 
 ## Related content
 
-- [Overview (Service Broker)](overview.md)
+- [Service Broker](../configure-windows/sql-server-service-broker.md)

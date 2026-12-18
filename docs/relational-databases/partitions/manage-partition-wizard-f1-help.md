@@ -1,8 +1,8 @@
 ---
 title: "Manage Partition Wizard"
 description: Manage Partition Wizard
-author: VanMSFT
-ms.author: vanto
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.date: "03/14/2017"
 ms.service: sql
 ms.topic: "reference"
@@ -293,6 +293,6 @@ helpviewer_keywords:
   
  ![Arrow icon used with Back to Top link](/analysis-services/analysis-services/instances/media/uparrow16x16.gif "Arrow icon used with Back to Top link") [In This Section](#Top)  
   
-## See Also  
- [Partitioned Tables and Indexes](../../relational-databases/partitions/partitioned-tables-and-indexes.md)  
-  
+## Related content
+
+- [Partitioned tables and indexes](partitioned-tables-and-indexes.md)

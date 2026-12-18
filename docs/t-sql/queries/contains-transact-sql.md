@@ -309,7 +309,7 @@ CONTAINS(column_name, 'NEAR ((Monday, Tuesday, Wednesday), MAX, TRUE)')
  Specifies the *\<weighted_term>* keyword.  
   
  WEIGHT(*weight_value*)  
- Specifies a weight value, which is a number from 0.0 through 1.0. Each component in *\<weighted_term>* may include a *weight_value*. *weight_value* is a way to change how various portions of a query affect the rank value assigned to each row matching the query. WEIGHT does not affect the results of CONTAINS queries, but WEIGHT impacts rank in [CONTAINSTABLE](../../relational-databases/system-functions/containstable-transact-sql.md) queries.  
+ Specifies a weight value, which is a number from 0.0 through 1.0. Each component in *\<weighted_term>* may include a *weight_value*. *weight_value* is a way to change how various portions of a query affect the rank value assigned to each row matching the query. WEIGHT does not affect the results of CONTAINS queries, but WEIGHT affects rank in [CONTAINSTABLE](../../relational-databases/system-functions/containstable-transact-sql.md) queries.  
   
 > [!NOTE]  
 > The decimal separator is always a period, regardless of the operating system locale.  
@@ -355,6 +355,11 @@ CONTAINS(column_name, 'NEAR ((Monday, Tuesday, Wednesday), MAX, TRUE)')
   
  For example, the following CONTAINS query searches for the term `Red` in the `Name` and `Color` columns of the `Production.Product` table of the [!INCLUDE[ssSampleDBnormal](../../includes/sssampledbnormal-md.md)] sample database.  
   
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql  
 Use AdventureWorks2022;  
 GO  
@@ -368,6 +373,11 @@ WHERE CONTAINS((Name, Color), 'Red');
 ### A. Using CONTAINS with \<simple_term>  
  The following example finds all products with a price of `$80.99` that contain the word `Mountain`.  
   
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql  
 USE AdventureWorks2022;  
 GO  
@@ -529,19 +539,18 @@ WHERE CONTAINS(PROPERTY(Document,'Title'), 'Maintenance OR Repair');
 GO  
 ```  
   
-## See Also  
- [Get Started with Full-Text Search](../../relational-databases/search/get-started-with-full-text-search.md)   
- [Create and Manage Full-Text Catalogs](../../relational-databases/search/create-and-manage-full-text-catalogs.md)   
- [CREATE FULLTEXT CATALOG &#40;Transact-SQL&#41;](../../t-sql/statements/create-fulltext-catalog-transact-sql.md)   
- [CREATE FULLTEXT INDEX &#40;Transact-SQL&#41;](../../t-sql/statements/create-fulltext-index-transact-sql.md)   
- [Create and Manage Full-Text Indexes](../../relational-databases/search/create-and-manage-full-text-indexes.md)   
- [Query with Full-Text Search](../../relational-databases/search/query-with-full-text-search.md)   
- [CONTAINSTABLE &#40;Transact-SQL&#41;](../../relational-databases/system-functions/containstable-transact-sql.md)   
- [FREETEXT &#40;Transact-SQL&#41;](../../t-sql/queries/freetext-transact-sql.md)   
- [FREETEXTTABLE &#40;Transact-SQL&#41;](../../relational-databases/system-functions/freetexttable-transact-sql.md)   
- [Query with Full-Text Search](../../relational-databases/search/query-with-full-text-search.md)   
- [Full-Text Search](../../relational-databases/search/full-text-search.md)   
- [Create Full-Text Search Queries &#40;Visual Database Tools&#41;](/ssms/visual-db-tools/create-full-text-search-queries-visual-database-tools)   
- [WHERE &#40;Transact-SQL&#41;](../../t-sql/queries/where-transact-sql.md)   
- [Search Document Properties with Search Property Lists](../../relational-databases/search/search-document-properties-with-search-property-lists.md)  
-  
+## Related content
+
+- [Get Started with Full-Text Search](../../relational-databases/search/get-started-with-full-text-search.md)
+- [Create and Manage Full-Text Catalogs](../../relational-databases/search/create-and-manage-full-text-catalogs.md)
+- [CREATE FULLTEXT CATALOG (Transact-SQL)](../statements/create-fulltext-catalog-transact-sql.md)
+- [CREATE FULLTEXT INDEX (Transact-SQL)](../statements/create-fulltext-index-transact-sql.md)
+- [Create and manage full-text indexes](../../relational-databases/search/create-and-manage-full-text-indexes.md)
+- [Query with Full-Text Search](../../relational-databases/search/query-with-full-text-search.md)
+- [CONTAINSTABLE (Transact-SQL)](../../relational-databases/system-functions/containstable-transact-sql.md)
+- [FREETEXT (Transact-SQL)](freetext-transact-sql.md)
+- [FREETEXTTABLE (Transact-SQL)](../../relational-databases/system-functions/freetexttable-transact-sql.md)
+- [Full-Text Search](../../relational-databases/search/full-text-search.md)
+- [Create Full-Text Search Queries &#40;Visual Database Tools&#41;](/ssms/visual-db-tools/create-full-text-search-queries-visual-database-tools)
+- [WHERE (Transact-SQL)](where-transact-sql.md)
+- [Search document properties with search property lists](../../relational-databases/search/search-document-properties-with-search-property-lists.md)

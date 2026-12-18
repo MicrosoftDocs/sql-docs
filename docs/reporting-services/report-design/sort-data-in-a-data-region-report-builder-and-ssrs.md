@@ -39,7 +39,7 @@ ms.custom:
   
     2.  Type or select an expression by which to sort the data.  
   
-    3.  From the **Order** column drop-down list, choose the sort direction for each expression. **A-Z** sorts the expression in ascending order. **Z-A** sorts the expression in descending order.  
+    3.  From the **Order** column dropdown list, choose the sort direction for each expression. **A-Z** sorts the expression in ascending order. **Z-A** sorts the expression in descending order.  
   
 4.  Select **OK**.
   
@@ -57,7 +57,7 @@ ms.custom:
   
     2.  Type or select an expression by which to sort the data.  
   
-    3.  From the **Order** column drop-down list, choose the sort direction for each expression. **A-Z** sorts the expression in ascending order. **Z-A** sorts the expression in descending order.  
+    3.  From the **Order** column dropdown list, choose the sort direction for each expression. **A-Z** sorts the expression in ascending order. **Z-A** sorts the expression in descending order.  
   
 5.  Select **OK**.
   
@@ -73,7 +73,7 @@ ms.custom:
   
     2.  Select the expression that matches your grouping field. You can verify the expression for the grouping field by clicking **Grouping**.  
   
-    3.  From the **Order** column drop-down list, choose the sort direction for each expression. **A-Z** sorts the expression in ascending alphabetical order. **Z-A** sorts the expression in descending alphabetical order.  
+    3.  From the **Order** column dropdown list, choose the sort direction for each expression. **A-Z** sorts the expression in ascending alphabetical order. **Z-A** sorts the expression in descending alphabetical order.  
   
 4.  Select **OK**.
   
@@ -89,7 +89,7 @@ ms.custom:
   
     2.  Select the expression that matches your data field. In most cases, this is an aggregated value, such as `=Sum(Fields!Quantity.Value)`.  
   
-    3.  From the **Order** column drop-down list, choose the sort direction for each expression. **A-Z** sorts the expression in ascending order. **Z-A** sorts the expression in descending order.  
+    3.  From the **Order** column dropdown list, choose the sort direction for each expression. **A-Z** sorts the expression in ascending order. **Z-A** sorts the expression in descending order.  
   
 4.  Select **OK**.
   
@@ -113,7 +113,7 @@ ms.custom:
   
     2.  Select the expression that matches your grouping field. You can verify the expression for the grouping field by clicking **Grouping**.  
   
-    3.  From the **Order** column drop-down list, choose the sort direction for each expression. **A-Z** sorts the expression in ascending order. **Z-A** sorts the expression in descending order.  
+    3.  From the **Order** column dropdown list, choose the sort direction for each expression. **A-Z** sorts the expression in ascending order. **Z-A** sorts the expression in descending order.  
   
 8.  Select **OK**.
   
@@ -121,6 +121,6 @@ ms.custom:
   
 ## Related content
 
-- [Charts &#40;Report Builder and SSRS&#41;](../../reporting-services/report-design/charts-report-builder-and-ssrs.md)
-- [Formatting Axis Labels on a Chart &#40;Report Builder and SSRS&#41;](../../reporting-services/report-design/formatting-axis-labels-on-a-chart-report-builder-and-ssrs.md)
-- [Specify Consistent Colors across Multiple Shape Charts &#40;Report Builder and SSRS&#41;](../../reporting-services/report-design/specify-consistent-colors-across-multiple-shape-charts-report-builder-and-ssrs.md)
+- [Charts in a paginated report (Report Builder)](charts-report-builder-and-ssrs.md)
+- [Formatting axis labels on a paginated report chart (Report Builder)](formatting-axis-labels-on-a-chart-report-builder-and-ssrs.md)
+- [Specify consistent colors in multiple shape charts in a paginated report (Report Builder)](specify-consistent-colors-across-multiple-shape-charts-report-builder-and-ssrs.md)

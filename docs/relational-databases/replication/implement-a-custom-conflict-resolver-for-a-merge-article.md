@@ -1,8 +1,8 @@
 ---
 title: "Implement custom conflict resolver (Merge)"
 description: Learn how to implement a custom conflict resolver for a Merge Publication in SQL Server.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -19,14 +19,6 @@ dev_langs:
 # Implement a custom conflict resolver for a Merge article
  [!INCLUDE [SQL Server](../../includes/applies-to-version/sqlserver.md)]
   This topic describes how to implement a custom conflict resolver for a Merge article in [!INCLUDE[ssnoversion](../../includes/ssnoversion-md.md)] by using [!INCLUDE[tsql](../../includes/tsql-md.md)] or a [COM-based custom resolver](../../relational-databases/replication/merge/advanced-merge-replication-conflict-com-based-custom-resolvers.md).  
-  
- **In this topic**  
-  
--   **Implement a custom conflict resolver for a Merge article, using:**  
-  
-     [Transact-SQL](#TsqlProcedure)  
-  
-     [A COM-based resolver](#COM)  
   
 ##  <a name="TsqlProcedure"></a> Using Transact-SQL  
  You can write your own custom conflict resolver as a [!INCLUDE[tsql](../../includes/tsql-md.md)] stored procedure at each Publisher. During synchronization, this stored procedure is invoked when conflicts are encountered in an article that the resolver was registered to. Information about the conflict row is passed by the Merge Agent to the required parameters of the procedure. Stored procedure-based custom conflict resolvers are always created at the Publisher.  
@@ -117,6 +109,6 @@ dev_langs:
 
 ## Related content
 
-- [Advanced Merge replication conflict detection and resolution](../../relational-databases/replication/merge/advanced-merge-replication-conflict-detection-and-resolution.md)
-- [COM-based custom resolvers](../../relational-databases/replication/merge/advanced-merge-replication-conflict-com-based-custom-resolvers.md)
-- [Replication security best practices](../../relational-databases/replication/security/replication-security-best-practices.md)
+- [Advanced Merge Replication - Conflict Detection and Resolution](merge/advanced-merge-replication-conflict-detection-and-resolution.md)
+- [Advanced Merge Replication Conflict - COM-Based Custom Resolvers](merge/advanced-merge-replication-conflict-com-based-custom-resolvers.md)
+- [Replication Security Best Practices](security/replication-security-best-practices.md)

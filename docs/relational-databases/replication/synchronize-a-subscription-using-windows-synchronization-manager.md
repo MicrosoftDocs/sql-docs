@@ -1,8 +1,8 @@
 ---
 title: "Synchronize subscription (Windows Synchronization Manager)"
 description: Learn how to synchronize subscriptions using the Windows Synchronization Manager.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -113,4 +113,4 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Interactive Conflict Resolution](../../relational-databases/replication/merge/advanced-merge-replication-conflict-interactive-resolution.md)
+- [Advanced Merge Replication Conflict - Interactive Resolution](merge/advanced-merge-replication-conflict-interactive-resolution.md)

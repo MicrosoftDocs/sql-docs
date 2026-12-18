@@ -3,7 +3,7 @@ title: "Loading Converted Database Objects into SQL Server (OracleToSQL)"
 description: Learn how to load the database objects you converted from Oracle into the SQL Server instance by using SSMA for Oracle.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/03/2025
 ms.service: sql
 ms.subservice: ssma
@@ -103,4 +103,4 @@ After you load the converted database objects into SQL Server, you can grant and
 ## Next step
 
 > [!div class="nextstepaction"]
-> [Migrate Oracle Data into SQL Server (OracleToSQL)](migrating-oracle-data-into-sql-server-oracletosql.md)
+> [Migrate Oracle Data into SQL Server](migrating-oracle-data-into-sql-server-oracletosql.md)

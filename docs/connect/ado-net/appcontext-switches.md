@@ -1,16 +1,17 @@
 ---
-title: AppContext switches in SqlClient
+title: AppContext Switches in SqlClient
 description: Learn about the AppContext switches available in SqlClient and how to use them to modify some default behaviors.
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, paulmedynski, cmalhotra
-ms.date: 08/11/2026
+ms.date: 09/16/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
+ms.custom:
+  - sfi-ropc-nochange
 dev_langs:
-  - "csharp"
-ms.custom: sfi-ropc-nochange
+  - csharp
 ai-usage: ai-assisted
 ---
 
@@ -22,13 +23,15 @@ ai-usage: ai-assisted
 
 The AppContext class allows SqlClient to provide new functionality while continuing to support callers who depend on the previous behavior. Users can opt out of a change in behavior by setting specific AppContext switches.
 
+SqlClient reads and caches each switch the first time it uses that switch. Set switches at application startup, before you use any SqlClient types. Changing a switch after SqlClient has cached its value has no effect.
+
 ## Enable MultiSubnetFailover by default
 
 [!INCLUDE [dotnet-all](../../includes/products/applies-plain/dotnet-all.md)]
 
 (Available starting with version 7.0)
 
-To set `MultiSubnetFailover=true` globally without modifying individual connection strings, you can set the AppContext switch **"Switch.Microsoft.Data.SqlClient.EnableMultiSubnetFailoverByDefault"** to `true` at application startup:  
+To set `MultiSubnetFailover=true` globally without modifying individual connection strings, set the AppContext switch `Switch.Microsoft.Data.SqlClient.EnableMultiSubnetFailoverByDefault` to `true` at application startup:
 
 ```csharp
 AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.EnableMultiSubnetFailoverByDefault", true);
@@ -59,35 +62,23 @@ AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.UseCompatibilityProcessSni
 
 By default, both switches are `true`, which preserves the existing (compatible) behavior.
 
-## Enable User Agent feature extension
+## Enable decimal truncation behavior
 
 [!INCLUDE [dotnet-all](../../includes/products/applies-plain/dotnet-all.md)]
 
-(Available starting with version 7.0)
-
-When the AppContext switch **"Switch.Microsoft.Data.SqlClient.EnableUserAgent"** is enabled, the driver sends user agent details to the server as part of the connection. This information assists with troubleshooting and quantifying driver usage by version and operating system. This switch is disabled by default. To enable it, set the AppContext switch to `true` at application startup:  
-
-```csharp
-AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.EnableUserAgent", true);
-```
-
-## Enabling decimal truncation behavior
-
-[!INCLUDE [dotnet-all](../../includes/products/applies-plain/dotnet-all.md)]
-
-Starting with Microsoft.Data.SqlClient 2.0, decimal data is rounded by default, as is done by SQL Server. To enable the previous behavior of truncation, you can set the AppContext switch **"Switch.Microsoft.Data.SqlClient.TruncateScaledDecimal"** to `true` at application startup:
+Starting with Microsoft.Data.SqlClient 2.0, decimal data is rounded by default, as is done by SQL Server. To enable the previous behavior of truncation, you can set the AppContext switch `Switch.Microsoft.Data.SqlClient.TruncateScaledDecimal` to `true` at application startup:
 
 ```csharp
 AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.TruncateScaledDecimal", true);
 ```
 
-## Enabling managed networking on Windows
+## Enable managed networking on Windows
 
 [!INCLUDE [dotnet-modern](../../includes/products/applies-plain/dotnet-modern.md)]
 
 (Available starting with version 2.0)
 
-On Windows, SqlClient uses a native implementation of the SNI network interface by default. To enable the use of a managed SNI implementation, you can set the AppContext switch **"Switch.Microsoft.Data.SqlClient.UseManagedNetworkingOnWindows"** to `true` at application startup:
+On Windows, SqlClient uses a native implementation of the SNI network interface by default. To enable the use of a managed SNI implementation, set the AppContext switch `Switch.Microsoft.Data.SqlClient.UseManagedNetworkingOnWindows` to `true` at application startup:
 
 ```csharp
 AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.UseManagedNetworkingOnWindows", true);
@@ -95,25 +86,27 @@ AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.UseManagedNetworkingOnWind
 
 This switch toggles the driver's behavior to use a managed networking implementation in .NET Core 2.1+ and .NET Standard 2.0+ projects on Windows, eliminating all dependencies on native libraries for the Microsoft.Data.SqlClient library. It is for testing and debugging purposes only.
 
-> [!NOTE]
-> There are some known differences when compared to the native implementation. For example, the managed implementation does not support non-domain Windows Authentication.
+> [!NOTE]  
+> There are some known differences when compared to the native implementation. For example, the managed implementation doesn't support non-domain Windows Authentication.
 
-## Disabling Transparent Network IP Resolution
+<a id="disabling-transparent-network-ip-resolution"></a>
+
+## Disable Transparent Network IP Resolution
 
 [!INCLUDE [dotnet-framework-only](../../includes/products/applies-plain/dotnet-framework-only.md)]
 
 Transparent Network IP Resolution (TNIR) is a revision of the existing MultiSubnetFailover feature. TNIR affects the connection sequence of the driver in the case where the first resolved IP of the hostname doesn't respond and there are multiple IPs associated with the hostname. The combination of `TransparentNetworkIPResolution` and `MultiSubnetFailover` selects the connection sequence:
 
-|TransparentNetworkIPResolution|MultiSubnetFailover|Connection sequence|
-|--------|--------|--------|
-|True|True|`TransparentNetworkIPResolution` is ignored. The driver attempts the DNS-resolved IP addresses in parallel and completes the authentication with the first responder.|
-|True|False|The driver runs multiple connect rounds across the DNS-resolved IP addresses, with a 500-millisecond minimum on the first attempt and progressively larger per-attempt timeouts, until a connection succeeds or the overall `Connect Timeout` is reached.|
-|False|True|The driver attempts the DNS-resolved IP addresses in parallel and completes the authentication with the first responder.|
-|False|False|The driver attempts each DNS-resolved IP address sequentially until one succeeds or `Connect Timeout` is reached.|
+| TransparentNetworkIPResolution | MultiSubnetFailover | Connection sequence |
+| --- | --- | --- |
+| True | True | `TransparentNetworkIPResolution` is ignored. The driver attempts the DNS-resolved IP addresses in parallel and completes the authentication with the first responder. |
+| True | False | The driver runs multiple connect rounds across the DNS-resolved IP addresses, with a 500-millisecond minimum on the first attempt and progressively larger per-attempt timeouts, until a connection succeeds or the overall `Connect Timeout` is reached. |
+| False | True | The driver attempts the DNS-resolved IP addresses in parallel and completes the authentication with the first responder. |
+| False | False | The driver attempts each DNS-resolved IP address sequentially until one succeeds or `Connect Timeout` is reached. |
 
 `TransparentNetworkIPResolution` is enabled by default on .NET Framework, and `MultiSubnetFailover` is disabled by default. On .NET 5 and later versions, `TransparentNetworkIPResolution` isn't a recognized connection-string keyword and setting it (with any value) throws `ArgumentException` (`KeywordNotSupported`). Those versions honor `MultiSubnetFailover` only. The rest of this section (the automatic override, the failure modes in the following warning, and the AppContext switch) applies to .NET Framework.
 
-> [!TIP]
+> [!TIP]  
 > Set `MultiSubnetFailover=True` on every connection string, regardless of .NET version or whether the target is Azure SQL or on-premises SQL Server. `MultiSubnetFailover=True` selects a parallel-connect code path that finds the first responsive replica quickly. On .NET Framework, it also bypasses TNIR's sequential per-IP retry loop, which is a common cause of long connect delays and pre-authentication handshake timeouts.
 
 On .NET Framework, when `TransparentNetworkIPResolution` isn't specified in the connection string, the driver automatically disables TNIR when the data source is a recognized Azure SQL endpoint, when the `Authentication` key is set to any Microsoft Entra ID method (`Active Directory Password`, `Active Directory Integrated`, `Active Directory Interactive`, `Active Directory Service Principal`, `Active Directory Device Code Flow`, `Active Directory Managed Identity`, `Active Directory MSI`, `Active Directory Default`, or `Active Directory Workload Identity`), or when the [`SqlConnection.AccessToken`](/dotnet/api/microsoft.data.sqlclient.sqlconnection.accesstoken) property is set. For the endpoint suffixes the driver recognizes, see the `TransparentNetworkIPResolution` entry in [SqlConnection.ConnectionString](/dotnet/api/microsoft.data.sqlclient.sqlconnection.connectionstring).
@@ -154,11 +147,13 @@ AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.DisableTNIRByDefaultInConn
 
 For more information about setting these properties, see the documentation for [SqlConnection.ConnectionString Property](/dotnet/api/microsoft.data.sqlclient.sqlconnection.connectionstring).
 
-## Enable a minimum timeout during login
+## Disable the minimum timeout during login
 
 [!INCLUDE [dotnet-all](../../includes/products/applies-plain/dotnet-all.md)]
 
-To prevent a login attempt from waiting indefinitely, you can set the AppContext switch **Switch.Microsoft.Data.SqlClient.UseOneSecFloorInTimeoutCalculationDuringLogin** to `true` at application startup:
+By default, SqlClient enforces a one-second minimum when calculating the time available for a login attempt. This behavior prevents a login attempt from waiting indefinitely when the calculated timeout rounds down to zero.
+
+To restore the legacy behavior, set the AppContext switch `Switch.Microsoft.Data.SqlClient.UseOneSecFloorInTimeoutCalculationDuringLogin` to `false` at application startup:
 
 ```csharp
 AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.UseOneSecFloorInTimeoutCalculationDuringLogin", false);
@@ -168,17 +163,17 @@ AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.UseOneSecFloorInTimeoutCal
 
 [!INCLUDE [dotnet-all](../../includes/products/applies-plain/dotnet-all.md)]
 
-Starting in version 3.0, ReadAsync runs asynchronously. Previous versions run ReadAsync synchronously and block the calling thread on .NET Framework. To control this blocking behavior, you can set the AppContext switch **Switch.Microsoft.Data.SqlClient.MakeReadAsyncBlocking** to `true` or `false` at application startup:
+Starting in version 3.0, `ReadAsync` runs asynchronously. Previous versions run `ReadAsync` synchronously and block the calling thread on .NET Framework. To control this blocking behavior, set the AppContext switch `Switch.Microsoft.Data.SqlClient.MakeReadAsyncBlocking` to `true` or `false` at application startup:
 
 ```csharp
 AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.MakeReadAsyncBlocking", false);
 ```
 
-## Enabling rowversion null behavior
+## Enable rowversion null behavior
 
 [!INCLUDE [dotnet-all](../../includes/products/applies-plain/dotnet-all.md)]
 
-Starting in version 3.0, when a rowversion has a value of null, `SqlDataReader` returns a `DBNull` value instead of an empty `byte[]`. To enable the legacy behavior of returning an empty `byte[]`, enable the AppContext switch **Switch.Microsoft.Data.SqlClient.LegacyRowVersionNullBehavior** on application startup.
+Starting in version 3.0, when a **rowversion** has a null value, `SqlDataReader` returns a `DBNull` value instead of an empty `byte[]`. To enable the legacy behavior of returning an empty `byte[]`, enable the AppContext switch `Switch.Microsoft.Data.SqlClient.LegacyRowVersionNullBehavior` on application startup.
 
 ```csharp
 AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.LegacyRowVersionNullBehavior", true);
@@ -190,7 +185,7 @@ AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.LegacyRowVersionNullBehavi
 
 (Available starting with version 4.0.1)
 
-When using `Encrypt=false` in the connection string, a security warning is output to the console if the TLS version is 1.2 or lower. This warning can be suppressed by enabling the following AppContext switch on application startup:
+When using `Encrypt=false` in the connection string, the console outputs a security warning if the TLS version is 1.2 or lower. Suppress this warning by enabling the following AppContext switch on application startup:
 
 ```csharp
 AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.SuppressInsecureTLSWarning", true);
@@ -208,6 +203,69 @@ Upon failover, failover partner information provided by the server is preferred 
 AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.IgnoreServerProvidedFailoverPartner", true);
 ```
 
-## See also
+## Enforce the connection idle timeout
 
-[AppContext Class](/dotnet/api/system.appcontext?view=netcore-3.1&preserve-view=true)
+[!INCLUDE [dotnet-all](../../includes/products/applies-plain/dotnet-all.md)]
+
+Starting in version 7.1.0, the `Connection Idle Timeout` connection string keyword and `SqlConnectionStringBuilder.IdleTimeout` property configure idle-expiration checks and background cleanup for pooled connections. The default is 300 seconds. Negative values throw an <xref:System.ArgumentException>.
+
+The switch and connection string setting affect each pool implementation differently:
+
+- **V1 pool.** When the switch is `true`, V1 uses its historical randomized two-to-four-minute cleanup cadence and evicts idle connections regardless of `Connection Idle Timeout`. When the switch is `false` and `Connection Idle Timeout` is nonzero, V1 uses half the configured timeout as its cleanup cadence and evicts idle connections after one or two cleanup cycles. When the switch is `false` and `Connection Idle Timeout=0`, V1 disables idle eviction but continues minimum-pool-size maintenance at the historical randomized two-to-four-minute interval.
+- **V2 pool.** When the switch is `true`, V2 doesn't perform per-connection idle-age checks, but a nonzero `Connection Idle Timeout` enables and configures background pruning. When the switch is `false` and `Connection Idle Timeout` is nonzero, V2 performs per-connection idle-age checks and configures background pruning from the timeout. When the switch is `false` and `Connection Idle Timeout=0`, V2 doesn't perform per-connection idle-age checks or background pruning. V2 doesn't perform background pruning when `Min Pool Size` is greater than or equal to `Max Pool Size`.
+
+```csharp
+AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.UseLegacyIdleTimeoutBehavior", false);
+```
+
+For configuration examples, see [Limit connection idle time](sql-server-connection-pooling.md#limit-connection-idle-time).
+
+## Enable the V2 connection pool
+
+[!INCLUDE [dotnet-all](../../includes/products/applies-plain/dotnet-all.md)]
+
+Starting in version 7.1, SqlClient includes an alternative connection pool implementation (V2). The V1 pool remains the default, and the switch defaults to `false`.
+
+To opt in to V2, enable the AppContext switch `Switch.Microsoft.Data.SqlClient.UseConnectionPoolV2` when the application starts:
+
+```csharp
+AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.UseConnectionPoolV2", true);
+```
+
+The connection string pooling controls apply to both implementations. For more information, see [SQL Server connection pooling](sql-server-connection-pooling.md).
+
+## Use one connect timeout for pool waits and network connections
+
+[!INCLUDE [dotnet-all](../../includes/products/applies-plain/dotnet-all.md)]
+
+Starting in version 7.1.0, time spent waiting for a connection from the pool can count against the caller's `Connect Timeout` budget, so the pool wait and network connection attempt share one overall timeout. Enable `Switch.Microsoft.Data.SqlClient.UseOverallConnectTimeoutForPoolWait` to use the overall timeout with either connection pool implementation:
+
+```csharp
+AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.UseOverallConnectTimeoutForPoolWait", true);
+```
+
+The switch defaults to `false`. This default preserves the legacy connect-timeout behavior, where the pool operation receives a full `Connect Timeout` and the network connection attempt receives another full timeout. As a result, `Open` or `OpenAsync` can take longer than the configured `Connect Timeout`.
+
+## Revert to legacy failover alternation on login errors
+
+[!INCLUDE [dotnet-all](../../includes/products/applies-plain/dotnet-all.md)]
+
+Starting in version 7.1.0, when connecting with failover configured, SqlClient no longer alternates to the failover partner for SQL errors returned during the login phase. To revert to the legacy alternation behavior, enable the AppContext switch `Switch.Microsoft.Data.SqlClient.UseLegacyFailoverAlternationOnLoginSqlErrors` at application startup. The switch defaults to `false`.
+
+```csharp
+AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.UseLegacyFailoverAlternationOnLoginSqlErrors", true);
+```
+
+## Honor an explicit zero scale on vartime parameters
+
+[!INCLUDE [dotnet-all](../../includes/products/applies-plain/dotnet-all.md)]
+
+By default, SqlClient sends a scale of 7 when you explicitly set the scale to 0 for **datetime2**, **datetimeoffset**, or **time** parameters. In version 6.0 or later, set `Switch.Microsoft.Data.SqlClient.LegacyVarTimeZeroScaleBehaviour` to `false` at application startup to preserve the explicit scale of 0. The switch defaults to `true`.
+
+```csharp
+AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.LegacyVarTimeZeroScaleBehaviour", false);
+```
+
+## Related content
+
+- [AppContext Class](/dotnet/api/system.appcontext?view=netcore-3.1&preserve-view=true)

@@ -1,8 +1,8 @@
 ---
 title: "DBCC CHECKALLOC (Transact-SQL)"
 description: DBCC CHECKALLOC checks the consistency of disk space allocation structures for a specified database.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 12/05/2022
 ms.service: sql
 ms.subservice: t-sql
@@ -264,6 +264,6 @@ DBCC CHECKALLOC (AdventureWorks2022);
 GO
 ```
 
-## See also
+## Related content
 
-- [DBCC (Transact-SQL)](../../t-sql/database-console-commands/dbcc-transact-sql.md)
+- [DBCC (Transact-SQL)](dbcc-transact-sql.md)

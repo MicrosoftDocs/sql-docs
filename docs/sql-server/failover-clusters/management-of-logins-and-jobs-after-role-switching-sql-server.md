@@ -1,8 +1,8 @@
 ---
 title: "Manage logins & jobs after mirror failover"
 description: Learn how to manage logins & jobs after failing over your mirrored database from the primary to the secondary database.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: high-availability
@@ -37,7 +37,7 @@ helpviewer_keywords:
 > [!NOTE]  
 >  Different instances of [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] might be configured differently, with different drive letters or such. The jobs for each partner must allow for any such differences.  
   
-## See Also  
- [Manage Metadata When Making a Database Available on Another Server Instance &#40;SQL Server&#41;](../../relational-databases/databases/manage-metadata-when-making-a-database-available-on-another-server.md)   
- [Troubleshoot Orphaned Users &#40;SQL Server&#41;](../../sql-server/failover-clusters/troubleshoot-orphaned-users-sql-server.md)  
-  
+## Related content
+
+- [Manage Metadata When Making a Database Available on Another Server](../../relational-databases/databases/manage-metadata-when-making-a-database-available-on-another-server.md)
+- [Troubleshoot orphaned users (SQL Server)](troubleshoot-orphaned-users-sql-server.md)

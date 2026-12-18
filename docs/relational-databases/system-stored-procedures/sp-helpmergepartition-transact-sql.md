@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpmergepartition (Transact-SQL)"
 description: "Returns partition information for the specified merge publication."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -77,5 +77,5 @@ Only members of the **sysadmin** fixed server role and the **db_owner** fixed da
 
 ## Related content
 
-- [sp_addmergepartition (Transact-SQL)](sp-addmergepartition-transact-sql.md)
-- [sp_dropmergepartition (Transact-SQL)](sp-dropmergepartition-transact-sql.md)
+- [sys.sp_addmergepartition (Transact-SQL)](sp-addmergepartition-transact-sql.md)
+- [sys.sp_dropmergepartition (Transact-SQL)](sp-dropmergepartition-transact-sql.md)

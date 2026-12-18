@@ -3,7 +3,7 @@ title: "GROUPING_ID (Transact-SQL)"
 description: GROUPING_ID is a function that computes the level of grouping, in a SELECT, HAVING, or ORDER BY clause.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 09/06/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -394,5 +394,4 @@ Here's a partial result set.
 ## Related content
 
 - [GROUPING (Transact-SQL)](grouping-transact-sql.md)
-- [SELECT - GROUP BY (Transact-SQL)](../queries/select-group-by-transact-sql.md)
-
+- [SELECT - GROUP BY clause (Transact-SQL)](../queries/select-group-by-transact-sql.md)

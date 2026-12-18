@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpconstraint (Transact-SQL)"
 description: sp_helpconstraint returns a list of all constraint types and their information.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -68,6 +68,11 @@ Requires membership in the **public** role.
 
 The following example shows all constraints for the `Product.Product` table.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -80,9 +85,8 @@ EXECUTE sp_helpconstraint 'Production.Product';
 - [Database Engine stored procedures (Transact-SQL)](database-engine-stored-procedures-transact-sql.md)
 - [ALTER TABLE (Transact-SQL)](../../t-sql/statements/alter-table-transact-sql.md)
 - [CREATE TABLE (Transact-SQL)](../../t-sql/statements/create-table-transact-sql.md)
-- [sp_help (Transact-SQL)](sp-help-transact-sql.md)
+- [sys.sp_help (Transact-SQL)](sp-help-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
 - [sys.key_constraints (Transact-SQL)](../system-catalog-views/sys-key-constraints-transact-sql.md)
 - [sys.check_constraints (Transact-SQL)](../system-catalog-views/sys-check-constraints-transact-sql.md)
 - [sys.default_constraints (Transact-SQL)](../system-catalog-views/sys-default-constraints-transact-sql.md)
-

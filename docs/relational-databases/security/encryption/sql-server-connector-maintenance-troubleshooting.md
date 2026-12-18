@@ -3,7 +3,7 @@ title: "SQL Server Connector Maintenance & Troubleshooting"
 description: Learn about maintenance instructions and common troubleshooting steps for the SQL Server Connector.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: vanto, maghan
+ms.reviewer: vanto
 ms.date: 04/27/2026
 ms.service: sql
 ms.subservice: security
@@ -77,14 +77,16 @@ Restart the SQL Server service after modifying the cryptographic provider.
 
 Deep links to older versions of the SQL Server Connector
 
-- Current: [1.0.5.0 (version 15.0.2000.440) – File date November 09, 2024](https://www.microsoft.com/download/details.aspx?id=45344)
-- [1.0.5.0 (version 15.0.2000.440) – File date November 24, 2020](https://download.microsoft.com/download/8/0/9/809494f2-bac9-4388-ad07-7eaf9745d77b/1033_15.0.2000.440/SQLServerConnectorforMicrosoftAzureKeyVault.msi)
-- [1.0.5.0 (version 15.0.300.96) – File date January 30, 2018](https://download.microsoft.com/download/8/0/9/809494f2-bac9-4388-ad07-7eaf9745d77b/SQL%20Server%20Connector%20for%20Microsoft%20Azure%20Key%20Vault%201.0.5.0.msi)
+- Current: [1.0.5.0 (version 15.0.2000.440) - File date November 09, 2024](https://www.microsoft.com/download/details.aspx?id=45344)
+- [1.0.5.0 (version 15.0.2000.440) - File date November 24, 2020](https://download.microsoft.com/download/8/0/9/809494f2-bac9-4388-ad07-7eaf9745d77b/1033_15.0.2000.440/SQLServerConnectorforMicrosoftAzureKeyVault.msi)
+- [1.0.5.0 (version 15.0.300.96) - File date January 30, 2018](https://download.microsoft.com/download/8/0/9/809494f2-bac9-4388-ad07-7eaf9745d77b/SQL%20Server%20Connector%20for%20Microsoft%20Azure%20Key%20Vault%201.0.5.0.msi)
 - [1.0.4.0: (version 13.0.811.168)](https://download.microsoft.com/download/8/0/9/809494f2-bac9-4388-ad07-7eaf9745d77b/SQL%20Server%20Connector%20for%20Microsoft%20Azure%20Key%20Vault%201.0.4.0.msi)
 
 ### Rolling the [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)] service principal
 
 [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)] uses service principals created in Microsoft Entra ID ([formerly Azure Active Directory](/entra/fundamentals/new-name)) as credentials to access the Key Vault. The service principal has a Client ID and Authentication Key. A [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)] credential is set up with the **VaultName**, **Client ID**, and **Authentication Key**. The **Authentication Key** is valid for a certain period of time (one or two years). Before the time period expires, a new key must be generated in Microsoft Entra ID for the service principal. Then the credential has to be changed in [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)]. [!INCLUDE [ssManStudio](../../../includes/ssmanstudio-md.md)] maintains a cache for the credential in the current session, so when a credential is changed, restart [!INCLUDE [ssManStudio](../../../includes/ssmanstudio-md.md)].
+
+For step-by-step instructions, including the `ALTER CREDENTIAL` example and availability group considerations, see [Renew an expiring or expired client secret](set-up-transparent-data-encryption-with-azure-key-vault-for-sql-server.md#renew-an-expiring-or-expired-client-secret).
 
 ### Managed Identity support for SQL Server on Azure VM
 
@@ -173,7 +175,7 @@ Though you could perform all the configuration steps as a member of the sysadmin
     > [!NOTE]  
     > You might not have permissions to actually change the default directory on your Azure subscription. In this case, create the Microsoft Entra service principal within your default directory so that it is in the same directory as the Azure Key Vault used later.
 
-To learn more about Microsoft Entra ID, read [How Azure subscriptions are related to Microsoft Entra ID.](/azure/active-directory/fundamentals/active-directory-how-subscriptions-associated-directory)
+To learn more about Microsoft Entra ID, read [How Azure subscriptions are related to Microsoft Entra ID](/azure/active-directory/fundamentals/active-directory-how-subscriptions-associated-directory).
 
 <a id="AppendixC"></a>
 
@@ -397,8 +399,8 @@ Azure Key Vault documentation:
 
 ## Related content
 
-- [Extensible Key Management Using Azure Key Vault (SQL Server)](extensible-key-management-using-azure-key-vault-sql-server.md)
+- [Extensible Key Management using Azure Key Vault (SQL Server)](extensible-key-management-using-azure-key-vault-sql-server.md)
 - [Use SQL Server Connector with SQL Encryption Features](use-sql-server-connector-with-sql-encryption-features.md)
-- [EKM provider enabled (server configuration option)](../../../database-engine/configure-windows/ekm-provider-enabled-server-configuration-option.md)
-- [Set up SQL Server TDE Extensible Key Management by using Azure Key Vault](setup-steps-for-extensible-key-management-using-the-azure-key-vault.md)
-- For additional sample scripts, see the blog at [SQL Server Transparent Data Encryption and Extensible Key Management with Azure Key Vault](https://techcommunity.microsoft.com/t5/sql-server/intro-sql-server-transparent-data-encryption-and-extensible-key/ba-p/1427549)
+- [Server configuration: EKM provider enabled](../../../database-engine/configure-windows/ekm-provider-enabled-server-configuration-option.md)
+- [Set up Transparent Data Encryption with Azure Key Vault for SQL Server](set-up-transparent-data-encryption-with-azure-key-vault-for-sql-server.md)
+- [SQL Server Transparent Data Encryption and Extensible Key Management with Azure Key Vault](https://techcommunity.microsoft.com/t5/sql-server/intro-sql-server-transparent-data-encryption-and-extensible-key/ba-p/1427549)

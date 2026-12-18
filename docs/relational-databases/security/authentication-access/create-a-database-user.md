@@ -3,8 +3,9 @@ title: "Create a Database User"
 description: Learn how to create the most common types of database users by using SQL Server Management Studio or Transact-SQL.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
-ms.date: 06/30/2025
+ms.reviewer: vanto
+ms.date: 11/23/2026
+ai-usage: ai-assisted
 ms.service: sql
 ms.subservice: security
 ms.topic: how-to
@@ -23,11 +24,11 @@ helpviewer_keywords:
   - "CREATE USER [Management Studio]"
   - "users [SQL Server], adding"
   - "mapping database users"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # Create a database user
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 This article describes how to create the most common types of database users. There are 13 types of users. The complete list is provided in the article [CREATE USER](../../../t-sql/statements/create-user-transact-sql.md). All varieties of [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)] support database users, but not necessarily all types of users.
 
@@ -58,6 +59,10 @@ Select **SQL user with password** or a **SQL user with login** based on a **SQL 
 
 > [!TIP]  
 > For people inside your organization, Windows authentication is a better choice, because they won't have to remember an additional password, and because Windows authentication offers additional security features such as Kerberos.
+
+#### Create a special purpose user
+
+You can't connect to a database as a special purpose user, but you can grant these users permissions, and they can own objects. There are three types: **SQL user without login**, **User mapped to a certificate**, and **User mapped to an asymmetric key**. Use a user mapped to a certificate or an asymmetric key for module signing. When you sign a module with that certificate or key, code in the module gets the permissions granted to the user. For more information, see [CREATE USER](../../../t-sql/statements/create-user-transact-sql.md) and [Tutorial: Signing stored procedures with a certificate](../../tutorial-signing-stored-procedures-with-a-certificate.md).
 
 ## Background
 

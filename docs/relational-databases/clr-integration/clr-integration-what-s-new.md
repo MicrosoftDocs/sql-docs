@@ -1,8 +1,8 @@
 ---
 title: "What's New in CLR Integration"
 description: Microsoft SQL Server hosting CLR is called CLR integration. This article describes new features in CLR integration in SQL Server 2012.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 12/27/2024
 ms.service: sql
 ms.subservice: clr
@@ -24,4 +24,4 @@ The following are new features in [!INCLUDE [dnprdnshort-md](../../includes/dnpr
 
 - CLR version 4 supports Unicode 5.1. Sort operations involving some accent marks and symbols are improved. Compatibility problems might occur if your application relies on legacy sorting behavior. To enable legacy sorting, the [database compatibility level](../../t-sql/statements/alter-database-transact-sql-compatibility-level.md) must be set to 100 or lower. To support this functionality, [!INCLUDE [ssSQL11](../../includes/sssql11-md.md)] installs `sort00001000.dll` in the [!INCLUDE [dnprdnshort-md](../../includes/dnprdnshort-md.md)] 4 directory (`C:\Windows\Microsoft.NET\Framework\v4.0.30319`). For more information, see [\<CompatSortNLSVersion> Element](/dotnet/framework/configure-apps/file-schema/runtime/compatsortnlsversion-element).
 
-- The following columns were added to [sys.dm_clr_appdomains](../system-dynamic-management-views/sys-dm-clr-appdomains-transact-sql.md): `total_processor_time_ms`, `total_allocated_memory_kb`, and `survived_memory_kb`.
+- The following columns were added to [sys.dm_clr_appdomains](../system-dynamic-management-objects/sys-dm-clr-appdomains-transact-sql.md): `total_processor_time_ms`, `total_allocated_memory_kb`, and `survived_memory_kb`.

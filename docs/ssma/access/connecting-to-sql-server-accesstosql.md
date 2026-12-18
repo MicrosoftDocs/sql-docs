@@ -3,7 +3,7 @@ title: "Connecting to SQL Server (AccessToSQL)"
 description: Learn how to connect to a target instance of SQL Database to migrate Access databases. SSMA obtains metadata about databases in SQL Database.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 12/30/2025
 ms.service: sql
 ms.subservice: ssma
@@ -69,7 +69,7 @@ To connect to [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)]:
    The target database name can't contain spaces or special characters. For example, you can migrate Access databases to a [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] database named `abc`. But you can't migrate Access databases to a [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] database named `a b-c`.
    You can customize this mapping per database after you connect. For more information, see [Map source and target databases](mapping-source-and-target-databases-accesstosql.md).
 
-1. In the **Authentication** dropdown list menu, select the authentication type to use for the connection. To use the current Windows account, select **Windows Authentication**. To use a [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] login, select **SQL Server Authentication**, and then provide a user name and password.
+1. In the **Authentication** dropdown list, select the authentication type to use for the connection. To use the current Windows account, select **Windows Authentication**. To use a [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] login, select **SQL Server Authentication**, and then provide a user name and password.
 
 1. For a secure connection, you can use a combination of two checkboxes: **Encrypt Connection** and **TrustServerCertificate**. **TrustServerCertificate** checkbox is visible only when the **Encrypt Connection** checkbox is checked. When **Encrypt Connection** is checked (true) and **TrustServerCertificate** is unchecked (false), SSMA validates the [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] SSL/TLS certificate. Validating the server certificate is a part of the SSL/TLS handshake, which ensures that the server is the correct server to connect to. A valid certificate must be installed on both the client and the server.
 
@@ -94,4 +94,4 @@ The procedure for reconnecting to [!INCLUDE [ssNoVersion](../../includes/ssnover
 
 - [Migrate Access databases to SQL Server and Azure SQL](migrating-access-databases-to-sql-server-azure-sql-db-accesstosql.md)
 - [Map source and target databases](mapping-source-and-target-databases-accesstosql.md)
-- [convert database objects](converting-access-database-objects-accesstosql.md)
+- [Convert Access database objects](converting-access-database-objects-accesstosql.md)

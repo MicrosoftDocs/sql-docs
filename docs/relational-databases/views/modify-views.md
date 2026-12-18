@@ -3,7 +3,7 @@ title: "Modify views"
 description: "After you define a view, you can modify its definition in the Database Engine without dropping and re-creating the view."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 05/10/2023
 ms.service: sql
 ms.subservice: table-view-index
@@ -15,11 +15,11 @@ helpviewer_keywords:
   - "views [SQL Server], modifying"
   - "modifying views"
   - "renaming views"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # Modify views
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 After you define a view, you can modify its definition in the [!INCLUDE [ssdenoversion-md](../../includes/ssdenoversion-md.md)] without dropping and re-creating the view by using [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)] or [!INCLUDE[tsql](../../includes/tsql-md.md)].
 
@@ -59,6 +59,11 @@ To execute ALTER VIEW, at a minimum, ALTER permission on OBJECT is required.
 
 1. Copy and paste the following example into the query window and select **Execute**. The example first creates a view and then modifies the view by using ALTER VIEW. A WHERE clause is added to the view definition.
 
+   ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+   > [!NOTE]
+   > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+   ::: moniker-end
+
    ```sql
    USE AdventureWorks2022;
    GO
@@ -86,7 +91,6 @@ To execute ALTER VIEW, at a minimum, ALTER permission on OBJECT is required.
    GO
    ```
 
-## Next steps
+## Related content
 
 - [ALTER VIEW (Transact-SQL)](../../t-sql/statements/alter-view-transact-sql.md)
-

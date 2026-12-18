@@ -1,8 +1,8 @@
 ---
 title: Supporting local transactions (Native Client OLE DB provider)
 description: "Supporting Local Transactions in SQL Server Native Client"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -16,7 +16,7 @@ helpviewer_keywords:
   - "local transactions [OLE DB]"
 ---
 # Supporting Local Transactions in SQL Server Native Client
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   A session delimits transaction scope for a [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client OLE DB provider local transaction. When, at the direction of a consumer, the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client OLE DB provider submits a request to a connected instance of [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)], the request constitutes a unit of work for the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client OLE DB provider. Local transactions always wrap one or more units of work on a single [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client OLE DB provider session.  
   
@@ -118,8 +118,7 @@ if (FAILED(hr))
 // Release any references and continue.  
 ```  
   
-## See Also  
- [Transactions](../../relational-databases/native-client-ole-db-transactions/transactions.md)   
- [Working with Snapshot Isolation](../../relational-databases/native-client/features/working-with-snapshot-isolation.md)  
-  
-  
+## Related content
+
+- [Transactions in SQL Server Native Client](transactions.md)
+- [Working with Snapshot Isolation in SQL Server Native Client](../native-client/features/working-with-snapshot-isolation.md)

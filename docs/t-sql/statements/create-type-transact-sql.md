@@ -1,9 +1,9 @@
 ---
 title: "CREATE TYPE (Transact-SQL)"
 description: Creates an alias data type or a user-defined type in the current database in SQL Server or Azure SQL Database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 10/10/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -317,7 +317,10 @@ GRANT REFERENCES ON TYPE::dbo.udt_money TO public
 
 If this is done, then this data type and `REFERENCES` permission will be available in `tempdb` permanently. Otherwise, the user-defined data type and permissions will disappear when [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)] is restarted. For more information, see [CREATE TABLE](create-table-transact-sql.md#permissions).
 
-If you don't want every new database to inherit the definition and permissions for this user-defined data type from model, you can use a startup stored procedure to create and assign the appropriate permissions only in `tempdb` database. For example:
+If you don't want every new database to inherit the definition and permissions for this user-defined data type from `model`, you can use a startup stored procedure to create and assign the appropriate permissions only in `tempdb` database. For example:
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], connecting directly to `tempdb` and the `USE` statement aren't available.
 
 ```sql
 USE master
@@ -394,5 +397,5 @@ GO
 - [CREATE ASSEMBLY (Transact-SQL)](create-assembly-transact-sql.md)
 - [DROP TYPE (Transact-SQL)](drop-type-transact-sql.md)
 - [EVENTDATA (Transact-SQL)](../functions/eventdata-transact-sql.md)
-- [CLR User-Defined Types](../../relational-databases/clr-integration-database-objects-user-defined-types/clr-user-defined-types.md)
-- [Working with User-Defined Types in SQL Server](../../relational-databases/clr-integration-database-objects-user-defined-types/working-with-user-defined-types-in-sql-server.md)
+- [CLR user-defined types](../../relational-databases/clr-integration-database-objects-user-defined-types/clr-user-defined-types.md)
+- [Work with user-defined types in SQL Server](../../relational-databases/clr-integration-database-objects-user-defined-types/working-with-user-defined-types-in-sql-server.md)

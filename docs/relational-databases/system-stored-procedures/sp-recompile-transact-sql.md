@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_recompile (Transact-SQL)"
 description: "Causes stored procedures, triggers, and user-defined functions to be recompiled the next time that they're run."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: wiassaf, randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: wiassaf
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -71,6 +71,11 @@ Requires ALTER permission on the specified object.
 
 The following example causes stored procedures, triggers, and user-defined functions that act on the `Sales.Customer` table to be recompiled the next time that they're run.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -85,5 +90,4 @@ GO
 - [CREATE TRIGGER (Transact-SQL)](../../t-sql/statements/create-trigger-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
 - [SQL:StmtRecompile Event Class](../event-classes/sql-stmtrecompile-event-class.md)
-- [Recompile a stored procedure](../stored-procedures/recompile-a-stored-procedure.md)
-
+- [Recompile a Stored Procedure](../stored-procedures/recompile-a-stored-procedure.md)

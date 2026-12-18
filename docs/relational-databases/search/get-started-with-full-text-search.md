@@ -1,8 +1,8 @@
 ---
 title: "Get Started with Full-Text Search"
 description: "Get Started with Full-Text Search"
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: "03/31/2020"
 ms.service: sql
 ms.subservice: search
@@ -38,6 +38,11 @@ To set up full-text search by using a wizard, see [Use the Full-Text Indexing Wi
   
 1.  To create a full-text catalog named `AdvWksDocFTCat`, the example uses a [CREATE FULLTEXT CATALOG](../../t-sql/statements/create-fulltext-catalog-transact-sql.md) statement:  
   
+    ::: moniker range="=azuresqldb-current"
+    > [!NOTE]
+    > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+    ::: moniker-end
+
     ```sql
     USE AdventureWorks;  
     GO  
@@ -126,5 +131,9 @@ Updating a full-text index immediately after each change in the base table is al
   
 For more info, see [Populate Full-Text Indexes](../../relational-databases/search/populate-full-text-indexes.md). 
 
-## Next steps
-After you set up SQL Server Full-Text Search, you're ready to run full-text queries. For more info, see [Query with Full-Text Search](../../relational-databases/search/query-with-full-text-search.md).
+## Next step
+
+After you set up SQL Server Full-Text Search, you're ready to run full-text queries.
+
+> [!div class="nextstepaction"]
+> [Query with Full-Text Search](query-with-full-text-search.md)

@@ -1,8 +1,8 @@
 ---
 title: Best Practices for Replication Administration
 description: SQL Server replication administration requires planning. Review best practices for backup and restore, Replication Monitor thresholds, and schema change propagation.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: dnethi
+ms.author: dinethi
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -144,4 +144,4 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Replication Administration FAQ](../../../relational-databases/replication/administration/frequently-asked-questions-for-replication-administrators.yml)
+- [Replication Administration FAQ](frequently-asked-questions-for-replication-administrators.yml)

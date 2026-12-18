@@ -3,7 +3,7 @@ title: "sys.trusted_assemblies (Transact-SQL)"
 description: sys.trusted_assemblies contains a row for each trusted assembly for the server.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 11/05/2024
 ms.service: sql
 ms.subservice: system-objects
@@ -46,8 +46,8 @@ Use [sys.sp_add_trusted_assembly](../system-stored-procedures/sys-sp-add-trusted
 
 ## Related content
 
-- [sys.sp_add_trusted_assembly](../system-stored-procedures/sys-sp-add-trusted-assembly-transact-sql.md)
-- [sys.sp_drop_trusted_assembly](../system-stored-procedures/sys-sp-drop-trusted-assembly-transact-sql.md)
+- [sys.sp_add_trusted_assembly (Transact-SQL)](../system-stored-procedures/sys-sp-add-trusted-assembly-transact-sql.md)
+- [sys.sp_drop_trusted_assembly (Transact-SQL)](../system-stored-procedures/sys-sp-drop-trusted-assembly-transact-sql.md)
 - [DROP ASSEMBLY (Transact-SQL)](../../t-sql/statements/drop-assembly-transact-sql.md)
-- [sys.assemblies](sys-assemblies-transact-sql.md)
-- [sys.dm_clr_loaded_assemblies](../system-dynamic-management-views/sys-dm-clr-loaded-assemblies-transact-sql.md)
+- [sys.assemblies (Transact-SQL)](sys-assemblies-transact-sql.md)
+- [sys.dm_clr_loaded_assemblies (Transact-SQL)](../system-dynamic-management-objects/sys-dm-clr-loaded-assemblies-transact-sql.md)

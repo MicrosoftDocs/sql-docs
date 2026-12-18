@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpntgroup (Transact-SQL)"
 description: sp_helpntgroup reports information about Windows groups with accounts in the current database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -69,7 +69,7 @@ EXECUTE sp_helpntgroup;
 ## Related content
 
 - [Security stored procedures (Transact-SQL)](security-stored-procedures-transact-sql.md)
-- [sp_grantdbaccess (Transact-SQL)](sp-grantdbaccess-transact-sql.md)
-- [sp_helprole (Transact-SQL)](sp-helprole-transact-sql.md)
-- [sp_revokedbaccess (Transact-SQL)](sp-revokedbaccess-transact-sql.md)
+- [sys.sp_grantdbaccess (Transact-SQL)](sp-grantdbaccess-transact-sql.md)
+- [sys.sp_helprole (Transact-SQL)](sp-helprole-transact-sql.md)
+- [sys.sp_revokedbaccess (Transact-SQL)](sp-revokedbaccess-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

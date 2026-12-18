@@ -1,9 +1,9 @@
 ---
 title: SqlPackage Publish
 description: Learn how to automate database development tasks with SqlPackage Publish. View examples and available parameters, properties, and SQLCMD variables.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: drskwier, maghan
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: drskwier
 ms.date: 07/30/2025
 ms.service: sql
 ms.subservice: tools-other
@@ -17,6 +17,8 @@ ms.custom: sfi-ropc-blocked
 The SqlPackage publish operation incrementally updates the schema of a target database to match the structure of a source database. Publishing a deployment package that contains user data for all or a subset of tables update the table data in addition to the schema. Data deployment overwrites the schema and data in existing tables of the target database. Data deployment will not change existing schema or data in the target database for tables not included in the deployment package.  A new database can be created by the publish action when the authenticated user has [create database permissions](../../t-sql/statements/create-database-transact-sql.md#permissions). The required permissions for the publish action on an existing database is *db_owner*.
 
 [!INCLUDE [entra-id](../../includes/entra-id-hard-coded.md)]
+
+SqlPackage doesn't require signed `.dacpac` files. If you choose to enforce a signed-artifact workflow, verify the file's signature against an approved signer before publishing. SqlPackage doesn't perform this external verification. See [Secure SqlPackage output files](sqlpackage-secure-output-files.md).
 
 ## Command-line syntax
 
@@ -175,7 +177,7 @@ SqlPackage /at:$($AccessToken_Object.Token) /Action:Publish /SourceFile:"C:\Adve
 |**/p:**|ExcludeObjectTypes=(STRING)|A semicolon delimited list of object types that should be ignored during deployment. Valid object type names are Aggregates, ApplicationRoles, Assemblies, AssemblyFiles, AsymmetricKeys, BrokerPriorities, Certificates, ColumnEncryptionKeys, ColumnMasterKeys, Contracts, DatabaseOptions, DatabaseRoles, DatabaseTriggers, Defaults, ExtendedProperties, ExternalDataSources, ExternalFileFormats, ExternalTables, Filegroups, Files, FileTables, FullTextCatalogs, FullTextStoplists, MessageTypes, PartitionFunctions, PartitionSchemes, Permissions, Queues, RemoteServiceBindings, RoleMembership, Rules, ScalarValuedFunctions, SearchPropertyLists, SecurityPolicies, Sequences, Services, Signatures, StoredProcedures, SymmetricKeys, Synonyms, Tables, TableValuedFunctions, UserDefinedDataTypes, UserDefinedTableTypes, ClrUserDefinedTypes, Users, Views, XmlSchemaCollections, Audits, Credentials, CryptographicProviders, DatabaseAuditSpecifications, DatabaseEncryptionKeys, DatabaseScopedCredentials, Endpoints, ErrorMessages, EventNotifications, EventSessions, LinkedServerLogins, LinkedServers, Logins, MasterKeys, Routes, ServerAuditSpecifications, ServerRoleMembership, ServerRoles, ServerTriggers, ExternalStreams, ExternalStreamingJobs, DatabaseWorkloadGroups, WorkloadClassifiers, ExternalLibraries, ExternalLanguages.|
 |**/p:**|GenerateSmartDefaults=(BOOLEAN 'False')|Automatically provides a default value when updating a table that contains data with a column that does not allow null values.|
 |**/p:**|HashObjectNamesInLogs=(BOOLEAN 'False')|Specifies whether to replace all object names in logs with a random hash value.|
-|**/p:**|IgnoreAnsiNulls=(BOOLEAN 'True')|Specifies whether differences in the ANSI NULLS setting should be ignored or updated when you publish to a database.|
+|**/p:**|IgnoreAnsiNulls=(BOOLEAN 'True')|Specifies whether differences in the ANSI NULLS setting should be ignored or updated when you publish to a database. `SET ANSI_NULLS` is deprecated and shouldn't be used in new applications. Modifying this property is not recommended. For more information, see [SET ANSI_NULLS](../../t-sql/statements/set-ansi-nulls-transact-sql.md).|
 |**/p:**|IgnoreAuthorizer=(BOOLEAN 'False')|Specifies whether differences in the Authorizer should be ignored or updated when you publish to a database.|
 |**/p:**|IgnoreColumnCollation=(BOOLEAN 'False')|Specifies whether differences in the column collations should be ignored or updated when you publish to a database.|
 |**/p:**|IgnoreColumnOrder=(BOOLEAN 'False')|Specifies whether differences in table column order should be ignored or updated when you publish to a database.|
@@ -251,7 +253,7 @@ The following table describes the format of the option that you can use to overr
 |-------------|-----------|---------------|  
 |**/v:{PropertyName}={Value}**||Specifies a name value pair for an action-specific variable; {VariableName}={Value}. The DACPAC file contains the list of valid SQLCMD variables. An error results if a value is not provided for every variable.|  
 
-## Next Steps
+## Related content
 
-- Learn more about [SqlPackage](sqlpackage.md)
-- [Troubleshooting with SqlPackage](./troubleshooting-issues-and-performance-with-sqlpackage.md)
+- [SqlPackage](sqlpackage.md)
+- [Troubleshoot issues and performance with SqlPackage](troubleshooting-issues-and-performance-with-sqlpackage.md)

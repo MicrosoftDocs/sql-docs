@@ -83,6 +83,9 @@ Requires ALTER ANY APPLICATION ROLE permission on the database. To change the de
 
 The following example changes the name of the application role `weekly_receipts` to `receipts_ledger`.
 
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql
 USE AdventureWorks2022;
 CREATE APPLICATION ROLE weekly_receipts
@@ -119,6 +122,6 @@ GO
 ## Related content
 
 - [Application Roles](../../relational-databases/security/authentication-access/application-roles.md)
-- [CREATE APPLICATION ROLE](create-application-role-transact-sql.md)
-- [DROP APPLICATION ROLE](drop-application-role-transact-sql.md)
-- [EVENTDATA](../functions/eventdata-transact-sql.md)
+- [CREATE APPLICATION ROLE (Transact-SQL)](create-application-role-transact-sql.md)
+- [DROP APPLICATION ROLE (Transact-SQL)](drop-application-role-transact-sql.md)
+- [EVENTDATA (Transact-SQL)](../functions/eventdata-transact-sql.md)

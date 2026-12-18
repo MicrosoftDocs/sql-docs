@@ -3,7 +3,7 @@ title: "SELECT Clause (Transact-SQL)"
 description: The SELECT clause specifies the columns that the Transact-SQL query returns.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 02/02/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -152,6 +152,11 @@ FROM Cities;
 An alternative name to replace the column name in the query result set. For example, an alias such as `Quantity`, or `Quantity` to `Date`, or `Qty` can be specified for a column named `quantity`.
 
 You can use aliases to specify names for the results of expressions, for example:
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2025;

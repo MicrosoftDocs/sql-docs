@@ -1,9 +1,9 @@
 ---
 title: Replication backward compatibility
 description: Review these resources for backward compatibility in replication before you upgrade or if you have several versions of SQL Server in a replication topology.
-author: "MashaMSFT"
-ms.author: "mathoma"
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 02/26/2025
 ms.service: sql
 ms.subservice: replication
@@ -50,6 +50,6 @@ The general rules are:
 
 ## Related content
 
-- [Deprecated Features in SQL Server Replication](../../relational-databases/replication/deprecated-features-in-sql-server-replication.md)
-- [Breaking Changes in SQL Server Replication](../../relational-databases/replication/breaking-changes-in-sql-server-replication.md)
-- [Upgrade Replicated Databases](../../database-engine/install-windows/upgrade-replicated-databases.md)
+- [Deprecated Features in SQL Server Replication](deprecated-features-in-sql-server-replication.md)
+- [Breaking Changes in SQL Server Replication](breaking-changes-in-sql-server-replication.md)
+- [Upgrade or patch replicated databases](../../database-engine/install-windows/upgrade-replicated-databases.md)

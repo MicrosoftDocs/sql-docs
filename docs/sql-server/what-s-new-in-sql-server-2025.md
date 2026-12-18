@@ -1,10 +1,10 @@
 ---
 title: "What's New in SQL Server 2025"
 description: Learn about new features for SQL Server 2025 (17.x), which gives you choices of development languages, data types, environments, and operating systems.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: wiassaf, randolphwest
-ms.date: 07/29/2026
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: wiassaf
+ms.date: 09/28/2026
 ms.service: sql
 ms.subservice: release-landing
 ms.topic: whats-new
@@ -104,7 +104,7 @@ The following sections identify features that are improved or introduced in [!IN
 | [GitHub Copilot in SQL Server Management Studio](/ssms/github-copilot/overview) | Ask questions. Get answers from your data. |
 | [Vector data type](../t-sql/data-types/vector-data-type.md) | Store vector data optimized for operations such as similarity search and machine learning applications. Vectors are stored in an optimized binary format but are exposed as JSON arrays for convenience. Each element of the vector can be stored either using a single-precision (4-byte) or half-precision (2-byte) floating-point value. |
 | [Vector functions](../t-sql/functions/vector-functions-transact-sql.md) | New scalar functions perform operations on vectors in binary format, allowing applications to store and manipulate vectors in the SQL Database Engine. |
-| [Vector index](ai/vectors.md#vector-search) | Create and manage approximate vector indexes to quickly and efficiently find similar vectors to a given reference vector.<br /><br />Query vector indexes from [sys.vector_indexes](../relational-databases/system-catalog-views/sys-vector-indexes-transact-sql.md). Requires [PREVIEW_FEATURES database scoped configuration](../t-sql/statements/alter-database-scoped-configuration-transact-sql.md#preview-features). |
+| [Vector index](ai/vectors.md#vector-search) (preview) | Create and manage approximate vector indexes to quickly and efficiently find similar vectors to a given reference vector.<br /><br />Query vector indexes from [sys.vector_indexes](../relational-databases/system-catalog-views/sys-vector-indexes-transact-sql.md). Requires [PREVIEW_FEATURES database scoped configuration](../t-sql/statements/alter-database-scoped-configuration-transact-sql.md#preview-features). |
 | [Manage external AI models](../t-sql/statements/create-external-model-transact-sql.md) | Manage external AI model objects for embedding tasks (creating vector arrays) accessing REST AI inference endpoints. |
 
 ## Developer
@@ -115,11 +115,10 @@ The following sections identify features that are improved or introduced in [!IN
 | [Change event streaming](../relational-databases/track-changes/change-event-streaming/overview.md) | Capture and publish row-level DML changes (inserts, updates, and deletes) on tracked tables in near real-time to Azure Event Hubs or Fabric Eventstream. Change event streaming publishes each change as a *CloudEvent* that includes the row's current schema, previous values, and new values, serialized as either native JSON or Avro Binary. Requires [PREVIEW_FEATURES database scoped configuration](../t-sql/statements/alter-database-scoped-configuration-transact-sql.md#preview-features). Microsoft Entra authentication is available to instances enabled by Azure Arc or running on an Azure VM starting with Cumulative Update 3 (CU3). |
 | [Data API builder (DAB)](/azure/data-api-builder/overview) | Connect apps to the database over [automatic REST](/azure/data-api-builder/concept/rest/overview) or [GraphQL endpoints](/azure/data-api-builder/concept/graphql/overview). |
 | [External REST endpoint invocation](../relational-databases/system-stored-procedures/sp-invoke-external-rest-endpoint-transact-sql.md) | With a call to the system stored procedure [sp_invoke_external_rest_endpoint](../relational-databases/system-stored-procedures/sp-invoke-external-rest-endpoint-transact-sql.md), you can:<br /><br />- Call REST/GraphQL endpoints from other Azure services<br />- Have data processed via an Azure Function<br />- Update a Power BI dashboard<br />- Call an on-premises REST endpoint<br />- Talk to Azure OpenAI services |
-| [Fuzzy string matching](../relational-databases/fuzzy-string-match/overview.md) | Check if two strings are similar, and calculate the difference between two strings. Requires [PREVIEW_FEATURES database scoped configuration](../t-sql/statements/alter-database-scoped-configuration-transact-sql.md#preview-features). |
+| [Fuzzy string matching](../relational-databases/fuzzy-string-match/overview.md) | Check if two strings are similar, and calculate the difference between two strings. |
 | [JSON data in SQL Server](../relational-databases/json/json-data-sql-server.md#sql-server-2025-changes) | Use SQL Server built-in functions and operators with JSON data stored in a native binary format:<br /><br />- Parse JSON text and read or modify values.<br />- Transform arrays of JSON objects into table format.<br />- Run any Transact-SQL query on the converted JSON objects.<br />- Format the results of Transact-SQL queries in JSON format.<br />- For more information and examples, see [JSON data type](../t-sql/data-types/json-data-type.md). |
 | New Chinese collations | New Chinese collations in database compatibility version 160 support GB18030-2022 standard. |
-| [Regular expressions](../relational-databases/regular-expressions/overview.md) | Define a search pattern for text with a sequence of characters. Query SQL Server with regex to find, replace, or validate text data. |
-| [Regular expressions functions](../t-sql/functions/regular-expressions-functions-transact-sql.md) | Match complex patterns and manipulate data in SQL Server with regular expressions. |
+| [Regular expressions functions](../relational-databases/regular-expressions/overview.md) | Define a search pattern for text with a sequence of characters. Query SQL Server with regex to find, replace, or validate text data. |
 | [SQL MCP Server](/azure/data-api-builder/mcp/overview) | Connect custom and [Foundry agents](/azure/data-api-builder/mcp/quickstart-azure-ai-foundry) to the database with a secure MCP Server. |
 
 
@@ -137,6 +136,7 @@ The following sections identify features that are improved or introduced in [!IN
 | New feature or update | Details |
 | --- | --- |
 | **Always On availability groups** | |
+| [Extend an availability group to Azure SQL Managed Instance (preview)](/azure/azure-sql/managed-instance/managed-instance-link-extend-availability-group) | Starting with SQL Server 2025 Cumulative Update 9 (CU9), extend an Always On availability group containing multiple databases to Azure SQL Managed Instance by replicating all its databases through one Managed Instance link. Every SQL Server replica requires CU9 or later and multiple-database link mode enabled. |
 | [Availability group asynchronous page request dispatching improvement](../database-engine/availability-groups/windows/failover-and-failover-modes-always-on-availability-groups.md#asynchronous-page-request-dispatching-improvement) | Perform asynchronous page requests and in batches during failover recovery. Enabled by default. |
 | [Allow database to switch to resolving state](../database-engine/availability-groups/windows/failover-and-failover-modes-always-on-availability-groups.md#databases-switch-to-resolving-state-after-a-failure) | After a failure to read the persisted configuration data due to network service interruption. |
 | [Configure AG group commit wait in milliseconds](../database-engine/configure-windows/availability-group-commit-time-server-configuration-options.md) | Set `availability group commit time` in milliseconds for an availability group replica so that transactions are sent to the secondary replica faster. |
@@ -234,10 +234,10 @@ The [intelligent query processing (IQP)](../relational-databases/performance/int
 | [UNISTR](../t-sql/functions/unistr-transact-sql.md) | Specify Unicode encoding values. Returns Unicode characters. |
 | [PRODUCT](../t-sql/functions/product-aggregate-transact-sql.md) | The `PRODUCT()` aggregate function calculates the product of a set of values. |
 | [CURRENT_DATE](../t-sql/functions/current-date-transact-sql.md) | Returns the current database system date as a date value. |
-| [EDIT_DISTANCE](../t-sql/functions/edit-distance-transact-sql.md) | Calculates the number of insertions, deletions, substitutions, and transpositions needed to transform one string to another. Requires [PREVIEW_FEATURES database scoped configuration](../t-sql/statements/alter-database-scoped-configuration-transact-sql.md#preview-features). |
-| [EDIT_DISTANCE_SIMILARITY](../t-sql/functions/edit-distance-similarity-transact-sql.md) | Calculates a similarity value ranging from 0 (indicating no match) to 100 (indicating full match). Requires [PREVIEW_FEATURES database scoped configuration](../t-sql/statements/alter-database-scoped-configuration-transact-sql.md#preview-features). |
-| [JARO_WINKLER_DISTANCE](../t-sql/functions/jaro-winkler-distance-transact-sql.md) | Calculates the edit distance between two strings giving preference to strings that match from the beginning for a set prefix length. Returns **float**. Requires [PREVIEW_FEATURES database scoped configuration](../t-sql/statements/alter-database-scoped-configuration-transact-sql.md#preview-features). |
-| [JARO_WINKLER_SIMILARITY](../t-sql/functions/jaro-winkler-similarity-transact-sql.md) | Calculates a similarity value ranging from 0 (indicating no match) to 100 (indicating full match). Returns **int**. Requires [PREVIEW_FEATURES database scoped configuration](../t-sql/statements/alter-database-scoped-configuration-transact-sql.md#preview-features). |
+| [EDIT_DISTANCE](../t-sql/functions/edit-distance-transact-sql.md) | Calculates the number of insertions, deletions, substitutions, and transpositions needed to transform one string to another. |
+| [EDIT_DISTANCE_SIMILARITY](../t-sql/functions/edit-distance-similarity-transact-sql.md) | Calculates a similarity value ranging from 0 (indicating no match) to 100 (indicating full match). |
+| [JARO_WINKLER_DISTANCE](../t-sql/functions/jaro-winkler-distance-transact-sql.md) | Calculates the edit distance between two strings giving preference to strings that match from the beginning for a set prefix length. Returns **float**. |
+| [JARO_WINKLER_SIMILARITY](../t-sql/functions/jaro-winkler-similarity-transact-sql.md) | Calculates a similarity value ranging from 0 (indicating no match) to 100 (indicating full match). Returns **int**. |
 | - [BASE64_ENCODE](../t-sql/functions/base64-encode-transact-sql.md)<br />- [BASE64_DECODE](../t-sql/functions/base64-decode-transact-sql.md) | Convert binary data into a text format that's safe for transmission across various systems. It can be used in diverse ways as it ensures that your binary data, such as images or files, remains intact during transfer, even when passing through text-only systems. |
 | [&#124;&#124; (String concatenation)](../t-sql/language-elements/string-concatenation-pipes-transact-sql.md) | Concatenate expressions with `expression || expression`. |
 | [PREVIEW_FEATURES](../t-sql/statements/alter-database-scoped-configuration-transact-sql.md#preview-features) database scoped configuration | Enables features not intended for general availability at the time this version of [!INCLUDE [ssnoversion-md](../includes/ssnoversion-md.md)] releases for general availability. Review these features in [release notes](sql-server-2025-release-notes.md). |
@@ -303,7 +303,7 @@ For changes related to SQL Server Integration Services, see [What's New in SQL S
 
 **Master Data Services** (MDS) is discontinued in this version of [!INCLUDE [ssNoVersion](../includes/ssnoversion-md.md)]. We continue to support MDS in [!INCLUDE [sssql22-md](../includes/sssql22-md.md)] and earlier versions.
 
-**Synapse Link** is discontinued in this version of [!INCLUDE [ssNoVersion](../includes/ssnoversion-md.md)]. Use [Mirroring in Fabric](/fabric/database/mirrored-database/overview) instead. For more information, see [Mirroring in Fabric – What's new](https://aka.ms/IntroMirroringSQL).
+**Synapse Link** is discontinued in this version of [!INCLUDE [ssNoVersion](../includes/ssnoversion-md.md)]. Use [Mirroring in Fabric](/fabric/database/mirrored-database/overview) instead. For more information, see [Mirroring for SQL Server in Microsoft Fabric (Preview)](https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/mirroring-for-sql-server-in-microsoft-fabric-preview/5172765).
 
 **Purview access policies** (DevOps policies and data owner policies) are discontinued in this version of SQL Server. Use [Fixed server roles](../relational-databases/security/authentication-access/server-level-roles.md#fixed-server-level-roles-introduced-in-sql-server-2022) instead.
 

@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_207"
 description: A query error in SQL Server regarding an invalid column name. See an explanation of the error and possible resolutions.
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -109,9 +109,9 @@ Verify the following information and correct the statement as appropriate.
   
 -   The WHEN NOT MATCHED BY SOURCE clause in the MERGE statement refers to a value that can be accessed. Modify the MERGE statement so that at least one row is returned by the source table in the WHEN NOT MATCHED BY SOURCE clause. For example, you might need to add or revise the search condition specified for the clause. Alternatively, you can modify the clause to specify a value that does not reference the source table. For example, `WHEN NOT MATCHED BY SOURCE THEN UPDATE SET TargetTable.Col1 = <expression, or other available value>`.  
   
-## See Also  
-[MERGE &#40;Transact-SQL&#41;](~/t-sql/statements/merge-transact-sql.md)  
-[FROM &#40;Transact-SQL&#41;](~/t-sql/queries/from-transact-sql.md)  
-[SELECT &#40;Transact-SQL&#41;](~/t-sql/queries/select-transact-sql.md)  
-[UPDATE &#40;Transact-SQL&#41;](~/t-sql/queries/update-transact-sql.md)  
-  
+## Related content
+
+- [MERGE (Transact-SQL)](../../t-sql/statements/merge-transact-sql.md)
+- [FROM clause plus JOIN, APPLY, PIVOT (Transact-SQL)](../../t-sql/queries/from-transact-sql.md)
+- [SELECT (Transact-SQL)](../../t-sql/queries/select-transact-sql.md)
+- [UPDATE (Transact-SQL)](../../t-sql/queries/update-transact-sql.md)

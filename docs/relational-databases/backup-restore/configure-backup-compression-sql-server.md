@@ -1,8 +1,8 @@
 ---
 title: "Configure Backup Compression (SQL Server)"
 description: This article describes how to over override the server-level default when creating a single backup or scheduling a series of routine backups in SQL Server.
-author: MashaMSFT
-ms.author: mathoma
+author: dnethi
+ms.author: dinethi
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: backup-restore
@@ -50,7 +50,6 @@ Beginning with [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)], use [Integ
          You can control the backup compression behavior of log backups.  
   
   
-## See Also  
- [Backup Compression &#40;SQL Server&#41;](../../relational-databases/backup-restore/backup-compression-sql-server.md)  
-  
-  
+## Related content
+
+- [Backup compression (SQL Server)](backup-compression-sql-server.md)

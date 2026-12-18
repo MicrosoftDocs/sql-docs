@@ -1,8 +1,8 @@
 ---
 title: "MERGE function - natively compiled stored procedure"
 description: Use this sample to learn how to simulate the Transact-SQL MERGE statement in a natively compiled module.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 07/01/2020
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -133,7 +133,7 @@ go
     ****/  
 ```
 
-## See Also  
- [Migration Issues for Natively Compiled Stored Procedures](./a-guide-to-query-processing-for-memory-optimized-tables.md)   
- [Transact-SQL Constructs Not Supported by In-Memory OLTP](../../relational-databases/in-memory-oltp/transact-sql-constructs-not-supported-by-in-memory-oltp.md)  
-  
+## Related content
+
+- [A Guide to Query Processing for Memory-Optimized Tables](a-guide-to-query-processing-for-memory-optimized-tables.md)
+- [Transact-SQL Constructs Not Supported by In-Memory OLTP](transact-sql-constructs-not-supported-by-in-memory-oltp.md)

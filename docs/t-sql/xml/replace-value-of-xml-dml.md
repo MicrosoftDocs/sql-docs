@@ -1,9 +1,9 @@
 ---
 title: replace value of (XML DML)
 description: "The 'replace value of' XML DML statement updates the value of a node in an XML document."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 07/18/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -160,6 +160,9 @@ This example replaces values in a manufacturing instructions document stored in 
 
 In the example, you first create a table (`T`) with a typed XML column in the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database. You then copy a manufacturing instructions XML instance from the `Instructions` column in the `ProductModel` table into table `T`. Insertions are then applied to XML in table `T`.
 
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -228,4 +231,3 @@ This example uses `cast` when replacing `LotSize` value. `cast` is required when
 - [Create instances of XML data](../../relational-databases/xml/create-instances-of-xml-data.md)
 - [xml Data Type Methods](xml-data-type-methods.md)
 - [XML Data Modification Language (XML DML)](xml-data-modification-language-xml-dml.md)
-

@@ -1,8 +1,8 @@
 ---
 title: "Connect to an availability group listener"
 description: "Contains information about connecting to an Always On availability group listener, such as how to connect to the primary replica, a read-only secondary replica, use TLS/SSL, and Kerberos."
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 03/24/2026
 ms.service: sql
 ms.subservice: availability-groups
@@ -192,7 +192,6 @@ For more information about manual registration of an SPN for SQL Server, see [Re
 
 ## Related content
 
-- [Read-only workloads](overview-of-always-on-availability-groups-sql-server.md)
-- [Backups](configure-backup-on-availability-replicas-sql-server.md)
-- [Availability group monitoring strategies](monitoring-of-availability-groups-sql-server.md)
 - [What is an Always On availability group?](overview-of-always-on-availability-groups-sql-server.md)
+- [Configure backups on secondary replicas of an Always On availability group](configure-backup-on-availability-replicas-sql-server.md)
+- [Tools to monitor Always On availability groups](monitoring-of-availability-groups-sql-server.md)

@@ -1,9 +1,9 @@
 ---
 title: SQL Server Backup to URL for Azure Blob Storage
 description: Learn about the concepts, requirements, and components necessary for SQL Server to use the Azure Blob Storage as a backup destination.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: wiassaf, hudequei, randolphwest, dpless, dinethi
+author: dnethi
+ms.author: dinethi
+ms.reviewer: wiassaf, hudequei, dpless, dinethi
 ms.date: 02/09/2026
 ms.service: sql
 ms.subservice: backup-restore
@@ -443,6 +443,9 @@ The following examples create [!INCLUDE [ssNoVersion](../../includes/ssnoversion
            WITH IDENTITY = '<mystorageaccountname>', SECRET = '<mystorageaccountaccesskey>';
    ```
 
+> [!NOTE]
+> The credential is case sensitive and must match the storage account name, which requires a lowercase name.
+
 <a id="complete"></a>
 
 ### Perform a full database backup
@@ -491,6 +494,6 @@ GO
 
 ## Related content
 
-- [SQL Server back up to URL for Microsoft Azure Blob Storage best practices and troubleshooting](sql-server-backup-to-url-best-practices-and-troubleshooting.md)
+- [SQL Server backup to URL for Microsoft Azure Blob Storage best practices and troubleshooting](sql-server-backup-to-url-best-practices-and-troubleshooting.md)
 - [Back up and restore: System databases (SQL Server)](back-up-and-restore-of-system-databases-sql-server.md)
 - [Tutorial: Use Azure Blob Storage with SQL Server](../tutorial-use-azure-blob-storage-service-with-sql-server.md)

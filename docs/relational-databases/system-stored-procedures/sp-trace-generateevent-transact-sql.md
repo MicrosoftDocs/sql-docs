@@ -1,9 +1,9 @@
 ---
 title: "sp_trace_generateevent (Transact-SQL)"
 description: Fires a user-defined event to a trace or an event session.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -132,4 +132,3 @@ SELECT CAST (0x5B007B0022004900640022003A0031002C002200440061007400610022003A002
 - [sys.fn_trace_geteventinfo (Transact-SQL)](../system-functions/sys-fn-trace-geteventinfo-transact-sql.md)
 - [sp_trace_setevent (Transact-SQL)](sp-trace-setevent-transact-sql.md)
 - [SQL Trace](../sql-trace/sql-trace.md)
-

@@ -1,8 +1,8 @@
 ---
 title: "sys.extended_procedures (Transact-SQL)"
 description: sys.extended_procedures contains a row for each object that is an extended stored procedure.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 04/12/2024
 ms.service: sql
 ms.subservice: system-objects
@@ -34,5 +34,5 @@ Contains a row for each object that is an extended stored procedure, with `sys.a
 
 ## Related content
 
-- [Object Catalog Views (Transact-SQL)](object-catalog-views-transact-sql.md)
+- [Object catalog views (Transact-SQL)](object-catalog-views-transact-sql.md)
 - [System catalog views (Transact-SQL)](catalog-views-transact-sql.md)

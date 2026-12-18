@@ -1,8 +1,8 @@
 ---
 title: Rowset properties and behaviors (Native Client OLE DB provider)
 description: "Rowset Properties and Behaviors (Native Client OLE DB provider)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -14,7 +14,7 @@ helpviewer_keywords:
   - "OLE DB rowsets, properties"
 ---
 # Rowset Properties and Behaviors (Native Client OLE DB provider)
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   These are the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client OLE DB provider rowset properties.  
   
@@ -92,7 +92,6 @@ helpviewer_keywords:
 |SSPROP_QP_NOTIFICATION_OPTIONS|Column: No<br /><br /> R/W: Read/write<br /><br /> Type: VT_BSTR<br /><br /> Default: Empty string<br /><br /> Description: The query notification options. These are specified in a string with `name=value`. The user is responsible for creating the service and reading notifications off of the queue. The syntax of the query notifications options string is:<br /><br /> `service=<service-name>[;(local database=<database>&#124;broker instance=<broker instance>)]`<br /><br /> For example:<br /><br /> `service=mySSBService;local database=mydb`|  
 |SSPROP_QP_NOTIFICATION_TIMEOUT|Column: No<br /><br /> R/W: Read/write<br /><br /> Type: VT_UI4<br /><br /> Default: 432000 seconds (5 days)<br /><br /> Minimum: 1 seconds<br /><br /> Maximum: 2^31-1 seconds<br /><br /> Description: The number of seconds that the query notification is to remain active.|  
   
-## See Also  
- [Rowsets](../../relational-databases/native-client-ole-db-rowsets/rowsets.md)  
-  
-  
+## Related content
+
+- [Rowsets (Native Client OLE DB provider)](rowsets.md)

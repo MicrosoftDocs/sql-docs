@@ -16,25 +16,15 @@ f1_keywords:
   - "sql13.swb.tableproperties.changetracking.f1"
   - "sql13.swb.tableproperties.general.f1"
   - "sql13.swb.tableproperties.filetable.f1"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 
 # Table Properties - SSMS
 
-[!INCLUDE [sqlserver2016-asdb-asdbmi-asa-pdw-fabricsqldb](../../includes/applies-to-version/sqlserver2016-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [sqlserver2016-asdb-asdbmi-asa-fabricsqldb](../../includes/applies-to-version/sqlserver2016-asdb-asdbmi-asa-fabricsqldb.md)]
 
   This topic describes the table properties that are displayed in the Table Properties dialog box in [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)]. For more information about how to display these properties, see [View the Table Definition](../../relational-databases/tables/view-the-table-definition.md).  
   
- **In This Topic**  
-  
-1.  [General Page](#GeneralPage)  
-  
-2.  [Change Tracking Page](#ChangeTracking)  
-  
-3.  [File Table Page](#FileTable)  
-  
-4.  [Storage Page](#Storage)  
-
 ##  <a name="GeneralPage"></a> General Page  
  **Database**  
  The name of the database containing this table.  
@@ -167,7 +157,7 @@ monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >
   
  The FILESTREAM partition scheme must be symmetric to the scheme that is specified in the **Partition scheme** option.  
   
-## See Also  
- [View the Table Definition](../../relational-databases/tables/view-the-table-definition.md)   
- [Modify Columns &#40;Database Engine&#41;](../../relational-databases/tables/modify-columns-database-engine.md)  
-  
+## Related content
+
+- [View the Table Definition](view-the-table-definition.md)
+- [Modify columns](modify-columns-database-engine.md)

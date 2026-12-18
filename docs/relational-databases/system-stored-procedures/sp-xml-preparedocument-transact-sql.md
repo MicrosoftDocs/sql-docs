@@ -1,9 +1,9 @@
 ---
 title: "sp_xml_preparedocument (Transact-SQL)"
 description: "Reads the XML text provided as input, parses the text by using the MSXML parser, and provides the parsed document."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -167,7 +167,6 @@ EXECUTE sp_xml_preparedocument
 - [XML stored procedures (Transact-SQL)](xml-stored-procedures-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
 - [OPENXML (Transact-SQL)](../../t-sql/functions/openxml-transact-sql.md)
-- [sys.dm_exec_xml_handles (Transact-SQL)](../system-dynamic-management-views/sys-dm-exec-xml-handles-transact-sql.md)
+- [sys.dm_exec_xml_handles (Transact-SQL)](../system-dynamic-management-objects/sys-dm-exec-xml-handles-transact-sql.md)
 - [sp_xml_removedocument (Transact-SQL)](sp-xml-removedocument-transact-sql.md)
 - [nodes() Method (xml Data Type)](../../t-sql/xml/nodes-method-xml-data-type.md)
-

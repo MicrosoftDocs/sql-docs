@@ -3,7 +3,7 @@ title: "go-mssqldb Always Encrypted"
 description: "Use Always Encrypted with the go-mssqldb driver and local certificate, Windows Certificate Store, or Azure Key Vault key providers."
 author: dlevy-msft
 ms.author: dlevy
-ms.date: 04/30/2026
+ms.date: 09/15/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -136,7 +136,7 @@ func main() {
     _, err = db.ExecContext(ctx,
         "INSERT INTO Patients (Name, SSN) VALUES (@p1, @p2)",
         sql.Named("p1", "Alice"),
-        sql.Named("p2", "123-45-6789"))
+        sql.Named("p2", "987-65-4321"))
     if err != nil {
         log.Fatal(err)
     }
@@ -170,6 +170,6 @@ For general parameter type guidance, see [Data type mappings](data-type-mappings
 
 ## Related content
 
-- [Always Encrypted (Database Engine)](../../relational-databases/security/encryption/always-encrypted-database-engine.md)
-- [Connection options](connection-options.md)
-- [Microsoft Entra ID authentication](entra-authentication.md)
+- [Always Encrypted](../../relational-databases/security/encryption/always-encrypted-database-engine.md)
+- [go-mssqldb connection options](connection-options.md)
+- [Microsoft Entra ID authentication with go-mssqldb](entra-authentication.md)

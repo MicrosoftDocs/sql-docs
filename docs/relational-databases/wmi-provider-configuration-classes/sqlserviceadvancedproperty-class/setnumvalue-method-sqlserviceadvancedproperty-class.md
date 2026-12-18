@@ -1,8 +1,8 @@
 ---
 title: "SetNumValue Method (SqlServiceAdvancedProperty)"
 description: "SetNumValue Method (SqlServiceAdvancedProperty Class)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/03/2017"
 ms.service: sql
 ms.subservice: wmi
@@ -40,7 +40,6 @@ object.SetNumValue(NumValue)
 ## Remarks  
  The property value type must be numeric to be able to set the property to a numeric value.  
   
-## See Also  
- [Starting and Stopping Services](https://technet.microsoft.com/library/ms174886\(v=sql.105\).aspx)  
-  
-  
+## Related content
+
+- [Starting and Stopping Services](https://technet.microsoft.com/library/ms174886\(v=sql.105\).aspx)

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_register_custom_scripting (Transact-SQL)"
 description: sp_register_custom_scripting registers a stored procedure or Transact-SQL script file that is executed when a schema change occurs.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -82,4 +82,4 @@ Only members of the **sysadmin** fixed server role, the **db_owner** fixed datab
 
 ## Related content
 
-- [sp_unregister_custom_scripting (Transact-SQL)](sp-unregister-custom-scripting-transact-sql.md)
+- [sys.sp_unregister_custom_scripting (Transact-SQL)](sp-unregister-custom-scripting-transact-sql.md)

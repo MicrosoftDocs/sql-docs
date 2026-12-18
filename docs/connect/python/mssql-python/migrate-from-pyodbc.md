@@ -3,7 +3,8 @@ title: Migrate from pyodbc to mssql-python
 description: Guide for migrating existing Python applications from pyodbc to the mssql-python driver for Microsoft SQL.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/17/2026
+ms.reviewer: vanto
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -27,7 +28,7 @@ The mssql-python driver is Microsoft's first-party Python driver for Microsoft S
 | ODBC driver required | Yes | No |
 | Connection pooling | External | Built-in |
 | Minimum Python | 3.6 | 3.10 |
-| `callproc()` | Supported | Not implemented |
+| `callproc()` | Not implemented | Not implemented |
 | Autocommit default | Off | Off |
 
 ## Basic migration steps
@@ -60,7 +61,7 @@ Before (pyodbc, requires ODBC driver):
 conn = pyodbc.connect(
     "DRIVER={ODBC Driver 18 for SQL Server};"
     "SERVER=localhost;"
-    "DATABASE=AdventureWorks2022;"
+    "DATABASE=AdventureWorks2025;"
     "Trusted_Connection=yes;"
 )
 ```
@@ -115,20 +116,18 @@ cursor.executemany("INSERT INTO #MigrateDemo (ID, Name) VALUES (?, ?)", data)
 
 ## Stored procedure migration
 
-The mssql-python driver doesn't implement `callproc()`. The following sections show how to use `EXECUTE` instead.
+Neither pyodbc nor the mssql-python driver implements `callproc()`. Both call stored procedures with `execute()` and an `EXECUTE` statement.
 
 ### Use EXECUTE for stored procedures
-
-The pyodbc driver supports `callproc()`, but the mssql-python driver doesn't. Use `EXECUTE` instead:
 
 Before (pyodbc):
 
 ```python
-cursor.callproc("dbo.uspGetEmployeeManagers", (5,))
+cursor.execute("EXECUTE dbo.uspGetEmployeeManagers @BusinessEntityID = ?", (5,))
 results = cursor.fetchall()
 ```
 
-After (mssql-python):
+After (mssql-python), with a named `pyformat` parameter:
 
 ```python
 cursor.execute(
@@ -141,17 +140,7 @@ print(f"Got {len(results)} rows")
 
 ### Output parameters
 
-Use T-SQL variables to capture output values instead of relying on `callproc()` output parameters:
-
-Before (pyodbc, using callproc):
-
-```python
-params = (category_id, pyodbc.SQL_INTEGER)
-cursor.callproc("dbo.GetProductCount", params)
-count = params[1].value
-```
-
-After (mssql-python, using T-SQL variables):
+Use T-SQL variables to capture output values, the same pattern that pyodbc code uses:
 
 ```python
 cursor.execute(
@@ -175,7 +164,7 @@ The following sections cover specific pyodbc features and their mssql-python equ
 
 | pyodbc keyword | mssql-python keyword | Notes |
 | --------------- | --------------------- | ------- |
-| `DRIVER={...}` | Not needed | The ODBC driver is bundled internally. |
+| `DRIVER={...}` | Not needed | The ODBC driver is installed automatically as a package dependency. |
 | `SERVER=` | `Server=` | No behavior change. |
 | `DATABASE=` | `Database=` | No behavior change. |
 | `Trusted_Connection=` | `Trusted_Connection=` | No behavior change. |
@@ -201,7 +190,7 @@ conn.autocommit = True
 
 ### Bulk inserts
 
-To speed up large `INSERT` batches, pyodbc users set `fast_executemany = True`. The mssql-python driver already optimizes `executemany` for parameterized batches, so moderate inserts need no special flag. For large data loads, prefer `bulkcopy()`, which streams rows over the bulk-copy protocol and is much faster than issuing individual `INSERT` statements. For the full workflow, see [Use bulk copy](bulk-copy.md).
+To speed up large `INSERT` batches, pyodbc users set `fast_executemany = True`. The mssql-python driver already optimizes `executemany` for parameterized batches, so you don't need a special flag. For bulk loads, use `bulkcopy()`, which streams rows over the bulk-copy protocol instead of sending one `INSERT` statement per row. For the full workflow, see [Use bulk copy](bulk-copy.md).
 
 pyodbc:
 
@@ -367,7 +356,7 @@ def get_orders(customer_id: int, start_date: date):
     conn = pyodbc.connect(
         "DRIVER={ODBC Driver 18 for SQL Server};"
         "SERVER=localhost;"
-        "DATABASE=AdventureWorks2022;"
+        "DATABASE=AdventureWorks2025;"
         "Trusted_Connection=yes;"
     )
     cursor = conn.cursor()
@@ -403,7 +392,7 @@ from datetime import date
 def get_orders(customer_id: int, start_date: date):
     conn = mssql_python.connect(
         "Server=localhost;"
-        "Database=AdventureWorks2022;"
+        "Database=AdventureWorks2025;"
         "Trusted_Connection=yes;"
     )
     cursor = conn.cursor()
@@ -480,8 +469,8 @@ def compare_results(pyodbc_conn_str: str, mssql_conn_str: str, query: str):
 
 ## Related content
 
-- [Migrate from pymssql](migrate-from-pymssql.md)
-- [Installation](installation.md)
-- [Connection strings](connection-strings.md)
-- [Executing queries](executing-queries.md)
-- [Stored procedures](stored-procedures.md)
+- [Migrate from pymssql to mssql-python](migrate-from-pymssql.md)
+- [Install mssql-python](installation.md)
+- [Connection strings for mssql-python](connection-strings.md)
+- [Execute queries with mssql-python](executing-queries.md)
+- [Call stored procedures with mssql-python](stored-procedures.md)

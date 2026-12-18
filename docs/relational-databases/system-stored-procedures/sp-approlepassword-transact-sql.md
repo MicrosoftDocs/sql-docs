@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_approlepassword (Transact-SQL)"
 description: sp_approlepassword changes the password of an application role in the current database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -73,6 +73,6 @@ EXECUTE sp_approlepassword 'PayrollAppRole', 'B3r12-36';
 
 - [Security stored procedures (Transact-SQL)](security-stored-procedures-transact-sql.md)
 - [Application Roles](../security/authentication-access/application-roles.md)
-- [sp_addapprole (Transact-SQL)](sp-addapprole-transact-sql.md)
-- [sp_setapprole (Transact-SQL)](sp-setapprole-transact-sql.md)
+- [sys.sp_addapprole (Transact-SQL)](sp-addapprole-transact-sql.md)
+- [sys.sp_setapprole (Transact-SQL)](sp-setapprole-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

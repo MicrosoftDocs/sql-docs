@@ -1,8 +1,8 @@
 ---
 title: "OlapConnection function (olapR)"
 description: "OlapConnection constructs a OlapConnection object."
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: 07/15/2019
 ms.service: sql
 ms.subservice: machine-learning
@@ -65,11 +65,6 @@ ms.custom: sfi-ropc-nochange
 
 
 
-## See also
-
-[Query](Query.md), [executeMD](ExecuteMD.md), [execute2D](Execute2D.md), [explore](Explore.md)
-
-
 ## Examples
 
  ```
@@ -80,3 +75,9 @@ ms.custom: sfi-ropc-nochange
   olapCnn <- OlapConnection(cnnstr)
 ```
 
+## Related content
+
+- [Query: olapR Query Construction](Query.md)
+- [executeMD: olapR executeMD Methods](ExecuteMD.md)
+- [execute2D: olapR execute2D Methods](Execute2D.md)
+- [explore: olapR explore Method](Explore.md)

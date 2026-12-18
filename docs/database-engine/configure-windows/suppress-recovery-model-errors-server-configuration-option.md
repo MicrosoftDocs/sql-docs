@@ -3,7 +3,7 @@ title: "Server Configuration: suppress recovery model errors"
 description: "Suppress recovery model errors"
 author: MladjoA
 ms.author: mlandzic
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -47,5 +47,5 @@ GO
 ## Related content
 
 - [Server configuration options](server-configuration-options-sql-server.md)
-- [sp_configure](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
 - [RECONFIGURE (Transact-SQL)](../../t-sql/language-elements/reconfigure-transact-sql.md)

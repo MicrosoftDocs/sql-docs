@@ -1,8 +1,8 @@
 ---
 title: "Creating, Altering, and Removing Indexes"
 description: "Creating, Altering, and Removing Indexes"
-author: "markingmyname"
-ms.author: "maghan"
+author: pochiraju
+ms.author: rajpo
 ms.date: 01/11/2019
 ms.service: sql
 ms.topic: "reference"
@@ -355,7 +355,6 @@ $i.IndexedColumns.Add($ic)
 $i.Create()  
 ```  
   
-## See Also  
- <xref:Microsoft.SqlServer.Management.Smo.Index>  
-  
-  
+## Related content
+
+- <xref:Microsoft.SqlServer.Management.Smo.Index>

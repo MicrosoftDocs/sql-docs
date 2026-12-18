@@ -1,9 +1,9 @@
 ---
 title: "TYPE Directive in FOR XML Queries"
 description: Learn how to use the TYPE directive with the FOR XML clause to request that the result of a query be returned as XML data.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -30,6 +30,9 @@ The following examples illustrate the use of the TYPE directive with FOR XML que
 ### Retrieving FOR XML query results as xml type
 
 The following query retrieves customer contact information from the `Contacts` table. Because the `TYPE` directive is specified in `FOR XML`, the result is returned as **xml** type.
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;
@@ -146,7 +149,6 @@ SELECT (SELECT XmlCol.query('/Root')
 GO
 ```
 
-## See also
+## Related content
 
-- [FOR XML &#40;SQL Server&#41;](../../relational-databases/xml/for-xml-sql-server.md)
-
+- [FOR XML (SQL Server)](for-xml-sql-server.md)

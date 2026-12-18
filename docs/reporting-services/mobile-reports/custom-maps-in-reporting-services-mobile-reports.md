@@ -3,7 +3,7 @@ title: "Custom maps in Reporting Services mobile reports"
 description: Learn about geographic maps in SQL Server Mobile Report Publisher, defined in a format known as ESRI shapefiles.
 
 
-ms.reviewer: maghan
+ms.reviewer: vanto
 ms.date: 09/25/2024
 ms.service: reporting-services
 ms.subservice: mobile-reports
@@ -45,4 +45,4 @@ Creating and editing shapefiles is a complex process that is beyond the scope of
 ## Related content
 
 - [Maps in Reporting Services mobile reports](maps-in-reporting-services-mobile-reports.md)
-- [Create and publish mobile reports with SQL Server Mobile Report Publisher](create-mobile-reports-with-sql-server-mobile-report-publisher.md)
+- [Create mobile reports with SQL Server Mobile Report Publisher](create-mobile-reports-with-sql-server-mobile-report-publisher.md)

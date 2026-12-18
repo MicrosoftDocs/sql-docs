@@ -1,8 +1,8 @@
 ---
 title: "View and Modify Push Subscription Properties"
 description: "View and Modify Push Subscription Properties"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -129,6 +129,6 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017"
   
 ## Related content
 
-- [View information and perform tasks using Replication Monitor](../../relational-databases/replication/monitor/view-information-and-perform-tasks-replication-monitor.md)
-- [Replication Security Best Practices](../../relational-databases/replication/security/replication-security-best-practices.md)
-- [Subscribe to Publications](../../relational-databases/replication/subscribe-to-publications.md)
+- [View information and perform tasks using Replication Monitor](monitor/view-information-and-perform-tasks-replication-monitor.md)
+- [Replication Security Best Practices](security/replication-security-best-practices.md)
+- [Subscribe to Publications](subscribe-to-publications.md)

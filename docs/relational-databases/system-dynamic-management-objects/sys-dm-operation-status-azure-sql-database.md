@@ -3,7 +3,7 @@ title: "sys.dm_operation_status"
 description: The sys.dm_operation_status dynamic management view displays information about operations performed on databases.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 09/11/2025
 ms.service: azure-sql-database
 ms.topic: "reference"
@@ -35,8 +35,8 @@ The sys.dm_operation_status dynamic management view displays information about o
 | `major_resource_id` | **sql_variant** | Name of the [!INCLUDE[ssSDS](../../includes/sssds-md.md)] on which the operation is performed. Not null. |
 | `minor_resource_id` | **sql_variant** | For internal use only. Not null. |
 | `operation` | **nvarchar(60)** | Operation performed on a [!INCLUDE[ssSDS](../../includes/sssds-md.md)], such as `CREATE` or `ALTER`. |
-| `state` | **tinyint** | The state of the operation.<br /><br />0 = Pending<br />1 = In progress<br />2 = Completed<br />3 = Failed<br />4 = Cancel in progress<br />5 = Cancelled |
-| `state_desc` | **nvarchar(120)** | `PENDING` = operation is waiting for resource or quota availability.<br /><br />`IN_PROGRESS` = operation has started and is in progress.<br /><br />`COMPLETED` = operation completed successfully.<br /><br />`FAILED` = operation failed. See the `error_desc` column for details.<br /><br />`CANCEL_IN_PROGRESS` = operation is in the process of being cancelled.<br /><br />`CANCELLED` = operation stopped at the request of the user. |
+| `state` | **tinyint** | The state of the operation.<br /><br />0 = Pending<br />1 = In progress<br />2 = Completed<br />3 = Failed<br />4 = Cancel in progress<br />5 = Canceled |
+| `state_desc` | **nvarchar(120)** | `PENDING` = operation is waiting for resource or quota availability.<br /><br />`IN_PROGRESS` = operation has started and is in progress.<br /><br />`COMPLETED` = operation completed successfully.<br /><br />`FAILED` = operation failed. See the `error_desc` column for details.<br /><br />`CANCEL_IN_PROGRESS` = operation is in the process of being canceled.<br /><br />`CANCELLED` = operation stopped at the request of the user. |
 | `percent_complete` | **int** | Percentage of operation that has completed. Valid values are listed below. Not null.<br /><br />`0` = Operation not started<br /><br />`50` = Operation in progress. For restore operations, this will be a value between `1` to `99`, indicating how far along the operation is in percent.<br /><br />`100` = Operation complete |
 | `error_code` | **int** | Code indicating the error that occurred during a failed operation. If the value is 0, it indicates that the operation completed successfully. |
 | `error_desc` | **nvarchar(2048)** | Description of the error that occurred during a failed operation. |
@@ -89,7 +89,7 @@ ORDER BY start_time DESC;
 
 ## Related content
 
-- [Geo-Replication Dynamic Management Views and Functions (Azure SQL Database)](geo-replication-dynamic-management-views-and-functions-azure-sql-database.md)
-- [sys.dm_geo_replication_link_status (Azure SQL Database)](sys-dm-geo-replication-link-status-azure-sql-database.md)
+- [Geo-replication dynamic management views and functions](geo-replication-dynamic-management-views-and-functions-azure-sql-database.md)
+- [sys.dm_geo_replication_link_status (Azure SQL Database and Azure SQL Managed Instance)](sys-dm-geo-replication-link-status-azure-sql-database.md)
 - [sys.geo_replication_links (Azure SQL Database)](../system-views/sys-geo-replication-links-azure-sql-database.md)
 - [ALTER DATABASE (Transact-SQL)](../../t-sql/statements/alter-database-transact-sql.md)

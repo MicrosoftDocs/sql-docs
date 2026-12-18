@@ -1,8 +1,8 @@
 ---
 title: "Restore and recovery of memory-optimized tables"
 description: Learn how restoring a database that uses memory-optimized tables in SQL Server differs from restoring a database that uses only disk-based tables.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "12/31/2017"
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -57,6 +57,6 @@ Memory-optimized tables can generally be loaded into memory at the speed of I/O,
   
 -   Large memory-optimized tables with one or more nonclustered indexes can cause high CPU utilization. Unlike a hash index whose bucket count is sized at create time, nonclustered indexes grow dynamically.  
   
-## See also  
- [Backup, Restore, and Recovery of Memory-Optimized Tables](/previous-versions/sql/sql-server-2016/dn624160(v=sql.130))  
-  
+## Related content
+
+- [Backup, Restore, and Recovery of Memory-Optimized Tables](/previous-versions/sql/sql-server-2016/dn624160(v=sql.130))

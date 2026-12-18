@@ -1,9 +1,9 @@
 ---
 title: "Use the BINARY BASE64 Option"
 description: Learn how to use the BINARY BASE64 option in a SQL query to return binary data in the base64 encoding format.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -60,7 +60,6 @@ Expect the following good result:
 <MyTable Col1="1" Col2="Bw==" />
 ```
 
-## See also
+## Related content
 
-[Use AUTO Mode with FOR XML](../../relational-databases/xml/use-auto-mode-with-for-xml.md)
-
+- [Use AUTO mode with FOR XML](use-auto-mode-with-for-xml.md)

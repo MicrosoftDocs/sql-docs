@@ -3,7 +3,7 @@ title: Configure an availability group listener for SQL Server on Linux virtual 
 description: Learn about setting up an availability group listener in SQL Server on Linux virtual machines in Azure.
 author: aravindmahadevan-ms
 ms.author: armaha
-ms.reviewer: amitkh-msft, randolphwest
+ms.reviewer: amitkh-msft
 ms.date: 11/29/2023
 ms.service: azure-vm-sql-server
 ms.subservice: hadr
@@ -16,7 +16,7 @@ ms.custom:
 
 [!INCLUDE [appliesto-sqlvm](../../includes/appliesto-sqlvm.md)]
 
-This tutorial will go over steps on how to create an availability group (AG) listener for your SQL Servers on Linux virtual machines (VMs) in Azure, for Red Hat Enterprise Linux (RHEL), SUSE Linux Enterprise Server (SLES), and Ubuntu.
+This tutorial will go over steps on how to create an availability group (AG) listener for your SQL Server on Linux virtual machines (VMs) in Azure, for Red Hat Enterprise Linux (RHEL), SUSE Linux Enterprise Server (SLES), and Ubuntu.
 
 You'll learn how to:
 

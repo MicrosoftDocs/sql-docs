@@ -1,8 +1,8 @@
 ---
 title: "Replication Monitor"
 description: "Reference guide for replication monitor pages and dialog boxes in SQL Server, including monitoring Publishers, Distributors, publications, and subscriptions."
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 02/24/2026
 ms.service: sql
 ms.subservice: replication
@@ -96,4 +96,4 @@ These pages configure how data is filtered and displayed in Replication Monitor.
 
 ## Related content
 
-- [Start the replication monitor](../../relational-databases/replication/monitor/start-the-replication-monitor.md)
+- [Start the Replication Monitor](monitor/start-the-replication-monitor.md)

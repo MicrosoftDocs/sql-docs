@@ -1,8 +1,8 @@
 ---
 title: "Prepare and Execute a Statement (ODBC)"
 description: "Prepare and Execute a Statement (ODBC)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -12,7 +12,7 @@ helpviewer_keywords:
   - "statement preparation"
 ---
 # Prepare and Execute a Statement (ODBC)
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
     
 ### To prepare a statement once, and then execute it multiple times  
@@ -103,6 +103,6 @@ helpviewer_keywords:
   
     -   If data-at-execution input parameters are used, SQLExecute returns SQL_NEED_DATA. Send the data in chunks by using SQLParamData and SQLPutData.  
   
-## See Also  
- [Executing Queries How-to Topics &#40;ODBC&#41;](../../../relational-databases/native-client-odbc-how-to/execute-queries/executing-queries-how-to-topics-odbc.md)  
-  
+## Related content
+
+- [Executing Queries How-to Topics (ODBC)](executing-queries-how-to-topics-odbc.md)

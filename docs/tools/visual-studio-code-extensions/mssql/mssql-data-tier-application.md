@@ -2,8 +2,8 @@
 title: Overview of the Data-Tier Application Experience
 titleSuffix: MSSQL Extension for Visual Studio Code
 description: Learn how to use the Data-tier Application experience in the MSSQL extension for Visual Studio Code to work with DACPAC and BACPAC files.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.reviewer: tsiddique, roblescarlos
 ms.date: 05/25/2026
 ms.service: sql
@@ -33,7 +33,7 @@ To use the Data-tier Application features, install the MSSQL extension for Visua
 
 1. In Visual Studio Code, select the **Extensions** icon to view available extensions.
 
-   :::image type="content" source="media/mssql-data-tier-application/data-tier-application-install.png" alt-text="Screenshot of installing the MSSQL extension in Visual Studio Code.":::
+   :::image type="content" source="media/mssql-data-tier-application/data-tier-application-install.png" alt-text="Screenshot of installing the MSSQL extension for Visual Studio Code.":::
 
 1. Search for the **SQL Server (mssql)** extension and select it to view its details. Select **Install** to add the extension.
 

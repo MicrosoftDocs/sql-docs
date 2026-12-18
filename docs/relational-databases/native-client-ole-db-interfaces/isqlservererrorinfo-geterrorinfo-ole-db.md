@@ -1,8 +1,8 @@
 ---
 title: "ISQLServerErrorInfo::GetErrorInfo (Native Client OLE DB provider)"
 description: "ISQLServerErrorInfo::GetErrorInfo (Native Client OLE DB provider)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -13,7 +13,7 @@ apiname: "ISQLServerErrorInfo::GetErrorInfo (OLE DB)"
 apitype: "COM"
 ---
 # ISQLServerErrorInfo::GetErrorInfo (Native Client OLE DB Provider)
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT]
 > [!INCLUDE[snac-removed-oledb-only](../../includes/snac-removed-oledb-only.md)]
@@ -80,6 +80,6 @@ SSERRORINFO;
   
  Pointers in the structure reference addresses in the string returned in the *ppErrorStrings* argument.  
   
-## See Also  
- [RAISERROR &#40;Transact-SQL&#41;](../../t-sql/language-elements/raiserror-transact-sql.md)  
-  
+## Related content
+
+- [RAISERROR (Transact-SQL)](../../t-sql/language-elements/raiserror-transact-sql.md)

@@ -55,17 +55,18 @@ USER_ID ( [ 'user' ] )
 ## Examples  
  The following example returns the identification number for the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] user `Harold`.  
   
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql
 USE AdventureWorks2022;  
 SELECT USER_ID('Harold');  
 GO  
 ```  
   
-## See Also  
- [USER_NAME &#40;Transact-SQL&#41;](../../t-sql/functions/user-name-transact-sql.md)   
- [sys.database_principals &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-database-principals-transact-sql.md)   
- [DATABASE_PRINCIPAL_ID &#40;Transact-SQL&#41;](../../t-sql/functions/database-principal-id-transact-sql.md)   
- [Security Functions &#40;Transact-SQL&#41;](../../t-sql/functions/security-functions-transact-sql.md)  
-  
-  
+## Related content
 
+- [USER_NAME (Transact-SQL)](user-name-transact-sql.md)
+- [sys.database_principals (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-principals-transact-sql.md)
+- [DATABASE_PRINCIPAL_ID (Transact-SQL)](database-principal-id-transact-sql.md)
+- [Security Functions (Transact-SQL)](security-functions-transact-sql.md)

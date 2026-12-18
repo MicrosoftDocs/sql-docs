@@ -1,8 +1,8 @@
 ---
 title: "Database Element for Configuration (DTA)"
 description: In the dta utility, the Database element for Configuration specifies the database against which you want to evaluate a configuration.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.date: 03/01/2017
 ms.service: sql
 ms.subservice: tools-other
@@ -51,7 +51,6 @@ Specifies the database against which you want the Database Engine Tuning Advisor
 ## Example  
  For a usage example of this **Database** element, see the [XML Input File Sample with User-specified Configuration &#40;DTA&#41;](../../tools/dta/xml-input-file-sample-with-user-specified-configuration-dta.md).  
   
-## See Also  
- [XML Input File Reference &#40;Database Engine Tuning Advisor&#41;](../../tools/dta/xml-input-file-reference-database-engine-tuning-advisor.md)  
-  
-  
+## Related content
+
+- [XML Input File Reference (Database Engine Tuning Advisor)](xml-input-file-reference-database-engine-tuning-advisor.md)

@@ -4,8 +4,9 @@ titleSuffix: Azure SQL Database & Azure SQL Managed Instance
 description: Learn how Azure SQL Database & Azure SQL Managed Instance support storing full database backups for up to 10 years via the long-term retention policy.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: dinethi, mathoma, randolphwest, strrodic
-ms.date: 03/06/2026
+ms.reviewer: dinethi, strrodic
+ms.date: 11/06/2026
+ai-usage: ai-assisted
 ms.service: azure-sql
 ms.subservice: backup-restore
 ms.topic: concept-article
@@ -32,7 +33,7 @@ By using the LTR feature, you can store specified full SQL Database and SQL Mana
 
 > [!NOTE]  
 > - In Azure SQL Database, you can [configure long-term retention backups as immutable](backup-immutability.md).
-> - In Azure SQL Managed Instance, it's not currently possible to configure backups as [immutable](/azure/storage/blobs/immutable-storage-overview). LTR backups are nonmodifiable, but you can delete them through Azure portal, Azure CLI, PowerShell, or REST API. As a workaround in Azure SQL Managed Instance, you can take [copy-only database backups](/sql/relational-databases/backup-restore/copy-only-backups-sql-server?view=azuresqldb-mi-current&preserve-view=true) and retain them in your own Azure Storage account as an immutable file.
+> - In Azure SQL Managed Instance, you can [configure long-term retention backups as immutable](../managed-instance/backup-immutability.md). This feature is in preview.
 
 To enable LTR, you can define a policy using a combination of four parameters: weekly backup retention (W), monthly backup retention (M), yearly backup retention (Y), and week of the year (WeekOfYear). If you specify W, one backup every week is copied to long-term storage. If you specify M, the first backup of each month is copied to the long-term storage. If you specify Y, one backup during the week specified by WeekOfYear is copied to the long-term storage. If the specified WeekOfYear is in the past when the policy is configured, the first LTR backup is created the following year. Each backup is kept in long-term storage according to the policy parameters that are configured when the LTR backup is created.
 
@@ -110,6 +111,49 @@ If you're using active geo-replication or failover groups as your business conti
 
 When the original primary database recovers from an outage that caused the failover, it becomes the new secondary. Therefore, the backup creation won't resume on the new secondary, and the existing LTR policy doesn't take effect until it becomes the primary again.
 
+## Network security perimeter and LTR restore (preview)
+
+> [!NOTE]  
+> A [network security perimeter](network-security-perimeter.md) (preview) applies to Azure SQL Database only. Azure SQL Managed Instance isn't an onboarded resource, so this section doesn't apply to it. For the current list, see [Onboarded private link resources](/azure/private-link/network-security-perimeter-concepts#onboarded-private-link-resources).
+
+LTR restore is a platform-managed operation that restores a database from a long-term backup to a target logical server. When either logical server belongs to a perimeter, the restore is subject to the perimeter's access rules.
+
+The service checks outbound access on the source server, when that server still exists, and inbound access on the target server. If the source logical server was deleted, only the target-side inbound check can run.
+
+### Supported configurations
+
+LTR restore works in both transition and enforced mode. In transition mode, restores succeed without access rules. Configure the rules before you switch to enforced mode.
+
+In enforced mode, these configurations are supported:
+
+| Source server | Target server | Access rules required |
+| --- | --- | --- |
+| In a perimeter | In the same perimeter | None. Access between resources in the same perimeter is always allowed. |
+| In a perimeter | In a different perimeter | Outbound on the source, inbound on the target. |
+| In a perimeter | Not in a perimeter | Outbound on the source. |
+| Not in a perimeter | In a perimeter | Inbound on the target. |
+| Deleted | In a perimeter | Inbound on the target. |
+| Not in a perimeter | Not in a perimeter | None. |
+
+LTR restore doesn't require a managed identity.
+
+### Configure access rules for an LTR restore
+
+1. [Associate each logical server with its perimeter](network-security-perimeter.md#get-started) if you haven't already. Skip this step for a server that stays outside a perimeter or for a deleted source server.
+1. If the source server is in a perimeter and the target server isn't in the same perimeter, add an outbound rule on the source profile with **Destination type** set to **FQDN** and the target server's fully qualified domain name.
+1. If the target server is in a perimeter and the source server isn't in the same perimeter, add an inbound rule on the target profile. The restore request comes from the Azure SQL management infrastructure, not from the source server. In the rule, allow one of these sources:
+   - The subscription ID of the source server (recommended).
+   - The [service tag](/azure/private-link/configure-network-security-perimeter-service-tag) (recommended).
+   - IP address ranges. For the public cloud, [Azure IP Ranges and Service Tags - Public Cloud](https://www.microsoft.com/download/details.aspx?id=56519) lists each service tag and its IP address ranges. The service tag name is `SqlManagement`. Microsoft doesn't publish these ranges by region, so allow all of them.
+1. With the servers still in transition mode, run a restore and check the [network security perimeter diagnostic logs](/azure/private-link/network-security-perimeter-diagnostic-logs) for unexpected denials.
+1. Switch to enforced mode only after all diagnostic checks have passed.
+
+### Limitations and behavior differences
+
+- You can't delete a logical server that has LTR backups while its perimeter association is in enforced mode. Immutable LTR backups also block deletion, whether or not the server is in a perimeter. For more information, see [Immutable long-term backups and deleting logical servers](backup-immutability.md#immutable-long-term-backups-and-deleting-logical-servers).
+- If you delete a source server while its association is in transition mode, the service can no longer read that server's perimeter metadata, so it can only validate the target side of a restore. Account for this gap if you rely on source-side validation as a control.
+- In transition mode, a restore succeeds even when the required rules are missing. In enforced mode, the same restore is blocked.
+
 ## Configure long-term backup retention
 
 > [!IMPORTANT]
@@ -124,7 +168,6 @@ When a restore request is initiated in the final seven days of the LTR retention
 
 [!INCLUDE [hyperscale-cross-tier-restore-note](../includes/hyperscale-cross-tier-restore-note.md)]
 
-
 In Azure SQL Managed Instance, you can use SQL Agent jobs to schedule [copy-only database backups](/sql/relational-databases/backup-restore/copy-only-backups-sql-server?view=azuresqldb-mi-current&preserve-view=true) and move them to your own storage account as an alternative to: 
 - Keep backups for longer than 10 years. 
 - Keep daily copies of your databases for longer than 35 days.
@@ -132,6 +175,9 @@ In Azure SQL Managed Instance, you can use SQL Agent jobs to schedule [copy-only
 
 > [!TIP]  
 > If you're using LTR backups to meet compliance or other mission-critical requirements, consider conducting periodic recovery drills to verify that LTR backups can be restored, and that the restore results in the expected database state.
+
+> [!NOTE]
+> LTR backups depend on successful full backups. A full transaction log can prevent a scheduled full backup, which can prevent an LTR backup. Change data capture (CDC), and other features that prevent transaction log truncation, can delay an LTR backup, which only succeeds after the full backup succeeds. Evaluate features that prevent transaction log truncation and consider temporarily disabling them until backup operations recover.
 
 ## Next step
 
@@ -150,3 +196,4 @@ Because database backups protect data from accidental corruption or deletion, th
 - [Automated backups in Azure SQL Database](automated-backups-overview.md?view=azuresql-db&preserve-view=true)
 - [Automated backups in Azure SQL Managed Instance](../managed-instance/automated-backups-overview.md?view=azuresql-mi&preserve-view=true)
 - [Modifiable configuration reference for Azure SQL Database](modifiable-configuration-reference.md)
+- [Network security perimeter for Azure SQL Database (preview)](network-security-perimeter.md)

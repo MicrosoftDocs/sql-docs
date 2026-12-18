@@ -3,7 +3,7 @@ title: "Set Project Options (Db2ToSQL)"
 description: Learn how to set project level options in SSMA for Db2.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 09/24/2024
 ms.service: sql
 ms.subservice: ssma
@@ -54,7 +54,7 @@ In SSMA, you can configure default settings for all projects. These settings are
 
    - Select migration project type for which settings are required to be viewed or changed from **Migration Target Version** dropdown list select **General** at the bottom of the left pane, and then select Conversion or Migration.
 
-   - To select a predefined mode, in the **Mode** dropdown list box, select **Default**, **Optimistic**, or **Full**.
+   - To select a predefined mode, in the **Mode** dropdown list, select **Default**, **Optimistic**, or **Full**.
 
    - To specify custom settings, select or enter the new settings or values.
 
@@ -66,7 +66,7 @@ You can also customize settings for the current project. These settings are save
 
 1. In the **Project Settings** dialog box, use one of the following procedures:
 
-   - To select a predefined mode, in the **Mode** dropdown list box, select **Default**, **Optimistic**, or **Full**.
+   - To select a predefined mode, in the **Mode** dropdown list, select **Default**, **Optimistic**, or **Full**.
 
    - To specify a custom mode, in the **Mode** box, select **Custom**, and then select the appropriate project settings.
 
@@ -74,5 +74,5 @@ You can also customize settings for the current project. These settings are save
 
 ## Related content
 
-- [Map Db2 and SQL Server Data Types (Db2ToSQL)](mapping-db2-and-sql-server-data-types-db2tosql.md)
-- [Convert Db2 schemas (Db2ToSQL)](converting-db2-schemas-db2tosql.md)
+- [Map Db2 and SQL Server data types](mapping-db2-and-sql-server-data-types-db2tosql.md)
+- [Convert Db2 schemas](converting-db2-schemas-db2tosql.md)

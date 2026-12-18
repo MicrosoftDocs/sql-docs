@@ -2,8 +2,8 @@
 title: XML Input File Sample with Inline Workload
 titleSuffix: DTA
 description: This article contains a sample XML input file sample with inline workload to use for tuning workloads to use with Database Engine Tuning Advisor.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.date: 03/14/2017
 ms.service: sql
 ms.subservice: tools-other
@@ -26,8 +26,8 @@ Copy and paste this sample of an XML input file that specifies a workload with t
 
 `USE database_name` statements can be specified in the inline workload that is contained in the **EventString** element.
 
-## See Also
+## Related content
 
-- [Start and Use the Database Engine Tuning Advisor](../../relational-databases/performance/start-and-use-the-database-engine-tuning-advisor.md)
-- [View and Work with the Output from the Database Engine Tuning Advisor](../../relational-databases/performance/view-and-work-with-the-output-from-the-database-engine-tuning-advisor.md)
-- [XML Input File Reference &#40;Database Engine Tuning Advisor&#41;](../../tools/dta/xml-input-file-reference-database-engine-tuning-advisor.md)
+- [Start and use the Database Engine Tuning Advisor](../../relational-databases/performance/start-and-use-the-database-engine-tuning-advisor.md)
+- [View and Work with the Output from the Database Engine Tuning Advisor (DTA)](../../relational-databases/performance/view-and-work-with-the-output-from-the-database-engine-tuning-advisor.md)
+- [XML Input File Reference (Database Engine Tuning Advisor)](xml-input-file-reference-database-engine-tuning-advisor.md)

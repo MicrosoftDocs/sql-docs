@@ -1,8 +1,8 @@
 ---
 title: "Start SQL Server in Single-User Mode"
 description: "Learn about single-user mode in SQL Server. See when it is useful and how to use the startup option -m to start an instance of SQL Server in this mode."
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 07/15/2025
 ms.service: sql
 ms.subservice: configuration
@@ -90,10 +90,10 @@ To get around the problem use the following procedure:
 
 ## Related content
 
-- [Restore the master database on Linux in single-user mode](../../linux/sql-server-linux-restore-master-database-in-single-user-mode.md)
+- [Restore the master database on Linux in single-user mode](../../linux/business-continuity/backup-restore/restore-master-database-single-user-mode.md)
 - [Start, Stop, or Pause the SQL Server Agent Service](/ssms/agent/start-stop-or-pause-the-sql-server-agent-service)
 - [Diagnostic connection for database administrators](diagnostic-connection-for-database-administrators.md)
-- [sqlcmd Utility](../../tools/sqlcmd/sqlcmd-utility.md)
+- [sqlcmd utility](../../tools/sqlcmd/sqlcmd-utility.md)
 - [CHECKPOINT (Transact-SQL)](../../t-sql/language-elements/checkpoint-transact-sql.md)
-- [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
 - [Database Engine Service startup options](database-engine-service-startup-options.md)

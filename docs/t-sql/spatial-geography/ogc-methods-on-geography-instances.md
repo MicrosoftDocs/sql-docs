@@ -74,7 +74,7 @@ These methods access specific points and curves within a geography instance.
 | Method | Description |
 | --- | --- |
 | [STStartPoint](../../t-sql/spatial-geography/ststartpoint-geography-data-type.md) | Returns the start point of a geography instance (for LineString types). |
-| [STEndpoint](../../t-sql/spatial-geography/stendpoint-geography-data-type.md) | Returns the end point of a geography instance (for LineString types). |
+| [STEndpoint](../../t-sql/spatial-geography/stendpoint-geography-data-type.md) | Returns the endpoint of a geography instance (for LineString types). |
 | [STPointN](../../t-sql/spatial-geography/stpointn-geography-data-type.md) | Returns a specified point from a geography instance. |
 | [STCurveN &#40;geography Data Type&#41;](../../t-sql/spatial-geography/stcurven-geography-data-type.md) | Returns the specified curve from a geography instance that's a LineString, CircularString, or CompoundCurve. |
 | [STCurveToLine &#40;geography Data Type&#41;](../../t-sql/spatial-geography/stcurvetoline-geography-data-type.md) | Returns a polygonal approximation of a geography instance containing circular arc segments. |
@@ -125,10 +125,8 @@ These methods test the validity and properties of geography instances.
 
 ## Related content
 
-- [Extended Methods on Geography Instances](../../t-sql/spatial-geography/extended-methods-on-geography-instances.md)
-- [OGC Static Geography Methods](../../t-sql/spatial-geography/ogc-static-geography-methods.md)
-- [Extended Static Geography Methods](../../t-sql/spatial-geography/extended-static-geography-methods.md)
+- [Extended methods on geography instances](extended-methods-on-geography-instances.md)
+- [OGC Static Geography Methods](ogc-static-geography-methods.md)
+- [Extended Static Geography Methods](extended-static-geography-methods.md)
 - [Spatial Data Types Overview](../../relational-databases/spatial/spatial-data-types-overview.md)
-- [Create, Construct, and Query geography Instances](../../relational-databases/spatial/create-construct-and-query-geography-instances.md)  
-  
-  
+- [Create, Construct, and Query geography instances](../../relational-databases/spatial/create-construct-and-query-geography-instances.md)

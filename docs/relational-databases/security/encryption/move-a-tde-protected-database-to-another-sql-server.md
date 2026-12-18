@@ -1,8 +1,8 @@
 ---
 title: "Move a TDE-Protected Database to Another SQL Server"
 description: Describes how to protect a database using transparent data encryption (TDE) and then move the database to another instance of SQL Server using SQL Server Management Studio (SSMS) or Transact-SQL (T-SQL).
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/07/2025
 ms.service: sql
@@ -334,4 +334,4 @@ For more information, see:
 
 - [Database detach and attach (SQL Server)](../../databases/database-detach-and-attach-sql-server.md)
 - [Transparent data encryption for SQL Database, SQL Managed Instance, and Azure Synapse Analytics](/azure/azure-sql/database/transparent-data-encryption-tde-overview)
-- [sp_detach_db (Transact-SQL)](../../system-stored-procedures/sp-detach-db-transact-sql.md)
+- [sys.sp_detach_db (Transact-SQL)](../../system-stored-procedures/sp-detach-db-transact-sql.md)

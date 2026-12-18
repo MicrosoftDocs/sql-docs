@@ -3,7 +3,7 @@ title: "Database Properties (Configurations Page)"
 description: "Learn how to use the Configurations tab in the Database Properties dialog box to view or modify a database scoped option."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest, erinstellato 
+ms.reviewer: erinstellato
 ms.date: 01/07/2025
 ms.service: sql
 ms.subservice: configuration
@@ -36,4 +36,4 @@ Displays the option value for all secondary databases.
 
 ## Related content
 
-- [sys.database_scoped_configurations](../system-catalog-views/sys-database-scoped-configurations-transact-sql.md)
+- [sys.database_scoped_configurations (Transact-SQL)](../system-catalog-views/sys-database-scoped-configurations-transact-sql.md)

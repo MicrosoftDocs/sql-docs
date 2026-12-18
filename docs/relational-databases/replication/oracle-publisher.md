@@ -1,8 +1,8 @@
 ---
 title: "Oracle Publisher"
 description: "Oracle Publisher"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -33,4 +33,4 @@ f1_keywords:
   
 ## Related content
 
-- [Create a Publication from an Oracle Database](../../relational-databases/replication/publish/create-a-publication-from-an-oracle-database.md)
+- [Create a Publication from an Oracle Database](publish/create-a-publication-from-an-oracle-database.md)

@@ -1,9 +1,9 @@
 ---
 title: "Add Replica to an Availability Group (SSMS)"
 description: Add a replica to an Always On availability group using the wizard found in SQL Server Management Studio.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 11/18/2025
 ms.service: sql
 ms.subservice: availability-groups
@@ -122,4 +122,4 @@ Also requires `CONTROL ON ENDPOINT` permission if you want to allow Add Replica 
 
 - [What is an Always On availability group?](overview-of-always-on-availability-groups-sql-server.md)
 - [Prerequisites, restrictions, and recommendations for Always On availability groups](prereqs-restrictions-recommendations-always-on-availability.md)
-- [Add a secondary replica to an Always On availability group](add-a-secondary-replica-to-an-availability-group-sql-server.md)
+- [Add a secondary replica to an Always On Availability Group](add-a-secondary-replica-to-an-availability-group-sql-server.md)

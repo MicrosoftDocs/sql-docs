@@ -1,9 +1,9 @@
 ---
 title: "MIN (Transact-SQL)"
 description: MIN returns the minimum of all values of the specified expression in a group.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 11/18/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -19,11 +19,11 @@ helpviewer_keywords:
   - "values [SQL Server], minimum"
 dev_langs:
   - TSQL
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # MIN (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Returns the minimum of all values of the specified expression in a group. Can be followed by the [OVER](../queries/select-over-clause-transact-sql.md) clause.
 
@@ -147,7 +147,7 @@ Shipping and Receiving        9.00                  19.2308               10.871
 Tool Design                   8.62                  29.8462               23.5054               6
 ```
 
-## Examples: Azure Synapse Analytics and Analytics Platform System (PDW)
+## Examples: Azure Synapse Analytics
 
 ### C. Use MIN
 
@@ -192,7 +192,7 @@ LeastExpensiveProduct SalesOrderID
 
 ## Related content
 
-- [Aggregate Functions (Transact-SQL)](aggregate-functions-transact-sql.md)
+- [Aggregate functions (Transact-SQL)](aggregate-functions-transact-sql.md)
 - [MAX (Transact-SQL)](max-transact-sql.md)
 - [Logical functions - LEAST (Transact-SQL)](logical-functions-least-transact-sql.md)
 - [SELECT - OVER clause (Transact-SQL)](../queries/select-over-clause-transact-sql.md)

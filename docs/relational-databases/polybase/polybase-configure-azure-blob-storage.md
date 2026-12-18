@@ -1,9 +1,9 @@
 ---
 title: "Access External Data: Azure Blob Storage - PolyBase"
 description: The article uses PolyBase on a SQL Server instance with Azure Blob Storage. PolyBase is suited for ad hoc queries of external tables and data import/export.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: hudequei, randolphwest
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: hudequei
 ms.date: 12/03/2025
 ms.service: sql
 ms.subservice: polybase
@@ -82,7 +82,7 @@ To query the data in your Hadoop data source, you must define an external table 
 1. Create a database master key (DMK) on the database. The DMK is required to encrypt the credential secret.
 
    ```sql
-   CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<strong password>';
+   CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<password>';
    ```
 
 1. Create a database scoped credential for Azure Blob Storage; `IDENTITY` can be anything as it's not used.
@@ -152,7 +152,7 @@ To query the data in your Hadoop data source, you must define an external table 
 1. Create a database master key (DMK) on the database. The DMK is required to encrypt the credential secret.
 
    ```sql
-   CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<strong password>';
+   CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<password>';
    ```
 
 1. Create a database scoped credential for Azure Blob Storage using a shared access signature (SAS); `IDENTITY` can be anything as it's not used.

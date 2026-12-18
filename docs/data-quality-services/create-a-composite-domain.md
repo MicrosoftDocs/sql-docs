@@ -23,15 +23,19 @@ ms.custom:
   
  After creating a composite domain, you can change the properties of the composite domain, attach a reference data service to the domain, create cross-domain rules, or create value relations. To do so, select the composite domain in the **Domain** list of the **Domain Management** page, and select the appropriate tab.  
   
-##  <a name="BeforeYouBegin"></a> Before You Begin  
+<a id="BeforeYouBegin"></a>
+<a id="Prerequisites"></a>
+
+## Prerequisites
+
+To create a composite domain, you must have created and opened a knowledge base, and you must have created at least two single domains to add to the composite domain.  
   
-###  <a name="Prerequisites"></a> Prerequisites  
- To create a composite domain, you must have created and opened a knowledge base, and you must have created at least two single domains to add to the composite domain.  
-  
-###  <a name="Security"></a> Security  
-  
-####  <a name="Permissions"></a> Permissions  
- You must have the dqs_kb_editor or the dqs_administrator role on the DQS_MAIN database to create a composite domain.  
+<a id="Security"></a>
+<a id="Permissions"></a>
+
+## Permissions
+
+You must have the dqs_kb_editor or the dqs_administrator role on the DQS_MAIN database to create a composite domain.  
   
 ##  <a name="ParsingKnowledgeDiscoveryActivity"></a> Create a Composite Domain in the Knowledge Discovery Activity  
   
@@ -43,9 +47,9 @@ ms.custom:
   
 4.  On the **Map** page, specify a connection to the data source. For more information, see [Perform Knowledge Discovery](../data-quality-services/perform-knowledge-discovery.md).  
   
-5.  In the **Mappings** table, select a source column from the drop-down list for the **Source Column** column of an empty row. Make sure that the source column contains composite domain addressed by two existing single domains. If no corresponding single domains exists, click the **Create a Domain** icon.  
+5.  In the **Mappings** table, select a source column from the dropdown list for the **Source Column** column of an empty row. Make sure that the source column contains composite domain addressed by two existing single domains. If no corresponding single domains exists, click the **Create a Domain** icon.  
   
-6.  In the **Mappings** table, select a source column from the drop-down list for the **Source Column** column of an empty row. Ensure that the source column contains composite domain parts of which are addressed by two existing single domains. If no corresponding single domains exist, click the **Create a Domain** icon to create them. For more information, see [Create a Domain](../data-quality-services/create-a-domain.md).  
+6.  In the **Mappings** table, select a source column from the dropdown list for the **Source Column** column of an empty row. Ensure that the source column contains composite domain parts of which are addressed by two existing single domains. If no corresponding single domains exist, click the **Create a Domain** icon to create them. For more information, see [Create a Domain](../data-quality-services/create-a-domain.md).  
   
 7.  Click the **Create a Composite** Domain icon.  
   

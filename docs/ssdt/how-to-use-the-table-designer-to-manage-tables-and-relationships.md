@@ -1,9 +1,9 @@
 ---
 title: Using Table Designer to Manage Tables and Relationships
 description: Become familiar with Table Designer. See how to use this tool to create and edit database table structure and to view relationships among database objects.
-author: dzsquared
-ms.author: drskwier
-ms.reviewer: randolphwest
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: vanto
 ms.date: 09/09/2025
 ms.service: sql
 ms.subservice: ssdt
@@ -52,4 +52,4 @@ The designer consists of the Columns Grid, Script pane, and Context pane. The Co
 
 ## Related content
 
-- [How to: Create Database Objects Using Table Designer](how-to-create-database-objects-using-table-designer.md)
+- [How to: Create database objects using Table Designer](how-to-create-database-objects-using-table-designer.md)

@@ -1,8 +1,8 @@
 ---
 title: "Modules and Prologs (XQuery)"
 description: Learn which specifications are not supported when declaring a namespace in an XQuery prolog.
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: xml
@@ -47,7 +47,6 @@ dev_langs:
  [XQuery Prolog](../xquery/modules-and-prologs-xquery-prolog.md)  
  Describes the XQuery prolog.  
   
-## See Also  
- [XQuery Language Reference &#40;SQL Server&#41;](../xquery/xquery-language-reference-sql-server.md)  
-  
-  
+## Related content
+
+- [XQuery Language Reference (SQL Server)](xquery-language-reference-sql-server.md)

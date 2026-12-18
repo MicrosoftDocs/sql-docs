@@ -13,11 +13,11 @@ helpviewer_keywords:
   - "OGC Methods on Geometry Instances [SQL Server]"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ai-usage: ai-assisted
 ---
 # OGC methods on geometry instances
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 SQL Server's **geometry** data type implements methods defined by the Open Geospatial Consortium (OGC) Simple Features for SQL Specification version 1.1.0. These standardized methods ensure that spatial calculations conform to industry standards and work consistently with other geospatial applications.
 
@@ -71,7 +71,7 @@ These methods access specific points and curves within a geometry instance.
 | Method | Description |
 | --- | --- |
 | [STStartPoint](../../t-sql/spatial-geometry/ststartpoint-geometry-data-type.md) | Returns the start point of a geometry instance (for LineString types). |
-| [STEndpoint](../../t-sql/spatial-geometry/stendpoint-geometry-data-type.md) | Returns the end point of a geometry instance (for LineString types). |
+| [STEndpoint](../../t-sql/spatial-geometry/stendpoint-geometry-data-type.md) | Returns the endpoint of a geometry instance (for LineString types). |
 | [STPointN](../../t-sql/spatial-geometry/stpointn-geometry-data-type.md) | Returns a specified point from a geometry instance. |
 | [STPointOnSurface](../../t-sql/spatial-geometry/stpointonsurface-geometry-data-type.md) | Returns an arbitrary point guaranteed to be within a geometry instance. |
 | [STCurveN &#40;geometry Data Type&#41;](../../t-sql/spatial-geometry/stcurven-geometry-data-type.md) | Returns the specified curve from a geometry instance that's a LineString, CircularString, or CompoundCurve. |
@@ -143,10 +143,8 @@ These methods test the validity and properties of geometry instances.
 
 ## Related content
 
-- [Extended Methods on Geometry Instances](../../t-sql/spatial-geometry/extended-methods-on-geometry-instances.md)
-- [OGC Static Geometry Methods](../../t-sql/spatial-geometry/ogc-static-geometry-methods.md)
-- [Extended Static Geometry Methods](../../t-sql/spatial-geometry/extended-static-geometry-methods.md)
+- [Extended methods on geometry instances](extended-methods-on-geometry-instances.md)
+- [OGC Static Geometry Methods](ogc-static-geometry-methods.md)
+- [Extended Static Geometry Methods](extended-static-geometry-methods.md)
 - [Spatial Data Types Overview](../../relational-databases/spatial/spatial-data-types-overview.md)
-- [Create, Construct, and Query geometry Instances](../../relational-databases/spatial/create-construct-and-query-geometry-instances.md)  
-  
-  
+- [Create, construct, and query geometry instances](../../relational-databases/spatial/create-construct-and-query-geometry-instances.md)

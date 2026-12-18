@@ -3,8 +3,8 @@ title: "CREATE DATABASE SCOPED CREDENTIAL (Transact-SQL)"
 description: Creates a database credential used by the database to access to the external location, anytime the database is performing an operation that requires access.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest, wiassaf
-ms.date: 03/27/2026
+ms.reviewer: wiassaf
+ms.date: 09/16/2026
 ms.service: sql
 ms.subservice: t-sql
 ms.topic: reference
@@ -25,11 +25,11 @@ helpviewer_keywords:
 dev_langs:
   - "TSQL"
 ai-usage: ai-assisted
-monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=aps-pdw-2016 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # CREATE DATABASE SCOPED CREDENTIAL (Transact-SQL)
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 Creates a database credential. A database credential isn't mapped to a server login or database user. The database uses the credential to access the external resource, when it performs an operation that requires access.
 
@@ -78,15 +78,19 @@ Specifies the name of the account to use when connecting outside the server.
 | --- | --- | --- | --- |
 | **Shared Access Signature (SAS)** | `CREATE DATABASE SCOPED CREDENTIAL <credential_name> WITH IDENTITY = 'SHARED ACCESS SIGNATURE', SECRET = 'secret';` | SQL Server 2022 and later, Azure SQL Managed Instance, Azure Synapse Analytics, Azure SQL Database | |
 | **Managed Identity** | `CREATE DATABASE SCOPED CREDENTIAL <credential_name> WITH IDENTITY = 'MANAGED IDENTITY';` | Azure SQL Database, Azure SQL Managed Instance, SQL Server 2025 with Azure Arc | To enable Azure Arc, see [Managed identity for SQL Server enabled by Azure Arc](../../sql-server/azure-arc/managed-identity.md) |
+| **Database-level managed identity** | `CREATE DATABASE SCOPED CREDENTIAL <credential_name> WITH IDENTITY = 'DATABASE MANAGED IDENTITY';` | Azure SQL Database <sup>2</sup> | Uses the user-assigned managed identity assigned to the database, instead of the identity shared by the logical server. See [Use database-level managed identity with Azure SQL Database](/azure/azure-sql/database/database-level-managed-identity) |
+| **Database-level federated client identity** | `CREATE DATABASE SCOPED CREDENTIAL <credential_name> WITH IDENTITY = 'DATABASE FEDERATED CLIENT IDENTITY';` | Azure SQL Database <sup>2</sup> | Authenticates to storage in another tenant, using the federated client identity configured on the database. See [Use database-level managed identity with Azure SQL Database](/azure/azure-sql/database/database-level-managed-identity) |
 | **Microsoft Entra pass-through authentication via User Identity** | `CREATE DATABASE SCOPED CREDENTIAL <credential_name> WITH IDENTITY = 'USER IDENTITY';` | [!INCLUDE [Azure SQL Database](../../includes/applies-to-version/_asdb.md)], [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)] <sup>1</sup> | In Azure Synapse, see [User sign-in with Microsoft Entra pass-through authentication](/entra/identity/hybrid/connect/how-to-connect-pta) |
 | **S3 Access Key Basic authentication** | `CREATE DATABASE SCOPED CREDENTIAL <credential_name> WITH IDENTITY = 'S3 ACCESS KEY', SECRET = '<accesskey>:<secretkey>';` | SQL Server 2022 and later versions | |
 | **ODBC Data sources or Kerberos (MIT KDC)** | `CREATE DATABASE SCOPED CREDENTIAL <credential_name> WITH IDENTITY = '<identity_name>', SECRET = '<secret>'`; | SQL Server 2019 and later versions | |
 
 <sup>1</sup> In [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], if you don't specify a database-scoped credential, the authentication method defaults to 'USER IDENTITY' and uses the Microsoft Entra ID user account as context.
 
+<sup>2</sup> Database-level managed identity is in preview. It applies to data virtualization in Azure SQL Database, and isn't supported in the `master` database.
+
 #### SECRET = '*secret*'
 
-Specifies the secret required for outgoing authentication. `SECRET` is required to import a file from Azure Blob storage. To load from Azure Blob storage into Azure Synapse Analytics or Parallel Data Warehouse, the Secret must be the Azure Storage Key.
+Specifies the secret required for outgoing authentication. `SECRET` is required to import a file from Azure Blob storage. To load from Azure Blob storage into Azure Synapse Analytics, the Secret must be the Azure Storage Key.
 
 > [!WARNING]  
 > The SAS key value might begin with a question mark (`?`). When you use the SAS key, remove the leading `?`.
@@ -254,6 +258,6 @@ WITH (
 - [Credentials (Database Engine)](../../relational-databases/security/authentication-access/credentials-database-engine.md)
 - [ALTER DATABASE SCOPED CREDENTIAL (Transact-SQL)](alter-database-scoped-credential-transact-sql.md)
 - [DROP DATABASE SCOPED CREDENTIAL (Transact-SQL)](drop-database-scoped-credential-transact-sql.md)
-- [sys.database_scoped_credentials](../../relational-databases/system-catalog-views/sys-database-scoped-credentials-transact-sql.md)
+- [sys.database_scoped_credentials (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-scoped-credentials-transact-sql.md)
 - [CREATE CREDENTIAL (Transact-SQL)](create-credential-transact-sql.md)
 - [sys.credentials (Transact-SQL)](../../relational-databases/system-catalog-views/sys-credentials-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: "Database Mirroring Monitor Overview"
 description: Learn how to use the Database Mirroring Monitor to monitor mirrored databases to verify data flow in the database mirroring session and for troubleshooting.
-author: markingmyname
-ms.author: maghan
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/07/2017"
 ms.service: sql
 ms.subservice: database-mirroring
@@ -94,8 +94,7 @@ helpviewer_keywords:
   
 -   [Start Database Mirroring Monitor &#40;SQL Server Management Studio&#41;](../../database-engine/database-mirroring/start-database-mirroring-monitor-sql-server-management-studio.md)  
   
-## See Also  
- [Monitoring Database Mirroring &#40;SQL Server&#41;](../../database-engine/database-mirroring/monitoring-database-mirroring-sql-server.md)   
- [Start the Configuring Database Mirroring Security Wizard &#40;SQL Server Management Studio&#41;](../../database-engine/database-mirroring/start-the-configuring-database-mirroring-security-wizard.md)  
-  
-  
+## Related content
+
+- [Monitoring Database Mirroring (SQL Server)](monitoring-database-mirroring-sql-server.md)
+- [Start the Configuring Database Mirroring Security Wizard](start-the-configuring-database-mirroring-security-wizard.md)

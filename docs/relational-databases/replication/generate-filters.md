@@ -1,8 +1,8 @@
 ---
 title: "Generate Filters"
 description: "Generate Filters"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -21,7 +21,7 @@ f1_keywords:
   
 1.  **Select the table to filter.**  
   
-     Select a table from the drop-down list box. Tables appear in the list box only if they were selected on the **Articles** page.  
+     Select a table from the dropdown list. Tables appear in the list box only if they were selected on the **Articles** page.  
   
 2.  **Complete the filter statement to identify which table rows Subscribers will receive.**  
   
@@ -44,9 +44,9 @@ f1_keywords:
   
 ## Related content
 
-- [Create a Publication](../../relational-databases/replication/publish/create-a-publication.md)
-- [View and Modify Publication Properties](../../relational-databases/replication/publish/view-and-modify-publication-properties.md)
-- [Filter Published Data](../../relational-databases/replication/publish/filter-published-data.md)
-- [Join Filters](../../relational-databases/replication/merge/join-filters.md)
-- [Parameterized Row Filters](../../relational-databases/replication/merge/parameterized-filters-parameterized-row-filters.md)
-- [Publish Data and Database Objects](../../relational-databases/replication/publish/publish-data-and-database-objects.md)
+- [Create a publication](publish/create-a-publication.md)
+- [View and Modify Publication Properties](publish/view-and-modify-publication-properties.md)
+- [Filter Published Data](publish/filter-published-data.md)
+- [Join Filters](merge/join-filters.md)
+- [Parameterized Filters - Parameterized Row Filters](merge/parameterized-filters-parameterized-row-filters.md)
+- [Publish Data and Database Objects](publish/publish-data-and-database-objects.md)

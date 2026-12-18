@@ -22,9 +22,12 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
 You can delete a foreign key constraint in [!INCLUDE [ssnoversion](../../includes/ssnoversion-md.md)] by using [!INCLUDE [ssManStudioFull](../../includes/ssmanstudiofull-md.md)] or [!INCLUDE [tsql](../../includes/tsql-md.md)]. Deleting a foreign key constraint removes the requirement to enforce referential integrity.
 
 Foreign keys reference keys in other tables, for more information, see [Primary and Foreign Key Constraints](primary-and-foreign-key-constraints.md).
-  
-## <a id="Permissions"></a> Permissions
- Requires ALTER permission on the table.  
+
+<a id="Permissions"></a>
+
+## Permissions
+
+Requires ALTER permission on the table.  
   
 ## <a id="SSMSProcedure"></a> Use SQL Server Management Studio
   
@@ -46,6 +49,11 @@ Foreign keys reference keys in other tables, for more information, see [Primary 
   
 1. Copy and paste the following example into the query window and select **Execute**.  
   
+    ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+    > [!NOTE]
+    > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+    ::: moniker-end
+
     ```sql
     USE AdventureWorks2022;
     GO
@@ -56,9 +64,9 @@ Foreign keys reference keys in other tables, for more information, see [Primary 
   
  For more information, see [ALTER TABLE (Transact-SQL)](../../t-sql/statements/alter-table-transact-sql.md).  
 
-## Next steps
+## Related content
 
 - [ALTER TABLE (Transact-SQL)](../../t-sql/statements/alter-table-transact-sql.md)
-- [sys.key_constraints (Transact-SQL)](../../relational-databases/system-catalog-views/sys-key-constraints-transact-sql.md)
-- [Create Foreign Key Relationships](create-foreign-key-relationships.md)
+- [sys.key_constraints (Transact-SQL)](../system-catalog-views/sys-key-constraints-transact-sql.md)
+- [Create foreign key relationships](create-foreign-key-relationships.md)
 - [Modify Foreign Key Relationships](modify-foreign-key-relationships.md)

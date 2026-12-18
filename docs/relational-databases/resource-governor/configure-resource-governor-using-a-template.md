@@ -25,7 +25,7 @@ Use the following steps to open and modify a template that creates a resource po
 
 <a id="Permissions"></a>
 
-### Permissions
+## Permissions
 
 The resource governor [!INCLUDE[tsql](../../includes/tsql-md.md)] statements in the template require the `CONTROL SERVER` permission.
 
@@ -50,7 +50,7 @@ To configure resource governor using a template in [SQL Server Management Studio
 - [Resource governor workload group](resource-governor-workload-group.md)
 - [Resource governor classifier function](resource-governor-classifier-function.md)
 - [View and modify resource governor properties](view-resource-governor-properties.md)
-- [CREATE RESOURCE POOL](../../t-sql/statements/create-resource-pool-transact-sql.md)
-- [CREATE WORKLOAD GROUP](../../t-sql/statements/create-workload-group-transact-sql.md)
-- [CREATE FUNCTION](../../t-sql/statements/create-function-transact-sql.md)
-- [ALTER RESOURCE GOVERNOR](../../t-sql/statements/alter-resource-governor-transact-sql.md)
+- [CREATE RESOURCE POOL (Transact-SQL)](../../t-sql/statements/create-resource-pool-transact-sql.md)
+- [CREATE WORKLOAD GROUP (Transact-SQL)](../../t-sql/statements/create-workload-group-transact-sql.md)
+- [CREATE FUNCTION (Transact-SQL)](../../t-sql/statements/create-function-transact-sql.md)
+- [ALTER RESOURCE GOVERNOR (Transact-SQL)](../../t-sql/statements/alter-resource-governor-transact-sql.md)

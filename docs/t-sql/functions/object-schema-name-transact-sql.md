@@ -1,8 +1,8 @@
 ---
 title: "OBJECT_SCHEMA_NAME (Transact-SQL)"
 description: "OBJECT_SCHEMA_NAME (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 02/21/2023
 ms.service: sql
 ms.subservice: t-sql
@@ -24,7 +24,7 @@ monikerRange: "=azuresqldb-current || =azuresqldb-mi-current || >=sql-server-201
 ---
 # OBJECT_SCHEMA_NAME (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
   Returns the database schema name for schema-scoped objects. For a list of schema-scoped objects, see [sys.objects (Transact-SQL)](../../relational-databases/system-catalog-views/sys-objects-transact-sql.md).  
 
@@ -127,10 +127,10 @@ FROM sys.dm_db_index_operational_stats(null, null, null, null);
 GO  
 ```  
 
-## Next steps
+## Related content
 
-- [Metadata Functions (Transact-SQL)](../../t-sql/functions/metadata-functions-transact-sql.md)
-- [OBJECT_DEFINITION (Transact-SQL)](../../t-sql/functions/object-definition-transact-sql.md)
-- [OBJECT_ID (Transact-SQL)](../../t-sql/functions/object-id-transact-sql.md)
-- [OBJECT_NAME (Transact-SQL)](../../t-sql/functions/object-name-transact-sql.md)
+- [Metadata functions (Transact-SQL)](metadata-functions-transact-sql.md)
+- [OBJECT_DEFINITION (Transact-SQL)](object-definition-transact-sql.md)
+- [OBJECT_ID (Transact-SQL)](object-id-transact-sql.md)
+- [OBJECT_NAME (Transact-SQL)](object-name-transact-sql.md)
 - [Securables](../../relational-databases/security/securables.md)

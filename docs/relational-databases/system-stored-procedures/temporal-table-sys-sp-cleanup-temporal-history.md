@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_cleanup_temporal_history (Transact-SQL)"
 description: "Removes all rows from temporal history table that match configured HISTORY_RETENTION PERIOD within a single transaction."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.topic: reference
@@ -69,5 +69,4 @@ SELECT @rowcnt;
 
 ## Related content
 
-- [Temporal tables retention policy](/azure/sql-database/sql-database-temporal-tables-retention-policy)
-
+- [Manage retention of historical data in system-versioned temporal tables](../tables/temporal/manage-retention.md)

@@ -1,8 +1,8 @@
 ---
 title: "SQL Server, Buffer Manager object"
 description: Learn about the Buffer Manager object, which provides counters to monitor memory for pages, counters to monitor physical I/O, and buffer pool extensions.
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: 12/04/2023
 ms.service: sql
 ms.subservice: performance
@@ -60,7 +60,7 @@ helpviewer_keywords:
 
 ## Example
 
-You begin to explore the query performance counters in this object using this T-SQL query on the [sys.dm_os_performance_counters](../system-dynamic-management-views/sys-dm-os-performance-counters-transact-sql.md) dynamic management view:
+You begin to explore the query performance counters in this object using this T-SQL query on the [sys.dm_os_performance_counters](../system-dynamic-management-objects/sys-dm-os-performance-counters-transact-sql.md) dynamic management view:
 
 ```sql
 SELECT * FROM sys.dm_os_performance_counters
@@ -73,5 +73,5 @@ WHERE object_name LIKE '%Buffer Manager%';
 - [Server memory configuration options](../../database-engine/configure-windows/server-memory-server-configuration-options.md)
 - [SQL Server, Plan Cache object](sql-server-plan-cache-object.md)
 - [Monitor Resource Usage (Performance Monitor)](monitor-resource-usage-system-monitor.md)
-- [sys.dm_os_performance_counters (Transact-SQL)](../system-dynamic-management-views/sys-dm-os-performance-counters-transact-sql.md)
+- [sys.dm_os_performance_counters (Transact-SQL)](../system-dynamic-management-objects/sys-dm-os-performance-counters-transact-sql.md)
 - [Buffer pool extension](../../database-engine/configure-windows/buffer-pool-extension.md)

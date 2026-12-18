@@ -1,9 +1,9 @@
 ---
 title: Scalability
 description: Learn about enhancements to scalability to on-disk storage for memory-optimized tables in SQL Server, such as using multiple threads to persist tables.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 10/20/2025
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -32,7 +32,7 @@ The `MERGE` operation is now multithreaded.
 
 ## Dynamic management views
 
-The DMVs [sys.dm_db_xtp_checkpoint_stats](../system-dynamic-management-views/sys-dm-db-xtp-checkpoint-stats-transact-sql.md) and [sys.dm_db_xtp_checkpoint_files](../system-dynamic-management-views/sys-dm-db-xtp-checkpoint-files-transact-sql.md) have been changed significantly.
+The DMVs [sys.dm_db_xtp_checkpoint_stats](../system-dynamic-management-objects/sys-dm-db-xtp-checkpoint-stats-transact-sql.md) and [sys.dm_db_xtp_checkpoint_files](../system-dynamic-management-objects/sys-dm-db-xtp-checkpoint-files-transact-sql.md) have been changed significantly.
 
 ## Storage management
 
@@ -43,6 +43,6 @@ The In-memory OLTP engine continues to use memory-optimized filegroup based on F
 
 ## Related content
 
-- [Creating and Managing Storage for Memory-Optimized Objects](creating-and-managing-storage-for-memory-optimized-objects.md)
+- [Create and manage storage for memory-optimized objects](creating-and-managing-storage-for-memory-optimized-objects.md)
 - [Database files and filegroups](../databases/database-files-and-filegroups.md)
 - [ALTER DATABASE (Transact-SQL) File and Filegroup Options](../../t-sql/statements/alter-database-transact-sql-file-and-filegroup-options.md)

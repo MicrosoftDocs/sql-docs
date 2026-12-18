@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_dropdistributiondb (Transact-SQL)"
 description: Drops a distribution database and files used by it if they aren't used by another database. This stored procedure runs at the Distributor on any database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -68,7 +68,7 @@ Only members of the **sysadmin** fixed server role can execute `sp_dropdistribut
 ## Related content
 
 - [Disable Publishing and Distribution](../replication/disable-publishing-and-distribution.md)
-- [sp_adddistributiondb (Transact-SQL)](sp-adddistributiondb-transact-sql.md)
-- [sp_changedistributiondb (Transact-SQL)](sp-changedistributiondb-transact-sql.md)
-- [sp_helpdistributiondb (Transact-SQL)](sp-helpdistributiondb-transact-sql.md)
+- [sys.sp_adddistributiondb (Transact-SQL)](sp-adddistributiondb-transact-sql.md)
+- [sys.sp_changedistributiondb (Transact-SQL)](sp-changedistributiondb-transact-sql.md)
+- [sys.sp_helpdistributiondb (Transact-SQL)](sp-helpdistributiondb-transact-sql.md)
 - [Replication stored procedures (Transact-SQL)](replication-stored-procedures-transact-sql.md)

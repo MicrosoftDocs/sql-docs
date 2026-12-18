@@ -1,8 +1,8 @@
 ---
 title: "Supported Version and Edition Upgrades (SQL Server 2019)"
 description: The supported version and edition upgrades for SQL Server 2019.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 06/16/2025
 ms.service: sql
 ms.subservice: install
@@ -127,7 +127,7 @@ Additionally you can also perform an edition upgrade between [!INCLUDE [sssql19-
 
 <sup>1</sup> Also applies to [!INCLUDE [sssql19-md](../../includes/sssql19-md.md)] Express with Tools and [!INCLUDE [sssql19-md](../../includes/sssql19-md.md)] Express with Advanced Services.
 
-<sup>2</sup> Upgrading from Evaluation (a free edition) to any of the paid editions is supported for stand-alone installations, but isn't supported for clustered installations. This limitation doesn't apply to stand-alone instances installed on a Windows Failover Cluster participating in an availability group.
+<sup>2</sup> Upgrading from Evaluation (a free edition) to any of the paid editions is supported for stand-alone installations, but isn't supported for clustered installations. This limitation doesn't apply to stand-alone instances installed on a Windows Server failover cluster participating in an availability group.
 
 <sup>3</sup> Changing the edition of a clustered instance of [!INCLUDE [sssql19-md](../../includes/sssql19-md.md)] limited. The following scenarios aren't supported for [!INCLUDE [sssql19-md](../../includes/sssql19-md.md)] failover clusters:
 
@@ -138,8 +138,8 @@ Additionally you can also perform an edition upgrade between [!INCLUDE [sssql19-
 
 ## Related content
 
-- [Editions and supported features of [!INCLUDE[sssql19-md](../../includes/sssql19-md.md)]](../../sql-server/editions-and-components-of-sql-server-version-15.md)
+- [Editions and supported features of SQL Server 2019](../../sql-server/editions-and-components-of-sql-server-2019.md)
 - [Hardware and software requirements for SQL Server 2019](../../sql-server/install/hardware-and-software-requirements-for-installing-sql-server-2019.md)
 - [Upgrade SQL Server](upgrade-sql-server.md)
 - [Upgrade the Database Engine](upgrade-database-engine.md)
-- [Upgrade to a different edition of SQL Server (Setup)](upgrade-downgrade-sql-server-edition-setup.md)
+- [In-place change of a SQL Server edition (Setup)](upgrade-downgrade-sql-server-edition-setup.md)

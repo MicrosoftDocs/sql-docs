@@ -1,8 +1,8 @@
 ---
 title: "Primary Expressions (XQuery)"
 description: Learn about XQuery primary expressions that include literals, variable references, context item expressions, constructors, and function calls.
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: xml
@@ -172,6 +172,6 @@ SELECT @var.query('/ROOT[1]/a[./@attr]')
   
 -   Function import is not supported.  
   
-## See Also  
- [XML Construction &#40;XQuery&#41;](../xquery/xml-construction-xquery.md)
- 
+## Related content
+
+- [XML construction (XQuery)](xml-construction-xquery.md)

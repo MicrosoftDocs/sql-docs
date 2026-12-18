@@ -1,8 +1,8 @@
 ---
 title: "not Function (XQuery)"
 description: Learn how the XQuery not() function is used with Boolean values.
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "03/09/2017"
 ms.service: sql
 ms.subservice: xml
@@ -99,7 +99,6 @@ ProductModelID Result
   
 -   The **not()** function only supports arguments of type xs:boolean, or node()*, or the empty sequence.  
   
-## See Also  
- [XQuery Functions against the xml Data Type](../xquery/xquery-functions-against-the-xml-data-type.md)  
-  
-  
+## Related content
+
+- [XQuery Functions against the xml Data Type](xquery-functions-against-the-xml-data-type.md)

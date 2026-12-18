@@ -1,8 +1,8 @@
 ---
 title: "Running Stored Procedures (OLE DB)"
 description: "Stored Procedures - Running in SQL Server Native Client"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -13,7 +13,7 @@ helpviewer_keywords:
   - "SQL Server Native Client OLE DB provider, stored procedures"
 ---
 # Stored Procedures - Running in SQL Server Native Client
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-only](../../../includes/snac-removed-oledb-only.md)]
@@ -46,7 +46,6 @@ helpviewer_keywords:
   
  The [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] Native Client OLE DB provider sets the DBPROP_OUTPUTPARAMETERAVAILABILITY property to DBPROPVAL_OA_ATROWRELEASE to indicate that return codes and output parameters are not returned until the result set is processed or released.  
   
-## See Also  
- [Stored Procedures](../../../relational-databases/native-client/ole-db/stored-procedures.md)  
-  
-  
+## Related content
+
+- [Stored Procedures in SQL Server Native Client](stored-procedures.md)

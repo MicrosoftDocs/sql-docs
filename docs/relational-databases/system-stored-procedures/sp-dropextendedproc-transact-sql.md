@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_dropextendedproc (Transact-SQL)"
 description: sp_dropextendedproc drops an extended stored procedure.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -73,6 +73,6 @@ EXECUTE sp_dropextendedproc 'xp_hello';
 
 ## Related content
 
-- [sp_addextendedproc (Transact-SQL)](sp-addextendedproc-transact-sql.md)
-- [sp_helpextendedproc (Transact-SQL)](sp-helpextendedproc-transact-sql.md)
+- [sys.sp_addextendedproc (Transact-SQL)](sp-addextendedproc-transact-sql.md)
+- [sys.sp_helpextendedproc (Transact-SQL)](sp-helpextendedproc-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

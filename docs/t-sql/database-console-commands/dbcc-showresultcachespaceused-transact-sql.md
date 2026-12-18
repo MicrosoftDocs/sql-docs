@@ -3,19 +3,19 @@ title: DBCC SHOWRESULTCACHESPACEUSED (Transact-SQL)
 description: DBCC SHOWRESULTCACHESPACEUSED shows the storage space used result set caching for an Azure Synapse Analytics database.
 author: mstehrani
 ms.author: emtehran
-ms.reviewer: wiassaf, randolphwest
+ms.reviewer: wiassaf
 ms.date: 12/05/2022
 ms.service: sql
 ms.subservice: data-warehouse
 ms.topic: reference
 dev_langs:
   - "TSQL"
-monikerRange: "= azure-sqldw-latest"
+monikerRange: "=azure-sqldw-latest"
 ---
 
 # DBCC SHOWRESULTCACHESPACEUSED (Transact-SQL)
 
-[!INCLUDE [asa](../../includes/applies-to-version/asa.md)]
+[!INCLUDE [asa-md](../../includes/applies-to-version/asa.md)]
 
 Shows the storage space used result set caching for an [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] database.
 
@@ -48,10 +48,10 @@ Requires **VIEW SERVER STATE** permission.
 | index_space | bigint | Space used for indexes, in KB. |
 | unused_space | bigint | Space that is part of the reserved space and not used, in KB. |
 
-## See also
+## Related content
 
-- [Performance tuning with result set caching](/azure/sql-data-warehouse/performance-tuning-result-set-caching)</br>
-- [ALTER DATABASE SET Options (Transact-SQL)](../statements/alter-database-transact-sql-set-options.md?view=azure-sqldw-latest&preserve-view=true)</br>
-- [ALTER DATABASE (Transact-SQL)](../statements/alter-database-transact-sql.md?view=azure-sqldw-latest&preserve-view=true)</br>
-- [SET RESULT SET CACHING (Transact-SQL)](../statements/set-result-set-caching-transact-sql.md)</br>
-- [DBCC DROPRESULTSETCACHE  (Transact-SQL)](./dbcc-dropresultsetcache-transact-sql.md)
+- [Performance tuning with result set caching](/azure/sql-data-warehouse/performance-tuning-result-set-caching)
+- [ALTER DATABASE SET options (Transact-SQL)](../statements/alter-database-transact-sql-set-options.md?view=azure-sqldw-latest&preserve-view=true)
+- [ALTER DATABASE (Transact-SQL)](../statements/alter-database-transact-sql.md?view=azure-sqldw-latest&preserve-view=true)
+- [SET RESULT SET CACHING (Transact-SQL)](../statements/set-result-set-caching-transact-sql.md)
+- [DBCC DROPRESULTSETCACHE (Transact-SQL)](dbcc-dropresultsetcache-transact-sql.md)

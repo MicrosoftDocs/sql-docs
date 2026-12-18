@@ -1,8 +1,8 @@
 ---
 title: "Updatable Subscriptions"
 description: "Updatable Subscriptions"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -23,7 +23,7 @@ f1_keywords:
   
 ## Options  
  **Replicate Subscriber changes**  
- Select the check box in the **Replicate** column for each Subscriber that should be able to make updates. For those Subscribers that can make updates, select the appropriate option from the drop-down list box in the **Commit at Publisher** column:  
+ Select the check box in the **Replicate** column for each Subscriber that should be able to make updates. For those Subscribers that can make updates, select the appropriate option from the dropdown list in the **Commit at Publisher** column:  
   
 -   Select **Simultaneously commit changes** for an immediate updating subscription.  
   
@@ -31,7 +31,7 @@ f1_keywords:
   
 ## Related content
 
-- [Create a Pull Subscription](../../relational-databases/replication/create-a-pull-subscription.md)
-- [Create a Push Subscription](../../relational-databases/replication/create-a-push-subscription.md)
-- [Subscribe to Publications](../../relational-databases/replication/subscribe-to-publications.md)
-- [Updatable Subscriptions for Transactional Replication](../../relational-databases/replication/transactional/updatable-subscriptions-for-transactional-replication.md)
+- [Create a Pull Subscription](create-a-pull-subscription.md)
+- [Create a push subscription](create-a-push-subscription.md)
+- [Subscribe to Publications](subscribe-to-publications.md)
+- [Updatable Subscriptions - For Transactional Replication](transactional/updatable-subscriptions-for-transactional-replication.md)

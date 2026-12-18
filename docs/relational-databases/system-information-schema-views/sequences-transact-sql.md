@@ -1,9 +1,9 @@
 ---
 title: "SEQUENCES (Transact-SQL)"
 description: SEQUENCES returns one row for each sequence that can be accessed by the current user in the current database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 09/04/2024
 ms.service: sql
 ms.subservice: system-objects
@@ -56,6 +56,5 @@ SELECT * FROM test.INFORMATION_SCHEMA.SEQUENCES;
 
 ## Related content
 
-- [System Information Schema Views (Transact-SQL)](system-information-schema-views-transact-sql.md)
+- [System information schema views (Transact-SQL)](system-information-schema-views-transact-sql.md)
 - [sys.sequences (Transact-SQL)](../system-catalog-views/sys-sequences-transact-sql.md)
-

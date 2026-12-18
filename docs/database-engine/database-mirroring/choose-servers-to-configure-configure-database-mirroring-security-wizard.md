@@ -1,8 +1,8 @@
 ---
 title: "Configure Security Wizard: Choose Servers"
 description: "Describes the properties found on the 'Choose Servers' page of the 'Configure Database Mirroring Security Wizard'."
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: database-mirroring
@@ -32,8 +32,7 @@ f1_keywords:
  **Witness server instance**  
  Select to configure security for the witness server (if present).  
   
-## See Also  
- [Database Properties &#40;Mirroring Page&#41;](../../relational-databases/databases/database-properties-mirroring-page.md)   
- [Database Mirroring &#40;SQL Server&#41;](../../database-engine/database-mirroring/database-mirroring-sql-server.md)  
-  
-  
+## Related content
+
+- [Database Properties (Mirroring Page)](../../relational-databases/databases/database-properties-mirroring-page.md)
+- [Database Mirroring (SQL Server)](database-mirroring-sql-server.md)

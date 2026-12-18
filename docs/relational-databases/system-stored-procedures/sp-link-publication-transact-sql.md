@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_link_publication (Transact-SQL)"
 description: Sets the configuration and security information used by synchronization triggers of immediate updating subscriptions when connecting to the Publisher.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -101,7 +101,7 @@ Only members of the **sysadmin** fixed server role can execute `sp_link_publicat
 
 ## Related content
 
-- [sp_droppullsubscription (Transact-SQL)](sp-droppullsubscription-transact-sql.md)
-- [sp_helpsubscription_properties (Transact-SQL)](sp-helpsubscription-properties-transact-sql.md)
-- [sp_subscription_cleanup (Transact-SQL)](sp-subscription-cleanup-transact-sql.md)
+- [sys.sp_droppullsubscription (Transact-SQL)](sp-droppullsubscription-transact-sql.md)
+- [sys.sp_helpsubscription_properties (Transact-SQL)](sp-helpsubscription-properties-transact-sql.md)
+- [sys.sp_subscription_cleanup (Transact-SQL)](sp-subscription-cleanup-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

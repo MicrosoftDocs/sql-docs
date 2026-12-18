@@ -1,9 +1,9 @@
 ---
 title: "How To: Retrieve Information from a Service Broker Error Message (Transact-SQL)"
 description: "A message of type https://schemas.microsoft.com/SQL/ServiceBroker/Error is a Service Broker error message."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: maghan
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 09/02/2025
 ms.service: sql
 ms.subservice: configuration
@@ -70,4 +70,4 @@ GO
 ## Related content
 
 - [Broker system messages](broker-system-messages.md)
-- [XQuery Basics](../../xquery/xquery-basics.md)
+- [XQuery basics](../../xquery/xquery-basics.md)

@@ -1,8 +1,8 @@
 ---
 title: "Automatically generate join filters (Merge)"
 description: Describes how to automatically generate a set of join filters on the 'Filter Table Rows' page of the 'New Publication Wizard' for a Merge Publicaton in SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -31,7 +31,7 @@ helpviewer_keywords:
   
 2.  Follow the process in the **Generate Filters** dialog box to create a row filter. The row filter is then extended to the tables related to the filtered table through primary key and foreign key relationships.  
   
-    1.  Select a table to filter from the drop-down list box.  
+    1.  Select a table to filter from the dropdown list.  
   
     2.  Create a filter statement in the **Filter statement** text box. You can type directly in the text area, and you can also drag and drop columns from the **Columns** list box.  
   
@@ -75,5 +75,5 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Join Filters](../../../relational-databases/replication/merge/join-filters.md)
-- [Parameterized Row Filters](../../../relational-databases/replication/merge/parameterized-filters-parameterized-row-filters.md)
+- [Join Filters](../merge/join-filters.md)
+- [Parameterized Filters - Parameterized Row Filters](../merge/parameterized-filters-parameterized-row-filters.md)

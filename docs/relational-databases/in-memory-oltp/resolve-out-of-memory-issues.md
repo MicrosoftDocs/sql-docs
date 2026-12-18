@@ -1,8 +1,8 @@
 ---
 title: "Resolve Out Of Memory Issues"
 description: Learn about out-of-memory situations in SQL Server In-Memory OLTP, how to restore and resolve impacts, resolve page allocation failures, and best practices.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "12/21/2017"
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -18,7 +18,7 @@ ms.topic: how-to
 |Topic|Overview|  
 |-----------|--------------|  
 |[Resolve database restore failures due to OOM](#bkmk_resolveRecoveryFailures)|What to do if you get the error message, "Restore operation failed for database '*\<databaseName>*' due to insufficient memory in the resource pool '*\<resourcePoolName>*'."|  
-|[Resolve impact of low memory or OOM conditions on the workload](#bkmk_recoverFromOOM)|What to do if you find low memory issues are negatively impacting performance.|  
+|[Resolve impact of low memory or OOM conditions on the workload](#bkmk_recoverFromOOM)|What to do if you find low memory issues are negatively affecting performance.|  
 |[Resolve page allocation failures due to insufficient memory when sufficient memory is available](#bkmk_PageAllocFailure)|What to do if you get the error message, "Disallowing page allocations for database '*\<databaseName>*' due to insufficient memory in the resource pool '*\<resourcePoolName>*'. ..." when available memory is sufficient for the operation.|
 |[Best Practices using In-Memory OLTP in a VM environment](#bkmk_VMs)|What to keep in mind when using In-Memory OLTP in a virtualized environment.|
   
@@ -148,9 +148,10 @@ If you follow the above practices for a database with memory-optimized tables, a
 ### Resolution
 To mitigate this, pre-allocate sufficient memory to the database to recover or restart the database, not a minimum value relying on dynamic memory to provide the additional memory when needed.
   
-## See Also  
- [Managing Memory for In-Memory OLTP](/previous-versions/sql/sql-server-2016/dn465872(v=sql.130))   
- [Monitor and Troubleshoot Memory Usage](../../relational-databases/in-memory-oltp/monitor-and-troubleshoot-memory-usage.md)   
- [Bind a Database with Memory-Optimized Tables to a Resource Pool](../../relational-databases/in-memory-oltp/bind-a-database-with-memory-optimized-tables-to-a-resource-pool.md)   
- [Memory Management Architecture guide](../../relational-databases/memory-management-architecture-guide.md)  
- [Server Memory Server Configuration Options](../../database-engine/configure-windows/server-memory-server-configuration-options.md) 
+## Related content
+
+- [Managing Memory for In-Memory OLTP](/previous-versions/sql/sql-server-2016/dn465872(v=sql.130))
+- [Monitor and troubleshoot memory usage with in-memory OLTP](monitor-and-troubleshoot-memory-usage.md)
+- [Bind a Database with Memory-Optimized Tables to a Resource Pool](bind-a-database-with-memory-optimized-tables-to-a-resource-pool.md)
+- [Memory management architecture guide](../memory-management-architecture-guide.md)
+- [Server memory configuration options](../../database-engine/configure-windows/server-memory-server-configuration-options.md)

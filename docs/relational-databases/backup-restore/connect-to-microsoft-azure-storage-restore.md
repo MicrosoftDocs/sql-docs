@@ -1,8 +1,8 @@
 ---
 title: "Connect to Microsoft Azure Storage (Restore) in SQL Server Management Studio (SSMS)"
 description: In SQL Server Management Studio (SSMS) the Azure Storage Account dialog box lets you specify a connection to Azure storage account information to get files storage in an Azure account.
-author: MashaMSFT
-ms.author: mathoma
+author: dnethi
+ms.author: dinethi
 ms.date: 12/04/2023
 ms.service: sql
 ms.subservice: backup-restore
@@ -20,7 +20,7 @@ The dialog box in SQL Server Management Studio (SSMS) allows you to specify the 
 ## Azure Storage Account
 
  **Storage account**  
- Select, type or paste the name of the Azure storage account you want to use. The dropdown list box lists the accounts previously used.  
+ Select, type or paste the name of the Azure storage account you want to use. The dropdown list shows the accounts previously used.  
   
  **Account key**  
  Specify the Azure storage account access key.  
@@ -41,4 +41,4 @@ The dialog box in SQL Server Management Studio (SSMS) allows you to specify the 
   
 ## Related content
 
-- [SQL Server backup to URL for Microsoft Azure Blob Storage](sql-server-backup-to-url.md)
+- [SQL Server backup to URL for Azure Blob Storage](sql-server-backup-to-url.md)

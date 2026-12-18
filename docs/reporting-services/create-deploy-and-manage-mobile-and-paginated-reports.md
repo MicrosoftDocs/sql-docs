@@ -3,11 +3,12 @@ title: "What Is SQL Server Reporting Services?"
 description: "Learn how to create, deploy, and manage reports by using SQL Server Reporting Services (SSRS) to deliver data insights through paginated reports to web portals."
 
 
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/16/2025
 ms.service: reporting-services
 ms.subservice: reporting-services
 ms.topic: overview
+ai-usage: ai-assisted
 ms.custom:
   - intro-overview
   - updatefrequency5
@@ -102,7 +103,13 @@ Extend and customize your reporting functionality with [!INCLUDE[ssRSnoversion](
 
 To learn more, see [Reporting Services developer documentation](../reporting-services/reporting-services-developer-documentation.md).
 
+## Multitenant deployment considerations
+
+SQL Server Reporting Services (SSRS) is designed for deployment within a single organization and isn't intended for multitenant hosting scenarios that serve independent external organizations from a shared instance. Folder permissions and role assignments manage access within a single organizational trust boundary, but a shared report server instance doesn't provide security isolation between tenants.
+
+If you need to serve multiple independent customer organizations, deploy a separate, isolated SSRS environment for each tenant, or evaluate the offerings available in the Power BI service.
+
 ## Related content
 
-- [What's new in Reporting Services](../reporting-services/what-s-new-in-sql-server-reporting-services-ssrs.md)
+- [What's new in SQL Server Reporting Services (SSRS)](what-s-new-in-sql-server-reporting-services-ssrs.md)
 - [Try asking the Reporting Services forum](/answers/search.html?c=&f=&includeChildren=&q=ssrs+OR+reporting+services&redirect=search%2fsearch&sort=relevance&type=question+OR+idea+OR+kbentry+OR+answer+OR+topic+OR+user)

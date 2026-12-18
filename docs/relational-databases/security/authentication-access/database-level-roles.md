@@ -3,7 +3,7 @@ title: "Database-Level Roles"
 description: SQL Server provides several roles that are security principals that group other principals to manage the permissions in your databases.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 12/11/2025
 ms.service: sql
 ms.subservice: security
@@ -37,15 +37,15 @@ helpviewer_keywords:
   - "fixed database roles [SQL Server]"
   - "authentication [SQL Server], roles"
   - "groups [SQL Server], roles"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # Database-level roles
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricsqldb](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricsqldb](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 To easily manage the permissions in your databases, [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)] provides several roles that are security principals that group other principals. They are like *groups* in the Windows operating system. Database-level roles are database-wide in their permissions scope.
 
-To add and remove users to a database role, use the `ADD MEMBER` and `DROP MEMBER` options of the [ALTER ROLE](../../../t-sql/statements/alter-role-transact-sql.md) statement. [!INCLUDE [ssPDW_md](../../../includes/sspdw-md.md)] and Azure Synapse Analytics doesn't support the use of `ALTER ROLE`. Use the older [sp_addrolemember](../../system-stored-procedures/sp-addrolemember-transact-sql.md) and [sp_droprolemember](../../system-stored-procedures/sp-droprolemember-transact-sql.md) procedures instead.
+To add and remove users to a database role, use the `ADD MEMBER` and `DROP MEMBER` options of the [ALTER ROLE](../../../t-sql/statements/alter-role-transact-sql.md) statement. Azure Synapse Analytics doesn't support the use of `ALTER ROLE`. Use the older [sp_addrolemember](../../system-stored-procedures/sp-addrolemember-transact-sql.md) and [sp_droprolemember](../../system-stored-procedures/sp-droprolemember-transact-sql.md) procedures instead.
 
 There are two types of database-level roles: *fixed database roles* that are predefined in the database and *user-defined database roles* that you can create.
 
@@ -71,7 +71,7 @@ The following table shows the fixed database roles and their capabilities. These
 | **db_accessadmin** | Members of the **db_accessadmin** fixed database role can add or remove access to the database for Windows logins, Windows groups, and [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)] logins. |
 | **db_backupoperator** | Members of the **db_backupoperator** fixed database role can back up the database. |
 | **db_ddladmin** | Members of the **db_ddladmin** fixed database role can run any Data Definition Language (DDL) command in a database. Members of this role can potentially elevate their privileges by manipulating code that might get executed under high privileges and their actions should be monitored. |
-| **db_datawriter** | Members of the **db_datawriter** fixed database role can add, delete, or change data in all user tables. In most use cases, this role is combined with **db_datareader** membership to allow reading the data that is to be modified. |
+| **db_datawriter** | Members of the **db_datawriter** fixed database role can add, delete, or change data in all user tables. In most use cases, this role is combined with **db_datareader** membership to allow reading the data that is to be modified. When granted in the `msdb` database, members of this role can potentially elevate their privileges by modifying data that might be used by code executed under higher privileges and their actions should be monitored.|
 | **db_datareader** | Members of the **db_datareader** fixed database role can read all data from all user tables and views. User objects can exist in any schema except `sys` and `INFORMATION_SCHEMA`. |
 | **db_denydatawriter** | Members of the **db_denydatawriter** fixed database role can't add, modify, or delete any data in the user tables within a database. |
 | **db_denydatareader** | Members of the **db_denydatareader** fixed database role can't read any data from the user tables and views within a database. Members of this role also can't read metadata about the database and its objects, such as viewing system views. |
@@ -141,8 +141,8 @@ The following table explains the commands, views, and functions for working with
 | [DROP ROLE](../../../t-sql/statements/drop-role-transact-sql.md) | Command | Removes a role from the database. |
 | [sp_addrole](../../system-stored-procedures/sp-addrole-transact-sql.md) | Command | Creates a new database role in the current database. |
 | [sp_droprole](../../system-stored-procedures/sp-droprole-transact-sql.md) | Command | Removes a database role from the current database. |
-| [sp_addrolemember](../../system-stored-procedures/sp-addrolemember-transact-sql.md) | Command | Adds a database user, database role, Windows login, or Windows group to a database role in the current database. All platforms except [!INCLUDE [ssPDW_md](../../../includes/sspdw-md.md)] and Azure Synapse should use `ALTER ROLE` instead. |
-| [sp_droprolemember](../../system-stored-procedures/sp-droprolemember-transact-sql.md) | Command | Removes a security account from a SQL Server role in the current database. All platforms except [!INCLUDE [ssPDW_md](../../../includes/sspdw-md.md)] and Azure Synapse should use `ALTER ROLE` instead. |
+| [sp_addrolemember](../../system-stored-procedures/sp-addrolemember-transact-sql.md) | Command | Adds a database user, database role, Windows login, or Windows group to a database role in the current database. All platforms except Azure Synapse should use `ALTER ROLE` instead. |
+| [sp_droprolemember](../../system-stored-procedures/sp-droprolemember-transact-sql.md) | Command | Removes a security account from a SQL Server role in the current database. All platforms except Azure Synapse should use `ALTER ROLE` instead. |
 | [GRANT](../../../t-sql/statements/grant-transact-sql.md) | Permissions | Adds permission to a role. |
 | [DENY](../../../t-sql/statements/deny-transact-sql.md) | Permissions | Denies a permission to a role. |
 | [REVOKE](../../../t-sql/statements/revoke-transact-sql.md) | Permissions | Removes previously granted or denied permissions. |
@@ -187,5 +187,5 @@ GO
 - [Security stored procedures (Transact-SQL)](../../system-stored-procedures/security-stored-procedures-transact-sql.md)
 - [Security Functions (Transact-SQL)](../../../t-sql/functions/security-functions-transact-sql.md)
 - [Securing SQL Server](../securing-sql-server.md)
-- [sp_helprotect (Transact-SQL)](../../system-stored-procedures/sp-helprotect-transact-sql.md)
+- [sys.sp_helprotect (Transact-SQL)](../../system-stored-procedures/sp-helprotect-transact-sql.md)
 - [Azure SQL Database server roles for permission management](/azure/azure-sql/database/security-server-roles)

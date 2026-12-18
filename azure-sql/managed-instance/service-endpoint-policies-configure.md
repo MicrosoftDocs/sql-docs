@@ -3,7 +3,7 @@ title: Configure service endpoint policies
 description: Configure Azure Storage service endpoint policies to protect Azure SQL Managed Instance against exfiltration to unauthorized Azure Storage accounts.
 author: zoran-rilak-msft
 ms.author: zoranrilak
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 03/31/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: security
@@ -75,7 +75,7 @@ To create a service endpoint policy, follow these steps:
 
 1. Fill in the following values on the **Basics** page:
 
-   - Subscription: Select the subscription for your policy from the drop-down.
+   - Subscription: Select the subscription for your policy from the dropdown list.
    - Resource group: Select the resource group where your managed instance is located, or select **Create new** and fill in the name for a new resource group.
    - Name: Provide a name for your policy, such as **mySEP**.
    - Location: Select the region of the virtual network hosting the managed instance. 

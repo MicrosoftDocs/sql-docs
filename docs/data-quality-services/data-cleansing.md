@@ -26,7 +26,7 @@ ms.custom:
   
 -   Standardizes and enriches customer data by using domain values, domain rules, and reference data. For example, standardize term usage by changing "St." to "Street", enrich data by filling in missing elements by changing "1 Microsoft way Redmond 98006" to "1 Microsoft Way, Redmond, WA 98006".  
   
--   Provides a simple, intuitive, and consistent wizard-like interface to the user to navigate data and inspect errors amongst a very large set of data.  
+-   Provides a simple, intuitive, and consistent wizard-like interface to the user to navigate data and inspect errors among a very large set of data.  
   
  The following illustration displays how data cleansing is done in DQS:  
   
@@ -99,8 +99,7 @@ ms.custom:
 |Describes how to cleanse data using knowledge from reference data service.|[Cleanse Data Using Reference Data &#40;External&#41; Knowledge](../data-quality-services/cleanse-data-using-reference-data-external-knowledge.md)|  
 |Describes how to cleanse a composite domain.|[Cleanse Data in a Composite Domain](../data-quality-services/cleanse-data-in-a-composite-domain.md)|  
   
-## See Also  
- [Data Quality Projects &#40;DQS&#41;](../data-quality-services/data-quality-projects-dqs.md)   
- [Data Matching](../data-quality-services/data-matching.md)  
-  
-  
+## Related content
+
+- [Data Quality Projects (DQS)](data-quality-projects-dqs.md)
+- [Data Matching](data-matching.md)

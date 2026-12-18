@@ -1,8 +1,8 @@
 ---
 title: "DBCC USEROPTIONS (Transact-SQL)"
 description: DBCC USEROPTIONS returns the SET options active (set) for the current connection.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 12/05/2022
 ms.service: sql
 ms.subservice: t-sql
@@ -83,8 +83,8 @@ The following example returns the active SET options for the current connection.
 DBCC USEROPTIONS;
 ```
 
-## See also
+## Related content
 
-- [DBCC (Transact-SQL)](../../t-sql/database-console-commands/dbcc-transact-sql.md)
-- [SET Statements (Transact-SQL)](../../t-sql/statements/set-statements-transact-sql.md)
-- [SET TRANSACTION ISOLATION LEVEL (Transact-SQL)](../../t-sql/statements/set-transaction-isolation-level-transact-sql.md)
+- [DBCC (Transact-SQL)](dbcc-transact-sql.md)
+- [SET Statements (Transact-SQL)](../statements/set-statements-transact-sql.md)
+- [SET TRANSACTION ISOLATION LEVEL (Transact-SQL)](../statements/set-transaction-isolation-level-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: "SQL Server, Workload Group Stats object"
 description: "Learn about the SQLServer:Workload Group Stats object, which contains performance counters that report about Resource Governor workload group statistics."
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: 12/04/2023
 ms.service: sql
 ms.subservice: performance
@@ -40,7 +40,7 @@ helpviewer_keywords:
   
 ## Example
 
-You begin to explore the query performance counters in this object using this T-SQL query on the [sys.dm_os_performance_counters](../system-dynamic-management-views/sys-dm-os-performance-counters-transact-sql.md) dynamic management view:
+You begin to explore the query performance counters in this object using this T-SQL query on the [sys.dm_os_performance_counters](../system-dynamic-management-objects/sys-dm-os-performance-counters-transact-sql.md) dynamic management view:
 
 ```sql
 SELECT * FROM sys.dm_os_performance_counters
@@ -51,4 +51,4 @@ WHERE object_name LIKE '%Workload Group Stats%';
 
 - [Monitor Resource Usage (Performance Monitor)](monitor-resource-usage-system-monitor.md)
 - [SQL Server, Resource Pool Stats object](sql-server-resource-pool-stats-object.md)
-- [Resource Governor](../resource-governor/resource-governor.md)
+- [Resource governor](../resource-governor/resource-governor.md)

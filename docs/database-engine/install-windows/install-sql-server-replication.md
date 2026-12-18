@@ -1,8 +1,8 @@
 ---
 title: "Install SQL Server Replication"
 description: Install replication components by using the SQL Server Installation Wizard or in a Command Prompt window.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 06/03/2025
 ms.service: sql
 ms.subservice: install
@@ -39,5 +39,5 @@ See [Install and configure SQL Server on Windows from the command prompt](instal
 ## Related content
 
 - [SQL Server installation guide](install-sql-server.md)
-- [Install and configure SQL Server on Windows from the command prompt](install-sql-server-from-the-command-prompt.md)
+- [Install, configure, or uninstall SQL Server on Windows from the command prompt](install-sql-server-from-the-command-prompt.md)
 - [Editions and supported features of SQL Server](../../sql-server/editions-and-components-of-sql-server-latest.md)

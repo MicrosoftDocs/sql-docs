@@ -3,7 +3,7 @@ title: "Data compression"
 description: Apply row and page data compression, or columnstore and columnstore archival compression, using SQL Server and Azure SQL Database.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 10/27/2023
 ms.service: sql
 ms.subservice: performance
@@ -244,4 +244,3 @@ Compression occurs in the [!INCLUDE [ssde-md](../../includes/ssde-md.md)] and th
 - [ALTER TABLE (Transact-SQL)](../../t-sql/statements/alter-table-transact-sql.md)
 - [CREATE INDEX (Transact-SQL)](../../t-sql/statements/create-index-transact-sql.md)
 - [ALTER INDEX (Transact-SQL)](../../t-sql/statements/alter-index-transact-sql.md)
-

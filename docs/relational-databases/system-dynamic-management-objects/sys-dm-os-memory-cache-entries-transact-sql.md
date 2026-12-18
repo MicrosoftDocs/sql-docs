@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_os_memory_cache_entries (Transact-SQL)"
 description: "sys.dm_os_memory_cache_entries returns information about all entries in caches in SQL Server."
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 01/11/2024
 ms.service: sql
 ms.subservice: system-objects
@@ -18,16 +18,16 @@ helpviewer_keywords:
   - "sys.dm_os_memory_cache_entries dynamic management view"
 dev_langs:
   - "TSQL"
-monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || >=aps-pdw-2016 || =azure-sqldw-latest || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azure-sqldw-latest || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # sys.dm_os_memory_cache_entries (Transact-SQL)
 
-[!INCLUDE [sql-asa-pdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [sql-asa-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 Returns information about all entries in caches in [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)]. Use this view to trace cache entries to their associated objects. You can also use this view to obtain statistics on cache entries.
 
 > [!NOTE]  
-> To call this from [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] or [!INCLUDE [ssPDW](../../includes/sspdw-md.md)], use the name `sys.dm_pdw_nodes_os_memory_cache_entries`. [!INCLUDE [synapse-analytics-od-unsupported-syntax](../../includes/synapse-analytics-od-unsupported-syntax.md)]
+> To call this from [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)], use the name `sys.dm_pdw_nodes_os_memory_cache_entries`. [!INCLUDE [synapse-analytics-od-unsupported-syntax](../../includes/synapse-analytics-od-unsupported-syntax.md)]
 
 | Column name | Data type | Description |
 | --- | --- | --- |
@@ -45,9 +45,9 @@ Returns information about all entries in caches in [!INCLUDE [ssNoVersion](../..
 | `memory_object_address` | **varbinary(8)** | Address of the associated memory object. Nullable. |
 | `pages_allocated_count` | **bigint** | **Applies to**: [!INCLUDE [sql2008-md](../../includes/sql2008-md.md)] through [!INCLUDE [sql2008r2](../../includes/sql2008r2-md.md)].<br /><br />Number of 8-KB pages to store this cache entry. Not nullable. |
 | `pages_kb` | **bigint** | **Applies to**: [!INCLUDE [ssSQL11](../../includes/sssql11-md.md)] and later versions.<br /><br />Amount of memory in kilobytes (KB) used by this cache entry. Not nullable. |
-| `entry_data` | **nvarchar(2048)** | Serialized representation of the cached entry. This information is cache store dependant. Nullable. |
+| `entry_data` | **nvarchar(2048)** | Serialized representation of the cached entry. This information is cache store dependent. Nullable. |
 | `pool_id` | **int** | **Applies to**: [!INCLUDE [sql2008r2](../../includes/sql2008r2-md.md)] and later versions.<br /><br />Resource pool ID associated with entry. Nullable. |
-| `pdw_node_id` | **int** | **Applies to**: [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)], [!INCLUDE [ssPDW](../../includes/sspdw-md.md)]<br /><br />The identifier for the node that this distribution is on. |
+| `pdw_node_id` | **int** | **Applies to**: [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]<br /><br />The identifier for the node that this distribution is on. |
 
 ## Permissions
 
@@ -59,5 +59,4 @@ On [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] **Basic**, **S0**
 
 ## Related content
 
-- [SQL Server Operating System Related Dynamic Management Views (Transact-SQL)](sql-server-operating-system-related-dynamic-management-views-transact-sql.md)
-
+- [SQL Server Operating System related dynamic management views (Transact-SQL)](sql-server-operating-system-related-dynamic-management-views-transact-sql.md)

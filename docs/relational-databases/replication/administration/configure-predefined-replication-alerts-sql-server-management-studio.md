@@ -1,8 +1,8 @@
 ---
 title: "Configure predefined Replication alerts (SSMS)"
 description: Learn how to configure predefined replication alerts using SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -80,4 +80,4 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Use Alerts for Replication Agent Events](../../../relational-databases/replication/agents/use-alerts-for-replication-agent-events.md)
+- [Use Alerts for Replication Agent Events](../agents/use-alerts-for-replication-agent-events.md)

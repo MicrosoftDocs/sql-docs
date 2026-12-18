@@ -1,8 +1,8 @@
 ---
 title: "Replication Conflict Viewer (Merge)"
 description: Describes the Replication Conflict Viewer used for Merge Replication in SQL Server.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -78,5 +78,5 @@ f1_keywords:
   
 ## Related content
 
-- [View and Resolve Data Conflicts for Merge Publications &#40;SQL Server Management Studio&#41;](../../relational-databases/replication/view-and-resolve-data-conflicts-for-merge-publications.md)
-- [Advanced Merge Replication Conflict Detection and Resolution](../../relational-databases/replication/merge/advanced-merge-replication-conflict-detection-and-resolution.md)
+- [Conflict resolution for Merge Replication](view-and-resolve-data-conflicts-for-merge-publications.md)
+- [Advanced Merge Replication - Conflict Detection and Resolution](merge/advanced-merge-replication-conflict-detection-and-resolution.md)

@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_exec_compute_pools (Transact-SQL)"
 description: sys.dm_exec_compute_pools (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "02/24/2023"
 ms.service: sql
 ms.subservice: system-objects
@@ -34,6 +34,6 @@ On [!INCLUDE[ssNoVersion_md](../../includes/ssnoversion-md.md)], requires `VIEW 
 
 Requires VIEW SERVER PERFORMANCE STATE permission on the server.
 
-## See also
+## Related content
 
-[What are [!INCLUDE[big-data-clusters-2019](../../includes/ssbigdataclusters-ss-nover.md)]](../../big-data-cluster/big-data-cluster-overview.md)?
+- [What are [!INCLUDE[big-data-clusters-2019](../../includes/ssbigdataclusters-ss-nover.md)]](/previous-versions/sql/big-data-cluster/big-data-cluster-overview)

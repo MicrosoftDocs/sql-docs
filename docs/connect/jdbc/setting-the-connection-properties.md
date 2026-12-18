@@ -3,8 +3,8 @@ title: Set the Connection Properties
 description: The connection string properties for the Microsoft JDBC Driver for SQL Server can be specified in various ways.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: randolphwest, davidengel, machavan, sunilbs
-ms.date: 05/06/2026
+ms.reviewer: davidengel, machavan, sunilbs
+ms.date: 12/07/2026
 ai-usage: ai-assisted
 ms.service: sql
 ms.subservice: connectivity
@@ -36,7 +36,18 @@ You can specify the connection string properties in various ways:
 
 - You can use unknown values for property names. The JDBC driver doesn't validate case sensitivity.
 
-- You can use synonyms. The driver resolves them in order, just as it does with duplicate property names.
+- You can use synonyms. The driver resolves them in order, just as it does with duplicate property names. Starting with version 13.6, the driver also accepts these common cross-driver aliases:
+
+  | Alias | JDBC property |
+  | --- | --- |
+  | `app` | `applicationName` |
+  | `columnEncryption` | `columnEncryptionSetting` |
+  | `connectTimeout` | `loginTimeout` |
+  | `quotedId` | `quotedIdentifier` |
+  | `trusted_connection` | `integratedSecurity` |
+  | `uid` | `user` |
+
+  Alias matching is case-insensitive.
 
 - The [!INCLUDE [jdbcNoVersion](../../includes/jdbcnoversion_md.md)] takes the server default values for connection properties except for `ANSI_DEFAULTS` and `IMPLICIT_TRANSACTIONS`. The [!INCLUDE [jdbcNoVersion](../../includes/jdbcnoversion_md.md)] automatically sets `ANSI_DEFAULTS` to `ON` and `IMPLICIT_TRANSACTIONS` to `OFF`.
 
@@ -64,6 +75,8 @@ The following sections describe all the currently available connection string pr
 - **Default**: `null`
 
 (Version 12.4+) The name of the callback-implementing class to use with the access token callback.
+
+(Version 13.6+) The value must be a valid Java binary class name. The driver rejects an invalid value before attempting to load the class.
 
 ### `applicationIntent`
 
@@ -123,7 +136,7 @@ Use `SqlPassword` to connect to SQL using `userName`/`user` and `password` prope
 Use `NotSpecified` if none of these authentication methods are needed.
 
 > [!IMPORTANT]  
-> If authentication is set to ActiveDirectoryIntegrated, the following two libraries must be installed: `mssql-jdbc_auth-<version>-<arch>.dll` (available in the JDBC driver package) and Microsoft Authentication Library for SQL Server (`ADAL.DLL`). Microsoft Authentication Library can be installed from [Download ODBC Driver for SQL Server](../odbc/download-odbc-driver-for-sql-server.md) or [Download Microsoft OLE DB Driver for SQL Server](../oledb/download-oledb-driver-for-sql-server.md). The JDBC driver only supports version **1.0.2028.318 and higher** for ADAL.DLL.
+> If authentication is set to ActiveDirectoryIntegrated, the following two libraries must be installed: `mssql-jdbc_auth-<version>.<arch>.dll` (available in the JDBC driver package) and Microsoft Authentication Library for SQL Server (`ADAL.DLL`). Microsoft Authentication Library can be installed from [Download ODBC Driver for SQL Server](../odbc/download-odbc-driver-for-sql-server.md) or [Download Microsoft OLE DB Driver for SQL Server](../oledb/download-oledb-driver-for-sql-server.md). The JDBC driver only supports version **1.0.2028.318 and later versions** for ADAL.DLL.
 
 When you set the authentication property to any value other than `NotSpecified`, the driver uses Transport Layer Security (TLS), previously known as Secure Sockets Layer (SSL), encryption by default.
 
@@ -138,7 +151,7 @@ Indicates which kind of integrated security you want your application to use.
 
 Possible values are `JavaKerberos`, `NTLM` (version 7.4+), and the default `NativeAuthentication`.
 
-`NativeAuthentication` causes the driver to load `mssql-jdbc_auth-<version>-<arch>.dll` (for example, `mssql-jdbc_auth-8.2.2.x64.dll`) on Windows, which is used to obtain integrated authentication information.
+`NativeAuthentication` causes the driver to load `mssql-jdbc_auth-<version>.<arch>.dll` (for example, `mssql-jdbc_auth-8.2.2.x64.dll`) on Windows, which is used to obtain integrated authentication information.
 
 (The native authentication library loaded is named `sqljdbc_auth.dll` when using driver versions 6.0 through 7.4.)
 
@@ -273,7 +286,7 @@ For details, see [Client Certificate Authentication for Loopback Scenarios](clie
 For more information about Always Encrypted, see [Use Always Encrypted with the JDBC driver](using-always-encrypted-with-the-jdbc-driver.md).
 
 > [!NOTE]  
-> Always Encrypted is available with SQL Server 2016 or later and Azure SQL Database.
+> Always Encrypted is available with SQL Server 2016 and later versions, and Azure SQL Database.
 
 ### `concatNullYieldsNull`
 
@@ -307,6 +320,15 @@ The name of the database to connect to.
 
 If you don't specify a database name, the connection uses the default database.
 
+### `defaultTransactionIsolation`
+
+- **Type**: `String` [`READ_UNCOMMITTED` | `READ_COMMITTED` | `REPEATABLE_READ` | `SERIALIZABLE` | `SNAPSHOT`]
+- **Default**: `null`
+
+(Version 13.6+) The transaction isolation level that the driver applies when it establishes the connection. Values are case-insensitive. If you don't set this property, the server uses its default transaction isolation level.
+
+You can also configure this property by using the `setDefaultTransactionIsolation` method on `SQLServerDataSource`.
+
 ### `datetimeParameterType`
 
 - **Type**: `String` [`datetime` | `datetime2` | `datetimeoffset`]
@@ -314,7 +336,7 @@ If you don't specify a database name, the connection uses the default database.
 
 (Version 12.2+) The SQL data type to use for Java date and timestamp parameters.
 
-When you connect to SQL Server 2016 or later versions and interact with legacy `datetime` values, set this property to `datetime`. This setting mitigates server-side conversion problems between `datetime` and `datetime2` values.
+When you connect to SQL Server 2016 and later versions and interact with legacy `datetime` values, set this property to `datetime`. This setting mitigates server-side conversion problems between `datetime` and `datetime2` values.
 
 For more information, see [Addressing datetime to datetime2 conversion behavior change starting from SQL Server 2016](https://github.com/microsoft/mssql-jdbc/wiki/Addressing-datetime-to-datetime2-conversion-behavior-change-starting-from-SQL-Server-2016).
 
@@ -484,7 +506,9 @@ With `UsePlatformDefault`, the driver traverses all IP addresses in their initia
 
 (Version 6.2+) Each connection to SQL Server can use its own JAAS Login Configuration name to establish a Kerberos connection. You can pass the name of the configuration entry through this property. Use this property when [creating a Kerberos configuration file](using-kerberos-integrated-authentication-to-connect-to-sql-server.md#creating-a-kerberos-configuration-file). By default, the driver looks for the name `SQLJDBCDriver`.
 
-If the driver doesn't find an external configuration, it sets `useDefaultCcache=true` for IBM JVMs, and `useTicketCache=true` for other JVMs.
+To load the entry from an external JAAS configuration file, set the `java.security.auth.login.config` JVM system property to a local file path or `file:` URI. Starting with version 13.6, the driver rejects nonlocal URLs, such as `http:`, `https:`, `ldap:`, `jar:`, and `rmi:` URLs. To bypass the JVM-wide JAAS configuration and use the driver's default configuration, set `useDefaultJaasConfig=true`.
+
+Set `useDefaultJaasConfig=true` to use the driver's built-in login module configuration. It uses `useDefaultCcache=true` on IBM JVMs and `useTicketCache=true` on other JVMs. Otherwise, provide an application-managed JAAS login entry.
 
 ### `keyStoreAuthentication`
 
@@ -552,6 +576,8 @@ The number of seconds the driver should wait before timing out a failed connecti
 
 If you specify a Virtual Network Name in the `Server` connection property, specify a timeout value of three minutes or more to allow sufficient time for a failover connection to succeed.
 
+For [Azure SQL Database serverless](/azure/azure-sql/database/serverless-tier-overview) with auto-pause enabled, `loginTimeout` bounds the driver's connection retries, not just a single attempt. The driver abandons the retry when the elapsed time plus `connectRetryInterval` reaches `loginTimeout`, so size it to hold the retries you want. For more information, see [Connect to an auto-paused serverless database](connection-resiliency.md#connect-to-an-auto-paused-serverless-database).
+
 For more information about disaster recovery, see [JDBC driver support for High Availability, disaster recovery](jdbc-driver-support-for-high-availability-disaster-recovery.md).
 
 ### `maxResultBuffer`
@@ -576,7 +602,7 @@ For more information about disaster recovery, see [JDBC driver support for High 
 - **Type**: `Boolean` [`true` | `false`]
 - **Default**: `false`
 
-Always specify `multiSubnetFailover=true` to connect to the availability group listener of a [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] availability group or an [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] Failover Cluster Instance. `multiSubnetFailover=true` configures the driver to provide faster detection of and connection to the active server.
+Always specify `multiSubnetFailover=true` when the target is Azure SQL Database, Azure SQL Managed Instance, SQL database in Microsoft Fabric, an availability group listener of a [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] availability group, or a [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] Failover Cluster Instance. The driver attempts TCP connections to all resolved IP addresses in parallel and uses the first connection that succeeds. When DNS resolves to one address, the driver does a single connection attempt and doesn't start any parallel connection threads.
 
 Possible values are `true` and `false`.
 
@@ -627,25 +653,80 @@ The port where the server is listening. If you specify the port number in the co
 
 (Version 11.2.0+) Specifies the underlying prepare method that the driver uses with prepared statements.
 
-Set to `prepare` to use `sp_prepare` as the prepare method. Setting `prepareMethod` to this value results in a separate, initial trip to the database to prepare the statement without any initial values for the database to consider in the execution plan. Set to `prepexec` to use `sp_prepexec` as the prepare method. This method combines the prepare action with the first execute, reducing round trips. It also provides the database with initial parameter values that the database can consider in the execution plan.
+Choose the execution model that fits your application:
 
-(Version 13.4.0+) Set to `scopeTempTablesToConnection` to scope temporary tables created in prepared statements to the connection by using literal parameter substitution instead of server-side prepared handles. Set to `none` to enforce literal parameter substitution with SQL batch execution, bypassing server-side prepared statement handles (`sp_prepexec` / `sp_prepare`).
+| Value | Behavior |
+| --- | --- |
+| `prepexec` | The default. Uses typed parameters and `sp_prepexec` to combine preparation with execution. SQL Server can consider the initial parameter values when it creates the execution plan. |
+| `prepare` | Uses typed parameters and `sp_prepare`. Preparation requires a separate initial round trip without parameter values for SQL Server to consider in the execution plan. |
+| `none` | Available in version 13.4.0 and later. Avoids server-side prepared handles. Non-procedure statements normally run as SQL batches with parameter values embedded as literals. Stored procedure calls and parameters that can't be safely inlined use unprepared RPC execution instead. |
+| `scopeTempTablesToConnection` | Available in version 13.4.0 and later. Uses direct SQL execution when the driver detects eligible temporary-table operations without a stored procedure call. Other statements use the prepared execution path. Non-inlineable parameters can switch an eligible statement to unprepared RPC execution. |
 
-**Limitations and disclaimers for `scopeTempTablesToConnection` and `none`**:
+The following sections describe the current driver. For behavior before the hotfixes, see [Earlier direct-execution behavior](#earlier-direct-execution-behavior).
 
-These `prepareMethod` options are intended for compatibility and migration scenarios, not for general performance use.
+#### Direct execution and parity limitations
 
-- No server-side prepared statements; SQL is always executed as a batch.
-- Requires `FORCED_PARAMETERIZATION` for effective plan reuse.
-- Parameters are inlined as literals rather than bound types.
-- Numeric precision and scale might differ from server-side parameter binding.
-- Date and time values are formatted as strings by the driver.
-- Large string parameters increase SQL text size and memory usage.
-- BLOB and CLOB parameters can cause high memory usage or out-of-memory conditions.
-- SQL Server infers parameter data types at SQL parse time.
-- Query plans might vary due to differences in literal values.
-- Errors are detected at execution time rather than at bind time.
-- Executed SQL includes literal values and is visible in server traces and logs.
+Use `none` and `scopeTempTablesToConnection` for compatibility and migration scenarios, not as general performance optimizations.
+
+> [!IMPORTANT]
+> **Parity limitation:** `prepareMethod=none` provides best-effort behavioral parity with `prepexec` for supported inlineable values. On the literal-substitution path, `none` converts and embeds parameter values into SQL text in the Java driver, whereas `prepexec` sends typed parameters for SQL Server to process. These fundamentally different execution models can produce unforeseen differences in type inference, conversion, precision, collation, encoding, tokenization, plan selection, metadata, and unsupported parameter handling. The documented fixes and tests reduce this parity gap but can't guarantee equivalence for every value, SQL shape, server configuration, or feature interaction. This limitation also applies when `scopeTempTablesToConnection` selects literal substitution.
+
+When a statement remains on the literal-substitution path:
+
+- SQL Server infers types from literals and generated expressions, not solely from Java setters. For example, `setBoolean` produces `0` or `1`, which SQL Server can store as **int**, not **bit**, in a **sql_variant** column. Numeric precision, scale, and result metadata can differ from typed binding.
+- The driver formats temporal values as SQL literals and conversion expressions. Validate time zones, fractional seconds, target types, and rounding for your application's values rather than assuming equivalence with typed binding.
+- Character literals depend on the parameter's national character type and `sendStringParametersAsUnicode`. Collation, encoding, and server conversions can affect results.
+- Literal values change the SQL text. Plan reuse and plan selection depend on SQL Server's parameterization behavior and configuration. `FORCED_PARAMETERIZATION` isn't a guarantee of equivalent plans or performance.
+- Large strings, byte arrays, and `Blob` or `Clob` objects can require substantial memory to construct SQL text. Stream-based values use the RPC path described next.
+- Submitted SQL contains literal values, which can appear in server traces and logs. Protect sensitive values accordingly.
+
+#### Stored procedure calls and non-inlineable parameters
+
+With `prepareMethod=none`, statements containing a stored procedure call use an unprepared `sp_executesql` remote procedure call (RPC), with typed parameters sent separately from the SQL text. This feature includes JDBC call syntax, such as `{call proc(?)}`, and T-SQL procedure calls. It avoids invalid literal expressions in `EXECUTE` argument lists and supports procedure arguments such as temporal and decimal values. Under `scopeTempTablesToConnection`, procedure calls use the prepared path instead.
+
+The following parameters can't use literal substitution:
+
+| Parameter or value | Current behavior |
+| --- | --- |
+| Non-null streams and readers, including stream-based BLOB and CLOB setters. | Switch to unprepared RPC execution before submission. |
+| Non-null SQLXML values. | Switch to unprepared RPC execution before submission. |
+| Output or input/output parameters. | Switch to unprepared RPC execution before submission. |
+| Table-valued parameters (`setStructured`). | Switch to unprepared RPC execution before submission. |
+| Nonzero `Double` values smaller in magnitude than `Double.MIN_NORMAL`. | Switch to unprepared RPC execution to avoid rounding a subnormal literal to zero. |
+
+This switch occurs before any SQL is submitted. For batches, the driver builds the combined script first and switches the whole batch before any entries execute. No prepared handle is created or cached. The statement stays on the unprepared RPC path for subsequent executions, even if you rebind inlineable or null values. Other SQL errors don't trigger this switch, and submitted SQL isn't automatically retried.
+
+RPC fallback doesn't add support for types or values that normal typed execution or SQL Server rejects. For example, NaN and infinity can't be stored in a SQL Server **float** column through either execution model.
+
+#### Temporary-table scope
+
+Local temporary tables created by direct SQL execution can remain available on the connection. Local temporary tables created inside an RPC are scoped to that call and disappear when it ends. Existing connection-scoped temporary tables remain accessible from the RPC.
+
+A stored procedure call or non-inlineable parameter can therefore change temporary-table lifetime, even with `prepareMethod=none`. Switching back to inlineable values doesn't restore direct execution after RPC fallback. If you need a local temporary table across calls, create it separately on the connection before referencing it from a parameterized statement.
+
+#### Direct batch update counts and errors
+
+Direct execution combines batch entries into one SQL script. In `executeBatch()` and `executeLargeBatch()`, counts follow the order of server results rather than parameter-set boundaries.
+
+For entries containing a single data manipulation language (DML) statement, the driver returns the server's update count, including zero and multi-row counts. Results without a count use `Statement.SUCCESS_NO_INFO` (`-2`). Failed results and remaining unassigned positions use `Statement.EXECUTE_FAILED` (`-3`).
+
+For conditional or multi-statement entries, one entry can produce multiple results or no DML count. Count positions, including sentinel values, don't reliably identify which parameter set succeeded, failed, or didn't execute. For example, a three-entry `IF` batch that updates three rows, updates five rows, and skips the last update can return `[-2, 3, -2]` with `none` but `[3, 5, -2]` with `prepexec`, even though both updates execute.
+
+> [!WARNING]
+> Don't use ambiguous direct-batch count positions to choose parameter sets to retry. Their database changes might already have occurred. Use `prepareMethod=prepexec` when you need per-entry execution boundaries and count attribution.
+
+The driver continues reading the response even after the count array is full. It reports recoverable database errors and rejects result sets, including trailing result sets, through `BatchUpdateException`. Errors encountered while consuming returned rows are also reported. Applications whose direct batches previously ignored `SELECT` results can now receive a batch exception.
+
+The connection remains usable after recoverable errors. Session loss, transaction rollback, timeout, and cancellation can interrupt response processing and propagate `SQLServerException` instead. A `BatchUpdateException` doesn't mean earlier database changes were rolled back. Use explicit transaction management when you require atomicity.
+
+#### Earlier direct-execution behavior
+
+The [13.6 hotfix release notes](release-notes-for-the-jdbc-driver.md#136-releases) describe the fixes. When migrating from earlier drivers, account for these differences:
+
+- In 13.6.1, stored procedure arguments are rendered as plain literals. Temporal values can become strings, and **sql_variant** base types follow the literals rather than the Java setters. Earlier versions can instead generate expressions that fail in `EXECUTE` argument lists. In 13.6.1, SQL beginning with `EXECUTE` can also apply procedure-argument formatting to parameters in later statements.
+- Before the 13.6.2 RPC fixes, streams, readers, SQLXML, table-valued parameters, output parameters, and return values on the direct path can fail or produce unintended values. Some stream contents aren't used as parameter values, although parameter processing can still read the stream and raise errors. Don't rely on silent success or assume that streams remain unread.
+- Earlier literal formatting can ignore `Calendar` arguments, lose temporal precision, or infer unexpected numeric types. These historical limitations aren't guarantees about the current formatter. Validate your application against the current driver.
+- In 13.6.2 and earlier, direct batches can report `1` for statements affecting zero or multiple rows. The 13.6.3 fixes correct counts for single-DML entries and improve response and error processing, but don't establish arbitrary conditional or multi-statement parity with `prepexec`.
 
 ### `queryTimeout`
 
@@ -808,6 +889,8 @@ For more information about using `serverSpn` with Java Kerberos, see [Using Kerb
 
 (Version 8.4+) Specifies the class name for a custom socket factory to use instead of the default socket factory.
 
+(Version 13.6+) The value must be a valid Java binary class name. The driver rejects an invalid value before attempting to load the class.
+
 ### `socketTimeout`
 
 - **Type**: `int`
@@ -849,7 +932,7 @@ Before Microsoft JDBC Driver 6.0 for SQL Server, an application had to set the c
 > [!NOTE]  
 > When you use federated authentication or specify `multisubnetfailover`, the driver disables `transparentNetworkIPResolution` by default. To enable this feature, explicitly set `transparentNetworkIPResolution` to `true`.
 
-When `transparentNetworkIPResolution=true`, the first connection attempt uses 500 ms as the timeout. Any later attempts use the same timeout logic as used by the `multiSubnetFailover` property.
+When `transparentNetworkIPResolution=true`, the first connection attempt uses 500 milliseconds as the timeout. Any later attempts use the same timeout logic as used by the `multiSubnetFailover` property.
 
 ### `trustManagerClass`
 
@@ -857,6 +940,8 @@ When `transparentNetworkIPResolution=true`, the first connection attempt uses 50
 - **Default**: `null`
 
 (Version 6.4+) The fully qualified class name of a custom `javax.net.ssl.TrustManager` implementation.
+
+(Version 13.6+) The value must be a valid Java binary class name. The driver rejects an invalid value before attempting to load the class.
 
 ### `trustManagerConstructorArg`
 
@@ -952,7 +1037,9 @@ For more information about how to use this property, see [Using bulk copy API fo
 - **Type**: `Boolean` [`true` | `false`]
 - **Default**: `false`
 
-(Version 12.6+) When the application exists alongside libraries that configure JAAS at the system level, set this property to `true` to allow the driver to use that same configuration to perform Kerberos authentication.
+(Version 12.6+) Set this property to `true` to use the driver's built-in JAAS login configuration for Kerberos authentication instead of the JVM-wide JAAS configuration. Leave `jaasConfigurationName` at its default value, `SQLJDBCDriver`, when using this option. This doesn't replace the JVM-wide configuration.
+
+When this property is `false`, the driver uses the application's JVM-wide JAAS configuration. Starting with version 13.2.0, the driver no longer installs a JVM-wide JAAS fallback. Applications that relied on that fallback can fail with `LoginException: No LoginModules configured for SQLJDBCDriver`. Configure an application-managed login entry or set `useDefaultJaasConfig=true`. For upgrade guidance and examples, see [Kerberos JAAS configuration change in 13.2](using-kerberos-integrated-authentication-to-connect-to-sql-server.md#kerberos-jaas-configuration-change-in-132).
 
 ### `useFmtOnly`
 

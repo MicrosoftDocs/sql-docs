@@ -1,21 +1,21 @@
 ---
 title: How to Contribute to SQL Server Documentation
 description: "How to contribute to SQL Server Documentation"
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 12/15/2025
 ms.service: sql
 ms.subservice: release-landing
 ms.topic: how-to
 ms.custom:
   - ignite-2025
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =fabric-sqldb"
 ---
 
 # How to contribute to SQL Server documentation
 
-[!INCLUDE [sql-asdb-asa-pdw](../includes/applies-to-version/sql-asdb-asa-pdw.md)]
+[!INCLUDE [sql-asdb-asa](../includes/applies-to-version/sql-asdb-asa.md)]
 
 Anyone can contribute to SQL Server documentation. This includes correcting typos, suggesting better explanations, and improving technical accuracy. This article explains how to get started with content contributions and how the process works.
 
@@ -74,14 +74,14 @@ If you submit a pull request with significant changes to documentation, you rece
 This section provides more guidance on working in the `sql-docs` repository.
 
 > [!IMPORTANT]  
-> The information in this section is specific to `sql-docs`. If you're editing a SQL article in the Azure documentation, see [the Readme for the azure-docs repository on GitHub](https://github.com/MicrosoftDocs/azure-docs/blob/master/README.md).
+> The information in this section is specific to `sql-docs`. If you're editing a SQL article in the Azure documentation, see [the Readme for the azure-docs repository on GitHub](https://github.com/MicrosoftDocs/azure-docs/blob/main/README.md).
 
 The [sql-docs](https://github.com/MicrosoftDocs/sql-docs) repository uses several standard folders to organize the content.
 
 | Folder | Description |
 | --- | --- |
-| [docs](https://github.com/MicrosoftDocs/sql-docs/tree/live/docs) | Contains all published SQL Server content. Subfolders logically organize different areas of the content. |
-| [docs/includes](https://github.com/MicrosoftDocs/sql-docs/tree/live/docs/includes) | Contains include files. These files are blocks of content that can be included in one or more other articles. |
+| [docs](https://github.com/MicrosoftDocs/sql-docs/tree/main/docs) | Contains all published SQL Server content. Subfolders logically organize different areas of the content. |
+| [docs/includes](https://github.com/MicrosoftDocs/sql-docs/tree/main/docs/includes) | Contains include files. These files are blocks of content that can be included in one or more other articles. |
 | `./media` | Each folder can have one `media` subfolder for article images. The `media` folder in turn has subfolders with the same name as the articles that the image appears in. Images should be `.png` files with all lowercase letters and no spaces. |
 | `TOC.yml` | A table-of-contents file. Each subfolder has the option of using one `TOC.yml` file. |
 
@@ -96,8 +96,7 @@ The [sql-docs](https://github.com/MicrosoftDocs/sql-docs) repository uses severa
 
 ## Next step
 
-Explore the [sql-docs repository](https://github.com/MicrosoftDocs/sql-docs) on GitHub.
-
 Find an article, submit a change, and help the SQL Server community.
 
-Thank you.
+> [!div class="nextstepaction"]
+> [Explore the sql-docs repository on GitHub](https://github.com/MicrosoftDocs/sql-docs)

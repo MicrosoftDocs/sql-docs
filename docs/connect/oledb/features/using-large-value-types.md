@@ -3,7 +3,7 @@ title: Using large value types
 description: Learn how the OLE DB Driver for SQL Server supports large value data types with the varchar(max), varbinary(max), and nvarchar(max) types.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "06/12/2018"
 ms.service: sql
 ms.subservice: connectivity
@@ -19,7 +19,7 @@ helpviewer_keywords:
 ---
 # Using large value types
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -685,7 +685,6 @@ _ExitProcessResultSet:
 
 For more information about how the OLE DB Driver for SQL Server exposes large value data types, see [BLOBs and OLE Objects](../../oledb/ole-db-blobs/blobs-and-ole-objects.md).
 
-## See also
+## Related content
 
-[OLE DB Driver for SQL Server Features](../../oledb/features/oledb-driver-for-sql-server-features.md)
-
+- [OLE DB Driver for SQL Server Features](oledb-driver-for-sql-server-features.md)

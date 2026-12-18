@@ -1,8 +1,8 @@
 ---
 title: "DBCC PROCCACHE (Transact-SQL)"
 description: DBCC PROCCACHE displays information in a table format about the procedure cache.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 12/05/2022
 ms.service: sql
 ms.subservice: t-sql
@@ -73,6 +73,6 @@ The following table describes the columns of the result set.
 
 Requires membership in the **sysadmin** fixed server role or the **db_owner** fixed database role.
 
-## See also
+## Related content
 
-- [DBCC (Transact-SQL)](../../t-sql/database-console-commands/dbcc-transact-sql.md)
+- [DBCC (Transact-SQL)](dbcc-transact-sql.md)

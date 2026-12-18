@@ -3,7 +3,7 @@ title: "sys.sp_addlogin (Transact-SQL)"
 description: Creates a new SQL Server login that allows a user to connect to a SQL Server instance with SQL Server authentication.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -148,7 +148,7 @@ EXECUTE sp_addlogin 'Michael', '<password>', 'AdventureWorks2022', 'us_english',
 ## Related content
 
 - [CREATE LOGIN (Transact-SQL)](../../t-sql/statements/create-login-transact-sql.md)
-- [sp_droplogin (Transact-SQL)](sp-droplogin-transact-sql.md)
-- [sp_helpuser (Transact-SQL)](sp-helpuser-transact-sql.md)
-- [sp_revokelogin (Transact-SQL)](sp-revokelogin-transact-sql.md)
-- [xp_logininfo (Transact-SQL)](xp-logininfo-transact-sql.md)
+- [sys.sp_droplogin (Transact-SQL)](sp-droplogin-transact-sql.md)
+- [sys.sp_helpuser (Transact-SQL)](sp-helpuser-transact-sql.md)
+- [sys.sp_revokelogin (Transact-SQL)](sp-revokelogin-transact-sql.md)
+- [sys.xp_logininfo (Transact-SQL)](xp-logininfo-transact-sql.md)

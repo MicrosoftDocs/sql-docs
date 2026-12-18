@@ -1,9 +1,9 @@
 ---
 title: "CREATE SCHEMA (Transact-SQL)"
 description: CREATE SCHEMA creates a schema in the current database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 08/18/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -23,11 +23,11 @@ helpviewer_keywords:
   - "CREATE SCHEMA statement"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # CREATE SCHEMA (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Creates a schema in the current database. The `CREATE SCHEMA` transaction can also create tables and views within the new schema, and set `GRANT`, `DENY`, or `REVOKE` permissions on those objects.
 
@@ -54,7 +54,7 @@ CREATE SCHEMA schema_name_clause [ <schema_element> [ ...n ] ]
     }
 ```
 
-Syntax for Azure Synapse Analytics and Parallel Data Warehouse.
+Syntax for Azure Synapse Analytics.
 
 ```syntaxsql
 CREATE SCHEMA schema_name [ AUTHORIZATION owner_name ] [;]
@@ -158,6 +158,11 @@ In Fabric Data Warehouse, in addition to the `CREATE SCHEMA` permission, the use
 
 The following example creates schema `Sprockets` owned by `Annik` that contains table `NineProngs`. The statement grants `SELECT` to `Mandar` and denies `SELECT` to `Prasanna`. `Sprockets` and `NineProngs` are created in a single statement.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -175,7 +180,7 @@ CREATE SCHEMA Sprockets AUTHORIZATION Annik
 GO
 ```
 
-## Examples: Azure Synapse Analytics and Analytics Platform System (PDW)
+## Examples: Azure Synapse Analytics
 
 ### B. Create a schema and a table in the schema
 
@@ -212,5 +217,5 @@ GO
 - [REVOKE (Transact-SQL)](revoke-transact-sql.md)
 - [CREATE VIEW (Transact-SQL)](create-view-transact-sql.md)
 - [EVENTDATA (Transact-SQL)](../functions/eventdata-transact-sql.md)
-- [sys.schemas](../../relational-databases/system-catalog-views/schemas-catalog-views-sys-schemas.md)
+- [Schema catalog view - sys.schemas](../../relational-databases/system-catalog-views/schemas-catalog-views-sys-schemas.md)
 - [Create a database schema](../../relational-databases/security/authentication-access/create-a-database-schema.md)

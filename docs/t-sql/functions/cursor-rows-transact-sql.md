@@ -1,9 +1,9 @@
 ---
 title: "@@CURSOR_ROWS (Transact-SQL)"
 description: "@@CURSOR_ROWS returns the number of qualifying rows currently in the last cursor opened on the connection."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 01/02/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -56,6 +56,9 @@ This function returns the number of qualifying rows currently in the last cursor
 
 This example first declares a cursor, and then uses `SELECT` to display the value of `@@CURSOR_ROWS`. The setting has a value of `0` before the cursor opens and then has a value of `-1`, to indicate that the cursor keyset populates asynchronously.
 
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -96,4 +99,3 @@ Sánchez    -1                 NULL
 
 - [Cursor Functions (Transact-SQL)](cursor-functions-transact-sql.md)
 - [OPEN (Transact-SQL)](../language-elements/open-transact-sql.md)
-

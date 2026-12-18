@@ -1,8 +1,8 @@
 ---
 title: "SQL Server Transaction Log Architecture and Management Guide"
 description: "The SQL Server transaction log is a critical component. Learn about its architecture and how to manage it."
-author: rwestMSFT
-ms.author: randolphwest
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.reviewer: jopilov
 ms.date: 08/28/2025
 ms.service: sql
@@ -19,11 +19,11 @@ helpviewer_keywords:
   - "virtual log size"
   - "vlf size"
   - "transaction log internals"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # SQL Server transaction log architecture and management guide
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 Every [!INCLUDE [ssNoVersion](../includes/ssnoversion-md.md)] database has a transaction log that records all transactions and the database modifications that are made by each transaction. The transaction log is a critical component of the database and, if there's a system failure, the transaction log might be required to bring your database back to a consistent state. This guide provides information about the physical and logical architecture of the transaction log. Understanding the architecture can improve your effectiveness in managing transaction logs.
 
@@ -347,6 +347,6 @@ The Log Reader Agent monitors the transaction log of each database configured fo
 - [Database checkpoints (SQL Server)](logs/database-checkpoints-sql-server.md)
 - [Server configuration: recovery interval (min)](../database-engine/configure-windows/configure-the-recovery-interval-server-configuration-option.md)
 - [Accelerated database recovery](backup-restore/restore-and-recovery-overview-sql-server.md#adr)
-- [sys.dm_db_log_info (Transact-SQL)](system-dynamic-management-views/sys-dm-db-log-info-transact-sql.md)
-- [sys.dm_db_log_space_usage (Transact-SQL)](system-dynamic-management-views/sys-dm-db-log-space-usage-transact-sql.md)
+- [sys.dm_db_log_info (Transact-SQL)](system-dynamic-management-objects/sys-dm-db-log-info-transact-sql.md)
+- [sys.dm_db_log_space_usage (Transact-SQL)](system-dynamic-management-objects/sys-dm-db-log-space-usage-transact-sql.md)
 - [Understanding Logging and Recovery in SQL Server](/previous-versions/technet-magazine/dd392031(v=msdn.10))

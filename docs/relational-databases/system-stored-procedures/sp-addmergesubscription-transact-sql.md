@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_addmergesubscription (Transact-SQL)"
 description: Creates a push or pull merge subscription, executed at the Publisher on the publication database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -250,6 +250,6 @@ Only members of the **sysadmin** fixed server role or **db_owner** fixed databas
 - [Create a Pull Subscription](../replication/create-a-pull-subscription.md)
 - [Advanced Merge Replication Conflict - Interactive Resolution](../replication/merge/advanced-merge-replication-conflict-interactive-resolution.md)
 - [Subscribe to Publications](../replication/subscribe-to-publications.md)
-- [sp_changemergesubscription (Transact-SQL)](sp-changemergesubscription-transact-sql.md)
-- [sp_dropmergesubscription (Transact-SQL)](sp-dropmergesubscription-transact-sql.md)
-- [sp_helpmergesubscription (Transact-SQL)](sp-helpmergesubscription-transact-sql.md)
+- [sys.sp_changemergesubscription (Transact-SQL)](sp-changemergesubscription-transact-sql.md)
+- [sys.sp_dropmergesubscription (Transact-SQL)](sp-dropmergesubscription-transact-sql.md)
+- [sys.sp_helpmergesubscription (Transact-SQL)](sp-helpmergesubscription-transact-sql.md)

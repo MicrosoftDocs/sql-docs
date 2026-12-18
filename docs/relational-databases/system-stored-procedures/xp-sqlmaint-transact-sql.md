@@ -1,9 +1,9 @@
 ---
 title: "xp_sqlmaint (Transact-SQL)"
 description: "Calls the sqlmaint utility with a string that contains sqlmaint options."
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -72,5 +72,5 @@ The command(s) executed successfully.
 
 ## Related content
 
-- [sqlmaint Utility](../../tools/sqlmaint-utility.md)
+- [sqlmaint utility](../../tools/sqlmaint-utility.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

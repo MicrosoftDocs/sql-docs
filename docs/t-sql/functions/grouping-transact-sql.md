@@ -1,8 +1,8 @@
 ---
 title: "GROUPING (Transact-SQL)"
 description: "GROUPING (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "12/03/2019"
 ms.service: sql
 ms.subservice: t-sql
@@ -24,7 +24,7 @@ dev_langs:
 monikerRange: "=azuresqldb-current || =azuresqldb-mi-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqledge-current || =azure-sqldw-latest || =fabric || =fabric-sqldb"
 ---
 # GROUPING (Transact-SQL)
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
   Indicates whether a specified column expression in a GROUP BY list is aggregated or not. GROUPING returns 1 for aggregated or 0 for not aggregated in the result set. GROUPING can be used only in the SELECT \<select> list, HAVING, and ORDER BY clauses when GROUP BY is specified.  
   
@@ -71,9 +71,7 @@ NULL           44294026.1344         1
 (4 row(s) affected)
 ```  
   
-## See Also  
- [GROUPING_ID &#40;Transact-SQL&#41;](../../t-sql/functions/grouping-id-transact-sql.md)   
- [GROUP BY &#40;Transact-SQL&#41;](../../t-sql/queries/select-group-by-transact-sql.md)  
-  
-  
+## Related content
 
+- [GROUPING_ID (Transact-SQL)](grouping-id-transact-sql.md)
+- [SELECT - GROUP BY clause (Transact-SQL)](../queries/select-group-by-transact-sql.md)

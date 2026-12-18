@@ -1,8 +1,8 @@
 ---
 title: "sys.registered_search_properties (Transact-SQL)"
 description: sys.registered_search_properties (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "06/10/2016"
 ms.service: sql
 ms.subservice: system-objects
@@ -36,10 +36,10 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
 |**property_int_id**|**int**|Integer that identifies this search property within the property set. **property_int_id** is unique within the property set.|  
 |**property_name**|**nvarchar(64)**|Name that uniquely identifies this search property in the search property list.<br /><br /> Note: To search on a property, specify this property name in the [CONTAINS](../../t-sql/queries/contains-transact-sql.md) predicate.|  
 |**property_description**|**nvarchar(512)**|Description of the property.|  
-|**property_id**|**int**|Internal property ID of the search property within the search property list identified by the **property_list_id** value.<br /><br /> When a given property is added to a given search property list, the Full-Text Engine registers the property and assigns it an internal property ID that is specific to that property list. The internal property ID, which is an integer, is unique to a given search property list. If a given property is registered for multiple search property lists, a different internal property ID might be assigned for each search property list.<br /><br /> Note: The internal property ID is distinct from the property integer identifier that is specified when adding the property to the search property list. For more information, see [Search Document Properties with Search Property Lists](../../relational-databases/search/search-document-properties-with-search-property-lists.md).<br /><br /> To view all property-related content in the full-text index: <br />                  [sys.dm_fts_index_keywords_by_property &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-views/sys-dm-fts-index-keywords-by-property-transact-sql.md)|  
+|**property_id**|**int**|Internal property ID of the search property within the search property list identified by the **property_list_id** value.<br /><br /> When a given property is added to a given search property list, the Full-Text Engine registers the property and assigns it an internal property ID that is specific to that property list. The internal property ID, which is an integer, is unique to a given search property list. If a given property is registered for multiple search property lists, a different internal property ID might be assigned for each search property list.<br /><br /> Note: The internal property ID is distinct from the property integer identifier that is specified when adding the property to the search property list. For more information, see [Search Document Properties with Search Property Lists](../search/search-document-properties-with-search-property-lists.md).<br /><br /> To view all property-related content in the full-text index: <br />                  [sys.dm_fts_index_keywords_by_property &#40;Transact-SQL&#41;](../system-dynamic-management-objects/sys-dm-fts-index-keywords-by-property-transact-sql.md)|  
   
 ## Remarks  
- For more information about search property lists, see [Search Document Properties with Search Property Lists](../../relational-databases/search/search-document-properties-with-search-property-lists.md).  
+ For more information about search property lists, see [Search Document Properties with Search Property Lists](../search/search-document-properties-with-search-property-lists.md).  
   
 ## Permissions  
  Visibility of the metadata for search properties is limited to those that are in search property lists that you either own or on which you have been granted some REFERENCE permission.  
@@ -50,17 +50,20 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
 ## Examples  
  The following example lists all of the metadata for registered search properties.  
   
-```  
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
+```sql  
 USE AdventureWorks2022;  
 GO  
 SELECT * FROM sys.registered_search_properties;   
 GO  
 ```  
   
-## See Also  
- [ALTER FULLTEXT INDEX &#40;Transact-SQL&#41;](../../t-sql/statements/alter-fulltext-index-transact-sql.md)   
- [sys.fulltext_indexes &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-fulltext-indexes-transact-sql.md)   
- [Search Document Properties with Search Property Lists](../../relational-databases/search/search-document-properties-with-search-property-lists.md)  
-  
-  
+## Related content
 
+- [ALTER FULLTEXT INDEX (Transact-SQL)](../../t-sql/statements/alter-fulltext-index-transact-sql.md)
+- [sys.fulltext_indexes (Transact-SQL)](sys-fulltext-indexes-transact-sql.md)
+- [Search document properties with search property lists](../search/search-document-properties-with-search-property-lists.md)

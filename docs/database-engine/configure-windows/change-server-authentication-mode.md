@@ -1,8 +1,8 @@
 ---
 title: Change Server Authentication Mode
 description: Learn how to change the server authentication mode in SQL Server. You can use either SQL Server Management Studio or Transact-SQL for this task.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -37,13 +37,13 @@ You can enable the `sa` login with SSMS or Transact-SQL.
 
 ### [Transact-SQL](#tab/t-sql)
 
-The following example enables the `sa` login and sets a new password. Replace `<enterStrongPasswordHere>` with a strong password before you run it.
+The following example enables the `sa` login and sets a new password. Replace `<password>` with a strong password before you run it.
 
 ```sql
 ALTER LOGIN sa ENABLE;
 GO
 
-ALTER LOGIN sa WITH PASSWORD = '<enterStrongPasswordHere>';
+ALTER LOGIN sa WITH PASSWORD = '<password>';
 GO
 ```
 
@@ -106,7 +106,7 @@ The permissions required to change the authentication mode are [sysadmin](../../
    ALTER LOGIN sa ENABLE;
    GO
 
-   ALTER LOGIN sa WITH PASSWORD = '<enterStrongPasswordHere>';
+   ALTER LOGIN sa WITH PASSWORD = '<password>';
    GO
    ```
 
@@ -124,7 +124,7 @@ The permissions required to change the authentication mode are [sysadmin](../../
 
 ## Related content
 
-- [Strong Passwords](../../relational-databases/security/strong-passwords.md)
+- [Strong passwords](../../relational-databases/security/strong-passwords.md)
 - [Security considerations for a SQL Server installation](../../sql-server/install/security-considerations-for-a-sql-server-installation.md)
 - [ALTER LOGIN (Transact-SQL)](../../t-sql/statements/alter-login-transact-sql.md)
 - [Connect to SQL Server when system administrators are locked out](connect-to-sql-server-when-system-administrators-are-locked-out.md)

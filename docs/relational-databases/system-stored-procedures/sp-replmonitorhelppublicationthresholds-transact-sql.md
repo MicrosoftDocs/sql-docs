@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_replmonitorhelppublicationthresholds (Transact-SQL)"
 description: sp_replmonitorhelppublicationthresholds returns the threshold metrics set for a monitored publication.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -89,4 +89,4 @@ Only members of the **db_owner** or **replmonitor** fixed database role on the d
 
 ## Related content
 
-- [Programmatically monitor replication](../replication/monitor/programmatically-monitor-replication.md)
+- [Programmatically Monitor Replication](../replication/monitor/programmatically-monitor-replication.md)

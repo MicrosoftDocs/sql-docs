@@ -19,7 +19,7 @@ ms.custom:
   
 -   If the chart type is a contiguous, linear chart type (area, bar, column, line, scatter), empty data points are added to the chart to maintain continuity in the series.  
   
--   If the chart type is a nonlinear chart type (polar, pie, doughnut, funnel or pyramid), empty values are omitted from display on the chart.  
+-   If the chart type is a nonlinear chart type (polar, pie, donut, funnel or pyramid), empty values are omitted from display on the chart.  
   
 -   In shape chart types, null values are omitted.  
   
@@ -38,8 +38,8 @@ ms.custom:
 
 ## Related content
 
-- [Charts](../../reporting-services/report-design/charts-report-builder-and-ssrs.md)
-- [Formatting a Chart](../../reporting-services/report-design/formatting-a-chart-report-builder-and-ssrs.md)
-- [Add a Chart to a Report](../../reporting-services/report-design/add-a-chart-to-a-report-report-builder-and-ssrs.md)
-- [Troubleshoot Charts](../../reporting-services/report-design/troubleshoot-charts-report-builder-and-ssrs.md)
+- [Charts in a paginated report (Report Builder)](charts-report-builder-and-ssrs.md)
+- [Formatting a chart in a paginated report (Report Builder)](formatting-a-chart-report-builder-and-ssrs.md)
+- [Add a chart to a paginated report (Report Builder)](add-a-chart-to-a-report-report-builder-and-ssrs.md)
+- [Troubleshoot charts in a paginated report (Report Builder)](troubleshoot-charts-report-builder-and-ssrs.md)
 - [Try asking the Reporting Services forum](https://go.microsoft.com/fwlink/?LinkId=620231)

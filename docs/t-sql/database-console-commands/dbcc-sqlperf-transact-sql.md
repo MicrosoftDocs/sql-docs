@@ -1,8 +1,8 @@
 ---
 title: "DBCC SQLPERF (Transact-SQL)"
 description: DBCC SQLPERF provides transaction log space usage statistics for all databases.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 12/05/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -51,11 +51,11 @@ Returns the current size of the transaction log and the percentage of log space 
 
 #### "sys.dm_os_latch_stats", CLEAR
 
-Resets the latch statistics. For more information, see [sys.dm_os_latch_stats](../../relational-databases/system-dynamic-management-views/sys-dm-os-latch-stats-transact-sql.md).
+Resets the latch statistics. For more information, see [sys.dm_os_latch_stats](../../relational-databases/system-dynamic-management-objects/sys-dm-os-latch-stats-transact-sql.md).
 
 #### "sys.dm_os_wait_stats", CLEAR
 
-Resets the wait statistics. For more information, see [sys.dm_os_wait_stats](../../relational-databases/system-dynamic-management-views/sys-dm-os-wait-stats-transact-sql.md).
+Resets the wait statistics. For more information, see [sys.dm_os_wait_stats](../../relational-databases/system-dynamic-management-objects/sys-dm-os-wait-stats-transact-sql.md).
 
 #### WITH NO_INFOMSGS
 
@@ -74,13 +74,13 @@ The following table describes the columns in the result set.
 
 ## Remarks
 
-Starting with [!INCLUDE [ssSQL11](../../includes/sssql11-md.md)], use the [sys.dm_db_log_space_usage](../../relational-databases/system-dynamic-management-views/sys-dm-db-log-space-usage-transact-sql.md) DMV instead of `DBCC SQLPERF(LOGSPACE)`, to return space usage information for the transaction log per database.
+Starting with [!INCLUDE [ssSQL11](../../includes/sssql11-md.md)], use the [sys.dm_db_log_space_usage](../../relational-databases/system-dynamic-management-objects/sys-dm-db-log-space-usage-transact-sql.md) DMV instead of `DBCC SQLPERF(LOGSPACE)`, to return space usage information for the transaction log per database.
 
 The transaction log records each transaction made in a database. For more information, see [The transaction log](../../relational-databases/logs/the-transaction-log-sql-server.md) and [SQL Server transaction log architecture and management guide](../../relational-databases/sql-server-transaction-log-architecture-and-management-guide.md).
 
 ## Permissions
 
-[!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] requires `VIEW SERVER STATE` permission on the server to run `DBCC SQLPERF(LOGSPACE)`. To reset wait and latch statistics requires `ALTER SERVER STATE` permission on the server.
+To run `DBCC SQLPERF(LOGSPACE)`, SQL Server 2019 and earlier versions require `VIEW SERVER STATE` permission on the server. SQL Server 2022 and later versions require `VIEW SERVER PERFORMANCE STATE` permission on the server. To reset wait and latch statistics requires `ALTER SERVER STATE` permission on the server.
 
 [!INCLUDE [ssSDS](../../includes/sssds-md.md)] Premium and Business Critical tiers require the `VIEW DATABASE STATE` permission in the database. [!INCLUDE [ssSDS](../../includes/sssds-md.md)] Standard, Basic, and General Purpose tiers require the [!INCLUDE [ssSDS](../../includes/sssds-md.md)] admin account.
 
@@ -118,9 +118,9 @@ DBCC SQLPERF ("sys.dm_os_wait_stats", CLEAR);
 ## Related content
 
 - [DBCC (Transact-SQL)](dbcc-transact-sql.md)
-- [sys.dm_os_latch_stats (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-os-latch-stats-transact-sql.md)
-- [sys.dm_os_wait_stats (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-os-wait-stats-transact-sql.md)
-- [sp_spaceused (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-spaceused-transact-sql.md)
-- [sys.dm_db_log_info (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-db-log-info-transact-sql.md)
-- [sys.dm_db_log_space_usage (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-db-log-space-usage-transact-sql.md)
-- [sys.dm_db_log_stats (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-db-log-stats-transact-sql.md)
+- [sys.dm_os_latch_stats (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-os-latch-stats-transact-sql.md)
+- [sys.dm_os_wait_stats (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-os-wait-stats-transact-sql.md)
+- [sys.sp_spaceused (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-spaceused-transact-sql.md)
+- [sys.dm_db_log_info (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-db-log-info-transact-sql.md)
+- [sys.dm_db_log_space_usage (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-db-log-space-usage-transact-sql.md)
+- [sys.dm_db_log_stats (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-db-log-stats-transact-sql.md)

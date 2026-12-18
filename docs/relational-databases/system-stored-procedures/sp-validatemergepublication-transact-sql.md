@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_validatemergepublication (Transact-SQL)"
 description: Performs a publication-wide validation for which all subscriptions (push, pull, and anonymous) are validated once.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -65,4 +65,4 @@ Only members of the **sysadmin** fixed server role can execute `sp_validatemerge
 
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
 - [Validate Replicated Data](../replication/validate-data-at-the-subscriber.md)
-- [sp_validatemergesubscription (Transact-SQL)](sp-validatemergesubscription-transact-sql.md)
+- [sys.sp_validatemergesubscription (Transact-SQL)](sp-validatemergesubscription-transact-sql.md)

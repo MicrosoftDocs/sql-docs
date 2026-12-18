@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_3156"
 description: "MSSQLSERVER_3156"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -41,8 +41,8 @@ Look at the error logs for other messages that provide more details.
   
 Correct the problem with the specified location, for example, by granting access, or use the WITH MOVE option in your RESTORE statement to relocate the file.  
   
-## See Also  
-[Restore a Database to a New Location &#40;SQL Server&#41;](~/relational-databases/backup-restore/restore-a-database-to-a-new-location-sql-server.md)  
-[Restore Files to a New Location &#40;SQL Server&#41;](~/relational-databases/backup-restore/restore-files-to-a-new-location-sql-server.md)  
-[RESTORE &#40;Transact-SQL&#41;](~/t-sql/statements/restore-statements-transact-sql.md)  
-  
+## Related content
+
+- [Restore a database to a new location (SQL Server)](../backup-restore/restore-a-database-to-a-new-location-sql-server.md)
+- [Restore Files to a New Location (SQL Server)](../backup-restore/restore-files-to-a-new-location-sql-server.md)
+- [RESTORE Statements (Transact-SQL)](../../t-sql/statements/restore-statements-transact-sql.md)

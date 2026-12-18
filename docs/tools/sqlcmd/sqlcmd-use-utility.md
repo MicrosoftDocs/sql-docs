@@ -1,9 +1,9 @@
 ---
 title: Use sqlcmd
 description: Learn how to use the sqlcmd for ad hoc interactive execution of Transact-SQL statements and scripts, and automate Transact-SQL scripting tasks.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: dlevy
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: mahyon
 ms.date: 01/28/2026
 ms.service: sql
 ms.subservice: tools-other
@@ -20,11 +20,11 @@ helpviewer_keywords:
   - "sqlcmd utility, about sqlcmd utility"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # Use sqlcmd
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 **sqlcmd** is a command-line utility for ad hoc, interactive execution of Transact-SQL (T-SQL) statements and scripts. It also automates T-SQL scripting tasks. To use **sqlcmd** interactively or to build script files for **sqlcmd**, you should understand T-SQL. You can use **sqlcmd** in various ways. For example:
 
@@ -170,6 +170,11 @@ C:\Temp>sqlcmd
 
 This output means you connected to the instance of [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)]. **sqlcmd** is now ready to accept T-SQL statements and **sqlcmd** commands. The flashing underscore after the `1>` is the **sqlcmd** prompt. It marks the location at which the statements and commands you type are displayed. Now, type `USE AdventureWorks2025` and press **Enter**. Then, type `GO` and press **Enter**. The contents of the console are as follows:
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```console
 sqlcmd
 USE AdventureWorks2025;
@@ -267,6 +272,11 @@ You can create database script files in different ways:
 ### A. Run a script by using sqlcmd
 
 Start Notepad, and type the following T-SQL statements:
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2025;

@@ -3,7 +3,7 @@ title: "Install SSMA components on SQL Server (MySQLToSQL)"
 description: Install components on the server that runs SQL Server to support MySQL database conversion with SSMA, including the SSMA extension pack and MySQL providers.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 07/22/2024
 ms.service: sql
 ms.subservice: ssma
@@ -83,5 +83,5 @@ To install the extension pack:
 
 ## Related content
 
-- [Install SSMA for MySQL client (MySQLToSQL)](installing-ssma-for-mysql-client-mysqltosql.md)
-- [Migrating MySQL Databases to SQL Server - Azure SQL Database (MySQLToSQL)](migrating-mysql-databases-to-sql-server-azure-sql-db-mysqltosql.md)
+- [Install SSMA for MySQL client](installing-ssma-for-mysql-client-mysqltosql.md)
+- [Migrating MySQL Databases to SQL Server - Azure SQL Database](migrating-mysql-databases-to-sql-server-azure-sql-db-mysqltosql.md)

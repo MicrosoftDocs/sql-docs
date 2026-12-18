@@ -1,8 +1,8 @@
 ---
 title: "sp_query_store_clear_hints (Transact-SQL)"
 description: Removes all Query Store hints for a given query.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 07/25/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -96,4 +96,3 @@ WHERE query_id = 39;
 - [sys.query_store_query_hints (Transact-SQL)](../system-catalog-views/sys-query-store-query-hints-transact-sql.md)
 - [Query Store hints](../performance/query-store-hints.md)
 - [Monitor performance by using the Query Store](../performance/monitoring-performance-by-using-the-query-store.md)
-

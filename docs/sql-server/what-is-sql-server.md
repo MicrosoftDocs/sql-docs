@@ -1,8 +1,8 @@
 ---
 title: What Is SQL Server?
 description: An overview of the relational database engine and components of SQL Server
-author: rwestMSFT
-ms.author: randolphwest
+author: pochiraju
+ms.author: rajpo
 ms.date: 03/09/2026
 ms.service: sql
 ms.subservice: release-landing
@@ -34,7 +34,7 @@ The underlying [!INCLUDE [ssdenoversion-md](../includes/ssdenoversion-md.md)] is
 
 Older products:
 
-- [Microsoft Analytics Platform System](../analytics-platform-system/home-analytics-platform-system-aps-pdw.md) (PDW)
+- [Analytics Platform System](/previous-versions/sql/analytics-platform-system/home-analytics-platform-system-aps-pdw)
 - [[!INCLUDE [ssazuresynapse-md](../includes/ssazuresynapse-md.md)]](/azure/synapse-analytics/overview-what-is)
 - [[!INCLUDE [ssazurede-md](../includes/ssazurede-md.md)]](/azure/azure-sql-edge/overview)
 
@@ -144,6 +144,6 @@ You can use Azure services and management capabilities, introduce DevOps practic
 ## Related content
 
 - [SQL Server installation guide](../database-engine/install-windows/install-sql-server.md)
-- [Installation guidance for SQL Server on Linux](../linux/sql-server-linux-setup.md)
-- [Configure and customize SQL Server Linux containers](../linux/sql-server-linux-docker-container-configure.md)
+- [Installation guidance for SQL Server on Linux](../linux/install-upgrade/setup.md)
+- [Configure and customize SQL Server Linux containers](../linux/containers/configure.md)
 - [Server configuration options](../database-engine/configure-windows/server-configuration-options-sql-server.md)

@@ -1,8 +1,8 @@
 ---
 title: "Database related dynamic management views (Transact-SQL)"
 description: Database Related Dynamic Management Views (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 06/23/2023
 ms.service: sql
 ms.subservice: system-objects
@@ -65,6 +65,6 @@ DMVs unique to SQL Database or Azure Synapse Analytics.
     :::column-end:::
 :::row-end:::
 
-## See also
+## Related content
 
-- [System dynamic management views](system-dynamic-management-objects.md)
+- [System dynamic management views and functions](system-dynamic-management-objects.md)

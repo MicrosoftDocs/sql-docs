@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_depends (Transact-SQL)"
 description: sp_depends displays information about database object dependencies.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -23,7 +23,7 @@ dev_langs:
 Displays information about database object dependencies, such as the views and procedures that depend on a table or view, and the tables and views that are depended on by the view or procedure. References to objects outside the current database aren't reported.
 
 > [!IMPORTANT]  
-> [!INCLUDE [ssNoteDepFutureAvoid](../../includes/ssnotedepfutureavoid-md.md)] Use [sys.dm_sql_referencing_entities](../system-dynamic-management-views/sys-dm-sql-referencing-entities-transact-sql.md) and [sys.dm_sql_referenced_entities](../system-dynamic-management-views/sys-dm-sql-referenced-entities-transact-sql.md) instead.
+> [!INCLUDE [ssNoteDepFutureAvoid](../../includes/ssnotedepfutureavoid-md.md)] Use [sys.dm_sql_referencing_entities](../system-dynamic-management-objects/sys-dm-sql-referencing-entities-transact-sql.md) and [sys.dm_sql_referenced_entities](../system-dynamic-management-objects/sys-dm-sql-referenced-entities-transact-sql.md) instead.
 
 :::image type="icon" source="../../includes/media/topic-link-icon.svg" border="false"::: [Transact-SQL syntax conventions](../../t-sql/language-elements/transact-sql-syntax-conventions-transact-sql.md)
 
@@ -113,6 +113,6 @@ EXECUTE sp_depends @objname = N'AdventureWorks2022.Production.iWorkOrder';
 
 - [Database Engine stored procedures (Transact-SQL)](database-engine-stored-procedures-transact-sql.md)
 - [EXECUTE (Transact-SQL)](../../t-sql/language-elements/execute-transact-sql.md)
-- [sp_help (Transact-SQL)](sp-help-transact-sql.md)
+- [sys.sp_help (Transact-SQL)](sp-help-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
 - [sys.sql_dependencies (Transact-SQL)](../system-catalog-views/sys-sql-dependencies-transact-sql.md)

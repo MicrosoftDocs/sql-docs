@@ -1,8 +1,8 @@
 ---
 title: "RESTORE Arguments (Transact-SQL)"
 description: RESTORE Statements - Arguments that are described in the Syntax sections of the RESTORE T-SQL syntax.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 05/10/2022
 ms.service: sql
 ms.subservice: t-sql
@@ -497,7 +497,7 @@ Use KEEP_REPLICATION when setting up replication to work with log shipping. It p
   
  You can restore a database to a specific point in time or transaction, by specifying the target recovery point in a STOPAT, STOPATMARK, or STOPBEFOREMARK clause. A specified time or transaction is always restored from a log backup. In every RESTORE LOG statement of the restore sequence, you must specify your target time or transaction in an identical STOPAT, STOPATMARK, or STOPBEFOREMARK clause.  
   
- As a prerequisite to a point-in-time restore, you must first restore a full database backup whose end point is earlier than your target recovery point. To help you identify which database backup to restore, you can optionally specify your WITH STOPAT, STOPATMARK, or STOPBEFOREMARK clause in a RESTORE DATABASE statement to raise an error if a data backup is too recent for the specified target time. But the complete data backup is always restored, even if it contains the target time.  
+ As a prerequisite to a point-in-time restore, you must first restore a full database backup whose endpoint is earlier than your target recovery point. To help you identify which database backup to restore, you can optionally specify your WITH STOPAT, STOPATMARK, or STOPBEFOREMARK clause in a RESTORE DATABASE statement to raise an error if a data backup is too recent for the specified target time. But the complete data backup is always restored, even if it contains the target time.  
   
 > [!NOTE]  
 >  The RESTORE_DATABASE and RESTORE_LOG point-in-time WITH options are similar, but only RESTORE LOG supports the *mark_name* argument.  
@@ -631,14 +631,14 @@ Use KEEP_REPLICATION when setting up replication to work with log shipping. It p
   
 -   [RESTORE HEADERONLY &#40;Transact-SQL&#41;](../../t-sql/statements/restore-statements-headeronly-transact-sql.md)  
   
-## Next steps
- 
- - [BACKUP &#40;Transact-SQL&#41;](../../t-sql/statements/backup-transact-sql.md)   
- - [RESTORE &#40;Transact-SQL&#41;](../../t-sql/statements/restore-statements-transact-sql.md)   
- - [RESTORE FILELISTONLY &#40;Transact-SQL&#41;](../../t-sql/statements/restore-statements-filelistonly-transact-sql.md)   
- - [RESTORE HEADERONLY &#40;Transact-SQL&#41;](../../t-sql/statements/restore-statements-headeronly-transact-sql.md)   
- - [RESTORE LABELONLY &#40;Transact-SQL&#41;](../../t-sql/statements/restore-statements-labelonly-transact-sql.md)   
- - [RESTORE REWINDONLY &#40;Transact-SQL&#41;](../../t-sql/statements/restore-statements-rewindonly-transact-sql.md)   
- - [RESTORE VERIFYONLY &#40;Transact-SQL&#41;](../../t-sql/statements/restore-statements-verifyonly-transact-sql.md)   
- - [Back Up and Restore of SQL Server Databases](../../relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases.md)   
- - [FILESTREAM &#40;SQL Server&#41;](../../relational-databases/blob/filestream-sql-server.md)  
+## Related content
+
+- [BACKUP (Transact-SQL)](backup-transact-sql.md)
+- [RESTORE Statements (Transact-SQL)](restore-statements-transact-sql.md)
+- [RESTORE Statements - FILELISTONLY (Transact-SQL)](restore-statements-filelistonly-transact-sql.md)
+- [RESTORE statements - HEADERONLY (Transact-SQL)](restore-statements-headeronly-transact-sql.md)
+- [RESTORE Statements - LABELONLY (Transact-SQL)](restore-statements-labelonly-transact-sql.md)
+- [RESTORE Statements - REWINDONLY (Transact-SQL)](restore-statements-rewindonly-transact-sql.md)
+- [RESTORE Statements - VERIFYONLY (Transact-SQL)](restore-statements-verifyonly-transact-sql.md)
+- [Back up and restore of SQL Server databases](../../relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases.md)
+- [FILESTREAM (SQL Server)](../../relational-databases/blob/filestream-sql-server.md)

@@ -1,8 +1,8 @@
 ---
 title: "Enable initialization with backup (Transactional)"
 description: Learn how to enable initialization from a backup for a Transactional Publication in SQL Server.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: dnethi
+ms.author: dinethi
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -30,4 +30,4 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Initialize a Transactional Subscription Without a Snapshot](../../relational-databases/replication/initialize-a-transactional-subscription-without-a-snapshot.md)
+- [Initialize a Transactional Subscription Without a Snapshot](initialize-a-transactional-subscription-without-a-snapshot.md)

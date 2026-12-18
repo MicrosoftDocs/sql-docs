@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_setdefaultdatatypemapping (Transact-SQL)"
 description: Marks an existing data type mapping between SQL Server and a non-SQL Server database management system (DBMS) as the default.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -156,5 +156,5 @@ Only members of the **sysadmin** fixed server role can execute `sp_setdefaultdat
 ## Related content
 
 - [Specify Data Type Mappings for an Oracle Publisher](../replication/publish/specify-data-type-mappings-for-an-oracle-publisher.md)
-- [sp_getdefaultdatatypemapping (Transact-SQL)](sp-getdefaultdatatypemapping-transact-sql.md)
-- [sp_helpdatatypemap (Transact-SQL)](sp-helpdatatypemap-transact-sql.md)
+- [sys.sp_getdefaultdatatypemapping (Transact-SQL)](sp-getdefaultdatatypemapping-transact-sql.md)
+- [sys.sp_helpdatatypemap (Transact-SQL)](sp-helpdatatypemap-transact-sql.md)

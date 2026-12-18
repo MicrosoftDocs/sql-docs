@@ -1,10 +1,10 @@
 ---
 title: "sys.sp_autostats (Transact-SQL)"
 description: Displays or changes AUTO_UPDATE_STATISTICS for an index, statistics object, a table, or an indexed view.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
-ms.date: 06/19/2026
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: derekw, vanto
+ms.date: 12/07/2026
 ms.service: sql
 ms.subservice: system-objects
 ms.topic: "reference"
@@ -81,7 +81,7 @@ The result set for a table or indexed view includes statistics created for index
 
 If the specified index is disabled, or the specified table has a disabled clustered index, an error message is displayed.
 
-`AUTO_UPDATE_STATISTICS` is always OFF for memory-optimized tables.
+Starting with database compatibility level 130, automatic statistics updates are supported for memory-optimized tables when the database's `AUTO_UPDATE_STATISTICS` option is enabled. Before compatibility level 130, `AUTO_UPDATE_STATISTICS` is always `OFF` for memory-optimized tables. For more information, see [Statistics for memory-optimized tables](../in-memory-oltp/statistics-for-memory-optimized-tables.md).
 
 ## Permissions
 
@@ -94,6 +94,11 @@ To display the `AUTO_UPDATE_STATISTICS` option, you need membership in the **pub
 ### A. Display the status of all statistics on a table
 
 The following displays the status of all statistics on the `Production.Product` table.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;
@@ -135,7 +140,6 @@ GO
 - [CREATE STATISTICS (Transact-SQL)](../../t-sql/statements/create-statistics-transact-sql.md)
 - [DBCC SHOW_STATISTICS (Transact-SQL)](../../t-sql/database-console-commands/dbcc-show-statistics-transact-sql.md)
 - [DROP STATISTICS (Transact-SQL)](../../t-sql/statements/drop-statistics-transact-sql.md)
-- [sp_createstats (Transact-SQL)](sp-createstats-transact-sql.md)
+- [sys.sp_createstats (Transact-SQL)](sp-createstats-transact-sql.md)
 - [UPDATE STATISTICS (Transact-SQL)](../../t-sql/statements/update-statistics-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
-

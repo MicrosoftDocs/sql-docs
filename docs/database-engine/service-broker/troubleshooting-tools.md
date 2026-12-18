@@ -1,9 +1,9 @@
 ---
 title: "Troubleshooting Tools (Service Broker)"
 description: "Service Broker provides several tools to diagnose configuration and conversation problems."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: maghan
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 08/28/2025
 ms.service: sql
 ms.subservice: configuration
@@ -88,10 +88,10 @@ For a list of Service Broker catalog views, see [Service Broker Catalog Views](.
 
 The Service Broker dynamic management views return data for the current state of Service Broker components, such as activation tasks and Service Broker connections.
 
-For a list of Service Broker dynamic management views, see [Service Broker Related Dynamic Management Views](../../relational-databases/system-dynamic-management-views/service-broker-related-dynamic-management-views-transact-sql.md).
+For a list of Service Broker dynamic management views, see [Service Broker Related Dynamic Management Views](../../relational-databases/system-dynamic-management-objects/service-broker-related-dynamic-management-views-transact-sql.md).
 
 ## Related content
 
 - [Errors and events reference (Database Engine)](../../relational-databases/errors-events/errors-and-events-reference-database-engine.md)
-- [Service Broker Related Dynamic Management Views (Transact-SQL)](../../relational-databases/system-dynamic-management-views/service-broker-related-dynamic-management-views-transact-sql.md)
+- [Service Broker related dynamic management views (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/service-broker-related-dynamic-management-views-transact-sql.md)
 - [Service Broker Catalog Views (Transact-SQL)](../../relational-databases/system-catalog-views/service-broker-catalog-views-transact-sql.md)

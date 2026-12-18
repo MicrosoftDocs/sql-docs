@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_exec_describe_first_result_set_for_object (Transact-SQL)"
 description: sys.dm_exec_describe_first_result_set_for_object (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "06/10/2016"
 ms.service: sql
 ms.subservice: system-objects
@@ -29,7 +29,7 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
   
 ## Syntax  
   
-```  
+```sql  
   
 sys.dm_exec_describe_first_result_set_for_object   
     ( @object_id , @include_browse_information )  
@@ -118,7 +118,7 @@ sys.dm_exec_describe_first_result_set_for_object
 ### A. Returning metadata with and without browse information  
  The following example creates a stored procedure named TestProc2 that returns two result sets. Then the example demonstrates that **sys.dm_exec_describe_first_result_set** returns information about the first result set in the procedure, with and without the browse information.  
   
-```  
+```sql  
 CREATE PROC TestProc2  
 AS  
 SELECT object_id, name FROM sys.objects ;  
@@ -133,7 +133,12 @@ GO
 ### B. Combining the sys.dm_exec_describe_first_result_set_for_object function and a table or view  
  The following example uses both the sys.procedures system catalog view and the **sys.dm_exec_describe_first_result_set_for_object** function to display metadata for the result sets of all stored procedures in the [!INCLUDE[ssSampleDBobject](../../includes/sssampledbobject-md.md)] database.  
   
-```  
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
+```sql  
 USE AdventureWorks2022;  
 GO  
   
@@ -144,7 +149,8 @@ GO
   
 ```  
   
-## See Also  
- [sp_describe_first_result_set &#40;Transact-SQL&#41;](../system-stored-procedures/sp-describe-first-result-set-transact-sql.md)   
- [sp_describe_undeclared_parameters &#40;Transact-SQL&#41;](../system-stored-procedures/sp-describe-undeclared-parameters-transact-sql.md)   
- [sys.dm_exec_describe_first_result_set &#40;Transact-SQL&#41;](sys-dm-exec-describe-first-result-set-transact-sql.md)
+## Related content
+
+- [sp_describe_first_result_set (Transact-SQL)](../system-stored-procedures/sp-describe-first-result-set-transact-sql.md)
+- [sp_describe_undeclared_parameters (Transact-SQL)](../system-stored-procedures/sp-describe-undeclared-parameters-transact-sql.md)
+- [sys.dm_exec_describe_first_result_set (Transact-SQL)](sys-dm-exec-describe-first-result-set-transact-sql.md)

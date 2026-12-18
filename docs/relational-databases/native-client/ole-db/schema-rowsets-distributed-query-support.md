@@ -1,8 +1,8 @@
 ---
 title: "Distributed Query Support in Schema Rowsets"
 description: "Schema Rowsets - Distributed Query Support in SQL Server Native Client"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -16,7 +16,7 @@ helpviewer_keywords:
   - "rowsets [OLE DB], schema"
 ---
 # Schema Rowsets - Distributed Query Support in SQL Server Native Client
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-only](../../../includes/snac-removed-oledb-only.md)]
@@ -41,8 +41,7 @@ helpviewer_keywords:
   
  The [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] Native Client OLE DB provider defines the schema rowset LINKEDSERVERS, returning a list of OLE DB data sources registered as linked servers.  
   
-## See Also  
- [Schema Rowset Support &#40;OLE DB&#41;](../../../relational-databases/native-client/ole-db/schema-rowset-support-ole-db.md)   
- [LINKEDSERVERS Rowset &#40;OLE DB&#41;](../../../relational-databases/native-client/ole-db/schema-rowsets-linkedservers-rowset.md)  
-  
-  
+## Related content
+
+- [Schema Rowset Support in SQL Server Native Client (OLE DB)](schema-rowset-support-ole-db.md)
+- [Schema Rowsets - LINKEDSERVERS Rowset in SQL Server Native Client](schema-rowsets-linkedservers-rowset.md)

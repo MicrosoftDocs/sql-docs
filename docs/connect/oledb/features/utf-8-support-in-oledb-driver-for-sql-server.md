@@ -3,7 +3,7 @@ title: UTF-8 Support in OLE DB Driver for SQL Server
 description: Learn about OLE DB Driver for SQL Server support for the UTF-8 server encoding and UTF-8 client encoding.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "12/13/2021"
 ms.service: sql
 ms.subservice: connectivity
@@ -14,7 +14,7 @@ ms.custom:
 
 # UTF-8 Support in OLE DB Driver for SQL Server
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -60,8 +60,7 @@ Microsoft OLE DB Driver for SQL Server ensures data is exposed to the server in 
 > [!NOTE]  
 > Using the [ISequentialStream](/previous-versions/windows/desktop/ms718035(v=vs.85)) interface for inserting UTF-8 encoded data into a legacy text column is only limited to servers that support UTF-8. For details, see [BLOBs and OLE Objects](../ole-db-blobs/blobs-and-ole-objects.md).
 
-## See Also  
+## Related content
 
-[OLE DB Driver for SQL Server Features](oledb-driver-for-sql-server-features.md)  
-[UTF-16 Support in OLE DB Driver for SQL Server](utf-16-support-in-oledb-driver-for-sql-server.md)  
-
+- [OLE DB Driver for SQL Server Features](oledb-driver-for-sql-server-features.md)
+- [UTF-16 Support in OLE DB Driver for SQL Server](utf-16-support-in-oledb-driver-for-sql-server.md)

@@ -3,7 +3,7 @@ title: "Connecting to SQL Server (OracleToSQL)"
 description: Learn how to connect to SQL Server to migrate an Oracle database. SSMA obtains and displays metadata for databases in SQL Server.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/03/2025
 ms.service: sql
 ms.subservice: ssma
@@ -95,7 +95,7 @@ You can manually update metadata for all databases, or for any single database o
 
 ## Related content
 
-- [Map Oracle schemas to SQL Server schemas (OracleToSQL)](mapping-oracle-schemas-to-sql-server-schemas-oracletosql.md)
-- [Set project options (OracleToSQL)](setting-project-options-oracletosql.md)
-- [Map Oracle and SQL Server data types (OracleToSQL)](mapping-oracle-and-sql-server-data-types-oracletosql.md)
-- [Convert Oracle schemas (OracleToSQL)](converting-oracle-schemas-oracletosql.md)
+- [Map Oracle schemas to SQL Server schemas](mapping-oracle-schemas-to-sql-server-schemas-oracletosql.md)
+- [Set project options](setting-project-options-oracletosql.md)
+- [Map Oracle and SQL Server data types](mapping-oracle-and-sql-server-data-types-oracletosql.md)
+- [Convert Oracle schemas](converting-oracle-schemas-oracletosql.md)

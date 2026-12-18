@@ -1,8 +1,8 @@
 ---
 title: Get started with PolyBase in SQL Server 2022
 description: A tutorial for getting started with PolyBase in SQL Server 2022.
-author: markingmyname
-ms.author: maghan
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: hudequei
 ms.date: 01/17/2024
 ms.service: sql
@@ -337,7 +337,7 @@ For more tutorials on various external data sources, review:
 
 ## Related content
 
-- [Data virtualization with PolyBase in SQL Server](overview.md)
+- [PolyBase overview](overview.md)
 - [Frequently asked questions in PolyBase](polybase-faq.yml)
 - [Performance considerations in PolyBase for SQL Server](polybase-performance.md)
 - [PolyBase configuration and security for Hadoop](polybase-configuration.md)

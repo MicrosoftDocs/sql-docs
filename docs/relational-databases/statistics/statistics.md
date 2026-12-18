@@ -3,8 +3,8 @@ title: Statistics
 description: The Query Optimizer uses statistics to create query plans that improve query performance. Learn about concepts and guidelines for using query optimization.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: derekw, randolphwest
-ms.date: 06/12/2026
+ms.reviewer: derekw
+ms.date: 12/07/2026
 ms.service: sql
 ms.subservice: performance
 ms.topic: concept-article
@@ -26,12 +26,12 @@ helpviewer_keywords:
   - "statistics [SQL Server]"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 
 # Statistics
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Synapse Analytics FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSE FabricDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 The Query Optimizer uses statistics to create query plans that improve query performance. For most queries, the Query Optimizer already generates the necessary statistics for a high-quality query plan. In some cases, you need to create extra statistics or modify the query design for best results. This article discusses statistics concepts and provides guidelines for using query optimization statistics effectively.
 
@@ -164,9 +164,9 @@ The Query Optimizer checks for out-of-date statistics before compiling a query a
 
 The `AUTO_UPDATE_STATISTICS` option applies to statistics objects created for indexes, single-columns in query predicates, and statistics created with the [CREATE STATISTICS](../../t-sql/statements/create-statistics-transact-sql.md) statement. This option also applies to filtered statistics.
 
-You can use the [sys.dm_db_stats_properties](../system-dynamic-management-views/sys-dm-db-stats-properties-transact-sql.md) to accurately track the number of rows changed in a table and decide if you want to update statistics manually.
+You can use the [sys.dm_db_stats_properties](../system-dynamic-management-objects/sys-dm-db-stats-properties-transact-sql.md) to accurately track the number of rows changed in a table and decide if you want to update statistics manually.
 
-`AUTO_UPDATE_STATISTICS` is always `OFF` for memory-optimized tables.
+Starting with database compatibility level 130, `AUTO_UPDATE_STATISTICS` applies to memory-optimized tables. Before compatibility level 130, `AUTO_UPDATE_STATISTICS` is always `OFF` for memory-optimized tables. For more information, see [Statistics for memory-optimized tables](../in-memory-oltp/statistics-for-memory-optimized-tables.md). If a database has memory-optimized tables that were created in an earlier version of SQL Server or under a lower compatibility level than 130, the statistics need to be updated manually once to enable automatic update going forward. For more information, see [Enable automatic update of statistics in existing tables](../in-memory-oltp/statistics-for-memory-optimized-tables.md#enabling-automatic-update-of-statistics-in-existing-tables).
 
 ### AUTO_UPDATE_STATISTICS_ASYNC
 
@@ -211,7 +211,7 @@ In [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] prior to [!INCLUDE
 
 Starting with [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)], the auto drop option is enabled by default on all new and migrated databases. If you enable the `AUTO_DROP` property, the database creates statistics objects in a mode such that a subsequent schema change *isn't* blocked by the statistic object, but instead the statistics are dropped as necessary. In this way, manually created statistics with auto drop enabled behave like auto-created statistics.
 
-In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] and later versions, automatically created statistics always behave as though the [AUTO_DROP](../../relational-databases/statistics/statistics.md#auto_drop-option) is enabled.
+In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)], and [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] and later versions, automatically created statistics always behave as though the [AUTO_DROP](statistics.md#auto_drop-option) is enabled.
 
 > [!NOTE]  
 > Trying to set or unset the auto drop property on auto-created statistics can raise errors. Auto-created statistics always uses auto drop. Some backups, when restored, can have this property set incorrectly until the next time the statistics object is updated (manually or automatically). However, auto-created statistics always behave like auto drop statistics. When restoring a database to [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] from a previous version, it's recommended to execute `sp_updatestats` on the database, setting the proper metadata for the statistics auto drop feature.
@@ -249,7 +249,7 @@ For more information, see [AUTO_DROP](../../t-sql/statements/create-statistics-t
 When you set the `INCREMENTAL` option of `CREATE STATISTICS` to `ON`, you create per partition statistics. When you set it to `OFF`, the database drops the statistics tree and recomputes the statistics. The default is `OFF`. This setting overrides the database level `INCREMENTAL` property. 
 
 - For more information about creating incremental statistics, see [CREATE STATISTICS](../../t-sql/statements/create-statistics-transact-sql.md). 
-- For more information about creating per partition statistics automatically, see [Database Properties (Options Page)](../../relational-databases/databases/database-properties-options-page.md#automatic) and [ALTER DATABASE SET options](../../t-sql/statements/alter-database-transact-sql-set-options.md).
+- For more information about creating per partition statistics automatically, see [Database Properties (Options Page)](../databases/database-properties-options-page.md#automatic) and [ALTER DATABASE SET options](../../t-sql/statements/alter-database-transact-sql-set-options.md).
 
 When you add new partitions to a large table, you should update statistics to include the new partitions. However, the time required to scan the entire table (`FULLSCAN` or `SAMPLE` options) can be long. Also, scanning the entire table isn't necessary because only the statistics on the new partitions might be needed. The incremental option creates and stores statistics on a per partition basis, and when updated, only refreshes statistics on those partitions that need new statistics.
 
@@ -299,6 +299,11 @@ If the columns are already in the same index, the multicolumn statistics object 
 When you create multicolumn statistics, the order of the columns in the statistics object definition affects the effectiveness of densities for making cardinality estimates. The statistics object stores densities for each prefix of key columns in the statistics object definition. For more information about densities, see the [Density](#density) section in this article.
 
 To create densities that are useful for cardinality estimates, the columns in the query predicate must match one of the prefixes of columns in the statistics object definition. For example, the following example creates a multicolumn statistics object on the columns `LastName`, `MiddleName`, and `FirstName`.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;
@@ -390,7 +395,7 @@ When you set `AUTO_UPDATE_STATISTICS` to `OFF`, plan recompilation can still occ
 
 ### Detect out-of-date statistics
 
-To determine when statistics were last updated, use the [sys.dm_db_stats_properties](../system-dynamic-management-views/sys-dm-db-stats-properties-transact-sql.md) or [STATS_DATE](../../t-sql/functions/stats-date-transact-sql.md) functions.
+To determine when statistics were last updated, use the [sys.dm_db_stats_properties](../system-dynamic-management-objects/sys-dm-db-stats-properties-transact-sql.md) or [STATS_DATE](../../t-sql/functions/stats-date-transact-sql.md) functions.
 
 Consider updating statistics for the following conditions:
 
@@ -435,7 +440,7 @@ Use any of the following techniques to inspect the execution plan:
     - Right-click inside the graphical plan and select **Show Execution Plan XML**. Look for the `OptimizerStatsUsage` element and each child `StatisticsInfo` element.
     - Select the final (left-most) operator. (In the case of a `SELECT` query, this operator is a `SELECT` node.) In the **Properties** window, expand the **OptimizerStatsUsage** node, and view information about the statistics objects used in the query.
 - Run [SET STATISTICS XML ON](../../t-sql/statements/set-statistics-xml-transact-sql.md) before the query. Select the hyperlink that appears with the results to view the execution plan XML.
-- Query [sys.dm_exec_query_plan](../system-dynamic-management-views/sys-dm-exec-query-plan-transact-sql.md) or [sys.dm_exec_query_statistics_xml](../system-dynamic-management-views/sys-dm-exec-query-statistics-xml-transact-sql.md) for recent queries.
+- Query [sys.dm_exec_query_plan](../system-dynamic-management-objects/sys-dm-exec-query-plan-transact-sql.md) or [sys.dm_exec_query_statistics_xml](../system-dynamic-management-objects/sys-dm-exec-query-statistics-xml-transact-sql.md) for recent queries.
 - Read a previously captured plan from [Query Store](../performance/monitoring-performance-by-using-the-query-store.md) using [sys.query_store_plan](../system-catalog-views/sys-query-store-plan-transact-sql.md).
 
 Each `StatisticsInfo` element looks like the following XML fragment from a query on the `AdventureWorks2022` sample database:
@@ -462,7 +467,7 @@ Each `StatisticsInfo` element looks like the following XML fragment from a query
 > [!NOTE]
 > `StatisticsInfo` reflects statistics that were available and considered during plan compilation. If a `StatisticsInfo` entry is missing for a column your query filters on, the query optimizer didn't identify relevant statistics, which is a potential source of poor performance.
 
-To check current freshness and modification counts for a statistic object, use [sys.dm_db_stats_properties](../system-dynamic-management-views/sys-dm-db-stats-properties-transact-sql.md). For example, the following query provides the current metrics for a statistic object named `IX_SalesOrderDetail_ProductID` on the table `Sales.SalesOrderDetail`:
+To check current freshness and modification counts for a statistic object, use [sys.dm_db_stats_properties](../system-dynamic-management-objects/sys-dm-db-stats-properties-transact-sql.md). For example, the following query provides the current metrics for a statistic object named `IX_SalesOrderDetail_ProductID` on the table `Sales.SalesOrderDetail`:
 
 ```sql
 SELECT
@@ -479,7 +484,7 @@ WHERE s.object_id = OBJECT_ID(N'Sales.SalesOrderDetail')
   AND s.name = N'IX_SalesOrderDetail_ProductID';
 ```
 
-To determine whether the current database's [automatic statistics creation and update options](../../t-sql/statements/alter-database-transact-sql.md#set-auto_create_statistics--on--off-) are enabled, use: 
+To determine whether the current database's [automatic statistics creation and update options](../../t-sql/statements/alter-database-transact-sql-set-options.md#auto_update_statistics) are enabled, use:
 
 ```sql
 SELECT [name],
@@ -496,7 +501,7 @@ WHERE [name] = DB_NAME();
 
 Certain query implementations, such as local variables and complex expressions in the query predicate, can lead to suboptimal query plans. To avoid these problems, follow query design guidelines for using statistics effectively. For more information about query predicates, see [Search condition](../../t-sql/queries/search-condition-transact-sql.md).
 
-You can improve query plans by applying query design guidelines that use statistics effectively to improve *cardinality estimates* for expressions, variables, and functions used in query predicates. When the Query Optimizer doesn't know the value of an expression, variable, or function, it doesn't know which value to look up in the histogram and therefore can't retrieve the best cardinality estimate from the histogram. Instead, the Query Optimizer bases the cardinality estimate on the average number of rows per distinct value for all of the sampled rows in the histogram. This situation leads to suboptimal cardinality estimates and can hurt query performance. For more information about histograms, see the [histogram](#histogram) section in this article or [sys.dm_db_stats_histogram](../system-dynamic-management-views/sys-dm-db-stats-histogram-transact-sql.md).
+You can improve query plans by applying query design guidelines that use statistics effectively to improve *cardinality estimates* for expressions, variables, and functions used in query predicates. When the Query Optimizer doesn't know the value of an expression, variable, or function, it doesn't know which value to look up in the histogram and therefore can't retrieve the best cardinality estimate from the histogram. Instead, the Query Optimizer bases the cardinality estimate on the average number of rows per distinct value for all of the sampled rows in the histogram. This situation leads to suboptimal cardinality estimates and can hurt query performance. For more information about histograms, see the [histogram](#histogram) section in this article or [sys.dm_db_stats_histogram](../system-dynamic-management-objects/sys-dm-db-stats-histogram-transact-sql.md).
 
 The following guidelines describe how to write queries to improve query plans by improving cardinality estimates.
 
@@ -524,6 +529,11 @@ To improve cardinality estimates for variables and functions, follow these guide
 - If a stored procedure contains a query that uses a passed-in parameter, avoid changing the parameter value within the stored procedure before using it in the query. The cardinality estimates for the query are based on the passed-in parameter value and not the updated value. To avoid changing the parameter value, you can rewrite the query to use two stored procedures.
 
   For example, the following stored procedure `Sales.GetRecentSales` changes the value of the parameter `@date` when `@date` is `NULL`.
+
+  ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+  > [!NOTE]
+  > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+  ::: moniker-end
 
   ```sql
   USE AdventureWorks2022;
@@ -625,14 +635,18 @@ GO
 
 For some applications, query design guidelines might not apply because you can't change the query or the `RECOMPILE` query hint might cause too many recompiles. Use plan guides to specify other hints, such as `USE PLAN`, to control the behavior of the query while investigating application changes with the application vendor. For more information about plan guides, see [Plan Guides](../performance/plan-guides.md).
 
-In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], consider Query Store hints to force plans, instead of plan guides. For more information, see [Query Store hints](../performance/query-store-hints.md).
+ In SQL Server 2022 and later versions, Azure SQL Database, Azure SQL Managed Instance, and SQL database in Fabric, consider Query Store hints to force plans, instead of plan guides. For more information, see [Query Store hints](../performance/query-store-hints.md).
+
+## Platform support
+
+In Fabric Data Warehouse and the SQL analytics endpoint, only single-column histogram statistics can be manually created or modified. In Fabric Data Warehouse and the SQL analytics endpoint, only single-column histogram statistics can be manually updated with `UPDATE STATISTICS`. The `sp_updatestats` stored procedure isn't supported in Fabric Data Warehouse or the SQL analytics endpoint. For more information, see [Statistics in Fabric Data Warehouse](/fabric/data-warehouse/statistics).
 
 ## Related content
 
 - [Statistics for Memory-Optimized Tables](../in-memory-oltp/statistics-for-memory-optimized-tables.md)
 - [CREATE STATISTICS (Transact-SQL)](../../t-sql/statements/create-statistics-transact-sql.md)
 - [UPDATE STATISTICS (Transact-SQL)](../../t-sql/statements/update-statistics-transact-sql.md)
-- [sp_updatestats (Transact-SQL)](../system-stored-procedures/sp-updatestats-transact-sql.md)
+- [sys.sp_updatestats (Transact-SQL)](../system-stored-procedures/sp-updatestats-transact-sql.md)
 - [DBCC SHOW_STATISTICS (Transact-SQL)](../../t-sql/database-console-commands/dbcc-show-statistics-transact-sql.md)
 - [ALTER DATABASE SET options (Transact-SQL)](../../t-sql/statements/alter-database-transact-sql-set-options.md)
 - [DROP STATISTICS (Transact-SQL)](../../t-sql/statements/drop-statistics-transact-sql.md)
@@ -640,8 +654,8 @@ In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], consider Query S
 - [ALTER INDEX (Transact-SQL)](../../t-sql/statements/alter-index-transact-sql.md)
 - [Create filtered indexes](../indexes/create-filtered-indexes.md)
 - [STATS_DATE (Transact-SQL)](../../t-sql/functions/stats-date-transact-sql.md)
-- [sys.dm_db_stats_properties (Transact-SQL)](../system-dynamic-management-views/sys-dm-db-stats-properties-transact-sql.md)
-- [sys.dm_db_stats_histogram (Transact-SQL)](../system-dynamic-management-views/sys-dm-db-stats-histogram-transact-sql.md)
-- [sys.stats](../system-catalog-views/sys-stats-transact-sql.md)
+- [sys.dm_db_stats_properties (Transact-SQL)](../system-dynamic-management-objects/sys-dm-db-stats-properties-transact-sql.md)
+- [sys.dm_db_stats_histogram (Transact-SQL)](../system-dynamic-management-objects/sys-dm-db-stats-histogram-transact-sql.md)
+- [sys.stats (Transact-SQL)](../system-catalog-views/sys-stats-transact-sql.md)
 - [sys.stats_columns (Transact-SQL)](../system-catalog-views/sys-stats-columns-transact-sql.md)
 - [Adaptive Index Defrag](https://github.com/Microsoft/tigertoolbox/tree/master/AdaptiveIndexDefrag)

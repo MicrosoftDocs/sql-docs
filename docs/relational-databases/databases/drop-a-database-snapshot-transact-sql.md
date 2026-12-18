@@ -16,10 +16,12 @@ helpviewer_keywords:
  [!INCLUDE [SQL Server](../../includes/applies-to-version/sqlserver.md)]
   Dropping a database snapshot deletes the database snapshot from [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] and deletes the sparse files that are used by the snapshot. When you drop a database snapshot, all user connections to it are terminated.  
   
-## Security  
-  
-###  <a name="Permissions"></a> Permissions  
- Any user with DROP DATABASE permissions can drop a database snapshot.  
+<a id="Security"></a>
+<a id="Permissions"></a>
+
+## Permissions
+
+Any user with DROP DATABASE permissions can drop a database snapshot.  
   
 ##  <a name="TsqlProcedure"></a> How to Drop a Database Snapshot (Using Transact-SQL)  
  **To drop a database snapshot**  
@@ -53,8 +55,7 @@ DROP DATABASE SalesSnapshot0600 ;
 -   [Revert a Database to a Database Snapshot](../../relational-databases/databases/revert-a-database-to-a-database-snapshot.md)  
   
   
-## See Also  
- [DROP DATABASE &#40;Transact-SQL&#41;](../../t-sql/statements/drop-database-transact-sql.md)   
- [Database Snapshots &#40;SQL Server&#41;](../../relational-databases/databases/database-snapshots-sql-server.md)  
-  
-  
+## Related content
+
+- [DROP DATABASE (Transact-SQL)](../../t-sql/statements/drop-database-transact-sql.md)
+- [Database snapshots (SQL Server)](database-snapshots-sql-server.md)

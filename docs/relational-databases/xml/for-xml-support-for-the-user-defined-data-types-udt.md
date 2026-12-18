@@ -1,9 +1,9 @@
 ---
 title: "FOR XML support for user-defined data types (UDT)"
 description: Learn about support for user-defined data types (UDT) when using the FOR XML clause.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/24/2024
 ms.service: sql
 ms.subservice: xml
@@ -25,4 +25,3 @@ To use `FOR XML` with CLR user-defined data types, make sure that the data type 
 ## Related content
 
 - [FOR XML support for various SQL Server data types](for-xml-support-for-various-sql-server-data-types.md)
-

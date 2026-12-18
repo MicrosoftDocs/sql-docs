@@ -1,8 +1,8 @@
 ---
 title: "SQL Server, User Settable object"
 description: Learn about the User Settable object, which creates custom counter instances in SQL Server to monitor server aspects not monitored by existing counters.
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: 12/04/2023
 ms.service: sql
 ms.subservice: performance
@@ -60,11 +60,11 @@ GO
  The @@CONNECTIONS function returns the number of connections or attempted connections since an instance of [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] started. This value is passed to the `sp_user_counter1` stored procedure as the parameter.  
   
 > [!IMPORTANT]  
->  Make the queries defined in the user counter stored procedures as simple as possible. Memory-intensive queries that perform substantial sort or hash operations or queries that perform large amounts of I/O are expensive to execute and can impact performance.  
+>  Make the queries defined in the user counter stored procedures as simple as possible. Memory-intensive queries that perform substantial sort or hash operations or queries that perform large amounts of I/O are expensive to execute and can affect performance.  
   
 ## <a id="monitoring-example"></a> Monitor example
 
-You begin to explore the counters in this object using this T-SQL query on the [sys.dm_os_performance_counters](../system-dynamic-management-views/sys-dm-os-performance-counters-transact-sql.md) dynamic management view:
+You begin to explore the counters in this object using this T-SQL query on the [sys.dm_os_performance_counters](../system-dynamic-management-objects/sys-dm-os-performance-counters-transact-sql.md) dynamic management view:
 
 ```sql
 SELECT * FROM sys.dm_os_performance_counters

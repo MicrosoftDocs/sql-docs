@@ -1,8 +1,8 @@
 ---
 title: "Full File Backups (SQL Server)"
 description: In SQL Server, you can back up and restore a whole filegroup instead of specifying each file individually.
-author: MashaMSFT
-ms.author: mathoma
+author: dnethi
+ms.author: dinethi
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: backup-restore
@@ -29,17 +29,7 @@ helpviewer_keywords:
   
 > [!NOTE]  
 >  Full file backups are typically called *file backups*, except when they are being explicitly compared with *differential file backups*.  
-  
- **In This Topic:**  
-  
--   [Benefits of File Backups](#Benefits)  
-  
--   [Disadvantages of File Backups](#Disadvantages)  
-  
--   [Overview of File Backups](#Overview)  
-  
--   [Related Tasks](#RelatedTasks)  
-  
+
 ##  <a name="Benefits"></a> Benefits of File Backups  
  File backups offer the following advantages over database backups:  
   
@@ -88,14 +78,13 @@ helpviewer_keywords:
 > [!NOTE]  
 >  File backups are not supported by the Maintenance Plan Wizard.  
   
-## See Also  
- [BACKUP &#40;Transact-SQL&#41;](../../t-sql/statements/backup-transact-sql.md)   
- [Backup Overview &#40;SQL Server&#41;](../../relational-databases/backup-restore/backup-overview-sql-server.md)   
- [Backup and Restore: Interoperability and Coexistence &#40;SQL Server&#41;](../../relational-databases/backup-restore/backup-and-restore-interoperability-and-coexistence-sql-server.md)   
- [Differential Backups &#40;SQL Server&#41;](../../relational-databases/backup-restore/differential-backups-sql-server.md)   
- [File Restores &#40;Simple Recovery Model&#41;](../../relational-databases/backup-restore/file-restores-simple-recovery-model.md)   
- [File Restores &#40;Full Recovery Model&#41;](../../relational-databases/backup-restore/file-restores-full-recovery-model.md)   
- [Online Restore &#40;SQL Server&#41;](../../relational-databases/backup-restore/online-restore-sql-server.md)   
- [Piecemeal Restores &#40;SQL Server&#41;](../../relational-databases/backup-restore/piecemeal-restores-sql-server.md)  
-  
-  
+## Related content
+
+- [BACKUP (Transact-SQL)](../../t-sql/statements/backup-transact-sql.md)
+- [Backup overview (SQL Server)](backup-overview-sql-server.md)
+- [Backup and Restore: Interoperability and Coexistence (SQL Server)](backup-and-restore-interoperability-and-coexistence-sql-server.md)
+- [Differential backups (SQL Server)](differential-backups-sql-server.md)
+- [File Restores (Simple Recovery Model)](file-restores-simple-recovery-model.md)
+- [File Restores (Full Recovery Model)](file-restores-full-recovery-model.md)
+- [Online Restore (SQL Server)](online-restore-sql-server.md)
+- [Piecemeal Restores (SQL Server)](piecemeal-restores-sql-server.md)

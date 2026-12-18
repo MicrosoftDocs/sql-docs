@@ -2,8 +2,8 @@
 title: "Create partitioned tables and indexes"
 titleSuffix: SQL Server, Azure SQL Database, Azure SQL Managed Instance
 description: Create partitioned tables and indexes
-author: VanMSFT
-ms.author: vanto
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.date: 07/29/2025
 ms.service: sql
 ms.topic: how-to
@@ -119,7 +119,14 @@ Run the following example against an empty database. The example:
 
     SELECT **Execute**.
 
+    ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+    > [!NOTE]
+    > When you execute `CREATE DATABASE` without additional options in [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], the database is created on the logical server with default settings. In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] or [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], if the intended database already exists, you can skip the sample's `CREATE DATABASE` and unsupported `USE` statements and connect directly to that database.
+    ::: moniker-end
+
     ```sql
+    USE [master];
+    GO
     CREATE DATABASE PartitionTest;
     GO
 
@@ -511,9 +518,9 @@ Learn about limitations as well as performance considerations for partitioning i
 ## Related content
 
 - [Partitioned tables and indexes](partitioned-tables-and-indexes.md)
-- [Scaling out with Azure SQL Database](/azure/azure-sql/database/elastic-scale-introduction)
+- [Scale out with Azure SQL Database](/azure/azure-sql/database/elastic-scale-introduction)
 - [Partitioning tables in dedicated SQL pool](/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-tables-partition)
-- [SQL Server and Azure SQL index architecture and design guide](../sql-server-index-design-guide.md)
+- [Index architecture and design guide](../sql-server-index-design-guide.md)
 - [ALTER DATABASE (Transact-SQL) File and Filegroup Options](../../t-sql/statements/alter-database-transact-sql-file-and-filegroup-options.md)
 - [CREATE PARTITION FUNCTION (Transact-SQL)](../../t-sql/statements/create-partition-function-transact-sql.md)
 - [CREATE PARTITION SCHEME (Transact-SQL)](../../t-sql/statements/create-partition-scheme-transact-sql.md)

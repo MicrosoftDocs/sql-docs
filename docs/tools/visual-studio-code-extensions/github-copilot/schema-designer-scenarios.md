@@ -2,8 +2,8 @@
 title: "Quickstart: Schema Designer with GitHub Copilot Scenarios"
 titleSuffix: MSSQL Extension for Visual Studio Code
 description: Learn how to use the GitHub Copilot embedded in Schema Designer to create tables from selected code, add relationships, generate test data, and import external artifacts in Visual Studio Code.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.reviewer: roblescarlos
 ms.date: 06/01/2026
 ms.service: sql
@@ -31,7 +31,7 @@ The MSSQL extension's Schema Designer has GitHub Copilot embedded directly in it
 
 ## Prerequisites
 
-- Visual Studio Code with the [MSSQL extension](https://aka.ms/vscode-mssql-marketplace) installed (version 1.41 or later).
+- Visual Studio Code with the [MSSQL extension](../mssql/mssql-extension-visual-studio-code.md) installed (version 1.41 or later).
 - An active GitHub Copilot subscription.
 - A database connection in Object Explorer (local SQL Server, Azure SQL Database, or SQL database in Microsoft Fabric).
 

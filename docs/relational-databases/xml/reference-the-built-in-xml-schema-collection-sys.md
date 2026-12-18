@@ -1,9 +1,9 @@
 ---
 title: "Reference the Built-in XML Schema Collection (sys)"
 description: Learn how to reference the built-in XML schema collection sys that is predefined for every database you create.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -146,7 +146,6 @@ GO
 
 The `instance of sqltypes:varchar?` expression returns TRUE, because the `<root>` element value is of a type derived from **varchar** according to the schema that is associated with the `@var` variable.
 
-## See also
+## Related content
 
-- [XML Schema Collections &#40;SQL Server&#41;](../../relational-databases/xml/xml-schema-collections-sql-server.md)
-
+- [XML schema collections (SQL Server)](xml-schema-collections-sql-server.md)

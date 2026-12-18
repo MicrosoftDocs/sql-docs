@@ -1,8 +1,8 @@
 ---
 title: "Using Table and Index Partitioning"
 description: "Using Table and Index Partitioning"
-author: "markingmyname"
-ms.author: "maghan"
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/06/2017"
 ms.service: sql
 ms.topic: "reference"
@@ -124,7 +124,6 @@ $ps.FileGroups.Add("Fourth")
 $ps.Create()  
 ```  
   
-## See Also  
- [Partitioned Tables and Indexes](../../../relational-databases/partitions/partitioned-tables-and-indexes.md)  
-  
-  
+## Related content
+
+- [Partitioned tables and indexes](../../partitions/partitioned-tables-and-indexes.md)

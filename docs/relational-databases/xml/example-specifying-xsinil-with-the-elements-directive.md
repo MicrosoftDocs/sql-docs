@@ -1,9 +1,9 @@
 ---
 title: "Specify XSINIL with the ELEMENTS Directive"
 description: View an example that specifies XSINIL with the ELEMENTS directive to generate element-centric XML from the query result.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -20,6 +20,9 @@ helpviewer_keywords:
 The following query specifies the `ELEMENTS` directive to generate element-centric XML from the query result.
 
 ## Example
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;
@@ -71,7 +74,6 @@ This is the partial result:
 </row>
 ```
 
-## See also
+## Related content
 
-- [Use RAW Mode with FOR XML](../../relational-databases/xml/use-raw-mode-with-for-xml.md)
-
+- [Use RAW mode with FOR XML](use-raw-mode-with-for-xml.md)

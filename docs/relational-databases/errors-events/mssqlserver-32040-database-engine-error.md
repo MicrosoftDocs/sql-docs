@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_32040"
 description: "MSSQLSERVER_32040"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -32,7 +32,7 @@ The age of the oldest unsent transaction is a performance metric that can help y
 ## User Action  
 Check the loads on the principal and mirror server instances and their network connection for the cause.  
   
-## See Also  
-[Database Mirroring &#40;SQL Server&#41;](~/database-engine/database-mirroring/database-mirroring-sql-server.md)  
-[Use Warning Thresholds and Alerts on Mirroring Performance Metrics &#40;SQL Server&#41;](~/database-engine/database-mirroring/use-warning-thresholds-and-alerts-on-mirroring-performance-metrics-sql-server.md)  
-  
+## Related content
+
+- [Database Mirroring (SQL Server)](../../database-engine/database-mirroring/database-mirroring-sql-server.md)
+- [Use Warning Thresholds and Alerts on Mirroring Performance Metrics (SQL Server)](../../database-engine/database-mirroring/use-warning-thresholds-and-alerts-on-mirroring-performance-metrics-sql-server.md)

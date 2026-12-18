@@ -1,8 +1,8 @@
 ---
 title: "ODBC API for Date Time"
 description: "ODBC API Support for Enhanced Date and Time Features"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: 01/26/2026
 ms.service: sql
 ms.subservice: native-client
@@ -13,10 +13,10 @@ helpviewer_keywords:
 
 # ODBC API support for enhanced date and time features
 
-[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 Enhanced date and time types (such as `date`, `time`, `datetime2`, and `datetimeoffset`) require the ODBC driver to support richer metadata, extended precision, and more flexible binding semantics.  
-The following ODBC and bulk copy APIs are grouped according to how they contribute to discovery, binding, retrieval, descriptor management, and high‑volume ingestion of enhanced date and time values.
+The following ODBC and bulk copy APIs are grouped according to how they contribute to discovery, binding, retrieval, descriptor management, and high-volume ingestion of enhanced date and time values.
 
 ## Schema & Metadata Discovery (Date/Time Types)
 
@@ -40,7 +40,7 @@ These functions bind application variables and parameters to date and time value
 |----------|---------|
 | [SQLBindCol](../../relational-databases/native-client-odbc-api/sqlbindcol.md) | Binds application buffers to result columns containing date/time values |
 | [SQLBindParameter](../../relational-databases/native-client-odbc-api/sqlbindparameter.md) | Binds date/time parameters for prepared or direct statements |
-| [SQLPutData](../../relational-databases/native-client-odbc-api/sqlputdata.md) | Streams large or variable‑length date/time data during execution |
+| [SQLPutData](../../relational-databases/native-client-odbc-api/sqlputdata.md) | Streams large or variable-length date/time data during execution |
 
 ## Fetching & Retrieving Date/Time Values
 
@@ -65,7 +65,7 @@ Enhanced date/time values require accurate descriptor fields for precision, scal
 
 ## Bulk Copy (BCP) Support for Date/Time Types
 
-Bulk copy operations allow high‑volume ingestion and extraction of enhanced date/time values.
+Bulk copy operations allow high-volume ingestion and extraction of enhanced date/time values.
 
 | Function | Purpose |
 |----------|---------|
@@ -77,5 +77,4 @@ Bulk copy operations allow high‑volume ingestion and extraction of enhanced da
 
 ## Related content
 
-- [Date and Time Improvements (ODBC)](../../relational-databases/native-client-odbc-date-time/date-and-time-improvements-odbc.md)
-``
+- [Date and Time Improvements (ODBC)](date-and-time-improvements-odbc.md)

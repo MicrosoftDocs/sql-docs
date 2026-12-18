@@ -1,8 +1,8 @@
 ---
 title: "sys.database_event_sessions"
 description: The sys.database_event_sessions dynamic management view (DMV) lists all the database-scoped event session definitions that exist in the current database.
-author: rwestMSFT
-ms.author: randolphwest
+author: bluefooted
+ms.author: pamela
 ms.date: 07/03/2026
 ms.service: azure-sql-database
 ms.topic: "reference"
@@ -15,7 +15,7 @@ monikerRange: "=azuresqldb-current || =azuresqldb-mi-current || =fabric-sqldb"
 # sys.database_event_sessions
 [!INCLUDE[Azure SQL Database Azure SQL Managed Instance FabricSQLDB](../../includes/applies-to-version/asdb-asmi-fabricsqldb.md)]
 
-The `sys.database_event_sessions` dynamic management view (DMV) lists all the database-scoped event session definitions that exist in the current database. For information about *active* database-scoped event sessions, see [sys.dm_xe_database_sessions](../system-dynamic-management-views/sys-dm-xe-database-sessions-azure-sql-database.md).
+The `sys.database_event_sessions` dynamic management view (DMV) lists all the database-scoped event session definitions that exist in the current database. For information about *active* database-scoped event sessions, see [sys.dm_xe_database_sessions](../system-dynamic-management-objects/sys-dm-xe-database-sessions-azure-sql-database.md).
 
 - Azure SQL Database and SQL database in Fabric support only [database-scoped sessions](/azure/azure-sql/database/xevent-db-diff-from-svr). 
 - Azure SQL Managed Instance supports both database-scoped sessions and [server-scoped sessions](../extended-events/extended-events.md). Server-scoped sessions are recommended for SQL managed instances. For more information, see [CREATE EVENT SESSION code examples](../../t-sql/statements/create-event-session-transact-sql.md#code-examples-can-differ-for-azure-sql-database-and-sql-managed-instance).
@@ -41,9 +41,9 @@ Requires the VIEW DATABASE PERFORMANCE STATE permission.
 
 ## Related content
 
-- [sys.server_event_sessions](sys-server-event-sessions-transact-sql.md)
-- [Extended events in Azure SQL Database](/azure/azure-sql/database/xevent-db-diff-from-svr)
-- [Event File target code for extended events in Azure SQL Database and SQL Managed Instance](/azure/azure-sql/database/xevent-code-event-file)
+- [sys.server_event_sessions (Transact-SQL)](sys-server-event-sessions-transact-sql.md)
+- [Extended Events in Azure SQL](/azure/azure-sql/database/xevent-db-diff-from-svr)
+- [Create an event session with an event_file target in Azure Storage](/azure/azure-sql/database/xevent-code-event-file)
 - [sys.database_event_session_actions](sys-database-event-session-actions-azure-sql-database.md)
 - [sys.database_event_session_targets](sys-database-event-session-targets-azure-sql-database.md)
-- [Monitoring Microsoft Azure SQL Database and Azure SQL Managed Instance performance using dynamic management views](/azure/azure-sql/database/monitoring-with-dmvs)
+- [Monitor performance using dynamic management views](/azure/azure-sql/database/monitoring-with-dmvs)

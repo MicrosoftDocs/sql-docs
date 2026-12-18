@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_18264"
 description: "MSSQLSERVER_18264"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -32,5 +32,6 @@ You can suppress these log entries by using [!INCLUDE[ssNoVersion](../../include
   
 For information about using trace flags, see SQL Server Books Online.  
   
-## See Also  
-[Set trace flags with DBCC TRACEON (Transact-SQL)](../../t-sql/database-console-commands/dbcc-traceon-trace-flags-transact-sql.md)
+## Related content
+
+- [Set trace flags with DBCC TRACEON (Transact-SQL)](../../t-sql/database-console-commands/dbcc-traceon-trace-flags-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: "Optimize SQL Trace"
 description: "Optimize SQL Trace"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.date: "03/04/2017"
 ms.service: sql
 ms.topic: best-practice
@@ -34,7 +34,6 @@ helpviewer_keywords:
   
 -   Limit the number of events returned. With [!INCLUDE[ssSqlProfiler](../../includes/sssqlprofiler-md.md)] you can limit the number of events returned by saving the trace to a table and setting the maximum number of rows. Trace results are still returned to the [!INCLUDE[ssSqlProfiler](../../includes/sssqlprofiler-md.md)] screen after the maximum number of rows has been reached, but the cost of recording the results to a table is eliminated.  
   
-## See Also  
- [Filter a Trace](../../relational-databases/sql-trace/filter-a-trace.md)  
-  
-  
+## Related content
+
+- [Filter a trace](filter-a-trace.md)

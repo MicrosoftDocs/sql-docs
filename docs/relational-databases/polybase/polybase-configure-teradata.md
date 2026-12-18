@@ -1,8 +1,8 @@
 ---
 title: "Access external data: Teradata - PolyBase"
 description: Learn how to use PolyBase on a SQL Server instance to query external data in Teradata. Create external tables to reference the external data.
-author: markingmyname
-ms.author: maghan
+author: pochiraju
+ms.author: rajpo
 ms.date: 12/13/2019
 ms.service: sql
 ms.subservice: polybase
@@ -90,8 +90,7 @@ The following Transact-SQL commands are used in this section:
 >[!IMPORTANT] 
 >Once you have created an external data source, you can use the [CREATE EXTERNAL TABLE](../../t-sql/statements/create-external-table-transact-sql.md) command to create a queryable table over that source.
 
-## Next steps
+## Related content
 
-For more tutorials on creating external data sources and external tables to a variety of data sources, see [PolyBase Transact-SQL reference](polybase-t-sql-objects.md).
-
-To learn more about PolyBase, see [Overview of SQL Server PolyBase](overview.md).
+- [PolyBase Transact-SQL reference](polybase-t-sql-objects.md)
+- [PolyBase overview](overview.md)

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helprole (Transact-SQL)"
 description: sp_helprole returns information about the roles in the current database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -73,10 +73,9 @@ EXECUTE sp_helprole;
 - [Security stored procedures (Transact-SQL)](security-stored-procedures-transact-sql.md)
 - [Server-level roles](../security/authentication-access/server-level-roles.md)
 - [Database-level roles](../security/authentication-access/database-level-roles.md)
-- [sp_addapprole (Transact-SQL)](sp-addapprole-transact-sql.md)
-- [sp_addrole (Transact-SQL)](sp-addrole-transact-sql.md)
-- [sp_droprole (Transact-SQL)](sp-droprole-transact-sql.md)
-- [sp_helprolemember (Transact-SQL)](sp-helprolemember-transact-sql.md)
-- [sp_helpsrvrolemember (Transact-SQL)](sp-helpsrvrolemember-transact-sql.md)
+- [sys.sp_addapprole (Transact-SQL)](sp-addapprole-transact-sql.md)
+- [sys.sp_addrole (Transact-SQL)](sp-addrole-transact-sql.md)
+- [sys.sp_droprole (Transact-SQL)](sp-droprole-transact-sql.md)
+- [sys.sp_helprolemember (Transact-SQL)](sp-helprolemember-transact-sql.md)
+- [sys.sp_helpsrvrolemember (Transact-SQL)](sp-helpsrvrolemember-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
-

@@ -1,9 +1,9 @@
 ---
 title: "Shrink Database Task (Maintenance Plan)"
 description: Learn how to create a task that attempts to reduce the size of selected SQL Server databases by using the Shrink Database Task.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 03/27/2023
 ms.service: sql
 ms.subservice: supportability
@@ -110,6 +110,6 @@ This task executes the `DBCC SHRINKDATABASE` statement.
 
   Provide a password to use when authenticating. This option isn't available.
 
-## See also
+## Related content
 
 - [DBCC SHRINKDATABASE (Transact-SQL)](../../t-sql/database-console-commands/dbcc-shrinkdatabase-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: "Register Mirrored Database"
 description: Learn how to register mirrored databases on a server instance by adding them to the Database Mirroring Monitor, which caches information about the databases.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/07/2017"
 ms.service: sql
 ms.subservice: database-mirroring
@@ -53,9 +53,8 @@ f1_keywords:
  **Apply**  
  Click this button to register the selected databases (and save credentials for the partner server instances) while keeping the dialog box open.  
   
-## See Also  
- [Start Database Mirroring Monitor &#40;SQL Server Management Studio&#41;](../../database-engine/database-mirroring/start-database-mirroring-monitor-sql-server-management-studio.md)   
- [Monitoring Database Mirroring &#40;SQL Server&#41;](../../database-engine/database-mirroring/monitoring-database-mirroring-sql-server.md)   
- [Start the Configuring Database Mirroring Security Wizard &#40;SQL Server Management Studio&#41;](../../database-engine/database-mirroring/start-the-configuring-database-mirroring-security-wizard.md)  
-  
-  
+## Related content
+
+- [Start Database Mirroring Monitor (SQL Server Management Studio)](start-database-mirroring-monitor-sql-server-management-studio.md)
+- [Monitoring Database Mirroring (SQL Server)](monitoring-database-mirroring-sql-server.md)
+- [Start the Configuring Database Mirroring Security Wizard](start-the-configuring-database-mirroring-security-wizard.md)

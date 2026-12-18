@@ -3,7 +3,7 @@ title: Create a stored procedure
 description: Learn how to create a Transact-SQL stored procedure by using SQL Server Management Studio and by using the Transact-SQL CREATE PROCEDURE statement.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.date: 01/22/2025
+ms.date: 09/30/2026
 ms.service: sql
 ms.subservice: stored-procedures
 ms.topic: quickstart
@@ -14,11 +14,11 @@ helpviewer_keywords:
   - "new stored procedures"
   - "stored procedures [SQL Server], creating"
   - "creating stored procedures"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # Create a stored procedure
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricdw-fabricsqldb.md)]
 
 
 This article describes how to create a [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] stored procedure by using [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)] and by using the [!INCLUDE[tsql](../../includes/tsql-md.md)] CREATE PROCEDURE statement.
@@ -60,10 +60,10 @@ To create a stored procedure in SSMS:
    - **Description**: Briefly describe what the procedure does.
    - **Procedure_Name**: Replace `ProcedureName` with the new stored procedure name.
    - **@Param1**: Replace `@p1` with your first parameter name, such as *@ColumnName1*.
-   - **@Datatype_For_Param1**: As appropriate, replace `int` with your first parameter's datatype, such as *nvarchar(50)*.
+   - **@Datatype_For_Param1**: As appropriate, replace `int` with your first parameter's data type, such as *nvarchar(50)*.
    - **Default_Value_For_Param1**: As appropriate, replace `0` with your first parameter's default value, or *NULL*.
    - **@Param2**: Replace `@p2` with your second parameter name, such as *@ColumnName2*.
-   - **@Datatype_For_Param2**: As appropriate, replace `int` with your second parameter's datatype, such as *nvarchar(50)*.
+   - **@Datatype_For_Param2**: As appropriate, replace `int` with your second parameter's data type, such as *nvarchar(50)*.
    - **Default_Value_For_Param2**: As appropriate, replace `0` with your second parameter's default value, or *NULL*.
   
    The following screenshot shows the completed dialog box for the example stored procedure:
@@ -171,7 +171,7 @@ To create a procedure in the SSMS **Query Editor**:
 
 ## Related content
 
-- [Stored Procedures (Database Engine)](stored-procedures-database-engine.md)
+- [Stored procedures (Database Engine)](stored-procedures-database-engine.md)
 - [CREATE PROCEDURE (Transact-SQL)](../../t-sql/statements/create-procedure-transact-sql.md)
 - [Execute a stored procedure](execute-a-stored-procedure.md)
 - [EXECUTE (Transact-SQL)](../../t-sql/language-elements/execute-transact-sql.md)

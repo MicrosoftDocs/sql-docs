@@ -1,8 +1,8 @@
 ---
 title: "string-length Function (XQuery)"
 description: Learn how to use the XQuery function string-length().
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: xml
@@ -139,7 +139,6 @@ Result
 ...  
 ```  
   
-## See Also  
- [XQuery Functions against the xml Data Type](../xquery/xquery-functions-against-the-xml-data-type.md)  
-  
-  
+## Related content
+
+- [XQuery Functions against the xml Data Type](xquery-functions-against-the-xml-data-type.md)

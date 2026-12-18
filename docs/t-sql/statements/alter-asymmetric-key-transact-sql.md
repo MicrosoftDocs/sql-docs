@@ -87,13 +87,13 @@ ALTER ASYMMETRIC KEY Asym_Key_Name <alter_option>
 ## Examples  
   
 ### A. Changing the password of the private key  
- The following example changes the password used to protect the private key of asymmetric key `PacificSales09`. The new password will be `<enterStrongPasswordHere>`.  
+ The following example changes the password used to protect the private key of asymmetric key `PacificSales09`. Replace `<new-password>` with a strong password.
   
 ```sql  
 ALTER ASYMMETRIC KEY PacificSales09   
     WITH PRIVATE KEY (  
-    DECRYPTION BY PASSWORD = '<oldPassword>',  
-    ENCRYPTION BY PASSWORD = '<enterStrongPasswordHere>');  
+    DECRYPTION BY PASSWORD = '<old-password>',
+    ENCRYPTION BY PASSWORD = '<new-password>');
 GO  
 ```  
   
@@ -106,22 +106,21 @@ GO
 ```  
   
 ### C. Removing password protection from a private key  
- The following example removes the password protection from a private key and protects it with the database master key.  
+ The following example removes the password protection from a private key and protects it with the database master key. Replace `<password>` with a strong password.
   
 ```sql  
 OPEN MASTER KEY DECRYPTION BY PASSWORD = '<database master key password>';  
 ALTER ASYMMETRIC KEY PacificSales09 WITH PRIVATE KEY (  
-    DECRYPTION BY PASSWORD = '<enterStrongPasswordHere>' );  
+    DECRYPTION BY PASSWORD = '<password>' );
 GO  
 ```  
   
-## See Also  
- [CREATE ASYMMETRIC KEY &#40;Transact-SQL&#41;](../../t-sql/statements/create-asymmetric-key-transact-sql.md)   
- [DROP ASYMMETRIC KEY &#40;Transact-SQL&#41;](../../t-sql/statements/drop-asymmetric-key-transact-sql.md)   
- [SQL Server and Database Encryption Keys &#40;Database Engine&#41;](../../relational-databases/security/encryption/sql-server-and-database-encryption-keys-database-engine.md)   
- [Encryption Hierarchy](../../relational-databases/security/encryption/encryption-hierarchy.md)   
- [CREATE MASTER KEY &#40;Transact-SQL&#41;](../../t-sql/statements/create-master-key-transact-sql.md)   
- [OPEN MASTER KEY &#40;Transact-SQL&#41;](../../t-sql/statements/open-master-key-transact-sql.md)   
- [Extensible Key Management &#40;EKM&#41;](../../relational-databases/security/encryption/extensible-key-management-ekm.md)  
-  
-  
+## Related content
+
+- [CREATE ASYMMETRIC KEY (Transact-SQL)](create-asymmetric-key-transact-sql.md)
+- [DROP ASYMMETRIC KEY (Transact-SQL)](drop-asymmetric-key-transact-sql.md)
+- [SQL Server and Database Encryption Keys (Database Engine)](../../relational-databases/security/encryption/sql-server-and-database-encryption-keys-database-engine.md)
+- [Encryption hierarchy](../../relational-databases/security/encryption/encryption-hierarchy.md)
+- [CREATE MASTER KEY (Transact-SQL)](create-master-key-transact-sql.md)
+- [OPEN MASTER KEY (Transact-SQL)](open-master-key-transact-sql.md)
+- [Extensible Key Management (EKM)](../../relational-databases/security/encryption/extensible-key-management-ekm.md)

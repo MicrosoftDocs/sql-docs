@@ -1,8 +1,8 @@
 ---
 title: "NEXT VALUE FOR (Transact-SQL)"
 description: "NEXT VALUE FOR (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "07/19/2016"
 ms.service: sql
 ms.subservice: t-sql
@@ -163,6 +163,9 @@ NEXT VALUE FOR [ database_name . ] [ schema_name . ]  sequence_name
   
  The following examples use a sequence named `CountBy1` in a schema named `Test`. Execute the following statement to create the `Test.CountBy1` sequence. Examples C and E use the [!INCLUDE[ssSampleDBobject](../../includes/sssampledbobject-md.md)] database, so the `CountBy1` sequence is created in that database.  
   
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql  
 USE AdventureWorks2022;  
 GO  
@@ -291,10 +294,8 @@ GO
 GRANT UPDATE ON OBJECT::Test.CounterSeq TO [AdventureWorks\Larry] ;  
 ```  
   
-## See Also  
- [CREATE SEQUENCE &#40;Transact-SQL&#41;](../../t-sql/statements/create-sequence-transact-sql.md)   
- [ALTER SEQUENCE &#40;Transact-SQL&#41;](../../t-sql/statements/alter-sequence-transact-sql.md)   
- [Sequence Numbers](../../relational-databases/sequence-numbers/sequence-numbers.md)  
-  
-  
+## Related content
 
+- [CREATE SEQUENCE (Transact-SQL)](../statements/create-sequence-transact-sql.md)
+- [ALTER SEQUENCE (Transact-SQL)](../statements/alter-sequence-transact-sql.md)
+- [Sequence numbers](../../relational-databases/sequence-numbers/sequence-numbers.md)

@@ -1,9 +1,9 @@
 ---
 title: "Example: Renaming the &lt;row&gt; Element"
 description: View an example of renaming an XML row element by specifying an optional argument to RAW mode in the FOR XML clause.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -38,7 +38,6 @@ This is the result. Because the `ELEMENTS` directive is added in the query, the 
 </ProductModel>
 ```
 
-## See also
+## Related content
 
-- [Use RAW Mode with FOR XML](../../relational-databases/xml/use-raw-mode-with-for-xml.md)
-
+- [Use RAW mode with FOR XML](use-raw-mode-with-for-xml.md)

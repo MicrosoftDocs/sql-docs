@@ -1,8 +1,8 @@
 ---
 title: "Set selection predicates in location path (SQLXML)"
 description: Learn how specifying selection predicates in the location path expression of an XPath (SQLXML 4.0) query filters the node set that is being queried.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: xml
@@ -115,8 +115,7 @@ Customer[Order/@OrderDate=Order/@ShipDate]
   
  This query selects all customers with any `Order` for which the `OrderDate` equals the `ShipDate` of any `Order`.  
   
-## See Also  
- [Introduction to Annotated XSD Schemas &#40;SQLXML 4.0&#41;](../../../relational-databases/sqlxml/annotated-xsd-schemas/introduction-to-annotated-xsd-schemas-sqlxml-4-0.md)   
- [Client-side XML Formatting &#40;SQLXML 4.0&#41;](../../../relational-databases/sqlxml/formatting/client-side-xml-formatting-sqlxml-4-0.md)  
-  
-  
+## Related content
+
+- [Introduction to Annotated XSD Schemas (SQLXML 4.0)](../../sqlxml/annotated-xsd-schemas/introduction-to-annotated-xsd-schemas-sqlxml-4-0.md)
+- [Client-side XML Formatting (SQLXML 4.0)](../../sqlxml/formatting/client-side-xml-formatting-sqlxml-4-0.md)

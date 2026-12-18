@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_addmessage (Transact-SQL)"
 description: Stores a new user-defined error message in an instance of the SQL Server Database Engine.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -174,6 +174,6 @@ GO
 ## Related content
 
 - [RAISERROR (Transact-SQL)](../../t-sql/language-elements/raiserror-transact-sql.md)
-- [sp_altermessage (Transact-SQL)](sp-altermessage-transact-sql.md)
-- [sp_dropmessage (Transact-SQL)](sp-dropmessage-transact-sql.md)
+- [sys.sp_altermessage (Transact-SQL)](sp-altermessage-transact-sql.md)
+- [sys.sp_dropmessage (Transact-SQL)](sp-dropmessage-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

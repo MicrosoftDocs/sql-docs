@@ -3,7 +3,7 @@ title: "SERVERPROPERTY (Transact-SQL)"
 description: SERVERPROPERTY returns property information about the server instance.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest, amitkh-msft
+ms.reviewer: amitkh-msft
 ms.date: 01/08/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -23,11 +23,11 @@ helpviewer_keywords:
   - "server properties [SQL Server]"
 dev_langs:
   - TSQL
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # SERVERPROPERTY (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Returns property information about the server instance.
 
@@ -96,7 +96,7 @@ An expression that contains the property information to be returned for the serv
 | `ProductMinorVersion` | The minor version.<br /><br />**Applies to**: [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)].<br /><br />Base data type: **nvarchar(128)** |
 | `ProductUpdateLevel` | Update level of the current build. CU indicates a cumulative update.<br /><br />Returns one of the following values:<br /><br />CU*n* = Cumulative Update<br />NULL = Not applicable.<br /><br />**Applies to**: [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)] and [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)].<br /><br />Base data type: **nvarchar(128)** |
 | `ProductUpdateReference` | KB article for that release.<br /><br />**Applies to**: [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)].<br /><br />Base data type: **nvarchar(128)** |
-| `ProductUpdateType` | Update cadence the instance follows. Corresponds to the [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)] [update policy](/azure/azure-sql/managed-instance/update-policy).<br /><br />Returns one of the following values:<br /><br />CU = Updates are deployed via cumulative updates (CUs) for the corresponding major SQL Server release (**SQL Server 2022** update policy).<br /><br />Continuous = New features are brought to [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)] as soon as they're available, independent of the SQL Server release cadence (**Always-up-to-date** update policy).<br /><br />**Applies to**: [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)].<br /><br />Base data type: **nvarchar(128)** |
+| `ProductUpdateType` | Update cadence the instance follows. Corresponds to the [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)] [update policy](/azure/azure-sql/managed-instance/update-policy).<br /><br />Returns one of the following values:<br /><br />CU = Updates are deployed via cumulative updates (CUs) for the corresponding major SQL Server release (**SQL Server 2022** or **SQL Server 2025** update policy).<br /><br />Continuous = New features are brought to [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)] as soon as they're available, independent of the SQL Server release cadence (**Always-up-to-date** update policy).<br /><br />**Applies to**: [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)].<br /><br />Base data type: **nvarchar(128)** |
 | `ProductVersion` | Version of the instance of [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)], in the form of *major.minor.build.revision*.<br /><br />Base data type: **nvarchar(128)** |
 | `ResourceLastUpdateDateTime` | Returns the date and time that the Resource database was last updated.<br /><br />Base data type: **datetime** |
 | `ResourceVersion` | Returns the version Resource database.<br /><br />Base data type: **nvarchar(128)** |

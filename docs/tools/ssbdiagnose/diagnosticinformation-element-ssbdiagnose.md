@@ -1,8 +1,8 @@
 ---
 title: DiagnosticInformation Element
 description: In SQL Server, the DiagnosticInformation element is the root element of a ssbdiagnostic XML output file.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.date: 12/16/2025
 ms.service: sql
 ms.subservice: tools-other
@@ -56,4 +56,4 @@ For more information about XML namespaces, see [Namespaces in an XML Document](/
 
 ## Related content
 
-- [ssbdiagnose Utility (Service Broker)](ssbdiagnose-utility-service-broker.md)
+- [ssbdiagnose utility (Service Broker)](ssbdiagnose-utility-service-broker.md)

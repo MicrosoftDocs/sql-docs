@@ -1,8 +1,8 @@
 ---
 title: "UNICODE (Transact-SQL)"
 description: "UNICODE (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -18,10 +18,10 @@ helpviewer_keywords:
   - "Unicode [SQL Server], UNICODE function"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # UNICODE (Transact-SQL)
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
   Returns the integer value, as defined by the Unicode standard, for the first character of the input expression.  
   
@@ -133,13 +133,9 @@ Character # Unicode Character UNICODE Value
 12          4                 52  
 ```  
   
-## See Also  
- [ASCII &#40;Transact-SQL&#41;](../../t-sql/functions/ascii-transact-sql.md)  
- [CHAR &#40;Transact-SQL&#41;](../../t-sql/functions/char-transact-sql.md)  
- [NCHAR &#40;Transact-SQL&#41;](../../t-sql/functions/nchar-transact-sql.md)   
-    
- [Collation and Unicode Support](../../relational-databases/collations/collation-and-unicode-support.md)  
-  
-  
+## Related content
 
-
+- [ASCII (Transact-SQL)](ascii-transact-sql.md)
+- [CHAR (Transact-SQL)](char-transact-sql.md)
+- [NCHAR (Transact-SQL)](nchar-transact-sql.md)
+- [Collation and Unicode support](../../relational-databases/collations/collation-and-unicode-support.md)

@@ -1,15 +1,15 @@
 ---
 title: Support Policies
 description: Learn about SQL Server Native Client supported SQL Server versions, operating systems, and support policies for ADO, BCP, ODBC, and OLE DB.
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/06/2022
 ms.service: sql
 ms.subservice: native-client
 ms.topic: "reference"
 ---
 # Support Policies for SQL Server Native Client
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-and-odbc](../../../includes/snac-removed-oledb-and-odbc.md)]
@@ -60,6 +60,6 @@ This support exception does not cover using SQL Native Client 11.0 as a driver f
 
 
 
-## See Also  
- [Building Applications with SQL Server Native Client](../../../relational-databases/native-client/applications/building-applications-with-sql-server-native-client.md)  
-  
+## Related content
+
+- [Building Applications with SQL Server Native Client](building-applications-with-sql-server-native-client.md)

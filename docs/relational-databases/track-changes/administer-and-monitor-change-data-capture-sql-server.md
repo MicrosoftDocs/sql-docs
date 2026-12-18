@@ -1,9 +1,9 @@
 ---
 title: "Administer and monitor change data capture"
 description: "Learn how to administer and monitor change data capture on SQL Server, Azure SQL Managed Instance, and Azure SQL Database."
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: roblescarlos, bspendolini
+author: WilliamDAssafMSFT
+ms.author: wiassaf
+ms.reviewer: vanto
 ms.date: "10/19/2023"
 ms.service: sql
 ms.topic: how-to
@@ -89,7 +89,7 @@ When a cleanup is performed, the low watermark for all capture instances is init
 
 ## <a name="Monitor"></a> Monitor the process
 
-Monitoring the change data capture process lets you determine if changes are being written correctly and with a reasonable latency to the change tables. Monitoring can also help you to identify any errors that might occur. [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] includes two dynamic management views to help you monitor change data capture: [sys.dm_cdc_log_scan_sessions](../system-dynamic-management-views/change-data-capture-sys-dm-cdc-log-scan-sessions.md) and [sys.dm_cdc_errors](../system-dynamic-management-views/change-data-capture-sys-dm-cdc-errors.md).  
+Monitoring the change data capture process lets you determine if changes are being written correctly and with a reasonable latency to the change tables. Monitoring can also help you to identify any errors that might occur. [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] includes two dynamic management views to help you monitor change data capture: [sys.dm_cdc_log_scan_sessions](../system-dynamic-management-objects/change-data-capture-sys-dm-cdc-log-scan-sessions.md) and [sys.dm_cdc_errors](../system-dynamic-management-objects/change-data-capture-sys-dm-cdc-errors.md).  
   
 ### Identify sessions with empty result sets
 
@@ -179,8 +179,8 @@ When you apply cumulatives updates or service packs to an instance, at restart, 
 
 ## Related content
 
-* [CDC with Azure SQL Database](/azure/azure-sql/database/change-data-capture-overview)
-* [Track Data Changes (SQL Server)](track-data-changes-sql-server.md)
-* [About change data capture (SQL Server)](about-change-data-capture-sql-server.md)
-* [Enable and Disable change data capture (SQL Server)](enable-and-disable-change-data-capture-sql-server.md)
-* [Work with Change Data (SQL Server)](work-with-change-data-sql-server.md)
+- [Change data capture (CDC) with Azure SQL Database](/azure/azure-sql/database/change-data-capture-overview)
+- [Track data changes (SQL Server)](track-data-changes-sql-server.md)
+- [What is change data capture (CDC)?](about-change-data-capture-sql-server.md)
+- [Enable and disable change data capture](enable-and-disable-change-data-capture-sql-server.md)
+- [Work with Change Data](work-with-change-data-sql-server.md)

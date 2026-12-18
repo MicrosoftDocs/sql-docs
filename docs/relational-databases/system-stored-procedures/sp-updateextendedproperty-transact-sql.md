@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_updateextendedproperty (Transact-SQL)"
 description: Updates the value of an existing extended property.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -143,6 +143,11 @@ Users can update extended properties to objects they own, or on which they have 
 
 The following example updates the value of property `Caption` on column `ID` in table `T1`.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -200,7 +205,6 @@ GO
 
 - [Database Engine stored procedures (Transact-SQL)](database-engine-stored-procedures-transact-sql.md)
 - [sys.fn_listextendedproperty (Transact-SQL)](../system-functions/sys-fn-listextendedproperty-transact-sql.md)
-- [sp_addextendedproperty (Transact-SQL)](sp-addextendedproperty-transact-sql.md)
-- [sp_dropextendedproperty (Transact-SQL)](sp-dropextendedproperty-transact-sql.md)
-- [sys.extended_properties (Transact-SQL)](../system-catalog-views/extended-properties-catalog-views-sys-extended-properties.md)
-
+- [sys.sp_addextendedproperty (Transact-SQL)](sp-addextendedproperty-transact-sql.md)
+- [sys.sp_dropextendedproperty (Transact-SQL)](sp-dropextendedproperty-transact-sql.md)
+- [Extended properties catalog views - sys.extended_properties](../system-catalog-views/extended-properties-catalog-views-sys-extended-properties.md)

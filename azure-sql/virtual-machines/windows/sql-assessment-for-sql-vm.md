@@ -3,7 +3,7 @@ title: SQL Best Practices Assessment
 description: "Identify performance issues and assess that your SQL Server VM is configured to follow best practices by using the SQL best practices assessment feature in the Azure portal."
 author: dplessMSFT
 ms.author: dpless
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 06/08/2026
 ms.service: azure-vm-sql-server
 ms.topic: how-to
@@ -57,7 +57,7 @@ To enable SQL best practices assessments using the Azure portal, follow these st
 1. Select **SQL best practices assessments** under **Settings**.
 1. Select **Enable SQL best practices assessments** or **Configuration** to navigate to the **Configuration** page.
 1. Check the **Enable SQL best practices assessments** box and provide the following:
-   1. The [Log Analytics workspace](/azure/azure-monitor/logs/quick-create-workspace) that assessments will be uploaded to. Choose an existing workspace in the subscription from the dropdown.
+   1. The [Log Analytics workspace](/azure/azure-monitor/logs/quick-create-workspace) that assessments will be uploaded to. Choose an existing workspace in the subscription from the dropdown list.
    1. Choose a resource group where the Azure Monitor Agent resources [DCE](/azure/azure-monitor/essentials/data-collection-endpoint-overview) and [DCR](/azure/azure-monitor/essentials/data-collection-rule-overview) will be created. If you specify the same resource group across multiple SQL Server VMs, these resources are reused.
    1. The **Run schedule**. You can choose to run assessments on demand, or automatically on a schedule. If you choose a schedule, then provide the frequency (weekly or monthly), day of week, recurrence (every 1-6 weeks), and the time of day your assessments should start (local to VM time).
 1. Select **Apply** to save your changes and deploy the Azure Monitor Agent to your SQL Server VM if it's not already deployed. An Azure portal notification tells you once the SQL best practices assessment feature is ready for your SQL Server VM.
@@ -147,7 +147,7 @@ Access the assessment results Azure workbook in three ways:
 - Choose a completed run from the **Assessment results** section of the **SQL best practices assessments** page.
 - Select **View assessment results** from the **Top 10 recommendations** surfaced on the **Overview** page of your SQL VM resource page.
 
-Once you have the workbook open, you can use the dropdown to select previous runs. You can view the results of a single run using the **Results** page or review historical trends using the **Trends** page.
+Once you have the workbook open, you can use the dropdown list to select previous runs. You can view the results of a single run using the **Results** page or review historical trends using the **Trends** page.
 
 ### Results page
 
@@ -178,7 +178,7 @@ You can use the Azure CLI to enable the SQL best practices assessment feature on
 
 ```azure-cli
 # This script is formatted for use with Az CLI on Windows PowerShell. You may need to update the script for use with Az CLI on other shells.
-# This script enables SQL best practices assessment feature for all SQL Servers on Azure VMs in a given subscription. It configures the VMs to use a Log Analytics workspace to upload assessment results. It sets a schedule to start an assessment run every Sunday at 11pm (local VM time).
+# This script enables SQL best practices assessment feature for all SQL Server instances on Azure VMs in a given subscription. It configures the VMs to use a Log Analytics workspace to upload assessment results. It sets a schedule to start an assessment run every Sunday at 11pm (local VM time).
 # Please note that if a VM is already associated with another Log Analytics workspace, it will give an error.
 
 $subscriptionId = 'XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX'

@@ -1,8 +1,8 @@
 ---
 title: "Finding More Information"
 description: "Finding More SQL Server Native Client Information"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -12,7 +12,7 @@ helpviewer_keywords:
   - "SQL Server Native Client, additional resources"
 ---
 # Finding More SQL Server Native Client Information
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT]
 > [!INCLUDE[snac-removed-oledb-and-odbc](../../includes/snac-removed-oledb-and-odbc.md)]
@@ -31,6 +31,6 @@ helpviewer_keywords:
  The Window DAC SDK includes documentation for ActiveX Data Objects (ADO), OLE DB, and Open Database Connectivity (ODBC).  
   
 
-## See Also  
- [SQL Server Native Client Programming](../../relational-databases/native-client/sql-server-native-client-programming.md)  
-  
+## Related content
+
+- [SQL Server Native Client Programming](sql-server-native-client-programming.md)

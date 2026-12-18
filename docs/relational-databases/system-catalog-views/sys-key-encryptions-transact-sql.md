@@ -1,8 +1,8 @@
 ---
 title: "sys.key_encryptions (Transact-SQL)"
 description: sys.key_encryptions (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.reviewer: vanto
 ms.date: 04/30/2025
 ms.service: sql
@@ -45,8 +45,7 @@ To protect the key material of the symmetric key, SQL Server and Azure SQL store
 
 ## Related content
 
-- [System catalog views](catalog-views-transact-sql.md)
-- [Security Catalog Views](security-catalog-views-transact-sql.md)
+- [System catalog views (Transact-SQL)](catalog-views-transact-sql.md)
+- [Security Catalog Views (Transact-SQL)](security-catalog-views-transact-sql.md)
 - [Encryption hierarchy](../security/encryption/encryption-hierarchy.md)
-- [CREATE SYMMETRIC KEY](../../t-sql/statements/create-symmetric-key-transact-sql.md)
-
+- [CREATE SYMMETRIC KEY (Transact-SQL)](../../t-sql/statements/create-symmetric-key-transact-sql.md)

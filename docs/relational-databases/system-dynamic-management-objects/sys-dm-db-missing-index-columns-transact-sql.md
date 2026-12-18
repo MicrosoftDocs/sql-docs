@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_db_missing_index_columns (Transact-SQL)"
 description: The sys.dm_db_missing_index_columns dynamic management function returns information about database table columns that are missing an index.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "02/24/2023"
 ms.service: sql
 ms.subservice: system-objects
@@ -59,13 +59,20 @@ sys.dm_db_missing_index_columns(index_handle)
 ## Permissions  
  Users must be granted the VIEW SERVER STATE permission or any permission that implies the VIEW SERVER STATE permission to query this dynamic management function.  
 
-### Permissions for SQL Server 2022 and later
+<a id="permissions-for-sql-server-2022-and-later"></a>
+
+### Permissions for SQL Server 2022 and later versions
 
 Requires VIEW SERVER PERFORMANCE STATE permission on the server.
   
 ## Examples  
  The following example runs a query against the `Address` table and then runs a query using the `sys.dm_db_missing_index_columns` dynamic management view to return the table columns that are missing an index.  
   
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;  
 GO  
@@ -85,13 +92,11 @@ GO
 Missing index suggestions should be combined when possible with one another, and with existing indexes in the current database. Learn how to apply these suggestions in [tune nonclustered indexes with missing index suggestions](../indexes/tune-nonclustered-missing-index-suggestions.md).
 
 
-## Next steps
-
-Learn more about the missing index feature in the following articles:
+## Related content
 
 - [Tune nonclustered indexes with missing index suggestions](../indexes/tune-nonclustered-missing-index-suggestions.md)
-- [sys.dm_db_missing_index_details &#40;Transact-SQL&#41;](sys-dm-db-missing-index-details-transact-sql.md)   
-- [sys.dm_db_missing_index_groups &#40;Transact-SQL&#41;](sys-dm-db-missing-index-groups-transact-sql.md)   
-- [sys.dm_db_missing_index_group_stats &#40;Transact-SQL&#41;](sys-dm-db-missing-index-group-stats-transact-sql.md)  
-- [sys.dm_db_missing_index_group_stats_query &#40;Transact-SQL&#41;](sys-dm-db-missing-index-group-stats-query-transact-sql.md)     
-- [sys.dm_os_sys_info  &#40;Transact-SQL&#41;](sys-dm-os-sys-info-transact-sql.md)
+- [sys.dm_db_missing_index_details (Transact-SQL)](sys-dm-db-missing-index-details-transact-sql.md)
+- [sys.dm_db_missing_index_groups (Transact-SQL)](sys-dm-db-missing-index-groups-transact-sql.md)
+- [sys.dm_db_missing_index_group_stats (Transact-SQL)](sys-dm-db-missing-index-group-stats-transact-sql.md)
+- [sys.dm_db_missing_index_group_stats_query (Transact-SQL)](sys-dm-db-missing-index-group-stats-query-transact-sql.md)
+- [sys.dm_os_sys_info (Transact-SQL)](sys-dm-os-sys-info-transact-sql.md)

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_change_agent_profile (Transact-SQL)"
 description: Changes a parameter of a replication agent profile stored in the MSagent_profiles table.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -68,7 +68,7 @@ Only members of the **sysadmin** fixed server role can execute `sp_change_agent_
 
 ## Related content
 
-- [sp_add_agent_profile (Transact-SQL)](sp-add-agent-profile-transact-sql.md)
-- [sp_drop_agent_profile (Transact-SQL)](sp-drop-agent-profile-transact-sql.md)
-- [sp_help_agent_profile (Transact-SQL)](sp-help-agent-profile-transact-sql.md)
+- [sys.sp_add_agent_profile (Transact-SQL)](sp-add-agent-profile-transact-sql.md)
+- [sys.sp_drop_agent_profile (Transact-SQL)](sp-drop-agent-profile-transact-sql.md)
+- [sys.sp_help_agent_profile (Transact-SQL)](sp-help-agent-profile-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

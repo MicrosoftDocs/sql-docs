@@ -1,9 +1,9 @@
 ---
 title: "sp_helpsort (Transact-SQL)"
 description: sp_helpsort Displays the sort order and character set for the instance of SQL Server.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -77,4 +77,3 @@ Latin1-General , case-sensitive , accent-sensitive , kanatype-insensitive , widt
 - [COLLATE (Transact-SQL)](../../t-sql/statements/collations.md)
 - [sys.fn_helpcollations (Transact-SQL)](../system-functions/sys-fn-helpcollations-transact-sql.md)
 - [SERVERPROPERTY (Transact-SQL)](../../t-sql/functions/serverproperty-transact-sql.md)
-

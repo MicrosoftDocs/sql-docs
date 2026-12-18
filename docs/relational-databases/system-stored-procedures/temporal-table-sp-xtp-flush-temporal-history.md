@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_xtp_flush_temporal_history (Transact-SQL)"
 description: "Invokes the data flush task to move all committed rows from in-memory staging table to the disk-based history table."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -58,5 +58,4 @@ Requires **db_owner** permissions.
 
 ## Related content
 
-- [Memory-optimized system-versioned temporal table performance](../tables/memory-optimized-system-versioned-temporal-tables-performance.md)
-
+- [Memory-optimized system-versioned temporal table performance](../tables/temporal/memory-optimized-performance.md)

@@ -1,9 +1,9 @@
 ---
 title: "Use read-scale with availability groups"
 description: "Learn details about how to achieve read-scale when using Always On availability groups, and about using distributed availability groups for geographic read-scale."
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 10/17/2023
 ms.service: sql
 ms.subservice: availability-groups
@@ -26,7 +26,7 @@ The client applications that run analytics or reporting workloads can directly c
 In [!INCLUDE [sssql16-md](../../../includes/sssql16-md.md)] and earlier versions, all availability groups required a cluster. The cluster provided business continuity for high availability and disaster recovery (HADR). In addition, secondary replicas were configured for read operations. If high availability wasn't the goal, considerable operational overhead was expended to configure and operate a cluster. [!INCLUDE [sssql17-md](../../../includes/sssql17-md.md)] introduces read-scale availability groups without a cluster.
 
 > [!NOTE]  
-> In availability groups that don't utilize Windows Server Failover Clustering (WSFC), such as read-scale availability groups, or [availability groups on Linux](../../../linux/sql-server-linux-availability-group-overview.md), columns in the [availability groups DMVs](../../../relational-databases/system-dynamic-management-views/always-on-availability-groups-dynamic-management-views-functions.md) related to the cluster might display data about an internal default cluster. These columns are for internal use only and can be disregarded.
+> In availability groups that don't utilize Windows Server Failover Clustering (WSFC), such as read-scale availability groups, or [availability groups on Linux](../../../linux/business-continuity/availability-groups/overview.md), columns in the [availability groups DMVs](../../../relational-databases/system-dynamic-management-objects/always-on-availability-groups-dynamic-management-views-functions.md) related to the cluster might display data about an internal default cluster. These columns are for internal use only and can be disregarded.
 
 If your business requirement is to conserve resources for mission-critical workloads that run on the primary replica, you can use read-only routing or directly connect to readable secondary replicas. You don't need to depend on integration with any clustering technology. These new capabilities are available for [!INCLUDE [sssql17-md](../../../includes/sssql17-md.md)] running on both Windows and Linux platforms.
 
@@ -44,5 +44,5 @@ A single distributed availability group can have up to 17 readable secondary rep
 ## Related content
 
 - [What is an Always On availability group?](overview-of-always-on-availability-groups-sql-server.md)
-- [Configure a SQL Server Availability Group for read-scale on Linux](../../../linux/sql-server-linux-availability-group-configure-rs.md)
+- [Configure a SQL Server availability group for read-scale on Linux](../../../linux/business-continuity/availability-groups/configure-read-scale.md)
 - [Configure read-scale for an Always On availability group](configure-read-scale-availability-groups.md)

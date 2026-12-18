@@ -2,8 +2,8 @@
 title: "sys.dm_db_resource_stats"
 titleSuffix: Azure SQL Database & SQL database in Fabric
 description: sys.dm_db_resource_stats returns CPU, I/O, and memory consumption for a database.
-author: rwestMSFT
-ms.author: randolphwest
+author: bluefooted
+ms.author: pamela
 ms.reviewer: wiassaf
 ms.date: 09/11/2025
 ms.service: azure-sql-database
@@ -100,8 +100,8 @@ FROM sys.dm_db_resource_stats;
 
 ## Related content
 
-- [sys.resource_stats](../system-catalog-views/sys-resource-stats-azure-sql-database.md)
-- [sys.server_resource_stats](../system-catalog-views/sys-server-resource-stats-azure-sql-database.md)
+- [sys.resource_stats (Azure SQL Database)](../system-catalog-views/sys-resource-stats-azure-sql-database.md)
+- [sys.server_resource_stats (Azure SQL Managed Instance)](../system-catalog-views/sys-server-resource-stats-azure-sql-database.md)
 - [sys.elastic_pool_resource_stats (Azure SQL Database)](../system-catalog-views/sys-elastic-pool-resource-stats-azure-sql-database.md)
 - [sys.dm_elastic_pool_resource_stats (Azure SQL Database)](sys-dm-elastic-pool-resource-stats-azure-sql-database.md)
-- [Service Tiers](/azure/azure-sql/database/purchasing-models)
+- [Compare vCore and DTU-based purchasing models of Azure SQL Database](/azure/azure-sql/database/purchasing-models)

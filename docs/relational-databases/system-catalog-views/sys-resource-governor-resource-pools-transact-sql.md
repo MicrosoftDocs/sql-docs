@@ -1,8 +1,8 @@
 ---
 title: "sys.resource_governor_resource_pools (Transact-SQL)"
 description: sys.resource_governor_resource_pools (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.reviewer: dfurman
 ms.date: 02/11/2025
 ms.service: sql
@@ -39,7 +39,7 @@ Returns the stored resource pool configuration. Each row represents a resource p
 
 ## Remarks
 
-This catalog view displays the stored metadata. To see the currently effective resource governor configuration, use the corresponding dynamic management view, [sys.dm_resource_governor_resource_pools (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-resource-governor-resource-pools-transact-sql.md).
+This catalog view displays the stored metadata. To see the currently effective resource governor configuration, use the corresponding dynamic management view, [sys.dm_resource_governor_resource_pools (Transact-SQL)](../system-dynamic-management-objects/sys-dm-resource-governor-resource-pools-transact-sql.md).
 
 ## Permissions
 
@@ -47,7 +47,7 @@ Requires the `VIEW ANY DEFINITION` permission.
 
 ## Related content
 
-- [Resource governor catalog views (Transact-SQL)](../../relational-databases/system-catalog-views/resource-governor-catalog-views-transact-sql.md)
-- [sys.dm_resource_governor_resource_pools (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-resource-governor-resource-pools-transact-sql.md)
-- [Resource governor](../../relational-databases/resource-governor/resource-governor.md)
-- [sys.resource_governor_external_resource_pools (Transact-SQL)](../../relational-databases/system-catalog-views/sys-resource-governor-external-resource-pools-transact-sql.md)
+- [Resource governor catalog views (Transact-SQL)](resource-governor-catalog-views-transact-sql.md)
+- [sys.dm_resource_governor_resource_pools (Transact-SQL)](../system-dynamic-management-objects/sys-dm-resource-governor-resource-pools-transact-sql.md)
+- [Resource governor](../resource-governor/resource-governor.md)
+- [sys.resource_governor_external_resource_pools (Transact-SQL)](sys-resource-governor-external-resource-pools-transact-sql.md)

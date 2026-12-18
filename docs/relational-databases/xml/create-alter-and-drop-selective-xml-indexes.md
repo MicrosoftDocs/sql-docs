@@ -1,9 +1,9 @@
 ---
 title: "Create, alter, and drop selective XML indexes"
 description: Learn how to create a new selective XML index, or alter or drop an existing selective XML index.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -63,8 +63,7 @@ The following example shows a DROP INDEX statement.
 DROP INDEX sxi_index ON tbl
 ```
 
-## See also
+## Related content
 
 - [Create XML indexes](create-xml-indexes.md)
 - [Create, alter, and drop secondary selective XML indexes](create-alter-and-drop-secondary-selective-xml-indexes.md)
-

@@ -1,9 +1,9 @@
 ---
 title: "DDL Triggers"
 description: DDL triggers fire in response to various Data Definition Language (DDL) events.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: WilliamDAssafMSFT
+ms.author: wiassaf
+ms.reviewer: vanto
 ms.date: 07/16/2025
 ms.service: sql
 ms.topic: concept-article
@@ -120,8 +120,7 @@ For a list of the predefined groups of DDL statements that are available for DDL
 
 ## Related content
 
-- [DML Triggers](dml-triggers.md)
+- [DML triggers](dml-triggers.md)
 - [Logon triggers](logon-triggers.md)
 - [CREATE TRIGGER (Transact-SQL)](../../t-sql/statements/create-trigger-transact-sql.md)
 - [EVENTDATA (Transact-SQL)](../../t-sql/functions/eventdata-transact-sql.md)
-

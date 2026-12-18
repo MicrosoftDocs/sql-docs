@@ -3,7 +3,7 @@ title: "sp_set_firewall_rule"
 description: "sp_set_firewall_rule creates or updates the server-level firewall settings for your Azure SQL Database server."
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: azure-sql-database
 ms.topic: "reference"
@@ -86,5 +86,5 @@ EXECUTE sp_set_firewall_rule N'Example setting 1', '0.0.0.2', '0.0.0.4';
 
 ## Related content
 
-- [Azure SQL Database and Azure Synapse IP firewall rules](/azure/azure-sql/database/firewall-configure)
+- [Azure SQL Database IP firewall rules](/azure/azure-sql/database/firewall-configure)
 - [sys.firewall_rules (Azure SQL Database)](../system-catalog-views/sys-firewall-rules-azure-sql-database.md)

@@ -3,7 +3,7 @@ title: "ISSAsynchStatus::GetStatus (OLE DB driver)"
 description: "Learn how the ISSAsynchStatus::GetStatus method returns the status of an asynchronously executing operation in OLE DB Driver for SQL Server."
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "06/14/2018"
 ms.service: sql
 ms.subservice: connectivity
@@ -16,7 +16,7 @@ apiname: "ISSAsynchStatus::GetStatus (OLE DB)"
 apitype: "COM"
 ---
 # ISSAsynchStatus::GetStatus (OLE DB)
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -117,9 +117,7 @@ HRESULT GetStatus(
   
  Calling **ISSAsynchStatus::GetStatus** on an initialized data source object or a populated rowset, or passing a value for *eOperation* other than DBASYNCHOP_OPEN, returns S_OK with *pulProgress* and *pulProgressMax* set to the same value. If **ISSAsynchStatus::GetStatus** method is called on an object created from the execution of a command that updates, deletes, or inserts rows, both *pulProgress* and *pulProgressMax* indicate the total number of rows affected by the command.  
   
-## See Also  
- [Performing Asynchronous Operations](../../oledb/features/performing-asynchronous-operations.md)   
- [ISSAsynchStatus &#40;OLE DB&#41;](../../oledb/ole-db-interfaces/issasynchstatus-ole-db.md)  
-  
-  
+## Related content
 
+- [Performing Asynchronous Operations](../features/performing-asynchronous-operations.md)
+- [ISSAsynchStatus (OLE DB)](issasynchstatus-ole-db.md)

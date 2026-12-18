@@ -1,8 +1,8 @@
 ---
 title: "Deterministic and Nondeterministic Functions"
 description: "Learn about deterministic and nondeterministic functions in the SQL Database Engine."
-author: rwestMSFT
-ms.author: randolphwest
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.date: 09/15/2025
 ms.service: sql
 ms.topic: concept-article
@@ -143,6 +143,6 @@ Similar to invocations from a batch or stored procedure, the extended stored pro
 ## Related content
 
 - [Cursor Functions (Transact-SQL)](../../t-sql/functions/cursor-functions-transact-sql.md)
-- [Metadata Functions (Transact-SQL)](../../t-sql/functions/metadata-functions-transact-sql.md)
+- [Metadata functions (Transact-SQL)](../../t-sql/functions/metadata-functions-transact-sql.md)
 - [Security Functions (Transact-SQL)](../../t-sql/functions/security-functions-transact-sql.md)
 - [System Statistical Functions (Transact-SQL)](../../t-sql/functions/system-statistical-functions-transact-sql.md)

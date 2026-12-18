@@ -1,8 +1,8 @@
 ---
 title: "IBCPSession2::BCPSetBulkMode (Native Client OLE DB provider)"
 description: "IBCPSession2::BCPSetBulkMode (Native Client OLE DB provider)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -11,7 +11,7 @@ helpviewer_keywords:
   - "BCPSetBulkMode function"
 ---
 # IBCPSession2::BCPSetBulkMode (Native Client OLE DB Provider)
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT]
 > [!INCLUDE[snac-removed-oledb-only](../../includes/snac-removed-oledb-only.md)]
@@ -354,7 +354,6 @@ int main() {
 }  
 ```  
   
-## See Also  
- [IBCPSession2 &#40;OLE DB&#41;](../../relational-databases/native-client-ole-db-interfaces/ibcpsession2-ole-db.md)  
-  
-  
+## Related content
+
+- [IBCPSession2 (Native Client OLE DB Provider)](ibcpsession2-ole-db.md)

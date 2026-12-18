@@ -21,7 +21,7 @@ helpviewer_keywords:
   
 ## To create a linked report  
   
-1. In the web portal, navigate to the desired report, right-click on it and  select **Manage** from the drop down menu.
+1. In the web portal, navigate to the desired report, right-click on it and  select **Manage** from the dropdown list.
 
 2. On the **Manage \<reportname\>** page, select **Create linked report**.  
   
@@ -39,5 +39,5 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Reporting Services Concepts &#40;SSRS&#41;](../../reporting-services/reporting-services-concepts-ssrs.md)
-- [The web portal of a report server (SSRS Native Mode)](../../reporting-services/web-portal-ssrs-native-mode.md)
+- [Reporting Services concepts (SSRS)](../reporting-services-concepts-ssrs.md)
+- [What is the report server web portal (Native mode)?](../web-portal-ssrs-native-mode.md)

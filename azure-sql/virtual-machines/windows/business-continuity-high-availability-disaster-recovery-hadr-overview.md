@@ -3,7 +3,7 @@ title: High Availability, Disaster Recovery, Business Continuity
 description: Learn about the high availability, disaster recovery (HADR), and business continuity options available for SQL Server on Azure VMs, such as Always On availability groups, failover cluster instance, database mirroring, log shipping, and back up and restore to Azure Storage.
 author: AbdullahMSFT
 ms.author: amamun
-ms.reviewer: mathoma, randolphwest
+ms.reviewer: vanto
 ms.date: 09/17/2025
 ms.service: azure-vm-sql-server
 ms.subservice: hadr
@@ -50,7 +50,7 @@ You can combine technologies to implement a SQL Server solution that has both hi
 
 ## Availability Groups (HADR)
 
-Protecting your SQL Server on Azure VMs at the database level can be done using [**Always On availability groups**](availability-group-overview.md) as a high-availability and disaster recovery (HADR) solution. Replicas running on Azure VMs in the same region provide high availability. A domain controller VM is needed since Windows failover clustering requires an Active Directory domain.
+Protecting your SQL Server on Azure VMs at the database level can be done using [**Always On availability groups**](availability-group-overview.md) as a high-availability and disaster recovery (HADR) solution. Replicas running on Azure VMs in the same region provide high availability. A domain controller VM is needed since Windows Server Failover Clustering requires an Active Directory domain.
 
 :::image type="content" source="media/business-continuity-high-availability-disaster-recovery-hadr-overview/azure-only-ha-always-on.png" alt-text="Diagram that shows the Domain Controller above the WSFC Cluster made of the Primary Replica, Secondary Replica, and File Share Witness.":::
 

@@ -1,8 +1,8 @@
 ---
 title: "Distributed Transaction Coordinator (ODBC)"
 description: "Use Microsoft Distributed Transaction Coordinator (ODBC)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -11,7 +11,7 @@ helpviewer_keywords:
   - "MS DTC, using"
 ---
 # Use Microsoft Distributed Transaction Coordinator (ODBC)
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
     
 ### To update two or more SQL Server instances by using MS DTC  
@@ -37,6 +37,6 @@ helpviewer_keywords:
 > [!NOTE]  
 >  You can also call [SQLSetConnectAttr](../../relational-databases/native-client-odbc-api/sqlsetconnectattr.md) and [SQLExecDirect](../../odbc/reference/syntax/sqlexecdirect-function.md) in turn for each SQL Server instead of calling them as suggested earlier in Steps 4 and 5.  
   
-## See Also  
- [Performing Transactions &#40;ODBC&#41;](../native-client/odbc/performing-transactions-in-odbc.md)  
-  
+## Related content
+
+- [Performing Transactions in ODBC](../native-client/odbc/performing-transactions-in-odbc.md)

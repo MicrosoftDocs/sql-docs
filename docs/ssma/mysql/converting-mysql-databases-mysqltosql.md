@@ -3,7 +3,7 @@ title: "Converting MySQL Databases (MySQLToSQL)"
 description: Learn how to convert MySQL database objects to SQL Server or Azure SQL Database objects with SSMA, after you connect and set project and data mapping options.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 11/19/2024
 ms.service: sql
 ms.subservice: ssma
@@ -109,5 +109,5 @@ For each item that couldn't be converted, you have to determine what you want to
 
 ## Related content
 
-- [Migrating MySQL Databases to SQL Server - Azure SQL Database (MySQLToSQL)](migrating-mysql-databases-to-sql-server-azure-sql-db-mysqltosql.md)
-- [Loading Converted Database Objects into SQL Server (MySQLToSQL)](loading-converted-database-objects-into-sql-server-mysqltosql.md)
+- [Migrating MySQL Databases to SQL Server - Azure SQL Database](migrating-mysql-databases-to-sql-server-azure-sql-db-mysqltosql.md)
+- [Loading Converted Database Objects into SQL Server](loading-converted-database-objects-into-sql-server-mysqltosql.md)

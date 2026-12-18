@@ -1,9 +1,9 @@
 ---
 title: How Merge Replication Initializes Publications and Subscriptions
 description: Merge replication must initialize both the publisher and subscriber before data can flow between them.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 07/18/2025
 ms.service: sql
 ms.subservice: replication
@@ -153,7 +153,7 @@ In addition, the `MSsnapshotdeliveryprogress` table is created in each subscript
 ## Related content
 
 - [Merge replication](merge-replication.md)
-- [sp_addmergearticle (Transact-SQL)](../../system-stored-procedures/sp-addmergearticle-transact-sql.md)
-- [sp_addmergepublication (Transact-SQL)](../../system-stored-procedures/sp-addmergepublication-transact-sql.md)
-- [sp_addpublication_snapshot (Transact-SQL)](../../system-stored-procedures/sp-addpublication-snapshot-transact-sql.md)
-- [sp_replicationdboption (Transact-SQL)](../../system-stored-procedures/sp-replicationdboption-transact-sql.md)
+- [sys.sp_addmergearticle (Transact-SQL)](../../system-stored-procedures/sp-addmergearticle-transact-sql.md)
+- [sys.sp_addmergepublication (Transact-SQL)](../../system-stored-procedures/sp-addmergepublication-transact-sql.md)
+- [sys.sp_addpublication_snapshot (Transact-SQL)](../../system-stored-procedures/sp-addpublication-snapshot-transact-sql.md)
+- [sys.sp_replicationdboption (Transact-SQL)](../../system-stored-procedures/sp-replicationdboption-transact-sql.md)

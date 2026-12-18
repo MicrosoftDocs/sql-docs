@@ -1,8 +1,8 @@
 ---
 title: "Avoid conflicts - FILESTREAM database operations"
 description: Applications that read or write FILESTREAM blob data can encounter conflict errors with Transact-SQL statements. Learn how to avoid these types of conflicts.
-author: markingmyname
-ms.author: maghan
+author: pochiraju
+ms.author: rajpo
 ms.date: "12/13/2019"
 ms.service: sql
 ms.subservice: filestream
@@ -132,8 +132,7 @@ HANDLE srcHandle =  OpenSqlFilestream(srcFilePath,
 //cursor is still open.  
 ```  
   
-## See Also  
- [Access FILESTREAM Data with OpenSqlFilestream](../../relational-databases/blob/access-filestream-data-with-opensqlfilestream.md)   
- [Using Multiple Active Result Sets &#40;MARS&#41;](../../relational-databases/native-client/features/using-multiple-active-result-sets-mars.md)  
-  
-  
+## Related content
+
+- [Access FILESTREAM Data with OpenSqlFilestream](access-filestream-data-with-opensqlfilestream.md)
+- [Using Multiple Active Result Sets (MARS) in SQL Server Native Client](../native-client/features/using-multiple-active-result-sets-mars.md)

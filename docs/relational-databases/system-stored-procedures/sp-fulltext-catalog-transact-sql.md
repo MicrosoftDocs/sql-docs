@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_fulltext_catalog (Transact-SQL)"
 description: Creates and drops a full-text catalog, and starts and stops the indexing action for a catalog.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -94,6 +94,11 @@ The caller is required to be member of the **db_owner** role. Depending on the a
 
 This example creates an empty full-text catalog, `Cat_Desc`, in the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database.
 
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -153,8 +158,8 @@ GO
 ## Related content
 
 - [FULLTEXTCATALOGPROPERTY (Transact-SQL)](../../t-sql/functions/fulltextcatalogproperty-transact-sql.md)
-- [sp_fulltext_database (Transact-SQL)](sp-fulltext-database-transact-sql.md)
-- [sp_help_fulltext_catalogs (Transact-SQL)](sp-help-fulltext-catalogs-transact-sql.md)
-- [sp_help_fulltext_catalogs_cursor (Transact-SQL)](sp-help-fulltext-catalogs-cursor-transact-sql.md)
+- [sys.sp_fulltext_database (Transact-SQL)](sp-fulltext-database-transact-sql.md)
+- [sys.sp_help_fulltext_catalogs (Transact-SQL)](sp-help-fulltext-catalogs-transact-sql.md)
+- [sys.sp_help_fulltext_catalogs_cursor (Transact-SQL)](sp-help-fulltext-catalogs-cursor-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
 - [Full-Text Search](../search/full-text-search.md)

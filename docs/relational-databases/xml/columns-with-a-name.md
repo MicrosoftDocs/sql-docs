@@ -1,9 +1,9 @@
 ---
 title: "Columns with a name"
 description: Learn about columns with a name in SQL queries and the specific conditions in which rowset columns with a name are mapped to the resulting XML.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -241,7 +241,6 @@ This is the result:
 </row>
 ```
 
-## See also
+## Related content
 
-- [Use PATH Mode with FOR XML](../../relational-databases/xml/use-path-mode-with-for-xml.md)
-
+- [Use PATH mode with FOR XML](use-path-mode-with-for-xml.md)

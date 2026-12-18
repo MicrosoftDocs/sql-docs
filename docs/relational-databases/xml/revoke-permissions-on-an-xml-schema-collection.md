@@ -1,9 +1,9 @@
 ---
 title: "Revoke Permissions on an XML Schema Collection"
 description: Learn how to revoke permissions on an XML schema collection.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -48,15 +48,20 @@ The scenarios in the following examples illustrate how XML schema permissions wo
 
 This example creates a login and a sample database. It also adds a relational schema in the database. Initially, the login is granted ALTER permission on both relational schemas and other necessary permissions to create XML schema collections. The example then revokes the ALTER permission on one of the relational schemas in the database. This prevents the login from creating an XML schema collection.
 
+Connect directly to the server's `master` database to run the following commands to create a sample login and sample database.
+
 ```sql
 SETUSER;
 GO
-CREATE LOGIN TestLogin1 with password='SQLSvrPwd1';
+CREATE LOGIN TestLogin1 with password='<strong database>';
 GO
 CREATE DATABASE SampleDBForSchemaPermissions;
 GO
-use SampleDBForSchemaPermissions;
-GO
+```
+
+Connect directly to intended sample database and run the following code sample.
+
+```sql
 -- Create another relational schema in the db (in addition to dbo schema)
 CREATE SCHEMA myOtherDBSchema;
 GO
@@ -128,11 +133,13 @@ elementFormDefault="qualified">
 <xsd:element name="telephone" type="xsd:string" />
 </xsd:schema>';
 GO
+```
 
+Connect directly to the server's `master` database to run the following commands to clean up the sample objects.
+
+```sql
 -- Final cleanup
 SETUSER;
-GO
-USE master;
 GO
 DROP DATABASE SampleDBForSchemaPermissions;
 GO
@@ -140,10 +147,9 @@ DROP LOGIN TestLogin1;
 GO
 ```
 
-## See also
+## Related content
 
-- [XML Data &#40;SQL Server&#41;](../../relational-databases/xml/xml-data-sql-server.md)
-- [Compare Typed XML to Untyped XML](../../relational-databases/xml/compare-typed-xml-to-untyped-xml.md)
-- [XML Schema Collections &#40;SQL Server&#41;](../../relational-databases/xml/xml-schema-collections-sql-server.md)
-- [Requirements and Limitations for XML Schema Collections on the Server](../../relational-databases/xml/requirements-and-limitations-for-xml-schema-collections-on-the-server.md)
-
+- [XML data (SQL Server)](xml-data-sql-server.md)
+- [Compare typed XML to untyped XML](compare-typed-xml-to-untyped-xml.md)
+- [XML schema collections (SQL Server)](xml-schema-collections-sql-server.md)
+- [Requirements and limitations for XML schema collections on the server](requirements-and-limitations-for-xml-schema-collections-on-the-server.md)

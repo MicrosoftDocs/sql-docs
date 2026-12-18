@@ -1,8 +1,8 @@
 ---
 title: "Fail over to a log shipping secondary"
 description: Learn how to fail over to a SQL Server log shipping secondary by using SQL Server Management Studio or Transact-SQL.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/07/2017"
 ms.service: sql
 ms.subservice: log-shipping
@@ -50,9 +50,8 @@ helpviewer_keywords:
   
 -   [Management of Logins and Jobs After Role Switching &#40;SQL Server&#41;](../../sql-server/failover-clusters/management-of-logins-and-jobs-after-role-switching-sql-server.md)  
   
-## See Also  
- [Log Shipping Tables and Stored Procedures](../../database-engine/log-shipping/log-shipping-tables-and-stored-procedures.md)   
- [About Log Shipping &#40;SQL Server&#41;](../../database-engine/log-shipping/about-log-shipping-sql-server.md)   
- [Tail-Log Backups &#40;SQL Server&#41;](../../relational-databases/backup-restore/tail-log-backups-sql-server.md)  
-  
-  
+## Related content
+
+- [Log Shipping Tables and Stored Procedures](log-shipping-tables-and-stored-procedures.md)
+- [About log shipping (SQL Server)](about-log-shipping-sql-server.md)
+- [Tail-log backups (SQL Server)](../../relational-databases/backup-restore/tail-log-backups-sql-server.md)

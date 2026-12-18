@@ -4,7 +4,7 @@ description: Describes how to enable event tracing or logging in SqlClient by im
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, paulmedynski, cmalhotra
-ms.date: 09/27/2024
+ms.date: 12/08/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -41,6 +41,9 @@ Microsoft.Data.SqlClient.EventSource
 | StateDump | 1024 | Turns on capturing full state dump of `SqlConnection` |
 | SNITrace | 2048 | Turns on capturing flow trace events from Managed Networking implementation (only applicable in .NET Core) |
 | SNIScope | 4096 | Turns on capturing scope events from Managed Networking implementation (only applicable in .NET Core) |
+
+> [!CAUTION]
+> Use discretion when you enable the `AdvancedTraceBin` keyword. It captures raw data buffers, which might include sensitive information. Enable it only when you need it to troubleshoot an issue, and turn it off afterward. Store trace files securely, limit who can collect and read them, and review their contents before you share them.
 
 ## Example
 
@@ -147,7 +150,7 @@ On Linux, macOS, or Windows, dotnet-trace can be used to capture traces. The dot
 
 1. [Install dotnet-trace](/dotnet/core/diagnostics/dotnet-trace#install).
 
-1. Run dotnet-trace. The `--providers` parameter requires the provider name and keywords to be specified for traces from Microsoft.Data.SqlClient. The keywords option is a sum of the keyword values in the [event keywords table](#keywords) converted to hexadecimal. To collect all events at the verbose level of `MyApplication` from the start of the application, the sum of keywords is 8191 and `1FFF` in hexadecimal. The verbose level is specified in this command by `5`.
+1. Run dotnet-trace. The `--providers` parameter requires the provider name and keywords to specify traces from Microsoft.Data.SqlClient. The keywords option is a sum of the keyword values in the [event keywords table](#keywords) converted to hexadecimal. To collect all events at the verbose level of `MyApplication` from the start of the application, use a sum of keywords of 8191 and `1FFF` in hexadecimal. Specify the verbose level in this command by `5`. The `1FFF` value includes the `AdvancedTraceBin` keyword. To exclude it, use `1EFF` instead.
 
    ```bash
    dotnet-trace collect --providers Microsoft.Data.SqlClient.EventSource:1FFF:5 -- dotnet MyApplication.dll
@@ -177,7 +180,7 @@ On Linux, macOS, or Windows, dotnet-trace can be used to capture traces. The dot
    dotnet-trace ps
    8734  MyApplication  /home/appuser/MyApplication/MyApplication
 
-   dotnet-trace collect -–process-id 8734 --providers Microsoft.Data.SqlClient.EventSource:1FFF:4
+   dotnet-trace collect --process-id 8734 --providers Microsoft.Data.SqlClient.EventSource:1FFF:4
    ```
 
    Run the application separately and let it run as long as needed to reproduce the issue. If it's a high CPU issue, 5-10 seconds is usually enough.
@@ -198,13 +201,8 @@ On Linux, macOS, or Windows, dotnet-trace can be used to capture traces. The dot
 
    The trace file name ends in `.nettrace`. If not tracing on Windows, copy the file to a Windows system. View the trace file in [PerfView](https://github.com/microsoft/perfview).
 
-## External resources
+## Related content
 
-For another set of examples on how to trace Microsoft.Data.SqlClient cross-platform, see the [CSS SQL Networking Tools wiki](https://github.com/microsoft/CSS_SQL_Networking_Tools/wiki/Collect-a-.NET-Core-SQL-Driver-Trace).
-
-For more information about event tracing, see the following resources.
-
-|Resource|Description|
-|--------------|-----------------|
-|[EventSource Class](/dotnet/api/system.diagnostics.tracing.eventsource)|Used to create ETW events.|
-|[EventListener Class](/dotnet/api/system.diagnostics.tracing.eventlistener)|Provides methods for enabling and disabling events from event sources.|
+- [CSS SQL Networking Tools wiki](https://github.com/microsoft/CSS_SQL_Networking_Tools/wiki/Collect-a-.NET-Core-SQL-Driver-Trace)
+- [EventSource Class](/dotnet/api/system.diagnostics.tracing.eventsource)
+- [EventListener Class](/dotnet/api/system.diagnostics.tracing.eventlistener)

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_help_fulltext_tables_cursor (Transact-SQL)"
 description: sp_help_fulltext_tables_cursor uses a cursor to return a list of tables that are registered for full-text indexing.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -15,11 +15,11 @@ helpviewer_keywords:
   - "sp_help_fulltext_tables_cursor"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
+monikerRange: ">=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
 ---
 # sys.sp_help_fulltext_tables_cursor (Transact-SQL)
 
-[!INCLUDE [sql-asdbmi-pdw](../../includes/applies-to-version/sql-asdbmi-pdw.md)]
+[!INCLUDE [sql-asdbmi](../../includes/applies-to-version/sql-asdbmi.md)]
 
 Uses a cursor to return a list of tables that are registered for full-text indexing.
 
@@ -106,6 +106,6 @@ GO
 
 - [INDEXPROPERTY (Transact-SQL)](../../t-sql/functions/indexproperty-transact-sql.md)
 - [OBJECTPROPERTY (Transact-SQL)](../../t-sql/functions/objectproperty-transact-sql.md)
-- [sp_fulltext_table (Transact-SQL)](sp-fulltext-table-transact-sql.md)
-- [sp_help_fulltext_tables (Transact-SQL)](sp-help-fulltext-tables-transact-sql.md)
+- [sys.sp_fulltext_table (Transact-SQL)](sp-fulltext-table-transact-sql.md)
+- [sys.sp_help_fulltext_tables (Transact-SQL)](sp-help-fulltext-tables-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

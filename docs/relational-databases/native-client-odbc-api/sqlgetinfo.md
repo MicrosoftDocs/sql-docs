@@ -1,8 +1,8 @@
 ---
 title: "SQLGetInfo"
 description: "SQLGetInfo"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -12,7 +12,7 @@ helpviewer_keywords:
 apitype: "DLLExport"
 ---
 # SQLGetInfo
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   The table shows the values returned by **SQLGetInfo**. These values might vary based on the version number of the connected server.  
   
@@ -199,7 +199,7 @@ apitype: "DLLExport"
 |SQL_UNION|SQL_U_UNION SQL_U_UNION_ALL|  
 |SQL_USER_NAME|The current username.|  
   
-## See Also  
- [SQLGetInfo Function](../../odbc/reference/syntax/sqlgetinfo-function.md)   
- [ODBC API Implementation Details](../../relational-databases/native-client-odbc-api/odbc-api-implementation-details.md)  
-  
+## Related content
+
+- [SQLGetInfo Function](../../odbc/reference/syntax/sqlgetinfo-function.md)
+- [ODBC API implementation details](odbc-api-implementation-details.md)

@@ -1,8 +1,8 @@
 ---
 title: "APP_NAME (Transact-SQL)"
 description: "APP_NAME (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "07/24/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -48,6 +48,9 @@ To set an application name in [!INCLUDE[ssManStudio](../../includes/ssmanstudio-
 ## Example  
 This example checks whether the client application that initiated this process is a `SQL Server Management Studio` session. It then provides a date value in either US or ANSI format.
   
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql
 USE AdventureWorks2022;  
 GO  
@@ -58,9 +61,7 @@ PRINT 'This process was started by ' + APP_NAME() + '. The date is ' + CONVERT (
 GO  
 ```  
   
-## See also
-[System Functions &#40;Transact-SQL&#41;](../../relational-databases/system-functions/system-functions-category-transact-sql.md)  
-[Functions](../../t-sql/functions/functions.md)
-  
-  
+## Related content
 
+- [System Functions by category for Transact-SQL](../../relational-databases/system-functions/system-functions-category-transact-sql.md)
+- [What are the SQL database functions?](functions.md)

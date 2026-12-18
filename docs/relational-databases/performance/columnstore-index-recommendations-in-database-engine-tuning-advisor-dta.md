@@ -1,8 +1,8 @@
 ---
 title: "Columnstore index recommendations-Database Engine Tuning Advisor (DTA)"
 description: Learn how the Database Engine Tuning Advisor can analyze your workload and recommend rowstore and columnstore indexes to build on the database in SQL Server.
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: "01/09/2017"
 ms.service: sql
 ms.subservice: performance
@@ -44,12 +44,8 @@ To  enable columnstore recommendations when using dta.exe command line utility, 
 
 For more information on dta.exe command line utility, see [dta Utility](../../tools/dta/dta-utility.md)
 
-## See Also
-[Columnstore Indexes Guide](../../relational-databases/indexes/columnstore-indexes-overview.md)       
-[Database Engine Tuning Advisor](../../relational-databases/performance/database-engine-tuning-advisor.md)      
-[Tutorial: Database Engine Tuning Advisor](../../tools/dta/tutorial-database-engine-tuning-advisor.md)
+## Related content
 
-
-
-  
-
+- [Columnstore indexes: overview](../indexes/columnstore-indexes-overview.md)
+- [Database Engine Tuning Advisor](database-engine-tuning-advisor.md)
+- [Tutorial: Database Engine Tuning Advisor](../../tools/dta/tutorial-database-engine-tuning-advisor.md)

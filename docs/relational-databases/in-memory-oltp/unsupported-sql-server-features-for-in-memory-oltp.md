@@ -1,8 +1,8 @@
 ---
 title: "Features not supported - in-memory OLTP"
 description: Learn about SQL Server features that are not supported for memory-optimized objects. View features for In-Memory OLTP that have become supported.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 02/21/2020
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -79,6 +79,6 @@ In the following table, _version_ values such as `(15.x)` refer to the value tha
 | :----------- | :-------------------- | :------- |
 | Database snapshots | 2019 (15.x) | Database snapshots are now supported for databases that have a MEMORY_OPTIMIZED_DATA filegroup. |
 
-## See Also
+## Related content
 
-- [SQL Server Support for In-Memory OLTP](./transact-sql-support-for-in-memory-oltp.md)
+- [Transact-SQL Support for In-Memory OLTP](transact-sql-support-for-in-memory-oltp.md)

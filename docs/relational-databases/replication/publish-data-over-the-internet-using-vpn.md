@@ -1,8 +1,8 @@
 ---
 title: "Publish Data over the Internet Using VPN"
 description: "Publish Data over the Internet Using VPN"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -30,4 +30,4 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Replication over the Internet](../../relational-databases/replication/replication-over-the-internet.md)
+- [Replication over the Internet](replication-over-the-internet.md)

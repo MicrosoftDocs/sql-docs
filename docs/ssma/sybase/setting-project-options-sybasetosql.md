@@ -65,9 +65,9 @@ In SSMA, you can configure default settings for all projects. These settings are
   
 2.  In the **Default Project Settings** dialog box, use one of the following procedures:  
   
-    -   Select migration project type for which settings are required to be viewed or changed from **Migration Target Version** drop down click General at the bottom of the left pane, and then select Conversion or Migration or SQL Azure.  
+    -   Select migration project type for which settings are required to be viewed or changed from **Migration Target Version** dropdown list click General at the bottom of the left pane, and then select Conversion or Migration or SQL Azure.  
   
-    -   To select a predefined mode, in the **Mode** drop-down box, select **Default**, **Optimistic**, or **Full**.  
+    -   To select a predefined mode, in the **Mode** dropdown list, select **Default**, **Optimistic**, or **Full**.  
   
     -   To specify custom settings, simply select or enter the new settings or values.  
   
@@ -81,19 +81,14 @@ You can also customize settings for the current project. These settings are save
   
 2.  In the **Project Settings** dialog box, use one of the following procedures:  
   
-    -   To select a predefined mode, in the **Mode** drop-down box, select **Default**, **Optimistic**, or **Full**.  
+    -   To select a predefined mode, in the **Mode** dropdown list, select **Default**, **Optimistic**, or **Full**.  
   
-    -   To specify a custom mode, in the **Mode** drop down box, select **Custom**, select an option in the left pane, click the setting or value in the right pane, and then select or enter the new setting or value.  
+    -   To specify a custom mode, in the **Mode** dropdown list, select **Custom**, select an option in the left pane, click the setting or value in the right pane, and then select or enter the new setting or value.  
   
 3.  Click **OK** to save the settings.  
   
-## Next Steps  
-The next step in the migration depends on your project needs:  
-  
--   If you want to custom the mapping of source and target data types, see [Mapping Sybase ASE and SQL Server Data Types &#40;SybaseToSQL&#41;](../../ssma/sybase/mapping-sybase-ase-and-sql-server-data-types-sybasetosql.md).  
-  
--   Otherwise, you can convert the Sybase database object definitions into [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] or SQL Azure object definitions. For more information, see [Converting Sybase ASE Database Objects &#40;SybaseToSQL&#41;](../../ssma/sybase/converting-sybase-ase-database-objects-sybasetosql.md).  
-  
-## See Also  
-[Migrating Sybase ASE Databases to SQL Server - Azure SQL Database &#40;SybaseToSQL&#41;](../../ssma/sybase/migrating-sybase-ase-databases-to-sql-server-azure-sql-db-sybasetosql.md)  
-  
+## Related content
+
+- [Migrating SAP ASE databases to SQL Server - Azure SQL Database](migrating-sybase-ase-databases-to-sql-server-azure-sql-db-sybasetosql.md)
+- [Mapping Sybase ASE and SQL Server Data Types](mapping-sybase-ase-and-sql-server-data-types-sybasetosql.md)
+- [Converting SAP ASE database objects](converting-sybase-ase-database-objects-sybasetosql.md)

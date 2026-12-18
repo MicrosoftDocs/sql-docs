@@ -3,7 +3,7 @@ title: "Migrating Oracle Databases to SQL Server (OracleToSQL)"
 description: Use this recommended process to migrate Oracle databases to SQL Server or Azure SQL Database using SQL Server Migration Assistant (SSMA).
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 11/19/2024
 ms.service: sql
 ms.subservice: ssma
@@ -50,6 +50,6 @@ To successfully migrate objects and data from Oracle databases to [!INCLUDE [ssN
 
 ## Related content
 
-- [Install SSMA for Oracle (OracleToSQL)](installing-ssma-for-oracle-oracletosql.md)
+- [Install SSMA for Oracle](installing-ssma-for-oracle-oracletosql.md)
 - [Explore SSMA for Oracle interface](getting-started-with-ssma-for-oracle-oracletosql.md)
 - [Migration guide: Oracle to Azure SQL Managed Instance](/azure/azure-sql/migration-guides/managed-instance/oracle-to-managed-instance-guide)

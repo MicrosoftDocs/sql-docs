@@ -4,7 +4,7 @@ titleSuffix: Azure SQL Database
 description: Learn how to configure user-assigned managed identity and customer-managed transparent data encryption (TDE) while creating an Azure SQL Database logical server using the Azure portal, PowerShell, or Azure CLI.
 author: Pietervanhove
 ms.author: pivanho
-ms.reviewer: vanto, mathoma
+ms.reviewer: vanto
 ms.date: 06/02/2026
 ms.service: azure-sql-database
 ms.subservice: security
@@ -23,7 +23,7 @@ This how-to guide outlines the steps to create an [Azure SQL Database logical se
 
 ## Prerequisites
 
-- This how-to guide assumes that you've already created an [Azure Key Vault](/azure/key-vault/general/quick-create-portal) and imported a key into it to use as the TDE protector for Azure SQL Database. For more information, see [transparent data encryption with BYOK support](transparent-data-encryption-byok-overview.md).
+- This article assumes that you already created an [Azure Key Vault](/azure/key-vault/general/quick-create-portal) and imported a key into it to use as the TDE protector for Azure SQL Database. For new TDE protectors, use an AES-256 symmetric key stored in Azure Key Vault Premium. For more information, see [transparent data encryption with BYOK support](transparent-data-encryption-byok-overview.md).
 - Soft-delete and Purge protection must be enabled on the key vault.
 - You must have created a [user-assigned managed identity](/azure/active-directory/managed-identities-azure-resources/overview#managed-identity-types) and provided it the required TDE permissions (*Get, Wrap Key, Unwrap Key*) on the above key vault. For creating a user-assigned managed identity, see [Create a user-assigned managed identity](/azure/active-directory/managed-identities-azure-resources/how-to-manage-ua-identity-portal).
 - You must have Azure PowerShell installed and running.
@@ -37,7 +37,7 @@ This how-to guide outlines the steps to create an [Azure SQL Database logical se
 
 1. Go to [Azure SQL hub at aka.ms/azuresqlhub](https://aka.ms/azuresqlhub).
 1. In the resource menu, expand **Azure SQL Database** and select **SQL databases**.
-1. Select the **+ Create** dropdown button and select **SQL database**.
+1. From the **+ Create** dropdown list, select **SQL database**.
 
    :::image type="content" source="media/transparent-data-encryption-byok-create-server/create-sql-database.png" alt-text="Screenshot from the Azure portal showing the SQL databases page, the Create button, and the SQL database option." lightbox="media/transparent-data-encryption-byok-create-server/create-sql-database.png":::
 

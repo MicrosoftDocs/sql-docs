@@ -1,8 +1,8 @@
 ---
 title: "Set thresholds & warnings (Replication Monitor)"
 description: Learn how to enable warnings for various conditions that can occur with your replication using Replication Monitor within SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -41,14 +41,6 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
      This applies to merge replication. If the specified threshold is met or exceeded, the status is displayed as **Performance critical**. You can specify different thresholds for dialup and LAN connections.  
   
  For more information on the warnings **Performance critical** and **Long-running merge**, see [Monitor Performance with Replication Monitor](../../../relational-databases/replication/monitor/monitor-performance-with-replication-monitor.md).  
-  
- **In This Topic**  
-  
--   [Set thresholds and warnings for a transactional publication](#Transactional)  
-  
--   [Set thresholds and warnings for a merge publication](#Merge)  
-  
--   [Set thresholds and warnings for a snapshot publication](#Snapshot)  
   
 ##  <a name="Transactional"></a> To set thresholds and warnings for a transactional publication  
   
@@ -168,4 +160,4 @@ You can also set thresholds, alerts, and warnings by using the built-in replicat
 
 ## Related content
 
-- [Monitoring Replication](../../../relational-databases/replication/monitor/monitoring-replication.md)
+- [Monitoring (Replication)](monitoring-replication.md)

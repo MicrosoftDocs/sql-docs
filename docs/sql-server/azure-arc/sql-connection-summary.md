@@ -3,7 +3,7 @@ title: SQL Server Connection Summary
 description: Learn how you can view client connections to an instance of SQL Server enabled by Azure Arc.
 author: ajithkr-ms
 ms.author: ajithkr
-ms.reviewer: nhebbar, randolphwest
+ms.reviewer: nhebbar
 ms.date: 11/26/2025
 ms.topic: how-to
 ---
@@ -57,7 +57,7 @@ To view a summary of all client connections to the SQL Server instance, follow t
 
 ## How is the data collected?
 
-By default, the SQL Server Connections view is available to all SQL Server instances enabled by Azure Arc. Data collection starts as soon as the instance is connected to Azure. Azure Connected Machine agent automatically polls [sys.dm_exec_sessions](../../relational-databases/system-dynamic-management-views/sys-dm-exec-sessions-transact-sql.md) hourly. The portal displays the data collection time. The service maintains the data for 30 days.
+By default, the SQL Server Connections view is available to all SQL Server instances enabled by Azure Arc. Data collection starts as soon as the instance is connected to Azure. Azure Connected Machine agent automatically polls [sys.dm_exec_sessions](../../relational-databases/system-dynamic-management-objects/sys-dm-exec-sessions-transact-sql.md) hourly. The portal displays the data collection time. The service maintains the data for 30 days.
 
 The connection data within the time range chosen on the portal dictates the client connection data summarized and presented as a table in the view.
 
@@ -112,4 +112,4 @@ az sql server-arc extension feature-flag set  --name ClientConnections --enable 
 ## Related content
 
 - [Monitor SQL Server enabled by Azure Arc (preview)](sql-monitoring.md)
-- [System dynamic management views](../../relational-databases/system-dynamic-management-views/system-dynamic-management-views.md)
+- [System dynamic management views and functions](../../relational-databases/system-dynamic-management-objects/system-dynamic-management-objects.md)

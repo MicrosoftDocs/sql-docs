@@ -1,8 +1,8 @@
 ---
 title: "Managing Bulk Copy Batch Sizes"
 description: Learn how the batch size for a bulk copy defines the scope of a transaction, which effects error behavior and locking overhead in SQL Server Native Client ODBC.
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -14,7 +14,7 @@ helpviewer_keywords:
   - "bulk copy [ODBC], batch sizes"
 ---
 # Managing Bulk Copy Batch Sizes
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   The primary purpose of a batch in bulk copy operations is to define the scope of a transaction. If a batch size is not set, then bulk copy functions consider an entire bulk copy to be one transaction. If a batch size is set, then each batch constitutes a transaction that is committed when the batch finishes.  
   
@@ -39,8 +39,7 @@ helpviewer_keywords:
 results for another hstmt."  
 ```  
   
-## See Also  
- [Performing Bulk Copy Operations &#40;ODBC&#41;](../../relational-databases/native-client-odbc-bulk-copy-operations/performing-bulk-copy-operations-odbc.md)   
- [Bulk Import and Export of Data &#40;SQL Server&#41;](../../relational-databases/import-export/bulk-import-and-export-of-data-sql-server.md)  
-  
-  
+## Related content
+
+- [Performing Bulk Copy Operations (ODBC)](performing-bulk-copy-operations-odbc.md)
+- [Bulk import and export of data (SQL Server)](../import-export/bulk-import-and-export-of-data-sql-server.md)

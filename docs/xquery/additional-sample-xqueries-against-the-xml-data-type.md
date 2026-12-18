@@ -1,8 +1,8 @@
 ---
 title: "Additional Sample XQueries Against the xml Data Type"
 description: View samples that show how to use XQuery queries against the xml data type.
-author: rothja
-ms.author: jroth
+author: uc-msft
+ms.author: umajay
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: xml
@@ -30,8 +30,7 @@ dev_langs:
   
 -   [Handling Namespaces in XQuery](../xquery/handling-namespaces-in-xquery.md)  
   
-## See Also  
- [XQuery Functions against the xml Data Type](../xquery/xquery-functions-against-the-xml-data-type.md)   
- [XQuery Operators Against the xml Data Type](../xquery/xquery-operators-against-the-xml-data-type.md)  
-  
-  
+## Related content
+
+- [XQuery Functions against the xml Data Type](xquery-functions-against-the-xml-data-type.md)
+- [XQuery Operators Against the xml Data Type](xquery-operators-against-the-xml-data-type.md)

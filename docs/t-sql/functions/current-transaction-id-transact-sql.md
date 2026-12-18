@@ -1,8 +1,8 @@
 ---
 title: CURRENT_TRANSACTION_ID (Transact-SQL)
 description: "CURRENT_TRANSACTION_ID (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "07/24/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -40,7 +40,7 @@ CURRENT_TRANSACTION_ID( )
 **bigint**
   
 ## Return Value  
-The transaction ID of the current transaction in the current session, taken from [sys.dm_tran_current_transaction &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-views/sys-dm-tran-current-transaction-transact-sql.md).
+The transaction ID of the current transaction in the current session, taken from [sys.dm_tran_current_transaction &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-objects/sys-dm-tran-current-transaction-transact-sql.md).
   
 ## Permissions  
 Any user can return the transaction ID of the current session.
@@ -52,12 +52,10 @@ This example returns the transaction ID of the current session:
 SELECT CURRENT_TRANSACTION_ID();  
 ```  
   
-## See also
-[sp_set_session_context &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/sp-set-session-context-transact-sql.md)  
-[SESSION_CONTEXT &#40;Transact-SQL&#41;](../../t-sql/functions/session-context-transact-sql.md)  
-[Row-Level Security](../../relational-databases/security/row-level-security.md)  
-[CONTEXT_INFO  &#40;Transact-SQL&#41;](../../t-sql/functions/context-info-transact-sql.md)  
-[SET CONTEXT_INFO &#40;Transact-SQL&#41;](../../t-sql/statements/set-context-info-transact-sql.md)
-  
-  
+## Related content
 
+- [sp_set_session_context (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-set-session-context-transact-sql.md)
+- [SESSION_CONTEXT (Transact-SQL)](session-context-transact-sql.md)
+- [Row-level security](../../relational-databases/security/row-level-security.md)
+- [CONTEXT_INFO (Transact-SQL)](context-info-transact-sql.md)
+- [SET CONTEXT_INFO (Transact-SQL)](../statements/set-context-info-transact-sql.md)

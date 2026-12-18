@@ -1,8 +1,8 @@
 ---
 title: "Getting large data (Native Client OLE DB provider)"
 description: "Getting Large Data from a SQL Server Native Client OLE DB Provider"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -14,7 +14,7 @@ helpviewer_keywords:
   - "large data, OLE objects"
 ---
 # Getting Large Data from a SQL Server Native Client OLE DB Provider
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   In general, consumers should isolate code that creates a [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client OLE DB provider storage object from other code that handles data not referenced through an **ISequentialStream** interface pointer.  
   
@@ -138,8 +138,7 @@ HRESULT GetUnboundData
     }  
 ```  
   
-## See Also  
- [BLOBs and OLE Objects](../../relational-databases/native-client-ole-db-blobs/blobs-and-ole-objects.md)   
- [Using Large Value Types](../../relational-databases/native-client/features/using-large-value-types.md)  
-  
-  
+## Related content
+
+- [BLOBs and OLE Objects in SQL Server Native Client](blobs-and-ole-objects.md)
+- [Using Large Value Types in SQL Server Native Client](../native-client/features/using-large-value-types.md)

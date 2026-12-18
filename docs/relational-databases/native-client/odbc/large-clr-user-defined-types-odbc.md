@@ -1,8 +1,8 @@
 ---
 title: "Large CLR User-Defined Types (ODBC)"
 description: "Large CLR User-Defined Types (ODBC)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/17/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -12,7 +12,7 @@ helpviewer_keywords:
   - "large user-defined types [ODBC]"
 ---
 # Large CLR User-Defined Types (ODBC)
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-and-odbc](../../../includes/snac-removed-oledb-and-odbc.md)]
@@ -234,7 +234,6 @@ helpviewer_keywords:
 ### SQLSpecialColumns  
  The values returned for the columns DATA_TYPE, TYPE_NAME, COLUMN_SIZE, BUFFER_LENGTH, and DECIMAL_DIGTS UDTs are as described in the "Metadata Returned by SQLColumns and SQLProcedureColumns (Catalog Metadata)" section, earlier in this topic.  
   
-## See Also  
- [Large CLR User-Defined Types](../../../relational-databases/native-client/features/large-clr-user-defined-types.md)  
-  
-  
+## Related content
+
+- [Large CLR User-Defined Types in SQL Server Native Client](../features/large-clr-user-defined-types.md)

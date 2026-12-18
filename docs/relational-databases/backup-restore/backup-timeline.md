@@ -1,8 +1,8 @@
 ---
 title: "Backup Timeline"
 description: In SQL Server, the Backup Timeline dialog box allows you to locate and specify backups to restore a database to a point-in-time.
-author: MashaMSFT
-ms.author: mathoma
+author: dnethi
+ms.author: dinethi
 ms.date: "03/01/2017"
 ms.service: sql
 ms.subservice: backup-restore
@@ -25,7 +25,7 @@ helpviewer_keywords:
  **Specific date and time** permits you stop the restore at a specific date and time that you select. The timeline shows a representation of the backup operations performed in the 24 hours around the select date and time.  
   
  **Date**  
- Enter or select a date from the drop-down list.  
+ Enter or select a date from the dropdown list.  
   
  **Time**  
  Enter or select a date to designate the specific point-in-time for the restore to stop.  
@@ -48,7 +48,6 @@ helpviewer_keywords:
  Red line  
  Can only be positioned along the timeline where the restore is possible. Moving the red line along the timeline adjusts the date and time displayed in the **Date** and **Time** boxes.  
   
-## See Also  
- [Restore Database &#40;General Page&#41;](../../relational-databases/backup-restore/restore-database-general-page.md)  
-  
-  
+## Related content
+
+- [Restore database (General page)](restore-database-general-page.md)

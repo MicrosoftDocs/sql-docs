@@ -1,9 +1,9 @@
 ---
 title: "Work with Change Data"
 description: "Work with Change Data"
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: roblescarlos, bspendolini
+author: WilliamDAssafMSFT
+ms.author: wiassaf
+ms.reviewer: vanto
 ms.date: 08/21/2025
 ms.service: sql
 ms.topic: concept-article
@@ -122,7 +122,7 @@ Because change data capture uses closed query intervals, it is sometimes necessa
 
 ### Join Change Data with Other Data from the Same Transaction
 
- Occasionally, it is useful to join change data with other information gathered about the transaction when it committed at the source. The `tran_begin_lsn` column in the table `cdc.lsn_time_mapping` provides the information needed to perform such a join. When the update of the source occurs, the value for database_transaction_begin_lsn from the system dynamic view [sys.dm_tran_database_transactions](../system-dynamic-management-views/sys-dm-tran-database-transactions-transact-sql.md) must be saved along with any other information to be joined with the change data. Use the function `fn_convertnumericlsntobinary` to compare the `database_transaction_begin_lsn` and `tran_begin_lsn` values. The code to create this function is available in the template Create Function `fn_convertnumericlsntobinary`. The template **Return All Changes with a Given `tran_begin_lsn`** demonstrates how to affect the join.  
+ Occasionally, it is useful to join change data with other information gathered about the transaction when it committed at the source. The `tran_begin_lsn` column in the table `cdc.lsn_time_mapping` provides the information needed to perform such a join. When the update of the source occurs, the value for database_transaction_begin_lsn from the system dynamic view [sys.dm_tran_database_transactions](../system-dynamic-management-objects/sys-dm-tran-database-transactions-transact-sql.md) must be saved along with any other information to be joined with the change data. Use the function `fn_convertnumericlsntobinary` to compare the `database_transaction_begin_lsn` and `tran_begin_lsn` values. The code to create this function is available in the template Create Function `fn_convertnumericlsntobinary`. The template **Return All Changes with a Given `tran_begin_lsn`** demonstrates how to affect the join.  
 
 <a id="querying-using-datetime-wrapper-functions"></a>
 
@@ -158,7 +158,7 @@ Because change data capture uses closed query intervals, it is sometimes necessa
 
 ## Related content
 
-- [CDC with Azure SQL Database](/azure/azure-sql/database/change-data-capture-overview)
+- [Change data capture (CDC) with Azure SQL Database](/azure/azure-sql/database/change-data-capture-overview)
 - [Track data changes (SQL Server)](track-data-changes-sql-server.md)
 - [What is change data capture (CDC)?](about-change-data-capture-sql-server.md)
 - [Enable and disable change data capture](enable-and-disable-change-data-capture-sql-server.md)

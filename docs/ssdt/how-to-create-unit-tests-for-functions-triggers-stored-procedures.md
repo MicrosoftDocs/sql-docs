@@ -1,9 +1,9 @@
 ---
 title: Create SQL Server Unit Tests for Functions, Triggers, and Stored Procedures
 description: Learn how to use SQL Server Object Explorer to create a SQL Server unit test from a database function, trigger, or stored procedure.
-author: dzsquared
-ms.author: drskwier
-ms.reviewer: randolphwest
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: vanto
 ms.date: 09/09/2025
 ms.service: sql
 ms.subservice: ssdt
@@ -23,4 +23,4 @@ You can write unit tests that evaluate changes to any database object. However S
 ## Related content
 
 - [Create and define SQL Server unit tests](creating-and-defining-sql-server-unit-tests.md)
-- [How to: Create an Empty SQL Server Unit Test](how-to-create-an-empty-sql-server-unit-test.md)
+- [How to: Create an empty SQL Server unit test](how-to-create-an-empty-sql-server-unit-test.md)

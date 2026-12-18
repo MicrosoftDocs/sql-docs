@@ -3,7 +3,7 @@ title: "Append-only ledger tables"
 description: This article provides information on append-only ledger table schema and views.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: "05/24/2022"
 ms.service: azure-sql-database
 ms.subservice: security
@@ -55,4 +55,4 @@ For every append-only ledger table, the system automatically generates a view, c
 
 - [Create and use append-only ledger tables](ledger-how-to-append-only-ledger-tables.md)
 - [Create and use updatable ledger tables](ledger-how-to-updatable-ledger-tables.md)
-- [How to migrate data from regular tables to ledger tables](ledger-how-to-migrate-data-to-ledger-tables.md)
+- [Migrate data from regular tables to ledger tables](ledger-how-to-migrate-data-to-ledger-tables.md)

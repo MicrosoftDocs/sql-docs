@@ -3,7 +3,7 @@ title: "Specify Parameters in a Stored Procedure"
 description: Learn how to pass values into parameters and about how each of the parameter attributes is used during a procedure call.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.date: 08/07/2025
+ms.date: 09/30/2026
 ms.service: sql
 ms.subservice: stored-procedures
 ms.topic: how-to
@@ -14,11 +14,11 @@ helpviewer_keywords:
   - "stored procedures [SQL Server], parameters"
   - "output parameters [SQL Server]"
   - "input parameters [SQL Server]"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # Specify parameters in a stored procedure
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricdw-fabricsqldb.md)]
 
 By specifying procedure parameters, calling programs are able to pass values into the body of the procedure. Those values can be used for various purposes during procedure execution. Procedure parameters can also return values to the calling program if the parameter is marked as an `OUTPUT` parameter.  
 
@@ -36,6 +36,11 @@ The following section provides information about passing values into parameters 
 The parameter values supplied with a procedure call must be constants or a variable; a function name cannot be used as a parameter value. Variables can be user-defined or system variables such as `@@spid`.  
 
 The following examples demonstrate passing parameter values to the procedure `uspGetWhereUsedProductID`. They illustrate how to pass parameters as constants and variables and also how to use a variable to pass the value of a function. 
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;  
@@ -104,11 +109,16 @@ The default value of a parameter is used when:
 > If the default value is a character string that contains embedded blanks or punctuation, or if it starts with a number (for example, `6abc`), it must be enclosed in single, straight quotation marks.  
 
 > [!NOTE]
-> Default parameters are not supported in [!INCLUDE [ssazuresynapse_md](../../includes/ssazuresynapse-md.md)] or [!INCLUDE [sspdw-md](../../includes/sspdw-md.md)].
+> Default parameters are not supported in [!INCLUDE [ssazuresynapse_md](../../includes/ssazuresynapse-md.md)].
 
 If no value can be specified appropriately as a default for the parameter, specify `NULL` as the default. It is a good idea to have the procedure return a customized message if the procedure is executed without a value for the parameter.  
 
 The following example creates the `uspGetSalesYTD` procedure with one input parameter, `@SalesPerson`. `NULL` is assigned as the default value for the parameter and is used in error handling statements to return a custom error message for cases when the procedure is executed without a value for the `@SalesPerson` parameter.  
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;  
@@ -210,6 +220,11 @@ The direction of a parameter is either input, a value is passed into the body of
 To specify an output parameter, the `OUTPUT` keyword must be specified in the definition of the parameter in the `CREATE PROCEDURE` statement. The procedure returns the current value of the output parameter to the calling program when the procedure exits. The calling program must also use the `OUTPUT` keyword when executing the procedure to save the parameter's value in a variable that can be used in the calling program.  
 
 The following example creates the `Production.usp_GetList` procedure, which returns a list of products that have prices that do not exceed a specified amount. The example shows using multiple `SELECT` statements and multiple `OUTPUT` parameters. `OUTPUT` parameters allow an external procedure, a batch, or more than one [!INCLUDE [tsql](../../includes/tsql-md.md)] statement to access a value set during the procedure execution.  
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;  

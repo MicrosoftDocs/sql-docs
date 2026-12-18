@@ -3,7 +3,7 @@ title: Back up the Service Master Key
 description: Learn how to back up the service master key in SQL Server by using Transact-SQL. This key is the root of the encryption hierarchy.
 author: jaszymas
 ms.author: jaszymas
-ms.reviewer: vanto, randolphwest
+ms.reviewer: vanto
 ms.date: 07/22/2026
 ms.service: sql
 ms.subservice: security
@@ -61,6 +61,6 @@ Requires `CONTROL SERVER` permission on the server.
 
 ## Related content
 
-- [Restore the service master key](restore-the-service-master-key.md)
+- [Restore a service master key](restore-the-service-master-key.md)
 - [BACKUP SERVICE MASTER KEY (Transact-SQL)](../../../t-sql/statements/backup-service-master-key-transact-sql.md)
 - [Back up a database master key](back-up-a-database-master-key.md)

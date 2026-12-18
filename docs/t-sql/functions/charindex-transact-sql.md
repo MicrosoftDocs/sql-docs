@@ -1,9 +1,9 @@
 ---
 title: "CHARINDEX (Transact-SQL)"
 description: "Transact-SQL reference for the CHARINDEX function."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 08/14/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -20,11 +20,11 @@ helpviewer_keywords:
   - "starting point of expression in character string"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # CHARINDEX (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 This function searches for one character expression inside a second character expression, returning the starting position of the first expression if found.
 
@@ -141,6 +141,11 @@ GO
 
 This example shows a case-sensitive search for the string `TEST` in searched string `This is a Test`.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available and direct connections to `tempdb` aren't supported. Connect to a desired sample or test database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE tempdb;
 GO
@@ -191,7 +196,7 @@ GO
 11
 ```
 
-## Examples: Azure Synapse Analytics and Analytics Platform System (PDW)
+## Examples: Azure Synapse Analytics
 
 ### F. Search from the start of a string expression
 
@@ -245,4 +250,3 @@ FROM dbo.DimCustomer;
 - [PATINDEX (Transact-SQL)](patindex-transact-sql.md)
 - [+ (String concatenation) (Transact-SQL)](../language-elements/string-concatenation-transact-sql.md)
 - [Collation and Unicode support](../../relational-databases/collations/collation-and-unicode-support.md)
-

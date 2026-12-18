@@ -1,8 +1,8 @@
 ---
 title: "Change primary & secondary log shipping roles"
 description: Learn how to configure your secondary database to act as the primary for your SQL Server log shipping solution.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: log-shipping
@@ -78,7 +78,6 @@ helpviewer_keywords:
   
 -   [Management of Logins and Jobs After Role Switching &#40;SQL Server&#41;](../../sql-server/failover-clusters/management-of-logins-and-jobs-after-role-switching-sql-server.md)  
   
-## See Also  
- [Log Shipping Tables and Stored Procedures](../../database-engine/log-shipping/log-shipping-tables-and-stored-procedures.md)  
-  
-  
+## Related content
+
+- [Log Shipping Tables and Stored Procedures](log-shipping-tables-and-stored-procedures.md)

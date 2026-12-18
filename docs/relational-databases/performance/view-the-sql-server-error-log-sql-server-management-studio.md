@@ -1,8 +1,8 @@
 ---
 title: "View the SQL Server Error Log (SSMS)"
 description: Learn about the SQL Server error log, which contains user-defined events and certain system events you can use for troubleshooting.
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: 08/21/2025
 ms.service: sql
 ms.subservice: performance
@@ -40,4 +40,4 @@ The [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] error log contain
 ## Related content
 
 - [SQL Server Configuration Manager: Configure SQL Server error logs](../../database-engine/configure-windows/scm-services-configure-sql-server-error-logs.md)
-- [sp_readerrorlog (Transact-SQL)](../system-stored-procedures/sp-readerrorlog-transact-sql.md)
+- [sys.sp_readerrorlog (Transact-SQL)](../system-stored-procedures/sp-readerrorlog-transact-sql.md)

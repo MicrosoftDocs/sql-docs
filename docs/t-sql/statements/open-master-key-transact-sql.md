@@ -27,12 +27,12 @@ helpviewer_keywords:
   - "database master key [SQL Server], opening"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 
 # OPEN MASTER KEY (Transact-SQL)
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 Opens the Database Master Key of the current database.  
   
@@ -41,7 +41,7 @@ Opens the Database Master Key of the current database.
 ## Syntax  
   
 ```syntaxsql  
-OPEN MASTER KEY DECRYPTION BY PASSWORD = 'password'   
+OPEN MASTER KEY DECRYPTION BY PASSWORD = '<strong password>'   
 ```
 
 > [!NOTE]
@@ -70,30 +70,35 @@ Requires CONTROL permission on the database.
 
 The following example opens the Database Master Key of the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database, which has been encrypted with a password.  
   
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql  
 USE AdventureWorks2022;  
-OPEN MASTER KEY DECRYPTION BY PASSWORD = '43987hkhj4325tsku7';  
+OPEN MASTER KEY DECRYPTION BY PASSWORD = '<strong password>';  
 GO  
 ```  
   
-## Examples: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]
+## Examples: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
-The following example opens the database master, which has been encrypted with a password.  
-  
+The following example opens the database `master`, which has been encrypted with a password.  
+
 ```sql  
 USE master;  
-OPEN MASTER KEY DECRYPTION BY PASSWORD = '43987hkhj4325tsku7';  
+OPEN MASTER KEY DECRYPTION BY PASSWORD = '<strong password>';  
 GO  
 CLOSE MASTER KEY;  
 GO  
 ```  
   
-## See Also
+## Related content
 
-- [CREATE MASTER KEY &#40;Transact-SQL&#41;](../../t-sql/statements/create-master-key-transact-sql.md)
-- [CLOSE MASTER KEY &#40;Transact-SQL&#41;](../../t-sql/statements/close-master-key-transact-sql.md)
-- [BACKUP MASTER KEY &#40;Transact-SQL&#41;](../../t-sql/statements/backup-master-key-transact-sql.md)
-- [RESTORE MASTER KEY &#40;Transact-SQL&#41;](../../t-sql/statements/restore-master-key-transact-sql.md)
-- [ALTER MASTER KEY &#40;Transact-SQL&#41;](../../t-sql/statements/alter-master-key-transact-sql.md)
-- [DROP MASTER KEY &#40;Transact-SQL&#41;](../../t-sql/statements/drop-master-key-transact-sql.md)
-- [Encryption Hierarchy](../../relational-databases/security/encryption/encryption-hierarchy.md)
+- [CREATE MASTER KEY (Transact-SQL)](create-master-key-transact-sql.md)
+- [CLOSE MASTER KEY (Transact-SQL)](close-master-key-transact-sql.md)
+- [BACKUP MASTER KEY (Transact-SQL)](backup-master-key-transact-sql.md)
+- [RESTORE MASTER KEY (Transact-SQL)](restore-master-key-transact-sql.md)
+- [ALTER MASTER KEY (Transact-SQL)](alter-master-key-transact-sql.md)
+- [DROP MASTER KEY (Transact-SQL)](drop-master-key-transact-sql.md)
+- [Encryption hierarchy](../../relational-databases/security/encryption/encryption-hierarchy.md)

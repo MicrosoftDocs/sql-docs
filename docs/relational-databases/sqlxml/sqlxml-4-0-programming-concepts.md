@@ -1,8 +1,8 @@
 ---
 title: "SQLXML 4.0 Programming Concepts"
 description: View information about the programming concepts used in SQLXML 4.0.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: xml
@@ -65,6 +65,6 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
  [Guidelines and Limitations of SQLXML 4.0](../../relational-databases/sqlxml-annotated-xsd-schemas-xpath-queries/guidelines-and-limitations-of-sqlxml-4-0.md)  
  Lists issues to remember when working with SQLXML 4.0.  
   
-## See Also  
- [XML Data &#40;SQL Server&#41;](../../relational-databases/xml/xml-data-sql-server.md)  
-  
+## Related content
+
+- [XML data (SQL Server)](../xml/xml-data-sql-server.md)

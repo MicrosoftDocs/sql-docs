@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_dropdistpublisher (Transact-SQL)"
 description: Drops a distribution Publisher. This stored procedure is executed at the Distributor on any database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -79,7 +79,7 @@ Only members of the **sysadmin** fixed server role can execute `sp_dropdistpubli
 ## Related content
 
 - [Disable Publishing and Distribution](../replication/disable-publishing-and-distribution.md)
-- [sp_adddistpublisher (Transact-SQL)](sp-adddistpublisher-transact-sql.md)
-- [sp_changedistpublisher (Transact-SQL)](sp-changedistpublisher-transact-sql.md)
-- [sp_helpdistpublisher (Transact-SQL)](sp-helpdistpublisher-transact-sql.md)
+- [sys.sp_adddistpublisher (Transact-SQL)](sp-adddistpublisher-transact-sql.md)
+- [sys.sp_changedistpublisher (Transact-SQL)](sp-changedistpublisher-transact-sql.md)
+- [sys.sp_helpdistpublisher (Transact-SQL)](sp-helpdistpublisher-transact-sql.md)
 - [Replication stored procedures (Transact-SQL)](replication-stored-procedures-transact-sql.md)

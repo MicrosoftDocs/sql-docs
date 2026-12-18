@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_help_fulltext_catalogs (Transact-SQL)"
 description: Returns the ID, name, root directory, status, and number of full-text indexed tables for the specified full-text catalog.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -76,6 +76,6 @@ GO
 ## Related content
 
 - [FULLTEXTCATALOGPROPERTY (Transact-SQL)](../../t-sql/functions/fulltextcatalogproperty-transact-sql.md)
-- [sp_fulltext_catalog (Transact-SQL)](sp-fulltext-catalog-transact-sql.md)
-- [sp_help_fulltext_catalogs_cursor (Transact-SQL)](sp-help-fulltext-catalogs-cursor-transact-sql.md)
+- [sys.sp_fulltext_catalog (Transact-SQL)](sp-fulltext-catalog-transact-sql.md)
+- [sys.sp_help_fulltext_catalogs_cursor (Transact-SQL)](sp-help-fulltext-catalogs-cursor-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

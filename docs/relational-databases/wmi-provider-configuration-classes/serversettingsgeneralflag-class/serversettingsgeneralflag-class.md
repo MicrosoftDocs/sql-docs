@@ -1,8 +1,8 @@
 ---
 title: "ServerSettingsGeneralFlag Class"
 description: "ServerSettingsGeneralFlag Class"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.topic: "reference"
@@ -22,7 +22,6 @@ apitype: "MOFDef"
   
 -   View and modify the flag value.  
   
-## See Also  
- [Configuring Server Network Protocols and Net-Libraries](https://msdn.microsoft.com/library/ms177485\(v=sql.100\).aspx)  
-  
-  
+## Related content
+
+- [Configuring Server Network Protocols and Net-Libraries](https://msdn.microsoft.com/library/ms177485\(v=sql.100\).aspx)

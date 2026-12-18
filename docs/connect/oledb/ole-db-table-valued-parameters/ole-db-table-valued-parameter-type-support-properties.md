@@ -3,7 +3,7 @@ title: "OLE DB Table-Valued Parameter Type Support (Properties)"
 description: Learn about OLE DB properties and property sets that are associated with table-valued parameter rowset objects in OLE DB Driver for SQL Server.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "06/14/2018"
 ms.service: sql
 ms.subservice: connectivity
@@ -14,7 +14,7 @@ helpviewer_keywords:
   - "table-valued parameters (OLE DB), API support (properties)"
 ---
 # OLE DB Table-Valued Parameter Type Support (Properties)
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -91,9 +91,7 @@ helpviewer_keywords:
 |SSPROP_PARAM_TABLE_DEFAULT_COLUMNS|R/W: Read/Write<br /><br /> Default: VT_EMPTY<br /><br /> Type: VT_UI2 &#124; VT_ARRAY<br /><br /> Description: Consumers use this property to specify which set of columns in the rowset are to be treated as defaults. No values will be sent for those columns. While fetching data from the consumer rowset object, the provider does not require a binding for such columns.<br /><br /> Each element of the array should be an ordinal of a column in the rowset object. Invalid ordinals will result in errors at command execute time.|  
 |SSPROP_PARAM_TABLE_COLUMN_ORDER|R/W: Read/Write<br /><br /> Default: VT_EMPTY<br /><br /> Type: VT_UI2 &#124; VT_ARRAY<br /><br /> Description: This property is used by the consumer to provide a hint to the server to indicate the sort ordering of column data. The provider does not perform any validation and assumes that the consumer is conforming to the specification that was provided. The server uses this property to perform optimizations.<br /><br /> Column order information for each column is represented by a pair of elements in the array. The first element in the pair is the number of the column. The second element in the pair will be 1 for ascending order or 2 for descending order.|  
   
-## See Also  
- [OLE DB Table-Valued Parameter Type Support](../../oledb/ole-db-table-valued-parameters/ole-db-table-valued-parameter-type-support.md)   
- [Use Table-Valued Parameters &#40;OLE DB&#41;](../../oledb/ole-db-how-to/use-table-valued-parameters-ole-db.md)  
-  
-  
+## Related content
 
+- [OLE DB Table-Valued Parameter Type Support](ole-db-table-valued-parameter-type-support.md)
+- [Use Table-Valued Parameters (OLE DB)](../ole-db-how-to/use-table-valued-parameters-ole-db.md)

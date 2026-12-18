@@ -1,8 +1,8 @@
 ---
 title: "SQL Server, Broker/DBM Transport object"
 description: Learn about Broker / DBM Transport performance object, which contains performance counters for networking information for Service Broker and database mirroring.
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: 12/04/2023
 ms.service: sql
 ms.subservice: performance
@@ -57,7 +57,7 @@ helpviewer_keywords:
   
 ## Example
 
-You begin to explore the query performance counters in this object using this T-SQL query on the [sys.dm_os_performance_counters](../system-dynamic-management-views/sys-dm-os-performance-counters-transact-sql.md) dynamic management view:
+You begin to explore the query performance counters in this object using this T-SQL query on the [sys.dm_os_performance_counters](../system-dynamic-management-objects/sys-dm-os-performance-counters-transact-sql.md) dynamic management view:
 
 ```sql
 SELECT * FROM sys.dm_os_performance_counters
@@ -66,6 +66,6 @@ WHERE object_name LIKE '%Broker/DBM Transport%';
 
 ## Related content
 
-- [sys.dm_broker_forwarded_messages (Transact-SQL)](../system-dynamic-management-views/sys-dm-broker-forwarded-messages-transact-sql.md)
+- [sys.dm_broker_forwarded_messages (Transact-SQL)](../system-dynamic-management-objects/sys-dm-broker-forwarded-messages-transact-sql.md)
 - [Service Broker](../../database-engine/configure-windows/sql-server-service-broker.md)
 - [Monitor Resource Usage (Performance Monitor)](monitor-resource-usage-system-monitor.md)

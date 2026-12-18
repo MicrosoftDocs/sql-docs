@@ -1,8 +1,8 @@
 ---
 title: "NCHAR (Transact-SQL)"
 description: "NCHAR (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/13/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -17,10 +17,10 @@ helpviewer_keywords:
   - "Unicode [SQL Server], NCHAR function"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # NCHAR (Transact-SQL)
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
   Returns the Unicode character with the specified integer code, as defined by the Unicode standard.  
   
@@ -205,9 +205,9 @@ Character # Unicode Character UNICODE Value
 (1 row(s) affected)  
 ```  
   
-## See Also  
- [ASCII &#40;Transact-SQL&#41;](../../t-sql/functions/ascii-transact-sql.md)  
- [CHAR &#40;Transact-SQL&#41;](../../t-sql/functions/char-transact-sql.md)  
- [UNICODE &#40;Transact-SQL&#41;](../../t-sql/functions/unicode-transact-sql.md)  
- [Data Types &#40;Transact-SQL&#41;](../../t-sql/data-types/data-types-transact-sql.md)
- 
+## Related content
+
+- [ASCII (Transact-SQL)](ascii-transact-sql.md)
+- [CHAR (Transact-SQL)](char-transact-sql.md)
+- [UNICODE (Transact-SQL)](unicode-transact-sql.md)
+- [Data types (Transact-SQL)](../data-types/data-types-transact-sql.md)

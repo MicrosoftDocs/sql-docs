@@ -4,14 +4,13 @@ titleSuffix: Azure SQL Managed Instance
 description: Learn how to cancel Azure SQL Managed Instance management operations.
 author: urosmil
 ms.author: urmilano
-ms.reviewer: mathoma, bonova
+ms.reviewer: bonova
 ms.date: 09/03/2020
 ms.service: azure-sql-managed-instance
 ms.subservice: deployment-configuration
 ms.topic: how-to
 ai.usage: ai-assisted
 ms.custom:
-  - ignite-2023
   - sfi-image-nochange
 ---
 
@@ -114,8 +113,7 @@ By using API version 2020-02-02, as soon as the service accepts the instance cre
 Instances that fail to create still exist as a resource and:
 
 - Aren't charged
-- Don't count towards resource limits (subnet or vCore quota)
-
+- Don't count toward resource limits (vCore quota)
 
 > [!NOTE]
 > To minimize noise in the list of resources or managed instances, delete instances that fail to deploy or instances with canceled deployments. 

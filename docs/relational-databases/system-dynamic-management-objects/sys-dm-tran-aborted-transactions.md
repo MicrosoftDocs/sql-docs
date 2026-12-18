@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_tran_aborted_transactions (Transact-SQL)"
 description: sys.dm_tran_aborted_transactions (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.reviewer: dfurman
 ms.date: 02/03/2025
 ms.service: sql
@@ -60,4 +60,3 @@ Row versions created by unresolved, aborted transactions are removed by persiste
 - [Accelerated database recovery](../accelerated-database-recovery-concepts.md)
 - [Manage accelerated database recovery](../accelerated-database-recovery-management.md)
 - [Monitor and troubleshoot accelerated database recovery](../accelerated-database-recovery-troubleshoot.md)
-

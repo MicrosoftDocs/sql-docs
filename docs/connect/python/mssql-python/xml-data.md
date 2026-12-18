@@ -3,6 +3,7 @@ title: Use XML Data with mssql-python
 description: Learn how to work with XML data in Microsoft SQL using the mssql-python driver, including XQuery, XML methods, and schema collections.
 author: dlevy-msft-sql
 ms.author: dlevy
+ms.reviewer: vanto
 ms.date: 07/01/2026
 ms.service: sql
 ms.subservice: connectivity
@@ -557,6 +558,6 @@ cursor.execute("""
 
 ## Related content
 
-- [Data type mappings](data-type-mappings.md)
-- [JSON data](json-data.md)
-- [Microsoft SQL XML documentation](../../../relational-databases/xml/xml-data-sql-server.md)
+- [Data type mappings for mssql-python](data-type-mappings.md)
+- [Use JSON data with mssql-python](json-data.md)
+- [XML data (SQL Server)](../../../relational-databases/xml/xml-data-sql-server.md)

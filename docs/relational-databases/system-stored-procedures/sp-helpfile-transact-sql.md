@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpfile (Transact-SQL)"
 description: sp_helpfile returns the physical names and attributes of files associated with the current database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -73,7 +73,7 @@ GO
 ## Related content
 
 - [Database Engine stored procedures (Transact-SQL)](database-engine-stored-procedures-transact-sql.md)
-- [sp_helpfilegroup (Transact-SQL)](sp-helpfilegroup-transact-sql.md)
+- [sys.sp_helpfilegroup (Transact-SQL)](sp-helpfilegroup-transact-sql.md)
 - [sys.database_files (Transact-SQL)](../system-catalog-views/sys-database-files-transact-sql.md)
 - [sys.master_files (Transact-SQL)](../system-catalog-views/sys-master-files-transact-sql.md)
 - [sys.filegroups (Transact-SQL)](../system-catalog-views/sys-filegroups-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: "Using Synonyms"
 description: "Using Synonyms"
-author: "markingmyname"
-ms.author: "maghan"
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/06/2017"
 ms.service: sql
 ms.topic: "reference"
@@ -73,7 +73,6 @@ $syn.BaseServer = $srv.Name
 $syn.Create()  
 ```  
   
-## See Also  
- [CREATE SYNONYM &#40;Transact-SQL&#41;](../../../t-sql/statements/create-synonym-transact-sql.md)  
-  
-  
+## Related content
+
+- [CREATE SYNONYM (Transact-SQL)](../../../t-sql/statements/create-synonym-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: "IIF (Transact-SQL)"
 description: "The IIF logical function Returns one of two values, depending on whether the Boolean expression evaluates to true or false. "
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "03/11/2022"
 ms.service: sql
 ms.subservice: t-sql
@@ -93,8 +93,7 @@ Result
 NULL  
 ```  
   
-## Next steps
+## Related content
 
-- [CASE &#40;Transact-SQL&#41;](../../t-sql/language-elements/case-transact-sql.md)   
-- [CHOOSE &#40;Transact-SQL&#41;](../../t-sql/functions/logical-functions-choose-transact-sql.md)
-
+- [CASE (Transact-SQL)](../language-elements/case-transact-sql.md)
+- [Logical Functions - CHOOSE (Transact-SQL)](logical-functions-choose-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: "sys.fn_MSxe_read_event_stream (Transact-SQL)"
 description: "sys.fn_MSxe_read_event_stream (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.reviewer: dfurman
 ms.date: 09/10/2025
 ms.service: sql
@@ -70,6 +70,6 @@ The option that determines the type of the event data source. Possible values ar
 
 ## Related content
 
-- [Extended Events Dynamic Management Views](../system-dynamic-management-views/extended-events-dynamic-management-views.md)
+- [Extended Events Dynamic Management Views](../system-dynamic-management-objects/extended-events-dynamic-management-views.md)
 - [Extended Events Catalog Views (Transact-SQL)](../system-catalog-views/extended-events-catalog-views-transact-sql.md)
 - [Extended Events overview](../extended-events/extended-events.md)

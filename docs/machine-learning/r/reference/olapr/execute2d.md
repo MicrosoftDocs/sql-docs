@@ -1,8 +1,8 @@
 ---
 title: "execute2D function (olapR)"
 description: "Takes a Query object or an MDX string, and returns the result as a data frame."
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: 07/15/2019
 ms.service: sql
 ms.subservice: machine-learning
@@ -81,11 +81,6 @@ Creating a Demo OLAP Cube (the same as the one used in the examples):
 
 
 
-## See also
-
-[Query](Query.md), [OlapConnection](OlapConnection.md), [executeMD](ExecuteMD.md), [explore](Explore.md), data.frame
-
-
 ## Examples
 
  ```
@@ -106,3 +101,10 @@ Creating a Demo OLAP Cube (the same as the one used in the examples):
 
   result2 <- execute2D(olapCnn, mdx)
 ```
+
+## Related content
+
+- [Query: olapR Query Construction](Query.md)
+- [OlapConnection: olapR OlapConnection Creation](OlapConnection.md)
+- [executeMD: olapR executeMD Methods](ExecuteMD.md)
+- [explore: olapR explore Method](Explore.md)

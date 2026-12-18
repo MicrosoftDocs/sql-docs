@@ -1,8 +1,8 @@
 ---
 title: "SQLNumResultCols"
 description: "SQLNumResultCols"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -12,7 +12,7 @@ helpviewer_keywords:
 apitype: "DLLExport"
 ---
 # SQLNumResultCols
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   For executed statements, the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client ODBC driver does not visit the server to report the number of columns in a result set. In this case, **SQLNumResultCols** does not cause a server roundtrip. Like [SQLDescribeCol](../../relational-databases/native-client-odbc-api/sqldescribecol.md) and [SQLColAttribute](../../relational-databases/native-client-odbc-api/sqlcolattribute.md), calling **SQLNumResultCols** on prepared but not executed statements generates a server roundtrip.  
   
@@ -20,7 +20,7 @@ apitype: "DLLExport"
   
  Improvements in the database engine starting with [!INCLUDE[ssSQL11](../../includes/sssql11-md.md)] allow SQLNumResultCols to obtain more accurate descriptions of the expected results. These more accurate results may differ from the values returned by SQLNumResultCols in previous versions of [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)]. For more information, see [Metadata Discovery](../../relational-databases/native-client/features/metadata-discovery.md).  
   
-## See Also  
- [SQLNumResultCols Function](../../odbc/reference/syntax/sqlnumresultcols-function.md)   
- [ODBC API Implementation Details](../../relational-databases/native-client-odbc-api/odbc-api-implementation-details.md)  
-  
+## Related content
+
+- [SQLNumResultCols Function](../../odbc/reference/syntax/sqlnumresultcols-function.md)
+- [ODBC API implementation details](odbc-api-implementation-details.md)

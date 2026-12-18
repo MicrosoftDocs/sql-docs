@@ -3,7 +3,7 @@ title: APPROX_PERCENTILE_DISC (Transact-SQL)
 description: A function that returns the value from the set of values in a group based on the provided percentile and sort specification.
 author: dimitri-furman
 ms.author: dfurman
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 12/06/2023
 ms.service: sql
 ms.subservice: t-sql
@@ -66,7 +66,7 @@ This function provides rank-based error guarantees not value based. The function
 
 ## Compatibility support
 
-Under compatibility level 110 and higher, WITHIN GROUP is a reserved keyword. For more information, see [ALTER DATABASE Compatibility Level (Transact-SQL).](../statements/alter-database-transact-sql-compatibility-level.md).
+Under compatibility level 110 and higher, WITHIN GROUP is a reserved keyword. For more information, see [ALTER DATABASE Compatibility Level (Transact-SQL)](../statements/alter-database-transact-sql-compatibility-level.md).
 
 ## Examples
 
@@ -96,4 +96,3 @@ GROUP BY DeptId
 
 - [PERCENTILE_DISC (Transact-SQL)](percentile-disc-transact-sql.md)
 - [APPROX_PERCENTILE_CONT (Transact-SQL)](approx-percentile-cont-transact-sql.md)
-

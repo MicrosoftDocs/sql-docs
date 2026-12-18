@@ -15,10 +15,10 @@ helpviewer_keywords:
   - "ALTER SERVER ROLE statement"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =azuresqldb-current"
+monikerRange: ">=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =azuresqldb-current"
 ---
 # ALTER SERVER ROLE (Transact-SQL)
-[!INCLUDE [sql-asdb-asdbmi-pdw](../../includes/applies-to-version/sql-asdb-asdbmi-pdw.md)]
+[!INCLUDE [sql-asdb-asdbmi](../../includes/applies-to-version/sql-asdb-asdbmi.md)]
 
 Changes the membership of a server role or changes name of a user-defined server role. Fixed server roles cannot be renamed.  
   
@@ -35,14 +35,6 @@ ALTER SERVER ROLE server_role_name
   | [ DROP MEMBER server_principal ]  
   | [ WITH NAME = new_server_role_name ]  
 } [ ; ]  
-```  
-  
-```syntaxsql
--- Syntax for Parallel Data Warehouse  
-  
-ALTER SERVER ROLE  server_role_name  ADD MEMBER login;  
-  
-ALTER SERVER ROLE  server_role_name  DROP MEMBER login;  
 ```  
   
 ## Arguments
@@ -150,31 +142,15 @@ JOIN sys.server_principals AS SP2
 ORDER BY  SP.name,  SP2.name  
 ```  
   
-## Examples: [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]
-  
-### H. Add a member to a server role
-The following example adds the login `Anna` to the `LargeRC` server role.  
-  
-```sql
-ALTER SERVER ROLE LargeRC ADD MEMBER Anna;  
-```  
-  
-### I. Remove a login from a resource class
-The following example drops Anna's membership in the `LargeRC` server role.  
-  
-```sql
-ALTER SERVER ROLE LargeRC DROP MEMBER Anna;  
-```  
-  
-## Next steps
+## Related content
 
-- [CREATE SERVER ROLE (Transact-SQL)](../../t-sql/statements/create-server-role-transact-sql.md)
-- [DROP SERVER ROLE (Transact-SQL)](../../t-sql/statements/drop-server-role-transact-sql.md)
-- [CREATE ROLE (Transact-SQL)](../../t-sql/statements/create-role-transact-sql.md)
-- [ALTER ROLE (Transact-SQL)](../../t-sql/statements/alter-role-transact-sql.md)
-- [DROP ROLE (Transact-SQL)](../../t-sql/statements/drop-role-transact-sql.md)
-- [Security Stored Procedures (Transact-SQL)](../../relational-databases/system-stored-procedures/security-stored-procedures-transact-sql.md)
-- [Security Functions (Transact-SQL)](../../t-sql/functions/security-functions-transact-sql.md)
+- [CREATE SERVER ROLE (Transact-SQL)](create-server-role-transact-sql.md)
+- [DROP SERVER ROLE (Transact-SQL)](drop-server-role-transact-sql.md)
+- [CREATE ROLE (Transact-SQL)](create-role-transact-sql.md)
+- [ALTER ROLE (Transact-SQL)](alter-role-transact-sql.md)
+- [DROP ROLE (Transact-SQL)](drop-role-transact-sql.md)
+- [Security stored procedures (Transact-SQL)](../../relational-databases/system-stored-procedures/security-stored-procedures-transact-sql.md)
+- [Security Functions (Transact-SQL)](../functions/security-functions-transact-sql.md)
 - [Principals (Database Engine)](../../relational-databases/security/authentication-access/principals-database-engine.md)
 - [sys.server_role_members (Transact-SQL)](../../relational-databases/system-catalog-views/sys-server-role-members-transact-sql.md)
 - [sys.server_principals (Transact-SQL)](../../relational-databases/system-catalog-views/sys-server-principals-transact-sql.md)

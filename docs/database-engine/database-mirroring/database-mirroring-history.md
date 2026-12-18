@@ -1,8 +1,8 @@
 ---
 title: "Database Mirroring History"
 description: Learn how to view the history of mirroring status for a mirrored database on a specified server instance in SQL Server Management Studio.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/07/2017"
 ms.service: sql
 ms.subservice: database-mirroring
@@ -73,9 +73,8 @@ f1_keywords:
 |**Restore Rate**|Rate at which transactions are being restored into the mirror database, in KB per second.|  
 |**Mirror Commit Overhead**|Average delay per transaction in milliseconds (only in synchronous modes). This delay is the amount of overhead incurred while the principal server instance waits for the mirror server instance to write the transaction's log record into the redo queue.|  
   
-## See Also  
- [Start Database Mirroring Monitor &#40;SQL Server Management Studio&#41;](../../database-engine/database-mirroring/start-database-mirroring-monitor-sql-server-management-studio.md)   
- [Monitoring Database Mirroring &#40;SQL Server&#41;](../../database-engine/database-mirroring/monitoring-database-mirroring-sql-server.md)   
- [Start the Configuring Database Mirroring Security Wizard &#40;SQL Server Management Studio&#41;](../../database-engine/database-mirroring/start-the-configuring-database-mirroring-security-wizard.md)  
-  
-  
+## Related content
+
+- [Start Database Mirroring Monitor (SQL Server Management Studio)](start-database-mirroring-monitor-sql-server-management-studio.md)
+- [Monitoring Database Mirroring (SQL Server)](monitoring-database-mirroring-sql-server.md)
+- [Start the Configuring Database Mirroring Security Wizard](start-the-configuring-database-mirroring-security-wizard.md)

@@ -1,8 +1,8 @@
 ---
 title: "SQL_VARIANT in a memory-optimized table"
 description: Use this example to learn how to implement SQL_VARIANT in a memory-optimized table in SQL Server and Azure SQL Database.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/01/2017"
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -114,6 +114,6 @@ case [Key_enum] when 1 then convert(sql_variant, [Key_bi])
                        end  
 ```  
   
-## See Also  
- [Migrating to In-Memory OLTP](./plan-your-adoption-of-in-memory-oltp-features-in-sql-server.md)  
-  
+## Related content
+
+- [Plan your adoption of In-Memory OLTP Features in SQL Server](plan-your-adoption-of-in-memory-oltp-features-in-sql-server.md)

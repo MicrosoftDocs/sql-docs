@@ -1,9 +1,9 @@
 ---
 title: "Shape XML with Nested FOR XML Queries"
 description: View an example of using nested FOR XML queries to shape the resulting XML.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -37,6 +37,9 @@ This is the expected shape of the XML:
 ```
 
 This is the nested FOR XML query:
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;
@@ -95,7 +98,6 @@ This is the result:
 </Production.Product>
 ```
 
-## See also
+## Related content
 
-- [Use Nested FOR XML Queries](../../relational-databases/xml/use-nested-for-xml-queries.md)
-
+- [Use nested FOR XML queries](use-nested-for-xml-queries.md)

@@ -1,9 +1,9 @@
 ---
 title: "Back Up Database Task (Maintenance Plan)"
 description: Learn how to add a backup task to a maintenance plan in SQL Server by using the Back Up Database Task.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: dnethi
+ms.author: dinethi
+ms.reviewer: vanto
 ms.date: 03/27/2023
 ms.service: sql
 ms.subservice: supportability
@@ -158,6 +158,6 @@ Use the **Back Up Database Task** dialog to add a backup task to the maintenance
 
   Provide a password to use when authenticating. This option isn't available.
 
-## See also
+## Related content
 
 - [BACKUP (Transact-SQL)](../../t-sql/statements/backup-transact-sql.md)

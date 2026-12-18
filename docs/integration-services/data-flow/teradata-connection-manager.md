@@ -36,7 +36,7 @@ Connection manager configuration changes are resolved by Integration Services at
      - In the **User name** box, enter the username that you use to connect to the Teradata database.  
      - In the **Password** box, enter the Teradata database password of the user.
 
-1. (Optional) In the **Default database** drop-down list, select the Teradata database to connect to. If this database-access permission is incorrect, an error is displayed, and you can then manually enter the database name.
+1. (Optional) In the **Default database** dropdown list, select the Teradata database to connect to. If this database-access permission is incorrect, an error is displayed, and you can then manually enter the database name.
 
 1. (Optional) In the **Account** box, enter the name of the account that corresponds to the user name. If this value is empty, the account for the immediate owner of the database is used.
 1. Select **OK**.
@@ -55,8 +55,8 @@ To set the property:
 
 To log Teradata connection manager calls to the Teradata Open Database Connectivity (ODBC) driver, enable Windows ODBC tracing in the Windows ODBC Data Source Administrator.
 
-## Next steps
+## Related content
 
-- Configure the [Teradata source](teradata-source.md).
-- Configure the [Teradata destination](teradata-destination.md).
-- If you have questions, visit the [Tech Community](https://aka.ms/AA5u35j).
+- [Connect to the Teradata source](teradata-source.md)
+- [Teradata destination](teradata-destination.md)
+- [Tech Community](https://aka.ms/AA5u35j)

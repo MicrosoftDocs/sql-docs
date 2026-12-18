@@ -3,7 +3,7 @@ title: Create Azure SQL Database Logical Server Configured with User-Assigned Ma
 description: Learn how to configure user-assigned managed identity and transparent data encryption (TDE) with cross-tenant customer managed keys (CMK) while creating an Azure SQL Database logical server using the Azure portal, PowerShell, or Azure CLI.
 author: Pietervanhove
 ms.author: pivanho
-ms.reviewer: vanto, mathoma
+ms.reviewer: vanto
 ms.date: 01/23/2026
 ms.service: azure-sql-database
 ms.subservice: security
@@ -64,7 +64,7 @@ Before we can configure TDE for Azure SQL Database with a cross-tenant CMK, we n
      ```
 
 1. Go to the [Azure portal](https://portal.azure.com) > **Microsoft Entra ID** > **Enterprise applications** and search for the application that was just created.
-1. Create an [Azure Key Vault](/azure/key-vault/general/quick-create-portal) if you don't have one, and [create a key](/azure/key-vault/keys/quick-create-portal)
+1. Create an [Azure Key Vault](/azure/key-vault/general/quick-create-portal) if you don't have one, and [create a key](/azure/key-vault/keys/quick-create-portal). For new TDE protectors, use an AES-256 symmetric key stored in Azure Key Vault Premium. For supported key types and requirements, see [Transparent Data Encryption with customer-managed keys](transparent-data-encryption-byok-overview.md).
 1. [Create or set the access policy](/azure/key-vault/general/assign-access-policy).
    1. Select the *Get, Wrap Key, Unwrap Key* permissions under **Key permissions** when creating the access policy
    1. Select the multitenant application created in the first step in the **Principal** option when creating the access policy
@@ -86,7 +86,7 @@ To create a new Azure SQL Database in the Azure portal:
 
 1. Go to [Azure SQL hub at aka.ms/azuresqlhub](https://aka.ms/azuresqlhub).
 1. In the resource menu, expand **Azure SQL Database** and select **SQL databases**.
-1. Select the **+ Create** dropdown button and select **SQL database**.
+1. From the **+ Create** dropdown list, select **SQL database**.
 
    :::image type="content" source="media/transparent-data-encryption-byok-create-server-cross-tenant/create-sql-database.png" alt-text="Screenshot from the Azure portal showing the SQL databases page, the Create button, and the SQL database option." lightbox="media/transparent-data-encryption-byok-create-server-cross-tenant/create-sql-database.png":::
 

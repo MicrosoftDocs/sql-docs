@@ -1,8 +1,8 @@
 ---
 title: "FileTable Schema"
 description: Learn about the pre-defined and fixed schema of FileTables, a SQL Server feature that uses a directory structure to store files.
-author: markingmyname
-ms.author: maghan
+author: pochiraju
+ms.author: rajpo
 ms.date: "03/01/2017"
 ms.service: sql
 ms.subservice: filestream
@@ -34,7 +34,6 @@ helpviewer_keywords:
 |**is_system**|**bit**<br /><br /> **not null**|1 byte|FALSE|System file attribute.|Calculated automatically. Can also be set by using Windows APIs.|  
 |**is_temporary**|**bit**<br /><br /> **not null**|1 byte|FALSE|Temporary file attribute.|Calculated automatically. Can also be set by using Windows APIs.|  
   
-## See Also  
- [Create, Alter, and Drop FileTables](../../relational-databases/blob/create-alter-and-drop-filetables.md)  
-  
-  
+## Related content
+
+- [Create, alter, or drop a FileTable](create-alter-and-drop-filetables.md)

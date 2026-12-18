@@ -1,8 +1,8 @@
 ---
 title: "XQueries Involving Order"
 description: View examples of XQueries that are based on the sequence in which nodes appear in a document.
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: xml
@@ -236,9 +236,8 @@ where ProductModelID=7
 </LastTwoManuSteps>  
 ```  
   
-## See Also  
- [XML Data &#40;SQL Server&#41;](../relational-databases/xml/xml-data-sql-server.md)   
- [XQuery Language Reference &#40;SQL Server&#41;](../xquery/xquery-language-reference-sql-server.md)   
- [XML Construction &#40;XQuery&#41;](../xquery/xml-construction-xquery.md)  
-  
-  
+## Related content
+
+- [XML data (SQL Server)](../relational-databases/xml/xml-data-sql-server.md)
+- [XQuery Language Reference (SQL Server)](xquery-language-reference-sql-server.md)
+- [XML construction (XQuery)](xml-construction-xquery.md)

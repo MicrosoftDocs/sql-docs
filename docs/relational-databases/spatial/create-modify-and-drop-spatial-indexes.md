@@ -47,7 +47,7 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
   
 5.  In the **Index name** field, enter a name for the index.  
   
-6.  In the **Index type** drop-down list, select **Spatial**.  
+6.  In the **Index type** dropdown list, select **Spatial**.  
   
 7.  To specify the spatial column that you want to index, click **Add**.  
   
@@ -148,6 +148,6 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
  Spatial tessellations introduced in [!INCLUDE[ssSQL11](../../includes/sssql11-md.md)] cannot be replicated to [!INCLUDE[sql2008r2](../../includes/sql2008r2-md.md)] or [!INCLUDE[sql2008-md](../../includes/sql2008-md.md)]. You must use [!INCLUDE[sql2008r2](../../includes/sql2008r2-md.md)] or [!INCLUDE[sql2008-md](../../includes/sql2008-md.md)] spatial tessellations for spatial indexes when backward compatibility with [!INCLUDE[sql2008r2](../../includes/sql2008r2-md.md)] or [!INCLUDE[sql2008-md](../../includes/sql2008-md.md)] databases is a requirement.  
   
   
-## See Also  
- [Spatial Indexes Overview](../../relational-databases/spatial/spatial-indexes-overview.md)  
-  
+## Related content
+
+- [Spatial Indexes Overview](spatial-indexes-overview.md)

@@ -1,8 +1,8 @@
 ---
 title: "Powershell: Availability group database mirroring endpoint"
 description: "Describes how to create a database mirroring endpoint for an Always On availability group using PowerShell."
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "05/17/2016"
 ms.service: sql
 ms.subservice: availability-groups
@@ -19,8 +19,11 @@ helpviewer_keywords:
   
 
   
-##  <a name="Permissions"></a> Permissions  
- Requires CREATE ENDPOINT permission, or membership in the sysadmin fixed server role. For more information, see [GRANT Endpoint Permissions &#40;Transact-SQL&#41;](../../../t-sql/statements/grant-endpoint-permissions-transact-sql.md).  
+<a id="Permissions"></a>
+
+## Permissions
+
+Requires CREATE ENDPOINT permission, or membership in the sysadmin fixed server role. For more information, see [GRANT Endpoint Permissions &#40;Transact-SQL&#41;](../../../t-sql/statements/grant-endpoint-permissions-transact-sql.md).  
 
 > [!IMPORTANT]  
 >  The RC4 algorithm is deprecated. [!INCLUDE[ssNoteDepFutureAvoid](../../../includes/ssnotedepfutureavoid-md.md)] We recommend that you use AES.  
@@ -66,8 +69,7 @@ Set-SqlHadrEndpoint -InputObject $endpoint -State "Started"
   
 -   [sys.database_mirroring_endpoints &#40;Transact-SQL&#41;](../../../relational-databases/system-catalog-views/sys-database-mirroring-endpoints-transact-sql.md)  
   
-## See Also  
- [Create an Availability Group &#40;Transact-SQL&#41;](../../../database-engine/availability-groups/windows/create-an-availability-group-transact-sql.md)   
- [Overview of Always On Availability Groups &#40;SQL Server&#41;](../../../database-engine/availability-groups/windows/overview-of-always-on-availability-groups-sql-server.md)  
-  
-  
+## Related content
+
+- [Create an Always On availability group using Transact-SQL (T-SQL)](create-an-availability-group-transact-sql.md)
+- [What is an Always On availability group?](overview-of-always-on-availability-groups-sql-server.md)

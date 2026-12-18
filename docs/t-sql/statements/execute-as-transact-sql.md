@@ -23,7 +23,7 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
 ---
 # EXECUTE AS (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   Sets the execution context of a session.  
   
@@ -70,12 +70,12 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
  For more information, see [Specifying a User or Login Name](#_user) later in this topic.  
   
  NO REVERT  
- Specifies that the context switch cannot be reverted back to the previous context. The **NO REVERT** option can only be used at the adhoc level.  
+ Specifies that the context switch cannot be reverted back to the previous context. The **NO REVERT** option can only be used at the ad hoc level.  
   
  For more information about reverting to the previous context, see [REVERT &#40;Transact-SQL&#41;](../../t-sql/statements/revert-transact-sql.md).  
   
  COOKIE INTO *@varbinary_variable*  
- Specifies the execution context can only be reverted back to the previous context if the calling REVERT WITH COOKIE statement contains the correct *@varbinary_variable* value. The [!INCLUDE[ssDE](../../includes/ssde-md.md)] passes the cookie to *@varbinary_variable*. The **COOKIE INTO** option can only be used at the adhoc level.  
+ Specifies the execution context can only be reverted back to the previous context if the calling REVERT WITH COOKIE statement contains the correct *@varbinary_variable* value. The [!INCLUDE[ssDE](../../includes/ssde-md.md)] passes the cookie to *@varbinary_variable*. The **COOKIE INTO** option can only be used at the ad hoc level.  
   
  *@varbinary_variable* is **varbinary(8000)**.  
   
@@ -141,15 +141,19 @@ This behavior is by design. Take it into account when you grant permissions that
   
 ###  <a name="_exampleA"></a> A. Using EXECUTE AS and REVERT to switch context  
  The following example creates a context execution stack using multiple principals. The `REVERT` statement is then used to reset the execution context to the previous caller. The `REVERT` statement is executed multiple times moving up the stack until the execution context is set to the original caller.  
-  
+
+For this sample, in the `master` database, create new logins:
 
 ```sql
-USE AdventureWorks2022;  
-GO  
 --Create two temporary principals  
-CREATE LOGIN login1 WITH PASSWORD = 'J345#$)thb';  
-CREATE LOGIN login2 WITH PASSWORD = 'Uor80$23b';  
+CREATE LOGIN login1 WITH PASSWORD = '<strong password>';  
+CREATE LOGIN login2 WITH PASSWORD = '<strong password>';  
 GO  
+```
+
+Then, connect to a desired test or sample database, such as `AdventureWorks2025`:
+
+```sql
 CREATE USER user1 FOR LOGIN login1;  
 CREATE USER user2 FOR LOGIN login2;  
 GO  
@@ -177,12 +181,17 @@ REVERT;
 SELECT SUSER_NAME(), USER_NAME();  
   
 --Remove temporary principals.  
-DROP LOGIN login1;  
-DROP LOGIN login2;  
 DROP USER user1;  
 DROP USER user2;  
 GO  
 ```  
+
+In the `master` database:
+
+```sql
+DROP LOGIN login1;
+DROP LOGIN login2;
+```
   
 ### B. Using the WITH COOKIE clause  
  The following example sets the execution context of a session to a specified user and specifies the WITH COOKIE INTO *@varbinary_variable* clause. The `REVERT` statement must specify the value passed to the `@cookie` variable in the `EXECUTE AS` statement to successfully revert the context back to the caller. To run this example, the `login1` login and `user1` user created in example A must exist.  
@@ -207,9 +216,7 @@ SELECT SUSER_NAME(), USER_NAME();
 GO  
 ```  
   
-## See Also  
- [REVERT &#40;Transact-SQL&#41;](../../t-sql/statements/revert-transact-sql.md)   
- [EXECUTE AS Clause &#40;Transact-SQL&#41;](../../t-sql/statements/execute-as-clause-transact-sql.md)  
-  
-  
+## Related content
 
+- [REVERT (Transact-SQL)](revert-transact-sql.md)
+- [EXECUTE AS clause (Transact-SQL)](execute-as-clause-transact-sql.md)

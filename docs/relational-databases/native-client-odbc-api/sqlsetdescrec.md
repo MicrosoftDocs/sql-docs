@@ -1,8 +1,8 @@
 ---
 title: "SQLSetDescRec"
 description: "SQLSetDescRec"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/17/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -11,7 +11,7 @@ helpviewer_keywords:
   - "SQLSetDescRec function"
 ---
 # SQLSetDescRec
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   This topic discusses SQLSetDescRec functionality that is specific to [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client.  
   
@@ -50,7 +50,7 @@ helpviewer_keywords:
 ## SQLSetDescRec Support for Large CLR UDTs  
  **SQLSetDescRec** supports large CLR user-defined types (UDTs). For more information, see [Large CLR User-Defined Types &#40;ODBC&#41;](../../relational-databases/native-client/odbc/large-clr-user-defined-types-odbc.md).  
   
-## See Also  
- [SQLSetDescRec](../../odbc/reference/syntax/sqlsetdescrec-function.md)   
- [ODBC API Implementation Details](../../relational-databases/native-client-odbc-api/odbc-api-implementation-details.md)  
-  
+## Related content
+
+- [SQLSetDescRec Function](../../odbc/reference/syntax/sqlsetdescrec-function.md)
+- [ODBC API implementation details](odbc-api-implementation-details.md)

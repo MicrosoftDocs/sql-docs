@@ -1,8 +1,8 @@
 ---
 title: "Define and Modify a Static Row Filter"
 description: "Define and Modify a Static Row Filter"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -18,30 +18,16 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
 # Define and Modify a Static Row Filter
 [!INCLUDE[sql-asdbmi](../../../includes/applies-to-version/sql-asdbmi.md)]
   This topic describes how to define and modify a static row filter in [!INCLUDE[ssnoversion](../../../includes/ssnoversion-md.md)] by using [!INCLUDE[ssManStudioFull](../../../includes/ssmanstudiofull-md.md)] or [!INCLUDE[tsql](../../../includes/tsql-md.md)].  
-  
- **In This Topic**  
-  
--   **Before you begin:**  
-  
-     [Limitations and Restrictions](#Restrictions)  
-  
-     [Recommendations](#Recommendations)  
-  
--   **To define and modify a static row filter, using:**  
-  
-     [SQL Server Management Studio](#SSMSProcedure)  
-  
-     [Transact-SQL](#TsqlProcedure)  
-  
-##  <a name="BeforeYouBegin"></a> Before You Begin  
-  
-###  <a name="Restrictions"></a> Limitations and Restrictions  
+
+<a id="BeforeYouBegin"></a>
+
+##  <a name="Restrictions"></a> Limitations and Restrictions
   
 -   If you add, modify, or delete a static row filter after subscriptions to the publication have been initialized, you must generate a new snapshot and reinitialize all subscriptions after making the change. For more information about requirements for property changes, see [Change Publication and Article Properties](../../../relational-databases/replication/publish/change-publication-and-article-properties.md).  
   
 -   If the publication is enabled for peer-to-peer transactional replication, tables cannot be filtered.  
   
-###  <a name="Recommendations"></a> Recommendations  
+##  <a name="Recommendations"></a> Recommendations
   
 -   Because these filters are static, all subscribers will receive the same subset of the data. If you need to dynamically filter rows in a table article belonging to a merge publication so that each subscriber receives a different partition of the data, see [Define and Modify a Parameterized Row Filter for a Merge Article](../../../relational-databases/replication/publish/define-and-modify-a-parameterized-row-filter-for-a-merge-article.md). Merge replication also enables you to filter related rows based on an existing row filter. For more information, see [Define and Modify a Join Filter Between Merge Articles](../../../relational-databases/replication/publish/define-and-modify-a-join-filter-between-merge-articles.md).  
   
@@ -56,7 +42,7 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
     -   For a merge publication, click **Add**, and then click **Add Filter**.  
   
-2.  In the **Add Filter** dialog box, select a table to filter from the drop-down list box.  
+2.  In the **Add Filter** dialog box, select a table to filter from the dropdown list.  
   
 3.  Create a filter statement in the **Filter statement** text area. You can type directly in the text area, and you can also drag and drop columns from the **Columns** list box.  
   
@@ -151,7 +137,7 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Define and Modify a Parameterized Row Filter for a Merge Article](../../../relational-databases/replication/publish/define-and-modify-a-parameterized-row-filter-for-a-merge-article.md)
-- [Change Publication and Article Properties](../../../relational-databases/replication/publish/change-publication-and-article-properties.md)
-- [Filter Published Data](../../../relational-databases/replication/publish/filter-published-data.md)
-- [Filter Published Data for Merge Replication](../../../relational-databases/replication/merge/filter-published-data-for-merge-replication.md)
+- [Define and Modify a Parameterized Row Filter for a Merge Article](define-and-modify-a-parameterized-row-filter-for-a-merge-article.md)
+- [Change Publication and Article Properties](change-publication-and-article-properties.md)
+- [Filter Published Data](filter-published-data.md)
+- [Filter Published Data for Merge Replication](../merge/filter-published-data-for-merge-replication.md)

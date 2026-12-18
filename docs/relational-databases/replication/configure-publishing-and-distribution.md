@@ -1,8 +1,8 @@
 ---
 title: "Configure Publishing and Distribution"
 description: Learn how to configure publishing and distribution in SQL Server by using SQL Server Management Studio, Transact-SQL, or Replication Management Objects.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -20,9 +20,11 @@ ms.custom:
 [!INCLUDE [SQL Server SQL MI](../../includes/applies-to-version/sql-asdbmi.md)]
  This topic describes how to configure publishing and distribution in [!INCLUDE[ssnoversion](../../includes/ssnoversion-md.md)] by using [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)], [!INCLUDE[tsql](../../includes/tsql-md.md)], or Replication Management Objects (RMO).
 
-##  <a name="BeforeYouBegin"></a> Before You Begin 
+<a id="BeforeYouBegin"></a>
+<a id="Security"></a>
 
-###  <a name="Security"></a> Security 
+## Security
+
 For more information, see [View and modify replication security settings](../../relational-databases/replication/security/view-and-modify-replication-security-settings.md).
 
 ##  <a name="SSMSProcedure"></a> Using SQL Server Management Studio 
@@ -163,8 +165,8 @@ You can programmatically configure replication publishing and distribution by us
 
 ## Related content
 
-- [View and Modify Distributor and Publisher Properties](../../relational-databases/replication/view-and-modify-distributor-and-publisher-properties.md)
-- [Replication System Stored Procedures Concepts](../../relational-databases/replication/concepts/replication-system-stored-procedures-concepts.md)
-- [Configure Distribution](../../relational-databases/replication/configure-distribution.md)
-- [Replication Management Objects Concepts](../../relational-databases/replication/concepts/replication-management-objects-concepts.md)
-- [Configure Replication for Always On Availability Groups &#40;SQL Server&#41;](../../database-engine/availability-groups/windows/configure-replication-for-always-on-availability-groups-sql-server.md)
+- [View and Modify Distributor and Publisher Properties](view-and-modify-distributor-and-publisher-properties.md)
+- [Replication System Stored Procedures Concepts](concepts/replication-system-stored-procedures-concepts.md)
+- [Configure Distribution](configure-distribution.md)
+- [Replication Management Objects Concepts](concepts/replication-management-objects-concepts.md)
+- [Configure replication with Always On availability groups](../../database-engine/availability-groups/windows/configure-replication-for-always-on-availability-groups-sql-server.md)

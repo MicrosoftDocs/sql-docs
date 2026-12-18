@@ -1,9 +1,9 @@
 ---
 title: "Backup encryption"
 description: This article describes encryption options for SQL Server backups, including the usage, benefits, and recommended practices for encrypting during backup.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dnethi
+ms.author: dinethi
+ms.reviewer: vanto
 ms.date: 01/19/2024
 ms.service: sql
 ms.subservice: backup-restore
@@ -146,6 +146,6 @@ If the database is TDE enabled, choose different certificates or asymmetric keys
 
 ## Related content
 
-- [Create an Encrypted Backup](create-an-encrypted-backup.md)
-- [Extensible Key Management Using Azure Key Vault (SQL Server)](../security/encryption/extensible-key-management-using-azure-key-vault-sql-server.md)
+- [Create an encrypted backup](create-an-encrypted-backup.md)
+- [Extensible Key Management using Azure Key Vault (SQL Server)](../security/encryption/extensible-key-management-using-azure-key-vault-sql-server.md)
 - [Backup overview (SQL Server)](backup-overview-sql-server.md)

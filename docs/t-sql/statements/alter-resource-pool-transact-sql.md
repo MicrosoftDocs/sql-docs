@@ -1,8 +1,8 @@
 ---
 title: "ALTER RESOURCE POOL (Transact-SQL)"
 description: ALTER RESOURCE POOL (Transact-SQL)
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.reviewer: dfurman
 ms.date: 02/17/2025
 ms.service: sql
@@ -88,7 +88,7 @@ Specifies a hard cap on the CPU bandwidth that all requests in the resource pool
 
 Attach the resource pool to specific schedulers. The default value is `AUTO`.
 
-Specifying `<scheduler_range_spec>` for `AFFINITY SCHEDULER` affinitizes the resource pool to the [!INCLUDE[ssDE](../../includes/ssde-md.md)] schedulers identified by the given IDs. These IDs map to the values in the `scheduler_id` column in [sys.dm_os_schedulers](../../relational-databases/system-dynamic-management-views/sys-dm-os-schedulers-transact-sql.md).
+Specifying `<scheduler_range_spec>` for `AFFINITY SCHEDULER` affinitizes the resource pool to the [!INCLUDE[ssDE](../../includes/ssde-md.md)] schedulers identified by the given IDs. These IDs map to the values in the `scheduler_id` column in [sys.dm_os_schedulers](../../relational-databases/system-dynamic-management-objects/sys-dm-os-schedulers-transact-sql.md).
 
 Specifying `<NUMA_node_range_spec>` for `AFFINITY NUMANODE` affinitizes the resource pool to the [!INCLUDE[ssDE](../../includes/ssde-md.md)] schedulers that map to the logical CPUs that correspond to the given NUMA node or a range of nodes. You can use the following [!INCLUDE[tsql](../../includes/tsql-md.md)] query to discover the mapping between the physical NUMA configuration and the [!INCLUDE[ssDE](../../includes/ssde-md.md)] scheduler IDs.
 
@@ -190,9 +190,9 @@ ALTER RESOURCE GOVERNOR RECONFIGURE;
 - [Resource governor](../../relational-databases/resource-governor/resource-governor.md)
 - [Resource governor resource pool](../../relational-databases/resource-governor/resource-governor-resource-pool.md)
 - [Change resource pool settings](../../relational-databases/resource-governor/change-resource-pool-settings.md)
-- [CREATE RESOURCE POOL](../../t-sql/statements/create-resource-pool-transact-sql.md)
-- [DROP RESOURCE POOL](../../t-sql/statements/drop-resource-pool-transact-sql.md)
-- [CREATE WORKLOAD GROUP](../../t-sql/statements/create-workload-group-transact-sql.md)
-- [ALTER WORKLOAD GROUP](../../t-sql/statements/alter-workload-group-transact-sql.md)
-- [DROP WORKLOAD GROUP](../../t-sql/statements/drop-workload-group-transact-sql.md)
-- [ALTER RESOURCE GOVERNOR](../../t-sql/statements/alter-resource-governor-transact-sql.md)
+- [CREATE RESOURCE POOL (Transact-SQL)](create-resource-pool-transact-sql.md)
+- [DROP RESOURCE POOL (Transact-SQL)](drop-resource-pool-transact-sql.md)
+- [CREATE WORKLOAD GROUP (Transact-SQL)](create-workload-group-transact-sql.md)
+- [ALTER WORKLOAD GROUP (Transact-SQL)](alter-workload-group-transact-sql.md)
+- [DROP WORKLOAD GROUP (Transact-SQL)](drop-workload-group-transact-sql.md)
+- [ALTER RESOURCE GOVERNOR (Transact-SQL)](alter-resource-governor-transact-sql.md)

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_addarticle (Transact-SQL)"
 description: Creates an article and adds it to a publication. This stored procedure runs at the Publisher on the publication database.
-author: mashamsft
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -458,12 +458,12 @@ Only members of the **sysadmin** fixed server role or **db_owner** fixed databas
 ## Related content
 
 - [Define an Article](../replication/publish/define-an-article.md)
-- [sp_articlecolumn (Transact-SQL)](sp-articlecolumn-transact-sql.md)
-- [sp_articlefilter (Transact-SQL)](sp-articlefilter-transact-sql.md)
-- [sp_articleview (Transact-SQL)](sp-articleview-transact-sql.md)
-- [sp_changearticle (Transact-SQL)](sp-changearticle-transact-sql.md)
-- [sp_droparticle (Transact-SQL)](sp-droparticle-transact-sql.md)
-- [sp_helparticle (Transact-SQL)](sp-helparticle-transact-sql.md)
-- [sp_helparticlecolumns (Transact-SQL)](sp-helparticlecolumns-transact-sql.md)
+- [sys.sp_articlecolumn (Transact-SQL)](sp-articlecolumn-transact-sql.md)
+- [sys.sp_articlefilter (Transact-SQL)](sp-articlefilter-transact-sql.md)
+- [sys.sp_articleview (Transact-SQL)](sp-articleview-transact-sql.md)
+- [sys.sp_changearticle (Transact-SQL)](sp-changearticle-transact-sql.md)
+- [sys.sp_droparticle (Transact-SQL)](sp-droparticle-transact-sql.md)
+- [sys.sp_helparticle (Transact-SQL)](sp-helparticle-transact-sql.md)
+- [sys.sp_helparticlecolumns (Transact-SQL)](sp-helparticlecolumns-transact-sql.md)
 - [Replication stored procedures (Transact-SQL)](replication-stored-procedures-transact-sql.md)
 - [Publish Data and Database Objects](../replication/publish/publish-data-and-database-objects.md)

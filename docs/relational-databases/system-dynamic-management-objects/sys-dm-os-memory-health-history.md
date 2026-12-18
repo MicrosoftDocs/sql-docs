@@ -3,7 +3,7 @@ title: "sys.dm_os_memory_health_history"
 description: sys.dm_os_memory_health_history provides a recent history of memory usage by the database engine.
 author: dimitri-furman
 ms.author: dfurman
-ms.reviewer: wiassaf, randolphwest
+ms.reviewer: wiassaf
 ms.date: 10/03/2025
 ms.service: azure-sql-database
 ms.topic: reference
@@ -91,7 +91,7 @@ ORDER BY snapshot_time DESC, pages_allocated_kb DESC;
 ## Related content
 
 - [sys.dm_os_out_of_memory_events](sys-dm-os-out-of-memory-events.md)
-- [sys.resource_stats](../system-catalog-views/sys-resource-stats-azure-sql-database.md)
-- [sys.server_resource_stats](../system-catalog-views/sys-server-resource-stats-azure-sql-database.md)
-- [sys.dm_db_resource_stats (Azure SQL Database)](sys-dm-db-resource-stats-azure-sql-database.md?view=azuresqldb-current&preserve-view=true)
+- [sys.resource_stats (Azure SQL Database)](../system-catalog-views/sys-resource-stats-azure-sql-database.md)
+- [sys.server_resource_stats (Azure SQL Managed Instance)](../system-catalog-views/sys-server-resource-stats-azure-sql-database.md)
+- [sys.dm_db_resource_stats](sys-dm-db-resource-stats-azure-sql-database.md?view=azuresqldb-current&preserve-view=true)
 - [Troubleshoot out of memory errors with Azure SQL Database and Fabric SQL database](/azure/azure-sql/database/troubleshoot-memory-errors-issues)

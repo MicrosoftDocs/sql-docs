@@ -1,8 +1,8 @@
 ---
 title: Configure integrated acceleration and offloading
 description: Describes how to use integrated acceleration and offloading solution for an instance of SQL Server.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: david.pless, wiassaf
 ms.date: 08/16/2022
 ms.service: sql
@@ -82,7 +82,7 @@ After the drivers are installed, configure the server instance.
    ```
 
    > [!IMPORTANT]
-   > The performance of the QAT_DEFLATE algorithm in terms of SOFTWARE vs. HARDWARE mode compared to MS_XPRESS varies based on several factors. The workload pressure the host system may be under during backup execution and the available memory and processing power of the Intel&reg; QuickAssist Technology (QAT) hardware device are all factors that could impact the performance of the leveraged compression algorithm.
+   > The performance of the QAT_DEFLATE algorithm in terms of SOFTWARE vs. HARDWARE mode compared to MS_XPRESS varies based on several factors. The workload pressure the host system may be under during backup execution and the available memory and processing power of the Intel&reg; QuickAssist Technology (QAT) hardware device are all factors that could affect the performance of the leveraged compression algorithm.
 
 4. Restart the SQL Server instance. You need to restart the SQL Server instance after you run a command to `SET HARDWARE_OFFLOAD = ...`.
 
@@ -102,7 +102,7 @@ After the drivers are installed, configure the server instance.
 
 The accelerator is enabled if the mode description is either SOFTWARE or HARDWARE. The `mode_reason_desc` explains why the result is either SOFTWARE or HARDWARE mode.
 
-If other results are found, refer to the [sys.dm_server_accelerator_status (Transact-SQL)](../system-dynamic-management-views/sys-dm-server-accelerator-status-transact-sql.md) for troubleshooting.
+If other results are found, refer to the [sys.dm_server_accelerator_status (Transact-SQL)](../system-dynamic-management-objects/sys-dm-server-accelerator-status-transact-sql.md) for troubleshooting.
 
 ## Disable offloading and acceleration
 
@@ -150,7 +150,7 @@ The table below gives a summary of the BACKUP DATABASE with COMPRESSION options 
 |`BACKUP DATABASE <database_name> TO DISK` | Backup with no compression or with compression depending on default setting.|
 |`BACKUP DATABASE <database_name> TO DISK WITH COMPRESSION`|Backup using the default setting in `sp_configure`.
 |`BACKUP DATABASE <database_name> TO DISK WITH COMPRESSION (ALGORITHM = MS_XPRESS)` | Backup with compression using the MS_XPRESS algorithm.|
-|`BACKUP DATABASE <database_name> TO  DISK WITH COMPRESSION (ALGORITHM = QAT_DEFLATE)`| Backup with compression using the QATzip library.|
+|`BACKUP DATABASE <database_name> TO  DISK WITH COMPRESSION (ALGORITHM = QAT_DEFLATE)`| Backup with compression using the QATzip library.|
 
 > [!NOTE]
 > The examples in the table above specify DISK as destination. The actual destination may be DISK, TAPE, or URL.
@@ -159,7 +159,7 @@ The table below gives a summary of the BACKUP DATABASE with COMPRESSION options 
 
 The SQL Server backup compression default behavior can be adjusted. You can change the server default configuration and other options. You can enable or disable hardware acceleration, you can enable backup compression as a default, and you can also change the default compression algorithm as by using `sp_configure`.  
 
-The status of these options is reflected in the [sys.configurations (Transact-SQL)](../system-catalog-views/sys-configurations-transact-sql.md). View the configuration of offload and acceleration configuration with the [sys.dm_server_accelerator_status (Transact-SQL)](../system-dynamic-management-views/sys-dm-server-accelerator-status-transact-sql.md) dynamic management view. 
+The status of these options is reflected in the [sys.configurations (Transact-SQL)](../system-catalog-views/sys-configurations-transact-sql.md). View the configuration of offload and acceleration configuration with the [sys.dm_server_accelerator_status (Transact-SQL)](../system-dynamic-management-objects/sys-dm-server-accelerator-status-transact-sql.md) dynamic management view. 
 
 The `backup compression algorithm` configuration changes the backup compression algorithm default for backup compression. Changing this option will change the default algorithm when the algorithm isn't specified on the `BACKUP ... WITH COMPRESSION` command. 
 
@@ -230,12 +230,12 @@ In the case of the Windows operating system, there's a complimentary software li
 > [!NOTE]
 > The unavailability of an Intel&reg; QAT hardware device doesn't prevent instances from performing backup or restore operations using the QAT_DEFLATE algorithm. If the physical device is not available, the software algorithm will be leveraged as a fallback solution.
 
-## Next steps
+## Related content
 
 - [Integrated acceleration and offloading](overview.md)
-- [Hardware offload enabled configuration option](../../database-engine/configure-windows/hardware-offload-enable-configuration-option.md)
+- [Server configuration: hardware offload enabled](../../database-engine/configure-windows/hardware-offload-enable-configuration-option.md)
 - [ALTER SERVER CONFIGURATION (Transact-SQL)](../../t-sql/statements/alter-server-configuration-transact-sql.md)
 - [BACKUP COMPRESSION (Transact-SQL)](../../t-sql/statements/backup-transact-sql.md#compression)
 - [RESTORE Statements (Transact-SQL)](../../t-sql/statements/restore-statements-transact-sql.md)
-- [View or configure the backup compression algorithm Server Configuration Option](../../database-engine/configure-windows/view-or-configure-the-backup-compression-algorithm-server-configuration-option.md)
-- [View or Configure the backup compression default Server Configuration Option](../../database-engine/configure-windows/view-or-configure-the-backup-compression-default-server-configuration-option.md)
+- [Server configuration: backup compression algorithm](../../database-engine/configure-windows/view-or-configure-the-backup-compression-algorithm-server-configuration-option.md)
+- [Server configuration: backup compression default](../../database-engine/configure-windows/view-or-configure-the-backup-compression-default-server-configuration-option.md)

@@ -14,11 +14,11 @@ helpviewer_keywords:
   - "constraints [SQL Server], disabling"
   - "disabling constraints"
   - "constraints [SQL Server], check"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # Disable Check Constraints with INSERT and UPDATE Statements
 
-[!INCLUDE [sqlserver2016-asdb-asdbmi-asa-pdw-fabricsqldb](../../includes/applies-to-version/sqlserver2016-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [sqlserver2016-asdb-asdbmi-asa-fabricsqldb](../../includes/applies-to-version/sqlserver2016-asdb-asdbmi-asa-fabricsqldb.md)]
 
 You can disable a check constraint for `INSERT` and `UPDATE` transactions in [!INCLUDE[ssnoversion](../../includes/ssnoversion-md.md)] by using [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)] or [!INCLUDE[tsql](../../includes/tsql-md.md)]. After you disable the check constraints, future inserts or updates to the column will not be validated against the constraint conditions. Use this option if you know that new data will violate the existing constraint or if the constraint applies only to the data already in the database.
 
@@ -26,9 +26,12 @@ For more information, see [Check Constraints](unique-constraints-and-check-const
 
 > [!Note] 
 > Check constraints are enabled and disabled with an `ALTER TABLE` statement, which always requires [a schema modification lock (`Sch-M`)](../sql-server-transaction-locking-and-row-versioning-guide.md#schema). Sch-M locks prevent concurrent access to the table. For more information, see [Locks and ALTER TABLE](../../t-sql/statements/alter-table-transact-sql.md#locks-and-alter-table).
-   
-###  <a name="Permissions"></a> Permissions  
- Requires ALTER permission on the table.  
+
+<a id="Permissions"></a>
+
+## Permissions
+
+Requires ALTER permission on the table.  
   
 ##  <a name="SSMSProcedure"></a> Using SQL Server Management Studio  
   
@@ -38,7 +41,7 @@ For more information, see [Check Constraints](unique-constraints-and-check-const
   
 2.  Right-click the constraint and select **Modify**. 
   
-3.  In the grid under **Table Designer**, click **Enforce For INSERTs And UPDATEs** and select **No** from the drop-down menu.  
+3.  In the grid under **Table Designer**, click **Enforce For INSERTs And UPDATEs** and select **No** from the dropdown list.  
   
 4.  Click **Close**.  
   
@@ -52,6 +55,11 @@ For more information, see [Check Constraints](unique-constraints-and-check-const
   
 3.  Copy and paste the following examples into the query window and click **Execute**.  
   
+    ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+    > [!NOTE]
+    > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+    ::: moniker-end
+
     ```sql  
     USE AdventureWorks2022;  
     GO  

@@ -1,8 +1,8 @@
 ---
 title: "Choose an encryption algorithm"
 description: Use this guidance to choose an encryption algorithm to help secure an instance of SQL Server, which supports several common algorithms.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: vanto
 ms.date: 09/22/2023
 ms.service: sql
@@ -13,11 +13,11 @@ helpviewer_keywords:
   - "encryption [SQL Server], algorithms"
   - "security [SQL Server], encryption"
   - "algorithms [SQL Server encryption]"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
 ---
 # Choose an encryption algorithm
 
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 Encryption is one of several defenses available to the administrator who wants to secure an instance of [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)].
 
@@ -64,7 +64,7 @@ Symmetric keys created with `ALGORITHM = TRIPLE_DES` use Triple DES with a 128-b
 - [CREATE SYMMETRIC KEY (Transact-SQL)](../../../t-sql/statements/create-symmetric-key-transact-sql.md)
 - [CREATE ASYMMETRIC KEY (Transact-SQL)](../../../t-sql/statements/create-asymmetric-key-transact-sql.md)
 - [CREATE CERTIFICATE (Transact-SQL)](../../../t-sql/statements/create-certificate-transact-sql.md)
-- [Transparent Data Encryption (TDE)](transparent-data-encryption.md)
+- [Transparent data encryption (TDE)](transparent-data-encryption.md)
 - [Encrypt a Column of Data](encrypt-a-column-of-data.md)
-- [SQL Server Encryption](sql-server-encryption.md)
-- [Encryption Hierarchy](encryption-hierarchy.md)
+- [SQL Server encryption](sql-server-encryption.md)
+- [Encryption hierarchy](encryption-hierarchy.md)

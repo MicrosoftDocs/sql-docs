@@ -3,7 +3,7 @@ title: Update data in cursors (OLE DB driver)
 description: Learn how an OLE DB Driver for SQL Server consumer application works with requests in a modifiable rowset by using SQL Server cursors.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "06/14/2018"
 ms.service: sql
 ms.subservice: connectivity
@@ -19,7 +19,7 @@ helpviewer_keywords:
   - "data updates [SQL Server], OLE DB"
 ---
 # Updating Data in SQL Server Cursors
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -40,8 +40,6 @@ helpviewer_keywords:
   
  A consumer should not assume that rows are processed in any specific order. If a consumer requires ordered processing of data modification over more than a single row, the consumer should establish that order in the application logic and open a transaction to enclose the process.  
   
-## See Also  
- [Updating Data in Rowsets](../../oledb/ole-db-rowsets/updating-data-in-rowsets.md)  
-  
-  
+## Related content
 
+- [Updating Data in Rowsets](updating-data-in-rowsets.md)

@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_os_enumerate_fixed_drives (Transact-SQL)"
 description: "sys.dm_os_enumerate_fixed_drives enumerates volumes mounted to drive letters."
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 05/11/2023
 ms.service: sql
 ms.subservice: system-objects
@@ -14,7 +14,7 @@ helpviewer_keywords:
   - "sys.dm_os_enumerate_fixed_drives dynamic management view"
 dev_langs:
   - "TSQL"
-monikerRange: ">=sql-server-2017 || >=sql-server-linux-2017 || >=aps-pdw-2016 || =azure-sqldw-latest"
+monikerRange: ">=sql-server-2017 || >=sql-server-linux-2017 || =azure-sqldw-latest"
 ---
 # sys.dm_os_enumerate_fixed_drives (Transact-SQL)
 
@@ -35,7 +35,7 @@ For [!INCLUDE [sssql19-md](../../includes/sssql19-md.md)] and previous versions,
 
 For [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] and later versions, requires VIEW SERVER PERFORMANCE STATE permission on the server.
 
-## See also
+## Related content
 
-- [Dynamic Management Views and Functions (Transact-SQL)](system-dynamic-management-objects.md)
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
 - [I/O Related Dynamic Management Views and Functions (Transact-SQL)](i-o-related-dynamic-management-views-and-functions-transact-sql.md)

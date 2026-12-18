@@ -1,8 +1,8 @@
 ---
 title: SQL Server 2019 Release Notes
 description: Find information about SQL Server 2019 (15.x) limitations, known issues, help resources, and other release notes.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 07/23/2026
 ms.service: sql
 ms.subservice: release-landing
@@ -75,7 +75,7 @@ This section identifies known issues you might experience with this product.
 
 - **Applies to**: [!INCLUDE [SQL Server 2019](../includes/sssql19-md.md)] RTM
 
-### Access violations in Windows Server 2025 with lpim enabled
+### Access violations in Windows Server 2025 with LPIM enabled
 
 [!INCLUDE [windows-server-2025-disable-lpim](../includes/windows-server-2025-disable-lpim.md)]
 

@@ -1,8 +1,8 @@
 ---
 title: Work with SSMA Projects (OracleToSQL)
 description: Learn how to create, customize, save, and open projects in SQL Server Migration Assistant (SSMA) for Oracle.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.reviewer: niball
 ms.date: 04/20/2026
 ms.service: sql
@@ -114,6 +114,6 @@ When you open a project, it's disconnected from Oracle and from [!INCLUDE [ssNoV
 
 ## Related content
 
-- [Migrate Oracle Databases to SQL Server (OracleToSQL)](migrating-oracle-databases-to-sql-server-oracletosql.md)
-- [Connecting to Oracle Database (OracleToSQL)](connecting-to-oracle-database-oracletosql.md)
-- [Connecting to SQL Server (OracleToSQL)](connecting-to-sql-server-oracletosql.md)
+- [Migrate Oracle Databases to SQL Server](migrating-oracle-databases-to-sql-server-oracletosql.md)
+- [Connecting to Oracle Database](connecting-to-oracle-database-oracletosql.md)
+- [Connecting to SQL Server](connecting-to-sql-server-oracletosql.md)

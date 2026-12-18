@@ -1,8 +1,8 @@
 ---
 title: "XQuery Expressions"
 description: View information about XQuery expressions that includes descriptions of each type of expression and how to use them.
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "08/10/2016"
 ms.service: sql
 ms.subservice: xml
@@ -59,7 +59,6 @@ dev_langs:
  [Validate Expressions &#40;XQuery&#41;](../xquery/validate-expressions-xquery.md)  
  The **validate** expression is not supported.  
   
-## See Also  
- [XQuery Language Reference &#40;SQL Server&#41;](../xquery/xquery-language-reference-sql-server.md)  
-  
-  
+## Related content
+
+- [XQuery Language Reference (SQL Server)](xquery-language-reference-sql-server.md)

@@ -1,8 +1,8 @@
 ---
 title: "Configure availability group listener"
 description: "Describes the steps to take when configuring a listener for an Always On availability group using PowerShell or SQL Server Management Studio."
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 09/27/2024
 ms.service: sql
 ms.subservice: availability-groups
@@ -112,7 +112,7 @@ Indicates the TCP protocol used by the listener, one of:
 The listener will us a dynamic IP address that is assigned by a server running the Dynamic Host Configuration Protocol (DHCP). DHCP is limited to a single subnet.
 
 > [!IMPORTANT]  
-> We do not recommend DHCP in production environment. If there is a down time and the DHCP IP lease expires, extra time is required to register the new DHCP network IP address that is associated with the listener DNS name and impact the client connectivity. However, DHCP is good for setting up your development and testing environment to verify basic functions of availability groups and for integration with your applications.
+> We do not recommend DHCP in production environment. If there is a down time and the DHCP IP lease expires, extra time is required to register the new DHCP network IP address that is associated with the listener DNS name and affect the client connectivity. However, DHCP is good for setting up your development and testing environment to verify basic functions of availability groups and for integration with your applications.
 
 **Static IP**  
 The listener will use one or more static IP addresses. Additional IP addresses are optional. To create an availability group listener across multiple subnets, for each subnet you must specify a static IP address in the listener configuration. Contact your network administrator to get these static IP addresses.
@@ -327,7 +327,7 @@ For more information, see [How to create multiple listeners for same availabilit
 
 ## Related content
 
-- [Connect to the listener](listeners-client-connectivity-application-failover.md)
-- [Availability group monitoring strategies](monitoring-of-availability-groups-sql-server.md)
-- [View the properties of a listener](view-availability-group-listener-properties-sql-server.md)
-- [Remove the listener](remove-an-availability-group-listener-sql-server.md)
+- [Connect to an Always On availability group listener](listeners-client-connectivity-application-failover.md)
+- [Tools to monitor Always On availability groups](monitoring-of-availability-groups-sql-server.md)
+- [View Availability Group Listener Properties (SQL Server)](view-availability-group-listener-properties-sql-server.md)
+- [Remove an availability group listener (SQL Server)](remove-an-availability-group-listener-sql-server.md)

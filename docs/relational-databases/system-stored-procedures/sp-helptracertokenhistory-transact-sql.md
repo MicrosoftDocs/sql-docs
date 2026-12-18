@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helptracertokenhistory (Transact-SQL)"
 description: sp_helptracertokenhistory returns detailed latency information for specified tracer tokens, with one row being returned for each Subscriber.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -88,4 +88,4 @@ Only members of the **sysadmin** fixed server role, the **db_owner** fixed datab
 ## Related content
 
 - [Measure Latency and Validate Connections for Transactional Replication](../replication/monitor/measure-latency-and-validate-connections-for-transactional-replication.md)
-- [sp_deletetracertokenhistory (Transact-SQL)](sp-deletetracertokenhistory-transact-sql.md)
+- [sys.sp_deletetracertokenhistory (Transact-SQL)](sp-deletetracertokenhistory-transact-sql.md)

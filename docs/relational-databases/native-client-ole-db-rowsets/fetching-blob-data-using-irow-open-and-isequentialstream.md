@@ -1,8 +1,8 @@
 ---
 title: "BLOB, IRow::Open, ISequentialStream"
 description: "Fetching BLOB Data by Using IRow::Open and ISequentialStream"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -14,7 +14,7 @@ helpviewer_keywords:
   - "BLOBs, fetching"
 ---
 # Fetching BLOB Data by Using IRow::Open and ISequentialStream
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   **IRow::Open** supports only DBGUID_STREAM and DBGUID_NULL type of objects to be opened.  
   
@@ -71,6 +71,6 @@ HRESULT GetSequentialColumn(IRow* pUnkRow, ULONG iCol)
   
  Large data can be bound or retrieved by using the **ISequentialStream** interface. For bound columns, the status flag indicates if the data is truncated by setting DBSTATUS_S_TRUNCATED.  
   
-## See Also  
- [Fetching BLOB Data Using IRow](./fetching-a-single-row-with-irow.md)  
-  
+## Related content
+
+- [Fetching a Single Row with IRow (Native Client OLE DB Provider)](fetching-a-single-row-with-irow.md)

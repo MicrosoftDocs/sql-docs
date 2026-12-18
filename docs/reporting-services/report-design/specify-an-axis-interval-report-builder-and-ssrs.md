@@ -12,7 +12,7 @@ ms.custom:
 
 [!INCLUDE[ssrs-appliesto](../../includes/ssrs-appliesto.md)] [!INCLUDE [ssrs-appliesto-ssrs-rb](../../includes/ssrs-appliesto-ssrs-rb.md)] [!INCLUDE [ssrs-appliesto-pbi-rb](../../includes/ssrs-appliesto-pbi-rb.md)] [!INCLUDE [ssrb-applies-to-ssdt-yes](../../includes/ssrb-applies-to-ssdt-yes.md)]
 
-Learn to change the number of labels and tick marks on the category (x) axis in a chart by setting the axis interval in a paginated report.
+Learn to change the number of labels and check marks on the category (x) axis in a chart by setting the axis interval in a paginated report.
  
 On the value axis (usually the y axis), axis intervals provide a consistent measure of the data points on the chart. 
 
@@ -25,7 +25,7 @@ To try setting the axis interval with sample data, see [Tutorial: Add a Column C
 >
 > This topic doesn't apply to:
 >-   Date or time values on the category axis. Be default, **DateTime** values appear as days. You can specify a different date or time interval, such as a month or time interval. For more information, see [Format Axis Labels as Dates or Currencies](../../reporting-services/report-design/format-axis-labels-as-dates-or-currencies-report-builder-and-ssrs.md).  
->-  Pie, doughnut, funnel or pyramid charts, which do not have axes. 
+>-  Pie, donut, funnel or pyramid charts, which do not have axes. 
   
 ## To show all the category labels on the x-axis  
 
@@ -80,9 +80,9 @@ By default, [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] sets t
   
 ## Related content
 
-- [Formatting a Chart &#40;Report Builder and SSRS&#41;](../../reporting-services/report-design/formatting-a-chart-report-builder-and-ssrs.md)
-- [Formatting Data Points on a Chart (Report Builder and SSRS)](../../reporting-services/report-design/formatting-data-points-on-a-chart-report-builder-and-ssrs.md)
-- [Sort Data in a Data Region (Report Builder and SSRS)](../../reporting-services/report-design/sort-data-in-a-data-region-report-builder-and-ssrs.md)
+- [Formatting a chart in a paginated report (Report Builder)](formatting-a-chart-report-builder-and-ssrs.md)
+- [Formatting data points on a paginated report chart (Report Builder)](formatting-data-points-on-a-chart-report-builder-and-ssrs.md)
+- [Sort data in a data region in a paginated report (Report Builder)](sort-data-in-a-data-region-report-builder-and-ssrs.md)
 - [Axis Properties Dialog Box, Axis Options &#40;Report Builder and SSRS&#41;](/previous-versions/sql/)
-- [Specify a Logarithmic Scale &#40;Report Builder and SSRS&#41;](../../reporting-services/report-design/specify-a-logarithmic-scale-report-builder-and-ssrs.md)
-- [Plot Data on a Secondary Axis &#40;Report Builder and SSRS&#41;](../../reporting-services/report-design/plot-data-on-a-secondary-axis-report-builder-and-ssrs.md)
+- [Specify a logarithmic scale in a paginated report (Report Builder)](specify-a-logarithmic-scale-report-builder-and-ssrs.md)
+- [Plot data on a secondary axis in a paginated report (Report Builder)](plot-data-on-a-secondary-axis-report-builder-and-ssrs.md)

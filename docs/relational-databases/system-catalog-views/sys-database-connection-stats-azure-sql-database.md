@@ -2,8 +2,8 @@
 title: "sys.database_connection_stats"
 titleSuffix: Azure SQL Database
 description: sys.database_connection_stats (Azure SQL Database)
-author: rwestMSFT
-ms.author: randolphwest
+author: bluefooted
+ms.author: pamela
 ms.date: "04/18/2022"
 ms.service: azure-sql-database
 ms.topic: "reference"
@@ -33,8 +33,8 @@ Contains statistics for [!INCLUDE[ssSDS](../../includes/sssds-md.md)] database *
 |**success_count**|**int**|Number of successful connections.|  
 |**total_failure_count**|**int**|Total number of failed connections. This is the sum of **connection_failure_count**, **terminated_connection_count**, and **throttled_connection_count**, and does not include deadlock events.|  
 |**connection_failure_count**|**int**|Number of login failures.|  
-|**terminated_connection_count**|**int**|This column is unused and is preserved for backwards compatibility.|  
-|**throttled_connection_count**|**int**|This column is unused and is preserved for backwards compatibility.|  
+|**terminated_connection_count**|**int**|This column is unused and is preserved for backward compatibility.|  
+|**throttled_connection_count**|**int**|This column is unused and is preserved for backward compatibility.|  
   
 ## Remarks  
   
@@ -89,12 +89,10 @@ WHERE start_time>='2022-03-29 12:00:00' and end_time<='2022-03-30 12:00:00'
 ORDER BY start_time ASC; 
 ```  
 
-## Next steps
+## Related content
 
-Learn more about Azure SQL Database in the following articles:
-
-- [Troubleshoot connection issues to Azure SQL Database](/azure/sql-database/sql-database-troubleshoot-common-connection-issues)  
-- [Azure SQL Database Catalog Views](azure-sql-database-catalog-views.md)
+- [Troubleshoot connection issues to Azure SQL Database](/azure/sql-database/sql-database-troubleshoot-common-connection-issues)
+- [Azure SQL Database and SQL database in Fabric catalog views](azure-sql-database-catalog-views.md)
 - [sys.event_log (Azure SQL Database)](sys-event-log-azure-sql-database.md)
-- [Diagnose and troubleshoot high CPU on Azure SQL Database](/azure/azure-sql/database/high-cpu-diagnose-troubleshoot)
-- [Understand and resolve Azure SQL Database blocking problems](/azure/azure-sql/database/understand-resolve-blocking)
+- [Diagnose and troubleshoot high CPU on Azure SQL Database and SQL database in Microsoft Fabric](/azure/azure-sql/database/high-cpu-diagnose-troubleshoot)
+- [Understand and resolve blocking problems](/azure/azure-sql/database/understand-resolve-blocking)

@@ -1,8 +1,8 @@
 ---
 title: "Subscription Properties dialog box"
 description: Describes the 'Subscription Properties' dialog box within SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -130,6 +130,6 @@ For more information about configuration, see [Configure Web Synchronization](..
   
 ## Related content
 
-- [View and Modify Pull Subscription Properties](../../relational-databases/replication/view-and-modify-pull-subscription-properties.md)
-- [View and Modify Push Subscription Properties](../../relational-databases/replication/view-and-modify-push-subscription-properties.md)
-- [Subscribe to Publications](../../relational-databases/replication/subscribe-to-publications.md)
+- [View and Modify Pull Subscription Properties](view-and-modify-pull-subscription-properties.md)
+- [View and Modify Push Subscription Properties](view-and-modify-push-subscription-properties.md)
+- [Subscribe to Publications](subscribe-to-publications.md)

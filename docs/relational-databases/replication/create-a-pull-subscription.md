@@ -1,8 +1,8 @@
 ---
 title: "Create a Pull Subscription"
 description: Learn how create a pull subscription in SQL Server by using SQL Server Management Studio, Transact-SQL, or Replication Management Objects.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -74,7 +74,7 @@ Presently 'sql-server-2014' moniker is on this 'monikerRange'. This situation de
   
 3.  Right-click the **Local Subscriptions** folder, and then click **New Subscriptions**.  
   
-4.  On the **Publication** page of the New Subscription Wizard, select **\<Find SQL Server Publisher>** or **\<Find Oracle Publisher>** from the **Publisher** drop-down list.  
+4.  On the **Publication** page of the New Subscription Wizard, select **\<Find SQL Server Publisher>** or **\<Find Oracle Publisher>** from the **Publisher** dropdown list.  
   
 5.  Connect to the Publisher in the **Connect to Server** dialog box.  
   
@@ -1124,8 +1124,8 @@ End Try
   
 ## Related content
 
-- [Replication Management Objects Concepts](../../relational-databases/replication/concepts/replication-management-objects-concepts.md)
-- [View and Modify Pull Subscription Properties](../../relational-databases/replication/view-and-modify-pull-subscription-properties.md)
-- [Configure Web Synchronization](../../relational-databases/replication/configure-web-synchronization.md)
-- [Subscribe to Publications](../../relational-databases/replication/subscribe-to-publications.md)
-- [Replication Security Best Practices](../../relational-databases/replication/security/replication-security-best-practices.md)
+- [Replication Management Objects Concepts](concepts/replication-management-objects-concepts.md)
+- [View and Modify Pull Subscription Properties](view-and-modify-pull-subscription-properties.md)
+- [Configure Web Synchronization](configure-web-synchronization.md)
+- [Subscribe to Publications](subscribe-to-publications.md)
+- [Replication Security Best Practices](security/replication-security-best-practices.md)

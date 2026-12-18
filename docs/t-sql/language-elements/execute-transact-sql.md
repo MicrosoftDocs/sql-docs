@@ -1,9 +1,10 @@
 ---
 title: "EXECUTE (Transact-SQL)"
 description: Execute a command string or character string within a Transact-SQL batch, or other modules.
-author: rwestMSFT
-ms.author: randolphwest
-ms.date: 08/28/2025
+author: uc-msft
+ms.author: umajay
+ms.date: 12/01/2026
+ai-usage: ai-assisted
 ms.service: sql
 ms.subservice: t-sql
 ms.topic: reference
@@ -30,12 +31,12 @@ helpviewer_keywords:
   - "EXECUTE statement"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 
 # EXECUTE (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Executes a command string or character string within a [!INCLUDE [tsql](../../includes/tsql-md.md)] batch, or one of the following modules: system stored procedure, user-defined stored procedure, CLR stored procedure, scalar-valued user-defined function, or extended stored procedure. The `EXEC` or `EXECUTE` statement can be used to send pass-through commands to linked servers. Additionally, the context in which a string or command is executed can be explicitly set. Metadata for the result set can be defined by using the `WITH RESULT SETS` options.
 
@@ -199,7 +200,7 @@ Syntax for In-Memory OLTP.
 }
 ```
 
-Syntax for Azure SQL Database.
+Syntax for Azure SQL Database and SQL database in Fabric.
 
 ```syntaxsql
 -- Execute a stored procedure or function
@@ -248,7 +249,7 @@ Syntax for Azure SQL Database.
 }
 ```
 
-Syntax for Azure Synapse Analytics and Parallel Data Warehouse.
+Syntax for Azure Synapse Analytics.
 
 ```syntaxsql
 -- Execute a stored procedure
@@ -263,14 +264,18 @@ Syntax for Azure Synapse Analytics and Parallel Data Warehouse.
 [ ; ]
 ```
 
-Syntax for Microsoft Fabric.
+Syntax for Microsoft Fabric Data Warehouse.
 
 ```syntaxsql
--- Execute a stored procedure
+-- Execute a stored procedure or scalar-valued function
 [ { EXEC | EXECUTE } ]
-    procedure_name
-        [ { value | @variable [ OUT | OUTPUT ] } ] [ ,...n ]
-        [ WITH <execute_option> [ ,...n ] ]  }
+{
+    [ @return_status = ]
+    { module_name | @module_name_var }
+    [ [ @parameter = ] { value | @variable [ OUT | OUTPUT ] | DEFAULT } ]
+    [ ,...n ]
+    [ WITH <execute_option> [ ,...n ] ]
+}
 [ ; ]
 
 -- Execute a SQL string
@@ -284,6 +289,19 @@ Syntax for Microsoft Fabric.
     | { RESULT SETS UNDEFINED }
     | { RESULT SETS NONE }
     | { RESULT SETS ( <result_sets_definition> [,...n ] ) }
+}
+
+<result_sets_definition> ::=
+{
+    (
+        { column_name
+          data_type
+          [ COLLATE collation_name ]
+          [ NULL | NOT NULL ] }
+        [ ,...n ]
+    )
+    | AS OBJECT [ schema_name . ]
+        { table_name | view_name | table_valued_function_name }
 }
 ```
 
@@ -325,6 +343,9 @@ By default, parameters are nullable.
 #### *value*
 
 The value of the parameter to pass to the module or pass-through command. If parameter names aren't specified, parameter values must be supplied in the order defined in the module.
+
+When calling a module, parameter values can't be expressions, such as function calls.
+To pass an expression's result, first assign it to a local variable.
 
 When executing pass-through commands against linked servers, the order of the parameter values depends on the OLE DB provider of the linked server. Most OLE DB providers bind values to parameters from left to right.
 
@@ -470,9 +491,14 @@ In [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)], the **varchar(max
 
 Changes in database context last only until the end of the `EXECUTE` statement. For example, after the `EXECUTE` in this following statement is run, the database context is `master`.
 
-```sql
-USE master;
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available.
+::: moniker-end
 
+```sql
+USE [master];
+GO
 EXECUTE ('USE AdventureWorks2022; SELECT BusinessEntityID, JobTitle FROM HumanResources.Employee;');
 ```
 
@@ -965,14 +991,14 @@ GO
 
 ## Related content
 
-- [&#x40;&#x40;NESTLEVEL (Transact-SQL)](../functions/nestlevel-transact-sql.md)
+- [@@NESTLEVEL (Transact-SQL)](../functions/nestlevel-transact-sql.md)
 - [DECLARE @local_variable (Transact-SQL)](declare-local-variable-transact-sql.md)
 - [EXECUTE AS clause (Transact-SQL)](../statements/execute-as-clause-transact-sql.md)
 - [osql Utility](../../tools/osql-utility.md)
 - [Principals (Database Engine)](../../relational-databases/security/authentication-access/principals-database-engine.md)
 - [REVERT (Transact-SQL)](../statements/revert-transact-sql.md)
-- [sp_addlinkedserver (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-addlinkedserver-transact-sql.md)
-- [sqlcmd Utility](../../tools/sqlcmd/sqlcmd-utility.md)
+- [sys.sp_addlinkedserver (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-addlinkedserver-transact-sql.md)
+- [sqlcmd utility](../../tools/sqlcmd/sqlcmd-utility.md)
 - [SUSER_NAME (Transact-SQL)](../functions/suser-name-transact-sql.md)
 - [sys.database_principals (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-principals-transact-sql.md)
 - [sys.server_principals (Transact-SQL)](../../relational-databases/system-catalog-views/sys-server-principals-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: Create and Manage Full-Text Catalogs
 description: "Create and Manage Full-Text Catalogs"
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: search
@@ -27,6 +27,11 @@ A full-text catalog is a virtual object that does not belong to any filegroup.
 
 ### Create a full-text catalog with Transact-SQL
 Use [CREATE FULLTEXT CATALOG](../../t-sql/statements/create-fulltext-catalog-transact-sql.md). For example:
+
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql 
 USE AdventureWorks;  
@@ -54,6 +59,11 @@ Use the [!INCLUDE[tsql](../../includes/tsql-md.md)] function **FULLTEXTCATALOGPR
 
 For example, run the following query to get the count of indexes in the full-text catalog `Catalog1`.
 
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql 
 USE <database>;  
 GO  
@@ -76,8 +86,7 @@ The following table lists the properties that are related to full-text catalogs.
 
 ##  <a name="rebuildone"></a> Rebuild a full-text catalog  
 
-Run the Transact-SQL statement [ALTER FULLTEXT CATALOG ... REBUILD](
-../../t-sql/statements/alter-fulltext-catalog-transact-sql.md), or do the following things in SQL Server Management Studio (SSMS).
+Run the Transact-SQL statement [ALTER FULLTEXT CATALOG ... REBUILD](../../t-sql/statements/alter-fulltext-catalog-transact-sql.md), or do the following things in SQL Server Management Studio (SSMS).
 
 1.  In SSMS, in Object Explorer, expand the server, expand **Databases**, and then expand the database that contains the full-text catalog that you want to rebuild.  
   
@@ -105,8 +114,7 @@ Run the Transact-SQL statement [ALTER FULLTEXT CATALOG ... REBUILD](
   
 ##  <a name="removing"></a> Remove a full-text catalog from a database  
 
-Run the Transact-SQL statement [DROP FULLTEXT CATALOG](
-../../t-sql/statements/drop-fulltext-catalog-transact-sql.md), or do the following things in SQL Server Management Studio (SSMS).
+Run the Transact-SQL statement [DROP FULLTEXT CATALOG](../../t-sql/statements/drop-fulltext-catalog-transact-sql.md), or do the following things in SQL Server Management Studio (SSMS).
 
 1.  In SSMS, in Object Explorer, expand the server, expand **Databases**, and expand the database that contains the full-text catalog you want to remove.  
   
@@ -117,4 +125,6 @@ Run the Transact-SQL statement [DROP FULLTEXT CATALOG](
 4.  In the **Delete Objects** dialog box, click **OK**.  
 
 ## Next step
-[Create and Manage Full-Text Indexes](../../relational-databases/search/create-and-manage-full-text-indexes.md)
+
+> [!div class="nextstepaction"]
+> [Create and manage full-text indexes](create-and-manage-full-text-indexes.md)

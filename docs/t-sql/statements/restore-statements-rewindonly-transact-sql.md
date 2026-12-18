@@ -1,8 +1,8 @@
 ---
 title: "RESTORE REWINDONLY (Transact-SQL)"
 description: RESTORE Statements - REWINDONLY (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "08/10/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -80,18 +80,16 @@ FROM <backup_device> [ ,...n ]
  Specifies that the tape is not unloaded automatically from the tape drive after a RESTORE. NOUNLOAD remains set until UNLOAD is specified.  
   
 ## General Remarks  
- RESTORE REWINDONLY is an alternative to RESTORE LABELONLY FROM TAPE = \<name> WITH REWIND. You can get a list of opened tape drives from the [sys.dm_io_backup_tapes](../../relational-databases/system-dynamic-management-views/sys-dm-io-backup-tapes-transact-sql.md) dynamic management view.  
+ RESTORE REWINDONLY is an alternative to RESTORE LABELONLY FROM TAPE = \<name> WITH REWIND. You can get a list of opened tape drives from the [sys.dm_io_backup_tapes](../../relational-databases/system-dynamic-management-objects/sys-dm-io-backup-tapes-transact-sql.md) dynamic management view.  
   
 ## Security  
   
 ### Permissions  
  Any user may use RESTORE REWINDONLY.  
   
-## See Also  
- [BACKUP &#40;Transact-SQL&#41;](../../t-sql/statements/backup-transact-sql.md)   
- [Media Sets, Media Families, and Backup Sets &#40;SQL Server&#41;](../../relational-databases/backup-restore/media-sets-media-families-and-backup-sets-sql-server.md)   
- [RESTORE &#40;Transact-SQL&#41;](../../t-sql/statements/restore-statements-transact-sql.md)   
- [Backup History and Header Information &#40;SQL Server&#41;](../../relational-databases/backup-restore/backup-history-and-header-information-sql-server.md)  
-  
-  
+## Related content
 
+- [BACKUP (Transact-SQL)](backup-transact-sql.md)
+- [Media sets, media families, and backup sets (SQL Server)](../../relational-databases/backup-restore/media-sets-media-families-and-backup-sets-sql-server.md)
+- [RESTORE Statements (Transact-SQL)](restore-statements-transact-sql.md)
+- [Backup History and Header Information (SQL Server)](../../relational-databases/backup-restore/backup-history-and-header-information-sql-server.md)

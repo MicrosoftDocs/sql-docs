@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_column_privileges (Transact-SQL)"
 description: sp_column_privileges returns column privilege information for a single table in the current environment.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -85,6 +85,11 @@ Requires `SELECT` permission on the schema.
 
 The following example returns column privilege information for a specific column.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -101,4 +106,3 @@ EXECUTE sp_column_privileges
 - [GRANT (Transact-SQL)](../../t-sql/statements/grant-transact-sql.md)
 - [REVOKE (Transact-SQL)](../../t-sql/statements/revoke-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
-

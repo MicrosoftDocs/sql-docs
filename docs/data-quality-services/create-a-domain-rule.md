@@ -19,15 +19,19 @@ ms.custom:
 
   This topic describes how to create a domain rule in [!INCLUDE[ssDQSnoversion](../includes/ssdqsnoversion-md.md)] (DQS). A domain rule is a condition that is used to validate, correct, and standardize domain values. A domain rule must hold true across a domain in order for domain values to be considered accurate and conformant to business requirements. Domain rules can include validation rules that are used to validate domain values, but are not used to correct data in a data quality projects. Rules also include standardization rules that are applied against valid data and are used in data correction.  
   
-##  <a name="BeforeYouBegin"></a> Before You Begin  
+<a id="BeforeYouBegin"></a>
+<a id="Prerequisites"></a>
+
+## Prerequisites
+
+To create a domain rule, you must have a knowledge base and a domain opened in the Domain Management activity.  
   
-###  <a name="Prerequisites"></a> Prerequisites  
- To create a domain rule, you must have a knowledge base and a domain opened in the Domain Management activity.  
-  
-###  <a name="Security"></a> Security  
-  
-####  <a name="Permissions"></a> Permissions  
- You must have the dqs_kb_editor or the dqs_administrator role on the DQS_MAIN database to create a domain rule.  
+<a id="Security"></a>
+<a id="Permissions"></a>
+
+## Permissions
+
+You must have the dqs_kb_editor or the dqs_administrator role on the DQS_MAIN database to create a domain rule.  
   
 ##  <a name="Build"></a> Build Domain Rules  
   
@@ -46,7 +50,7 @@ ms.custom:
   
 6.  Select **Active** to specify that the rule will be run (the default), or deselect to prevent the rule from running.  
   
-7.  In the **Build a Rule** pane, select a condition from the drop-down list in the rule's clause box.  
+7.  In the **Build a Rule** pane, select a condition from the dropdown list in the rule's clause box.  
   
 8.  If the condition requires a value, enter the value in the associated text box.  
   
@@ -54,7 +58,7 @@ ms.custom:
   
 10. Select **AND** or **OR** as the operator.  
   
-11. Select a condition from the drop-down list and then enter a value for the operand, if required.  
+11. Select a condition from the dropdown list and then enter a value for the operand, if required.  
   
 12. To change the order in which the clauses appear in the list, select a clause and then click the up or down arrow. This will change the order in which they are executed, which could affect the results.  
   

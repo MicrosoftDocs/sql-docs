@@ -1,8 +1,8 @@
 ---
 title: "explore function (olapR)"
 description: "Allows for exploration of cube metadata."
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: 07/15/2019
 ms.service: sql
 ms.subservice: machine-learning
@@ -75,11 +75,6 @@ Arguments must be specified in order. For example: In order to explore hierarchi
 
 ## References
   See [execute2D](Execute2D.md) or [executeMD](ExecuteMD.md) for references.  
-
-
-## See also
-
-query, [OlapConnection](OlapConnection.md), [executeMD](ExecuteMD.md), [execute2D](Execute2D.md)
 
 
 ## Examples
@@ -160,3 +155,8 @@ query, [OlapConnection](OlapConnection.md), [executeMD](ExecuteMD.md), [execute2
   #--> Assembly Components
 ```
 
+## Related content
+
+- [OlapConnection: olapR OlapConnection Creation](OlapConnection.md)
+- [executeMD: olapR executeMD Methods](ExecuteMD.md)
+- [execute2D: olapR execute2D Methods](Execute2D.md)

@@ -3,7 +3,7 @@ title: "Create variable value files (Db2ToSQL)"
 description: A variable value file is an XML file comprising the parameter values of commands.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 09/24/2024
 ms.service: sql
 ms.subservice: ssma
@@ -61,4 +61,4 @@ For maintainability purposes, variables can be declared inside `variable-group` 
 ## Next step
 
 > [!div class="nextstepaction"]
-> [Create the Server Connection Files (Db2ToSQL)](creating-the-server-connection-files-db2tosql.md)
+> [Create the Server Connection Files](creating-the-server-connection-files-db2tosql.md)

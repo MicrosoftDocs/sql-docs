@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpremotelogin (Transact-SQL)"
 description: Reports information about remote logins for a particular remote server, or for all remote servers, defined on the local server.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -87,8 +87,8 @@ EXECUTE sp_helpremotelogin;
 
 ## Related content
 
-- [sp_addremotelogin (Transact-SQL)](sp-addremotelogin-transact-sql.md)
-- [sp_dropremotelogin (Transact-SQL)](sp-dropremotelogin-transact-sql.md)
-- [sp_helpserver (Transact-SQL)](sp-helpserver-transact-sql.md)
-- [sp_remoteoption (Transact-SQL)](sp-remoteoption-transact-sql.md)
+- [sys.sp_addremotelogin (Transact-SQL)](sp-addremotelogin-transact-sql.md)
+- [sys.sp_dropremotelogin (Transact-SQL)](sp-dropremotelogin-transact-sql.md)
+- [sys.sp_helpserver (Transact-SQL)](sp-helpserver-transact-sql.md)
+- [sys.sp_remoteoption (Transact-SQL)](sp-remoteoption-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

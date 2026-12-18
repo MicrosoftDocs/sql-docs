@@ -1,8 +1,8 @@
 ---
 title: "COLUMNPROPERTY (Transact-SQL)"
 description: "COLUMNPROPERTY (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "07/24/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -20,7 +20,7 @@ dev_langs:
   - "TSQL"
 ---
 # COLUMNPROPERTY (Transact-SQL)
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-fabricse-fabricdw-fabricsqldb.md)]
 
 This function returns column or parameter information.
   
@@ -84,6 +84,9 @@ When checking the deterministic property of a column, first test whether the col
 ## Examples  
 This example returns the length of the `LastName` column.
   
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql
 USE AdventureWorks2022;  
 GO  
@@ -99,9 +102,7 @@ Column Length
 50
 ```  
   
-## See also
-[Metadata Functions &#40;Transact-SQL&#41;](../../t-sql/functions/metadata-functions-transact-sql.md)  
-[TYPEPROPERTY &#40;Transact-SQL&#41;](../../t-sql/functions/typeproperty-transact-sql.md)
-  
-  
+## Related content
 
+- [Metadata functions (Transact-SQL)](metadata-functions-transact-sql.md)
+- [TYPEPROPERTY (Transact-SQL)](typeproperty-transact-sql.md)

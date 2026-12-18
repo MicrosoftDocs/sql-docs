@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_2579"
 description: "MSSQLSERVER_2579"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_requestpeerresponse (Transact-SQL)"
 description: sp_requestpeerresponse requests a response from every other node in a peer-to-peer topology.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -66,5 +66,5 @@ Only members of the **sysadmin** fixed server role or the **db_owner** fixed dat
 
 ## Related content
 
-- [sp_deletepeerrequesthistory (Transact-SQL)](sp-deletepeerrequesthistory-transact-sql.md)
-- [sp_helppeerrequests (Transact-SQL)](sp-helppeerrequests-transact-sql.md)
+- [sys.sp_deletepeerrequesthistory (Transact-SQL)](sp-deletepeerrequesthistory-transact-sql.md)
+- [sys.sp_helppeerrequests (Transact-SQL)](sp-helppeerrequests-transact-sql.md)

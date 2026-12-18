@@ -1,8 +1,8 @@
 ---
 title: "XML Input File Samples (DTA)"
 description: There are several sample XML input files that you can use with the dta command line tool to tune databases for improved query performance.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.date: 03/14/2017
 ms.service: sql
 ms.subservice: tools-other
@@ -25,6 +25,6 @@ This section contains sample XML input files that you can use with the **dta** c
 
 - [XML Input File Sample with User-specified Configuration &#40;DTA&#41;](../../tools/dta/xml-input-file-sample-with-user-specified-configuration-dta.md)  
 
-## See Also
+## Related content
 
-[Database Engine Tuning Advisor](../../relational-databases/performance/database-engine-tuning-advisor.md)
+- [Database Engine Tuning Advisor](../../relational-databases/performance/database-engine-tuning-advisor.md)

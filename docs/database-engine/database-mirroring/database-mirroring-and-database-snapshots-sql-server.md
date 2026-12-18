@@ -1,8 +1,8 @@
 ---
 title: "Database mirroring & database snapshots"
 description: Learn about the interoperability of using database snapshots with database mirroring to offload reporting in SQL Server.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/01/2017"
 ms.service: sql
 ms.subservice: database-mirroring
@@ -70,8 +70,7 @@ helpviewer_keywords:
 -   [Drop a Database Snapshot &#40;Transact-SQL&#41;](../../relational-databases/databases/drop-a-database-snapshot-transact-sql.md)  
   
   
-## See Also  
- [Database Snapshots &#40;SQL Server&#41;](../../relational-databases/databases/database-snapshots-sql-server.md)   
- [Connect Clients to a Database Mirroring Session &#40;SQL Server&#41;](../../database-engine/database-mirroring/connect-clients-to-a-database-mirroring-session-sql-server.md)  
-  
-  
+## Related content
+
+- [Database snapshots (SQL Server)](../../relational-databases/databases/database-snapshots-sql-server.md)
+- [Connect Clients to a Database Mirroring Session (SQL Server)](connect-clients-to-a-database-mirroring-session-sql-server.md)

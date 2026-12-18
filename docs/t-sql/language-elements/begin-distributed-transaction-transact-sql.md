@@ -1,8 +1,8 @@
 ---
 title: "BEGIN DISTRIBUTED TRANSACTION (Transact-SQL)"
 description: "BEGIN DISTRIBUTED TRANSACTION (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 09/21/2022
 ms.service: sql
 ms.subservice: t-sql
@@ -99,11 +99,11 @@ COMMIT TRANSACTION;
 GO
 ```
 
-## Next steps
+## Related content
 
-- [BEGIN TRANSACTION (Transact-SQL)](../../t-sql/language-elements/begin-transaction-transact-sql.md)
-- [COMMIT TRANSACTION (Transact-SQL)](../../t-sql/language-elements/commit-transaction-transact-sql.md)
-- [COMMIT WORK (Transact-SQL)](../../t-sql/language-elements/commit-work-transact-sql.md)
-- [ROLLBACK TRANSACTION (Transact-SQL)](../../t-sql/language-elements/rollback-transaction-transact-sql.md)
-- [ROLLBACK WORK (Transact-SQL)](../../t-sql/language-elements/rollback-work-transact-sql.md)
-- [SAVE TRANSACTION (Transact-SQL)](../../t-sql/language-elements/save-transaction-transact-sql.md)
+- [BEGIN TRANSACTION (Transact-SQL)](begin-transaction-transact-sql.md)
+- [COMMIT TRANSACTION (Transact-SQL)](commit-transaction-transact-sql.md)
+- [COMMIT WORK (Transact-SQL)](commit-work-transact-sql.md)
+- [ROLLBACK TRANSACTION (Transact-SQL)](rollback-transaction-transact-sql.md)
+- [ROLLBACK WORK (Transact-SQL)](rollback-work-transact-sql.md)
+- [SAVE TRANSACTION (Transact-SQL)](save-transaction-transact-sql.md)

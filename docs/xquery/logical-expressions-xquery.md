@@ -1,8 +1,8 @@
 ---
 title: "Logical Expressions (XQuery)"
 description: Learn about the logical expressions supported in XQuery.
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: xml
@@ -64,7 +64,6 @@ where ProductModelID=19
   
 ```  
   
-## See Also  
- [XQuery Expressions](../xquery/xquery-expressions.md)  
-  
-  
+## Related content
+
+- [XQuery Expressions](xquery-expressions.md)

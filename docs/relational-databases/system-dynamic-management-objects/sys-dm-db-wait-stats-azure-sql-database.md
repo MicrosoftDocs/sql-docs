@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_db_wait_stats"
 description: sys.dm_db_wait_stats returns information about all the waits encountered by threads that executed during operation.
-author: rwestMSFT
-ms.author: randolphwest
+author: bluefooted
+ms.author: pamela
 ms.date: 09/11/2025
 ms.service: azure-sql-database
 ms.topic: "reference"
@@ -253,7 +253,7 @@ Specific types of wait times during query execution can indicate bottlenecks or 
 |PREEMPTIVE_CLOSEBACKUPMEDIA|Occurs when the SQLOS scheduler switches to preemptive mode to close backup media.|  
 |PREEMPTIVE_CLOSEBACKUPTAPE|Occurs when the SQLOS scheduler switches to preemptive mode to close a tape backup device.|  
 |PREEMPTIVE_CLOSEBACKUPVDIDEVICE|Occurs when the SQLOS scheduler switches to preemptive mode to close a virtual backup device.|  
-|PREEMPTIVE_CLUSAPI_CLUSTERRESOURCECONTROL|Occurs when the SQLOS scheduler switches to preemptive mode to perform Windows failover cluster operations.|  
+|PREEMPTIVE_CLUSAPI_CLUSTERRESOURCECONTROL|Occurs when the SQLOS scheduler switches to preemptive mode to perform Windows Server failover cluster operations.|  
 |PREEMPTIVE_COM_COCREATEINSTANCE|Occurs when the SQLOS scheduler switches to preemptive mode to create a COM object.|  
 |PREEMPTIVE_HADR_LEASE_MECHANISM|Always On Availability Groups lease manager scheduling for CSS diagnostics.|  
 |PREEMPTIVE_SOSTESTING|[!INCLUDE[ssInternalOnly](../../includes/ssinternalonly-md.md)]|  
@@ -394,6 +394,6 @@ Specific types of wait times during query execution can indicate bottlenecks or 
   
 ## Related content
 
-- [sys.dm_os_sys_info](sys-dm-os-sys-info-transact-sql.md)    
-- [sys.dm_tran_locks](sys-dm-tran-locks-transact-sql.md)    
-- [sys.dm_os_waiting_tasks](sys-dm-os-waiting-tasks-transact-sql.md)    
+- [sys.dm_os_sys_info (Transact-SQL)](sys-dm-os-sys-info-transact-sql.md)
+- [sys.dm_tran_locks (Transact-SQL)](sys-dm-tran-locks-transact-sql.md)
+- [sys.dm_os_waiting_tasks (Transact-SQL)](sys-dm-os-waiting-tasks-transact-sql.md)

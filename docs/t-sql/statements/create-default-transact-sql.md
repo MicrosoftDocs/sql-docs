@@ -1,9 +1,9 @@
 ---
 title: "CREATE DEFAULT (Transact-SQL)"
 description: CREATE DEFAULT creates an object called a default, which specifies a value to be inserted into a column.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 10/20/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -92,6 +92,9 @@ To use `CREATE DEFAULT`, at a minimum, a user must have `CREATE DEFAULT` permiss
 
 The following example creates a character default called `unknown`.
 
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -125,9 +128,8 @@ EXECUTE sp_bindefault 'phonedflt', 'Person.PersonPhone.PhoneNumber';
 - [DROP RULE (Transact-SQL)](drop-rule-transact-sql.md)
 - [Expressions (Transact-SQL)](../language-elements/expressions-transact-sql.md)
 - [INSERT (Transact-SQL)](insert-transact-sql.md)
-- [sp_bindefault (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-bindefault-transact-sql.md)
-- [sp_help (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-help-transact-sql.md)
-- [sp_helptext (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-helptext-transact-sql.md)
-- [sp_rename (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-rename-transact-sql.md)
-- [sp_unbindefault (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-unbindefault-transact-sql.md)
-
+- [sys.sp_bindefault (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-bindefault-transact-sql.md)
+- [sys.sp_help (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-help-transact-sql.md)
+- [sys.sp_helptext (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-helptext-transact-sql.md)
+- [sys.sp_rename (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-rename-transact-sql.md)
+- [sys.sp_unbindefault (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-unbindefault-transact-sql.md)

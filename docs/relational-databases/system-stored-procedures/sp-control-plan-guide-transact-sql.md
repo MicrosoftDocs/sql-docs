@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_control_plan_guide (Transact-SQL)"
 description: The sp_control_plan_guide system stored procedure drops, enables, or disables a plan guide.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -150,6 +150,6 @@ EXECUTE sp_control_plan_guide N'DISABLE ALL';
 
 - [Database Engine stored procedures (Transact-SQL)](database-engine-stored-procedures-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
-- [sp_create_plan_guide (Transact-SQL)](sp-create-plan-guide-transact-sql.md)
+- [sys.sp_create_plan_guide (Transact-SQL)](sp-create-plan-guide-transact-sql.md)
 - [sys.plan_guides (Transact-SQL)](../system-catalog-views/sys-plan-guides-transact-sql.md)
 - [Plan Guides](../performance/plan-guides.md)

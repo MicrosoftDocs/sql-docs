@@ -1,8 +1,8 @@
 ---
 title: "Join Filters"
 description: "Join Filters"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -60,7 +60,7 @@ SalesOrderHeader.SalesOrderID = SalesOrderDetail.SalesOrderID
   
 -   Limit the number of tables in the join filter hierarchy.  
   
-     Join Filters can involve an unlimited number of tables, but filters with a large number of tables can significantly impact performance during merge processing. If you are generating join filters of five or more tables, consider other solutions: do not filter tables that are small, not subject to change, or are primarily lookup tables. Use join filters only between tables that must be partitioned among subscriptions.  
+     Join Filters can involve an unlimited number of tables, but filters with a large number of tables can significantly affect performance during merge processing. If you are generating join filters of five or more tables, consider other solutions: do not filter tables that are small, not subject to change, or are primarily lookup tables. Use join filters only between tables that must be partitioned among subscriptions.  
   
 -   Set the **join unique key** option to **True** where appropriate.  
   
@@ -82,5 +82,5 @@ SalesOrderHeader.SalesOrderID = SalesOrderDetail.SalesOrderID
   
 ## Related content
 
-- [Filter Published Data for Merge Replication](../../../relational-databases/replication/merge/filter-published-data-for-merge-replication.md)
-- [Parameterized Row Filters](../../../relational-databases/replication/merge/parameterized-filters-parameterized-row-filters.md)
+- [Filter Published Data for Merge Replication](filter-published-data-for-merge-replication.md)
+- [Parameterized Filters - Parameterized Row Filters](parameterized-filters-parameterized-row-filters.md)

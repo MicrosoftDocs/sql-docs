@@ -3,7 +3,7 @@ title: "Azure SQL SKU Sizing Recommendation (Preview) for Db2 Workloads (Db2ToSQ
 description: Learn how to use the builtin SKU sizing recommendation engine to get the ideal Azure SQL target when migrating a Db2 database.
 author: subhojit-msft
 ms.author: subasak
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 10/27/2025
 ms.service: sql
 ms.subservice: ssma
@@ -83,4 +83,4 @@ The report includes:
 
 - [Migration guide: IBM Db2 to Azure SQL Database](/azure/azure-sql/migration-guides/database/db2-to-sql-database-guide)
 - [Migration guide: IBM Db2 to SQL Server on Azure VM](/azure/azure-sql/migration-guides/virtual-machines/db2-to-sql-on-azure-vm-guide)
-- [Migrate Db2 Databases to SQL Server (Db2ToSQL)](migrating-db2-databases-to-sql-server-db2tosql.md)
+- [Migrate Db2 databases to SQL Server](migrating-db2-databases-to-sql-server-db2tosql.md)

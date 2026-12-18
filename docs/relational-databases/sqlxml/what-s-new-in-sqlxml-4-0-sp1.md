@@ -1,8 +1,8 @@
 ---
 title: "What's New in SQLXML 4.0 SP1"
 description: View a summary of the updates and enhancements in SQLXML 4.0 SP1 with links to more detailed information.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/17/2017"
 ms.service: sql
 ms.subservice: xml
@@ -187,7 +187,7 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
     ```  
   
 ## Migration Issues  
- The following are issues that could impact migration of your legacy SQLXML applications to SQLXML 4.0.  
+ The following are issues that could affect migration of your legacy SQLXML applications to SQLXML 4.0.  
   
 ### ADO and SQLXML 4.0 Queries  
  In earlier versions of SQLXML, support for URL-based query execution using IIS virtual directories and the SQLXML ISAPI filter was provided. For applications that use SQLXML 4.0, this support is no longer available.  

@@ -1,9 +1,9 @@
 ---
 title: "sp_add_alert (Transact-SQL)"
 description: "sp_add_alert (Transact-SQL)"
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -218,7 +218,7 @@ GO
 ## Related content
 
 - [sp_add_notification (Transact-SQL)](sp-add-notification-transact-sql.md)
-- [sp_altermessage (Transact-SQL)](sp-altermessage-transact-sql.md)
+- [sys.sp_altermessage (Transact-SQL)](sp-altermessage-transact-sql.md)
 - [sp_delete_alert (Transact-SQL)](sp-delete-alert-transact-sql.md)
 - [sp_help_alert (Transact-SQL)](sp-help-alert-transact-sql.md)
 - [sp_update_alert (Transact-SQL)](sp-update-alert-transact-sql.md)

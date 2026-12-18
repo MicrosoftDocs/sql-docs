@@ -3,7 +3,7 @@ title: "Installing SSMA  for Oracle (OracleToSQL)"
 description: Use these articles to install, upgrade, and uninstall SQL Server Migration Assistant (SSMA) for Oracle, which includes a client application and an extension pack.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 07/10/2023
 ms.service: sql
 ms.subservice: ssma
@@ -31,6 +31,6 @@ If you want to upgrade to a later version of SSMA for Oracle, you must first uni
 | [Installing SSMA Components on SQL Server (OracleToSQL)](installing-ssma-components-on-sql-server-oracletosql.md) | Provides information about and instructions for installing the extension pack on instances of [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)]. |
 | [Removing SSMA for Oracle Components (OracleToSQL)](removing-ssma-for-oracle-components-oracletosql.md) | Provides instructions for uninstalling the client program and extension pack. |
 
-## See also
+## Related content
 
-- [Migrating Oracle Databases to SQL Server (OracleToSQL)](migrating-oracle-databases-to-sql-server-oracletosql.md)
+- [Migrate Oracle Databases to SQL Server](migrating-oracle-databases-to-sql-server-oracletosql.md)

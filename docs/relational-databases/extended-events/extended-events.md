@@ -3,7 +3,7 @@ title: Extended Events Overview - SQL Server, Azure SQL Database, Azure SQL Mana
 description: Extended Events is a lightweight feature that collects detailed data necessary to monitor and troubleshoot database engine performance in SQL Server, Azure SQL Database, Azure SQL Managed Instance, and SQL database in Fabric.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest, dfurman
+ms.reviewer: dfurman
 ms.date: 10/02/2025
 ms.service: sql
 ms.subservice: xevents
@@ -138,42 +138,42 @@ Extended Events provides several [catalog views](../system-catalog-views/catalog
 
 ## Extended Events dynamic management views
 
-Extended Events provides several [dynamic management views (DMVs)](../system-dynamic-management-views/extended-events-dynamic-management-views.md). DMVs return information about *active* (started) event sessions, such as session and target statistics.
+Extended Events provides several [dynamic management views (DMVs)](../system-dynamic-management-objects/extended-events-dynamic-management-views.md). DMVs return information about *active* (started) event sessions, such as session and target statistics.
 
 # [Azure SQL Database and SQL database in Fabric](#tab/sqldb)
 
 | Name of DMV | Description |
 | --- | --- |
-| [sys.dm_xe_database_session_event_actions](../system-dynamic-management-views/sys-dm-xe-database-session-event-actions-azure-sql-database.md) | Returns information about database-scoped event session actions. |
-| [sys.dm_xe_database_session_events](../system-dynamic-management-views/sys-dm-xe-database-session-events-azure-sql-database.md) | Returns information about database-scoped event session events. |
-| [sys.dm_xe_database_session_object_columns](../system-dynamic-management-views/sys-dm-xe-database-session-object-columns-azure-sql-database.md) | Shows the configuration values for objects that are bound to a database-scoped session. |
-| [sys.dm_xe_database_session_targets](../system-dynamic-management-views/sys-dm-xe-database-session-targets-azure-sql-database.md) | Returns information about database-scoped event session targets. |
-| [sys.dm_xe_database_sessions](../system-dynamic-management-views/sys-dm-xe-database-sessions-azure-sql-database.md) | Returns a row for each database-scoped event session running in the current database. |
+| [sys.dm_xe_database_session_event_actions](../system-dynamic-management-objects/sys-dm-xe-database-session-event-actions-azure-sql-database.md) | Returns information about database-scoped event session actions. |
+| [sys.dm_xe_database_session_events](../system-dynamic-management-objects/sys-dm-xe-database-session-events-azure-sql-database.md) | Returns information about database-scoped event session events. |
+| [sys.dm_xe_database_session_object_columns](../system-dynamic-management-objects/sys-dm-xe-database-session-object-columns-azure-sql-database.md) | Shows the configuration values for objects that are bound to a database-scoped session. |
+| [sys.dm_xe_database_session_targets](../system-dynamic-management-objects/sys-dm-xe-database-session-targets-azure-sql-database.md) | Returns information about database-scoped event session targets. |
+| [sys.dm_xe_database_sessions](../system-dynamic-management-objects/sys-dm-xe-database-sessions-azure-sql-database.md) | Returns a row for each database-scoped event session running in the current database. |
 
 # [Azure SQL Managed Instance](#tab/sqlmi)
 
 | Name of DMV | Description |
 | --- | --- |
-| [sys.dm_xe_session_event_actions](../system-dynamic-management-views/sys-dm-xe-session-event-actions-transact-sql.md) | Returns information about server-scoped event session actions. |
-| [sys.dm_xe_session_events](../system-dynamic-management-views/sys-dm-xe-session-events-transact-sql.md) | Returns information about server-scoped event session events. |
-| [sys.dm_xe_session_object_columns](../system-dynamic-management-views/sys-dm-xe-session-object-columns-transact-sql.md) | Shows the configuration values for objects that are bound to a server-scoped session. |
-| [sys.dm_xe_session_targets](../system-dynamic-management-views/sys-dm-xe-session-targets-transact-sql.md) | Returns information about server-scoped event session targets. |
-| [sys.dm_xe_sessions](../system-dynamic-management-views/sys-dm-xe-sessions-transact-sql.md) | Returns a row for each server-scoped event session running on the server. |
-| [sys.dm_xe_database_session_event_actions](../system-dynamic-management-views/sys-dm-xe-database-session-event-actions-azure-sql-database.md) | Returns information about database-scoped event session actions. |
-| [sys.dm_xe_database_session_events](../system-dynamic-management-views/sys-dm-xe-database-session-events-azure-sql-database.md) | Returns information about database-scoped event session events. |
-| [sys.dm_xe_database_session_object_columns](../system-dynamic-management-views/sys-dm-xe-database-session-object-columns-azure-sql-database.md) | Shows the configuration values for objects that are bound to a database-scoped session. |
-| [sys.dm_xe_database_session_targets](../system-dynamic-management-views/sys-dm-xe-database-session-targets-azure-sql-database.md) | Returns information about database-scoped event session targets. |
-| [sys.dm_xe_database_sessions](../system-dynamic-management-views/sys-dm-xe-database-sessions-azure-sql-database.md) | Returns a row for each database-scoped event session running in the current database. |
+| [sys.dm_xe_session_event_actions](../system-dynamic-management-objects/sys-dm-xe-session-event-actions-transact-sql.md) | Returns information about server-scoped event session actions. |
+| [sys.dm_xe_session_events](../system-dynamic-management-objects/sys-dm-xe-session-events-transact-sql.md) | Returns information about server-scoped event session events. |
+| [sys.dm_xe_session_object_columns](../system-dynamic-management-objects/sys-dm-xe-session-object-columns-transact-sql.md) | Shows the configuration values for objects that are bound to a server-scoped session. |
+| [sys.dm_xe_session_targets](../system-dynamic-management-objects/sys-dm-xe-session-targets-transact-sql.md) | Returns information about server-scoped event session targets. |
+| [sys.dm_xe_sessions](../system-dynamic-management-objects/sys-dm-xe-sessions-transact-sql.md) | Returns a row for each server-scoped event session running on the server. |
+| [sys.dm_xe_database_session_event_actions](../system-dynamic-management-objects/sys-dm-xe-database-session-event-actions-azure-sql-database.md) | Returns information about database-scoped event session actions. |
+| [sys.dm_xe_database_session_events](../system-dynamic-management-objects/sys-dm-xe-database-session-events-azure-sql-database.md) | Returns information about database-scoped event session events. |
+| [sys.dm_xe_database_session_object_columns](../system-dynamic-management-objects/sys-dm-xe-database-session-object-columns-azure-sql-database.md) | Shows the configuration values for objects that are bound to a database-scoped session. |
+| [sys.dm_xe_database_session_targets](../system-dynamic-management-objects/sys-dm-xe-database-session-targets-azure-sql-database.md) | Returns information about database-scoped event session targets. |
+| [sys.dm_xe_database_sessions](../system-dynamic-management-objects/sys-dm-xe-database-sessions-azure-sql-database.md) | Returns a row for each database-scoped event session running in the current database. |
 
 # [SQL Server](#tab/sqlserver)
 
 | Name of DMV | Description |
 | --- | --- |
-| [sys.dm_xe_session_event_actions](../system-dynamic-management-views/sys-dm-xe-session-event-actions-transact-sql.md) | Returns information about server-scoped event session actions. |
-| [sys.dm_xe_session_events](../system-dynamic-management-views/sys-dm-xe-session-events-transact-sql.md) | Returns information about server-scoped event session events. |
-| [sys.dm_xe_session_object_columns](../system-dynamic-management-views/sys-dm-xe-session-object-columns-transact-sql.md) | Shows the configuration values for objects that are bound to a server-scoped session. |
-| [sys.dm_xe_session_targets](../system-dynamic-management-views/sys-dm-xe-session-targets-transact-sql.md) | Returns information about server-scoped event session targets. |
-| [sys.dm_xe_sessions](../system-dynamic-management-views/sys-dm-xe-sessions-transact-sql.md) | Returns a row for each server-scoped event session running on the server. |
+| [sys.dm_xe_session_event_actions](../system-dynamic-management-objects/sys-dm-xe-session-event-actions-transact-sql.md) | Returns information about server-scoped event session actions. |
+| [sys.dm_xe_session_events](../system-dynamic-management-objects/sys-dm-xe-session-events-transact-sql.md) | Returns information about server-scoped event session events. |
+| [sys.dm_xe_session_object_columns](../system-dynamic-management-objects/sys-dm-xe-session-object-columns-transact-sql.md) | Shows the configuration values for objects that are bound to a server-scoped session. |
+| [sys.dm_xe_session_targets](../system-dynamic-management-objects/sys-dm-xe-session-targets-transact-sql.md) | Returns information about server-scoped event session targets. |
+| [sys.dm_xe_sessions](../system-dynamic-management-objects/sys-dm-xe-sessions-transact-sql.md) | Returns a row for each server-scoped event session running on the server. |
 
 ---
 
@@ -251,10 +251,10 @@ All of these permissions are included in the `CONTROL` permission on the databas
 
 ## Related content
 
-- [Extended Events Dynamic Management Views](../system-dynamic-management-views/extended-events-dynamic-management-views.md)
+- [Extended Events Dynamic Management Views](../system-dynamic-management-objects/extended-events-dynamic-management-views.md)
 - [Extended Events Catalog Views (Transact-SQL)](../system-catalog-views/extended-events-catalog-views-transact-sql.md)
 - [SQL Mysteries: Causality tracking vs Event Sequence for XEvent Sessions](https://techcommunity.microsoft.com/blog/sqlserver/sql-mysteries-causality-tracking-vs-event-sequence-for-xevent-sessions/3198826)
-- [Analyze and prevent deadlocks in Azure SQL Database and Fabric SQL database](/azure/azure-sql/database/analyze-prevent-deadlocks)
+- [Analyze and prevent deadlocks in Azure SQL Database and SQL database in Fabric](/azure/azure-sql/database/analyze-prevent-deadlocks)
 - [Quickstart: Extended Events](quick-start-extended-events-in-sql-server.md)
 - [Create an event session with an event_file target in Azure Storage](/azure/azure-sql/database/xevent-code-event-file)
 - [Extended Events in Azure SQL](/azure/azure-sql/database/xevent-db-diff-from-svr)

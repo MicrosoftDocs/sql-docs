@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_refreshsubscriptions (Transact-SQL)"
 description: sp_refreshsubscriptions adds subscriptions to new articles for all the existing Subscribers to an immediate-updating publication.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -63,5 +63,5 @@ Only members of the **sysadmin** fixed server role or the **db_owner** fixed dat
 
 ## Related content
 
-- [sp_addarticle (Transact-SQL)](sp-addarticle-transact-sql.md)
+- [sys.sp_addarticle (Transact-SQL)](sp-addarticle-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

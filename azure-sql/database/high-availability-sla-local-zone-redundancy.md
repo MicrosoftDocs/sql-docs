@@ -4,8 +4,8 @@ titleSuffix: Azure SQL Database
 description: Learn about the architecture of Azure SQL Database that achieves availability through local redundancy, and high availability through zone redundancy.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: mathoma, randolphwest, peskount, mahyon
-ms.date: 10/21/2025
+ms.reviewer: peskount, mahyon
+ms.date: 10/23/2026
 ms.service: azure-sql-database
 ms.subservice: high-availability
 ms.topic: concept-article
@@ -248,13 +248,13 @@ To check the `ZoneRedundant` property of the `master` database, use the Azure Po
 
 ## Test application fault resiliency
 
-High availability is a fundamental part of the SQL Database platform that works transparently for your database application. However, we recognize that you might want to test how the automatic failover operations initiated during planned or unplanned events would impact an application before you deploy it to production. You can manually trigger a failover by calling a special API to restart a database, or an elastic pool. In the case of a zone-redundant serverless or provisioned General Purpose database or elastic pool, the API call would result in redirecting client connections to the new primary in an Availability Zone different from the Availability Zone of the old primary. So in addition to testing how failover impacts existing database sessions, you can also verify if it changes the end-to-end performance due to changes in network latency. Because the restart operation is intrusive and a large number of them could stress the platform, only one failover call is allowed every 15 minutes for each database or elastic pool.
+High availability is a fundamental part of the SQL Database platform that works transparently for your database application. However, we recognize that you might want to test how the automatic failover operations initiated during planned or unplanned events would affect an application before you deploy it to production. You can manually trigger a failover by calling a special API to restart a database, or an elastic pool. In the case of a zone-redundant serverless or provisioned General Purpose database or elastic pool, the API call would result in redirecting client connections to the new primary in an Availability Zone different from the Availability Zone of the old primary. So in addition to testing how failover affects existing database sessions, you can also verify if it changes the end-to-end performance due to changes in network latency. Because the restart operation is intrusive and a large number of them could stress the platform, only one failover call is allowed every 15 minutes for each database or elastic pool.
 
 For more on Azure SQL Database high availability and disaster recovery, review the [High availability and disaster recovery checklist - Azure SQL Database](high-availability-disaster-recovery-checklist.md).
 
 A failover can be initiated using PowerShell, REST API, or Azure CLI:
 
-| Deployment type | PowerShell | REST API | Azure CLI | Portal (Preview) |
+| Deployment type | PowerShell | REST API | Azure CLI | Portal |
 | :--- | :--- | :--- | :--- | :--- |
 | Database | [Invoke-AzSqlDatabaseFailover](/powershell/module/az.sql/invoke-azsqldatabasefailover) | [Database failover](/rest/api/sql/databases/failover) | [az rest](/cli/azure/reference-index#az-rest) might be used to invoke a REST API call from Azure CLI | [Settings > Maintenance > Restart](restart-database.md) |
 | Elastic pool | [Invoke-AzSqlElasticPoolFailover](/powershell/module/az.sql/invoke-azsqlelasticpoolfailover) | [Elastic pool failover](/rest/api/sql/elastic-pools/failover) | [az rest](/cli/azure/reference-index#az-rest) might be used to invoke a REST API call from Azure CLI | [Settings > Maintenance > Restart](restart-database.md) |

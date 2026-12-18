@@ -1,8 +1,8 @@
 ---
 title: "SQL Server Browser Service (Database Engine and SSAS)"
 description: Learn about SQL Server Browser. This service listens for requests for SQL Server resources and provides information about installed SQL Server instances.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -152,6 +152,6 @@ To communicate with the SQL Server Browser service on a server behind a firewall
 
 ## Related content
 
-- [Network Protocols and Network Libraries](../../sql-server/install/network-protocols-and-network-libraries.md)
-- [Connecting Using IPv6](../../tools/configuration-manager/connecting-using-ipv6.md)
+- [Network protocols and network libraries](../../sql-server/install/network-protocols-and-network-libraries.md)
+- [Connect using IPv6](../../tools/configuration-manager/connecting-using-ipv6.md)
 - [Enable or disable a server network protocol](enable-or-disable-a-server-network-protocol.md)

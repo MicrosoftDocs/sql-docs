@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_fts_semantic_similarity_population (Transact-SQL)"
 description: sys.dm_fts_semantic_similarity_population (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "02/27/2023"
 ms.service: sql
 ms.subservice: system-objects
@@ -62,5 +62,6 @@ SELECT * FROM sys.dm_fts_semantic_similarity_population;
 GO  
 ```  
 
-## See also  
- [Manage and Monitor Semantic Search](../search/manage-and-monitor-semantic-search.md)
+## Related content
+
+- [Manage and monitor Semantic Search](../search/manage-and-monitor-semantic-search.md)

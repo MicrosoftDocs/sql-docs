@@ -1,9 +1,9 @@
 ---
 title: "xp_enumgroups (Transact-SQL)"
 description: "Provides a list of local Microsoft Windows groups or a list of global groups that are defined in a specified Windows domain."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -67,9 +67,9 @@ EXECUTE xp_enumgroups 'sales';
 
 ## Related content
 
-- [sp_grantlogin (Transact-SQL)](sp-grantlogin-transact-sql.md)
-- [sp_revokelogin (Transact-SQL)](sp-revokelogin-transact-sql.md)
+- [sys.sp_grantlogin (Transact-SQL)](sp-grantlogin-transact-sql.md)
+- [sys.sp_revokelogin (Transact-SQL)](sp-revokelogin-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
 - [General extended stored procedures (Transact-SQL)](general-extended-stored-procedures-transact-sql.md)
 - [xp_loginconfig (Transact-SQL)](xp-loginconfig-transact-sql.md)
-- [xp_logininfo (Transact-SQL)](xp-logininfo-transact-sql.md)
+- [sys.xp_logininfo (Transact-SQL)](xp-logininfo-transact-sql.md)

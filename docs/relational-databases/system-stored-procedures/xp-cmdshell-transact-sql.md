@@ -1,9 +1,9 @@
 ---
 title: "xp_cmdshell (Transact-SQL)"
 description: "Spawns a Windows command shell and passes in a string for execution. Any output is returned as rows of text."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -186,6 +186,6 @@ EXECUTE master..xp_cmdshell @cmd;
 ## Related content
 
 - [General extended stored procedures (Transact-SQL)](general-extended-stored-procedures-transact-sql.md)
-- [xp_cmdshell (server configuration option)](../../database-engine/configure-windows/xp-cmdshell-server-configuration-option.md)
+- [Server configuration: xp_cmdshell](../../database-engine/configure-windows/xp-cmdshell-server-configuration-option.md)
 - [Surface area configuration](../security/surface-area-configuration.md)
 - [sp_xp_cmdshell_proxy_account (Transact-SQL)](sp-xp-cmdshell-proxy-account-transact-sql.md)

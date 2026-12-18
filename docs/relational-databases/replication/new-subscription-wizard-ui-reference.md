@@ -1,8 +1,8 @@
 ---
 title: "New Subscription Wizard (UI Reference)"
 description: "New Subscription Wizard (UI Reference)"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -39,6 +39,6 @@ This section provides information on the following pages of the New Subscription
   
 ## Related content
 
-- [Create a Pull Subscription](../../relational-databases/replication/create-a-pull-subscription.md)
-- [Create a Push Subscription](../../relational-databases/replication/create-a-push-subscription.md)
-- [Subscribe to Publications](../../relational-databases/replication/subscribe-to-publications.md)
+- [Create a Pull Subscription](create-a-pull-subscription.md)
+- [Create a push subscription](create-a-push-subscription.md)
+- [Subscribe to Publications](subscribe-to-publications.md)

@@ -31,7 +31,7 @@ f1_keywords:
  To change the data type, click in the **Data Type** column and select a different data type. Only data types that are compatible with the original data type are available.  
   
 > [!NOTE]  
->  If no additional data types can be selected, the drop-down list is not available.  
+>  If no additional data types can be selected, the dropdown list is not available.  
   
  **Change the Security Role**  
   
@@ -41,8 +41,7 @@ f1_keywords:
   
  In the **Capture Instance** field enter a name for the capture instance.  
   
-## See Also  
- [How to Create the SQL Server Change Database Instance](../../integration-services/change-data-capture/how-to-create-the-sql-server-change-database-instance.md)   
- [Select Oracle Tables and Columns](../../integration-services/change-data-capture/select-oracle-tables-and-columns.md)  
-  
-  
+## Related content
+
+- [How to Create the SQL Server Change Database Instance](how-to-create-the-sql-server-change-database-instance.md)
+- [Select Oracle Tables and Columns](select-oracle-tables-and-columns.md)

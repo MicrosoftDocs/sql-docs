@@ -1,8 +1,8 @@
 ---
 title: "Fetching Result Data"
 description: "Fetching Result Data"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -21,7 +21,7 @@ helpviewer_keywords:
   - "SQLGetData function"
 ---
 # Fetching Result Data
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   An ODBC application has three options for fetching result data.  
   
@@ -53,7 +53,6 @@ helpviewer_keywords:
   
  This optimization can be applied to applications so that no **text**, **ntext**, or **image** data is displayed while a user is scrolling up and down a cursor. After the user selects a row, the application can call **SQLGetData** to retrieve the **text**, **ntext**, or **image** data. This saves transmitting the **text**, **ntext**, or **image** data for any of the rows the user does not select and can save the transmission of very large amounts of data.  
   
-## See Also  
- [Processing Results &#40;ODBC&#41;](../../relational-databases/native-client-odbc-results/processing-results-odbc.md)  
-  
-  
+## Related content
+
+- [Processing Results (ODBC)](processing-results-odbc.md)

@@ -1,8 +1,8 @@
 ---
 title: "Publishing stored procedure execution (Transactional)"
 description: Learn how to include stored procedures that execute at the Publisher and affect published tables in your Transactional publication as stored procedure execution articles.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -90,4 +90,4 @@ COMMIT TRANSACTION T2
   
 ## Related content
 
-- [Article Options for Transactional Replication](../../../relational-databases/replication/transactional/article-options-for-transactional-replication.md)
+- [Article Options for Transactional Replication](article-options-for-transactional-replication.md)

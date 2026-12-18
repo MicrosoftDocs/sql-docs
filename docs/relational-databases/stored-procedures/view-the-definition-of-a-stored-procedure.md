@@ -3,7 +3,7 @@ title: "View the definition of a stored procedure"
 description: Learn how to view the definition of procedure in Object Explorer and by using a system stored procedure, system function, and object catalog view in the Query Editor.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.date: 07/19/2024
+ms.date: 09/30/2026
 ms.service: sql
 ms.subservice: stored-procedures
 ms.topic: how-to
@@ -14,11 +14,12 @@ helpviewer_keywords:
   - "definition of stored procedure"
   - "viewing stored procedures"
   - "displaying stored procedures"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # View the definition of a stored procedure
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics 
+FabricDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricdw-fabricsqldb.md)]
 
 ## View the definition of a stored procedure
 
@@ -58,6 +59,11 @@ In T-SQL, you can use one of the following three commands:
   
 1. In the query window, enter the following statement that uses the `sp_helptext` system stored procedure. Change the database name and stored procedure name to reference the database and stored procedure that you want.  
   
+    ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+    > [!NOTE]
+    > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+    ::: moniker-end
+
     ```sql  
     USE AdventureWorks2022;  
     GO  
@@ -98,7 +104,7 @@ In T-SQL, you can use one of the following three commands:
   
 ## Related content
 
-- [Create a Stored Procedure](../../relational-databases/stored-procedures/create-a-stored-procedure.md)
-- [Modify a Stored Procedure](../../relational-databases/stored-procedures/modify-a-stored-procedure.md)
-- [Delete a Stored Procedure](../../relational-databases/stored-procedures/delete-a-stored-procedure.md)
-- [Rename a Stored Procedure](../../relational-databases/stored-procedures/rename-a-stored-procedure.md)
+- [Create a stored procedure](create-a-stored-procedure.md)
+- [Modify a stored procedure](modify-a-stored-procedure.md)
+- [Delete a stored procedure](delete-a-stored-procedure.md)
+- [Rename a Stored Procedure](rename-a-stored-procedure.md)

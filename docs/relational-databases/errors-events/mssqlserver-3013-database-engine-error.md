@@ -1,9 +1,9 @@
 ---
 title: MSSQLSERVER_3013
 description: "MSSQLSERVER_3013"
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: sureshka, mathoma
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: sureshka
 ms.date: 03/23/2023
 ms.service: sql
 ms.subservice: supportability
@@ -157,6 +157,6 @@ RESTORE DATABASE is terminating abnormally.
 If you encounter errors such as 4303 together with 3013, find an alternative good backup to restore. Also check the stability of the storage media where backups are placed and repair as necessary.
 
 
-## See also
+## Related content
 
-- [Troubleshoot SQL Server backup and restore operations](/troubleshoot/sql/database-engine/backup-restore/backup-restore-operations).
+- [Troubleshoot SQL Server backup and restore operations](/troubleshoot/sql/database-engine/backup-restore/backup-restore-operations)

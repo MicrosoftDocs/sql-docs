@@ -3,7 +3,7 @@ title: "Project Settings (Conversion) (Db2ToSQL)"
 description: Customize how SSMA converts Db2 syntax to SQL Server syntax.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 09/24/2024
 ms.service: sql
 ms.subservice: ssma
@@ -495,4 +495,4 @@ Visible only when the Convert Sequence Generator is set to **using column identi
 
 ## Related content
 
-- [User interface reference (Db2ToSQL)](user-interface-reference-db2tosql.md)
+- [User interface reference](user-interface-reference-db2tosql.md)

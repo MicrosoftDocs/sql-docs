@@ -3,7 +3,7 @@ title: Long-Term Backup Retention
 description: Learn how to store and restore automated backups on separate Azure Blob storage containers for Azure SQL Managed Instance by using the Azure portal, Azure CLI, and PowerShell.
 author: Stralle
 ms.author: strrodic
-ms.reviewer: mathoma, wiassaf
+ms.reviewer: wiassaf
 ms.date: 09/15/2025
 ms.service: azure-sql-managed-instance
 ms.subservice: backup-restore
@@ -11,7 +11,6 @@ ms.topic: how-to
 ms.custom:
   - devx-track-azurepowershell
   - devx-track-azurecli
-  - build-2024
   - sfi-image-nochange
 ---
 # Manage Azure SQL Managed Instance long-term backup retention

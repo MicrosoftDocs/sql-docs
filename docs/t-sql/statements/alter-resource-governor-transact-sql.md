@@ -1,8 +1,8 @@
 ---
 title: "ALTER RESOURCE GOVERNOR (Transact-SQL)"
 description: ALTER RESOURCE GOVERNOR (Transact-SQL)
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.reviewer: dfurman
 ms.date: 02/17/2025
 ms.service: sql
@@ -74,7 +74,7 @@ Registers the classification function specified by *schema_name.function_name*. 
 
 **Applies to**: [!INCLUDE[ssSQL14](../../includes/sssql14-md.md)] and later.
 
-Sets the maximum queued I/O operations per disk volume. These I/O operations can be reads or writes of any size. The maximum value for `MAX_OUTSTANDING_IO_PER_VOLUME` is 100. The value isn't a percentage. This setting is designed to tune IO resource governance to the IO characteristics of a disk volume. It provides a system-level safety check that allows the [!INCLUDE[ssDE](../../includes/ssde-md.md)] to meet the `MIN_IOPS_PER_VOLUME` setting specified for resource pools even if other pools have the `MAX_IOPS_PER_VOLUME` setting set to unlimited. For more information, see [CREATE RESOURCE POOL](../../t-sql/statements/create-resource-pool-transact-sql.md).
+Sets the maximum queued I/O operations per disk volume. These I/O operations can be reads or writes of any size. The maximum value for `MAX_OUTSTANDING_IO_PER_VOLUME` is 100. The value isn't a percentage. This setting is designed to tune IO resource governance to the IO characteristics of a disk volume. It provides a system-level safety check that allows the [!INCLUDE[ssDE](../../includes/ssde-md.md)] to meet the `MIN_IOPS_PER_VOLUME` setting specified for resource pools even if other pools have the `MAX_IOPS_PER_VOLUME` setting set to unlimited. For more information, see [CREATE RESOURCE POOL](create-resource-pool-transact-sql.md).
 
 #### DISABLE
 
@@ -89,13 +89,13 @@ Disables resource governor. Disabling resource governor has the following result
 
 #### RESET STATISTICS
 
-Resets statistics on all workload groups and resource pools exposed in [sys.dm_resource_governor_workload_groups](../../relational-databases/system-dynamic-management-views/sys-dm-resource-governor-workload-groups-transact-sql.md) and [sys.dm_resource_governor_resource_pools](../../relational-databases/system-dynamic-management-views/sys-dm-resource-governor-resource-pools-transact-sql.md).
+Resets statistics on all workload groups and resource pools exposed in [sys.dm_resource_governor_workload_groups](../../relational-databases/system-dynamic-management-objects/sys-dm-resource-governor-workload-groups-transact-sql.md) and [sys.dm_resource_governor_resource_pools](../../relational-databases/system-dynamic-management-objects/sys-dm-resource-governor-resource-pools-transact-sql.md).
 
 ## Remarks
 
 `ALTER RESOURCE GOVERNOR` can't be used inside a user transaction.
 
-The `RECONFIGURE` parameter is part of the resource governor syntax. It shouldn't be confused with [RECONFIGURE](../../t-sql/language-elements/reconfigure-transact-sql.md), which is a separate DDL statement.
+The `RECONFIGURE` parameter is part of the resource governor syntax. It shouldn't be confused with [RECONFIGURE](../language-elements/reconfigure-transact-sql.md), which is a separate DDL statement.
 
 For more information, see [Resource governor](../../relational-databases/resource-governor/resource-governor.md).
 
@@ -185,15 +185,15 @@ ALTER RESOURCE GOVERNOR WITH (MAX_OUTSTANDING_IO_PER_VOLUME = 20);
 ## Related content
 
 - [Resource governor](../../relational-databases/resource-governor/resource-governor.md)
-- [Resource governor configuration examples and best practices](../../relational-databases/resource-governor/resource-governor-walkthrough.md)
-- [CREATE RESOURCE POOL](../../t-sql/statements/create-resource-pool-transact-sql.md)
-- [ALTER RESOURCE POOL](../../t-sql/statements/alter-resource-pool-transact-sql.md)
-- [DROP RESOURCE POOL](../../t-sql/statements/drop-resource-pool-transact-sql.md)
-- [CREATE EXTERNAL RESOURCE POOL](../../t-sql/statements/create-external-resource-pool-transact-sql.md)
-- [DROP EXTERNAL RESOURCE POOL](../../t-sql/statements/drop-external-resource-pool-transact-sql.md)
-- [ALTER EXTERNAL RESOURCE POOL](../../t-sql/statements/alter-external-resource-pool-transact-sql.md)
-- [CREATE WORKLOAD GROUP](../../t-sql/statements/create-workload-group-transact-sql.md)
-- [ALTER WORKLOAD GROUP](../../t-sql/statements/alter-workload-group-transact-sql.md)
-- [DROP WORKLOAD GROUP](../../t-sql/statements/drop-workload-group-transact-sql.md)
-- [sys.dm_resource_governor_workload_groups](../../relational-databases/system-dynamic-management-views/sys-dm-resource-governor-workload-groups-transact-sql.md)
-- [sys.dm_resource_governor_resource_pools](../../relational-databases/system-dynamic-management-views/sys-dm-resource-governor-resource-pools-transact-sql.md)
+- [Tutorial: Resource governor configuration examples and best practices](../../relational-databases/resource-governor/resource-governor-walkthrough.md)
+- [CREATE RESOURCE POOL (Transact-SQL)](create-resource-pool-transact-sql.md)
+- [ALTER RESOURCE POOL (Transact-SQL)](alter-resource-pool-transact-sql.md)
+- [DROP RESOURCE POOL (Transact-SQL)](drop-resource-pool-transact-sql.md)
+- [CREATE EXTERNAL RESOURCE POOL (Transact-SQL)](create-external-resource-pool-transact-sql.md)
+- [DROP EXTERNAL RESOURCE POOL (Transact-SQL)](drop-external-resource-pool-transact-sql.md)
+- [ALTER EXTERNAL RESOURCE POOL (Transact-SQL)](alter-external-resource-pool-transact-sql.md)
+- [CREATE WORKLOAD GROUP (Transact-SQL)](create-workload-group-transact-sql.md)
+- [ALTER WORKLOAD GROUP (Transact-SQL)](alter-workload-group-transact-sql.md)
+- [DROP WORKLOAD GROUP (Transact-SQL)](drop-workload-group-transact-sql.md)
+- [sys.dm_resource_governor_workload_groups (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-resource-governor-workload-groups-transact-sql.md)
+- [sys.dm_resource_governor_resource_pools (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-resource-governor-resource-pools-transact-sql.md)

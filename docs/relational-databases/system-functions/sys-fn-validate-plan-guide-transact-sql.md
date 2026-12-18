@@ -1,8 +1,8 @@
 ---
 title: "sys.fn_validate_plan_guide (Transact-SQL)"
 description: "sys.fn_validate_plan_guide (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "06/22/2021"
 ms.service: sql
 ms.subservice: system-objects
@@ -89,9 +89,8 @@ ELSE
 GO  
 ```  
   
-## See Also  
- [Plan Guides](../../relational-databases/performance/plan-guides.md)   
- [sp_create_plan_guide &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/sp-create-plan-guide-transact-sql.md)   
- [sp_create_plan_guide_from_handle &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/sp-create-plan-guide-from-handle-transact-sql.md)  
-  
-  
+## Related content
+
+- [Plan Guides](../performance/plan-guides.md)
+- [sys.sp_create_plan_guide (Transact-SQL)](../system-stored-procedures/sp-create-plan-guide-transact-sql.md)
+- [sys.sp_create_plan_guide_from_handle (Transact-SQL)](../system-stored-procedures/sp-create-plan-guide-from-handle-transact-sql.md)

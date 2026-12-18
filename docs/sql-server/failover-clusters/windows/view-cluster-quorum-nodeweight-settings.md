@@ -1,8 +1,8 @@
 ---
 title: "View Cluster Quorum NodeWeight Settings"
 description: Learn how to view NodeWeight settings for each member node in a Windows Server Failover Clustering cluster. These settings are used during quorum voting.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: failover-cluster-instance
@@ -20,10 +20,12 @@ helpviewer_keywords:
   
 -   **To view quorum NodeWeight settings using:** [Using Transact-SQL](#TsqlProcedure), [Using Powershell](#PowerShellProcedure), [Using Cluster.exe](#CommandPromptProcedure)  
   
-##  <a name="BeforeYouBegin"></a> Before You Start  
-  
-###  <a name="Prerequisites"></a> Prerequisites  
- This feature is supported only in [!INCLUDE[winserver2008](../../../includes/winserver2008-md.md)] or later versions.  
+<a id="BeforeYouBegin"></a>
+<a id="Prerequisites"></a>
+
+## Prerequisites
+
+This feature is supported only in [!INCLUDE[winserver2008](../../../includes/winserver2008-md.md)] or later versions.  
   
 > [!IMPORTANT]  
 >  In order to use NodeWeight settings, the following hotfix must be applied to all servers in the WSFC cluster:  
@@ -33,8 +35,12 @@ helpviewer_keywords:
 > [!TIP]  
 >  If this hotfix is not installed, the examples in this topic will return empty or NULL values for NodeWeight.  
   
-###  <a name="Security"></a> Security  
- The user must be a domain account that is member of the local Administrators group on each node of the WSFC cluster.  
+<a id="Security"></a>
+<a id="Permissions"></a>
+
+## Permissions
+
+The user must be a domain account that is member of the local Administrators group on each node of the WSFC cluster.  
   
 ##  <a name="TsqlProcedure"></a> Using Transact-SQL  
   
@@ -94,10 +100,9 @@ $nodes | Format-Table -property NodeName, State, NodeWeight
 cluster.exe Cluster001 node /status /properties  
 ```  
   
-## See Also  
- [WSFC Quorum Modes and Voting Configuration &#40;SQL Server&#41;](../../../sql-server/failover-clusters/windows/wsfc-quorum-modes-and-voting-configuration-sql-server.md)   
- [Configure Cluster Quorum NodeWeight Settings](../../../sql-server/failover-clusters/windows/configure-cluster-quorum-nodeweight-settings.md)   
- [sys.dm_hadr_cluster_members &#40;Transact-SQL&#41;](../../../relational-databases/system-dynamic-management-views/sys-dm-hadr-cluster-members-transact-sql.md)   
- [Failover Cluster Cmdlets in Windows PowerShell Listed by Task Focus](https://technet.microsoft.com/library/ee619761\(WS.10\).aspx)  
-  
-  
+## Related content
+
+- [WSFC Quorum Modes and Voting Configuration (SQL Server)](wsfc-quorum-modes-and-voting-configuration-sql-server.md)
+- [Configure Cluster Quorum NodeWeight Settings](configure-cluster-quorum-nodeweight-settings.md)
+- [sys.dm_hadr_cluster_members (Transact-SQL)](../../../relational-databases/system-dynamic-management-objects/sys-dm-hadr-cluster-members-transact-sql.md)
+- [Failover Cluster Cmdlets in Windows PowerShell Listed by Task Focus](https://technet.microsoft.com/library/ee619761\(WS.10\).aspx)

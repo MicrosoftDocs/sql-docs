@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_help_fulltext_tables (Transact-SQL)"
 description: sp_help_fulltext_tables returns a list of tables that are registered for full-text indexing.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -87,6 +87,6 @@ GO
 
 - [INDEXPROPERTY (Transact-SQL)](../../t-sql/functions/indexproperty-transact-sql.md)
 - [OBJECTPROPERTY (Transact-SQL)](../../t-sql/functions/objectproperty-transact-sql.md)
-- [sp_fulltext_table (Transact-SQL)](sp-fulltext-table-transact-sql.md)
-- [sp_help_fulltext_tables_cursor (Transact-SQL)](sp-help-fulltext-tables-cursor-transact-sql.md)
+- [sys.sp_fulltext_table (Transact-SQL)](sp-fulltext-table-transact-sql.md)
+- [sys.sp_help_fulltext_tables_cursor (Transact-SQL)](sp-help-fulltext-tables-cursor-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

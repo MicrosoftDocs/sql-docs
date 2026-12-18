@@ -3,7 +3,7 @@ title: "Server Configuration: max degree of parallelism"
 description: Learn about the max degree of parallelism (MAXDOP) option. See how to use it to limit the number of processors that SQL Server uses in parallel plan execution.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: derekw, randolphwest
+ms.reviewer: derekw
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -38,7 +38,7 @@ Setting `max degree of parallelism` to `0` allows [!INCLUDE [ssNoVersion](../../
 
 To suppress parallel plan generation, set `max degree of parallelism` to `1`. Set the value to a number from 1 to 32,767 to specify the maximum number of processor cores that can be used during a single query execution. If a value greater than the number of available processors is specified, the actual number of available processors is used. If the computer has only one processor, the `max degree of parallelism` value is ignored.
 
-The max degree of parallelism limit is set per [task](../../relational-databases/system-dynamic-management-views/sys-dm-os-tasks-transact-sql.md). It isn't a per [request](../../relational-databases/system-dynamic-management-views/sys-dm-exec-requests-transact-sql.md) or per query limit. This means that during a parallel query execution, a single request can spawn multiple tasks up to the `MAXDOP` limit, and each task uses one worker and one scheduler. For more information, see the *Scheduling parallel tasks* section in the [Thread and task architecture guide](../../relational-databases/thread-and-task-architecture-guide.md).
+The max degree of parallelism limit is set per [task](../../relational-databases/system-dynamic-management-objects/sys-dm-os-tasks-transact-sql.md). It isn't a per [request](../../relational-databases/system-dynamic-management-objects/sys-dm-exec-requests-transact-sql.md) or per query limit. This means that during a parallel query execution, a single request can spawn multiple tasks up to the `MAXDOP` limit, and each task uses one worker and one scheduler. For more information, see the *Scheduling parallel tasks* section in the [Thread and task architecture guide](../../relational-databases/thread-and-task-architecture-guide.md).
 
 You can override the max degree of parallelism server configuration value:
 
@@ -146,13 +146,13 @@ The setting takes effect immediately without restarting the server.
 - [Query hints (Transact-SQL)](../../t-sql/queries/hints-transact-sql-query.md)
 - [USE HINT query hint](../../t-sql/queries/hints-transact-sql-query.md#use_hint)
 - [ALTER DATABASE SCOPED CONFIGURATION (Transact-SQL)](../../t-sql/statements/alter-database-scoped-configuration-transact-sql.md)
-- [affinity mask Server Configuration Option](affinity-mask-server-configuration-option.md)
+- [Server configuration: affinity mask](affinity-mask-server-configuration-option.md)
 - [Server configuration options](server-configuration-options-sql-server.md)
 - [Query Processing Architecture Guide](../../relational-databases/query-processing-architecture-guide.md#DOP)
 - [Thread and task architecture guide](../../relational-databases/thread-and-task-architecture-guide.md)
-- [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
 - [Set Index Options](../../relational-databases/indexes/set-index-options.md)
 - [Degree of parallelism (DOP) feedback](../../relational-databases/performance/intelligent-query-processing-degree-parallelism-feedback.md)
 - [RECONFIGURE (Transact-SQL)](../../t-sql/language-elements/reconfigure-transact-sql.md)
 - [Monitor and Tune for Performance](../../relational-databases/performance/monitor-and-tune-for-performance.md)
-- [Configure Parallel Index Operations](../../relational-databases/indexes/configure-parallel-index-operations.md)
+- [Configure parallel index operations](../../relational-databases/indexes/configure-parallel-index-operations.md)

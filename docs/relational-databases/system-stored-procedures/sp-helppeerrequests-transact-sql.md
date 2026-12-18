@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helppeerrequests (Transact-SQL)"
 description: sp_helppeerrequests returns information on all status requests received by participants in a peer-to-peer replication topology.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -68,5 +68,5 @@ Only members of the **sysadmin** fixed server role or the **db_owner** fixed dat
 
 ## Related content
 
-- [sp_deletepeerrequesthistory (Transact-SQL)](sp-deletepeerrequesthistory-transact-sql.md)
-- [sp_helppeerresponses (Transact-SQL)](sp-helppeerresponses-transact-sql.md)
+- [sys.sp_deletepeerrequesthistory (Transact-SQL)](sp-deletepeerrequesthistory-transact-sql.md)
+- [sys.sp_helppeerresponses (Transact-SQL)](sp-helppeerresponses-transact-sql.md)

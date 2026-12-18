@@ -1,8 +1,8 @@
 ---
 title: "Prepare data for bulk export or import"
 description: This article describes how to plan bulk import and bulk export operations, including data file format requirements, and when to use the bcp utility.
-author: rwestMSFT
-ms.author: randolphwest
+author: pochiraju
+ms.author: rajpo
 ms.date: 12/20/2023
 ms.service: sql
 ms.subservice: data-movement
@@ -13,11 +13,11 @@ helpviewer_keywords:
   - "data formats [SQL Server], planning operations"
   - "CSV files [SQL Server]"
   - "quoted fields in CSV files [SQL Server]"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
 ---
 # Prepare data for bulk export or import
 
-[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 This section discusses the considerations involved in planning for bulk-export operations and the requirements for bulk-import operations.
 
@@ -78,7 +78,7 @@ In addition, bulk import of data from a data file into a table has the following
 ## Related content
 
 - [How to import data from Excel to SQL Server](https://support.microsoft.com/kb/321686)
-- [bcp Utility](../../tools/bcp-utility.md)
+- [bcp utility](../../tools/bcp/bcp-utility.md)
 - [BULK INSERT (Transact-SQL)](../../t-sql/statements/bulk-insert-transact-sql.md)
 - [Data types (Transact-SQL)](../../t-sql/data-types/data-types-transact-sql.md)
 - [Use character format to import or export data (SQL Server)](use-character-format-to-import-or-export-data-sql-server.md)

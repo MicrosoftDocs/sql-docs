@@ -1,9 +1,9 @@
 ---
 title: "SQL Server, Availability Group Object"
 description: "Learn about SQLServer:Availability Group performance object, which contains performance counters about Always On availability groups."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: thesqlsith
+ms.author: derekw
+ms.reviewer: vanto
 ms.date: 02/04/2026
 ms.service: sql
 ms.subservice: performance
@@ -27,7 +27,7 @@ The **SQLServer:Availability Group** performance object contains performance cou
 
 ## Examples
 
-You begin to explore the query performance counters in this object using this T-SQL query on the [sys.dm_os_performance_counters](../system-dynamic-management-views/sys-dm-os-performance-counters-transact-sql.md) dynamic management view:
+You begin to explore the query performance counters in this object using this T-SQL query on the [sys.dm_os_performance_counters](../system-dynamic-management-objects/sys-dm-os-performance-counters-transact-sql.md) dynamic management view:
 
 ```sql
 SELECT *

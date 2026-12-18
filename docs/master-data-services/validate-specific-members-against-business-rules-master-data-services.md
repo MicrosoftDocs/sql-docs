@@ -33,9 +33,9 @@ helpviewer_keywords:
   
 ### To apply business rules selectively  
   
-1.  On the [!INCLUDE[ssMDSmdm](../includes/ssmdsmdm-md.md)] home page, from the **Model** drop-down list, select a model.  
+1.  On the [!INCLUDE[ssMDSmdm](../includes/ssmdsmdm-md.md)] home page, from the **Model** dropdown list, select a model.  
   
-2.  From the **Version** drop-down list, select a version.  
+2.  From the **Version** dropdown list, select a version.  
   
 3.  Click **Explorer** tab.  
   
@@ -43,6 +43,7 @@ helpviewer_keywords:
   
 5.  Click **Apply Rules**. Business rules are applied only to the members displayed in the grid.  
   
-## See Also  
- [Validate a Version against Business Rules &#40;Master Data Services&#41;](../master-data-services/validate-a-version-against-business-rules-master-data-services.md)   
- [Business Rules &#40;Master Data Services&#41;](../master-data-services/business-rules-master-data-services.md)
+## Related content
+
+- [Validate a Version against Business Rules (Master Data Services)](validate-a-version-against-business-rules-master-data-services.md)
+- [Business Rules (Master Data Services)](business-rules-master-data-services.md)

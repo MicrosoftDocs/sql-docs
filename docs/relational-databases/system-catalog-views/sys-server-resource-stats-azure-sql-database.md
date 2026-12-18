@@ -3,7 +3,7 @@ title: "sys.server_resource_stats (Azure SQL Managed Instance)"
 description: sys.server_resource_stats returns CPU usage, IO, and storage data for Azure SQL Managed Instance.
 author: danimir
 ms.author: danil
-ms.reviewer: mathoma, urmilano, wiassaf
+ms.reviewer: urmilano, wiassaf
 ms.date: "03/09/2022"
 ms.service: azure-sql-database
 ms.topic: "reference"
@@ -75,11 +75,9 @@ WHERE start_time BETWEEN @s AND @e;
 GO
 ```  
     
-## See also  
- - [Managed Instance Compute Hardware in the vCore Service Tier](/azure/azure-sql/managed-instance/service-tiers-managed-instance-vcore)
- - [Managed Instance Resource Limits](/azure/azure-sql/managed-instance/resource-limits)
- - [sys.dm_os_out_of_memory_events (Azure SQL Database and Azure SQL Managed Instance)](../system-dynamic-management-views/sys-dm-os-out-of-memory-events.md)
+## Related content
 
-## Next steps
- - [Monitoring and performance tuning in Azure SQL Database and Azure SQL Managed Instance](/azure/azure-sql/database/monitor-tune-overview)
-
+- [vCore purchasing model - Azure SQL Managed Instance](/azure/azure-sql/managed-instance/service-tiers-managed-instance-vcore)
+- [Overview of Azure SQL Managed Instance resource limits](/azure/azure-sql/managed-instance/resource-limits)
+- [sys.dm_os_out_of_memory_events](../system-dynamic-management-objects/sys-dm-os-out-of-memory-events.md)
+- [Monitor and performance tuning in Azure SQL Database and Azure SQL Managed Instance](/azure/azure-sql/database/monitor-tune-overview)

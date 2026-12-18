@@ -1,8 +1,8 @@
 ---
 title: "SMO Object Model Diagram"
 description: "SMO Object Model Diagram"
-author: "markingmyname"
-ms.author: "maghan"
+author: pochiraju
+ms.author: rajpo
 ms.date: "03/04/2017"
 ms.service: sql
 ms.topic: "reference"

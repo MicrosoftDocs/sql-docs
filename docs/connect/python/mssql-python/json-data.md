@@ -3,7 +3,8 @@ title: Use JSON Data with mssql-python
 description: Learn how to work with JSON data in Microsoft SQL using the mssql-python driver, including JSON functions, path expressions, and storage patterns.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/16/2026
+ms.reviewer: vanto
+ms.date: 10/13/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -522,11 +523,7 @@ Transform relational query results into JSON format in Python by converting each
 def query_to_json(cursor, query: str, params: dict = None) -> str:
     """Execute query and return results as JSON string."""
     cursor.execute(query, params or {})
-    columns = [col[0] for col in cursor.description]
-    
-    rows = []
-    for row in cursor:
-        rows.append(dict(zip(columns, row)))
+    rows = [dict(row._mapping) for row in cursor]
     
     return json.dumps(rows, default=str, indent=2)
 
@@ -740,6 +737,6 @@ for row in cursor:
 
 ## Related content
 
-- [Data type mappings](data-type-mappings.md)
-- [String and Unicode handling](string-unicode.md)
-- [Microsoft SQL JSON documentation](../../../relational-databases/json/json-data-sql-server.md)
+- [Data type mappings for mssql-python](data-type-mappings.md)
+- [Handle strings and Unicode](string-unicode.md)
+- [JSON data in SQL Server](../../../relational-databases/json/json-data-sql-server.md)

@@ -3,7 +3,7 @@ title: "SQL Server Audit Action Groups and Actions"
 description: Learn about server-level, database-level, and audit-level groups of actions and individual actions in SQL Server Audit.
 author: sravanisaluru
 ms.author: srsaluru
-ms.reviewer: vanto, randolphwest
+ms.reviewer: vanto
 ms.date: 11/25/2024
 ms.service: sql
 ms.subservice: security
@@ -205,6 +205,6 @@ You can also audit the actions in the auditing process. This can be in the serve
 - [sys.server_audit_specification_details (Transact-SQL)](../../system-catalog-views/sys-server-audit-specification-details-transact-sql.md)
 - [sys.database_audit_specifications (Transact-SQL)](../../system-catalog-views/sys-database-audit-specifications-transact-sql.md)
 - [sys.database_audit_specification_details (Transact-SQL)](../../system-catalog-views/sys-database-audit-specification-details-transact-sql.md)
-- [sys.dm_server_audit_status (Transact-SQL)](../../system-dynamic-management-views/sys-dm-server-audit-status-transact-sql.md)
-- [sys.dm_audit_actions (Transact-SQL)](../../system-dynamic-management-views/sys-dm-audit-actions-transact-sql.md)
-- [sys.dm_audit_class_type_map (Transact-SQL)](../../system-dynamic-management-views/sys-dm-audit-class-type-map-transact-sql.md)
+- [sys.dm_server_audit_status (Transact-SQL)](../../system-dynamic-management-objects/sys-dm-server-audit-status-transact-sql.md)
+- [sys.dm_audit_actions (Transact-SQL)](../../system-dynamic-management-objects/sys-dm-audit-actions-transact-sql.md)
+- [sys.dm_audit_class_type_map (Transact-SQL)](../../system-dynamic-management-objects/sys-dm-audit-class-type-map-transact-sql.md)

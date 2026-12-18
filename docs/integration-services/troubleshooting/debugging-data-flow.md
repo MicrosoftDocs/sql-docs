@@ -193,7 +193,7 @@ order by source_component_name desc
   
 5.  Right-click a path between two data flow components, and click **Edit**.  
   
-6.  On the **General** page, you can view and edit path properties. For example, from the **PathAnnotation** drop-down list you can select the annotation that appears next to the path.  
+6.  On the **General** page, you can view and edit path properties. For example, from the **PathAnnotation** dropdown list you can select the annotation that appears next to the path.  
   
 7.  On the **Metadata** page, you can view the column metadata and copy the metadata to the Clipboard.  
   
@@ -264,6 +264,6 @@ select * from [SSISDB].[catalog].execution_data_taps where execution_id=@execid
 ### Video  
  This [video on TechNet](../../sql-server/index.yml) demonstrates how to add/use data taps in SQL Server 2012 SSISDB catalog that help with debugging packages programmatically and capturing the partial results at the runtime. It also discusses how to list/ remove these data taps and best practices for using data taps in SSIS packages.  
  
-## See Also  
- [Error Handling in Data](../../integration-services/data-flow/error-handling-in-data.md)  
-  
+## Related content
+
+- [Error Handling in Data](../data-flow/error-handling-in-data.md)

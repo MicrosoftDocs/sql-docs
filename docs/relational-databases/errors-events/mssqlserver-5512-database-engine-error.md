@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_5512"
 description: "MSSQLSERVER_5512"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "05/25/2022"
 ms.service: sql
 ms.subservice: supportability

@@ -1,9 +1,9 @@
 ---
 title: Custom Test Condition to Verify the Results of a Stored Procedure
 description: Walk through the steps of setting up a custom test condition that checks whether a stored procedure returns the correct number of columns.
-author: dzsquared
-ms.author: drskwier
-ms.reviewer: randolphwest
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: vanto
 ms.date: 09/09/2025
 ms.service: sql
 ms.subservice: ssdt
@@ -386,4 +386,4 @@ To view the new test condition:
 
 ## Related content
 
-- [Custom Test Conditions for SQL Server Unit Tests](custom-test-conditions-for-sql-server-unit-tests.md)
+- [Custom test conditions for SQL Server unit tests](custom-test-conditions-for-sql-server-unit-tests.md)

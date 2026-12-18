@@ -3,7 +3,7 @@ title: "Registry Settings"
 description: "Registry Settings"
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "08/31/2022"
 ms.service: sql
 ms.subservice: connectivity
@@ -12,7 +12,7 @@ ms.custom:
   - ignite-2025
 ---
 # Registry settings
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -48,7 +48,7 @@ The TCP Keep-Alive parameter (in milliseconds) controls how often TCP attempts t
 
 The Keep-Alive Interval parameter (in milliseconds) determines the interval separating KEEPALIVE retransmissions until a response is received. The default is 1000 milliseconds.
 
-## See also 
-[Encryption and certificate validation](./encryption-and-certificate-validation.md)  
-[MSOLEDBSQL major version differences](../major-version-differences.md)  
+## Related content
 
+- [Encryption and certificate validation in OLE DB](encryption-and-certificate-validation.md)
+- [Major version differences in MSOLEDBSQL](../major-version-differences.md)

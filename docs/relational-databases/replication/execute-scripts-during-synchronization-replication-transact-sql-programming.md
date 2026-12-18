@@ -1,8 +1,8 @@
 ---
 title: "Execute scripts during synchronization (Replication SP)"
 description: Learn how to use Replication stored procedures to execute on-demand scripts during the synchronization process of a Transactional or Merge Publication.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -37,4 +37,4 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
   
 ## Related content
 
-- [Synchronize Data](../../relational-databases/replication/synchronize-data.md)
+- [Synchronize Data](synchronize-data.md)

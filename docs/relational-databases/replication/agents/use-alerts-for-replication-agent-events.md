@@ -1,8 +1,8 @@
 ---
 title: "Use Alerts for Replication Agent Events"
 description: "Use Alerts for Replication Agent Events"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -84,6 +84,6 @@ deallocate hc
   
 ## Related content
 
-- [Replication Agent Administration](../../../relational-databases/replication/agents/replication-agent-administration.md)
-- [Best Practices for Replication Administration](../../../relational-databases/replication/administration/best-practices-for-replication-administration.md)
-- [Monitoring (Replication)](../../../relational-databases/replication/monitor/monitoring-replication.md)
+- [Replication Agent Administration](replication-agent-administration.md)
+- [Best practices for replication administration](../administration/best-practices-for-replication-administration.md)
+- [Monitoring (Replication)](../monitor/monitoring-replication.md)

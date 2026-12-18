@@ -1,8 +1,8 @@
 ---
 title: "Binding Parameters"
 description: Find out how to bind each parameter marker in a SQL statement to a variable in the application before the statement can run.
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -19,7 +19,7 @@ helpviewer_keywords:
   - "bound parameter markers [SQL Server Native Client]"
 ---
 # Using Statement Parameters - Binding Parameters
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   Each parameter marker in a SQL statement must be associated, or bound, to a variable in the application before the statement can be executed. This is done by calling the [SQLBindParameter](../../relational-databases/native-client-odbc-api/sqlbindparameter.md) function. **SQLBindParameter** describes the program variable (address, C data type, and so on) to the driver. It also identifies the parameter marker by indicating its ordinal value and then describes the characteristics of the SQL object it represents (SQL data type, precision, and so on).  
   
@@ -51,6 +51,6 @@ helpviewer_keywords:
   
  If **SQL_DESC_NAME** is set for a stored procedure parameter, all stored procedure parameters in the query should also set **SQL_DESC_NAME**.  If literals are used in stored procedure calls, where parameters have **SQL_DESC_NAME** set, the literals should use the format *'name*=*value*', where *name* is the stored procedure parameter name (for example, @p1). For more information, see [Binding Parameters by Name (Named Parameters)](../../odbc/reference/develop-app/binding-parameters-by-name-named-parameters.md).  
   
-## See Also  
- [Using Statement Parameters](../../relational-databases/native-client-odbc-queries/using-statement-parameters.md)  
-  
+## Related content
+
+- [Using Statement Parameters](using-statement-parameters.md)

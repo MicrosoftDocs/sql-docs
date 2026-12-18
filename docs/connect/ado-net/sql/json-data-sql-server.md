@@ -9,7 +9,7 @@ ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
 ---
-# JSON datatype support in SqlClient
+# JSON data type support in SqlClient
 
 [!INCLUDE[Driver_ADONET_Download](../../../includes/driver_adonet_download.md)]
 
@@ -34,6 +34,6 @@ The following example demonstrates the following scenarios to interact with JSON
 
 [!code-csharp[SqlJsonExample#1](~/../sqlclient/doc/samples/SqlJsonExample.cs#1)]
   
-## Next steps
+## Related content
 
 - [SQL Server and ADO.NET](index.md)

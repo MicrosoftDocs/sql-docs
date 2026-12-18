@@ -3,7 +3,7 @@ title: "SET PARSEONLY (Transact-SQL)"
 description: "Examines the syntax of each Transact-SQL statement and returns any error messages without compiling or executing the statement."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/06/2023
 ms.service: sql
 ms.subservice: t-sql
@@ -24,11 +24,11 @@ helpviewer_keywords:
   - "SET PARSEONLY statement"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # SET PARSEONLY (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Examines the syntax of each [!INCLUDE[tsql](../../includes/tsql-md.md)] statement and returns any error messages without compiling or executing the statement.
 
@@ -53,8 +53,7 @@ Don't use `PARSEONLY` in a stored procedure or a trigger. `SET PARSEONLY` return
 
 Requires membership in the **public** role.
 
-## See also
+## Related content
 
-- [SET Statements (Transact-SQL)](../../t-sql/statements/set-statements-transact-sql.md)
-- [SET OFFSETS (Transact-SQL)](../../t-sql/statements/set-offsets-transact-sql.md)
-
+- [SET Statements (Transact-SQL)](set-statements-transact-sql.md)
+- [SET OFFSETS (Transact-SQL)](set-offsets-transact-sql.md)

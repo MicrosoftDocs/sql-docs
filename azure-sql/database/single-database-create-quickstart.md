@@ -3,8 +3,8 @@ title: Create a Single Database
 description: Create a single database in Azure SQL Database using the Azure portal, PowerShell, or the Azure CLI.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: mathoma, randolphwest
-ms.date: 01/23/2026
+ms.reviewer: vanto
+ms.date: 11/09/2026
 ms.service: azure-sql-database
 ms.subservice: deployment-configuration
 ms.topic: quickstart
@@ -14,10 +14,14 @@ ms.custom:
   - mode-ui
   - references-regions
   - sfi-image-nochange
+ai-usage: ai-assisted
 ---
 # Quickstart: Create a single database - Azure SQL Database
 
 In this quickstart, you create a [single database](single-database-overview.md) in Azure SQL Database using either the Azure portal, a PowerShell script, or an Azure CLI script. You then query the database using **Query editor** in the Azure portal.
+
+> [!TIP]
+> Need a free database for a new development project? Follow [Build and test apps with the Azure SQL Database free tier](free-tier.md) instead of the database-creation steps in this quickstart. The free tier has recurring monthly allowances and is distinct from Azure free account credits. Review account and subscription requirements, eligibility, and the choice to pause at the monthly limit or allow paid overages before creating resources.
 
 Watch this video in the [Azure SQL Database essentials series](/shows/azure-sql-database-essentials/) for an overview of the deployment process: 
 > [!VIDEO https://learn-video.azurefd.net/vod/player?id=0c5d0700-b422-4a46-99bd-84c09ba65804]
@@ -39,7 +43,8 @@ Watch this video in the [Azure SQL Database essentials series](/shows/azure-sql-
 
 This quickstart creates a single database in the [serverless compute tier](serverless-tier-overview.md).
 
-[!INCLUDE [azure-sql-database-free-offer-note](../includes/azure-sql-database-free-offer-note.md)]
+> [!IMPORTANT]
+> Selecting serverless compute or the **Development** workload environment doesn't enable the free tier. To use the free tier, follow its [free-specific creation and verification instructions](free-tier.md#create-a-database). The following database-creation steps don't configure the free tier and can incur charges.
 
 [!INCLUDE [resource-naming-customer-data-note](~/../reusable-content/ce-skilling/azure/includes/databases/resource-naming-customer-data-note.md)]
 
@@ -49,7 +54,7 @@ To create a single database in the Azure portal:
 
 1. Go to [Azure SQL hub at aka.ms/azuresqlhub](https://aka.ms/azuresqlhub).
 1. In the resource menu, expand **Azure SQL Database** and select **SQL databases**.
-1. Select the **+ Create** dropdown button and select **SQL database**.
+1. From the **+ Create** dropdown list, select **SQL database**.
 
    :::image type="content" source="media/single-database-create-quickstart/create-sql-database.png" alt-text="Screenshot from the Azure portal showing the SQL databases page, the Create button, and the SQL database option." lightbox="media/single-database-create-quickstart/create-sql-database.png":::
 
@@ -92,7 +97,7 @@ The Azure portal provides a **Workload environment** option that helps to preset
 
    :::image type="content" source="media/single-database-create-quickstart/networking.png" alt-text="Screenshot of the Azure portal showing the networking tab for firewall rules." lightbox="media/single-database-create-quickstart/networking.png":::
 
-1. Under **Connection policy**, choose the **Default** [connection policy](connectivity-architecture.md#connection-policy), and leave the **Minimum TLS version** at the default of TLS 1.2.
+1. Under **Connection policy**, choose the appropriate [connection policy](connectivity-connection-policy.md), configure your networks as instructed on the linked page, and leave the **Minimum TLS version** at the default of TLS 1.2.
 1. Select **Next: Security**.
 
    :::image type="content" source="media/single-database-create-quickstart/networking-connections.png" alt-text="Screenshot that shows the networking tab for policy and encryption." lightbox="media/single-database-create-quickstart/networking-connections.png":::
@@ -185,7 +190,7 @@ The following values are used in subsequent commands to create the database and 
 
 In the following code snippet:
 
-1. Replace `0.0.0.0` in the ip address range to match your specific environment.
+1. Replace `0.0.0.0` in the IP address range to match your specific environment.
 1. Replace `<strong password here>` with a strong password for your `adminLogin`.
 
 ```azurepowershell-interactive
@@ -333,5 +338,5 @@ Want to optimize and save on your cloud spending?
 
 - [Connect and query your database](connect-query-content-reference-guide.md)
 - [Quickstart: Use SSMS to connect to and query Azure SQL Database](connect-query-ssms.md)
-- [Connect and with the MSSQL extension for Visual Studio Code](/sql/tools/visual-studio-code-extensions/mssql/connect-database-visual-studio-code)
+- [Connect with the MSSQL extension for Visual Studio Code](/sql/tools/visual-studio-code-extensions/mssql/connect-database-visual-studio-code)
 - [Modifiable configuration reference for Azure SQL Database](modifiable-configuration-reference.md)

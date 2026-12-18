@@ -1,9 +1,9 @@
 ---
 title: "sp_delete_backup_file_snapshot (Transact-SQL)"
 description: "Deletes a specified backup snapshot from the specified database."
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -46,4 +46,4 @@ Requires ALTER ANY DATABASE permission.
 ## Related content
 
 - [sys.fn_db_backup_file_snapshots (Transact-SQL)](../system-functions/sys-fn-db-backup-file-snapshots-transact-sql.md)
-- [sp_delete_backup (Transact-SQL)](snapshot-backup-sp-delete-backup.md)
+- [sys.sp_delete_backup (Transact-SQL)](snapshot-backup-sp-delete-backup.md)

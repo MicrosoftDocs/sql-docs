@@ -1,9 +1,9 @@
 ---
 title: "Use XML Data in Applications"
 description: Learn about the options that are available for working with the xml data type in your applications.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -156,7 +156,6 @@ To handle an **xml** data type passed as a parameter in ADO.NET and the [!INCLUD
 
 For more information and example code, see "XML Values as Command Parameters" in the [!INCLUDE[msCoName](../../includes/msconame-md.md)] [!INCLUDE[dnprdnshort](../../includes/dnprdnshort-md.md)] 2.0 SDK documentation.
 
-## See also
+## Related content
 
-- [XML Data &#40;SQL Server&#41;](../../relational-databases/xml/xml-data-sql-server.md)
-
+- [XML data (SQL Server)](xml-data-sql-server.md)

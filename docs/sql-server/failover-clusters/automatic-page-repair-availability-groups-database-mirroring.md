@@ -1,8 +1,8 @@
 ---
 title: "Automatic page repair for availability groups & database mirroring"
 description: Learn how to automatically repair certain types of page corruption when a database participates in an Always On availability group or database mirroring.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "05/17/2016"
 ms.service: sql
 ms.subservice: high-availability
@@ -91,22 +91,19 @@ helpviewer_keywords:
   
 -   **Always On Availability Groups:**  
   
-     [sys.dm_hadr_auto_page_repair &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-views/sys-dm-hadr-auto-page-repair-transact-sql.md)  
+     [sys.dm_hadr_auto_page_repair &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-objects/sys-dm-hadr-auto-page-repair-transact-sql.md)  
   
      Returns a row for every automatic page-repair attempt on any availability database on an availability replica that is hosted for any availability group by the server instance.  
   
 -   **Database mirroring:**  
   
-     [sys.dm_db_mirroring_auto_page_repair &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-views/database-mirroring-sys-dm-db-mirroring-auto-page-repair.md)  
+     [sys.dm_db_mirroring_auto_page_repair &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-objects/database-mirroring-sys-dm-db-mirroring-auto-page-repair.md)  
   
      Returns a row for every automatic page-repair attempt on any mirrored database on the server instance.  
   
  
-## See Also  
- [Manage the suspect_pages Table &#40;SQL Server&#41;](../../relational-databases/backup-restore/manage-the-suspect-pages-table-sql-server.md)   
- [Overview of Always On Availability Groups &#40;SQL Server&#41;](../../database-engine/availability-groups/windows/overview-of-always-on-availability-groups-sql-server.md)   
- [Database Mirroring &#40;SQL Server&#41;](../../database-engine/database-mirroring/database-mirroring-sql-server.md)  
-  
-  
+## Related content
 
-
+- [Manage the suspect_pages Table (SQL Server)](../../relational-databases/backup-restore/manage-the-suspect-pages-table-sql-server.md)
+- [What is an Always On availability group?](../../database-engine/availability-groups/windows/overview-of-always-on-availability-groups-sql-server.md)
+- [Database Mirroring (SQL Server)](../../database-engine/database-mirroring/database-mirroring-sql-server.md)

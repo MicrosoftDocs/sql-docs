@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_2020"
 description: "MSSQLSERVER_2020"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -81,6 +81,6 @@ WHERE Status = 2;
 GO
 ```
   
-## See Also  
-[sys.dm_sql_referenced_entities &#40;Transact-SQL&#41;](~/relational-databases/system-dynamic-management-views/sys-dm-sql-referenced-entities-transact-sql.md)  
-  
+## Related content
+
+- [sys.dm_sql_referenced_entities &#40;Transact-SQL&#41;](../system-dynamic-management-objects/sys-dm-sql-referenced-entities-transact-sql.md)

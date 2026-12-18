@@ -1,8 +1,8 @@
 ---
 title: "ALTER SCHEMA (Transact-SQL)"
 description: ALTER SCHEMA (Transact-SQL)
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: 05/08/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -20,11 +20,11 @@ helpviewer_keywords:
   - "modifying schemas"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # ALTER SCHEMA (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
   Transfers a securable between schemas.  
 
@@ -46,7 +46,7 @@ ALTER SCHEMA schema_name
 ```  
 
 ```syntaxsql
--- Syntax for Azure Synapse Analytics and Parallel Data Warehouse and Microsoft Fabric
+-- Syntax for Azure Synapse Analytics and Microsoft Fabric
 
 ALTER SCHEMA schema_name   
    TRANSFER [ OBJECT :: ] securable_name   
@@ -84,7 +84,7 @@ ALTER SCHEMA schema_name
  ALTER SCHEMA uses a schema level lock.
 
 > [!CAUTION]
-> In the Fabric SQL analytics endpoint, transferring a table between schemas via T-SQL is not supported. It can negatively impact the sync operation between OneLake and SQL analytics endpoint. 
+> In the Fabric SQL analytics endpoint, transferring a table between schemas via T-SQL is not supported. It can negatively affect the sync operation between OneLake and SQL analytics endpoint. 
 
 ## Permissions
 
@@ -101,6 +101,11 @@ ALTER SCHEMA schema_name
 ### A. Transfer ownership of a table
 
  The following example modifies the schema `HumanResources` by transferring the table `Address` from schema `Person` into the `HumanResources` schema.  
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;  
@@ -141,7 +146,7 @@ SELECT sys.types.name, sys.types.schema_id, sys.schemas.name
 GO  
 ```  
 
-## Examples: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]
+## Examples: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
 <a id="c-transferring-ownership-of-a-table"></a>
 
@@ -168,4 +173,3 @@ GO
 - [CREATE SCHEMA (Transact-SQL)](create-schema-transact-sql.md)
 - [DROP SCHEMA (Transact-SQL)](drop-schema-transact-sql.md)
 - [EVENTDATA (Transact-SQL)](../functions/eventdata-transact-sql.md)
-

@@ -1,10 +1,10 @@
 ---
 title: "Server Configuration: Backup Compression Algorithm"
 description: Find out about the backup compression algorithm option. See how it determines the algorithm to use for backup compression, and learn how to set it.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest, wiassaf, dinethi
-ms.date: 11/18/2025
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: wiassaf, dinethi
+ms.date: 10/23/2026
 ms.service: sql
 ms.subservice: configuration
 ms.topic: how-to
@@ -40,9 +40,6 @@ You can use the `backup compression algorithm` option to specify the algorithm u
 - **ZSTD**: The backup compression algorithm that uses the faster and more effective Zstandard (ZSTD) compression algorithm. This algorithm is available in [!INCLUDE [sssql25-md](../../includes/sssql25-md.md)] and later versions.
 
 ## View the backup compression algorithm option
-
-> [!NOTE]  
-> There's currently a [known issue](../../sql-server/sql-server-2025-known-issues.md#issue-when-setting-the-backup-compression-algorithm-to-zstd) with setting the `backup compression algorithm` to ZSTD.
 
 1. In [!INCLUDE [ssmanstudiofull-md](../../includes/ssmanstudiofull-md.md)], connect to the [!INCLUDE [ssDE](../../includes/ssde-md.md)].
 
@@ -98,5 +95,5 @@ For more information, see [Server configuration options](server-configuration-op
 - [BACKUP (Transact-SQL)](../../t-sql/statements/backup-transact-sql.md)
 - [Server configuration options](server-configuration-options-sql-server.md)
 - [RECONFIGURE (Transact-SQL)](../../t-sql/language-elements/reconfigure-transact-sql.md)
-- [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
 - [Backup overview (SQL Server)](../../relational-databases/backup-restore/backup-overview-sql-server.md)

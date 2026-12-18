@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_changemergearticle (Transact-SQL)"
 description: "Changes the properties of a merge article. This stored procedure is executed at the Publisher on the publication database."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -239,7 +239,7 @@ Only members of the **sysadmin** fixed server role or **db_owner** fixed databas
 
 - [View and Modify Article Properties](../replication/publish/view-and-modify-article-properties.md)
 - [Change Publication and Article Properties](../replication/publish/change-publication-and-article-properties.md)
-- [sp_addmergearticle (Transact-SQL)](sp-addmergearticle-transact-sql.md)
-- [sp_dropmergearticle (Transact-SQL)](sp-dropmergearticle-transact-sql.md)
-- [sp_helpmergearticle (Transact-SQL)](sp-helpmergearticle-transact-sql.md)
+- [sys.sp_addmergearticle (Transact-SQL)](sp-addmergearticle-transact-sql.md)
+- [sys.sp_dropmergearticle (Transact-SQL)](sp-dropmergearticle-transact-sql.md)
+- [sys.sp_helpmergearticle (Transact-SQL)](sp-helpmergearticle-transact-sql.md)
 - [Replication stored procedures (Transact-SQL)](replication-stored-procedures-transact-sql.md)

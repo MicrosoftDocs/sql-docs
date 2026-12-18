@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_addextendedproc (Transact-SQL)"
 description: Registers the name of a new extended stored procedure to SQL Server.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -85,6 +85,6 @@ EXECUTE sp_addextendedproc xp_hello, 'c:\xp_hello.dll';
 - [EXECUTE (Transact-SQL)](../../t-sql/language-elements/execute-transact-sql.md)
 - [GRANT (Transact-SQL)](../../t-sql/statements/grant-transact-sql.md)
 - [REVOKE (Transact-SQL)](../../t-sql/statements/revoke-transact-sql.md)
-- [sp_dropextendedproc (Transact-SQL)](sp-dropextendedproc-transact-sql.md)
-- [sp_helpextendedproc (Transact-SQL)](sp-helpextendedproc-transact-sql.md)
+- [sys.sp_dropextendedproc (Transact-SQL)](sp-dropextendedproc-transact-sql.md)
+- [sys.sp_helpextendedproc (Transact-SQL)](sp-helpextendedproc-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

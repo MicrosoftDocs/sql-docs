@@ -4,7 +4,7 @@ titleSuffix: SQL Server (Transact-SQL)
 description: Learn how to create a database audit specification object using the SQL Server audit feature.
 author: sravanisaluru
 ms.author: srsaluru
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 09/06/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -198,5 +198,5 @@ Catalog views and DMVs:
 - [DROP SERVER AUDIT (Transact-SQL)](drop-server-audit-transact-sql.md)
 - [ALTER AUTHORIZATION (Transact-SQL)](alter-authorization-transact-sql.md)
 - [sys.fn_get_audit_file (Transact-SQL)](../../relational-databases/system-functions/sys-fn-get-audit-file-transact-sql.md)
-- [sys.dm_server_audit_status (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-server-audit-status-transact-sql.md)
-- [sys.dm_audit_actions (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-audit-actions-transact-sql.md)
+- [sys.dm_server_audit_status (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-server-audit-status-transact-sql.md)
+- [sys.dm_audit_actions (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-audit-actions-transact-sql.md)

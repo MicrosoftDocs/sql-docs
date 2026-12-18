@@ -1,8 +1,8 @@
 ---
 title: "Advanced conflict detection & resolution (Merge)"
 description: Learn advanced methods of conflict detection and resolution with Merge Replication.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -144,4 +144,4 @@ Resolve Merge Replication Conflicts
   
 ## Related content
 
-- [Synchronize Data](../../../relational-databases/replication/synchronize-data.md)
+- [Synchronize Data](../synchronize-data.md)

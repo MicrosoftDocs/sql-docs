@@ -1,8 +1,8 @@
 ---
 title: "Specify type & conflict resolution priority (Merge)"
 description: Learn how to specify the type and conflict resolution policy used by a Merge Subscription for SQL Server.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -33,5 +33,5 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Advanced Merge Replication Conflict Detection and Resolution](../../relational-databases/replication/merge/advanced-merge-replication-conflict-detection-and-resolution.md)
-- [Subscribe to Publications](../../relational-databases/replication/subscribe-to-publications.md)
+- [Advanced Merge Replication - Conflict Detection and Resolution](merge/advanced-merge-replication-conflict-detection-and-resolution.md)
+- [Subscribe to Publications](subscribe-to-publications.md)

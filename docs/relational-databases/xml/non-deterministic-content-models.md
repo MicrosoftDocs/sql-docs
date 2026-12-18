@@ -1,9 +1,9 @@
 ---
 title: "Non-Deterministic Content Models"
 description: View an example of using an XML schema with a non-deterministic content model.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -77,7 +77,6 @@ CREATE XML SCHEMA COLLECTION MyCollection AS '
 GO
 ```
 
-## See also
+## Related content
 
-- [Requirements and Limitations for XML Schema Collections on the Server](../../relational-databases/xml/requirements-and-limitations-for-xml-schema-collections-on-the-server.md)
-
+- [Requirements and limitations for XML schema collections on the server](requirements-and-limitations-for-xml-schema-collections-on-the-server.md)

@@ -45,6 +45,9 @@ DROP FULLTEXT INDEX ON table_name
 ## Examples  
  The following example drops the full-text index that exists on the `JobCandidate` table.  
   
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql  
 USE AdventureWorks2022;  
 GO  
@@ -52,10 +55,9 @@ DROP FULLTEXT INDEX ON HumanResources.JobCandidate;
 GO  
 ```  
   
-## See Also  
- [sys.fulltext_indexes &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-fulltext-indexes-transact-sql.md)   
- [ALTER FULLTEXT INDEX &#40;Transact-SQL&#41;](../../t-sql/statements/alter-fulltext-index-transact-sql.md)   
- [CREATE FULLTEXT INDEX &#40;Transact-SQL&#41;](../../t-sql/statements/create-fulltext-index-transact-sql.md)   
- [Full-Text Search](../../relational-databases/search/full-text-search.md)  
-  
-  
+## Related content
+
+- [sys.fulltext_indexes (Transact-SQL)](../../relational-databases/system-catalog-views/sys-fulltext-indexes-transact-sql.md)
+- [ALTER FULLTEXT INDEX (Transact-SQL)](alter-fulltext-index-transact-sql.md)
+- [CREATE FULLTEXT INDEX (Transact-SQL)](create-fulltext-index-transact-sql.md)
+- [Full-Text Search](../../relational-databases/search/full-text-search.md)

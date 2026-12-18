@@ -3,12 +3,12 @@ title: "Whitepaper: Diagnose and Resolve Latch Contention"
 description: This article is an in-depth look at diagnosing and resolving latch contention in SQL Server. This article was originally published by the SQLCAT team at Microsoft.
 author: bluefooted
 ms.author: pamela
-ms.reviewer: wiassaf, randolphwest
+ms.reviewer: wiassaf
 ms.date: 07/17/2025
 ms.service: sql
 ms.subservice: performance
 ms.topic: troubleshooting
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric"
 ms.custom:
   - ignite-2024
   - sfi-image-nochange
@@ -125,7 +125,7 @@ Latch contention that hinders performance in OLTP environments is typically caus
 
 | Factor | Details |
 | --- | --- |
-| **High number of logical CPUs used by SQL Server** | Latch contention can occur on any multi-core system. In SQLCAT experience excessive latch contention, which impacts application performance beyond acceptable levels, has most commonly been observed on systems with 16+ CPU cores and might increase as more cores are made available. |
+| **High number of logical CPUs used by SQL Server** | Latch contention can occur on any multi-core system. In SQLCAT experience excessive latch contention, which affects application performance beyond acceptable levels, has most commonly been observed on systems with 16+ CPU cores and might increase as more cores are made available. |
 | **Schema design and access patterns** | Depth of B-tree, clustered and non-clustered index design, size and density of rows per page, and access patterns (read/write/delete activity) are factors that can contribute to excessive page latch contention. |
 | **High degree of concurrency at the application level** | Excessive page latch contention typically occurs in conjunction with a high level of concurrent requests from the application tier. There are certain programming practices that can also introduce a high number of requests for a specific page. |
 | **Layout of logical files used by SQL Server databases** | Logical file layout can affect the level of page latch contention caused by allocation structures such as Page Free Space (PFS), Global Allocation Map (GAM), Shared Global Allocation Map (SGAM), and Index Allocation Map (IAM) pages. For more information, see [TempDB Monitoring and Troubleshooting: Allocation Bottleneck](https://techcommunity.microsoft.com/blog/sqlserver/tempdb-monitoring-and-troubleshooting-allocation-bottleneck/383516). |

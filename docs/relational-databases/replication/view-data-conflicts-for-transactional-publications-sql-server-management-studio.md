@@ -1,8 +1,8 @@
 ---
 title: "View data conflicts (Transactional) - SSMS"
 description: View data conflicts for Transactional Replication using SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -58,5 +58,5 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Peer-to-Peer Transactional Replication](../../relational-databases/replication/transactional/peer-to-peer-transactional-replication.md)
-- [Queued Updating Conflict Detection and Resolution](../../relational-databases/replication/transactional/updatable-subscriptions-queued-updating-conflict-resolution.md)
+- [Peer-to-Peer - Transactional Replication](transactional/peer-to-peer-transactional-replication.md)
+- [Updatable Subscriptions - Queued Updating Conflict Resolution](transactional/updatable-subscriptions-queued-updating-conflict-resolution.md)

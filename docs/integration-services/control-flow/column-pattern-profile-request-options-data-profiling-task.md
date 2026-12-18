@@ -25,7 +25,7 @@ helpviewer_keywords:
   
 -   **Delimiters** By default, the list of delimiters contains the following characters: space, horizontal tab (\t), new line (\n), and carriage return (\r). You can specify additional delimiters, but you cannot remove the default delimiters.  
   
--   **Symbols** By default, the list of **Symbols** contains the following characters: `,.;:-"'~=&/@!?()<>[]{}|#*^%` as well as the tick mark. For example, if the symbols are "`()-`", the value "(425) 123-4567" is tokenized as ["(", "425", ")", "123", "-", "4567", ")"].  
+-   **Symbols** By default, the list of **Symbols** contains the following characters: `,.;:-"'~=&/@!?()<>[]{}|#*^%` as well as the check mark. For example, if the symbols are "`()-`", the value "(425) 123-4567" is tokenized as ["(", "425", ")", "123", "-", "4567", ")"].  
   
  A character cannot be both a delimiter and a symbol.  
   
@@ -135,8 +135,7 @@ helpviewer_keywords:
   
  For more information, see "Understanding the Use of the Tag Table" earlier in this topic.  
   
-## See Also  
- [Data Profiling Task Editor &#40;General Page&#41;](../../integration-services/control-flow/data-profiling-task-editor-general-page.md)   
- [Single Table Quick Profile Form &#40;Data Profiling Task&#41;](../../integration-services/control-flow/single-table-quick-profile-form-data-profiling-task.md)  
-  
-  
+## Related content
+
+- [Data Profiling Task Editor (General Page)](data-profiling-task-editor-general-page.md)
+- [Single Table Quick Profile Form (Data Profiling Task)](single-table-quick-profile-form-data-profiling-task.md)

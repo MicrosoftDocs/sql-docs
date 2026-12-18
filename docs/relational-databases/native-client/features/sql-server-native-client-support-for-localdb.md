@@ -1,15 +1,15 @@
 ---
 title: "Support for LocalDB"
 description: Learn how to connect to a database in a LocalDB instance, which is a lightweight version of SQL Server that is supported by SQL Server Native Client.
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/03/2017"
 ms.service: sql
 ms.subservice: native-client
 ms.topic: "reference"
 ---
 # SQL Server Native Client Support for LocalDB
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-and-odbc](../../../includes/snac-removed-oledb-and-odbc.md)]
@@ -37,6 +37,6 @@ SERVER=(localdb)\v11.0
   
  If necessary, you can create a LocalDB instance with sqllocaldb.exe. You can also use sqlcmd.exe to add and modify databases in a LocalDB instance. For example, **sqlcmd -S (localdb)\v11.0**.  
   
-## See Also  
- [SQL Server Native Client Features](../../../relational-databases/native-client/features/sql-server-native-client-features.md)  
-  
+## Related content
+
+- [SQL Server Native Client Features](sql-server-native-client-features.md)

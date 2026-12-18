@@ -1,9 +1,9 @@
 ---
 title: Connection Strings and Permissions
 description: Learn about the connection strings, accounts, and permissions that you need to run SQL Server unit tests. See how to configure the connection strings.
-author: dzsquared
-ms.author: drskwier
-ms.reviewer: randolphwest
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: vanto
 ms.date: 09/09/2025
 ms.service: sql
 ms.subservice: ssdt
@@ -44,5 +44,5 @@ Because of the higher-permission connection used for the post-test action script
 ## Related content
 
 - [Create and define SQL Server unit tests](creating-and-defining-sql-server-unit-tests.md)
-- [Scripts in SQL Server Unit Tests](scripts-in-sql-server-unit-tests.md)
-- [SQL Server Unit Test Files](sql-server-unit-test-files.md)
+- [Scripts in SQL Server unit tests](scripts-in-sql-server-unit-tests.md)
+- [SQL Server unit test files](sql-server-unit-test-files.md)

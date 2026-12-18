@@ -1,10 +1,10 @@
 ---
 title: "sys.sp_change_subscription_properties (Transact-SQL)"
 description: sp_change_subscription_properties updates information for pull subscriptions.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
-ms.date: 06/19/2026
+author: MladjoA
+ms.author: mlandzic
+ms.reviewer: WilliamDAssafMSFT
+ms.date: 11/08/2026
 ms.service: sql
 ms.subservice: replication
 ms.topic: "reference"
@@ -100,7 +100,8 @@ This table describes the properties of articles and the values for those propert
 | `merge_job_password` | | Password for the Windows account under which the agent runs. |
 | `publisher_login` | | Publisher login. Changing `publisher_login` is only supported for subscriptions to merge publications. |
 | `publisher_password` | | Publisher password. Changing `publisher_password` is only supported for subscriptions to merge publications. |
-| `publisher_security_mode` | `1` | Use Windows Authentication when connecting to the Publisher. Changing `publisher_security_mode` is only supported for subscriptions to merge publications. |
+| `publisher_security_mode` | `5` | Use Microsoft Entra managed identity authentication with default managed identity of Subscriber when connecting to the Publisher. Applicable only for transactional replication when both Subscriber and Publisher are Azure SQL Managed Instance resources. |
+| | `1` | Use Windows Authentication when connecting to the Publisher. Changing `publisher_security_mode` is only supported for subscriptions to merge publications. |
 | | `0` | Use [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] Authentication when connecting to the Publisher. |
 | `use_ftp` | `true` | To retrieve snapshots, use FTP instead of the regular protocol. |
 | | `false` | Use the regular protocol to retrieve snapshots. |
@@ -127,8 +128,8 @@ Only members of the **sysadmin** fixed server role or **db_owner** fixed databas
 ## Related content
 
 - [View and Modify Pull Subscription Properties](../replication/view-and-modify-pull-subscription-properties.md)
-- [sp_addmergepullsubscription (Transact-SQL)](sp-addmergepullsubscription-transact-sql.md)
-- [sp_addmergepullsubscription_agent (Transact-SQL)](sp-addmergepullsubscription-agent-transact-sql.md)
-- [sp_addpullsubscription (Transact-SQL)](sp-addpullsubscription-transact-sql.md)
-- [sp_addpullsubscription_agent (Transact-SQL)](sp-addpullsubscription-agent-transact-sql.md)
+- [sys.sp_addmergepullsubscription (Transact-SQL)](sp-addmergepullsubscription-transact-sql.md)
+- [sys.sp_addmergepullsubscription_agent (Transact-SQL)](sp-addmergepullsubscription-agent-transact-sql.md)
+- [sys.sp_addpullsubscription (Transact-SQL)](sp-addpullsubscription-transact-sql.md)
+- [sys.sp_addpullsubscription_agent (Transact-SQL)](sp-addpullsubscription-agent-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

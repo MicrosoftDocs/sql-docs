@@ -1,8 +1,8 @@
 ---
 title: ":: (Scope Resolution) (Transact-SQL)"
 description: ":: (Scope Resolution) (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -29,6 +29,6 @@ PRINT @hid.ToString();
   
  `/`  
   
-## See Also  
- [Operators &#40;Transact-SQL&#41;](../../t-sql/language-elements/operators-transact-sql.md)  
- 
+## Related content
+
+- [Operators (Transact-SQL)](operators-transact-sql.md)

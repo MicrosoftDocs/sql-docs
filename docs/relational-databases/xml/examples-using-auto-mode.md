@@ -1,9 +1,9 @@
 ---
 title: "Examples: Using AUTO Mode"
 description: View examples of queries that use FOR XML AUTO mode.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -22,6 +22,9 @@ The following examples illustrate the use of AUTO mode. Many of these queries ar
 ## Example: Retrieve customer, order, and order detail information
 
 This query retrieves customer, order, and order detail information for a specific customer.
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;
@@ -77,6 +80,9 @@ This is the partial result.
 
 The following query returns individual customer IDs and the number of orders that the customer has requested.
 
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -99,6 +105,9 @@ This is the partial result:
 ## Example: Specify computed columns in AUTO mode
 
 This query returns concatenated individual customer names and the order information. Because the computed column is assigned to the innermost level encountered at that point, the `<SOH>` element in this example. The concatenated customer names are added as attributes of the `<SOH>` element in the result.
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;
@@ -241,7 +250,6 @@ This is the process for encoding special characters in the result:
 
 - If the values of the elements or attributes contain any special URL characters that have special meaning in the URL, they're encoded only in the DBOBJECT URL value and are encoded only when the special character is part of a table or column name. In the result, the character `#` that is part of table name `Col#&2` is encoded as `_x0023_ in the DBOJBECT URL`.
 
-## See also
+## Related content
 
-- [Use AUTO Mode with FOR XML](../../relational-databases/xml/use-auto-mode-with-for-xml.md)
-
+- [Use AUTO mode with FOR XML](use-auto-mode-with-for-xml.md)

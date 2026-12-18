@@ -1,9 +1,9 @@
 ---
 title: Transactional Messaging
 description: "The foundation of the Service Broker programming model is transactional messaging."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: maghan
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql
 ms.subservice: configuration
@@ -28,5 +28,5 @@ When an application processes a message and makes no changes to the database, th
 
 ## Related content
 
-- [Controlling Transactions (ADO)](../../ado/guide/data/controlling-transactions-ado.md)
+- [Controlling Transactions (ADO)](/previous-versions/sql/ado/guide/data/controlling-transactions-ado)
 - [Broker system messages](broker-system-messages.md)

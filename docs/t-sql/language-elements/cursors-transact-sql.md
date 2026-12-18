@@ -1,8 +1,8 @@
 ---
 title: "Cursors (Transact-SQL)"
 description: "Cursors (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -60,7 +60,6 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
   
  [sp_describe_cursor_tables](../../relational-databases/system-stored-procedures/sp-describe-cursor-tables-transact-sql.md)  
   
-## See Also  
- [Cursors](../../relational-databases/cursors.md)  
-  
-  
+## Related content
+
+- [Cursors (SQL Server)](../../relational-databases/cursors.md)

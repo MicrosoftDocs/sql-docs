@@ -3,7 +3,7 @@ title: "@@SERVERNAME (Transact-SQL)"
 description: "@@SERVERNAME (Transact-SQL)"
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 07/08/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -73,5 +73,4 @@ ACCTG
 ## Related content
 
 - [SERVERPROPERTY (Transact-SQL)](serverproperty-transact-sql.md)
-- [sp_addserver (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-addserver-transact-sql.md)
-
+- [sys.sp_addserver (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-addserver-transact-sql.md)

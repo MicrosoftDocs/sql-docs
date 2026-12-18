@@ -3,7 +3,8 @@ title: Data Type Mappings for mssql-python
 description: Reference for how Python data types map to SQL Server types when using the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/16/2026
+ms.reviewer: vanto
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: reference
@@ -29,8 +30,10 @@ When you pass Python values as parameters to `execute()` or `executemany()`, the
 | `bytes`, `bytearray` | **varbinary** | Binary data. |
 | `datetime.date` | **date** | Date only. |
 | `datetime.time` | **time** | Time only. |
-| `datetime.datetime` | **datetime2** | Date and time with nanosecond precision. |
+| `datetime.datetime` | **datetime2** | Date and time with microsecond precision. |
 | `uuid.UUID` | **uniqueidentifier** | 16-byte GUID. |
+
+These mappings describe parameterized execution. With tuple bulk copy, ISO-formatted strings can preserve all seven fractional-second digits for **datetime2(7)**. For **datetimeoffset(7)** strings, fractional precision is retained, but the offset is normalized to UTC. Strings for **time(7)** are parsed through Python `datetime.time` and lose the seventh fractional digit. Python `datetime` and `time` objects carry only six fractional-second digits. For more information, see [Datetime handling](datetime-handling.md).
 
 ### Integer type selection
 
@@ -77,9 +80,11 @@ When the driver retrieves data from SQL Server, the driver converts values to Py
 | **datetimeoffset** | `datetime.datetime` | Time zone-aware datetime. |
 | **uniqueidentifier** | `uuid.UUID` | Python UUID objects. |
 | **xml** | `str` | XML as text. |
+| **json** | `str` | JSON document as text. |
+| **vector** | `Vector` or `str` | Starting with version 1.19.0, connect with `VectorTypeSupport=v1` to return float32 vectors as `mssql_python.Vector`. With the default, `VectorTypeSupport=off`, and for float16 vectors, the driver returns a JSON array string. For more information, see [Vectors](#vectors). |
 | **geography**, **geometry** | `bytes` | Spatial types as binary. |
 | **hierarchyid** | `bytes` | Hierarchy data as binary. |
-| **sql_variant** | Varies | Resolved to the underlying base type (v1.5.0+). `sql_variant` columns use a streaming fetch path, which might have a slight performance impact compared to fixed-type columns. |
+| **sql_variant** | Varies | Resolved to the underlying base type. `sql_variant` columns use a streaming fetch path, which might have a slight performance impact compared to fixed-type columns. |
 | `NULL` | `None` | Python None. |
 
 ## SQL type constants
@@ -302,6 +307,25 @@ row = cursor.fetchone()
 version = row[0]  # bytes, not datetime
 ```
 
+### Vectors
+
+Starting with version 1.19.0, the driver sends and returns **vector** values as `mssql_python.Vector` objects. To turn this on, connect with `VectorTypeSupport=v1`. With the default, `VectorTypeSupport=off`, the driver returns vectors as JSON array strings.
+
+```python
+from mssql_python import connect, Vector
+
+conn = connect(connection_string, VectorTypeSupport="v1")
+cursor = conn.cursor()
+cursor.execute("CREATE TABLE #Embeddings (ID int PRIMARY KEY, Embedding vector(3))")
+cursor.execute("INSERT INTO #Embeddings VALUES (?, ?)", (1, Vector([1.25, -2.5, 0])))
+
+cursor.execute("SELECT Embedding FROM #Embeddings WHERE ID = 1")
+embedding = cursor.fetchone()[0]  # Vector
+print(list(embedding), embedding.base_type)  # [1.25, -2.5, 0.0] float32
+```
+
+Float16 vectors require ODBC Driver 18.7.1.1 or later. Version 1.19.0 bundles ODBC Driver 18.6.2.2, so the driver returns float16 vectors as JSON array strings. The preview `mssql-odbc` provider doesn't support `Vector`. For more information, see [Vector data type](../../../t-sql/data-types/vector-data-type.md).
+
 ## Stream large value types
 
 When inserting or retrieving `varchar(max)`, `nvarchar(max)`, or `varbinary(max)` data, the driver uses Data-at-Execution (DAE) streaming to transmit data in chunks rather than loading the entire value into memory at once.
@@ -318,16 +342,14 @@ Streaming works with `execute()`, `executemany()`, and all fetch APIs (`fetchone
 
 ## Unsupported SQL Server types
 
-The following SQL Server types don't have native Python type mappings. If your application requires these types, use string or binary representations as a workaround, or use [pyodbc](../pyodbc/python-sql-driver-pyodbc.md) if it supports the type you need.
+The following SQL Server types don't have native Python type mappings.
 
 | SQL Server type | Status |
 | ----------------- | -------- |
-| **json** | Not supported |
-| **vector** | Not supported |
-| **table** | Not supported (table-valued parameters) |
+| **table** | Can't be returned as a value. Starting with version 1.19.0, you can pass a table-valued parameter with `TableValuedParameter`. For more information, see [Table-valued parameters](stored-procedures.md#table-valued-parameters). |
 
 > [!TIP]
-> Although the `json` SQL Server type isn't supported directly, you can store JSON data in `nvarchar(max)` columns and query it with SQL Server JSON functions (`JSON_VALUE`, `JSON_QUERY`, `OPENJSON`). For patterns and examples, see [JSON data](json-data.md).
+> The driver returns `json` values as `str`. On servers without the native `json` type, store JSON data in `nvarchar(max)` columns and query it with SQL Server JSON functions (`JSON_VALUE`, `JSON_QUERY`, `OPENJSON`). For patterns and examples, see [JSON data](json-data.md).
 
 The following types return data as `bytes` but don't have native Python type mappings:
 
@@ -415,6 +437,6 @@ If you work heavily with pandas or numpy data, consider using the [Arrow integra
 
 ## Related content
 
-- [Execute queries](executing-queries.md)
-- [Retrieve data](retrieving-data.md)
-- [Custom type converters](custom-type-converters.md)
+- [Execute queries with mssql-python](executing-queries.md)
+- [Retrieve data with mssql-python](retrieving-data.md)
+- [Custom type converters with mssql-python](custom-type-converters.md)

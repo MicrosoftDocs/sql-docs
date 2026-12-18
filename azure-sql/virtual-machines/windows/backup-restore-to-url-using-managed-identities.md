@@ -3,7 +3,7 @@ title: Backup and Restore to URL Using Managed Identities
 description: Learn how to back up and restore SQL Server databases to Azure Blob storage using managed identities for SQL Server on Azure VMs.
 author: PratimDasgupta
 ms.author: prdasgu
-ms.reviewer: vanto, mathoma, randolphwest
+ms.reviewer: vanto
 ms.date: 03/31/2026
 ms.service: azure-vm-sql-server
 ms.subservice: security
@@ -47,6 +47,9 @@ CREATE CREDENTIAL [https://<storage-account-name>.blob.core.windows.net/<contain
 The `WITH IDENTITY = 'Managed Identity'` clause requires a primary managed identity assigned to the SQL Server on Azure VM.
 
 For more information about error messages that can occur if the primary managed identity isn't assigned or given proper permissions, see the [Error messages](#error-messages) section.
+
+> [!NOTE]
+> The credential is case sensitive and must match the storage account name, which requires a lowercase name.
 
 ## BACKUP to URL by using a managed identity
 

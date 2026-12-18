@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_droptype (Transact-SQL)"
 description: sp_droptype deletes an alias data type from systypes.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -71,6 +71,6 @@ GO
 ## Related content
 
 - [Database Engine stored procedures (Transact-SQL)](database-engine-stored-procedures-transact-sql.md)
-- [sp_addtype (Transact-SQL)](sp-addtype-transact-sql.md)
-- [sp_rename (Transact-SQL)](sp-rename-transact-sql.md)
+- [sys.sp_addtype (Transact-SQL)](sp-addtype-transact-sql.md)
+- [sys.sp_rename (Transact-SQL)](sp-rename-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

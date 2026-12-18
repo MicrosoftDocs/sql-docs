@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_repl_articles (Transact-SQL)"
 description: sys.dm_repl_articles (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "02/27/2023"
 ms.service: sql
 ms.subservice: system-objects
@@ -67,6 +67,7 @@ dev_langs:
 
 Requires VIEW DATABASE PERFORMANCE STATE permission on the database.
 
-## See also  
- [Dynamic Management Views and Functions &#40;Transact-SQL&#41;](system-dynamic-management-objects.md)   
- [Replication Related Dynamic Management Views &#40;Transact-SQL&#41;](replication-related-dynamic-management-views-transact-sql.md)
+## Related content
+
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
+- [Replication Related Dynamic Management Views (Transact-SQL)](replication-related-dynamic-management-views-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: "Altering Memory-Optimized Tables"
 description: Learn how the ALTER TABLE statement performs schema and index changes on memory-optimized tables. Combine ADD, DROP, and ALTER operations in a single statement.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "10/22/2018"
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -126,6 +126,6 @@ GO
 
 <a name="logging-of-alter-table-on-memory-optimized-tables-124"></a>
 
-## See Also  
+## Related content
 
-[Memory-Optimized Tables](./sample-database-for-in-memory-oltp.md)
+- [Sample database for in-memory OLTP](sample-database-for-in-memory-oltp.md)

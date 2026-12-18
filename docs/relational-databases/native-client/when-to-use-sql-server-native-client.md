@@ -1,8 +1,8 @@
 ---
 title: "When to Use"
 description: Decide whether to use SQL Server Native Client, which is one of several technologies that you can use to access data in a SQL Server database.
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -13,7 +13,7 @@ helpviewer_keywords:
   - "data access [SQL Server Native Client], about SQL Server Native Client"
 ---
 # When to Use SQL Server Native Client
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-and-odbc](../../includes/snac-removed-oledb-and-odbc.md)]
@@ -32,8 +32,8 @@ helpviewer_keywords:
   
  For information about the differences between [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client and MDAC, see [Updating an Application to SQL Server Native Client from MDAC](../../relational-databases/native-client/applications/updating-an-application-to-sql-server-native-client-from-mdac.md).  
   
-## See Also  
- [SQL Server Native Client Programming](../../relational-databases/native-client/sql-server-native-client-programming.md)   
- [ODBC How-to Topics](../../relational-databases/native-client-odbc-how-to/odbc-how-to-topics.md)   
- [OLE DB How-to Topics](../../relational-databases/native-client-ole-db-how-to/ole-db-how-to-topics.md)  
-  
+## Related content
+
+- [SQL Server Native Client Programming](sql-server-native-client-programming.md)
+- [ODBC How-to Topics](../native-client-odbc-how-to/odbc-how-to-topics.md)
+- [OLE DB How-to Topics (Native Client OLE DB provider)](../native-client-ole-db-how-to/ole-db-how-to-topics.md)

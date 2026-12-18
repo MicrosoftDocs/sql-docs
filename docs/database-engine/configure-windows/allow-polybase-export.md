@@ -1,9 +1,9 @@
 ---
 title: "Server Configuration: allow polybase export"
 description: Set the configuration option to allow PolyBase export in SQL Server settings.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: hudequei, randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: hudequei
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: polybase
@@ -50,5 +50,5 @@ GO
 ## Related content
 
 - [Exporting data](../../relational-databases/polybase/polybase-configure-hadoop.md#exporting-data)
-- [Data virtualization with PolyBase in SQL Server](../../relational-databases/polybase/overview.md)
+- [PolyBase overview](../../relational-databases/polybase/overview.md)
 - [CREATE EXTERNAL TABLE AS SELECT (CETAS) (Transact-SQL)](../../t-sql/statements/create-external-table-as-select-transact-sql.md)

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_getapplock (Transact-SQL)"
 description: sp_getapplock places a lock on an application resource.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -108,6 +108,11 @@ If `sp_getapplock` is called multiple times for the same lock resource, but the 
 
 For example, in the following sequence of calls, the resource is held in `Exclusive` mode instead of in `Shared` mode.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2025;
 GO
@@ -177,6 +182,11 @@ Requires membership in the **public** fixed database role.
 
 The following example places a shared lock, which is associated with the current transaction, on the resource `Form1` in the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2025;
 GO
@@ -212,4 +222,4 @@ GO
 
 - [APPLOCK_MODE (Transact-SQL)](../../t-sql/functions/applock-mode-transact-sql.md)
 - [APPLOCK_TEST (Transact-SQL)](../../t-sql/functions/applock-test-transact-sql.md)
-- [sp_releaseapplock (Transact-SQL)](sp-releaseapplock-transact-sql.md)
+- [sys.sp_releaseapplock (Transact-SQL)](sp-releaseapplock-transact-sql.md)

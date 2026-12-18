@@ -2,8 +2,8 @@
 title: Administration Tool Command-Line Options
 titleSuffix: SQL Server Distributed Replay
 description: The SQL Server Distributed Replay administration tool, DReplay.exe, is a command-line tool to communicate with the distributed replay controller.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.date: 06/20/2022
 ms.service: sql
 ms.subservice: distributed-replay
@@ -76,6 +76,6 @@ You must run the administration tool as an interactive user, as either a local u
 
 For more information, see [Distributed Replay Security](../../tools/distributed-replay/distributed-replay-security.md).
 
-## See also
+## Related content
 
-- [SQL Server Distributed Replay](../../tools/distributed-replay/sql-server-distributed-replay.md)
+- [SQL Server Distributed Replay overview](sql-server-distributed-replay.md)

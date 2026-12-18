@@ -3,7 +3,7 @@ title: "Event Tracing for Windows target"
 description: Learn how to use Event Tracing for Windows (ETW) as a target. Use ETW tracing either together with Extended Events or as an Extended Events event consumer.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 10/22/2023
 ms.service: sql
 ms.subservice: xevents
@@ -87,7 +87,7 @@ For more information about a full example that shows how to use the ETW target, 
 
 ## Related content
 
-- [Targets for Extended Events](targets-for-extended-events-in-sql-server.md)
-- [sys.dm_xe_session_targets (Transact-SQL)](../system-dynamic-management-views/sys-dm-xe-session-targets-transact-sql.md)
+- [Extended Events targets](targets-for-extended-events-in-sql-server.md)
+- [sys.dm_xe_session_targets (Transact-SQL)](../system-dynamic-management-objects/sys-dm-xe-session-targets-transact-sql.md)
 - [CREATE EVENT SESSION (Transact-SQL)](../../t-sql/statements/create-event-session-transact-sql.md)
 - [ALTER EVENT SESSION (Transact-SQL)](../../t-sql/statements/alter-event-session-transact-sql.md)

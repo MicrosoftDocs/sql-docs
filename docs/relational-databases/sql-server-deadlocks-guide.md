@@ -1,9 +1,9 @@
 ---
 title: Deadlocks Guide
 description: Learn about deadlocks in the SQL Server Database Engine.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest, wiassaf, dfurman
+author: thesqlsith
+ms.author: derekw
+ms.reviewer: wiassaf, dfurman
 ms.date: 10/09/2025
 ms.service: sql
 ms.subservice: performance
@@ -14,12 +14,12 @@ ms.custom:
 helpviewer_keywords:
   - "deadlocks, [SQL Server]"
   - "deadlock, [SQL Server]"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 
 # Deadlocks guide
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 This article discusses deadlocks in the [!INCLUDE [ssDE-md](../includes/ssde-md.md)] in depth. Deadlocks are caused by competing, concurrent locks in the database, often in multi-step transactions. For more information about transactions and locks, see [Transaction locking and row versioning guide](sql-server-transaction-locking-and-row-versioning-guide.md).
 
@@ -649,9 +649,9 @@ WHERE a = 2;
 ## Related content
 
 - [Extended Events overview](extended-events/extended-events.md)
-- [sys.dm_tran_locks (Transact-SQL)](system-dynamic-management-views/sys-dm-tran-locks-transact-sql.md)
+- [sys.dm_tran_locks (Transact-SQL)](system-dynamic-management-objects/sys-dm-tran-locks-transact-sql.md)
 - [Deadlock Graph Event Class](event-classes/deadlock-graph-event-class.md)
-- [Deadlocks with Read Repeatable Isolation Level](../ado/guide/remote-data-service/deadlocks-with-read-repeatable-isolation-level.md)
+- [Deadlocks with Read Repeatable Isolation Level](/previous-versions/sql/ado/guide/remote-data-service/deadlocks-with-read-repeatable-isolation-level)
 - [Lock:Deadlock Chain Event Class](event-classes/lock-deadlock-chain-event-class.md)
 - [Lock:Deadlock Event Class](event-classes/lock-deadlock-event-class.md)
 - [SET DEADLOCK_PRIORITY (Transact-SQL)](../t-sql/statements/set-deadlock-priority-transact-sql.md)

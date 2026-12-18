@@ -53,9 +53,9 @@ helpviewer_keywords:
   
  **Native** `https://myrshost/reportserver?/Sales&rs:Command=GetChildren`  
 
- The user interface you see is similar to the directory browsing mode used by [!INCLUDE[msCoName](../includes/msconame-md.md)] Internet Information Server (IIS). The version number, including the build number, of the report server is also displayed below the folder listing.  
+ The user interface you see is similar to the directory browsing mode used by [!INCLUDE[msCoName](../includes/msconame-md.md)] Internet Information Services (IIS). The version number, including the build number, of the report server is also displayed below the folder listing.  
   
 ## Related content
 
-- [URL access &#40;SSRS&#41;](../reporting-services/url-access-ssrs.md)
-- [URL access parameter reference](../reporting-services/url-access-parameter-reference.md)
+- [URL access (SSRS)](url-access-ssrs.md)
+- [URL access parameter reference](url-access-parameter-reference.md)

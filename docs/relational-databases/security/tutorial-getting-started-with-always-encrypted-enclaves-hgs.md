@@ -4,7 +4,7 @@ description: This tutorial teaches you how to create a basic environment for Alw
 author: jaszymas
 ms.author: jaszymas
 ms.reviewer: vanto
-ms.date: 02/15/2023
+ms.date: 09/15/2026
 ms.service: sql
 ms.subservice: security
 ms.topic: tutorial
@@ -233,7 +233,7 @@ In this step, you'll create a database with some sample data, which you'll encry
             ,[LastName]
             ,[Salary])
         VALUES
-            ('795-73-9838'
+            ('987-65-4320'
             , N'Catherine'
             , N'Abel'
             , $31692);
@@ -270,7 +270,7 @@ In this step, you'll create a column master key and a column encryption key that
 
     1. Right-click **Always Encrypted Keys** and select **New Column Encryption Key**.
     2. Enter a name for the new column encryption key: **CEK1**.
-    3. In the **Column master key** dropdown, select the column master key you created in the previous steps.
+    3. In the **Column master key** dropdown list, select the column master key you created in the previous steps.
     4. Select **OK**.
 
 ## Step 6: Encrypt some columns in place
@@ -342,15 +342,10 @@ Now, you can run rich queries against the encrypted columns. Some query processi
 
 3. Try the same query again in the SSMS instance that doesn't have Always Encrypted enabled, and note the failure that occurs.
 
-## Next steps
-
-After completing this tutorial, you can go to one of the following tutorials:
-
-- [Tutorial: Develop a .NET application using Always Encrypted with secure enclaves](../../connect/ado-net/sql/tutorial-always-encrypted-enclaves-develop-net-apps.md)
-- [Tutorial: Develop a .NET Framework application using Always Encrypted with secure enclaves](tutorial-always-encrypted-enclaves-develop-net-framework-apps.md)
-- [Tutorial: Creating and using indexes on enclave-enabled columns using randomized encryption](tutorial-creating-using-indexes-on-enclave-enabled-columns-using-randomized-encryption.md)
-
-## See also
+## Related content
 
 - [Configure and use Always Encrypted with secure enclaves](encryption/configure-always-encrypted-enclaves.md)
-- [Tutorial: Always Encrypted with secure enclaves in [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)]](/azure/azure-sql/database/always-encrypted-enclaves-getting-started)
+- [Getting started using Always Encrypted with secure enclaves](/azure/azure-sql/database/always-encrypted-enclaves-getting-started)
+- [Tutorial: Develop a .NET application using Always Encrypted with secure enclaves](../../connect/ado-net/sql/tutorial-always-encrypted-enclaves-develop-net-apps.md)
+- [Tutorial: Develop a .NET Framework application using Always Encrypted with secure enclaves](tutorial-always-encrypted-enclaves-develop-net-framework-apps.md)
+- [Tutorial: Create and use indexes on enclave-enabled columns using randomized encryption](tutorial-creating-using-indexes-on-enclave-enabled-columns-using-randomized-encryption.md)

@@ -3,7 +3,7 @@ title: "ISSCommandWithParameters::SetParameterProperties (OLE DB)"
 description: "Learn how the ISSCommandWithParameters::SetParameterProperties method sets the parameter properties in OLE DB Driver for SQL Server."
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "06/14/2018"
 ms.service: sql
 ms.subservice: connectivity
@@ -16,7 +16,7 @@ apiname: "ISSCommandWithParameters::SetParameterProperties (OLE DB)"
 apitype: "COM"
 ---
 # ISSCommandWithParameters::SetParameterProperties (OLE DB)
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -74,8 +74,6 @@ HRESULT SetParameterProperties(
 |*cPropertySets*|The number of DBPROPSET structures in *rgPropertySets*.|  
 |*rgPropertySets*|A pointer to memory in which to return an array of DBPROPSET structures.|  
   
-## See Also  
- [ISSCommandWithParameters &#40;OLE DB&#41;](../../oledb/ole-db-interfaces/isscommandwithparameters-ole-db.md)  
-  
-  
+## Related content
 
+- [ISSCommandWithParameters (OLE DB)](isscommandwithparameters-ole-db.md)

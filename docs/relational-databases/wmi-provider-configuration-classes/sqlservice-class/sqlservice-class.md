@@ -1,8 +1,8 @@
 ---
 title: "SqlService Class"
 description: "SqlService Class"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.topic: "reference"
@@ -26,7 +26,6 @@ apitype: "MOFDef"
   
 -   Check the properties of the service.  
   
-## See Also  
- [Starting and Stopping Services](https://technet.microsoft.com/library/ms174886\(v=sql.105\).aspx)  
-  
-  
+## Related content
+
+- [Starting and Stopping Services](https://technet.microsoft.com/library/ms174886\(v=sql.105\).aspx)

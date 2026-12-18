@@ -1,8 +1,8 @@
 ---
 title: "Wildcard search (%)"
-description: "Percent character (Wildcard - Character(s) to Match) (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+description: "Percent character (wildcard - characters to match) (Transact-SQL)"
+author: uc-msft
+ms.author: umajay
 ms.date: 12/19/2022
 ms.service: sql
 ms.subservice: t-sql
@@ -15,7 +15,7 @@ f1_keywords:
   - "wildcard"
 helpviewer_keywords:
   - "conditions [SQL Server], wildcards"
-  - "% (wildcard - character(s) to match)"
+  - "% (wildcard - characters to match)"
   - "matching conditions [SQL Server]"
   - "wildcard characters [SQL Server]"
   - "characters [SQL Server], wildcard"
@@ -23,7 +23,7 @@ dev_langs:
   - "TSQL"
 monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
-# Percent character (wildcard - character(s) to match) (Transact-SQL)
+# Percent character (wildcard - characters to match) (Transact-SQL)
 
 [!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-fabricsqldb.md)]
 
@@ -53,11 +53,11 @@ WHERE FirstName LIKE 'J%n';
 GO
 ```
 
-## See also
+## Related content
 
-- [LIKE (Transact-SQL)](../../t-sql/language-elements/like-transact-sql.md)
-- [Operators (Transact-SQL)](../../t-sql/language-elements/operators-transact-sql.md)
-- [Expressions (Transact-SQL)](../../t-sql/language-elements/expressions-transact-sql.md)
-- [&#91; &#93; (Wildcard - Character(s) to Match)](../../t-sql/language-elements/wildcard-character-s-to-match-transact-sql.md)
-- [&#91;^&#93; (Wildcard - Character(s) Not to Match)](../../t-sql/language-elements/wildcard-character-s-not-to-match-transact-sql.md)
-- [_ (Wildcard - Match One Character)](../../t-sql/language-elements/wildcard-match-one-character-transact-sql.md)
+- [LIKE (Transact-SQL)](like-transact-sql.md)
+- [Operators (Transact-SQL)](operators-transact-sql.md)
+- [Expressions (Transact-SQL)](expressions-transact-sql.md)
+- [\[\] (wildcard - characters to match) (Transact-SQL)](wildcard-character-s-to-match-transact-sql.md)
+- [\[^\] (Wildcard - characters not to match) (Transact-SQL)](wildcard-character-s-not-to-match-transact-sql.md)
+- [_ (Wildcard - match one character) (Transact-SQL)](wildcard-match-one-character-transact-sql.md)

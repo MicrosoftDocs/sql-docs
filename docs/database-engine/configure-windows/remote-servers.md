@@ -1,8 +1,8 @@
 ---
 title: "Remote Servers"
 description: Learn about remote servers, which have been replaced with linked servers in SQL Server. View information on functionality, configuration, and security.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -102,6 +102,6 @@ You can use the `xp_msver` extended stored procedure to review server attributes
 
 ## Related content
 
-- [sp_configure](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
 - [Server configuration: remote access](configure-the-remote-access-server-configuration-option.md)
 - [RECONFIGURE (Transact-SQL)](../../t-sql/language-elements/reconfigure-transact-sql.md)

@@ -1,9 +1,9 @@
 ---
 title: ISNULL (Transact-SQL)
 description: ISNULL replaces NULL with the specified replacement value.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 08/02/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -21,12 +21,12 @@ helpviewer_keywords:
   - "ISNULL function"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 
 # ISNULL (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Replaces `NULL` with the specified replacement value.
 
@@ -66,6 +66,11 @@ The value of *check_expression* is returned if it's not `NULL`. Otherwise, *repl
 ### A. Use ISNULL with AVG
 
 The following example finds the average of the weight of all products. It substitutes the value `50` for all `NULL` entries in the `Weight` column of the `Product` table.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;
@@ -152,7 +157,7 @@ WHERE Weight IS NULL;
 GO
 ```
 
-## Examples: [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE [ssPDW](../../includes/sspdw-md.md)]
+## Examples: [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
 ### D. Use ISNULL with AVG
 
@@ -210,8 +215,7 @@ WHERE Weight IS NULL;
 ## Related content
 
 - [Expressions (Transact-SQL)](../language-elements/expressions-transact-sql.md)
-- [IS NULL (Transact-SQL)](../queries/is-null-transact-sql.md)
+- [IS [NOT] NULL (Transact-SQL)](../queries/is-null-transact-sql.md)
 - [System Functions by category for Transact-SQL](../../relational-databases/system-functions/system-functions-category-transact-sql.md)
 - [WHERE (Transact-SQL)](../queries/where-transact-sql.md)
 - [COALESCE (Transact-SQL)](../language-elements/coalesce-transact-sql.md)
-

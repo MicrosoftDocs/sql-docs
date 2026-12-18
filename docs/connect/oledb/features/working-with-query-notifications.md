@@ -3,7 +3,7 @@ title: Working with query notifications
 description: Learn how query notifications allow applications to be notified when data has changed in the OLE DB Driver for SQL Server.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: 04/20/2021
 ms.service: sql
 ms.subservice: connectivity
@@ -104,6 +104,6 @@ Starting a subscription doesn't guarantee that future messages will be successfu
 
 For more information about the `DBPROPSET_SQLSERVERROWSET` property set, see [Rowset Properties and Behaviors](../ole-db-rowsets/rowset-properties-and-behaviors.md).
 
-## See also
+## Related content
 
-[OLE DB Driver for SQL Server Features](oledb-driver-for-sql-server-features.md)
+- [OLE DB Driver for SQL Server Features](oledb-driver-for-sql-server-features.md)

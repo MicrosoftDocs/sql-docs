@@ -1,8 +1,8 @@
 ---
 title: "Enable Updatable Subscriptions for Transactional Publications"
 description: Learn how to enable Updatable Subscriptions for a Transactional Publication in SQL Server.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -21,11 +21,12 @@ helpviewer_keywords:
 > [!NOTE]  
 > [!INCLUDE[ssNoteDepFutureAvoid](../../../includes/ssnotedepfutureavoid-md.md)]  
   
+<a id="BeforeYouBegin"></a>
+<a id="Security"></a>
 
-##  <a name="BeforeYouBegin"></a> Before You Begin  
-  
-###  <a name="Security"></a> Security  
- When possible, prompt users to enter security credentials at runtime. If you must store credentials in a script file, you must secure the file to prevent unauthorized access.  
+## Security
+
+When possible, prompt users to enter security credentials at runtime. If you must store credentials in a script file, you must secure the file to prevent unauthorized access.  
   
 ##  <a name="SSMSProcedure"></a> Using SQL Server Management Studio  
  Enable updating subscriptions for transactional publications on the **Publication Type** page of the New Publication Wizard.  
@@ -99,9 +100,8 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Set Queued Updating Conflict Resolution Options &#40;SQL Server Management Studio&#41;](../../../relational-databases/replication/publish/create-an-updatable-subscription-to-a-transactional-publication.md)
-- [Transactional Replication](../../../relational-databases/replication/transactional/transactional-replication.md)
-- [Updatable Subscriptions for Transactional Replication](../../../relational-databases/replication/transactional/updatable-subscriptions-for-transactional-replication.md)
-- [Create a Publication](../../../relational-databases/replication/publish/create-a-publication.md)
 - [Create an Updatable Subscription to a Transactional Publication](create-an-updatable-subscription-to-a-transactional-publication.md)
-- [Use sqlcmd with Scripting Variables](../../../tools/sqlcmd/sqlcmd-use-scripting-variables.md)
+- [Transactional Replication](../transactional/transactional-replication.md)
+- [Updatable Subscriptions - For Transactional Replication](../transactional/updatable-subscriptions-for-transactional-replication.md)
+- [Create a publication](create-a-publication.md)
+- [Use sqlcmd with scripting variables](../../../tools/sqlcmd/sqlcmd-use-scripting-variables.md)

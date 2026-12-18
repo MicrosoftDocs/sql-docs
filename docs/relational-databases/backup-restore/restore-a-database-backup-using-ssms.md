@@ -3,7 +3,7 @@ title: "Restore a Database Backup Using SSMS"
 description: This article explains how to restore a full SQL Server database backup using SQL Server Management Studio.
 author: erinstellato-ms
 ms.author: erinstellato
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 12/08/2023
 ms.service: sql
 ms.subservice: backup-restore
@@ -50,7 +50,7 @@ For information on SQL Server restore from Azure Blob Storage, see [SQL Server B
 
     - **Database**
 
-         Select the database to restore from the drop-down list. The list contains only databases that have been backed up according to the **msdb** backup history.
+         Select the database to restore from the dropdown list. The list contains only databases that have been backed up according to the **msdb** backup history.
 
         > [!NOTE]
         > If the backup is taken from a different server, the destination server will not have the backup history information for the specified database. In this case, select **Device** to manually specify the file or device to restore.
@@ -62,10 +62,10 @@ For information on SQL Server restore from Azure Blob Storage, see [SQL Server B
         - **Select backup devices** dialog box  
 
             **Backup media type**  
-         Select a media type from the **Backup media type** drop-down list.  Note: The **Tape** option appears only if a tape drive is mounted on the computer, and the **Backup Device** option appears, only if at least one backup device exists.
+         Select a media type from the **Backup media type** dropdown list.  Note: The **Tape** option appears only if a tape drive is mounted on the computer, and the **Backup Device** option appears, only if at least one backup device exists.
 
             **Add**  
-            Depending on the type of media you select from the **Backup media type** drop-down list, clicking **Add** opens one of the following dialog boxes. (If the list in the **Backup media** list box is full, the **Add** button is unavailable.)
+            Depending on the type of media you select from the **Backup media type** dropdown list, clicking **Add** opens one of the following dialog boxes. (If the list in the **Backup media** list box is full, the **Add** button is unavailable.)
 
             |Media type|Dialog box|Description|
             |----------------|----------------|-----------------|
@@ -113,7 +113,7 @@ For information on SQL Server restore from Azure Blob Storage, see [SQL Server B
 
       - **RESTORE WITH STANDBY** which leaves the database in read-only mode. It undoes uncommitted transactions, but saves the undo actions in a standby file so that recovery effects can be reverted.
 
-   1. **Take tail-log backup before restore.** Not all restore scenarios require a tail-log backup.  For more information, see **Scenarios That Require a Tail-Log Backup** from [Tail-Log Backups (SQL Server).](../../relational-databases/backup-restore/tail-log-backups-sql-server.md)
+   1. **Take tail-log backup before restore.** Not all restore scenarios require a tail-log backup. For more information, see **Scenarios That Require a Tail-Log Backup** from [Tail-Log Backups (SQL Server)](../../relational-databases/backup-restore/tail-log-backups-sql-server.md).
   
    1. Restore operations may fail if there are active connections to the database. Check the **Close existing connections option** to ensure that all active connections between [!INCLUDE[ssManStudio](../../includes/ssmanstudio-md.md)] and the database are closed. This check box sets the database to single user mode before the restore operations, and sets the database to multi-user mode when complete.
   
@@ -186,7 +186,7 @@ The following example restores a database to its state as of `1:23:17 PM` on `Ma
 1. Select **OK** to return to the **General** page.
 1. In the **Destination** section, select **Timeline** to access the **Backup Timeline** dialog box to manually select a point in time to stop the recovery action.
 1. Select **Specific date and time**.  
-1. Change the **Timeline interval** to **Hour** in the drop-down box (optional).  
+1. Change the **Timeline interval** to **Hour** in the dropdown list (optional).  
 1. Move the slider to the desired time.
 1. Select **OK** to return to the General page.
 1. Select **OK**.
@@ -201,14 +201,14 @@ The two examples below perform a restore of `Sales` from a backup located in the
 1. Right-click **Databases** and select **Restore Database...**.
 1. On the **General** page, select **Device** under the **Source** section.
 1. Select the browse (...) button to open the **Select backup devices** dialog box.
-1. Select **URL** from the **Backup media type:** drop-down list.
+1. Select **URL** from the **Backup media type:** dropdown list.
 1. Select **Add** and the **Select a Backup File Location** dialog box opens.
 
 #### E1.   Restore a striped backup over an existing database and a shared access signature exists
 
 A stored access policy has been created with read, write, delete, and list rights.  A shared access signature that is associated with the stored access policy was created for the container `https://mystorageaccount.blob.core.windows.net/myfirstcontainer`.  The steps are mostly the same if a SQL Server credential already exists.  The database `Sales` currently exists on the server.  The backup files are `Sales_stripe1of2_20160601.bak` and `Sales_stripe2of2_20160601.bak`.  
 
-1. Select `https://mystorageaccount.blob.core.windows.net/myfirstcontainer` from the **Azure storage container:** drop-down list if the SQL Server credential already exists, else manually enter the name of the container, `https://mystorageaccount.blob.core.windows.net/myfirstcontainer`.
+1. Select `https://mystorageaccount.blob.core.windows.net/myfirstcontainer` from the **Azure storage container:** dropdown list if the SQL Server credential already exists, else manually enter the name of the container, `https://mystorageaccount.blob.core.windows.net/myfirstcontainer`.
 1. Enter the shared access signature in the **Shared Access Signature:** rich-text box.
 1. Select **OK** and the **Locate Backup File in Microsoft Azure** dialog box opens.
 1. Expand **Containers** and navigate to `https://mystorageaccount.blob.core.windows.net/myfirstcontainer`.
@@ -266,12 +266,12 @@ The S3 URL has the format `s3://<endpoint>:<port>/<bucket>/` and the backup file
 1. Select **OK** to return to the **General** page.
 1. Select **OK**.
 
-## See also
+## Related content
 
-- [Back Up a Transaction Log &#40;SQL Server&#41;](../../relational-databases/backup-restore/back-up-a-transaction-log-sql-server.md)
-- [Create a Full Database Backup &#40;SQL Server&#41;](../../relational-databases/backup-restore/create-a-full-database-backup-sql-server.md)
-- [Restore a Database to a New Location &#40;SQL Server&#41;](../../relational-databases/backup-restore/restore-a-database-to-a-new-location-sql-server.md)
-- [Restore a Transaction Log Backup &#40;SQL Server&#41;](../../relational-databases/backup-restore/restore-a-transaction-log-backup-sql-server.md)
-- [RESTORE &#40;Transact-SQL&#41;](../../t-sql/statements/restore-statements-transact-sql.md)
-- [Restore Database &#40;Options Page&#41;](../../relational-databases/backup-restore/restore-database-options-page.md)
-- [Restore Database &#40;General Page&#41;](../../relational-databases/backup-restore/restore-database-general-page.md)
+- [Back up a transaction log](back-up-a-transaction-log-sql-server.md)
+- [Create a full database backup](create-a-full-database-backup-sql-server.md)
+- [Restore a database to a new location (SQL Server)](restore-a-database-to-a-new-location-sql-server.md)
+- [Restore a Transaction Log Backup (SQL Server)](restore-a-transaction-log-backup-sql-server.md)
+- [RESTORE Statements (Transact-SQL)](../../t-sql/statements/restore-statements-transact-sql.md)
+- [Restore Database (Options Page)](restore-database-options-page.md)
+- [Restore database (General page)](restore-database-general-page.md)

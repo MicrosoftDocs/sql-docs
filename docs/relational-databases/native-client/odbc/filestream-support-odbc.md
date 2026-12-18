@@ -1,8 +1,8 @@
 ---
 title: "FILESTREAM Support (ODBC)"
 description: "FILESTREAM Support (ODBC)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/17/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -260,7 +260,6 @@ return r;
 }  
 ```  
   
-## See Also  
- [SQL Server Native Client Programming](../../../relational-databases/native-client/sql-server-native-client-programming.md)  
-  
-  
+## Related content
+
+- [SQL Server Native Client Programming](../sql-server-native-client-programming.md)

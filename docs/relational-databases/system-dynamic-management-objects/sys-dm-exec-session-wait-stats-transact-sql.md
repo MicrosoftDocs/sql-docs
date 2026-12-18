@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_exec_session_wait_stats (Transact-SQL)"
 description: sys.dm_exec_session_wait_stats returns information about all the waits encountered by threads that executed for each session.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 07/08/2024
 ms.service: sql
 ms.subservice: system-objects
@@ -49,7 +49,6 @@ For [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] and later versions, yo
 
 ## Related content
 
-- [System Dynamic Management Views](system-dynamic-management-objects.md)
-- [SQL Server Operating System Related Dynamic Management Views (Transact-SQL)](sql-server-operating-system-related-dynamic-management-views-transact-sql.md)
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
+- [SQL Server Operating System related dynamic management views (Transact-SQL)](sql-server-operating-system-related-dynamic-management-views-transact-sql.md)
 - [sys.dm_os_wait_stats (Transact-SQL)](sys-dm-os-wait-stats-transact-sql.md)
-

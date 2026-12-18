@@ -1,8 +1,8 @@
 ---
 title: "XSD Annotations (SQLXML)"
 description: View a list of XSD annotations (SQLXML 4.0) introduced in SQL Server 2005 (9.x), with a comparison to the XDR annotations introduced in SQL Server 2000 (8.x).
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/17/2017"
 ms.service: sql
 ms.subservice: xml
@@ -36,7 +36,6 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
 > [!NOTE]  
 >  The XSD native **targetNamespace** attribute replaces the **target-namespace** annotation that was introduced in the [!INCLUDE[ssVersion2000](../../includes/ssversion2000-md.md)] XDR mapping schema.  
   
-## See Also  
- [Specifying a Target Namespace Using the targetNamespace Attribute &#40;SQLXML 4.0&#41;](../../relational-databases/sqlxml-annotated-xsd-schemas-using/specifying-a-target-namespace-using-the-targetnamespace-attribute-sqlxml-4-0.md)  
-  
-  
+## Related content
+
+- [Specify a target namespace using the targetNamespace attribute (SQLXML 4.0)](specifying-a-target-namespace-using-the-targetnamespace-attribute-sqlxml-4-0.md)

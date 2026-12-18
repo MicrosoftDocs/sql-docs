@@ -1,9 +1,9 @@
 ---
 title: "DML Triggers"
 description: A special type of stored procedure that automatically takes effect when a data manipulation language (DML) event takes place.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: WilliamDAssafMSFT
+ms.author: wiassaf
+ms.reviewer: vanto
 ms.date: 07/16/2025
 ms.service: sql
 ms.topic: concept-article
@@ -91,4 +91,3 @@ A common language runtime (CLR) trigger can be either an `AFTER` or `INSTEAD OF`
 - [DROP TRIGGER (Transact-SQL)](../../t-sql/statements/drop-trigger-transact-sql.md)
 - [DISABLE TRIGGER (Transact-SQL)](../../t-sql/statements/disable-trigger-transact-sql.md)
 - [Trigger Functions (Transact-SQL)](../../t-sql/functions/trigger-functions-transact-sql.md)
-

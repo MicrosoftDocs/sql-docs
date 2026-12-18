@@ -48,6 +48,9 @@ KEY_NAME ( ciphertext | key_guid )
 ### A. Displaying the name of a symmetric key using the key_guid  
  The **master** database contains a symmetric key named ##MS_ServiceMasterKey##. The following example gets the GUID of that key from the sys.symmetric_keys dynamic management view, assigns it to a variable, and then passes that variable to the KEY_NAME function to demonstrate how to return the name that corresponds to the GUID.  
   
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to the `master` database and run the rest of the code sample.
+
 ```sql  
 USE master;  
 GO  
@@ -99,10 +102,8 @@ AS VARCHAR(100) ) AS SecretText ;
 SELECT KEY_NAME(@ciphertext) AS [Name of Key] ;  
 ```  
   
-## See Also  
- [sys.symmetric_keys &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-symmetric-keys-transact-sql.md)   
- [ENCRYPTBYKEY &#40;Transact-SQL&#41;](../../t-sql/functions/encryptbykey-transact-sql.md)   
- [DECRYPTBYKEYAUTOASYMKEY &#40;Transact-SQL&#41;](../../t-sql/functions/decryptbykeyautoasymkey-transact-sql.md)  
-  
-  
+## Related content
 
+- [sys.symmetric_keys (Transact-SQL)](../../relational-databases/system-catalog-views/sys-symmetric-keys-transact-sql.md)
+- [ENCRYPTBYKEY (Transact-SQL)](encryptbykey-transact-sql.md)
+- [DECRYPTBYKEYAUTOASYMKEY (Transact-SQL)](decryptbykeyautoasymkey-transact-sql.md)

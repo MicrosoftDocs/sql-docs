@@ -1,8 +1,8 @@
 ---
 title: "Peer-to-Peer Transactional Replication"
 description: In SQL Server, peer-to-peer replication provides a scale-out and high-availability solution by maintaining copies of data across multiple server instances.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: pochiraju
+ms.author: rajpo
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -192,6 +192,6 @@ The following properties have special considerations:
   
 ## Related content
 
-- [Administer a Peer-to-Peer Topology &#40;Replication Transact-SQL Programming&#41;](../../../relational-databases/replication/administration/administer-a-peer-to-peer-topology-replication-transact-sql-programming.md)
-- [Strategies for Backing Up and Restoring Snapshot and Transactional Replication](../../../relational-databases/replication/administration/strategies-for-backing-up-and-restoring-snapshot-and-transactional-replication.md)
-- [Transactional replication](../../../relational-databases/replication/transactional/transactional-replication.md)
+- [Administer a Peer-to-Peer Topology (Replication Transact-SQL Programming)](../administration/administer-a-peer-to-peer-topology-replication-transact-sql-programming.md)
+- [Strategies for Backing Up and Restoring Snapshot and Transactional Replication](../administration/strategies-for-backing-up-and-restoring-snapshot-and-transactional-replication.md)
+- [Transactional Replication](transactional-replication.md)

@@ -3,7 +3,7 @@ title: "||= (Compound assignment) (Transact-SQL)"
 description: "Use ||= to concatenate an expression with the value of a character or binary string variable, and assign the resulting expression to the variable."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: abhtiwar, randolphwest, umajay
+ms.reviewer: abhtiwar, umajay
 ms.date: 07/28/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -109,13 +109,13 @@ select @v2;
 
 - [&#124;&#124; (String concatenation) (Transact-SQL)](string-concatenation-pipes-transact-sql.md)
 - [+ (String concatenation) (Transact-SQL)](string-concatenation-transact-sql.md)
-- [+= (String Concatenation Assignment) (Transact-SQL)](string-concatenation-equal-transact-sql.md)
+- [+= (String concatenation assignment) (Transact-SQL)](string-concatenation-equal-transact-sql.md)
 - [ALTER DATABASE (Transact-SQL)](../statements/alter-database-transact-sql.md)
 - [CAST and CONVERT (Transact-SQL)](../functions/cast-and-convert-transact-sql.md)
 - [Data type conversion (Database Engine)](../data-types/data-type-conversion-database-engine.md)
 - [Data types (Transact-SQL)](../data-types/data-types-transact-sql.md)
 - [Expressions (Transact-SQL)](expressions-transact-sql.md)
-- [Built-in Functions (Transact-SQL)](../functions/functions.md)
+- [What are the SQL database functions?](../functions/functions.md)
 - [Operators (Transact-SQL)](operators-transact-sql.md)
 - [SELECT (Transact-SQL)](../queries/select-transact-sql.md)
 - [SET Statements (Transact-SQL)](../statements/set-statements-transact-sql.md)

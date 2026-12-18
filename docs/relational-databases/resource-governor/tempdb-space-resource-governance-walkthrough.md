@@ -3,7 +3,7 @@ title: Examples to Configure Tempdb Space Resource Governance
 description: Use examples to learn how to configure tempdb space resource governance.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: dfurman, randolphwest
+ms.reviewer: dfurman
 ms.date: 06/10/2025
 ms.service: sql
 ms.topic: tutorial
@@ -282,5 +282,5 @@ For the purposes of this example, the fixed limit on the `tempdb` space consumpt
 - [CREATE WORKLOAD GROUP (Transact-SQL)](../../t-sql/statements/create-workload-group-transact-sql.md)
 - [ALTER WORKLOAD GROUP (Transact-SQL)](../../t-sql/statements/alter-workload-group-transact-sql.md)
 - [DROP WORKLOAD GROUP (Transact-SQL)](../../t-sql/statements/drop-workload-group-transact-sql.md)
-- [sys.resource_governor_workload_groups](../system-catalog-views/sys-resource-governor-workload-groups-transact-sql.md)
-- [sys.dm_resource_governor_workload_groups](../system-dynamic-management-views/sys-dm-resource-governor-workload-groups-transact-sql.md)
+- [sys.resource_governor_workload_groups (Transact-SQL)](../system-catalog-views/sys-resource-governor-workload-groups-transact-sql.md)
+- [sys.dm_resource_governor_workload_groups (Transact-SQL)](../system-dynamic-management-objects/sys-dm-resource-governor-workload-groups-transact-sql.md)

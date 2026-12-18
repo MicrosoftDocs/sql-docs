@@ -1,8 +1,8 @@
 ---
 title: "Start the Replication Monitor"
 description: "Start the Replication Monitor"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -31,4 +31,4 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Monitoring Replication](../../../relational-databases/replication/monitor/monitoring-replication.md)
+- [Monitoring (Replication)](monitoring-replication.md)

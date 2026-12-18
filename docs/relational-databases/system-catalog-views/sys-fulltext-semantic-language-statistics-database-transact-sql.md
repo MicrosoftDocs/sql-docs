@@ -1,8 +1,8 @@
 ---
 title: "sys.fulltext_semantic_language_statistics_database (Transact-SQL)"
 description: sys.fulltext_semantic_language_statistics_database (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "06/10/2016"
 ms.service: sql
 ms.subservice: system-objects
@@ -51,7 +51,6 @@ SELECT * FROM sys.fulltext_semantic_language_statistics_database;
 GO  
 ```  
   
-## See Also  
- [Install and Configure Semantic Search](../../relational-databases/search/install-and-configure-semantic-search.md)  
-  
-  
+## Related content
+
+- [Install and Configure Semantic Search](../search/install-and-configure-semantic-search.md)

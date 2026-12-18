@@ -1,8 +1,8 @@
 ---
 title: Installing SSMA for Oracle Client (OracleToSQL)
 description: Learn about installation prerequisites for the SQL Server Migration Assistant (SSMA) for Oracle client and how to install.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.reviewer: niball
 ms.date: 04/20/2026
 ms.service: sql
@@ -60,5 +60,5 @@ In addition to the SSMA program files, you must also install the SSMA for Oracle
 
 ## Related content
 
-- [Installing SSMA Components on SQL Server](installing-ssma-components-on-sql-server-oracletosql.md)
-- [Migrating Oracle Databases to SQL Server](migrating-oracle-databases-to-sql-server-oracletosql.md)
+- [Install SSMA components on SQL Server](installing-ssma-components-on-sql-server-oracletosql.md)
+- [Migrate Oracle Databases to SQL Server](migrating-oracle-databases-to-sql-server-oracletosql.md)

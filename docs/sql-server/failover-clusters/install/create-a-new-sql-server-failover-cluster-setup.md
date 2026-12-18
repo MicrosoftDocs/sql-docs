@@ -1,8 +1,8 @@
 ---
 title: "Create new Failover Cluster Instance"
 description: This article describes how to use the Setup program to install or upgrade a SQL Server Always On failover cluster instance or add a node to an existing failover cluster instance.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 06/22/2026
 ms.service: sql
 ms.subservice: failover-cluster-instance
@@ -140,7 +140,7 @@ helpviewer_keywords:
   
 12. Use the Cluster Resource Group page to specify the cluster resource group, or role, name where [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] virtual server resources will be located. To specify the [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] cluster resource group name, you have two options:  
   
-    -   Use the drop-down box to specify an existing group to use.  
+    -   Use the dropdown list to specify an existing group to use.  
   
     -   Type the name of a new group to create. Be aware that the name "Available storage" is not a valid group name.  
   
@@ -396,11 +396,8 @@ helpviewer_keywords:
   
 19. After installation, the **Complete** page provides a link to the summary log file for the installation and other important notes. To complete the [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] installation process, select **Close**. With this step, all the prepared nodes for the same failover cluster instance are now part of the completed [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] failover cluster instance.  
   
-## Next Steps  
- **Configure your new [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] installation** - To reduce the attackable surface area of a system, [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] selectively installs and enables key services and features. For more information, see [Surface Area Configuration](../../../relational-databases/security/surface-area-configuration.md).  
-  
- For more information about log file locations, see [View and Read SQL Server Setup Log Files](../../../database-engine/install-windows/view-and-read-sql-server-setup-log-files.md).  
-  
-## See Also  
- [Install SQL Server 2016 from the Command Prompt](../../../database-engine/install-windows/install-sql-server-from-the-command-prompt.md)  
-  
+## Related content
+
+- [Install, configure, or uninstall SQL Server on Windows from the command prompt](../../../database-engine/install-windows/install-sql-server-from-the-command-prompt.md)
+- [Surface area configuration](../../../relational-databases/security/surface-area-configuration.md)
+- [View and read SQL Server Setup log files](../../../database-engine/install-windows/view-and-read-sql-server-setup-log-files.md)

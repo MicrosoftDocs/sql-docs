@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_deletepeerrequesthistory (Transact-SQL)"
 description: "Deletes history related to a publication status request, which includes the request history (MSpeer_request) as well as the response history (MSpeer_response)."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -64,6 +64,6 @@ Only members of the **sysadmin** fixed server role or **db_owner** fixed databas
 
 ## Related content
 
-- [sp_helppeerrequests (Transact-SQL)](sp-helppeerrequests-transact-sql.md)
-- [sp_helppeerresponses (Transact-SQL)](sp-helppeerresponses-transact-sql.md)
-- [sp_requestpeerresponse (Transact-SQL)](sp-requestpeerresponse-transact-sql.md)
+- [sys.sp_helppeerrequests (Transact-SQL)](sp-helppeerrequests-transact-sql.md)
+- [sys.sp_helppeerresponses (Transact-SQL)](sp-helppeerresponses-transact-sql.md)
+- [sys.sp_requestpeerresponse (Transact-SQL)](sp-requestpeerresponse-transact-sql.md)

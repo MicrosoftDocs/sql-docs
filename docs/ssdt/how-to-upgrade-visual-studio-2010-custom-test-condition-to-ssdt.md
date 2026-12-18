@@ -1,9 +1,9 @@
 ---
 title: Upgrade a Visual Studio 2010 Custom Test Condition from a Previous Release
 description: Find out how to upgrade a Visual Studio 2010 custom test condition for use in SQL Server Data Tools. See which changes to make and how to install the condition.
-author: dzsquared
-ms.author: drskwier
-ms.reviewer: randolphwest
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: vanto
 ms.date: 09/09/2025
 ms.service: sql
 ms.subservice: ssdt
@@ -143,4 +143,4 @@ Add a new SQL Server unit test to the project to create an assembly reference to
 
 ## Related content
 
-- [Custom Test Conditions for SQL Server Unit Tests](custom-test-conditions-for-sql-server-unit-tests.md)
+- [Custom test conditions for SQL Server unit tests](custom-test-conditions-for-sql-server-unit-tests.md)

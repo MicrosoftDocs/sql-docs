@@ -1,9 +1,9 @@
 ---
 title: "Ghost Cleanup Process Guide"
 description: Learn about the ghost cleanup process, a background process that physically removes rows that are marked for deletion from data pages.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: dfurman, randolphwest
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: dfurman
 ms.date: 12/08/2025
 ms.service: sql
 ms.subservice: supportability
@@ -51,4 +51,4 @@ To remove ghost rows when ghost cleanup is disabled, rebuild indexes on tables w
 
 ## Related content
 
-- [Pages and extents architecture guide](pages-and-extents-architecture-guide.md)
+- [Page and extent architecture guide](pages-and-extents-architecture-guide.md)

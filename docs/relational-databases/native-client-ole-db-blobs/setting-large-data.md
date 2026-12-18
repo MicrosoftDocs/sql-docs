@@ -1,8 +1,8 @@
 ---
 title: Setting large data (Native Client OLE DB provider)
 description: "Setting Large Data in SQL Server Native Client"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -15,7 +15,7 @@ helpviewer_keywords:
   - "large data, OLE objects"
 ---
 # Setting Large Data in SQL Server Native Client
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   With the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client OLE DB provider, you can set BLOB data by passing a pointer to a consumer storage object.  
   
@@ -710,8 +710,7 @@ Exit:
 } //end function  
 ```  
   
-## See Also  
- [BLOBs and OLE Objects](../../relational-databases/native-client-ole-db-blobs/blobs-and-ole-objects.md)   
- [Using Large Value Types](../../relational-databases/native-client/features/using-large-value-types.md)  
-  
-  
+## Related content
+
+- [BLOBs and OLE Objects in SQL Server Native Client](blobs-and-ole-objects.md)
+- [Using Large Value Types in SQL Server Native Client](../native-client/features/using-large-value-types.md)

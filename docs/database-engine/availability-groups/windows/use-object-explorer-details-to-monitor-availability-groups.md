@@ -1,8 +1,8 @@
 ---
 title: "Use Object Explorer Details to Monitor Availability Groups"
 description: Learn how to use SQL Server Management Studio to monitor and manage existing Always On availability groups, availability replicas, and availability databases.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "05/17/2016"
 ms.service: sql
 ms.subservice: availability-groups
@@ -20,10 +20,12 @@ helpviewer_keywords:
   
 > [!NOTE]  
 >  For information about using the Object Explorer Details pane, see [Object Explorer Details Pane](/ssms/object/object-explorer-details-pane).  
-  
-  
-##  <a name="Prerequisites"></a> Prerequisites  
- You must be connected to the instance of [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] (server instance) that hosts either the primary replica or a secondary replica.  
+
+<a id="Prerequisites"></a>
+
+## Prerequisites
+
+You must be connected to the instance of [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] (server instance) that hosts either the primary replica or a secondary replica.  
   
 ##  <a name="SSMSProcedure"></a> Using SQL Server Management Studio  
  **To monitor availability groups, availability replicas, and availability databases**  
@@ -121,10 +123,9 @@ helpviewer_keywords:
 > [!NOTE]  
 >  For information about performance counters for availability databases, see [SQL Server, Database Replica](../../../relational-databases/performance-monitor/sql-server-database-replica.md).  
   
-## See Also  
- [sys.dm_os_performance_counters &#40;Transact-SQL&#41;](../../../relational-databases/system-dynamic-management-views/sys-dm-os-performance-counters-transact-sql.md)   
- [Use the Always On Dashboard &#40;SQL Server Management Studio&#41;](../../../database-engine/availability-groups/windows/use-the-always-on-dashboard-sql-server-management-studio.md)   
- [View Availability Group Properties &#40;SQL Server&#41;](../../../database-engine/availability-groups/windows/view-availability-group-properties-sql-server.md)   
- [View Availability Replica Properties &#40;SQL Server&#41;](../../../database-engine/availability-groups/windows/view-availability-replica-properties-sql-server.md)  
-  
-  
+## Related content
+
+- [sys.dm_os_performance_counters (Transact-SQL)](../../../relational-databases/system-dynamic-management-objects/sys-dm-os-performance-counters-transact-sql.md)
+- [Use the Always On Availability Group dashboard (SQL Server Management Studio)](use-the-always-on-dashboard-sql-server-management-studio.md)
+- [View Availability Group Properties (SQL Server)](view-availability-group-properties-sql-server.md)
+- [View Availability Replica Properties (SQL Server)](view-availability-replica-properties-sql-server.md)

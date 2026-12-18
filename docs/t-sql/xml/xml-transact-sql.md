@@ -1,8 +1,8 @@
 ---
 title: xml (Transact-SQL)
 description: xml (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "07/26/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -53,6 +53,9 @@ The CONTENT and DOCUMENT facets apply only to typed XML. For more information, s
   
 ## Examples  
   
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql
 USE AdventureWorks;  
 GO  
@@ -62,10 +65,9 @@ SELECT @DemographicData;
 GO  
 ```  
   
-## See Also
+## Related content
 
-- [Data Type Conversion &#40;Database Engine&#41;](../../t-sql/data-types/data-type-conversion-database-engine.md)
-- [Data Types &#40;Transact-SQL&#41;](../../t-sql/data-types/data-types-transact-sql.md)
-- [xml Data Type Methods](../../t-sql/xml/xml-data-type-methods.md)
-- [XQuery Language Reference &#40;SQL Server&#41;](../../xquery/xquery-language-reference-sql-server.md)
-
+- [Data type conversion (Database Engine)](../data-types/data-type-conversion-database-engine.md)
+- [Data types (Transact-SQL)](../data-types/data-types-transact-sql.md)
+- [xml Data Type Methods](xml-data-type-methods.md)
+- [XQuery Language Reference (SQL Server)](../../xquery/xquery-language-reference-sql-server.md)

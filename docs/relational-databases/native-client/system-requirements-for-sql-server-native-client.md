@@ -1,8 +1,8 @@
 ---
 title: "System Requirements"
 description: "System Requirements for SQL Server Native Client"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -14,7 +14,7 @@ helpviewer_keywords:
   - "SQLNCLI, system requirements"
 ---
 # System Requirements for SQL Server Native Client
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-and-odbc](../../includes/snac-removed-oledb-and-odbc.md)]
@@ -74,8 +74,7 @@ helpviewer_keywords:
 |datetimeoffset|datetimeoffset|varchar|Varchar|  
 |time|time|varchar|Varchar|  
   
-## See Also  
- [SQL Server Native Client Programming](../../relational-databases/native-client/sql-server-native-client-programming.md)   
- [Installing SQL Server Native Client](../../relational-databases/native-client/applications/installing-sql-server-native-client.md)  
-  
-  
+## Related content
+
+- [SQL Server Native Client Programming](sql-server-native-client-programming.md)
+- [Installing SQL Server Native Client](applications/installing-sql-server-native-client.md)

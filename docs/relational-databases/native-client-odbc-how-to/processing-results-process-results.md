@@ -1,8 +1,8 @@
 ---
 title: "Process Results (ODBC)"
 description: "Processing Results - Process Results"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/03/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -11,7 +11,7 @@ helpviewer_keywords:
   - "processing results [ODBC]"
 ---
 # Processing Results - Process Results
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 Processing results in an ODBC application involves first determining the characteristics of the result set, then retrieving the data into program variables by using either [SQLBindCol](../../relational-databases/native-client-odbc-api/sqlbindcol.md) or [SQLGetData](../../relational-databases/native-client-odbc-api/sqlgetdata.md).  
   
@@ -51,6 +51,6 @@ Processing results in an ODBC application involves first determining the charact
 > [!NOTE]  
 >  To cancel processing a result set before [SQLFetch](../../odbc/reference/syntax/sqlfetch-function.md) returns SQL_NO_DATA, call [SQLCloseCursor](../../relational-databases/native-client-odbc-api/sqlclosecursor.md).  
   
-## See Also  
-[Retrieve Result Set Information &#40;ODBC&#41;](../../relational-databases/native-client-odbc-how-to/processing-results-retrieve-result-set-information.md)   
-  
+## Related content
+
+- [Processing Results - Retrieve Result Set Information](processing-results-retrieve-result-set-information.md)

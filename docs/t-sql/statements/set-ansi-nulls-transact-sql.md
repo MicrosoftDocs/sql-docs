@@ -3,7 +3,7 @@ title: "SET ANSI_NULLS (Transact-SQL)"
 description: SET ANSI_NULLS configures the behavior of the ANSI NULLS setting for equals and not equals comparison operators.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: jovanpop, randolphwest
+ms.reviewer: jovanpop
 ms.date: 04/28/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -24,10 +24,10 @@ helpviewer_keywords:
   - "comparison operators [SQL Server], null values"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # SET ANSI_NULLS (Transact-SQL)
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 Specifies ISO compliant behavior of the Equals (`=`) and Not Equal To (`<>`) comparison operators when they are used with `NULL` values in [!INCLUDE [ssnoversion](../../includes/ssnoversion-md.md)].
 - `SET ANSI_NULLS ON` - Evaluates both `{expression} = NULL` and `{expression} <> NULL` as `False` if the value of `{expression}` is `NULL`. This behavior is ANSI-compliant.
@@ -46,7 +46,7 @@ Specifies ISO compliant behavior of the Equals (`=`) and Not Equal To (`<>`) com
 SET ANSI_NULLS { ON | OFF }
 ```
 
-#### Syntax for [!INCLUDE [ssazuresynapse-md.md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE [sspdw-md.md](../../includes/sspdw-md.md)]
+#### Syntax for [!INCLUDE [ssazuresynapse-md.md](../../includes/ssazuresynapse-md.md)]
 
 ```syntaxsql
 SET ANSI_NULLS ON
@@ -202,12 +202,11 @@ DROP TABLE dbo.t1;
   
 ## Related content
 
-- [SET Statements (Transact-SQL)](../../t-sql/statements/set-statements-transact-sql.md)
-- [SESSIONPROPERTY (Transact-SQL)](../../t-sql/functions/sessionproperty-transact-sql.md)
-- [= (Equals) (Transact-SQL)](../../t-sql/language-elements/equals-transact-sql.md)
-- [IF...ELSE (Transact-SQL)](../../t-sql/language-elements/if-else-transact-sql.md)
-- [&#60;&#62; (Not Equal To) (Transact-SQL)](../../t-sql/language-elements/not-equal-to-transact-sql-traditional.md)
-- [SET ANSI_DEFAULTS (Transact-SQL)](../../t-sql/statements/set-ansi-defaults-transact-sql.md)
-- [WHERE (Transact-SQL)](../../t-sql/queries/where-transact-sql.md)
-- [WHILE (Transact-SQL)](../../t-sql/language-elements/while-transact-sql.md)
-
+- [SET Statements (Transact-SQL)](set-statements-transact-sql.md)
+- [SESSIONPROPERTY (Transact-SQL)](../functions/sessionproperty-transact-sql.md)
+- [= (Equals) (Transact-SQL)](../language-elements/equals-transact-sql.md)
+- [IF...ELSE (Transact-SQL)](../language-elements/if-else-transact-sql.md)
+- [Not equal to (Transact-SQL) - traditional](../language-elements/not-equal-to-transact-sql-traditional.md)
+- [SET ANSI_DEFAULTS (Transact-SQL)](set-ansi-defaults-transact-sql.md)
+- [WHERE (Transact-SQL)](../queries/where-transact-sql.md)
+- [WHILE (Transact-SQL)](../language-elements/while-transact-sql.md)

@@ -23,7 +23,7 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
 
 This article covers how to rename a table in a database.
 
-To rename a table in Azure Synapse Analytics or Parallel Data Warehouse, use [RENAME (Transact-SQL)](../../t-sql/statements/rename-transact-sql.md).
+To rename a table in Azure Synapse Analytics, use [RENAME (Transact-SQL)](../../t-sql/statements/rename-transact-sql.md).
 
 <a id="Restrictions"></a>
 
@@ -64,6 +64,11 @@ Install the latest version of [SQL Server Management Studio (SSMS)](/ssms/instal
 
 1. The following example renames the `SalesTerritory` table to `SalesTerr` in the `Sales` schema. Copy and paste the following example into the query window and select **Execute**.
 
+    ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+    > [!NOTE]
+    > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+    ::: moniker-end
+
     ```sql
     USE AdventureWorks2022;
     GO
@@ -75,5 +80,5 @@ Install the latest version of [SQL Server Management Studio (SSMS)](/ssms/instal
 
 ## Related content
 
-- [sp_rename (Transact-SQL)](../system-stored-procedures/sp-rename-transact-sql.md)
-- [sys.sql_expression_dependencies](../system-catalog-views/sys-sql-expression-dependencies-transact-sql.md)
+- [sys.sp_rename (Transact-SQL)](../system-stored-procedures/sp-rename-transact-sql.md)
+- [sys.sql_expression_dependencies (Transact-SQL)](../system-catalog-views/sys-sql-expression-dependencies-transact-sql.md)

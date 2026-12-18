@@ -3,7 +3,8 @@ title: Migrate from PostgreSQL to Microsoft SQL with mssql-python
 description: Guide for migrating Python applications from PostgreSQL to Microsoft SQL using the mssql-python driver, covering installation, SQL dialect differences, and data migration.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/17/2026
+ms.reviewer: vanto
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -29,9 +30,9 @@ Microsoft SQL includes capabilities that simplify security, compliance, and oper
 
 ## Install the driver
 
-Before you begin, make sure you have Python 3.10 or later and a target SQL database.
+Before you begin, ensure you have Python 3.10 or later, and a target SQL database.
 
-[!INCLUDE [prereq-create-sql-database](includes/prereq-create-sql-database.md)]
+[!INCLUDE [prereq-create-sql-database](../../../includes/paragraph-content/prereq-create-sql-database.md)]
 
 PostgreSQL drivers require external native libraries.  
 
@@ -729,7 +730,7 @@ Review these differences before migrating:
 | Topic | PostgreSQL | mssql-python / SQL Server |
 | --- | --- | --- |
 | `callproc()` | Supported | Raises `NotSupportedError`. Use `cursor.execute("EXECUTE ...")` instead. |
-| Table-valued parameters (TVPs) | No direct equivalent | Not supported in the current driver. Use temp tables or JSON for multi-row parameters. |
+| Table-valued parameters (TVPs) | No direct equivalent | Supported as of version 1.19.0 through `TableValuedParameter` with `cursor.execute()`. For more information, see [Table-valued parameters](stored-procedures.md#table-valued-parameters). |
 | Native `ARRAY` columns | Supported | No array type. Use normalized tables, JSON arrays, or `STRING_SPLIT()`. |
 | `LISTEN`/`NOTIFY` | Supported | No direct equivalent. Use Service Broker or application-level polling. |
 | `COPY` streaming | Supported | Use `bulkcopy()` for bulk data loading. |
@@ -773,11 +774,11 @@ For local development and CI, see [Container and local development](container-lo
 
 ## Related content
 
-- [Installation](installation.md)
-- [Connection strings](connection-strings.md)
-- [Microsoft Entra authentication](entra-authentication.md)
-- [Bulk copy operations](bulk-copy.md)
-- [Data type mappings](data-type-mappings.md)
-- [Transaction management](transaction-management.md)
-- [Container and local development](container-local-development.md)
-- [Migrate from SQLite](migrate-from-sqlite.md)
+- [Install mssql-python](installation.md)
+- [Connection strings for mssql-python](connection-strings.md)
+- [Microsoft Entra authentication with mssql-python](entra-authentication.md)
+- [Use bulk copy with mssql-python](bulk-copy.md)
+- [Data type mappings for mssql-python](data-type-mappings.md)
+- [Transaction management with mssql-python](transaction-management.md)
+- [Container and local development with mssql-python](container-local-development.md)
+- [Migrate from SQLite to Microsoft SQL with mssql-python](migrate-from-sqlite.md)

@@ -4,7 +4,7 @@ description: Learn how to develop .NET applications using the Always Encrypted f
 author: jaszymas
 ms.author: jaszymas
 ms.reviewer: vanto
-ms.date: "02/15/2023"
+ms.date: "09/15/2026"
 ms.service: sql
 ms.subservice: security
 ms.topic: concept-article
@@ -135,7 +135,7 @@ using (SqlConnection connection = new SqlConnection(strbldr.ConnectionString))
       paramSSN.ParameterName = @"@SSN";
       paramSSN.DbType = DbType.AnsiStringFixedLength;
       paramSSN.Direction = ParameterDirection.Input;
-      paramSSN.Value = "795-73-9838";
+      paramSSN.Value = "987-65-4320";
       paramSSN.Size = 11;
       cmd.Parameters.Add(paramSSN);
 
@@ -189,7 +189,7 @@ using (SqlConnection connection = new SqlConnection(strbldr.ConnectionString))
  paramSSN.ParameterName = @"@SSN";
  paramSSN.DbType = DbType.AnsiStringFixedLength;
  paramSSN.Direction = ParameterDirection.Input;
- paramSSN.Value = "795-73-9838";
+ paramSSN.Value = "987-65-4320";
  paramSSN.Size = 11;
  cmd.Parameters.Add(paramSSN);
  using (SqlDataReader reader = cmd.ExecuteReader())
@@ -266,7 +266,7 @@ To prevent such errors, make sure:
 ```csharp
 using (SqlCommand cmd = connection.CreateCommand())
 {
-   cmd.CommandText = @"SELECT [SSN], [FirstName], [LastName], [BirthDate] FROM [dbo].[Patients] WHERE SSN='795-73-9838'";
+   cmd.CommandText = @"SELECT [SSN], [FirstName], [LastName], [BirthDate] FROM [dbo].[Patients] WHERE SSN='987-65-4320'";
 cmd.ExecuteNonQuery();
 }
 ```
@@ -566,7 +566,7 @@ static public void CopyTablesUsingBulk(string sourceTable, string targetTable)
 |[SqlParameter.ForceColumnEncryption Property](/dotnet/api/system.data.sqlclient.sqlparameter.forcecolumnencryption)|Enforces encryption of a parameter. If SQL Server informs the driver that the parameter doesn't need to be encrypted, the query using the parameter will fail. This property provides extra protection against security attacks that involve a compromised SQL Server providing incorrect encryption metadata to the client, which may lead to data disclosure.|4.6  
 |New [connection string](/dotnet/api/system.data.sqlclient.sqlconnection.connectionstring) keyword: `Column Encryption Setting=enabled`|Enables or disables Always Encrypted functionality for the connection.| 4.6 
   
-## See also
+## Related content
 
-- [Always Encrypted](../../../relational-databases/security/encryption/always-encrypted-database-engine.md)
+- [Always Encrypted](always-encrypted-database-engine.md)
 - [Tutorial: Getting started with Always Encrypted](always-encrypted-tutorial-getting-started.md)

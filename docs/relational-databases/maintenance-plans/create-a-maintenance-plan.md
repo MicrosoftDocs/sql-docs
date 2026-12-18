@@ -1,9 +1,9 @@
 ---
 title: Create a maintenance plan
 description: Learn how to create a single server or multiserver maintenance plan in SQL Server by using SQL Server Management Studio or Transact-SQL.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 03/27/2023
 ms.service: sql
 ms.subservice: supportability
@@ -135,7 +135,7 @@ To create or manage maintenance plans, you must be a member of the **sysadmin** 
    GO
    ```
 
-## Next steps
+## Related content
 
 - [sp_add_job (Transact-SQL)](../system-stored-procedures/sp-add-job-transact-sql.md)
 - [sp_add_jobstep (Transact-SQL)](../system-stored-procedures/sp-add-jobstep-transact-sql.md)

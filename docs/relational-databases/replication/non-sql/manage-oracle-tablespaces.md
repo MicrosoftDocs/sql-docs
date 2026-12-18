@@ -1,8 +1,8 @@
 ---
 title: "Manage Oracle Tablespaces"
 description: "Manage Oracle Tablespaces"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -37,5 +37,5 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Configure an Oracle Publisher](../../../relational-databases/replication/non-sql/configure-an-oracle-publisher.md)
-- [Objects Created on the Oracle Publisher](../../../relational-databases/replication/non-sql/objects-created-on-the-oracle-publisher.md)
+- [Configure an Oracle Publisher](configure-an-oracle-publisher.md)
+- [Objects Created on the Oracle Publisher](objects-created-on-the-oracle-publisher.md)

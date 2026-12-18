@@ -18,7 +18,7 @@ monikerRange: "=azure-sqldw-latest || =fabric"
 
 ::: moniker range="=azure-sqldw-latest"
  
-[!INCLUDE[applies-to-version/asa-pdw](../../includes/applies-to-version/asa-pdw.md)]
+[!INCLUDE[asa-md](../../includes/applies-to-version/asa.md)]
 
 [!INCLUDE [synapse-fabric-migration](../../includes/synapse-fabric-migration.md)]
 
@@ -40,7 +40,7 @@ For example, use CTAS to:
 
  :::image type="icon" source="../../includes/media/topic-link-icon.svg" border="false"::: [Transact-SQL syntax conventions](../language-elements/transact-sql-syntax-conventions-transact-sql.md)  
   
-<a name="syntax-bk"></a>
+<a id="syntax-bk"></a>
 
 ## Syntax
 
@@ -67,7 +67,7 @@ CREATE TABLE { database_name.schema_name.table_name | schema_name.table_name | t
     {   
         CLUSTERED COLUMNSTORE INDEX --default for Synapse Analytics 
       | CLUSTERED COLUMNSTORE INDEX ORDER (column[,...n])
-      | HEAP --default for Parallel Data Warehouse   
+      | HEAP
       | CLUSTERED INDEX ( { index_column_name [ ASC | DESC ] } [ ,...n ] ) --default is ASC 
     }  
       | PARTITION ( partition_column_name RANGE [ LEFT | RIGHT ] --default is LEFT  
@@ -83,13 +83,13 @@ CREATE TABLE { database_name.schema_name.table_name | schema_name.table_name | t
     }
 ```  
 
-<a name="arguments-bk"></a>
+<a id="arguments-bk"></a>
   
 ## Arguments
 
 For more information, see the [Arguments section](create-table-azure-sql-data-warehouse.md#arguments) in `CREATE TABLE`. 
 
-<a name="column-options-bk"></a>
+<a id="column-options-bk"></a>
 
 ### Column options
 
@@ -98,7 +98,7 @@ For more information, see the [Arguments section](create-table-azure-sql-data-wa
   
  You can't specify any other column options such as data types, collation, or nullability. Each of these attributes is derived from the results of the `SELECT` statement. However, you can use the SELECT statement to change the attributes. For an example, see [Use CTAS to change column attributes](#ctas-change-column-attributes-bk).   
 
-<a name="table-distribution-options-bk"></a>
+<a id="table-distribution-options-bk"></a>
 
 ### Table distribution options
 
@@ -126,7 +126,7 @@ For details and to understand how to choose the best distribution column, see th
 
 For recommendations on the best distribution do to use based on your workloads, see the [Synapse SQL Distribution Advisor (Preview)](/azure/synapse-analytics/sql/distribution-advisor).
 
-<a name="table-partition-options-bk"></a>
+<a id="table-partition-options-bk"></a>
 
 ### Table partition options
 
@@ -134,7 +134,7 @@ The CTAS statement creates a nonpartitioned table by default, even if the source
 
 For details, see the [Table partition options](create-table-azure-sql-data-warehouse.md#TablePartitionOptions) section in `CREATE TABLE`.
 
-<a name="select-options-bk"></a>
+<a id="select-options-bk"></a>
 
 ### SELECT statement
 
@@ -152,19 +152,19 @@ The SELECT statement is the fundamental difference between CTAS and CREATE TABLE
 Users can set MAXDOP to an integer value to control the maximum degree of parallelism.  When MAXDOP is set to 1, the query is executed by a single thread.
 
  
-<a name="permissions-bk"></a>  
+<a id="permissions-bk"></a>
   
 ## Permissions
 CTAS requires `SELECT` permission on any objects referenced in the *select_criteria*.
 
 For permissions to create a table, see [Permissions](create-table-azure-sql-data-warehouse.md#permissions) in `CREATE TABLE`. 
   
-<a name="general-remarks-bk"></a>
+<a id="general-remarks-bk"></a>
   
 ## Remarks
 For details, see [General Remarks](create-table-azure-sql-data-warehouse.md#GeneralRemarks) in `CREATE TABLE`.
 
-<a name="limitations-bk"></a>
+<a id="limitations-bk"></a>
 
 ## Limitations and restrictions
 
@@ -215,13 +215,13 @@ For more details on limitations and restrictions, see [Limitations and Restricti
   );
   ```
  
-<a name="locking-behavior-bk"></a>
+<a id="locking-behavior-bk"></a>
   
 ## Locking behavior
 
  For details, see [Locking Behavior](create-table-azure-sql-data-warehouse.md#LockingBehavior) in `CREATE TABLE`.
  
-<a name="performance-bk"></a>
+<a id="performance-bk"></a>
  
  ## Performance 
 
@@ -231,15 +231,15 @@ If you're using CTAS to create table and performance isn't a factor, you can spe
 
 To avoid data movement in subsequent queries, you can specify `REPLICATE` at the cost of increased storage for loading a full copy of the table on each Compute node.  
 
-<a name="examples-copy-table-bk"></a>
+<a id="examples-copy-table-bk"></a>
 
 ## Examples for copying a table
 
-<a name="ctas-copy-table-bk"></a>
+<a id="ctas-copy-table-bk"></a>
 
 ### A. Use CTAS to copy a table
 
-Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]
+Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
 Perhaps one of the most common uses of `CTAS` is creating a copy of a table so that you can change the DDL. If, for example,  you originally created your table as `ROUND_ROBIN` and now want change it to a table distributed on a column, `CTAS` is how you would change the distribution column. `CTAS` can also be used to change partitioning, indexing, or column types.
 
@@ -308,15 +308,15 @@ RENAME OBJECT FactInternetSales_new TO FactInternetSales;
 DROP TABLE FactInternetSales_old;
 ```
 
-<a name="examples-column-bk"></a>
+<a id="examples-column-bk"></a>
 
 ## Examples for column options
 
-<a name="ctas-change-column-attributes-bk"></a>
+<a id="ctas-change-column-attributes-bk"></a>
 
 ### B. Use CTAS to change column attributes
 
-Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]
+Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
 This example uses CTAS to change data types, nullability, and collation for several columns in the `DimCustomer2` table.  
   
@@ -370,14 +370,14 @@ RENAME OBJECT test TO DimCustomer2;
 DROP TABLE DimCustomer2_old;
 ```
 
-<a name="examples-table-distribution-bk"></a>
+<a id="examples-table-distribution-bk"></a>
 
 ## Examples for table distribution
 
-<a name="ctas-change-distribution-method-bk"></a>
+<a id="ctas-change-distribution-method-bk"></a>
 
 ### C. Use CTAS to change the distribution method for a table
-Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]
+Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
 This simple example shows how to change the distribution method for a table. To show the mechanics of how to do this, it changes a hash-distributed table to round-robin and then changes the round-robin table back to hash distributed. The final table matches the original table.
 
@@ -426,11 +426,11 @@ RENAME OBJECT [dbo].[myTable] TO [DimSalesTerritory];
 DROP TABLE [dbo].[DimSalesTerritory_old];
 ```
  
-<a name="ctas-change-to-replicated-bk"></a>
+<a id="ctas-change-to-replicated-bk"></a>
 
 ### D. Use CTAS to convert a table to a replicated table
 
-Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]
+Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
 This example applies for converting round-robin or hash-distributed tables to a replicated table. This particular example takes the previous method of changing the distribution type one step further.  Since `DimSalesTerritory` is a dimension and likely a smaller table, you can choose to re-create the table as replicated to avoid data movement when joining to other tables. 
 
@@ -454,7 +454,7 @@ DROP TABLE [dbo].[DimSalesTerritory_old];
 ```
  
 ### E. Use CTAS to create a table with fewer columns
-Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]
+Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
 The following example creates a round-robin distributed table named `myTable (c, ln)`. The new table only has two columns. It uses the column aliases in the SELECT statement for the names of the columns.  
   
@@ -469,15 +469,15 @@ AS SELECT CustomerKey AS c, LastName AS ln
     FROM dimCustomer; 
 ```  
 
-<a name="examples-query-hints-bk"></a>
+<a id="examples-query-hints-bk"></a>
 
 ## Examples for query hints
 
-<a name="ctas-query-hint-bk"></a>
+<a id="ctas-query-hint-bk"></a>
 
 ### F. Use a Query Hint with CREATE TABLE AS SELECT (CTAS)
 
-Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]
+Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
   
 This query shows the basic syntax for using a query join hint with the CTAS statement. After the query is submitted, [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] applies the hash join strategy when it generates the query plan for each individual distribution. For more information on the hash join query hint, see [OPTION Clause (Transact-SQL)](../queries/option-clause-transact-sql.md).  
   
@@ -493,15 +493,15 @@ ON ( T1.CustomerKey = T2.CustomerKey )
 OPTION ( HASH JOIN );  
 ```  
 
-<a name="examples-external-tables"></a>
+<a id="examples-external-tables"></a>
 
 ## Examples for external tables
 
-<a name="ctas-azure-blob-storage-bk"></a>
+<a id="ctas-azure-blob-storage-bk"></a>
 
 ### G. Use CTAS to import data from Azure Blob storage
 
-Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]  
+Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]  
 
 To import data from an external table, use CREATE TABLE AS SELECT to select from the external table. The syntax to select data from an external table into [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] is the same as the syntax for selecting data from a regular table.  
   
@@ -533,45 +533,7 @@ AS SELECT * FROM ClickStreamExt
 ;  
 ```  
 
-<a name="ctas-import-Hadoop-bk"></a>
-  
-### H. Use CTAS to import Hadoop data from an external table
-
-Applies to: [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]  
-  
-To import data from an external table, simply use CREATE TABLE AS SELECT to select from the external table. The syntax to select data from an external table into [!INCLUDE[ssPDW](../../includes/sspdw-md.md)] is the same as the syntax for selecting data from a regular table.  
-  
- The following example defines an external table on a Hadoop cluster. It then uses CREATE TABLE AS SELECT to select from the external table. This imports the data from Hadoop text-delimited files and stores the data into a new [!INCLUDE[ssPDW](../../includes/sspdw-md.md)] table.  
-  
-```sql  
--- Create the external table called ClickStream.  
-CREATE EXTERNAL TABLE ClickStreamExt (   
-    url VARCHAR(50),  
-    event_date DATE,  
-    user_IP VARCHAR(50)  
-)  
-WITH (  
-    LOCATION = 'hdfs://MyHadoop:5000/tpch1GB/employee.tbl',  
-    FORMAT_OPTIONS ( FIELD_TERMINATOR = '|')  
-)  
-;  
-  
--- Use your own processes to create the Hadoop text-delimited files 
--- on the Hadoop Cluster.  
-  
--- Use CREATE TABLE AS SELECT to import the Hadoop data into a new 
--- table called ClickStreamPDW  
-CREATE TABLE ClickStreamPDW   
-WITH  
-  (  
-    CLUSTERED COLUMNSTORE INDEX,  
-    DISTRIBUTION = HASH (user_IP)  
-  )  
-AS SELECT * FROM ClickStreamExt  
-;   
-```  
- 
-<a name="examples-workarounds-bk"></a>
+<a id="examples-workarounds-bk"></a>
  
 ## Examples using CTAS to replace SQL Server code
 
@@ -580,11 +542,11 @@ Use CTAS to work around some unsupported features. Besides being able to run you
 > [!NOTE]
 > Try to think "CTAS first". If you think you can solve a problem using `CTAS` then that is generally the best way to approach it - even if you are writing more data as a result.
 
-<a name="ctas-replace-select-into-bk"></a>
+<a id="ctas-replace-select-into-bk"></a>
 
-### I. Use CTAS instead of SELECT..INTO
+### H. Use CTAS instead of SELECT..INTO
 
-Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]
+Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
 SQL Server code typically uses SELECT..INTO to populate a table with the results of a SELECT statement. This is an example of a SQL Server SELECT..INTO statement.
 
@@ -594,7 +556,7 @@ INTO    #tmp_fct
 FROM    [dbo].[FactInternetSales]
 ```
 
-This syntax isn't supported in [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and Parallel Data Warehouse. This example shows how to rewrite the previous SELECT..INTO statement as a CTAS statement. You can choose any of the DISTRIBUTION options described in the CTAS syntax. This example uses the ROUND_ROBIN distribution method.
+This syntax isn't supported in [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]. This example shows how to rewrite the previous SELECT..INTO statement as a CTAS statement. You can choose any of the DISTRIBUTION options described in the CTAS syntax. This example uses the ROUND_ROBIN distribution method.
 
 ```sql
 CREATE TABLE #tmp_fct
@@ -608,10 +570,10 @@ FROM    [dbo].[FactInternetSales]
 ;
 ```
 
-<a name="ctas-replace-implicit-joins-bk"></a>
-### J. Use CTAS to simplify merge statements
+<a id="ctas-replace-implicit-joins-bk"></a>
+### I. Use CTAS to simplify merge statements
 
-Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]  
+Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]  
 
 Merge statements can be replaced, at least in part, by using `CTAS`. You can consolidate the `INSERT` and the `UPDATE` into a single statement. Any deleted records would need to be closed off in a second statement.
 
@@ -647,11 +609,11 @@ RENAME OBJECT dbo.[DimProduct_upsert]  TO [DimProduct];
 
 ```
 
-<a name="ctas-data-type-and-nullability-bk"></a>
+<a id="ctas-data-type-and-nullability-bk"></a>
 
-### K. Explicitly state data type and nullability of output
+### J. Explicitly state data type and nullability of output
 
-Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]  
+Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]  
 
 When migrating SQL Server code to [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)], you might find you run across this type of coding pattern:
 
@@ -805,7 +767,7 @@ OPTION (LABEL = 'CTAS : Partition IN table : Create');
 
 You can see therefore that type consistency and maintaining nullability properties on a CTAS is a good engineering best practice. It helps to maintain integrity in your calculations and also ensures that partition switching is possible.
 
-### L. Create an ordered clustered columnstore index with MAXDOP 1
+### K. Create an ordered clustered columnstore index with MAXDOP 1
 
 ```sql
 CREATE TABLE Table1 WITH (DISTRIBUTION = HASH(c1), CLUSTERED COLUMNSTORE INDEX ORDER(c1) )
@@ -815,15 +777,14 @@ OPTION (MAXDOP 1);
 
 ## Related content
 
-- [CREATE EXTERNAL DATA SOURCE (Transact-SQL)](../statements/create-external-data-source-transact-sql.md)
-- [CREATE EXTERNAL FILE FORMAT (Transact-SQL)](../statements/create-external-file-format-transact-sql.md)
-- [CREATE EXTERNAL TABLE (Transact-SQL)](../statements/create-external-table-transact-sql.md)
-- [CREATE EXTERNAL TABLE AS SELECT (Transact-SQL)](../statements/create-external-table-as-select-transact-sql.md)
-- [CREATE TABLE (Azure Synapse Analytics)](../statements/create-table-azure-sql-data-warehouse.md)
-- [DROP TABLE (Transact-SQL)](../statements/drop-table-transact-sql.md)
-- [DROP EXTERNAL TABLE (Transact-SQL)](../statements/drop-external-table-transact-sql.md)
-- [ALTER TABLE (Transact-SQL)](../statements/alter-table-transact-sql.md)
-- [ALTER EXTERNAL TABLE (Transact-SQL)](create-external-table-transact-sql.md)
+- [CREATE EXTERNAL DATA SOURCE (Transact-SQL)](create-external-data-source-transact-sql.md)
+- [CREATE EXTERNAL FILE FORMAT (Transact-SQL)](create-external-file-format-transact-sql.md)
+- [CREATE EXTERNAL TABLE (Transact-SQL)](create-external-table-transact-sql.md)
+- [CREATE EXTERNAL TABLE AS SELECT (CETAS) (Transact-SQL)](create-external-table-as-select-transact-sql.md)
+- [CREATE TABLE](create-table-azure-sql-data-warehouse.md)
+- [DROP TABLE (Transact-SQL)](drop-table-transact-sql.md)
+- [DROP EXTERNAL TABLE (Transact-SQL)](drop-external-table-transact-sql.md)
+- [ALTER TABLE (Transact-SQL)](alter-table-transact-sql.md)
 
 ::: moniker-end
 
@@ -844,7 +805,7 @@ For more information on using CTAS on your [!INCLUDE [fabricdw](../../includes/f
   
  :::image type="icon" source="../../includes/media/topic-link-icon.svg" border="false"::: [Transact-SQL syntax conventions](../language-elements/transact-sql-syntax-conventions-transact-sql.md)  
   
-<a name="syntax-bk-fabric"></a>
+<a id="syntax-bk-fabric"></a>
 
 ## Syntax
 
@@ -858,7 +819,7 @@ AS <select_statement>
     SELECT select_criteria  
 ```  
 
-<a name="arguments-bk-fabric"></a>
+<a id="arguments-bk-fabric"></a>
   
 ## Arguments
 
@@ -870,7 +831,7 @@ The `CLUSTER BY` clause for data clustering in Fabric Data Warehouse requires at
 
 For more information, see [Data clustering in Fabric Data Warehouse](/fabric/data-warehouse/data-clustering).
 
-<a name="select-options-bk-fabric"></a>
+<a id="select-options-bk-fabric"></a>
 
 ### SELECT statement
 
@@ -880,7 +841,7 @@ The `SELECT` statement is the fundamental difference between CTAS and `CREATE TA
 
  Populates the new table with the results from a `SELECT` statement. *select_criteria* is the body of the `SELECT` statement that determines which data to copy to the new table. For information about `SELECT` statements, see [SELECT (Transact-SQL)](../queries/select-transact-sql.md?version=fabric&preserve-view=true).  
  
-<a name="permissions-bk-fabric"></a>  
+<a id="permissions-bk-fabric"></a>
 
 > [!NOTE]  
 > In Microsoft Fabric, the use of variables in CTAS is not allowed.
@@ -891,13 +852,13 @@ CTAS requires `SELECT` permission on any objects referenced in the *select_crite
 
 For permissions to create a table, see [Permissions](create-table-azure-sql-data-warehouse.md?version=fabric&preserve-view=true#permissions) in `CREATE TABLE`. 
   
-<a name="general-remarks-bk-fabric"></a>
+<a id="general-remarks-bk-fabric"></a>
   
 ## Remarks
 
 For details, see [General Remarks](create-table-azure-sql-data-warehouse.md?version=fabric&preserve-view=true#GeneralRemarks) in `CREATE TABLE`.
 
-<a name="limitations-bk-fabric"></a>
+<a id="limitations-bk-fabric"></a>
 
 ## Limitations and restrictions
 
@@ -907,19 +868,19 @@ When using CTAS, the data types of the target table are inferred from the result
  
 For more details and other limitations that apply to CTAS, see [Limitations and Restrictions](create-table-azure-sql-data-warehouse.md?version=fabric&preserve-view=true#LimitationsRestrictions) in `CREATE TABLE`.
 
-<a name="locking-behavior-bk-fabric"></a>
+<a id="locking-behavior-bk-fabric"></a>
 
 ## Locking behavior
 
  For details, see [Locking Behavior](create-table-azure-sql-data-warehouse.md?version=fabric&preserve-view=true#LockingBehavior) in `CREATE TABLE`.
  
-<a name="examples-copy-table-bk-fabric"></a>
+<a id="examples-copy-table-bk-fabric"></a>
 
 ## Examples for copying a table
 
 For more information on using CTAS on your [!INCLUDE [fabricdw](../../includes/fabric-dw.md)], see [Ingest data into your [!INCLUDE [fabricdw](../../includes/fabric-dw.md)] using Transact-SQL](/fabric/data-warehouse/ingest-data-tsql).
 
-<a name="ctas-copy-table-bk"></a>
+<a id="ctas-copy-table-bk"></a>
 
 ### A. Use CTAS to change column attributes
  
@@ -972,7 +933,7 @@ AS SELECT CustomerKey AS c, LastName AS ln
     FROM dimCustomer; 
 ```  
 
-<a name="ctas-replace-select-into-bk-fabric"></a>
+<a id="ctas-replace-select-into-bk-fabric"></a>
 
 ### C. Use CTAS instead of SELECT..INTO
 
@@ -994,7 +955,7 @@ FROM    [dbo].[FactInternetSales]
 ;
 ```
 
-<a name="ctas-replace-implicit-joins-bk-fabric"></a>
+<a id="ctas-replace-implicit-joins-bk-fabric"></a>
 
 ### D. Use CTAS to simplify merge statements
 
@@ -1041,5 +1002,4 @@ For more information, see [Data clustering in Fabric Data Warehouse](/fabric/dat
 - [Create tables in the Warehouse in Microsoft Fabric](/fabric/data-warehouse/create-table)
 - [What is data warehousing in Microsoft Fabric?](/fabric/data-warehouse/data-warehousing)
 - [Ingest data into your Warehouse using Transact-SQL](/fabric/data-warehouse/ingest-data-tsql)
-
 ::: moniker-end

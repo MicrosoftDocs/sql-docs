@@ -1,8 +1,8 @@
 ---
 title: "sys.master_files (Transact-SQL)"
 description: The sys.master_files system catalog view contains a row per file of a database as stored in the master database.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 11/25/2023
 ms.service: sql
 ms.subservice: system-objects
@@ -16,11 +16,11 @@ helpviewer_keywords:
   - "sys.master_files catalog view"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
+monikerRange: ">=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
 ---
 # sys.master_files (Transact-SQL)
 
-[!INCLUDE [sql-asdbmi-pdw](../../includes/applies-to-version/sql-asdbmi-pdw.md)]
+[!INCLUDE [sql-asdbmi](../../includes/applies-to-version/sql-asdbmi.md)]
 
 Contains a row per file of a database as stored in the `master` database. `sys.master_files` is a single, system-wide view.
 
@@ -75,4 +75,4 @@ The minimum permissions that are required to see the corresponding row are `CREA
 - [File States](../databases/file-states.md)
 - [sys.databases (Transact-SQL)](sys-databases-transact-sql.md)
 - [sys.database_files (Transact-SQL)](sys-database-files-transact-sql.md)
-- [Database Files and Filegroups](../databases/database-files-and-filegroups.md)
+- [Database files and filegroups](../databases/database-files-and-filegroups.md)

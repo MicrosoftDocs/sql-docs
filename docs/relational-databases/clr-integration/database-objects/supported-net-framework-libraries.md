@@ -1,8 +1,8 @@
 ---
 title: "Supported .NET Framework Libraries"
 description: With the CLR hosted in SQL Server, you can author using supported .NET Framework class libraries and unsupported libraries that you register with a database.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 12/27/2024
 ms.service: sql
 ms.subservice: clr
@@ -36,5 +36,5 @@ For example, the `System.DirectoryServices` namespace isn't supported. You must 
 ## Related content
 
 - [Create an assembly](../assemblies/creating-an-assembly.md)
-- [CLR integration Code Access Security](../security/clr-integration-code-access-security.md)
+- [CLR integration code access security](../security/clr-integration-code-access-security.md)
 - [CLR integration programming model restrictions](clr-integration-programming-model-restrictions.md)

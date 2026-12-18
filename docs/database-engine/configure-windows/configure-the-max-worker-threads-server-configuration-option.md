@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: max worker threads"
 description: Find out how to use the max worker threads option to configure the number of worker threads that are available to SQL Server to process certain requests.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -158,5 +158,5 @@ The change will take effect immediately after executing [RECONFIGURE](../../t-sq
 
 - [Server configuration options](server-configuration-options-sql-server.md)
 - [RECONFIGURE (Transact-SQL)](../../t-sql/language-elements/reconfigure-transact-sql.md)
-- [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
 - [Diagnostic connection for database administrators](diagnostic-connection-for-database-administrators.md)

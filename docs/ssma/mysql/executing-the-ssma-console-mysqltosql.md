@@ -3,7 +3,7 @@ title: "Executing the SSMA Console (MySQLToSQL)"
 description: Executing the SSMA Console (MySQLToSQL)
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 11/10/2025
 ms.service: sql
 ms.subservice: ssma
@@ -615,7 +615,7 @@ Or:
 ## Related content
 
 - [Command Line Options in SSMA Console](command-line-options-in-ssma-console-mysqltosql.md)
-- [Working with the Sample Console Script Files](working-with-the-sample-console-script-files-mysqltosql.md)
+- [Working with the Sample console script files](working-with-the-sample-console-script-files-mysqltosql.md)
 - [Managing Passwords](managing-passwords-mysqltosql.md)
 - [Generating Reports](generating-reports-mysqltosql.md)
 - [Troubleshooting](troubleshooting-mysqltosql.md)

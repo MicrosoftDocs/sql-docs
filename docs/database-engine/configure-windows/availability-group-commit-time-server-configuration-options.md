@@ -1,9 +1,9 @@
 ---
 title: "Server Configuration: availability group commit time (ms)"
 description: "Learn to modify the commit time for an availability group replica and the options that control the cache's behavior. See when to change this option in SQL Server."
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -46,4 +46,4 @@ For business scenarios where the default value of 10 milliseconds is too long, y
 ## Related content
 
 - [Server configuration options](server-configuration-options-sql-server.md)
-- [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)

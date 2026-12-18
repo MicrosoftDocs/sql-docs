@@ -1,9 +1,9 @@
 ---
 title: "Work with directories and paths in FileTables"
 description: The FileTables feature uses a directory structure to store files. Learn how to work with its directories, paths, restrictions, and semantics.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: vanto
 ms.date: 10/02/2023
 ms.service: sql
 ms.subservice: filestream
@@ -113,6 +113,6 @@ When the database that contains FILESTREAM or FileTable data belongs to an avail
 ## Related content
 
 - [Enable the prerequisites for FileTable](enable-the-prerequisites-for-filetable.md)
-- [Create, Alter, and Drop FileTables](create-alter-and-drop-filetables.md)
+- [Create, alter, or drop a FileTable](create-alter-and-drop-filetables.md)
 - [Access FileTables with Transact-SQL](access-filetables-with-transact-sql.md)
 - [Access FileTables with File Input-Output APIs](access-filetables-with-file-input-output-apis.md)

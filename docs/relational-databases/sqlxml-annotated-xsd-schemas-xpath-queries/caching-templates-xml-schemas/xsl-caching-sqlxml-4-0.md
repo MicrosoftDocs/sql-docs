@@ -1,8 +1,8 @@
 ---
 title: "XSL Caching (SQLXML)"
 description: Learn how to cache XSL style sheets and set the XSL cache size to improve query performance in SQLXML 4.0.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/04/2017"
 ms.service: sql
 ms.subservice: xml
@@ -32,8 +32,7 @@ HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\MSSQLServer\Client\SQLXML4\XSLCacheSize
   
  Every time the cached XSL style sheet is used, the modification time of the XSL file is checked to determine whether it needs to be refreshed. This is because the disk copy is newer than the cache copy.  
   
-## See Also  
- [Template Caching &#40;SQLXML 4.0&#41;](../../../relational-databases/sqlxml-annotated-xsd-schemas-xpath-queries/caching-templates-xml-schemas/template-caching-sqlxml-4-0.md)   
- [Schema Caching &#40;SQLXML 4.0&#41;](../../../relational-databases/sqlxml-annotated-xsd-schemas-xpath-queries/caching-templates-xml-schemas/schema-caching-sqlxml-4-0.md)  
-  
-  
+## Related content
+
+- [Template Caching (SQLXML 4.0)](template-caching-sqlxml-4-0.md)
+- [Schema Caching (SQLXML 4.0)](schema-caching-sqlxml-4-0.md)

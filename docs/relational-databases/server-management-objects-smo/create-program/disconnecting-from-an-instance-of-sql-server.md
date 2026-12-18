@@ -1,8 +1,8 @@
 ---
 title: "Disconnecting from an Instance of SQL Server"
 description: "Disconnecting from an Instance of SQL Server"
-author: "markingmyname"
-ms.author: "maghan"
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/06/2017"
 ms.service: sql
 ms.topic: "reference"
@@ -66,7 +66,7 @@ srv.ConnectionContext.Disconnect();
 }  
 ```  
   
-## See Also  
- <xref:Microsoft.SqlServer.Management.Smo.Server>   
- [ServerConnection](/previous-versions/sql/sql-server-2014/ms218641(v=sql.120))  
-  
+## Related content
+
+- <xref:Microsoft.SqlServer.Management.Smo.Server>
+- [ServerConnection](/previous-versions/sql/sql-server-2014/ms218641(v=sql.120))

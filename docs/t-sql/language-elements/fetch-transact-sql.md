@@ -1,8 +1,8 @@
 ---
 title: "FETCH (Transact-SQL)"
 description: "FETCH (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -97,6 +97,11 @@ FETCH
 ### A. Using FETCH in a simple cursor  
  The following example declares a simple cursor for the rows in the `Person.Person` table with a last name that starts with `B`, and uses `FETCH NEXT` to step through the rows. The `FETCH` statements return the value for the column specified in `DECLARE CURSOR` as a single-row result set.  
   
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql  
 USE AdventureWorks2022;  
 GO  
@@ -200,10 +205,9 @@ DEALLOCATE contact_cursor;
 GO  
 ```  
   
-## See Also  
- [CLOSE &#40;Transact-SQL&#41;](../../t-sql/language-elements/close-transact-sql.md)   
- [DEALLOCATE &#40;Transact-SQL&#41;](../../t-sql/language-elements/deallocate-transact-sql.md)   
- [DECLARE CURSOR &#40;Transact-SQL&#41;](../../t-sql/language-elements/declare-cursor-transact-sql.md)   
- [OPEN &#40;Transact-SQL&#41;](../../t-sql/language-elements/open-transact-sql.md)  
-  
-  
+## Related content
+
+- [CLOSE (Transact-SQL)](close-transact-sql.md)
+- [DEALLOCATE (Transact-SQL)](deallocate-transact-sql.md)
+- [DECLARE CURSOR (Transact-SQL)](declare-cursor-transact-sql.md)
+- [OPEN (Transact-SQL)](open-transact-sql.md)

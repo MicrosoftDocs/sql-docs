@@ -3,13 +3,14 @@ title: Known Issues for the ODBC Driver on Linux and macOS
 description: "Learn about known issues with the Microsoft ODBC Driver for SQL Server on Linux and macOS and steps for troubleshooting connectivity issues."
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: randolphwest, davidengel, sunilbs, mcimfl
-ms.date: 07/24/2025
+ms.reviewer: davidengel, mcimfl, tkotian
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: troubleshooting-general
 ms.custom:
   - linux-related-content
+ai-usage: ai-assisted
 helpviewer_keywords:
   - "known issues"
 ---
@@ -73,21 +74,18 @@ UNICODE Using encoding ASCII 'ISO8859-1' and UNICODE 'UCS-2LE'
 
 There's more than one driver manager installed, and your application is using the wrong one, or the driver manager wasn't built correctly.
 
-Some macOS users encounter the following error with driver version 17.8 or older:
+If you get an OpenSSL load error after you install OpenSSL 4, upgrade to Driver 18.7.2 and later versions or Driver 17.12 and later versions. These versions support OpenSSL 4. For more information, see [OpenSSL](programming-guidelines.md#bkmk-openssl).
+
+Driver 18.0 through 18.7.1 and Driver 17.9 through 17.11 don't support OpenSSL 4. With these versions, you might see the following error on Linux when OpenSSL 4 is the only OpenSSL version installed, for example on Fedora 45. On macOS, you might see the same error when the Homebrew `openssl` link points to `openssl@4`, even if you also installed `openssl@3`.
 
 ```output
-[08001][Microsoft][ODBC Driver 17 for SQL Server]SSL Provider: [OpenSSL library could not be loaded, make sure OpenSSL 1.0 or 1.1 is installed]
-[08001][Microsoft][ODBC Driver 17 for SQL Server]Client unable to establish connection (0) (SQLDriverConnect)
+SSL Provider: [OpenSSL library could not be loaded, make sure OpenSSL 1.0, 1.1, or 3.0 is installed]
 ```
 
-The error can happen when OpenSSL 3.0 is installed. OpenSSL typically is installed through **Homebrew**, and it contains the `openssl`, `openssl@1.1`, and `openssl@3` binaries.
+Driver 17.8 and earlier versions support only OpenSSL 1.0 and 1.1. If Driver 17.8 can't load either version, you might see the following error:
 
-To resolve this error, change the symlink of the OpenSSL binary to `openssl@1.1`:
-
-```bash
-rm -rf $(brew --prefix)/opt/openssl
-version=$(ls $(brew --prefix)/Cellar/openssl@1.1 | grep "1.1")
-ln -s $(brew --prefix)/Cellar/openssl@1.1/$version $(brew --prefix)/opt/openssl
+```output
+SSL Provider: [OpenSSL library could not be loaded, make sure OpenSSL 1.0 or 1.1 is installed]
 ```
 
 ## Related tasks
@@ -104,4 +102,4 @@ For more information about resolving connection failures, see:
 - [Install the Microsoft ODBC driver for SQL Server (Linux)](installing-the-microsoft-odbc-driver-for-sql-server.md)
 - [Install the Microsoft ODBC driver for SQL Server (macOS)](install-microsoft-odbc-driver-sql-server-macos.md)
 - [Programming Guidelines](programming-guidelines.md)
-- [Release Notes for the Microsoft ODBC Driver for SQL Server on Linux and macOS](release-notes-odbc-sql-server-linux-mac.md)
+- [Release notes for the Microsoft ODBC Driver for SQL Server on Linux and macOS](release-notes-odbc-sql-server-linux-mac.md)

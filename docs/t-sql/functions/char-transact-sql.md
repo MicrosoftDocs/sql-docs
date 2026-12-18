@@ -1,9 +1,9 @@
 ---
 title: "CHAR (Transact-SQL)"
 description: Returns the single-byte character with the specified integer code, as defined by the character set and encoding of the default collation of the current database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/21/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -26,11 +26,11 @@ helpviewer_keywords:
   - "printing ASCII values"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # CHAR (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Returns the single-byte character with the specified integer code, as defined by the character set and encoding of the [default collation](../../relational-databases/collations/view-collation-information.md) of the current database.
 
@@ -174,7 +174,7 @@ name                                      create_date               name        
 --------------------------------------------------------------------------------------------------------------------
 master                    was created on  2003-04-08 09:13:36.390   master                  is currently  ONLINE
 tempdb                    was created on  2014-01-10 17:24:24.023   tempdb                  is currently  ONLINE
-AdventureWorksPDW2012     was created on  2014-05-07 09:05:07.083   AdventureWorksPDW2012   is currently  ONLINE
+AdventureWorks2012     was created on  2014-05-07 09:05:07.083      AdventureWorks2012      is currently  ONLINE
 ```
 
 ### E. Use CHAR to return single-byte characters
@@ -218,7 +218,14 @@ NULL                                NULL
 This example accepts the binary value as an encoded multibyte character consistent with the default codepage of the current database,
 subject to validation. Character conversion is more broadly supported and might be an alternative to working with encoding at a lower level.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> When you execute `CREATE DATABASE` without additional options in [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], the database is created on the logical server with default settings. In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] or [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], if the intended database already exists, you can skip the sample's `CREATE DATABASE` and unsupported `USE` statements and connect directly to that database.
+::: moniker-end
+
 ```sql
+USE [master];
+GO
 CREATE DATABASE [multibyte-char-context] COLLATE Japanese_CI_AI;
 GO
 
@@ -275,5 +282,4 @@ FROM enc;
 - [ASCII (Transact-SQL)](ascii-transact-sql.md)
 - [NCHAR (Transact-SQL)](nchar-transact-sql.md)
 - [UNICODE (Transact-SQL)](unicode-transact-sql.md)
-- [+ (String Concatenation) (Transact-SQL)](../language-elements/string-concatenation-transact-sql.md)
-
+- [+ (String concatenation) (Transact-SQL)](../language-elements/string-concatenation-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: "Programmatically Monitor Replication"
 description: Replication Monitor is a graphical tool. Use Replication Monitor to monitor a replication topology in SQL Server.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -42,12 +42,6 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
 -   Define the threshold metrics that determine when a publication requires intervention.  
   
 -   Monitor the status of tracer tokens.  
-  
- **In this topic:**  
-  
- [Transact-SQL](#Tsql)  
-  
- [Replication Management Objects (RMO)](#RMO)  
   
 ##  <a name="Tsql"></a> Transact-SQL  
   

@@ -1,8 +1,8 @@
 ---
 title: "sys.event_log (Azure SQL Database)"
 description: sys.event_log (Azure SQL Database)
-author: rwestMSFT
-ms.author: randolphwest
+author: bluefooted
+ms.author: pamela
 ms.date: "04/18/2022"
 ms.service: azure-sql-database
 ms.topic: "reference"
@@ -41,7 +41,7 @@ The `sys.event_log` view contains the following columns.
 |**severity**|**int**|The severity of the error. Possible values are:<br /><br /> 0 = Information<br />1 = Warning<br />2 = Error|  
 |**event_count**|**int**|The number of times that this event occurred for the specified database within the time interval specified (**start_time** and **end_time**).|  
 |**description**|**nvarchar(max)**|A detailed description of the event.<br /><br /> See [Event Types](../../relational-databases/system-catalog-views/sys-event-log-azure-sql-database.md#EventTypes) for a list of possible values.|  
-|**additional_data**|**XML**|This column is unused and is preserved for backwards compatibility. |  
+|**additional_data**|**XML**|This column is unused and is preserved for backward compatibility. |  
   
 ##  <a name="EventTypes"></a> Event types
 
@@ -140,12 +140,10 @@ WHERE event_type = 'connection_failed'
     AND end_time <= '2022-03-25 11:00:00';  
 ```
 
-## Next steps
+## Related content
 
-Learn more about Azure SQL Database in these articles:
-
-- [Extended events in Azure SQL Database](/azure/azure-sql/database/xevent-db-diff-from-svr)
-- [Azure SQL Database Catalog Views](azure-sql-database-catalog-views.md)
+- [Extended Events in Azure SQL](/azure/azure-sql/database/xevent-db-diff-from-svr)
+- [Azure SQL Database and SQL database in Fabric catalog views](azure-sql-database-catalog-views.md)
 - [sys.database_connection_stats (Azure SQL Database)](sys-database-connection-stats-azure-sql-database.md)
-- [Troubleshooting connectivity issues and other errors with Azure SQL Database and Azure SQL Managed Instance](/azure/azure-sql/database/troubleshoot-common-errors-issues)
-- [Troubleshoot transient connection errors in SQL Database and SQL Managed Instance](/azure/azure-sql/database/troubleshoot-common-connectivity-issues)
+- [Troubleshoot connectivity issues and other errors](/azure/azure-sql/database/troubleshoot-common-errors-issues)
+- [Troubleshoot transient connection errors](/azure/azure-sql/database/troubleshoot-common-connectivity-issues)

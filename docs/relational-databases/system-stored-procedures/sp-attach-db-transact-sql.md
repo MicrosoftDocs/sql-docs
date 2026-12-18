@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_attach_db (Transact-SQL)"
 description: sp_attach_db attaches a database to a server.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -98,7 +98,7 @@ EXECUTE sp_attach_db
 ## Related content
 
 - [Database detach and attach (SQL Server)](../databases/database-detach-and-attach-sql-server.md)
-- [sp_detach_db (Transact-SQL)](sp-detach-db-transact-sql.md)
-- [sp_helpfile (Transact-SQL)](sp-helpfile-transact-sql.md)
-- [sp_removedbreplication (Transact-SQL)](sp-removedbreplication-transact-sql.md)
+- [sys.sp_detach_db (Transact-SQL)](sp-detach-db-transact-sql.md)
+- [sys.sp_helpfile (Transact-SQL)](sp-helpfile-transact-sql.md)
+- [sys.sp_removedbreplication (Transact-SQL)](sp-removedbreplication-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

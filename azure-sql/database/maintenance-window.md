@@ -4,8 +4,8 @@ titleSuffix: Azure SQL Database
 description: Understand how the Azure SQL Database maintenance window can be configured.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: urosmil, scottkim, mathoma
-ms.date: 02/18/2025
+ms.reviewer: urosmil, scottkim
+ms.date: 09/01/2026
 ms.service: azure-sql-database
 ms.subservice: service-overview
 ms.topic: concept-article
@@ -35,7 +35,7 @@ Azure periodically performs [planned maintenance](planned-maintenance.md) of SQL
 
 Maintenance window is intended for production workloads that are not resilient to database reconfigurations and cannot absorb short connection interruptions caused by planned maintenance events. By choosing a maintenance window you prefer, you can minimize the impact of [planned maintenance](planned-maintenance.md) by scheduling it to occur outside of your peak business hours. Resilient workloads and nonproduction workloads can rely on Azure SQL's default maintenance policy.
 
-The maintenance window is free of charge and can be configured on creation or for existing resources. It can be configured using the Azure portal, PowerShell, CLI, or Azure API.
+The maintenance window is free of charge and can be configured on creation or for existing resources. It can be configured using the Azure portal, PowerShell, CLI, or Azure API.
 
 > [!Important]
 > Configuring maintenance window is a long running asynchronous operation, similar to changing the service tier of the Azure SQL resource. The resource is available during the operation, except a short reconfiguration that happens at the end of the operation and typically lasts up to 8 seconds even in case of interrupted long-running transactions. To minimize the impact of the reconfiguration you should perform the operation outside of the peak hours.
@@ -85,7 +85,6 @@ Choosing a maintenance window other than the default is available on all SLOs, *
 - SLOs not supported:
     - Azure SQL Database DTU Basic, S0 and S1 tiers
     - DC hardware
-    - Fsv2 hardware
 
 Other scenarios:
 
@@ -104,7 +103,7 @@ To get the maximum benefit from maintenance windows, make sure your client appli
 
 In Azure SQL Database, any connections using the proxy connection policy could be affected by both the chosen maintenance window and a gateway node maintenance window. However, client connections using the recommended redirect connection policy are unaffected by a gateway node maintenance reconfiguration.
 
-For more on the client connection policy in Azure SQL Database, see [Azure SQL Database Connection policy](../database/connectivity-architecture.md#connection-policy).
+For more information about the client connection policy in Azure SQL Database, see [Choosing the connection policy](connectivity-connection-policy.md).
 
 ## Retrieve list of maintenance events
 

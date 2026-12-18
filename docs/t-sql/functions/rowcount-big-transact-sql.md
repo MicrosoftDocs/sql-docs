@@ -1,8 +1,8 @@
 ---
 title: "ROWCOUNT_BIG (Transact-SQL)"
 description: "ROWCOUNT_BIG (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/13/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -44,9 +44,7 @@ ROWCOUNT_BIG ( )
   
  Following statements that do not return rows, such as an IF statement, this function returns 0.  
   
-## See Also  
- [COUNT_BIG &#40;Transact-SQL&#41;](../../t-sql/functions/count-big-transact-sql.md)   
- [Data Types &#40;Transact-SQL&#41;](../../t-sql/data-types/data-types-transact-sql.md)  
-  
-  
+## Related content
 
+- [COUNT_BIG (Transact-SQL)](count-big-transact-sql.md)
+- [Data types (Transact-SQL)](../data-types/data-types-transact-sql.md)

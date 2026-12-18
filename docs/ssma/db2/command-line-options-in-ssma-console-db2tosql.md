@@ -3,7 +3,7 @@ title: "Command Line options in SSMA console (Db2ToSQL)"
 description: Learn about the command line options available in SQL Server Migration Assistant, for executing and controlling Db2ToSQL activities
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 09/24/2024
 ms.service: sql
 ms.subservice: ssma
@@ -189,6 +189,6 @@ For a tabular display of the SSMA console command line options, see [Appendix 1:
 
 ## Related content
 
-- [Manage Passwords (Db2ToSQL)](managing-passwords-db2tosql.md)
-- [Generate reports (Db2ToSQL)](generating-reports-db2tosql.md)
-- [Troubleshoot (Db2ToSQL)](troubleshooting-db2tosql.md)
+- [Manage passwords](managing-passwords-db2tosql.md)
+- [Generate reports](generating-reports-db2tosql.md)
+- [Troubleshoot](troubleshooting-db2tosql.md)

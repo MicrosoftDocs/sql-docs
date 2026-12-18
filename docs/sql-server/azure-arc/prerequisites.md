@@ -3,7 +3,7 @@ title: Prerequisites
 description: Describes prerequisites required for SQL Server enabled by Azure Arc.
 author: pochiraju
 ms.author: rajpo
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 04/16/2026
 ms.topic: checklist
 ms.custom:
@@ -45,7 +45,7 @@ The user or service principal needs:
   - For Linux, use the root account
   - For Windows, use an account that's a member of the Local Administrators group
 
-Before enabling SQL Servers with Arc, the installation script checks:
+Before enabling your SQL Server instances with Arc, the installation script checks:
 
 - The region where the Arc-enabled SQL Server is supported
 - `Microsoft.AzureArcData` resource provider is registered
@@ -95,7 +95,7 @@ Run that query on any instance that you enable.
 
 The SQL Server service account must be a member of the **sysadmin** fixed server role on each SQL Server instance. By default, the SQL Server service account is a member of the **sysadmin** fixed server role.
 
-For more information about this requirement, see [SQL Server service account](configure-least-privilege.md#sql-server-service-account).
+For more information about this requirement, see [SQL Server service account](configure-least-privilege.md#optional-manage-the-sql-server-database-engine-service-account).
 
 ### NT AUTHORITY\SYSTEM login requirements
 

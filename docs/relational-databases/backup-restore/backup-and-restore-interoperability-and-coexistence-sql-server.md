@@ -1,8 +1,8 @@
 ---
 title: "Backup & restore: feature interoperability"
 description: This article describes backup-and-restore features in SQL Server, including database startup, online restore and disabled indexes, and database mirroring.
-author: MashaMSFT
-ms.author: mathoma
+author: dnethi
+ms.author: dinethi
 ms.date: "12/17/2019"
 ms.service: sql
 ms.subservice: backup-restore
@@ -18,20 +18,6 @@ helpviewer_keywords:
  [!INCLUDE [SQL Server](../../includes/applies-to-version/sqlserver.md)]
 
   This topic describes backup-and-restore considerations for several features in [!INCLUDE[ssnoversion](../../includes/ssnoversion-md.md)]. These features include: file restore and database startup, online restore and disabled indexes, database mirroring, and piecemeal restore and full-text indexes.  
-  
- **In this Topic:**  
-  
--   [File Restore and Database Startup](#FileRestoreAndDbStartup)  
-  
--   [Online Restore and Disabled Indexes](#OnlineRestoreAndDisabledIndexes)  
-  
--   [Database Mirroring and Backup and Restore](#DbMandBnR)  
-  
--   [Piecemeal Restore and Full-Text Indexes](#PiecemealAndFTIndexes)  
-  
--   [File Backup and Restore and Compression](#FileBnRandCompression)  
-  
--   [Related Tasks](#RelatedTasks)  
   
 ##  <a name="FileRestoreAndDbStartup"></a> File Restore and Database Startup  
  This section is relevant only for [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] databases that have multiple filegroups.  
@@ -122,9 +108,8 @@ helpviewer_keywords:
   
 -   [Back Up and Restore Full-Text Catalogs and Indexes](../../relational-databases/search/back-up-and-restore-full-text-catalogs-and-indexes.md)  
   
-## See Also  
- [Back Up and Restore of SQL Server Databases](../../relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases.md)   
- [Back Up and Restore Replicated Databases](../../relational-databases/replication/administration/back-up-and-restore-replicated-databases.md)   
-[Active Secondaries: Backup on Secondary Replicas \(Always On Availability Groups\)](../../database-engine/availability-groups/windows/active-secondaries-backup-on-secondary-replicas-always-on-availability-groups.md)  
-  
-  
+## Related content
+
+- [Back up and restore of SQL Server databases](back-up-and-restore-of-sql-server-databases.md)
+- [Back Up and Restore Replicated Databases](../replication/administration/back-up-and-restore-replicated-databases.md)
+- [Offload supported backups to secondary replicas of an availability group](../../database-engine/availability-groups/windows/active-secondaries-backup-on-secondary-replicas-always-on-availability-groups.md)

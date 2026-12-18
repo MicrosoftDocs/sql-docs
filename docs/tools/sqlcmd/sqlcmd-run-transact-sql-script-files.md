@@ -1,9 +1,9 @@
 ---
 title: Execute T-SQL from a Script File with sqlcmd
 description: Learn how to use sqlcmd to run a Transact-SQL script file. It can contain Transact-SQL statements, sqlcmd commands, and scripting variables.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: dlevy, maghan, mathoma
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: mahyon
 ms.date: 09/27/2024
 ms.service: sql
 ms.subservice: tools-other
@@ -14,11 +14,11 @@ ms.custom:
   - ignite-2025
 helpviewer_keywords:
   - "Transact-SQL scripts"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # Execute T-SQL from a script file with sqlcmd
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 Use **sqlcmd** to run a Transact-SQL script file. A Transact-SQL script file is a text file that can contain a combination of Transact-SQL statements, **sqlcmd** commands, and scripting variables.
 
@@ -31,6 +31,11 @@ To create a Transact-SQL script file by using Notepad, follow these steps:
 1. Select **Start**, point to **All Programs**, point to **Accessories**, and then select **Notepad**.
 
 1. Copy and paste the following Transact-SQL code into Notepad::
+
+   ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+   > [!NOTE]
+   > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+   ::: moniker-end
 
    ```sql
    USE AdventureWorks2022;

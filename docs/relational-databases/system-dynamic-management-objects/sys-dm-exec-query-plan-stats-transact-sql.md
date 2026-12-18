@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_exec_query_plan_stats (Transact-SQL)"
 description: sys.dm_exec_query_plan_stats returns the equivalent of the last known actual execution plan for a previously cached query plan.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 09/07/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -151,5 +151,5 @@ GO
 ## Related content
 
 - [Set trace flags with DBCC TRACEON (Transact-SQL)](../../t-sql/database-console-commands/dbcc-traceon-trace-flags-transact-sql.md)
-- [System dynamic management views](system-dynamic-management-objects.md)
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
 - [Execution Related Dynamic Management Views and Functions (Transact-SQL)](execution-related-dynamic-management-views-and-functions-transact-sql.md)

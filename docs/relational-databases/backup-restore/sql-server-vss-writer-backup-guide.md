@@ -1,9 +1,9 @@
 ---
 title: "SQL Server Backup Applications - Volume Shadow Copy Service (VSS) and SQL Writer"
 description: Describes the SQL writer component and its role in the VSS snapshot creation and restore process for SQL Server databases.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dnethi
+ms.author: dinethi
+ms.reviewer: vanto
 ms.date: 04/02/2025
 ms.service: sql
 ms.subservice: backup-restore
@@ -267,7 +267,7 @@ This is an XML document created by a writer (the SQL writer in this case) using 
   - **Name** - name of the component (database name)
   - **Logical path** – of the server instance (in the form of "server\instance-name" for named instances and "server" for default instance.)
   - **Component Flags**
-  - **VSS_CF_APP_ROLLBACK_RECOVERY** – indicates that SQL Server snapshots always require a "recovery" phase to make the files consistent and useable for non-backup (that is, app-rollback) scenarios.
+  - **VSS_CF_APP_ROLLBACK_RECOVERY** – indicates that SQL Server snapshots always require a "recovery" phase to make the files consistent and usable for non-backup (that is, app-rollback) scenarios.
   - Selectable - True
   - Selectable for Restore - True
   - Restore methods supported - VSS_RME_RESTORE_IF_CAN_REPLACE
@@ -644,7 +644,7 @@ The procedure is as follows:
 
    1. Start the SQL Server instance using the `-f` parameter. (When using the `-f` startup option, only the `master` database can be restored.)
 
-      1. Issue an `ALTER DATABASE <database> SET OFFLINE` (or detatch the database) for each database to be rolled forward.
+      1. Issue an `ALTER DATABASE <database> SET OFFLINE` (or detach the database) for each database to be rolled forward.
 
       1. Stop the SQL Server instance.
 
@@ -773,7 +773,7 @@ The SQL writer supports restore of both `model` and `msdb` databases online, wit
 - [SQL Server VSS Writer logging](sql-server-vss-writer-logging.md)
 - [BACKUP (Transact-SQL)](../../t-sql/statements/backup-transact-sql.md)
 - [RESTORE Statements (Transact-SQL)](../../t-sql/statements/restore-statements-transact-sql.md)
-- [Back Up and Restore of SQL Server Databases](back-up-and-restore-of-sql-server-databases.md)
+- [Back up and restore of SQL Server databases](back-up-and-restore-of-sql-server-databases.md)
 - [Copy-only backups](copy-only-backups-sql-server.md)
 - [Transaction log backups (SQL Server)](transaction-log-backups-sql-server.md)
 - [Apply Transaction Log Backups (SQL Server)](apply-transaction-log-backups-sql-server.md)

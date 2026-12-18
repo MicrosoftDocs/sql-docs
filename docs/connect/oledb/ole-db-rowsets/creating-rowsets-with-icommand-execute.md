@@ -3,7 +3,7 @@ title: "Create rowset with ICommand::Execute (OLE DB driver)"
 description: "Learn about creating rowsets with ICommand::Execute in OLE DB Driver for SQL Server. The properties that you want in the rowset can constrain the command text."
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "06/14/2018"
 ms.service: sql
 ms.subservice: connectivity
@@ -17,7 +17,7 @@ helpviewer_keywords:
   - "Execute method"
 ---
 # Creating Rowsets with ICommand::Execute
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -27,8 +27,6 @@ helpviewer_keywords:
   
  Scrollable OLE DB Driver for SQL Server rowsets are supported by [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] cursors. [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] imposes limitations on cursors that are sensitive to changes made by other users of the database. Specifically, the rows in some cursors cannot be ordered, and trying to create a rowset by using a command that contains a SQL ORDER BY clause can fail. For more information, see [Rowsets and SQL Server Cursors](../../oledb/ole-db-rowsets/rowsets-and-sql-server-cursors.md).  
   
-## See Also  
- [Rowsets](../../oledb/ole-db-rowsets/rowsets.md)  
-  
-  
+## Related content
 
+- [Rowsets](rowsets.md)

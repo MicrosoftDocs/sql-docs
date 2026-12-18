@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_validate_redirected_publisher (Transact-SQL)"
 description: Verifies that the current host for the publishing database is capable of supporting replication.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -93,6 +93,6 @@ Caller must either be a member of the **sysadmin** fixed server role, the **db_o
 ## Related content
 
 - [Replication stored procedures (Transact-SQL)](replication-stored-procedures-transact-sql.md)
-- [sp_get_redirected_publisher (Transact-SQL)](sp-get-redirected-publisher-transact-sql.md)
-- [sp_redirect_publisher (Transact-SQL)](sp-redirect-publisher-transact-sql.md)
-- [sp_validate_replica_hosts_as_publishers (Transact-SQL)](sp-validate-replica-hosts-as-publishers-transact-sql.md)
+- [sys.sp_get_redirected_publisher (Transact-SQL)](sp-get-redirected-publisher-transact-sql.md)
+- [sys.sp_redirect_publisher (Transact-SQL)](sp-redirect-publisher-transact-sql.md)
+- [sys.sp_validate_replica_hosts_as_publishers (Transact-SQL)](sp-validate-replica-hosts-as-publishers-transact-sql.md)

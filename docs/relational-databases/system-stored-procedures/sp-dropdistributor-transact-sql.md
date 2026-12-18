@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_dropdistributor (Transact-SQL)"
 description: Uninstalls the Distributor. This stored procedure is executed at the Distributor on any database except the distribution database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -74,7 +74,7 @@ Only members of the **sysadmin** fixed server role can execute `sp_dropdistribut
 ## Related content
 
 - [Disable Publishing and Distribution](../replication/disable-publishing-and-distribution.md)
-- [sp_adddistributor (Transact-SQL)](sp-adddistributor-transact-sql.md)
-- [sp_changedistributor_property (Transact-SQL)](sp-changedistributor-property-transact-sql.md)
-- [sp_helpdistributor (Transact-SQL)](sp-helpdistributor-transact-sql.md)
+- [sys.sp_adddistributor (Transact-SQL)](sp-adddistributor-transact-sql.md)
+- [sys.sp_changedistributor_property (Transact-SQL)](sp-changedistributor-property-transact-sql.md)
+- [sys.sp_helpdistributor (Transact-SQL)](sp-helpdistributor-transact-sql.md)
 - [Replication stored procedures (Transact-SQL)](replication-stored-procedures-transact-sql.md)

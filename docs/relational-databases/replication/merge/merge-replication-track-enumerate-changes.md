@@ -1,9 +1,9 @@
 ---
 title: How Merge Replication Tracks and Enumerates Changes
 description: After a publication or subscription is initialized, merge replication tracks and enumerates all changes to the data in published tables.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 07/18/2025
 ms.service: sql
 ms.subservice: replication
@@ -142,8 +142,8 @@ The following process occurs during change enumeration:
 - [MSmerge_partition_groups (Transact-SQL)](../../system-tables/msmerge-partition-groups-transact-sql.md)
 - [MSmerge_past_partition_mappings (Transact-SQL)](../../system-tables/msmerge-past-partition-mappings-transact-sql.md)
 - [MSmerge_tombstone (Transact-SQL)](../../system-tables/msmerge-tombstone-transact-sql.md)
-- [sp_addmergearticle (Transact-SQL)](../../system-stored-procedures/sp-addmergearticle-transact-sql.md)
-- [sp_addmergepartition (Transact-SQL)](../../system-stored-procedures/sp-addmergepartition-transact-sql.md)
+- [sys.sp_addmergearticle (Transact-SQL)](../../system-stored-procedures/sp-addmergearticle-transact-sql.md)
+- [sys.sp_addmergepartition (Transact-SQL)](../../system-stored-procedures/sp-addmergepartition-transact-sql.md)
 - [sysmergearticles (Transact-SQL)](../../system-tables/sysmergearticles-transact-sql.md)
 - [sysmergesubscriptions (Transact-SQL)](../../system-tables/sysmergesubscriptions-transact-sql.md)
 - [Join Filters](join-filters.md)

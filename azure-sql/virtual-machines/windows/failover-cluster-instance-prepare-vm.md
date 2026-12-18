@@ -3,7 +3,7 @@ title: Prepare Virtual Machines for an FCI
 description: "Prepare your Azure virtual machines to use them with a failover cluster instance (FCI) and SQL Server on Azure Virtual Machines."
 author: AbdullahMSFT
 ms.author: amamun
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 09/15/2025
 ms.service: azure-vm-sql-server
 ms.subservice: hadr
@@ -32,7 +32,7 @@ To learn more, see an overview of [FCI with SQL Server on Azure VMs](failover-cl
 - An account that has permissions to create objects on Azure virtual machines and in Active Directory.
 - An Azure virtual network and one or more subnets with enough IP address space for the following components:
   - Both virtual machines
-  - An IP address for the Windows failover cluster
+  - An IP address for the Windows Server failover cluster
   - An IP address for each FCI
 - DNS configured on the Azure network, pointing to the domain controllers.
 
@@ -98,7 +98,7 @@ To create the virtual network in the Azure portal, follow these steps:
 1. Search for **virtual network** in the **Marketplace** search box and choose the **virtual network** tile from Microsoft. Select **Create** on the **Virtual network** page.
 1. On the **Create virtual network** page, enter the following information on the **Basics** tab:
    1. Under **Project details**, choose the appropriate Azure **Subscription**, and the **Resource group** where you plan to deploy your SQL Server VMs.
-   1. Under **Instance details**, provide a name for your virtual network and choose the same region as your resource group from the dropdown.
+   1. Under **Instance details**, provide a name for your virtual network and choose the same region as your resource group from the dropdown list.
 
    :::image type="content" source="./media/availability-group-manually-configure-prerequisites-tutorial-multi-subnet/03-create-vnet-basics.png" alt-text="Screenshot of the Create virtual network page in the Azure portal. A resource group is selected and a virtual network name is entered in the Instance details field.":::
 

@@ -1,8 +1,8 @@
 ---
 title: Start, Stop, Pause, Resume, and Restart SQL Server Services
 description: Find out how to start, stop, pause, resume, or restart various SQL Server services. See how to use Transact-SQL, PowerShell, and other tools for these actions.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -382,5 +382,5 @@ When you attempt to start [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.
 
 - [SQL Server installation guide](../install-windows/install-sql-server.md)
 - [View and read SQL Server Setup log files](../install-windows/view-and-read-sql-server-setup-log-files.md)
-- [SQL Server Configuration Manager](../../relational-databases/sql-server-configuration-manager.md)
+- [SQL Server Configuration Manager](../../tools/configuration-manager/sql-server-configuration-manager.md)
 - [Start SQL Server with minimal configuration](start-sql-server-with-minimal-configuration.md)

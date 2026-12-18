@@ -1,9 +1,9 @@
 ---
 title: SQL Projects XML Schema Collections
 description: "Automatic generation of XML schema collections in SQL database projects."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: drskwier, maghan
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: drskwier
 ms.date: 03/03/2026
 ms.service: sql
 ms.subservice: sql-database-projects
@@ -85,4 +85,4 @@ When you insert data into the `OrderData` column, SQL Server validates the XML a
 
 - [XML schema collections (SQL Server)](../../../relational-databases/xml/xml-schema-collections-sql-server.md)
 - [XML data (SQL Server)](../../../relational-databases/xml/xml-data-sql-server.md)
-- [Project properties](project-properties.md)
+- [SQL projects properties](project-properties.md)

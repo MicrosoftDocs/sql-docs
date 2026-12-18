@@ -3,7 +3,7 @@ title: "View the Dependencies of a Stored Procedure"
 description: Learn how to view stored procedure dependencies in the SQL Database Engine by using SQL Server Management Studio or Transact-SQL.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.date: "03/14/2017"
+ms.date: 09/30/2026
 ms.service: sql
 ms.subservice: stored-procedures
 ms.topic: how-to
@@ -13,27 +13,23 @@ helpviewer_keywords:
   - "stored procedures [SQL Server], dependencies"
   - "displaying stored procedure dependencies"
   - "viewing stored procedure dependencies"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # View the Dependencies of a Stored Procedure
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricdw-fabricsqldb.md)]
 
   This topic describes how to view stored procedure dependencies in [!INCLUDE[ssnoversion](../../includes/ssnoversion-md.md)] by using [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)] or [!INCLUDE[tsql](../../includes/tsql-md.md)].  
   
 ##  <a name="Top"></a>   
--   **Before you begin:**  [Limitations and Restrictions](#Restrictions), [Security](#Security)  
   
--   **To view the dependencies of a procedure, using:**  [SQL Server Management Studio](#SSMSProcedure), [Transact-SQL](#TsqlProcedure)  
-  
-##  <a name="BeforeYouBegin"></a> Before You Begin  
-  
-###  <a name="Restrictions"></a> Limitations and Restrictions  
-  
-###  <a name="Security"></a> Security  
-  
-####  <a name="Permissions"></a> Permissions  
- System Function: **sys.dm_sql_referencing_entities**  
+<a id="BeforeYouBegin"></a>
+<a id="Security"></a>
+<a id="Permissions"></a>
+
+## Permissions
+
+System Function: **sys.dm_sql_referencing_entities**  
  Requires CONTROL permission on the referenced entity and SELECT permission on sys.dm_sql_referencing_entities. When the referenced entity is a partition function, CONTROL permission on the database is required. By default, SELECT permission is granted to public.  
   
  System Function: **sys.dm_sql_referenced_entities**  
@@ -81,14 +77,18 @@ monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=s
   
 4.  Copy and paste the following examples into the query editor. The first example creates the `uspVendorAllInfo` procedure, which returns the names of all the vendors in the [!INCLUDE[ssSampleDBCoFull](../../includes/sssampledbcofull-md.md)] database, the products they supply, their credit ratings, and their availability.  
   
-    ```  
+    ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+    > [!NOTE]
+    > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+    ::: moniker-end
+
+    ```sql  
     USE AdventureWorks2022;  
     GO  
     IF OBJECT_ID ( 'Purchasing.uspVendorAllInfo', 'P' ) IS NOT NULL   
         DROP PROCEDURE Purchasing.uspVendorAllInfo;  
     GO  
     CREATE PROCEDURE Purchasing.uspVendorAllInfo  
-    WITH EXECUTE AS CALLER  
     AS  
         SET NOCOUNT ON;  
         SELECT v.Name AS Vendor, p.Name AS 'Product name',   
@@ -105,7 +105,7 @@ monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=s
   
 5.  After the procedure is created, the second example uses the sys.dm_sql_referencing_entities function to display the objects that depend on the procedure.  
   
-    ```  
+    ```sql  
     USE AdventureWorks2022;  
     GO  
     SELECT referencing_schema_name, referencing_entity_name, referencing_id, referencing_class_desc, is_caller_dependent  
@@ -125,14 +125,13 @@ monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=s
   
 4.  Copy and paste the following examples into the query editor. The first example creates the `uspVendorAllInfo` procedure, which returns the names of all the vendors in the [!INCLUDE[ssSampleDBCoFull](../../includes/sssampledbcofull-md.md)] database, the products they supply, their credit ratings, and their availability.  
   
-    ```  
+    ```sql  
     USE AdventureWorks2022;  
     GO  
     IF OBJECT_ID ( 'Purchasing.uspVendorAllInfo', 'P' ) IS NOT NULL   
         DROP PROCEDURE Purchasing.uspVendorAllInfo;  
     GO  
     CREATE PROCEDURE Purchasing.uspVendorAllInfo  
-    WITH EXECUTE AS CALLER  
     AS  
         SET NOCOUNT ON;  
         SELECT v.Name AS Vendor, p.Name AS 'Product name',   
@@ -149,7 +148,7 @@ monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=s
   
 5.  After the procedure is created, the second example uses the sys.dm_sql_referenced_entities function to display the objects that the procedure depends on.  
   
-    ```  
+    ```sql  
     USE AdventureWorks2022;  
     GO  
     SELECT referenced_schema_name, referenced_entity_name,  
@@ -171,14 +170,13 @@ monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=s
   
 4.  Copy and paste the following examples into the query editor. The first example creates the `uspVendorAllInfo` procedure, which returns the names of all the vendors in the [!INCLUDE[ssSampleDBCoFull](../../includes/sssampledbcofull-md.md)] database, the products they supply, their credit ratings, and their availability.  
   
-    ```  
+    ```sql  
     USE AdventureWorks2022;  
     GO  
     IF OBJECT_ID ( 'Purchasing.uspVendorAllInfo', 'P' ) IS NOT NULL   
         DROP PROCEDURE Purchasing.uspVendorAllInfo;  
     GO  
     CREATE PROCEDURE Purchasing.uspVendorAllInfo  
-    WITH EXECUTE AS CALLER  
     AS  
         SET NOCOUNT ON;  
         SELECT v.Name AS Vendor, p.Name AS 'Product name',   
@@ -195,7 +193,7 @@ monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=s
   
 5.  After the procedure is created, the second example uses the sys.sql_expression_dependencies view to display the objects that depend on the procedure.  
   
-    ```  
+    ```sql  
     USE AdventureWorks2022;  
     GO  
     SELECT OBJECT_SCHEMA_NAME ( referencing_id ) AS referencing_schema_name,  
@@ -222,14 +220,13 @@ monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=s
   
 4.  Copy and paste the following examples into the query editor. The first example creates the `uspVendorAllInfo` procedure, which returns the names of all the vendors in the [!INCLUDE[ssSampleDBCoFull](../../includes/sssampledbcofull-md.md)] database, the products they supply, their credit ratings, and their availability.  
   
-    ```  
+    ```sql  
     USE AdventureWorks2022;  
     GO  
     IF OBJECT_ID ( 'Purchasing.uspVendorAllInfo', 'P' ) IS NOT NULL   
         DROP PROCEDURE Purchasing.uspVendorAllInfo;  
     GO  
     CREATE PROCEDURE Purchasing.uspVendorAllInfo  
-    WITH EXECUTE AS CALLER  
     AS  
         SET NOCOUNT ON;  
         SELECT v.Name AS Vendor, p.Name AS 'Product name',   
@@ -246,7 +243,7 @@ monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=s
   
 5.  After the procedure is created, the second example uses the sys.sql_expression_dependencies view to display the objects the procedure depends on.  
   
-    ```  
+    ```sql  
     USE AdventureWorks2022;  
     GO  
     SELECT OBJECT_NAME(referencing_id) AS referencing_entity_name,   
@@ -262,11 +259,17 @@ monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=s
     WHERE referencing_id = OBJECT_ID(N'Purchasing.uspVendorAllInfo');  
     GO  
     ```  
+
+<a name="Restrictions"></a>
+<a name="limitations-and-restrictions"></a>
+
+### Remarks
+
+In Fabric Data Warehouse, use `sys.sql_expression_dependencies` to view stored procedure dependencies. The `sys.dm_sql_referencing_entities` and `sys.dm_sql_referenced_entities` dynamic management functions aren't supported in Fabric Data Warehouse.
   
-## See Also  
- [Rename a Stored Procedure](../../relational-databases/stored-procedures/rename-a-stored-procedure.md)   
- [sys.dm_sql_referencing_entities &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-views/sys-dm-sql-referencing-entities-transact-sql.md)   
- [sys.dm_sql_referenced_entities &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-views/sys-dm-sql-referenced-entities-transact-sql.md)   
- [sys.sql_expression_dependencies &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-sql-expression-dependencies-transact-sql.md)  
-  
-  
+## Related content
+
+- [Rename a Stored Procedure](rename-a-stored-procedure.md)
+- [sys.dm_sql_referencing_entities (Transact-SQL)](../system-dynamic-management-objects/sys-dm-sql-referencing-entities-transact-sql.md)
+- [sys.dm_sql_referenced_entities (Transact-SQL)](../system-dynamic-management-objects/sys-dm-sql-referenced-entities-transact-sql.md)
+- [sys.sql_expression_dependencies (Transact-SQL)](../system-catalog-views/sys-sql-expression-dependencies-transact-sql.md)

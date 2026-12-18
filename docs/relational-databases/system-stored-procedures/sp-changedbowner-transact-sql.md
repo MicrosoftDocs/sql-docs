@@ -3,7 +3,7 @@ title: "sys.sp_changedbowner (Transact-SQL)"
 description: sp_changedbowner changes the owner of the current database.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -79,6 +79,6 @@ EXECUTE sp_changedbowner 'Albert';
 - [Security stored procedures (Transact-SQL)](security-stored-procedures-transact-sql.md)
 - [CREATE DATABASE](../../t-sql/statements/create-database-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
-- [sp_dropuser (Transact-SQL)](sp-dropuser-transact-sql.md)
-- [sp_helpdb (Transact-SQL)](sp-helpdb-transact-sql.md)
-- [sp_helplogins (Transact-SQL)](sp-helplogins-transact-sql.md)
+- [sys.sp_dropuser (Transact-SQL)](sp-dropuser-transact-sql.md)
+- [sys.sp_helpdb (Transact-SQL)](sp-helpdb-transact-sql.md)
+- [sys.sp_helplogins (Transact-SQL)](sp-helplogins-transact-sql.md)

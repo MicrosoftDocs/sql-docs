@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_dbremove (Transact-SQL)"
 description: sp_dbremove removes a database and all files associated with that database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -71,4 +71,4 @@ EXECUTE sp_dbremove sales;
 - [ALTER DATABASE (Transact-SQL)](../../t-sql/statements/alter-database-transact-sql.md)
 - [CREATE DATABASE](../../t-sql/statements/create-database-transact-sql.md)
 - [DBCC (Transact-SQL)](../../t-sql/database-console-commands/dbcc-transact-sql.md)
-- [sp_detach_db (Transact-SQL)](sp-detach-db-transact-sql.md)
+- [sys.sp_detach_db (Transact-SQL)](sp-detach-db-transact-sql.md)

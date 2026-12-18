@@ -3,7 +3,7 @@ title: "Quickstart: Extended Events"
 description: This quickstart helps you use Extended Events, a lightweight performance monitoring system, to collect data to monitor and troubleshoot problems.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: maghan, randolphwest, dfurman
+ms.reviewer: dfurman
 ms.date: 09/23/2025
 ms.service: sql
 ms.subservice: xevents
@@ -470,5 +470,5 @@ SELECT HAS_PERMS_BY_NAME(NULL, NULL, 'ALTER ANY EVENT SESSION');
 
 - [Extended Events overview](extended-events.md)
 - [Extended Events sessions](sql-server-extended-events-sessions.md)
-- [Targets for Extended Events](targets-for-extended-events-in-sql-server.md)
+- [Extended Events targets](targets-for-extended-events-in-sql-server.md)
 - [CREATE EVENT SESSION (Transact-SQL)](../../t-sql/statements/create-event-session-transact-sql.md)

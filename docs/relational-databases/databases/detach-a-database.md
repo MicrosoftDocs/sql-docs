@@ -3,7 +3,7 @@ title: "Detach a database"
 description: Learn how to detach a database in SQL Server by using SQL Server Management Studio or Transact-SQL. Files can be reattached or attached to another server.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 03/30/2024
 ms.service: sql
 ms.subservice: supportability
@@ -113,5 +113,5 @@ Be sure to account for all files associated with the database before you detach,
 ## Related content
 
 - [Database detach and attach (SQL Server)](database-detach-and-attach-sql-server.md)
-- [sp_detach_db (Transact-SQL)](../system-stored-procedures/sp-detach-db-transact-sql.md)
+- [sys.sp_detach_db (Transact-SQL)](../system-stored-procedures/sp-detach-db-transact-sql.md)
 - [Attach a Database](attach-a-database.md)

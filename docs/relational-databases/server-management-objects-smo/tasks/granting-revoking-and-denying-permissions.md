@@ -1,8 +1,8 @@
 ---
 title: "Granting, Revoking, and Denying Permissions"
 description: "Granting, Revoking, and Denying Permissions"
-author: "markingmyname"
-ms.author: "maghan"
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/06/2017"
 ms.service: sql
 ms.topic: "reference"
@@ -246,7 +246,6 @@ foreach ( $spi in $spis)
 }  
 ```  
   
-## See Also  
- [Permissions Hierarchy &#40;Database Engine&#41;](../../../relational-databases/security/permissions-hierarchy-database-engine.md)  
-  
-  
+## Related content
+
+- [Permissions Hierarchy (Database Engine)](../../security/permissions-hierarchy-database-engine.md)

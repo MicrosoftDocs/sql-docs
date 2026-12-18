@@ -1,8 +1,8 @@
 ---
 title: "Configure transaction set job (Oracle Publisher)"
 description: Learn how to configure the transaction set job for an Oracle Publisher publishing to a SQL Server Subscriber.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -52,5 +52,5 @@ dev_langs:
   
 ## Related content
 
-- [Performance Tuning for Oracle Publishers](../../../relational-databases/replication/non-sql/performance-tuning-for-oracle-publishers.md)
-- [Replication System Stored Procedures Concepts](../../../relational-databases/replication/concepts/replication-system-stored-procedures-concepts.md)
+- [Performance Tuning for Oracle Publishers](../non-sql/performance-tuning-for-oracle-publishers.md)
+- [Replication System Stored Procedures Concepts](../concepts/replication-system-stored-procedures-concepts.md)

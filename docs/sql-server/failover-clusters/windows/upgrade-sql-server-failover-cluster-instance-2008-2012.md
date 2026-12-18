@@ -1,8 +1,8 @@
 ---
 title: "Upgrade SQL Server instances: Windows Server 2012 & older clusters"
 description: Describes how to upgrade your SQL Server failover cluster instances running on Windows Server 2008, Windows Server 2008 R2, and Windows Server 2012.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "06/15/2020"
 ms.service: sql
 ms.subservice: failover-cluster-instance
@@ -82,7 +82,7 @@ If you have a [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] setup
     >[!NOTE]
     >While the DNS record for the original AG listener exists, attempts to create a listener using this name will fail.
 
-11. Resume traffic towards the listener.
+11. Resume traffic toward the listener.
 
 ## Scenario 2: Windows Clusters with SQL Server Failover Cluster Instances (FCIs)
 
@@ -90,7 +90,7 @@ If you have a [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] envir
 
 ###  To perform the upgrade
 
-1.  Take a full backup and stop traffic towards the original [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] cluster.
+1.  Take a full backup and stop traffic toward the original [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] cluster.
 
 2.  Take a tail log backup of user databases and restore with recovery on the new environment.
 
@@ -123,7 +123,7 @@ If you have a [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] setup
 
 ### To perform the upgrade
 
-1.  Stop traffic towards [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)].
+1.  Stop traffic toward [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)].
 
 2.  Take a tail log backup of user databases and restore with recovery on the new environment's intended primary, and with NORECOVERY on all intended secondaries.
 
@@ -161,7 +161,7 @@ Migrating a cluster with standalone instances is similar in process to migrating
 
 ###  To perform the upgrade
 
-1.  Stop traffic towards [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)].
+1.  Stop traffic toward [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)].
 
 2.  Take a tail log backup of user databases and restore with recovery on the new environment on each machine.
 
@@ -197,7 +197,7 @@ Migrating a cluster that uses Availability Groups with standalone replicas is si
 
 ###  To perform the upgrade
 
-1.  Stop traffic towards [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)].
+1.  Stop traffic toward [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)].
 
 2.  Take a tail log backup of user databases and restore with recovery on the new environment on the intended primary, and with NORECOVERY on each intended secondary.
 
@@ -313,10 +313,11 @@ Migrating a cluster that uses Availability Groups with standalone replicas is si
 
     Flat files, Excel files, XML sources, and others must be accessible at the same location specified by the SSIS package.
 
-## Next steps
-- [Complete the Database Engine Upgrade](../../../database-engine/install-windows/complete-the-database-engine-upgrade.md)
-- [Change the Database Compatibility Mode and Use the Query Store](../../../database-engine/install-windows/change-the-database-compatibility-mode-and-use-the-query-store.md)
-- [Take Advantage of New SQL Server 2016 Features](../../what-s-new-in-sql-server-2017.md)
-- [Upgrade a SQL Server Failover Cluster Instance](upgrade-a-sql-server-failover-cluster-instance.md)
-- [View and Read SQL Server Setup Log Files](../../../database-engine/install-windows/view-and-read-sql-server-setup-log-files.md)
-- [Add Features to an Instance of SQL Server 2016 (Setup)](../../../database-engine/install-windows/add-features-to-an-instance-of-sql-server-setup.md)
+## Related content
+
+- [Complete the Database Engine upgrade](../../../database-engine/install-windows/complete-the-database-engine-upgrade.md)
+- [Change the database compatibility level and use the Query Store](../../../database-engine/install-windows/change-the-database-compatibility-mode-and-use-the-query-store.md)
+- [What's new in SQL Server 2017](../../what-s-new-in-sql-server-2017.md)
+- [Upgrade a failover cluster instance](upgrade-a-sql-server-failover-cluster-instance.md)
+- [View and read SQL Server Setup log files](../../../database-engine/install-windows/view-and-read-sql-server-setup-log-files.md)
+- [Add Features to an Instance of SQL Server (Setup)](../../../database-engine/install-windows/add-features-to-an-instance-of-sql-server-setup.md)

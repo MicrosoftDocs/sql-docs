@@ -16,13 +16,13 @@ helpviewer_keywords:
   - "sys.sql_logins catalog view"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
+monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
 ms.custom:
   - build-2025
 ---
 # sys.sql_logins (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-pdw](../../includes/applies-to-version/sql-asdb-asdbmi-pdw.md)]
+[!INCLUDE [sql-asdb-asdbmi](../../includes/applies-to-version/sql-asdb-asdbmi.md)]
 
 Returns one row for every [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] authentication login.
 
@@ -53,7 +53,7 @@ In Azure SQL Database, only members of the special database role **loginmanager*
 
 ## Related content
 
-- [System catalog views](catalog-views-transact-sql.md)
-- [Security Catalog Views](security-catalog-views-transact-sql.md)
-- [Password Policy](../security/password-policy.md)
+- [System catalog views (Transact-SQL)](catalog-views-transact-sql.md)
+- [Security Catalog Views (Transact-SQL)](security-catalog-views-transact-sql.md)
+- [Password policy](../security/password-policy.md)
 - [Principals (Database Engine)](../security/authentication-access/principals-database-engine.md)

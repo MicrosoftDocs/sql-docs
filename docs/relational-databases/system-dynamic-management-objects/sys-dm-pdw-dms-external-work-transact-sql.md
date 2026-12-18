@@ -9,10 +9,10 @@ ms.subservice: data-warehouse
 ms.topic: "reference"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016||=azure-sqldw-latest"
+monikerRange: "=azure-sqldw-latest"
 ---
 # sys.dm_pdw_dms_external_work (Transact-SQL)
-[!INCLUDE[applies-to-version/asa-pdw](../../includes/applies-to-version/asa-pdw.md)]
+[!INCLUDE[asa-md](../../includes/applies-to-version/asa.md)]
 
   [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] system view that holds information about all Data Movement Service (DMS) steps for external operations.
 
@@ -38,5 +38,6 @@ monikerRange: ">=aps-pdw-2016||=azure-sqldw-latest"
   
  For information about the maximum rows retained by this view, see the Metadata section in the [Capacity limits](/azure/sql-data-warehouse/sql-data-warehouse-service-capacity-limits#metadata) topic.
   
-## See Also  
- [System Views &#40;Transact-SQL&#41;](../../t-sql/language-reference.md)
+## Related content
+
+- [Transact-SQL reference (Database Engine)](../../t-sql/language-reference.md)

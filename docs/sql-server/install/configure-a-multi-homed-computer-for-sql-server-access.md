@@ -1,8 +1,8 @@
 ---
 title: "Configure Multi-Homed Computer for Access"
 description: Learn how to configure SQL Server and Windows Firewall to provide for network connections to an instance of SQL Server in a multi-homed environment.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 03/31/2025
 ms.service: sql
 ms.subservice: install
@@ -137,4 +137,4 @@ After you have created one or more rules, perform the following steps to configu
 ## Related content
 
 - [SQL Server Browser service (Database Engine and SSAS)](../../database-engine/configure-windows/sql-server-browser-service-database-engine-and-ssas.md)
-- [Connect to SQL Server Through a Proxy Server (SQL Server Configuration Manager)](../../database-engine/configure-windows/connect-to-sql-server-through-a-proxy-server-sql-server-configuration-manager.md)
+- [Connect to SQL Server through a proxy server (SQL Server Configuration Manager)](../../database-engine/configure-windows/connect-to-sql-server-through-a-proxy-server-sql-server-configuration-manager.md)

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_describe_cursor (Transact-SQL)"
 description: sp_describe_cursor reports the attributes of a server cursor.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -142,6 +142,6 @@ GO
 - [Cursors (SQL Server)](../cursors.md)
 - [CURSOR_STATUS (Transact-SQL)](../../t-sql/functions/cursor-status-transact-sql.md)
 - [DECLARE CURSOR (Transact-SQL)](../../t-sql/language-elements/declare-cursor-transact-sql.md)
-- [sp_cursor_list (Transact-SQL)](sp-cursor-list-transact-sql.md)
-- [sp_describe_cursor_columns (Transact-SQL)](sp-describe-cursor-columns-transact-sql.md)
-- [sp_describe_cursor_tables (Transact-SQL)](sp-describe-cursor-tables-transact-sql.md)
+- [sys.sp_cursor_list (Transact-SQL)](sp-cursor-list-transact-sql.md)
+- [sys.sp_describe_cursor_columns (Transact-SQL)](sp-describe-cursor-columns-transact-sql.md)
+- [sys.sp_describe_cursor_tables (Transact-SQL)](sp-describe-cursor-tables-transact-sql.md)

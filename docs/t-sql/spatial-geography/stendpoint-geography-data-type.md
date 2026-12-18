@@ -20,7 +20,7 @@ dev_langs:
 # STEndPoint (geography Data Type)
 [!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-fabricsqldb.md)]
 
-  Returns the end point of a **geography** instance.  
+  Returns the endpoint of a **geography** instance.  
   
 ## Syntax  
   
@@ -42,7 +42,7 @@ dev_langs:
  This method returns null if called on an empty **geography** instance.  
   
 ## Examples  
- The following example creates a `LineString` instance with `STGeomFromText()` and uses `STEndPoint()` to retrieve the end point of the `LineString`.  
+ The following example creates a `LineString` instance with `STGeomFromText()` and uses `STEndPoint()` to retrieve the endpoint of the `LineString`.  
   
 ```sql
 DECLARE @g geography;  
@@ -50,7 +50,6 @@ SET @g = geography::STGeomFromText('LINESTRING(-122.360 47.656, -122.343 47.656)
 SELECT @g.STEndPoint().ToString();  
 ```  
   
-## See Also  
- [OGC Methods on Geography Instances](../../t-sql/spatial-geography/ogc-methods-on-geography-instances.md)  
-  
-  
+## Related content
+
+- [OGC methods on geography instances](ogc-methods-on-geography-instances.md)

@@ -1,9 +1,9 @@
 ---
-title: "IS NULL (Transact-SQL)"
-description: Determines whether a specified expression is null.
+title: "IS [NOT] NULL (Transact-SQL)"
+description: Determines whether a specified expression is NULL.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/16/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -31,11 +31,11 @@ helpviewer_keywords:
   - "checking nullability"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
-# IS NULL (Transact-SQL)
+# IS [NOT] NULL (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-FabricDW-FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-FabricDW-FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Determines whether a specified expression is `NULL`.
 
@@ -90,7 +90,7 @@ ORDER BY Name;
 GO
 ```
 
-## Examples: Azure Synapse Analytics and Analytics Platform System (PDW)
+## Examples: Azure Synapse Analytics
 
 ### B. Return the full names of all employees with initials
 
@@ -115,8 +115,8 @@ ORDER BY LastName DESC;
 - [INSERT (Transact-SQL)](../statements/insert-transact-sql.md)
 - [LIKE (Transact-SQL)](../language-elements/like-transact-sql.md)
 - [Operators (Transact-SQL)](../language-elements/operators-transact-sql.md)
-- [Logical Operators (Transact-SQL)](../language-elements/logical-operators-transact-sql.md)
+- [Logical operators (Transact-SQL)](../language-elements/logical-operators-transact-sql.md)
 - [SELECT (Transact-SQL)](select-transact-sql.md)
-- [sp_help](../../relational-databases/system-stored-procedures/sp-help-transact-sql.md)
+- [sys.sp_help (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-help-transact-sql.md)
 - [UPDATE (Transact-SQL)](update-transact-sql.md)
 - [WHERE (Transact-SQL)](where-transact-sql.md)

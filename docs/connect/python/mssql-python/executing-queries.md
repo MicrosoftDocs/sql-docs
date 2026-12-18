@@ -3,7 +3,8 @@ title: Execute Queries with mssql-python
 description: Learn how to execute parameterized SQL queries, batch operations, and prepared statements using the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/01/2026
+ms.reviewer: vanto
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -117,6 +118,8 @@ conn.commit()
 
 ## Multi-statement batch execution
 
+When you pass a multi-statement Transact-SQL (T-SQL) batch to `cursor.execute()`, call `nextset()` to advance through the results. Each successful call refreshes `cursor.rowcount` for that result. Check `cursor.description` before fetching because INSERT, UPDATE, and DELETE results have affected-row counts rather than rows. For more information, see [Track each result in a batch](cursor-management.md#track-each-result-in-a-batch).
+
 Use `batch_execute()` on the connection to execute multiple different statements in a single call:
 
 ```python
@@ -190,6 +193,54 @@ cursor.execute(
 rows = cursor.fetchall()
 ```
 
+Starting with version 1.19.0, you can also pass table-valued parameters to `execute()`. For more information, see [Table-valued parameters](stored-procedures.md#table-valued-parameters).
+
+## Cancel a running query
+
+Starting with version 1.19.0, call `cursor.cancel()` from another thread to stop a long-running query on that cursor:
+
+```python
+import threading
+
+import mssql_python
+
+conn = mssql_python.connect(connection_string)
+cursor = conn.cursor()
+
+def run_report():
+    try:
+        cursor.execute("WAITFOR DELAY '00:05:00'; SELECT 1")
+        print(cursor.fetchall())
+    except mssql_python.OperationalError as e:
+        print(f"Query stopped: {e.driver_error}")
+
+worker = threading.Thread(target=run_report)
+worker.start()
+
+# Later, from the main thread. The worker might not have started the query yet,
+# so keep requesting cancellation until the worker exits.
+while worker.is_alive():
+    cursor.cancel()
+    worker.join(timeout=1)
+
+cursor.close()
+conn.close()
+```
+
+The `cancel()` method behaves as follows:
+
+- You can cancel `execute()`, `executemany()`, `fetchone()`, `fetchmany()`, `fetchall()`, `fetchval()`, `nextset()`, and iteration over the cursor. The canceled call raises `OperationalError` with `driver_error` set to `Operation canceled`, unless the driver or your application already raised a more specific error.
+- If the cursor has no running operation, `cancel()` does nothing and any unread results stay available.
+- Calling `cancel()` on a closed cursor or connection raises `ProgrammingError`.
+- Cancellation is best effort. The server might finish the work before it processes the request, and there's no time limit. `cancel()` can return before the canceled call stops, so wait for the worker thread before you reuse or close the cursor or connection.
+- Cancellation doesn't roll back the transaction or undo statements that already completed. Call `commit()` or `rollback()` after the worker finishes. If the driver can't recover the connection after a cancel, it discards the connection instead of returning it to the pool.
+- These operations can't be canceled, and `cancel()` raises `NotSupportedError` while they run: `bulkcopy()`, catalog methods such as `tables()` and `columns()`, `scroll()`, and Arrow batch fetches. To stop an Arrow reader, call the reader's `close()` method.
+- `cancel()` doesn't apply to the native async API.
+
+While an operation runs, other calls on the same connection from another thread raise `ProgrammingError`. This includes another `execute()`, `commit()`, `rollback()`, `close()`, and `cursor()`. The module's `threadsafety` level is still `1`, so don't share connections across threads for any other purpose.
+
+To limit how long a query can run without another thread, set `conn.timeout` in seconds before you create the cursor. Each cursor keeps the timeout that was set when you created it, so changing `conn.timeout` later doesn't affect existing cursors.
+
 ## Set input sizes
 
 Use `setinputsizes()` to declare parameter types explicitly, which can improve performance for batch operations:
@@ -244,7 +295,7 @@ with mssql_python.connect(connection_string) as conn:
 
 ## Related content
 
-- [Retrieve data](retrieving-data.md)
-- [Data type mappings](data-type-mappings.md)
-- [Transaction management](transaction-management.md)
-- [Cursor management](cursor-management.md)
+- [Retrieve data with mssql-python](retrieving-data.md)
+- [Data type mappings for mssql-python](data-type-mappings.md)
+- [Transaction management with mssql-python](transaction-management.md)
+- [Manage cursors and result sets](cursor-management.md)

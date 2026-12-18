@@ -3,7 +3,7 @@ title: Configure a failover group
 description: Learn how to configure a failover group for Azure SQL Managed Instance by using the Azure portal, and Azure PowerShell.
 author: Stralle
 ms.author: strrodic
-ms.reviewer: mathoma, randolphwest
+ms.reviewer: vanto
 ms.date: 04/27/2025
 ms.service: azure-sql-managed-instance
 ms.subservice: high-availability
@@ -452,7 +452,7 @@ For example, if you plan to use the same logins on the secondary instance, make 
 
 ```SQL
 -- Code to create login on the secondary instance
-CREATE LOGIN foo WITH PASSWORD = '<enterStrongPasswordHere>', SID = <login_sid>;
+CREATE LOGIN foo WITH PASSWORD = '<password>', SID = <login_sid>;
 ```
 
 To learn more, see [Replication of logins and agent jobs](https://techcommunity.microsoft.com/t5/modernization-best-practices-and/azure-sql-managed-instance-sync-agent-jobs-and-logins-in/ba-p/2860495).
@@ -484,7 +484,7 @@ To avoid problems from a lower service tier or under-resourced geo-secondary get
   - Upgrading or downgrading the service tier. 
   - Changing the number of vCores.
   - Scaling the storage size.
-  - [Changing the memory allocation](resource-limits.md#flexible-memory) of your [Next-gen General Purpose](service-tiers-next-gen-general-purpose-use.md) instance.
+   - [Changing the memory allocation](resource-limits.md#flexible-memory) of your instance.
 
 When trying to scale the service tier, vCores, and storage at the same time (for example, scaling up vCores and service tier while scaling down storage), don't change all three simultaneously. Instead, use one of the following approaches:
 

@@ -1,8 +1,8 @@
 ---
 title: "SetBoolValue Method (SqlServiceAdvancedProperty)"
 description: "SetBoolValue Method (SqlServiceAdvancedProperty Class)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: wmi
@@ -40,7 +40,6 @@ object.SetBoolValue [= value]
 ## Remarks  
  The property value type must be Boolean to set the property to a Boolean value.  
   
-## See Also  
- [Starting and Stopping Services](https://technet.microsoft.com/library/ms174886\(v=sql.105\).aspx)  
-  
-  
+## Related content
+
+- [Starting and Stopping Services](https://technet.microsoft.com/library/ms174886\(v=sql.105\).aspx)

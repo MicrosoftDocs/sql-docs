@@ -1,9 +1,9 @@
 ---
 title: "Enable and Disable change data capture"
 description: "Enable and Disable change data capture"
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: roblescarlos, bspendolini
+author: WilliamDAssafMSFT
+ms.author: wiassaf
+ms.reviewer: vanto
 ms.date: 10/19/2023
 ms.service: sql
 ms.topic: how-to
@@ -92,6 +92,8 @@ EXEC sys.sp_cdc_enable_table
     @supports_net_changes = 1
 GO
 ```
+> [!NOTE]  
+> When you create a separate filegroup for the change table, ensure it has enough space to store change data. If the filegroup runs out of space, it stops capturing changes until space is available, and the capture job fails with error 1105. Depending on your cleanup configuration, you could lose captured changes.
 
 **A role for controlling access to a change table.**
 
@@ -156,9 +158,9 @@ GO
 ```
 
 
-## See also
+## Related content
 
-- [Track Data Changes (SQL Server)](track-data-changes-sql-server.md)
-- [About change data capture (SQL Server)](about-change-data-capture-sql-server.md)
-- [Work with Change Data (SQL Server)](work-with-change-data-sql-server.md)
-- [Administer and Monitor change data capture (SQL Server)](administer-and-monitor-change-data-capture-sql-server.md)
+- [Track data changes (SQL Server)](track-data-changes-sql-server.md)
+- [What is change data capture (CDC)?](about-change-data-capture-sql-server.md)
+- [Work with Change Data](work-with-change-data-sql-server.md)
+- [Administer and monitor change data capture](administer-and-monitor-change-data-capture-sql-server.md)

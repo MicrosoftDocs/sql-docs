@@ -1,9 +1,9 @@
 ---
 title: Configure a Multi-Subnet Availability Group in the Azure Portal
-description: "Use the Azure portal to create SQL Server VMs in multiple subnets, a Windows failover cluster, an availability group, and an availability group listener for SQL Server on Azure VMs."
+description: "Use the Azure portal to create SQL Server VMs in multiple subnets, a Windows Server failover cluster, an availability group, and an availability group listener for SQL Server on Azure VMs."
 author: AbdullahMSFT
 ms.author: amamun
-ms.reviewer: mathoma, randolphwest
+ms.reviewer: vanto
 ms.date: 03/18/2026
 ms.service: azure-vm-sql-server
 ms.subservice: hadr
@@ -80,7 +80,7 @@ Alternatively, follow these steps to start the availability group deployment fro
 
    :::image type="content" source="../../includes/sql-virtual-machines/media/create-sql-virtual-machine/create-sql-virtual-machine.png" alt-text="Screenshot of the SQL Server on Azure VMs page from the Azure SQL hub page in the Azure portal, showing the +Create button.":::
 
-1. On the **SQL Server on Azure Virtual Machines** page, select an image offer from the drop-down list, and then select the box next to **High availability** to enable availability group configuration. Use **Create virtual machine** to open the **Create Always On availability group for SQL Server on Azure Virtual Machines** page.
+1. On the **SQL Server on Azure Virtual Machines** page, select an image offer from the dropdown list, and then select the box next to **High availability** to enable availability group configuration. Use **Create virtual machine** to open the **Create Always On availability group for SQL Server on Azure Virtual Machines** page.
 
     :::image type="content" source="./media/availability-group-azure-portal-configure/show-options-high-availability-create-virtual-machine.png" alt-text="Screenshot from the Azure portal of the Azure SQL hub, showing the Show options button and the Create SQL Managed Instance button." lightbox="./media/availability-group-azure-portal-configure/show-options-high-availability-create-virtual-machine.png":::
 
@@ -250,7 +250,7 @@ After the script finishes executing and the prerequisites are validated, select 
 
 1. Select **Review + Create**.
 
-1. On the **Review + Create** tab, review the summary. Then select **Create** to create the SQL Servers, failover cluster, availability group, and listener.
+1. On the **Review + Create** tab, review the summary. Then select **Create** to create the SQL Server instances, failover cluster, availability group, and listener.
 
    If needed, you can select **Download a template for automation**.
 

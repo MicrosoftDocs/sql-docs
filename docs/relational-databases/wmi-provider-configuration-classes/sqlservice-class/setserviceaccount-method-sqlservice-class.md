@@ -1,8 +1,8 @@
 ---
 title: "SetServiceAccount Method (SqlService)"
 description: "SetServiceAccount Method (SqlService Class)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/03/2017"
 ms.service: sql
 ms.subservice: wmi
@@ -46,7 +46,6 @@ object.SetServiceAccount(ServiceStartName , ServiceStartPassword)
   
 ## Remarks  
   
-## See Also  
- [Starting and Stopping Services](https://technet.microsoft.com/library/ms174886\(v=sql.105\).aspx)  
-  
-  
+## Related content
+
+- [Starting and Stopping Services](https://technet.microsoft.com/library/ms174886\(v=sql.105\).aspx)

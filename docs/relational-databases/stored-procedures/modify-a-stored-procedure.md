@@ -3,7 +3,7 @@ title: "Modify a stored procedure"
 description: Learn how to modify a stored procedure in SQL Server by using SQL Server Management Studio or Transact-SQL.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.date: 07/19/2024
+ms.date: 09/30/2026
 ms.service: sql
 ms.subservice: stored-procedures
 ms.topic: how-to
@@ -13,11 +13,11 @@ helpviewer_keywords:
   - "modifying stored procedures"
   - "editing stored procedures"
   - "stored procedures [SQL Server], modifying"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 
 # Modify a stored procedure
-[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics FabricDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricdw-fabricsqldb.md)]
 
 This article describes how to modify a stored procedure in [!INCLUDE [ssnoversion](../../includes/ssnoversion-md.md)] by using [!INCLUDE [ssManStudioFull](../../includes/ssmanstudiofull-md.md)] or [!INCLUDE [tsql](../../includes/tsql-md.md)].
   
@@ -27,8 +27,12 @@ This article describes how to modify a stored procedure in [!INCLUDE [ssnoversio
   
  If the previous procedure definition was created using `WITH ENCRYPTION` or `WITH RECOMPILE`, these options are enabled only if they are included in the `ALTER PROCEDURE` statement.  
   
-## <a id="Security"></a> Permissions
- Requires ALTER PROCEDURE permission on the procedure.  
+<a id="Security"></a>
+<a id="Permissions"></a>
+
+## Permissions
+
+Requires ALTER PROCEDURE permission on the procedure.  
     
 ## <a id="SSMSProcedure"></a> Use SQL Server Management Studio
 
@@ -130,4 +134,4 @@ To modify a procedure using T-SQL commands:
 ## Related content
 
 - [ALTER PROCEDURE (Transact-SQL)](../../t-sql/statements/alter-procedure-transact-sql.md)
-- [SQL Injection](../security/sql-injection.md)
+- [SQL injection](../security/sql-injection.md)

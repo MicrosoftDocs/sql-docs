@@ -1,8 +1,8 @@
 ---
 title: "CONNECTIONPROPERTY (Transact-SQL)"
 description: "CONNECTIONPROPERTY (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "07/24/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -48,7 +48,7 @@ The property of the connection. *property* can have one of these values:
 ## Remarks  
 **local_net_address** and **local_tcp_port** return NULL in [!INCLUDE[sssds](../../includes/sssds-md.md)].
   
-The returned values match the options shown for the corresponding columns in the [sys.dm_exec_connections](../../relational-databases/system-dynamic-management-views/sys-dm-exec-connections-transact-sql.md) dynamic management view. For example:
+The returned values match the options shown for the corresponding columns in the [sys.dm_exec_connections](../../relational-databases/system-dynamic-management-objects/sys-dm-exec-connections-transact-sql.md) dynamic management view. For example:
   
 ```sql
 SELECT   
@@ -56,9 +56,7 @@ ConnectionProperty('net_transport') AS 'Net transport',
 ConnectionProperty('protocol_type') AS 'Protocol type';  
 ```  
   
-## See also
-[sys.dm_exec_sessions &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-views/sys-dm-exec-sessions-transact-sql.md)  
-[sys.dm_exec_requests &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-views/sys-dm-exec-requests-transact-sql.md)
-  
-  
+## Related content
 
+- [sys.dm_exec_sessions (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-exec-sessions-transact-sql.md)
+- [sys.dm_exec_requests (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-exec-requests-transact-sql.md)

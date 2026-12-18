@@ -1,8 +1,8 @@
 ---
 title: "PolyBase query scenarios"
 description: See examples of queries using the PolyBase feature of SQL Server, including SELECT, JOIN external with local tables, import/export data, and new catalog views.
-author: markingmyname
-ms.author: maghan
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: hudequei
 ms.date: 12/13/2022
 ms.service: sql
@@ -128,6 +128,6 @@ SELECT * FROM sys.external_tables;
 SELECT name, type, is_external FROM sys.tables WHERE name='myTableName'
 ```
 
-## Next steps
+## Related content
 
-To learn more about troubleshooting, see [PolyBase troubleshooting](../../relational-databases/polybase/polybase-troubleshooting.md).
+- [Monitor and troubleshoot PolyBase](polybase-troubleshooting.md)

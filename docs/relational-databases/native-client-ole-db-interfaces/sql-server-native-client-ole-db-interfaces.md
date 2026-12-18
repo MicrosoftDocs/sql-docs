@@ -1,8 +1,8 @@
 ---
 title: "OLE DB Reference"
 description: "SQL Server Native Client (OLE DB) Interfaces"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -14,7 +14,7 @@ helpviewer_keywords:
   - "SQL Server Native Client, OLE DB"
 ---
 # SQL Server Native Client (OLE DB) Interfaces
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT]
 > [!INCLUDE[snac-removed-oledb-only](../../includes/snac-removed-oledb-only.md)]
@@ -27,6 +27,6 @@ helpviewer_keywords:
 
  [SQL Server Native Client &#40;OLE DB&#41;](../../relational-databases/native-client/ole-db/sql-server-native-client-ole-db.md)  
   
-## See also
+## Related content
 
-[IBCPSession::BCPColFmt (OLE DB)](../../connect/oledb/ole-db-interfaces/ibcpsession-bcpcolfmt-ole-db.md)
+- [IBCPSession::BCPColFmt (OLE DB)](../../connect/oledb/ole-db-interfaces/ibcpsession-bcpcolfmt-ole-db.md)

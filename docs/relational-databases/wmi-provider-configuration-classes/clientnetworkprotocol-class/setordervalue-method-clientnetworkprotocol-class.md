@@ -1,8 +1,8 @@
 ---
 title: "SetOrderValue Method (ClientNetworkProtocol)"
 description: "SetOrderValue Method (ClientNetworkProtocol Class)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: wmi
@@ -39,6 +39,6 @@ object.SetOrderValue(OrderValue)
   
 ## Remarks  
   
-## See Also  
- [Client Protocols Properties (Order Tab)](../../../tools/configuration-manager/client-protocols-properties-order-tab.md)  
-  
+## Related content
+
+- [Client Protocols Properties (Order tab)](../../../tools/configuration-manager/client-protocols-properties-order-tab.md)

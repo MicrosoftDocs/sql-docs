@@ -1,9 +1,9 @@
 ---
 title: "Check Database Integrity Task (Maintenance Plan)"
 description: Use Check Database Integrity Task to check the allocation and structural integrity of user and system tables, and indexes in a SQL Server database.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 03/27/2023
 ms.service: sql
 ms.subservice: supportability
@@ -106,6 +106,6 @@ Use the **Check Database Integrity Task** dialog to check the allocation and str
 
   Provide a password to use when authenticating. This option isn't available.
 
-## See also
+## Related content
 
 - [DBCC CHECKDB (Transact-SQL)](../../t-sql/database-console-commands/dbcc-checkdb-transact-sql.md)

@@ -1,9 +1,9 @@
 ---
 title: ALTER DATABASE SET Options (Transact-SQL)
 description: Learn how to set database options such as Automatic tuning, encryption, and Query Store settings.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest, wiassaf
+author: uc-msft
+ms.author: umajay
+ms.reviewer: wiassaf
 ms.date: 06/29/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -398,7 +398,7 @@ Controls automatic options.
 >  
 > Database mirroring requires AUTO_CLOSE set to OFF.
 
-When the database is set to `AUTOCLOSE = ON`, an operation that initiates an automatic database shutdown clears the plan cache for the instance of [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)]. Clearing the plan cache causes a recompilation of all subsequent execution plans and can cause a sudden, temporary decrease in query performance. Starting with [!INCLUDE[ssVersion2005](../../includes/ssversion2005-md.md)] Service Pack 2, for each cleared cache store in the plan cache, the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] error log contains the following informational message: `SQL Server has encountered %d occurrence(s) of cachestore flush for the '%s' cachestore (part of plan cache) due to some database maintenance or reconfigure operations`. This message is logged every five minutes as long as the cache is flushed within that time interval.
+An automatic shutdown of an `AUTO_CLOSE` database removes cached plans associated with that database, so queries can require recompilation when it reopens.
 
 The AUTO_CLOSE setting can be a useful feature in some rare situations, for example, in a SQL Server instance without enough memory to operate stably with a large number of databases, or for a legacy 32-bit SQL Server instance with a large number of databases. In such scenarios, it might be useful to enable AUTO_CLOSE and conserve the memory resources required to keep a database open when there's no application using the database. When the database is open, some default memory allocations are required (for example, internal structures to represent various database metadata objects and transaction log buffers).
 
@@ -521,7 +521,7 @@ Enables or disables `FORCE_LAST_GOOD_PLAN` [Automatic tuning](../../relational-d
 
 - `OFF`
 
-  The [!INCLUDE[ssDE-md](../../includes/ssde-md.md)] reports potential query performance regressions caused by query plan changes in [sys.dm_db_tuning_recommendations](../../relational-databases/system-dynamic-management-views/sys-dm-db-tuning-recommendations-transact-sql.md) view. However, these recommendations aren't automatically applied. Users can monitor active recommendations and fix identified problems by applying [!INCLUDE[tsql-md](../../includes/tsql-md.md)] scripts that are shown in the view. The default value is OFF.
+  The [!INCLUDE[ssDE-md](../../includes/ssde-md.md)] reports potential query performance regressions caused by query plan changes in [sys.dm_db_tuning_recommendations](../../relational-databases/system-dynamic-management-objects/sys-dm-db-tuning-recommendations-transact-sql.md) view. However, these recommendations aren't automatically applied. Users can monitor active recommendations and fix identified problems by applying [!INCLUDE[tsql-md](../../includes/tsql-md.md)] scripts that are shown in the view. The default value is OFF.
 
 #### \<change_tracking_option> ::=
 
@@ -613,11 +613,11 @@ You can determine this option's status by examining the `is_local_cursor_default
 
 #### TEMPORAL_HISTORY_RETENTION { ON | OFF }
 
-`ON` by default but also automatically set to `OFF` after point in time restore operation. For more information including how to enable this setting, see [How to configure retention policy](../../relational-databases/tables/manage-retention-of-historical-data-in-system-versioned-temporal-tables.md#how-to-configure-retention-policy).
+`ON` by default but also automatically set to `OFF` after point in time restore operation. For more information including how to enable this setting, see [How to configure retention policy](../../relational-databases/tables/temporal/manage-retention.md#how-to-configure-retention-policy).
 
 - `ON`
 
-  Default. Enables temporal table retention policy. For more information, see [Manage retention of historical data in system-versioned temporal tables](../../relational-databases/tables/manage-retention-of-historical-data-in-system-versioned-temporal-tables.md).
+  Default. Enables temporal table retention policy. For more information, see [Manage retention of historical data in system-versioned temporal tables](../../relational-databases/tables/temporal/manage-retention.md).
 
 - `OFF`
 
@@ -695,7 +695,7 @@ For more information about database encryption, see [Transparent data encryption
 
 When encryption is enabled at the database level, all file groups are encrypted. Any new file groups inherit the encrypted property. If any file groups in the database are set to READ ONLY, the database encryption operation fails.
 
-You can see the encryption state of the database and the state of the encryption scan by using the [sys.dm_database_encryption_keys](../../relational-databases/system-dynamic-management-views/sys-dm-database-encryption-keys-transact-sql.md) dynamic management view.
+You can see the encryption state of the database and the state of the encryption scan by using the [sys.dm_database_encryption_keys](../../relational-databases/system-dynamic-management-objects/sys-dm-database-encryption-keys-transact-sql.md) dynamic management view.
 
 #### \<db_state_option> ::=
 
@@ -757,7 +757,7 @@ Before you set the database to SINGLE_USER, verify the AUTO_UPDATE_STATISTICS_AS
 
 1. Set AUTO_UPDATE_STATISTICS_ASYNC to OFF.
 
-1. Check for active asynchronous statistics jobs by querying the [sys.dm_exec_background_job_queue](../../relational-databases/system-dynamic-management-views/sys-dm-exec-background-job-queue-transact-sql.md) dynamic management view.
+1. Check for active asynchronous statistics jobs by querying the [sys.dm_exec_background_job_queue](../../relational-databases/system-dynamic-management-objects/sys-dm-exec-background-job-queue-transact-sql.md) dynamic management view.
 
 If there are active jobs, either allow the jobs to complete or manually terminate them by using [KILL STATS JOB](../language-elements/kill-stats-job-transact-sql.md).
 
@@ -1274,7 +1274,7 @@ Calculates the transaction isolation level.
 
   Turns off the Snapshot option at the database level. Transactions can't specify the SNAPSHOT transaction isolation level.
 
-When you set ALLOW_SNAPSHOT_ISOLATION to a new state (from ON to OFF, or from OFF to ON), ALTER DATABASE doesn't return control to the caller until all existing transactions in the database are committed. If the database is already in the state specified in the `ALTER DATABASE` statement, control is returned to the caller immediately. If the `ALTER DATABASE` statement doesn't return quickly, use [sys.dm_tran_active_snapshot_database_transactions](../../relational-databases/system-dynamic-management-views/sys-dm-tran-active-snapshot-database-transactions-transact-sql.md) to determine whether there are long-running transactions. If the `ALTER DATABASE` statement is canceled, the database remains in the state it was in when ALTER DATABASE was started. The [sys.databases](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md) catalog view indicates the state of snapshot-isolation transactions in the database. If `snapshot_isolation_state_desc` = IN_TRANSITION_TO_ON, the command `ALTER DATABASE ... ALLOW_SNAPSHOT_ISOLATION OFF` pauses six seconds and retries the operation.
+When you set ALLOW_SNAPSHOT_ISOLATION to a new state (from ON to OFF, or from OFF to ON), ALTER DATABASE doesn't return control to the caller until all existing transactions in the database are committed. If the database is already in the state specified in the `ALTER DATABASE` statement, control is returned to the caller immediately. If the `ALTER DATABASE` statement doesn't return quickly, use [sys.dm_tran_active_snapshot_database_transactions](../../relational-databases/system-dynamic-management-objects/sys-dm-tran-active-snapshot-database-transactions-transact-sql.md) to determine whether there are long-running transactions. If the `ALTER DATABASE` statement is canceled, the database remains in the state it was in when ALTER DATABASE was started. The [sys.databases](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md) catalog view indicates the state of snapshot-isolation transactions in the database. If `snapshot_isolation_state_desc` = IN_TRANSITION_TO_ON, the command `ALTER DATABASE ... ALLOW_SNAPSHOT_ISOLATION OFF` pauses six seconds and retries the operation.
 
 You can't change the state of ALLOW_SNAPSHOT_ISOLATION if the database is OFFLINE.
 
@@ -1626,7 +1626,6 @@ The plan cache for the instance of [!INCLUDE[ssNoVersion](../../includes/ssnover
 
 The plan cache is also flushed in the following scenarios.
 
-- A database has the AUTO_CLOSE database option set to ON. When no user connection references or uses the database, the background task tries to close and shut down the database automatically.
 - You run several queries against a database that has default options. Then, the database is dropped.
 - A database snapshot for a source database is dropped.
 - You successfully rebuild the transaction log for a database.
@@ -1793,10 +1792,10 @@ SET QUERY_STORE = ON
 
 - [Statistics](../../relational-databases/statistics/statistics.md)
 - [DATABASEPROPERTYEX (Transact-SQL)](../functions/databasepropertyex-transact-sql.md)
-- [sys.databases](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md)
-- [sys.data_spaces](../../relational-databases/system-catalog-views/sys-data-spaces-transact-sql.md)
-- [sys.database_automatic_tuning_options](../../relational-databases/system-catalog-views/sys-database-automatic-tuning-options-transact-sql.md)
-- [sys.database_automatic_tuning_mode](../../relational-databases/system-catalog-views/sys-database-automatic-tuning-mode-transact-sql.md)
+- [sys.databases (Transact-SQL)](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md)
+- [sys.data_spaces (Transact-SQL)](../../relational-databases/system-catalog-views/sys-data-spaces-transact-sql.md)
+- [sys.database_automatic_tuning_options (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-automatic-tuning-options-transact-sql.md)
+- [sys.database_automatic_tuning_mode (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-automatic-tuning-mode-transact-sql.md)
 - [ALTER DATABASE (Transact-SQL) compatibility level](alter-database-transact-sql-compatibility-level.md)
 - [ALTER DATABASE (Transact-SQL) Database Mirroring](alter-database-transact-sql-database-mirroring.md)
 - [ALTER DATABASE (Transact-SQL) SET HADR](alter-database-transact-sql-set-hadr.md)
@@ -1804,7 +1803,7 @@ SET QUERY_STORE = ON
 - [Enable and Disable Change Tracking (SQL Server)](../../relational-databases/track-changes/enable-and-disable-change-tracking-sql-server.md)
 - [DROP DATABASE (Transact-SQL)](drop-database-transact-sql.md)
 - [SET TRANSACTION ISOLATION LEVEL (Transact-SQL)](set-transaction-isolation-level-transact-sql.md)
-- [sp_configure](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
 - [Best practices for monitoring workloads with Query Store](../../relational-databases/performance/best-practice-with-the-query-store.md)
 
 ::: moniker-end
@@ -1910,7 +1909,7 @@ SET
 }
 
 <db_encryption_option> ::=
-  ENCRYPTION { ON | OFF }
+  ENCRYPTION { ON | OFF | SUSPEND | RESUME }
 
 <db_update_option> ::=
   { READ_ONLY | READ_WRITE }
@@ -2168,7 +2167,7 @@ Enables or disables automatic plan correction `FORCE_LAST_GOOD_PLAN` option of [
 
 - `OFF`
 
-  The [!INCLUDE[ssDE-md](../../includes/ssde-md.md)] reports potential query performance regressions caused by query plan changes in [sys.dm_db_tuning_recommendations](../../relational-databases/system-dynamic-management-views/sys-dm-db-tuning-recommendations-transact-sql.md) view. However, these recommendations aren't automatically applied. Users can monitor active recommendations and fix identified problems by applying [!INCLUDE[tsql-md](../../includes/tsql-md.md)] scripts that are shown in the view.
+  The [!INCLUDE[ssDE-md](../../includes/ssde-md.md)] reports potential query performance regressions caused by query plan changes in [sys.dm_db_tuning_recommendations](../../relational-databases/system-dynamic-management-objects/sys-dm-db-tuning-recommendations-transact-sql.md) view. However, these recommendations aren't automatically applied. Users can monitor active recommendations and fix identified problems by applying [!INCLUDE[tsql-md](../../includes/tsql-md.md)] scripts that are shown in the view.
 
 #### \<change_tracking_option> ::=
 
@@ -2222,13 +2221,27 @@ You can determine this option's status by examining the `is_cursor_close_on_comm
 
 Controls the database encryption state.
 
-#### ENCRYPTION { ON | OFF }
+#### ENCRYPTION { ON | OFF | SUSPEND | RESUME }
 
-Sets the database to be encrypted (ON) or not encrypted (OFF). For more information about database encryption, see [Transparent data encryption (TDE)](../../relational-databases/security/encryption/transparent-data-encryption.md), and [Transparent data encryption for Azure SQL Database, Azure SQL Managed Instance, and Azure Synapse Analytics](/azure/azure-sql/database/transparent-data-encryption-tde-overview).
+- `ON`
 
-When encryption is enabled at the database level, all file groups are encrypted. Any new file groups inherit the encrypted property. If any file groups in the database are set to READ ONLY, the database encryption operation fails.
+  Sets the database to be encrypted.
 
-You can see the encryption state of the database by using the [sys.dm_database_encryption_keys](../../relational-databases/system-dynamic-management-views/sys-dm-database-encryption-keys-transact-sql.md) dynamic management view.
+- `OFF`
+
+  Sets the database to not be encrypted.
+
+- `SUSPEND`
+
+  Pauses the encryption scan that runs after you enable or disable transparent data encryption, or after you change the encryption key. This option is in preview.
+
+- `RESUME`
+
+  Resumes a paused encryption scan. This option is in preview.
+
+For more information about database encryption, see [Transparent data encryption (TDE)](../../relational-databases/security/encryption/transparent-data-encryption.md), and [Transparent data encryption for Azure SQL Database, Azure SQL Managed Instance, and Azure Synapse Analytics](/azure/azure-sql/database/transparent-data-encryption-tde-overview).
+
+You can see the encryption state of the database and the state of the encryption scan by using the [sys.dm_database_encryption_keys](../../relational-databases/system-dynamic-management-objects/sys-dm-database-encryption-keys-transact-sql.md) dynamic management view.
 
 #### \<db_update_option> ::=
 
@@ -2449,7 +2462,7 @@ Determines the transaction isolation level.
 
   Turns off the Snapshot option at the database level. Transactions can't specify the SNAPSHOT transaction isolation level.
 
-When you set ALLOW_SNAPSHOT_ISOLATION to a new state (from ON to OFF, or from OFF to ON), `ALTER DATABASE` doesn't return control to the caller until all existing transactions in the database are committed. If the database is already in the state specified in the `ALTER DATABASE` statement, control is returned to the caller immediately. If the `ALTER DATABASE` statement doesn't return quickly, use [sys.dm_tran_active_snapshot_database_transactions](../../relational-databases/system-dynamic-management-views/sys-dm-tran-active-snapshot-database-transactions-transact-sql.md) to determine whether there are long-running transactions. If the `ALTER DATABASE` statement is canceled, the database remains in the state it was in when ALTER DATABASE was started. The [sys.databases](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md) catalog view indicates the state of snapshot-isolation transactions in the database. If `snapshot_isolation_state_desc = IN_TRANSITION_TO_ON`, the statement `ALTER DATABASE .... ALLOW_SNAPSHOT_ISOLATION OFF` pauses six seconds and retries the operation.
+When you set ALLOW_SNAPSHOT_ISOLATION to a new state (from ON to OFF, or from OFF to ON), `ALTER DATABASE` doesn't return control to the caller until all existing transactions in the database are committed. If the database is already in the state specified in the `ALTER DATABASE` statement, control is returned to the caller immediately. If the `ALTER DATABASE` statement doesn't return quickly, use [sys.dm_tran_active_snapshot_database_transactions](../../relational-databases/system-dynamic-management-objects/sys-dm-tran-active-snapshot-database-transactions-transact-sql.md) to determine whether there are long-running transactions. If the `ALTER DATABASE` statement is canceled, the database remains in the state it was in when ALTER DATABASE was started. The [sys.databases](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md) catalog view indicates the state of snapshot-isolation transactions in the database. If `snapshot_isolation_state_desc = IN_TRANSITION_TO_ON`, the statement `ALTER DATABASE .... ALLOW_SNAPSHOT_ISOLATION OFF` pauses six seconds and retries the operation.
 
 You can't change the state of ALLOW_SNAPSHOT_ISOLATION if the database is OFFLINE.
 
@@ -2684,11 +2697,11 @@ Specifies when to roll back incomplete transactions when the database is transit
 
 - `TEMPORAL_HISTORY_RETENTION { ON | OFF }`
 
-  `ON` by default but also automatically set to `OFF` after point in time restore operation. For more information including how to enable this setting, see [How to configure retention policy](../../relational-databases/tables/manage-retention-of-historical-data-in-system-versioned-temporal-tables.md#how-to-configure-retention-policy).
+  `ON` by default but also automatically set to `OFF` after point in time restore operation. For more information including how to enable this setting, see [How to configure retention policy](../../relational-databases/tables/temporal/manage-retention.md#how-to-configure-retention-policy).
 
   - `ON`
 
-    Default. Enables temporal table retention policy. For more information, see [Manage retention of historical data in system-versioned temporal tables](../../relational-databases/tables/manage-retention-of-historical-data-in-system-versioned-temporal-tables.md).
+    Default. Enables temporal table retention policy. For more information, see [Manage retention of historical data in system-versioned temporal tables](../../relational-databases/tables/temporal/manage-retention.md).
 
   - `OFF`
 
@@ -2884,10 +2897,10 @@ SET QUERY_STORE = ON
 
 - [Statistics](../../relational-databases/statistics/statistics.md)
 - [DATABASEPROPERTYEX (Transact-SQL)](../functions/databasepropertyex-transact-sql.md)
-- [sys.databases](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md)
-- [sys.data_spaces](../../relational-databases/system-catalog-views/sys-data-spaces-transact-sql.md)
-- [sys.database_automatic_tuning_options](../../relational-databases/system-catalog-views/sys-database-automatic-tuning-options-transact-sql.md)
-- [sys.database_automatic_tuning_mode](../../relational-databases/system-catalog-views/sys-database-automatic-tuning-mode-transact-sql.md)
+- [sys.databases (Transact-SQL)](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md)
+- [sys.data_spaces (Transact-SQL)](../../relational-databases/system-catalog-views/sys-data-spaces-transact-sql.md)
+- [sys.database_automatic_tuning_options (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-automatic-tuning-options-transact-sql.md)
+- [sys.database_automatic_tuning_mode (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-automatic-tuning-mode-transact-sql.md)
 - [ALTER DATABASE (Transact-SQL) compatibility level](alter-database-transact-sql-compatibility-level.md)
 - [CREATE DATABASE](create-database-transact-sql.md)
 - [Enable and Disable Change Tracking (SQL Server)](../../relational-databases/track-changes/enable-and-disable-change-tracking-sql-server.md)
@@ -3240,7 +3253,7 @@ Enables or disables automatic plan correction `FORCE_LAST_GOOD_PLAN` option of [
 
 - `OFF`
 
-  The [!INCLUDE[ssDE-md](../../includes/ssde-md.md)] reports potential query performance regressions caused by query plan changes in [sys.dm_db_tuning_recommendations](../../relational-databases/system-dynamic-management-views/sys-dm-db-tuning-recommendations-transact-sql.md) view. However, these recommendations aren't automatically applied. Users can monitor active recommendations and fix identified problems by applying [!INCLUDE[tsql-md](../../includes/tsql-md.md)] scripts that are shown in the view.
+  The [!INCLUDE[ssDE-md](../../includes/ssde-md.md)] reports potential query performance regressions caused by query plan changes in [sys.dm_db_tuning_recommendations](../../relational-databases/system-dynamic-management-objects/sys-dm-db-tuning-recommendations-transact-sql.md) view. However, these recommendations aren't automatically applied. Users can monitor active recommendations and fix identified problems by applying [!INCLUDE[tsql-md](../../includes/tsql-md.md)] scripts that are shown in the view.
 
 #### \<change_tracking_option> ::=
 
@@ -3673,11 +3686,11 @@ Specifies when to roll back incomplete transactions when the database is transit
 
 - `TEMPORAL_HISTORY_RETENTION { ON | OFF }`
 
-  `ON` by default but also automatically set to `OFF` after point in time restore operation. For more information including how to enable this setting, see [How to configure retention policy](../../relational-databases/tables/manage-retention-of-historical-data-in-system-versioned-temporal-tables.md#how-to-configure-retention-policy).
+  `ON` by default but also automatically set to `OFF` after point in time restore operation. For more information including how to enable this setting, see [How to configure retention policy](../../relational-databases/tables/temporal/manage-retention.md#how-to-configure-retention-policy).
 
   - `ON`
 
-    Default. Enables temporal table retention policy. For more information, see [Manage retention of historical data in system-versioned temporal tables](../../relational-databases/tables/manage-retention-of-historical-data-in-system-versioned-temporal-tables.md).
+    Default. Enables temporal table retention policy. For more information, see [Manage retention of historical data in system-versioned temporal tables](../../relational-databases/tables/temporal/manage-retention.md).
 
   - `OFF`
 
@@ -3818,9 +3831,9 @@ SET QUERY_STORE = ON
 - [Performance Dashboard for SQL database in Microsoft Fabric](/fabric/database/sql/performance-dashboard)
 - [Statistics](../../relational-databases/statistics/statistics.md)
 - [DATABASEPROPERTYEX (Transact-SQL)](../functions/databasepropertyex-transact-sql.md)
-- [sys.databases](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md)
-- [sys.database_automatic_tuning_options](../../relational-databases/system-catalog-views/sys-database-automatic-tuning-options-transact-sql.md)
-- [sys.database_automatic_tuning_mode](../../relational-databases/system-catalog-views/sys-database-automatic-tuning-mode-transact-sql.md)
+- [sys.databases (Transact-SQL)](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md)
+- [sys.database_automatic_tuning_options (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-automatic-tuning-options-transact-sql.md)
+- [sys.database_automatic_tuning_mode (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-automatic-tuning-mode-transact-sql.md)
 - [ALTER DATABASE (Transact-SQL) compatibility level](alter-database-transact-sql-compatibility-level.md)
 - [Enable and Disable Change Tracking (SQL Server)](../../relational-databases/track-changes/enable-and-disable-change-tracking-sql-server.md)
 - [SET TRANSACTION ISOLATION LEVEL (Transact-SQL)](set-transaction-isolation-level-transact-sql.md)
@@ -4122,7 +4135,7 @@ Enables or disables `FORCE_LAST_GOOD_PLAN` [Automatic tuning](../../relational-d
 
 - `OFF`
 
-  The [!INCLUDE[ssDE-md](../../includes/ssde-md.md)] reports potential query performance regressions caused by query plan changes in [sys.dm_db_tuning_recommendations](../../relational-databases/system-dynamic-management-views/sys-dm-db-tuning-recommendations-transact-sql.md) view. However, these recommendations aren't automatically applied. Users can monitor active recommendations and fix identified problems by applying [!INCLUDE[tsql-md](../../includes/tsql-md.md)] scripts that are shown in the view.
+  The [!INCLUDE[ssDE-md](../../includes/ssde-md.md)] reports potential query performance regressions caused by query plan changes in [sys.dm_db_tuning_recommendations](../../relational-databases/system-dynamic-management-objects/sys-dm-db-tuning-recommendations-transact-sql.md) view. However, these recommendations aren't automatically applied. Users can monitor active recommendations and fix identified problems by applying [!INCLUDE[tsql-md](../../includes/tsql-md.md)] scripts that are shown in the view.
 
 #### \<change_tracking_option> ::=
 
@@ -4182,7 +4195,7 @@ Sets the database to be encrypted (ON) or not encrypted (OFF). For more informat
 
 When encryption is enabled at the database level, all file groups are encrypted. Any new file groups inherit the encrypted property. If any file groups in the database are set to READ ONLY, the database encryption operation fails.
 
-You can see the encryption state of the database by using the [sys.dm_database_encryption_keys](../../relational-databases/system-dynamic-management-views/sys-dm-database-encryption-keys-transact-sql.md) dynamic management view.
+You can see the encryption state of the database by using the [sys.dm_database_encryption_keys](../../relational-databases/system-dynamic-management-objects/sys-dm-database-encryption-keys-transact-sql.md) dynamic management view.
 
 #### \<delayed_durability_option> ::=
 
@@ -4359,7 +4372,7 @@ Determines the transaction isolation level.
 
   Turns off the Snapshot option at the database level. Transactions can't specify the SNAPSHOT transaction isolation level.
 
-When you set ALLOW_SNAPSHOT_ISOLATION to a new state (from ON to OFF, or from OFF to ON), `ALTER DATABASE` doesn't return control to the caller until all existing transactions in the database are committed. If the database is already in the state specified in the `ALTER DATABASE` statement, control is returned to the caller immediately. If the `ALTER DATABASE` statement doesn't return quickly, use [sys.dm_tran_active_snapshot_database_transactions](../../relational-databases/system-dynamic-management-views/sys-dm-tran-active-snapshot-database-transactions-transact-sql.md) to determine whether there are long-running transactions. If the `ALTER DATABASE` statement is canceled, the database remains in the state it was in when ALTER DATABASE was started. The [sys.databases](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md) catalog view indicates the state of snapshot-isolation transactions in the database. If `snapshot_isolation_state_desc = IN_TRANSITION_TO_ON`, the statement `ALTER DATABASE ... ALLOW_SNAPSHOT_ISOLATION OFF` pauses six seconds and retries the operation.
+When you set ALLOW_SNAPSHOT_ISOLATION to a new state (from ON to OFF, or from OFF to ON), `ALTER DATABASE` doesn't return control to the caller until all existing transactions in the database are committed. If the database is already in the state specified in the `ALTER DATABASE` statement, control is returned to the caller immediately. If the `ALTER DATABASE` statement doesn't return quickly, use [sys.dm_tran_active_snapshot_database_transactions](../../relational-databases/system-dynamic-management-objects/sys-dm-tran-active-snapshot-database-transactions-transact-sql.md) to determine whether there are long-running transactions. If the `ALTER DATABASE` statement is canceled, the database remains in the state it was in when ALTER DATABASE was started. The [sys.databases](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md) catalog view indicates the state of snapshot-isolation transactions in the database. If `snapshot_isolation_state_desc = IN_TRANSITION_TO_ON`, the statement `ALTER DATABASE ... ALLOW_SNAPSHOT_ISOLATION OFF` pauses six seconds and retries the operation.
 
 You can't change the state of ALLOW_SNAPSHOT_ISOLATION if the database is OFFLINE.
 
@@ -4591,11 +4604,11 @@ Specifies when to roll back incomplete transactions when the database is transit
 
 - `TEMPORAL_HISTORY_RETENTION { ON | OFF }`
 
-  `ON` by default but also automatically set to `OFF` after point in time restore operation. For more information including how to enable this setting, see [How to configure retention policy](../../relational-databases/tables/manage-retention-of-historical-data-in-system-versioned-temporal-tables.md#how-to-configure-retention-policy).
+  `ON` by default but also automatically set to `OFF` after point in time restore operation. For more information including how to enable this setting, see [How to configure retention policy](../../relational-databases/tables/temporal/manage-retention.md#how-to-configure-retention-policy).
 
   - `ON`
 
-    Default. Enables temporal table retention policy. For more information, see [Manage retention of historical data in system-versioned temporal tables](../../relational-databases/tables/manage-retention-of-historical-data-in-system-versioned-temporal-tables.md).
+    Default. Enables temporal table retention policy. For more information, see [Manage retention of historical data in system-versioned temporal tables](../../relational-databases/tables/temporal/manage-retention.md).
 
   - `OFF`
 
@@ -4728,16 +4741,16 @@ SET QUERY_STORE = ON
 
 - [Statistics](../../relational-databases/statistics/statistics.md)
 - [DATABASEPROPERTYEX (Transact-SQL)](../functions/databasepropertyex-transact-sql.md)
-- [sys.databases](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md)
-- [sys.data_spaces](../../relational-databases/system-catalog-views/sys-data-spaces-transact-sql.md)
-- [sys.database_automatic_tuning_options](../../relational-databases/system-catalog-views/sys-database-automatic-tuning-options-transact-sql.md)
-- [sys.database_automatic_tuning_mode](../../relational-databases/system-catalog-views/sys-database-automatic-tuning-mode-transact-sql.md)
+- [sys.databases (Transact-SQL)](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md)
+- [sys.data_spaces (Transact-SQL)](../../relational-databases/system-catalog-views/sys-data-spaces-transact-sql.md)
+- [sys.database_automatic_tuning_options (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-automatic-tuning-options-transact-sql.md)
+- [sys.database_automatic_tuning_mode (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-automatic-tuning-mode-transact-sql.md)
 - [ALTER DATABASE (Transact-SQL) compatibility level](alter-database-transact-sql-compatibility-level.md)
-- [CREATE DATABASE](../../t-sql/statements/create-database-transact-sql.md?view=azuresqldb-mi-current&preserve-view=true)
+- [CREATE DATABASE](create-database-transact-sql.md?view=azuresqldb-mi-current&preserve-view=true)
 - [Enable and Disable Change Tracking (SQL Server)](../../relational-databases/track-changes/enable-and-disable-change-tracking-sql-server.md)
 - [DROP DATABASE (Transact-SQL)](drop-database-transact-sql.md)
 - [SET TRANSACTION ISOLATION LEVEL (Transact-SQL)](set-transaction-isolation-level-transact-sql.md)
-- [sp_configure](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
 - [Best practices for monitoring workloads with Query Store](../../relational-databases/performance/best-practice-with-the-query-store.md)
 
 ::: moniker-end
@@ -4910,7 +4923,7 @@ SELECT name, is_result_set_caching_on FROM sys.databases
 WHERE name = <'Your_Database_Name'>
 ```
 
-Run this command to check if a query was executed using cached result. The `result_cache_hit` column returns 1 for cache hit, 0 for cache miss, and negative values for reasons why result set caching wasn't used. Check [sys.dm_pdw_exec_requests](../../relational-databases/system-dynamic-management-views/sys-dm-pdw-exec-requests-transact-sql.md?view=aps-pdw-2016-au7&preserve-view=true) for details.
+Run this command to check if a query was executed using cached result. The `result_cache_hit` column returns 1 for cache hit, 0 for cache miss, and negative values for reasons why result set caching wasn't used. Check [sys.dm_pdw_exec_requests](../../relational-databases/system-dynamic-management-objects/sys-dm-pdw-exec-requests-transact-sql.md?view=azure-sqldw-latest&preserve-view=true) for details.
 
 ```sql
 SELECT request_id, command, result_cache_hit FROM sys.dm_pdw_exec_requests
@@ -4996,7 +5009,7 @@ SET READ_COMMITTED_SNAPSHOT ON;
 ## Related content
 
 - [DATABASEPROPERTYEX (Transact-SQL)](../functions/databasepropertyex-transact-sql.md)
-- [sys.databases](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md)
+- [sys.databases (Transact-SQL)](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md)
 - [Azure Synapse Analytics language elements](/azure/sql-data-warehouse/sql-data-warehouse-reference-tsql-language-elements)
 - [DROP DATABASE (Transact-SQL)](drop-database-transact-sql.md)
 - [Best practices for Azure Synapse Analytics](/azure/sql-data-warehouse/sql-data-warehouse-best-practices#maintain-statistics)

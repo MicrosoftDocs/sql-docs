@@ -1,8 +1,8 @@
 ---
 title: "sys.availability_group_listener_ip_addresses (Transact-SQL)"
 description: sys.availability_group_listener_ip_addresses returns a row for every IP address associated with any availability group listener.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 02/05/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -52,4 +52,4 @@ Requires VIEW SERVER PERFORMANCE STATE permission on the server.
 ## Related content
 
 - [Querying the SQL Server System Catalog FAQ](querying-the-sql-server-system-catalog-faq.yml)
-- [Catalog Views (Transact-SQL)](catalog-views-transact-sql.md)
+- [System catalog views (Transact-SQL)](catalog-views-transact-sql.md)

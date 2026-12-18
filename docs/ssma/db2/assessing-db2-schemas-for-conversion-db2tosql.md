@@ -3,7 +3,7 @@ title: "Assess Db2 schemas for conversion (Db2ToSQL)"
 description: Determine how complex a migration is going to be, and how much time the migration will take (Db2ToSQL).
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 09/24/2024
 ms.service: sql
 ms.subservice: ssma
@@ -75,5 +75,5 @@ The Conversion Statistics pane shows the conversion statistics. If the percentag
 
 ## Related content
 
-- [Migrate Db2 Databases to SQL Server (Db2ToSQL)](migrating-db2-databases-to-sql-server-db2tosql.md)
-- [Convert Db2 schemas (Db2ToSQL)](converting-db2-schemas-db2tosql.md)
+- [Migrate Db2 databases to SQL Server](migrating-db2-databases-to-sql-server-db2tosql.md)
+- [Convert Db2 schemas](converting-db2-schemas-db2tosql.md)

@@ -1,8 +1,8 @@
 ---
 title: "View & resolve data conflicts (Merge)"
 description: Learn how to view and resolve data conflicts for a Merge Publication for SQL Server.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -115,5 +115,5 @@ When a conflict is resolved in merge replication, the data from the losing row i
   
 ## Related content
 
-- [Advanced Merge Replication Conflict Detection and Resolution](../../relational-databases/replication/merge/advanced-merge-replication-conflict-detection-and-resolution.md)
-- [Specify a Merge Article Resolver](../../relational-databases/replication/publish/specify-a-merge-article-resolver.md)
+- [Advanced Merge Replication - Conflict Detection and Resolution](merge/advanced-merge-replication-conflict-detection-and-resolution.md)
+- [Specify a merge article resolver](publish/specify-a-merge-article-resolver.md)

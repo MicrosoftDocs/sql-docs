@@ -1,9 +1,9 @@
 ---
 title: "LEAD (Transact-SQL)"
 description: LEAD accesses data from a subsequent row in the same result set without the use of a self-join.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/16/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -18,11 +18,11 @@ helpviewer_keywords:
   - "analytic functions, LEAD"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # LEAD (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Accesses data from a subsequent row in the same result set without the use of a self-join starting with [!INCLUDE [ssSQL11](../../includes/sssql11-md.md)]. `LEAD` provides access to a row at a given physical offset that follows the current row. Use this analytic function in a `SELECT` statement to compare values in the current row with values in a following row.
 
@@ -82,6 +82,11 @@ The data type of the specified *scalar_expression*. `NULL` is returned if *scala
 ### A. Compare values between years
 
 The query uses the `LEAD` function to return the difference in sales quotas for a specific employee over subsequent years. Because there's no lead value available for the last row, the default of zero (0) is returned.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;
@@ -255,7 +260,7 @@ column_a     column_b    Previous value for column_b    Next value for column_b
 7            11          NULL                           NULL
 ```
 
-## Examples: [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE [ssPDW](../../includes/sspdw-md.md)]
+## Examples: [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
 ### A. Compare values between quarters
 
@@ -292,5 +297,4 @@ Year Quarter  SalesQuota  NextQuota  Diff
 - [LAG (Transact-SQL)](lag-transact-sql.md)
 - [FIRST_VALUE (Transact-SQL)](first-value-transact-sql.md)
 - [LAST_VALUE (Transact-SQL)](last-value-transact-sql.md)
-- [SELECT - OVER Clause (Transact-SQL)](../queries/select-over-clause-transact-sql.md)
-
+- [SELECT - OVER clause (Transact-SQL)](../queries/select-over-clause-transact-sql.md)

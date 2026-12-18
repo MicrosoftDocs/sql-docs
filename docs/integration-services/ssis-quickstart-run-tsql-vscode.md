@@ -18,9 +18,10 @@ Visual Studio Code is a code editor for Windows, macOS, and Linux that supports 
 
 ## Prerequisites
 
-Before you start, make sure you have installed the latest version of Visual Studio Code and loaded the `mssql` extension. To download these tools, see the following pages:
--   [Download Visual Studio Code](https://code.visualstudio.com/Download)
--   [mssql extension](https://marketplace.visualstudio.com/items?itemName=ms-mssql.mssql)
+Before you start, make sure you have installed the latest version of Visual Studio Code and loaded the [MSSQL extension for Visual Studio Code](../tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code.md). To download these tools, see the following pages:
+
+- [Download Visual Studio Code](https://code.visualstudio.com/Download)
+- [MSSQL extension](https://marketplace.visualstudio.com/items?itemName=ms-mssql.mssql)
 
 ## Supported platforms
 
@@ -40,7 +41,7 @@ To enable `mssql` commands and T-SQL IntelliSense, set the language mode is set 
 
 2. Click **Plain Text** in the lower right-hand corner of the status bar.
 
-3. In the **Select language mode** drop-down menu that opens, select or enter **SQL**, and then press **ENTER** to set the language mode to SQL. 
+3. In the **Select language mode** dropdown list that opens, select or enter **SQL**, and then press **ENTER** to set the language mode to SQL. 
 
 ## For Azure SQL Database, get the connection info
 
@@ -107,10 +108,10 @@ EXEC [SSISDB].[catalog].[start_execution] @execution_id
 GO
 ```
 
-## Next steps
-- Consider other ways to run a package.
-    - [Run an SSIS package with SSMS](./ssis-quickstart-run-ssms.md)
-    - [Run an SSIS package with Transact-SQL (SSMS)](./ssis-quickstart-run-tsql-ssms.md)
-    - [Run an SSIS package from the command prompt](./ssis-quickstart-run-cmdline.md)
-    - [Run an SSIS package with PowerShell](ssis-quickstart-run-powershell.md)
-    - [Run an SSIS package with C#](./ssis-quickstart-run-dotnet.md) 
+## Related content
+
+- [Run an SSIS package with SQL Server Management Studio (SSMS)](ssis-quickstart-run-ssms.md)
+- [Run an SSIS package from SSMS with Transact-SQL](ssis-quickstart-run-tsql-ssms.md)
+- [Run an SSIS package from the command prompt with DTExec.exe](ssis-quickstart-run-cmdline.md)
+- [Run an SSIS package with PowerShell](ssis-quickstart-run-powershell.md)
+- [Run an SSIS package with C# code in a .NET app](ssis-quickstart-run-dotnet.md)

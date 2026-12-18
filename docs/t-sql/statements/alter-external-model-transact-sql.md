@@ -1,8 +1,8 @@
 ---
 title: "ALTER EXTERNAL MODEL (Transact-SQL)"
 description: ALTER EXTERNAL MODEL (Transact-SQL) for altering an external model object that contains the location, authentication method, and purpose of an AI model inference endpoint.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.reviewer: bspendolini
 ms.date: 10/14/2025
 ms.service: sql
@@ -101,6 +101,6 @@ SET
 
 - [CREATE EXTERNAL MODEL (Transact-SQL)](create-external-model-transact-sql.md)
 - [DROP EXTERNAL MODEL (Transact-SQL)](drop-external-model-transact-sql.md)
-- [sys.external_data_sources](../../relational-databases/system-catalog-views/sys-external-models-transact-sql.md)
+- [sys.external_models (Transact-SQL)](../../relational-databases/system-catalog-views/sys-external-models-transact-sql.md)
 - [AI_GENERATE_EMBEDDINGS (Transact-SQL)](../functions/ai-generate-embeddings-transact-sql.md)
 - [AI_GENERATE_CHUNKS (Transact-SQL)](../functions/ai-generate-chunks-transact-sql.md)

@@ -80,7 +80,9 @@ REVOKE [ GRANT OPTION FOR ] permission  [ ,...n ]
  Specifies the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] login from which the principal executing this query derives its right to revoke the permission.  
   
 ## Remarks  
- Permissions at the server scope can be revoked only when the current database is **master**.  
+ Permissions at the server scope can be revoked only when the current database is `master`.  
+
+ In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], `GRANT`, `REVOKE`, and `DENY` of server level permissions aren't supported.
   
  Information about availability groups is visible in the [sys.availability_groups &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-availability-groups-transact-sql.md) catalog view. Information about server permissions is visible in the [sys.server_permissions](../../relational-databases/system-catalog-views/sys-server-permissions-transact-sql.md) catalog view, and information about server principals is visible in the [sys.server_principals](../../relational-databases/system-catalog-views/sys-server-principals-transact-sql.md) catalog view.  
   
@@ -102,6 +104,8 @@ REVOKE [ GRANT OPTION FOR ] permission  [ ,...n ]
 ### A. Revoking VIEW DEFINITION permission on an availability group  
  The following example revokes `VIEW DEFINITION` permission on availability group `MyAg` to [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] login `ZArifin`.  
   
+In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], `GRANT`, `REVOKE`, and `DENY` of server level permissions aren't supported.
+
 ```sql  
 USE master;  
 REVOKE VIEW DEFINITION ON AVAILABILITY GROUP::MyAg TO ZArifin;  
@@ -131,13 +135,12 @@ CASCADE
 GO  
 ```  
   
-## See Also  
- [GRANT Availability Group Permissions &#40;Transact-SQL&#41;](../../t-sql/statements/grant-availability-group-permissions-transact-sql.md)   
- [DENY Availability Group Permissions &#40;Transact-SQL&#41;](../../t-sql/statements/deny-availability-group-permissions-transact-sql.md)   
- [CREATE AVAILABILITY GROUP &#40;Transact-SQL&#41;](../../t-sql/statements/create-availability-group-transact-sql.md)   
- [sys.availability_groups &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-availability-groups-transact-sql.md)   
- [Always On Availability Groups Catalog Views &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/always-on-availability-groups-catalog-views-transact-sql.md)   
- [Permissions &#40;Database Engine&#41;](../../relational-databases/security/permissions-database-engine.md)   
- [Principals &#40;Database Engine&#41;](../../relational-databases/security/authentication-access/principals-database-engine.md)  
-  
-  
+## Related content
+
+- [GRANT Availability Group Permissions (Transact-SQL)](grant-availability-group-permissions-transact-sql.md)
+- [DENY Availability Group Permissions (Transact-SQL)](deny-availability-group-permissions-transact-sql.md)
+- [CREATE AVAILABILITY GROUP (Transact-SQL)](create-availability-group-transact-sql.md)
+- [sys.availability_groups (Transact-SQL)](../../relational-databases/system-catalog-views/sys-availability-groups-transact-sql.md)
+- [Always On Availability Groups Catalog Views (Transact-SQL)](../../relational-databases/system-catalog-views/always-on-availability-groups-catalog-views-transact-sql.md)
+- [Permissions (Database Engine)](../../relational-databases/security/permissions-database-engine.md)
+- [Principals (Database Engine)](../../relational-databases/security/authentication-access/principals-database-engine.md)

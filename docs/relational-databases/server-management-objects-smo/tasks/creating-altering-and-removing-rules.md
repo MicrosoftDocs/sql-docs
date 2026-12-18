@@ -1,8 +1,8 @@
 ---
 title: "Creating, Altering, and Removing Rules"
 description: "Creating, Altering, and Removing Rules"
-author: "markingmyname"
-ms.author: "maghan"
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/06/2017"
 ms.service: sql
 ms.topic: "reference"
@@ -117,7 +117,6 @@ $ru.UnbindFromColumn("Product", "SellEndDate", "Production")
 $ru.Drop()  
 ```  
   
-## See Also  
- <xref:Microsoft.SqlServer.Management.Smo.Rule>  
-  
-  
+## Related content
+
+- <xref:Microsoft.SqlServer.Management.Smo.Rule>

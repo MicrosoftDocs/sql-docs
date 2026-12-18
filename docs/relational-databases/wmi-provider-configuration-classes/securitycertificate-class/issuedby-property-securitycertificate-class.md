@@ -1,8 +1,8 @@
 ---
 title: "IssuedBy Property (SecurityCertificate)"
 description: "IssuedBy Property (SecurityCertificate Class)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/04/2017"
 ms.service: sql
 ms.subservice: wmi
@@ -33,7 +33,6 @@ object.IssuedBy [= value]
   
 ## Remarks  
   
-## See Also  
- [Configuring Server Network Protocols and Net-Libraries](https://msdn.microsoft.com/library/ms177485\(v=sql.100\).aspx)  
-  
-  
+## Related content
+
+- [Configuring Server Network Protocols and Net-Libraries](https://msdn.microsoft.com/library/ms177485\(v=sql.100\).aspx)

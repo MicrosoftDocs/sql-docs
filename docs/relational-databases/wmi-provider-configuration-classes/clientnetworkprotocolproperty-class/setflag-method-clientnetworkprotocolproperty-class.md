@@ -1,8 +1,8 @@
 ---
 title: "SetFlag Method (ClientNetworkProtocolProperty)"
 description: "SetFlag Method (ClientNetworkProtocolProperty Class)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: wmi
@@ -39,7 +39,6 @@ object.SetFlag(BoolValue) [=]
   
 ## Remarks  
   
-## See Also  
- [Configure Client Protocols](../../../database-engine/configure-windows/configure-client-protocols.md)  
-  
-  
+## Related content
+
+- [Configure client protocols](../../../database-engine/configure-windows/configure-client-protocols.md)

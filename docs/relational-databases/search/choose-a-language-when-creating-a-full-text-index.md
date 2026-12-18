@@ -1,8 +1,8 @@
 ---
 title: Choose a Language When Creating a Full-Text Index
 description: Learn how to choose a language when creating a Full-Text Index.
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: 07/20/2026
 ms.service: sql
 ms.subservice: search
@@ -109,6 +109,6 @@ By default, in the [!INCLUDE [ssde-md](../../includes/ssde-md.md)], Full-Text Se
 - [FREETEXT (Transact-SQL)](../../t-sql/queries/freetext-transact-sql.md)
 - [FREETEXTTABLE (Transact-SQL)](../system-functions/freetexttable-transact-sql.md)
 - [Configure and manage filters](configure-and-manage-filters-for-search.md)
-- [sp_fulltext_service (Transact-SQL)](../system-stored-procedures/sp-fulltext-service-transact-sql.md)
+- [sys.sp_fulltext_service (Transact-SQL)](../system-stored-procedures/sp-fulltext-service-transact-sql.md)
 - [sys.fulltext_languages (Transact-SQL)](../system-catalog-views/sys-fulltext-languages-transact-sql.md)
 - [Configure and manage word breakers and stemmers](configure-and-manage-word-breakers-and-stemmers-for-search.md)

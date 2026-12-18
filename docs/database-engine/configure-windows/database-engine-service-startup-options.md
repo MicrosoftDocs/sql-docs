@@ -1,8 +1,8 @@
 ---
 title: Database Engine Service Startup Options
 description: Become familiar with SQL Server Database Engine startup options. View tips on how to use them, and learn about the purpose of each option.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 07/15/2025
 ms.service: sql
 ms.subservice: configuration
@@ -85,7 +85,7 @@ For options that were removed from previous releases, see [sqlservr Application]
 ## Related content
 
 - [CHECKPOINT (Transact-SQL)](../../t-sql/language-elements/checkpoint-transact-sql.md)
-- [sqlservr Application](../../tools/sqlservr-application.md)
+- [sqlservr application](../../tools/sqlservr-application.md)
 - [Server configuration: scan for startup procs](configure-the-scan-for-startup-procs-server-configuration-option.md)
 - [Start, stop, pause, resume, and restart SQL Server services](start-stop-pause-resume-restart-sql-server-services.md)
 - [SQL Server Configuration Manager: Configure server startup options](scm-services-configure-server-startup-options.md)

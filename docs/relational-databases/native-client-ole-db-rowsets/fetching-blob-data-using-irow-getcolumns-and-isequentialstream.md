@@ -1,8 +1,8 @@
 ---
 title: "BLOB, IRow::GetColumns, ISequentialStream"
 description: "Fetching BLOB Data Using IRow::GetColumns and ISequentialStream"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -14,7 +14,7 @@ helpviewer_keywords:
   - "BLOBs, fetching"
 ---
 # Fetching BLOB Data Using IRow::GetColumns and ISequentialStream
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   The following function uses **IRow::GetColumns** and **ISequentialStream** to fetch large data:  
   
@@ -77,6 +77,6 @@ HRESULT GetSequentialColumn(IRow* pUnkRow, ULONG iCol)
 }  
 ```  
   
-## See Also  
- [Fetching BLOB Data Using IRow](./fetching-a-single-row-with-irow.md)  
-  
+## Related content
+
+- [Fetching a Single Row with IRow (Native Client OLE DB Provider)](fetching-a-single-row-with-irow.md)

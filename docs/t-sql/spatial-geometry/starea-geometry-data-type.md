@@ -3,7 +3,7 @@ title: "STArea (geometry Data Type)"
 description: "STArea (geometry Data Type)"
 author: MladjoA
 ms.author: mlandzic
-ms.reviewer: maghan
+ms.reviewer: vanto
 ms.date: 12/27/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -66,4 +66,4 @@ The following example computes the area of a `CurvePolygon` instance.
 
 ## Related content
 
-- [OGC Methods on Geometry Instances](../../t-sql/spatial-geometry/ogc-methods-on-geometry-instances.md)
+- [OGC methods on geometry instances](ogc-methods-on-geometry-instances.md)

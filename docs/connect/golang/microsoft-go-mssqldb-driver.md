@@ -1,9 +1,9 @@
 ---
 title: "Microsoft go-mssqldb Driver for SQL Server"
 description: "The go-mssqldb driver is a pure Go database/sql driver for Microsoft SQL Server, Azure SQL Database, Azure SQL Managed Instance, SQL database in Fabric, Fabric Data Warehouse, and Azure Synapse Analytics."
-author: dlevy-msft
+author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/13/2026
+ms.date: 09/21/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: overview
@@ -309,17 +309,16 @@ For more information about each part of this sample, see [Azure SQL Database](az
 | [Protocols](protocols.md) | TCP, named pipes, shared memory, DAC, and SQL Browser. |
 | [Logging and diagnostics](logging-diagnostics.md) | Log flags, `SetLogger`, and `SetContextLogger`. |
 
-## Reference
+## Request a feature
 
-| Article | Description |
-| --- | --- |
-| [Limitations](known-limitations.md) | Driver limitations, including `LastInsertId`, temporary tables, and Always Encrypted constraints. |
-| [What's new](whats-new.md) | Version history and release highlights for the Microsoft fork of the driver. |
-| [Support and lifecycle](support-lifecycle.md) | Go and SQL Server version compatibility matrix. |
+To request a feature, open an issue in the [go-mssqldb GitHub repository](https://github.com/microsoft/go-mssqldb/issues/new/choose).
 
 ## Related content
 
+- [go-mssqldb Limitations](known-limitations.md)
+- [What's new in go-mssqldb](whats-new.md)
+- [go-mssqldb support and lifecycle](support-lifecycle.md)
 - [go-mssqldb on GitHub](https://github.com/microsoft/go-mssqldb)
 - [go-mssqldb API reference on pkg.go.dev](https://pkg.go.dev/github.com/microsoft/go-mssqldb)
-- [SQL connection libraries](../sql-connection-libraries.md)
-- [Quickstart: Use Golang to query Azure SQL Database](/azure/azure-sql/database/connect-query-go)
+- [Microsoft SQL drivers and frameworks](../sql-connection-libraries.md)
+- [Quickstart: Use Golang to query a database in Azure SQL Database or Azure SQL Managed Instance](/azure/azure-sql/database/connect-query-go)

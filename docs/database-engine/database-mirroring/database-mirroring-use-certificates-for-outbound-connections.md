@@ -1,8 +1,8 @@
 ---
 title: "Database Mirroring - Use Certificates for Outbound Connections"
 description: Learn how to configure server instances to use certificates to authenticate inbound connections for database mirroring, after you set up outbound connections.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: database-mirroring
@@ -127,7 +127,7 @@ helpviewer_keywords:
 ```  
 USE master;  
 --Create the database Master Key, if needed.  
-CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<Strong_Password_#2>';  
+CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<password>';
 GO  
 -- Make a certificate on HOST_B server instance.  
 CREATE CERTIFICATE HOST_B_cert   
@@ -167,13 +167,12 @@ GO
   
  When copying a certificate to another system, use a secure copy method.  
   
-## See Also  
- [Choose an Encryption Algorithm](../../relational-databases/security/encryption/choose-an-encryption-algorithm.md)   
- [Prepare a Mirror Database for Mirroring &#40;SQL Server&#41;](../../database-engine/database-mirroring/prepare-a-mirror-database-for-mirroring-sql-server.md)   
- [ALTER ENDPOINT &#40;Transact-SQL&#41;](../../t-sql/statements/alter-endpoint-transact-sql.md)   
- [Example: Setting Up Database Mirroring Using Certificates &#40;Transact-SQL&#41;](../../database-engine/database-mirroring/example-setting-up-database-mirroring-using-certificates-transact-sql.md)   
- [The Database Mirroring Endpoint &#40;SQL Server&#41;](../../database-engine/database-mirroring/the-database-mirroring-endpoint-sql-server.md)   
- [Troubleshoot Database Mirroring Configuration &#40;SQL Server&#41;](../../database-engine/database-mirroring/troubleshoot-database-mirroring-configuration-sql-server.md)   
- [Set Up an Encrypted Mirror Database](../../database-engine/database-mirroring/set-up-an-encrypted-mirror-database.md)  
-  
-  
+## Related content
+
+- [Choose an encryption algorithm](../../relational-databases/security/encryption/choose-an-encryption-algorithm.md)
+- [Prepare a Mirror Database for Mirroring (SQL Server)](prepare-a-mirror-database-for-mirroring-sql-server.md)
+- [ALTER ENDPOINT (Transact-SQL)](../../t-sql/statements/alter-endpoint-transact-sql.md)
+- [Example: Setting Up Database Mirroring Using Certificates (Transact-SQL)](example-setting-up-database-mirroring-using-certificates-transact-sql.md)
+- [The database mirroring endpoint (SQL Server)](the-database-mirroring-endpoint-sql-server.md)
+- [Troubleshoot Database Mirroring Configuration (SQL Server)](troubleshoot-database-mirroring-configuration-sql-server.md)
+- [Set Up an Encrypted Mirror Database](set-up-an-encrypted-mirror-database.md)

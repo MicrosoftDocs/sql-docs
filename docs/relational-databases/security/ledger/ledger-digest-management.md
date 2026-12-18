@@ -3,7 +3,7 @@ title: "Digest management"
 description: This article provides information on digest management for a ledger database.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 07/09/2025
 ms.service: sql
 ms.subservice: security
@@ -128,4 +128,4 @@ When your database is part of an Always On availability group or a Managed Insta
 
 - [Ledger overview](ledger-overview.md)
 - [Enable automatic digest storage](ledger-how-to-enable-automatic-digest-storage.md)
-- [sys.sp_generate_database_ledger_digest](../../system-stored-procedures/sys-sp-generate-database-ledger-digest-transact-sql.md)
+- [sys.sp_generate_database_ledger_digest (Transact-SQL)](../../system-stored-procedures/sys-sp-generate-database-ledger-digest-transact-sql.md)

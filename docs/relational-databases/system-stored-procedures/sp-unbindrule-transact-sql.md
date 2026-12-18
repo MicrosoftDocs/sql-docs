@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_unbindrule (Transact-SQL)"
 description: Unbinds a rule from a column or an alias data type in the current database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -114,5 +114,5 @@ EXECUTE sp_unbindrule '[t.4].c1';
 - [Database Engine stored procedures (Transact-SQL)](database-engine-stored-procedures-transact-sql.md)
 - [CREATE RULE (Transact-SQL)](../../t-sql/statements/create-rule-transact-sql.md)
 - [DROP RULE (Transact-SQL)](../../t-sql/statements/drop-rule-transact-sql.md)
-- [sp_bindrule (Transact-SQL)](sp-bindrule-transact-sql.md)
-- [sp_helptext (Transact-SQL)](sp-helptext-transact-sql.md)
+- [sys.sp_bindrule (Transact-SQL)](sp-bindrule-transact-sql.md)
+- [sys.sp_helptext (Transact-SQL)](sp-helptext-transact-sql.md)

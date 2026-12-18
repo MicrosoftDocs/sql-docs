@@ -1,8 +1,8 @@
 ---
 title: "Subscription validation options dialog box (Transactional)"
 description: Describes the 'Subscription Validation Options' dialog box for Transactional Replication in SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -33,5 +33,4 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017"
   
 ## Related content
 
-- [Validate Data at the Subscriber](../../relational-databases/replication/validate-data-at-the-subscriber.md)
-- [Validate Replicated Data](../../relational-databases/replication/validate-data-at-the-subscriber.md)
+- [Validate Replicated Data](validate-data-at-the-subscriber.md)

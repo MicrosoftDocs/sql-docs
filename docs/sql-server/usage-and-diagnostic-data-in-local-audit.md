@@ -1,8 +1,8 @@
 ---
 title: "Local audit usage and diagnostic data collection"
 description: Learn about the local audit used by SQL Server to collect and send usage and diagnostic data to Microsoft.
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: 04/12/2022
 ms.service: sql
 ms.subservice: security
@@ -366,5 +366,6 @@ FROM OPENJSON(@JSONFile)
 WHERE queryIdentifier = 'DatabaseProperties.001'
 ```
 
-## See also
-[Local audit for SSMS usage and diagnostic data collection](/ssms/sql-server-management-studio-telemetry-ssms)
+## Related content
+
+- [Local audit for SSMS usage and diagnostic data collection](/ssms/sql-server-management-studio-telemetry-ssms)

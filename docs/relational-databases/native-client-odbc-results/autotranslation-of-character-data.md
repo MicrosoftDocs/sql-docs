@@ -1,8 +1,8 @@
 ---
 title: "Autotranslation of Character Data"
 description: "Autotranslation of Character Data"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -21,7 +21,7 @@ helpviewer_keywords:
   - "ODBC data types, autotranslating character data"
 ---
 # Autotranslation of Character Data
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   Character data, such as ANSI character variables declared with SQL_C_CHAR or data stored in [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] using the **char**, **varchar**, or **text** data types, can represent only a limited number of characters. Character data stored using one byte per character can only represent 256 characters. The values stored in SQL_C_CHAR variables are interpreted using the ANSI code page (ACP) of the client computer. The values stored using **char**, **varchar**, or **text** data types on the server are evaluated using the ACP of the server.  
   
@@ -51,8 +51,7 @@ helpviewer_keywords:
   
  Data always must be converted when moved from character to Unicode.  
   
-## See Also  
- [Processing Results &#40;ODBC&#41;](../../relational-databases/native-client-odbc-results/processing-results-odbc.md)   
- [Collation and Unicode Support](../../relational-databases/collations/collation-and-unicode-support.md)  
-  
-  
+## Related content
+
+- [Processing Results (ODBC)](processing-results-odbc.md)
+- [Collation and Unicode support](../collations/collation-and-unicode-support.md)

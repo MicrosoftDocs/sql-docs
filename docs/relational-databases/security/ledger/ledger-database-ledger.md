@@ -3,7 +3,7 @@ title: "Database ledger"
 description: This article provides information on ledger database tables and associated views.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 05/23/2023
 ms.service: sql
 ms.subservice: security
@@ -71,5 +71,5 @@ Viewing the database ledger requires the `VIEW LEDGER CONTENT` permission. For d
 ## Related content
 
 - [Ledger overview](ledger-overview.md)
-- [Data Manipulation Language (DML)](../../../t-sql/queries/queries.md)
+- [Queries](../../../t-sql/queries/queries.md)
 - [Ledger views](../../system-catalog-views/security-catalog-views-transact-sql.md#ledger-views)

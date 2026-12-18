@@ -3,7 +3,8 @@ title: Container and Local Development with mssql-python
 description: Set up local development environments, Docker containers, and CI pipelines for Python applications that connect to Microsoft SQL with the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/17/2026
+ms.reviewer: vanto
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -40,7 +41,7 @@ After creation, `sqlcmd` stores the connection context so you can query immediat
 sqlcmd query "SELECT @@VERSION"
 ```
 
-Create an application login once, then use it in your Python code:
+Create your application credentials, and then use them in your Python code:
 
 ```bash
 sqlcmd query --database <database> "CREATE LOGIN <app-login> WITH PASSWORD = '<password>';"
@@ -82,7 +83,7 @@ sqlcmd delete
 
 ## Local SQL Server from VS Code
 
-The [SQL Server extension for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-mssql.mssql) (ms-mssql.mssql) can create local SQL Server containers directly from the editor:
+The [MSSQL extension for Visual Studio Code](../../../tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code.md) (ms-mssql.mssql) can create local SQL Server containers directly from the editor:
 
 1. Open the **SQL Server** view in the Activity Bar.
 1. Select **Add Connection** > **Create Local SQL Server** (or use the Command Palette: **MS SQL: Create Local SQL Server**).
@@ -98,7 +99,7 @@ If you prefer to manage containers directly, the official SQL Server container i
 ```bash
 docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=YourStr0ngP@ssword" \
   -p 1433:1433 --name sql1 \
-  -d mcr.microsoft.com/mssql/server:2022-latest
+  -d mcr.microsoft.com/mssql/server:2025-latest
 ```
 
 Wait a few seconds, then connect from Python:
@@ -127,16 +128,16 @@ To load the AdventureWorks sample database into the container:
 
 ```bash
 # Download AdventureWorks backup
-curl -L -o AdventureWorks2022.bak \
-  "https://github.com/Microsoft/sql-server-samples/releases/download/adventureworks/AdventureWorks2022.bak"
+curl -L -o AdventureWorks2025.bak \
+  "https://github.com/Microsoft/sql-server-samples/releases/download/adventureworks/AdventureWorks2025.bak"
 
 # Copy into container
-docker cp AdventureWorks2022.bak sql1:/var/opt/mssql/backup/
+docker cp AdventureWorks2025.bak sql1:/var/opt/mssql/backup/
 
 # Restore
 docker exec sql1 /opt/mssql-tools18/bin/sqlcmd \
   -S localhost -U sa -P "YourStr0ngP@ssword" -C \
-  -Q "RESTORE DATABASE AdventureWorks2022 FROM DISK='/var/opt/mssql/backup/AdventureWorks2022.bak' WITH MOVE 'AdventureWorks2022' TO '/var/opt/mssql/data/AdventureWorks2022.mdf', MOVE 'AdventureWorks2022_log' TO '/var/opt/mssql/data/AdventureWorks2022_log.ldf'"
+  -Q "RESTORE DATABASE AdventureWorks2025 FROM DISK='/var/opt/mssql/backup/AdventureWorks2025.bak' WITH MOVE 'AdventureWorks2025' TO '/var/opt/mssql/data/AdventureWorks2025.mdf', MOVE 'AdventureWorks2025_log' TO '/var/opt/mssql/data/AdventureWorks2025_log.ldf'"
 ```
 
 > [!TIP]
@@ -168,7 +169,7 @@ CMD ["python", "app.py"]
 Your `requirements.txt`:
 
 ```text
-mssql-python>=1.12.0
+mssql-python>=1.19.0
 ```
 
 Build and run:
@@ -191,7 +192,7 @@ Alpine uses `musl` instead of `glibc`. Install the required packages:
 ARG PYTHON_BASE=python:3-alpine
 FROM ${PYTHON_BASE}
 
-RUN apk add --no-cache libltdl krb5-libs
+RUN apk add --no-cache libltdl krb5-libs libstdc++
 
 WORKDIR /app
 COPY requirements.txt .
@@ -248,7 +249,7 @@ services:
       - db
 
   db:
-    image: mcr.microsoft.com/mssql/server:2022-latest
+    image: mcr.microsoft.com/mssql/server:2025-latest
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_SA_PASSWORD: "YourStr0ngP@ssword"
@@ -299,7 +300,7 @@ The `mssql-python` driver bundles its native components. You don't need to insta
 | Windows | None | Included in the wheel. |
 | Ubuntu / Debian | `libltdl7`, `libkrb5-3`, `libgssapi-krb5-2` | `sudo apt-get install libltdl7 libkrb5-3 libgssapi-krb5-2` |
 | Red Hat / CentOS / Fedora | `libtool-ltdl`, `krb5-libs` | `sudo dnf install libtool-ltdl krb5-libs` |
-| Alpine | `libltdl`, `krb5-libs` | `apk add libltdl krb5-libs` |
+| Alpine | `libltdl`, `krb5-libs`, `libstdc++` | `apk add libltdl krb5-libs libstdc++` |
 | macOS | OpenSSL (via Homebrew) | `brew install openssl` |
 
 For macOS, if you encounter SSL errors, set the linker flags:
@@ -402,7 +403,7 @@ jobs:
 
     services:
       sqlserver:
-        image: mcr.microsoft.com/mssql/server:2022-latest
+        image: mcr.microsoft.com/mssql/server:2025-latest
         env:
           ACCEPT_EULA: Y
           MSSQL_SA_PASSWORD: YourStr0ngP@ssword
@@ -452,7 +453,7 @@ variables:
 resources:
   containers:
     - container: sqlserver
-      image: mcr.microsoft.com/mssql/server:2022-latest
+      image: mcr.microsoft.com/mssql/server:2025-latest
       env:
         ACCEPT_EULA: Y
         MSSQL_SA_PASSWORD: YourStr0ngP@ssword
@@ -593,8 +594,8 @@ uv run pytest
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| `ImportError: libltdl.so.7` | Missing system library. | Install `libltdl7` (Debian) or `libltdl` (Alpine). |
-| `ImportError: libkrb5.so.3` | Missing Kerberos library. | Install `libkrb5-3` (Debian) or `krb5-libs` (Alpine/RHEL). |
+| `OperationalError: ... Failed to load the driver` on the first `connect()` | Missing `libltdl` or Kerberos library. | Install `libltdl7`, `libkrb5-3`, and `libgssapi-krb5-2` (Debian), or `libltdl` and `krb5-libs` (Alpine). |
+| `ImportError: Error loading shared library libstdc++.so.6` | Missing C++ runtime on Alpine. | Install `libstdc++`. |
 | `SSL: CERTIFICATE_VERIFY_FAILED` | Self-signed cert on local SQL Server. | Add `trust_server_certificate="yes"` to the connection. Don't use this in production. |
 | Connection refused on port 1433 | SQL Server container not ready. | Add a health check or wait for the service to start. |
 | `Login failed for user 'sa'` | Password doesn't meet complexity requirements. | Use a password with uppercase, lowercase, digits, and special characters. |
@@ -604,7 +605,7 @@ uv run pytest
 ## Related content
 
 - [Install mssql-python](installation.md)
-- [Support lifecycle](support-lifecycle.md)
-- [Connection strings](connection-strings.md)
-- [Microsoft Entra authentication](entra-authentication.md)
-- [Quickstart: Repeatable deployments](python-sql-driver-mssql-python-repeatable-deployments-quickstart.md)
+- [Support lifecycle for mssql-python](support-lifecycle.md)
+- [Connection strings for mssql-python](connection-strings.md)
+- [Microsoft Entra authentication with mssql-python](entra-authentication.md)
+- [Quickstart: Repeatable deployments with the mssql-python driver for Python](python-sql-driver-mssql-python-repeatable-deployments-quickstart.md)

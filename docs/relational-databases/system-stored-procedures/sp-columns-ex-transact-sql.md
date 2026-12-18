@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_columns_ex (Transact-SQL)"
 description: sp_columns_ex returns the column information, one row per column, for the specified linked server tables.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -119,11 +119,11 @@ EXECUTE sp_columns_ex 'Seattle1',
 
 ## Related content
 
-- [sp_catalogs (Transact-SQL)](sp-catalogs-transact-sql.md)
-- [sp_foreignkeys (Transact-SQL)](sp-foreignkeys-transact-sql.md)
-- [sp_indexes (Transact-SQL)](sp-indexes-transact-sql.md)
+- [sys.sp_catalogs (Transact-SQL)](sp-catalogs-transact-sql.md)
+- [sys.sp_foreignkeys (Transact-SQL)](sp-foreignkeys-transact-sql.md)
+- [sys.sp_indexes (Transact-SQL)](sp-indexes-transact-sql.md)
 - [sp_linkedservers (Transact-SQL)](sp-linkedservers-transact-sql.md)
-- [sp_primarykeys (Transact-SQL)](sp-primarykeys-transact-sql.md)
-- [sp_tables_ex (Transact-SQL)](sp-tables-ex-transact-sql.md)
-- [sp_table_privileges (Transact-SQL)](sp-table-privileges-transact-sql.md)
+- [sys.sp_primarykeys (Transact-SQL)](sp-primarykeys-transact-sql.md)
+- [sys.sp_tables_ex (Transact-SQL)](sp-tables-ex-transact-sql.md)
+- [sys.sp_table_privileges (Transact-SQL)](sp-table-privileges-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

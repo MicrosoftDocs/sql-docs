@@ -3,7 +3,7 @@ title: "jobs.sp_delete_target_group_member (Azure Elastic Jobs) (Transact-SQL)"
 description: "jobs.sp_delete_target_group_member removes a member from a target group for the Azure Elastic Jobs service for Azure SQL Database."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: azure-sql-database
 ms.subservice: system-objects
@@ -58,6 +58,11 @@ By default, members of the **sysadmin** fixed server role can execute this store
 ### Remove a server from a target group
 
 The following example removes the `London` server from the group "Servers Maintaining Customer Information". You must connect to the jobs database specified when creating the job agent, in this case `ElasticJobs`.
+
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 --Connect to the jobs database specified when creating the job agent

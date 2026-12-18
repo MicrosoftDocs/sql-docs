@@ -1,9 +1,9 @@
 ---
 title: AdventureWorks Sample Databases
 description: Follow these instructions to download and install AdventureWorks sample databases to SQL Server.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: vanto
 ms.date: 03/16/2026
 ms.service: sql
 ms.subservice: samples
@@ -138,7 +138,7 @@ Follow these steps to deploy a new sample `AdventureWorksLT` database in Azure S
 
 1. Go to [Azure SQL hub at aka.ms/azuresqlhub](https://aka.ms/azuresqlhub).
 1. In the resource menu, expand **Azure SQL Database** and select **SQL databases**.
-1. Select the **+ Create** dropdown button and select **SQL database**.
+1. Select the **+ Create** dropdown list and select **SQL database**.
 
    :::image type="content" source="media/adventureworks-install-configure/create-sql-database.png" alt-text="Screenshot from the Azure portal showing the SQL databases page, the Create button, and the SQL database option." lightbox="media/adventureworks-install-configure/create-sql-database.png":::
 
@@ -186,4 +186,4 @@ You can find additional information about using the scripts on [GitHub](https://
 
 - [Database Engine Tutorials](../relational-databases/database-engine-tutorials.md)
 - [Quickstart: Connect and query a SQL Server instance using SSMS](/ssms/quickstarts/ssms-connect-query-sql-server)
-- [What is the MSSQL extension for Visual Studio Code?](../tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code.md)
+- [MSSQL extension for Visual Studio Code](../tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code.md)

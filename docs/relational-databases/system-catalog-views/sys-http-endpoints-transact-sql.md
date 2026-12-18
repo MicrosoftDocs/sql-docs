@@ -1,8 +1,8 @@
 ---
 title: "sys.http_endpoints (Transact-SQL)"
 description: sys.http_endpoints returns a row for each endpoint created in the server that uses the HTTP protocol.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 02/05/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -54,7 +54,5 @@ Requires VIEW SERVER SECURITY STATE permission on the server.
 
 ## Related content
 
-- [Catalog Views (Transact-SQL)](../../relational-databases/system-catalog-views/catalog-views-transact-sql.md)
-- [Endpoints Catalog Views (Transact-SQL)](../../relational-databases/system-catalog-views/endpoints-catalog-views-transact-sql.md)  
-  
-  
+- [System catalog views (Transact-SQL)](catalog-views-transact-sql.md)
+- [Endpoints Catalog Views (Transact-SQL)](endpoints-catalog-views-transact-sql.md)

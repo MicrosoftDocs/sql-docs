@@ -1,9 +1,9 @@
 ---
 title: "Namespace Support in PATH Mode"
 description: Learn about namespace support when using PATH mode to generate XML from a SELECT query.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -30,7 +30,6 @@ FOR XML PATH;
 
 These samples illustrate the use of PATH mode in generating XML from a SELECT query. Many of these queries are specified against the bicycle manufacturing instructions XML documents that are stored in the Instructions column of the ProductModel table.
 
-## See also
+## Related content
 
-- [Use PATH Mode with FOR XML](../../relational-databases/xml/use-path-mode-with-for-xml.md)
-
+- [Use PATH mode with FOR XML](use-path-mode-with-for-xml.md)

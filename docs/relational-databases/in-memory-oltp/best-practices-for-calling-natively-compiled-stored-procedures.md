@@ -1,8 +1,8 @@
 ---
 title: "Best practices - natively compiled stored procedures"
 description: Learn about best practices for natively compiled stored procedures that are typically used in performance-critical parts of an application.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/24/2017"
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -44,5 +44,6 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
  - Named parameters: **reason=named_parameters**
  - DEFAULT values: **reason=default** 
   
-## See Also  
- [Natively Compiled Stored Procedures](./a-guide-to-query-processing-for-memory-optimized-tables.md)
+## Related content
+
+- [A Guide to Query Processing for Memory-Optimized Tables](a-guide-to-query-processing-for-memory-optimized-tables.md)

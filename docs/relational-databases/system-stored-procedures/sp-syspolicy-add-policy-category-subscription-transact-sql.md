@@ -3,7 +3,7 @@ title: "sp_syspolicy_add_policy_category_subscription (Transact-SQL)"
 description: "Adds a policy category subscription to the specified database."
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -85,4 +85,4 @@ GO
 
 - [Policy-Based Management stored procedures (Transact-SQL)](policy-based-management-stored-procedures-transact-sql.md)
 - [sp_syspolicy_update_policy_category_subscription (Transact-SQL)](sp-syspolicy-update-policy-category-subscription-transact-sql.md)
-- [sp_syspolicy_unsubscribe_from_policy_category (Transact-SQL)](sp-syspolicy-unsubscribe-from-policy-category-transact-sql.md)
+- [sys.sp_syspolicy_unsubscribe_from_policy_category (Transact-SQL)](sp-syspolicy-unsubscribe-from-policy-category-transact-sql.md)

@@ -3,7 +3,7 @@ title: "System Stored Procedures (Transact-SQL)"
 description: Reference guide for system stored procedures organized by functional category, including replication, security, Database Engine, and SQL Server Agent procedures.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 02/24/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -172,8 +172,7 @@ The following stored procedures aren't documented and are for internal use only:
 ## Related content
 
 - [CREATE PROCEDURE (Transact-SQL)](../../t-sql/statements/create-procedure-transact-sql.md)
-- [Stored Procedures (Database Engine)](../stored-procedures/stored-procedures-database-engine.md)
-- [Running stored procedures (OLE DB)](../native-client/ole-db/stored-procedures-running.md)
-- [Running stored procedures](../native-client-odbc-stored-procedures/running-stored-procedures.md)
+- [Stored procedures (Database Engine)](../stored-procedures/stored-procedures-database-engine.md)
+- [Stored Procedures - Running in SQL Server Native Client](../native-client/ole-db/stored-procedures-running.md)
+- [Running Stored Procedures](../native-client-odbc-stored-procedures/running-stored-procedures.md)
 - [Database Engine stored procedures (Transact-SQL)](database-engine-stored-procedures-transact-sql.md)
-

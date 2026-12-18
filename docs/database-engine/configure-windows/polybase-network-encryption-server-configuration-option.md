@@ -1,9 +1,9 @@
 ---
 title: "Server Configuration: PolyBase Network Encryption"
 description: Set the configuration option for PolyBase network encryption in SQL Server settings.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: hudequei, randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: hudequei
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: polybase
@@ -12,7 +12,7 @@ ms.topic: how-to
 
 # Server configuration: polybase network encryption
 
-[!INCLUDE [sql-pdw](../../includes/applies-to-version/sql-pdw.md)]
+[!INCLUDE [sql](../../includes/applies-to-version/sqlserver.md)]
 
 Display or changes the global configuration settings for PolyBase network encryption. This configuration option controls whether PolyBase encrypts the communication channels between the SQL Server instance and the PolyBase Engine, which runs in the same server.
 
@@ -81,6 +81,6 @@ Requires `ALTER SETTINGS` server-level permission or membership in the **sysadmi
 ## Related content
 
 - [Exporting data](../../relational-databases/polybase/polybase-configure-hadoop.md#exporting-data)
-- [Data virtualization with PolyBase in SQL Server](../../relational-databases/polybase/overview.md)
+- [PolyBase overview](../../relational-databases/polybase/overview.md)
 - [CREATE EXTERNAL TABLE AS SELECT (CETAS) (Transact-SQL)](../../t-sql/statements/create-external-table-as-select-transact-sql.md)
 - [PolyBase errors and possible solutions](../../relational-databases/polybase/polybase-errors-and-possible-solutions.md)

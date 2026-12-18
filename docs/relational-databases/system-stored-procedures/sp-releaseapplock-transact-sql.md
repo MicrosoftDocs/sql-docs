@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_releaseapplock (Transact-SQL)"
 description: sp_releaseapplock releases a lock on an application resource.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -76,6 +76,11 @@ Requires membership in the **public** role.
 
 The following example releases the lock associated with the current transaction on the resource `Form1` in the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -95,5 +100,4 @@ GO
 
 - [APPLOCK_MODE (Transact-SQL)](../../t-sql/functions/applock-mode-transact-sql.md)
 - [APPLOCK_TEST (Transact-SQL)](../../t-sql/functions/applock-test-transact-sql.md)
-- [sp_getapplock (Transact-SQL)](sp-getapplock-transact-sql.md)
-
+- [sys.sp_getapplock (Transact-SQL)](sp-getapplock-transact-sql.md)

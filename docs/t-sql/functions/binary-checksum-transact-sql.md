@@ -1,9 +1,9 @@
 ---
 title: "BINARY_CHECKSUM (Transact-SQL)"
 description: BINARY_CHECKSUM returns the binary checksum value computed over a row of a table, or over a list of expressions.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 07/06/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -22,7 +22,7 @@ monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 |
 ---
 # BINARY_CHECKSUM (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Returns the binary checksum value computed over a row of a table or over a list of expressions.
 
@@ -84,6 +84,11 @@ For example, the strings `McCavity` and `Mccavity` have different `BINARY_CHECKS
 
 This example uses `BINARY_CHECKSUM` to detect changes in a table row.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -106,8 +111,7 @@ GO
 
 ## Related content
 
-- [Aggregate Functions (Transact-SQL)](aggregate-functions-transact-sql.md)
+- [Aggregate functions (Transact-SQL)](aggregate-functions-transact-sql.md)
 - [CHECKSUM_AGG (Transact-SQL)](checksum-agg-transact-sql.md)
 - [CHECKSUM (Transact-SQL)](checksum-transact-sql.md)
 - [HASHBYTES (Transact-SQL)](hashbytes-transact-sql.md)
-

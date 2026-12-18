@@ -1,8 +1,8 @@
 ---
 title: "Installing"
 description: SQL Server Native Client 11.0 is installed with SQL Server 2016. Learn where components are installed. There is also a redistributable installation program.
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "07/15/2016"
 ms.service: sql
 ms.subservice: native-client
@@ -21,7 +21,7 @@ helpviewer_keywords:
   - "removing SQL Server Native Client"
 ---
 # Installing SQL Server Native Client
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-and-odbc](../../../includes/snac-removed-oledb-and-odbc.md)]
@@ -63,7 +63,7 @@ You can also get sqlncli.msi from the SQL Server 2012 Feature Pack web page. To 
   
  The value passed to APPGUID is your specific product code. A product code must be created when using Microsoft Installer to bundle your application setup program.  
   
-## See Also  
- [Building Applications with SQL Server Native Client](#installing-sql-server-native-client)   
- [Installation How-to Topics](/previous-versions/sql/)  
-  
+## Related content
+
+- [Building Applications with SQL Server Native Client](#installing-sql-server-native-client)
+- [Installation How-to Topics](/previous-versions/sql/)

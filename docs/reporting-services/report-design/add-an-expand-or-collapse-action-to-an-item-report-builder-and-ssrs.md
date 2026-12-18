@@ -39,7 +39,7 @@ Typically, the expand and collapse action is used to initially display only summ
     > [!NOTE]  
     > If you don't see the **Properties** pane, select **View** on the Ribbon and then choose **Properties**.  
   
-1. In **Visibility** > **Hidden**, select one of the following options from the dropdown to set the visibility of the report item the first time you run a report:  
+1. In **Visibility** > **Hidden**, select one of the following options from the dropdown list to set the visibility of the report item the first time you run a report:  
   
     - Select **False** to display the report item.  
   
@@ -92,5 +92,5 @@ Typically, the expand and collapse action is used to initially display only summ
   
 ## Related content
 
-- [Drilldown action in a paginated report (Report Builder)](../../reporting-services/report-design/drilldown-action-report-builder-and-ssrs.md)
-- [Hide an item &#40;Report Builder&#41;](../../reporting-services/report-builder/hide-an-item-report-builder-and-ssrs.md)
+- [Drilldown action in a paginated report (Report Builder)](drilldown-action-report-builder-and-ssrs.md)
+- [Hide an item (Report Builder)](../report-builder/hide-an-item-report-builder-and-ssrs.md)

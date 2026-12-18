@@ -1,8 +1,8 @@
 ---
 title: "- (Unary Negative) (Transact-SQL)"
 description: Returns the negative of the value of a numeric expression (a unary operator).
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 07/15/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -17,11 +17,11 @@ helpviewer_keywords:
   - "negative values"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # Unary operators - Negative (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Returns the negative of the value of a numeric expression (a unary operator). Unary operators perform an operation on only one expression of any one of the data types of the numeric data type category.
 
@@ -57,10 +57,9 @@ Returns the data type of *numeric_expression*, except that an unsigned **tinyint
 
 The following example sets a variable to a negative value.
 
-```sql
-USE tempdb;
-GO
+Connect to a desired sample or test database to run these code samples.
 
+```sql
 DECLARE @MyNumber DECIMAL(10, 2);
 SET @MyNumber = -123.45;
 
@@ -80,10 +79,9 @@ NegativeValue
 
 The following example changes a variable to a negative value.
 
-```sql
-USE tempdb;
-GO
+Connect to a desired sample or test database to run these code samples.
 
+```sql
 DECLARE @Num1 INT;
 SET @Num1 = 5;
 
@@ -100,9 +98,7 @@ VariableValue NegativeValue
 5             -5
 ```
 
-## Examples: Azure Synapse Analytics and Analytics Platform System (PDW)
-
-[!INCLUDE [article-uses-adventureworks](../../includes/article-uses-adventureworks.md)]
+## Examples: Azure Synapse Analytics
 
 ### C. Return the negative of a positive constant
 
@@ -121,7 +117,7 @@ SELECT TOP (1) - 17 FROM DimEmployee;
 -17
 ```
 
-The same result is returned as if the unary negative is applied to a value with unary [Unary operators - Positive](unary-operators-positive.md) applied.
+This result is the same as when you apply the unary negative to a value with unary [Unary operators - Positive](unary-operators-positive.md) applied.
 
 ```sql
 USE ssawPDW;

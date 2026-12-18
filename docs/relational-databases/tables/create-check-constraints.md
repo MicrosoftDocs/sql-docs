@@ -3,7 +3,7 @@ title: Create check constraints
 description: Learn how to can create a check constraint in a table to specify the data values that are acceptable in one or more columns in the SQL Server Database Engine.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 04/22/2024
 ms.service: sql
 ms.subservice: table-view-index
@@ -107,5 +107,5 @@ Requires `ALTER` permissions on the table.
 - [Unique constraints and check constraints](unique-constraints-and-check-constraints.md)
 - [Column Properties (General Page)](column-properties-general-page.md)
 - [Add Columns to a Table (Database Engine)](add-columns-to-a-table-database-engine.md)
-- [Specify Default Values for Columns](specify-default-values-for-columns.md)
+- [Specify default values for columns](specify-default-values-for-columns.md)
 - [Create unique constraints](create-unique-constraints.md)

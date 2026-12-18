@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_addsubscriber_schedule (Transact-SQL)"
 description: sp_addsubscriber_schedule adds a schedule for the Distribution Agent and Merge Agent.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -145,5 +145,5 @@ Only members of the **sysadmin** fixed server role can execute `sp_addsubscriber
 
 ## Related content
 
-- [sp_changesubscriber_schedule (Transact-SQL)](sp-changesubscriber-schedule-transact-sql.md)
+- [sys.sp_changesubscriber_schedule (Transact-SQL)](sp-changesubscriber-schedule-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

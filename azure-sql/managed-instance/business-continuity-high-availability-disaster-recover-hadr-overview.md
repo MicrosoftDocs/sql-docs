@@ -4,14 +4,13 @@ titleSuffix: Azure SQL Managed Instance
 description: Learn how Azure SQL Managed Instance supports cloud business continuity and disaster recovery to help keep mission-critical cloud applications running.
 author: Stralle
 ms.author: strrodic
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 04/06/2025
 ms.service: azure-sql-managed-instance
 ms.subservice: high-availability
 ms.topic: concept-article
 ms.custom:
   - azure-sql-split
-  - ignite-2023
 keywords:
   - "business continuity"
   - "cloud business continuity"
@@ -47,7 +46,7 @@ For prescriptive recommendations to maximize availability and achieve higher bus
 
 ## High Availability
 
-Azure SQL Managed Instance comes with a core resiliency and reliability promise that protects it against software or hardware failures. Database backups are automated to protect your data from corruption or accidental deletion. As a Platform-as-a-service (PaaS), the Azure SQL Managed Instance service provides availability as an off-the-shelf feature with an [enterprise class availability SLA](https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services?lang=1). 
+Azure SQL Managed Instance comes with a core resiliency and reliability promise that protects it against software or hardware failures. Database backups are automated to protect your data from corruption or accidental deletion. As a platform as a service (PaaS), the Azure SQL Managed Instance service provides availability as an off-the-shelf feature with an [enterprise class availability SLA](https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services?lang=1). 
 
 To achieve high availability in the Azure cloud environment, enable [zone redundancy](high-availability-sla-local-zone-redundancy.md#zone-redundant-availability). With zone redundancy, the instance uses [availability zones](/azure/reliability/availability-zones-overview) to ensure resilience to zonal failures. 
 

@@ -3,7 +3,7 @@ title: NTILE (Transact-SQL)
 description: The NTILE ranking function distributes the rows in an ordered partition into a specified number of groups.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest, wiassaf
+ms.reviewer: wiassaf
 ms.date: 06/13/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -20,11 +20,11 @@ helpviewer_keywords:
   - "NTILE function"
 dev_langs:
   - TSQL
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # NTILE (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 Distributes the rows in an ordered partition into a specified number of groups. The groups are numbered, starting at one. For each row, `NTILE` returns the number of the group to which the row belongs.
 
@@ -72,6 +72,11 @@ For window function performance tuning guidance, see [OVER() Performance conside
 ### A. Divide rows into groups
 
 The following example divides rows into four groups of employees based on their year-to-date sales. Because the total number of rows isn't divisible by the number of groups, the first two groups have four rows, and the remaining groups have three rows each.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;
@@ -159,7 +164,7 @@ David        Campbell             4        1,573,012.94  98055
 Lynn         Tsoflias             4        1,421,810.92  98055
 ```
 
-## Examples: Azure Synapse Analytics and Analytics Platform System (PDW)
+## Examples: Azure Synapse Analytics
 
 ### C. Divide rows into groups
 

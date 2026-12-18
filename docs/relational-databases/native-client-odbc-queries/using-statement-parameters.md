@@ -1,8 +1,8 @@
 ---
 title: "Using Statement Parameters"
 description: "Using Statement Parameters"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -17,7 +17,7 @@ helpviewer_keywords:
   - "ODBC applications, statements"
 ---
 # Using Statement Parameters
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   A parameter is a variable in a SQL statement that can enable an ODBC application to:  
   
@@ -47,7 +47,6 @@ INSERT INTO Parts (PartID, Description, Price) VALUES (?, ?, ?)
   
 -   [Binding Parameters](../../relational-databases/native-client-odbc-queries/using-statement-parameters-binding-parameters.md)  
   
-## See Also  
- [Executing Queries &#40;ODBC&#41;](../../relational-databases/native-client-odbc-queries/executing-queries-odbc.md)  
-  
-  
+## Related content
+
+- [Executing Queries (ODBC)](executing-queries-odbc.md)

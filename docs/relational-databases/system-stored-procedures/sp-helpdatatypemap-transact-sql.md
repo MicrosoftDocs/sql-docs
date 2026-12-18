@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpdatatypemap (Transact-SQL)"
 description: sp_helpdatatypemap returns information on the defined data type mappings between SQL Server and non-SQL Server database management systems (DBMS).
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -110,5 +110,5 @@ Only members of the **sysadmin** fixed server role at the Distributor or members
 
 ## Related content
 
-- [sp_getdefaultdatatypemapping (Transact-SQL)](sp-getdefaultdatatypemapping-transact-sql.md)
-- [sp_setdefaultdatatypemapping (Transact-SQL)](sp-setdefaultdatatypemapping-transact-sql.md)
+- [sys.sp_getdefaultdatatypemapping (Transact-SQL)](sp-getdefaultdatatypemapping-transact-sql.md)
+- [sys.sp_setdefaultdatatypemapping (Transact-SQL)](sp-setdefaultdatatypemapping-transact-sql.md)

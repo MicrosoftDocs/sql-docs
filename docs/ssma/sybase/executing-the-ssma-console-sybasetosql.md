@@ -3,7 +3,7 @@ title: "Executing the SSMA Console (SybaseToSQL)"
 description: Executing the SSMA Console (SybaseToSQL)
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 11/10/2025
 ms.service: sql
 ms.subservice: ssma
@@ -588,7 +588,7 @@ Or:
 ## Related content
 
 - [Command-line options in the SSMA Console](../access/command-line-options-in-ssma-console-accesstosql.md)
-- [Working with the Sample Console Script Files](working-with-the-sample-console-script-files-sybasetosql.md)
+- [Working with the sample console script files](working-with-the-sample-console-script-files-sybasetosql.md)
 - [Managing Passwords](managing-passwords-sybasetosql.md)
 - [Generating Reports](generating-reports-sybasetosql.md)
 - [Troubleshooting](troubleshooting-sybasetosql.md)

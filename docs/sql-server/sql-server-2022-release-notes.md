@@ -1,8 +1,8 @@
 ---
 title: SQL Server 2022 Release Notes
 description: Find information about SQL Server 2022 (16.x) limitations, known issues, help resources, and other release notes.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 07/23/2026
 ms.service: sql
 ms.subservice: release-landing
@@ -137,7 +137,7 @@ To work around the issue, first drop the index, or the table with the index, fro
 > [!CAUTION]  
 > If you create a partitioned index on a table after dropping an index as described in this scenario, the table becomes inaccessible.
 
-### Access violations in Windows Server 2025 with lpim enabled
+### Access violations in Windows Server 2025 with LPIM enabled
 
 [!INCLUDE [windows-server-2025-disable-lpim](../includes/windows-server-2025-disable-lpim.md)]
 

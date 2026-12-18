@@ -32,7 +32,6 @@ Connection strings are the text representation of connection properties for a da
 |SQL Server database on the local server|`Data Source="(local)"; Initial Catalog=AdventureWorks`|Set data source type to **Microsoft SQL Server**. For more information, see [SQL Server connection type (SSRS)](../../reporting-services/report-data/sql-server-connection-type-ssrs.md).|
 |SQL Server named instance|`Data Source=<host>\<instance-name>; Initial Catalog=AdventureWorks`|Set data source type to **Microsoft SQL Server**. For more information, see [SQL Server connection type (SSRS)](../../reporting-services/report-data/sql-server-connection-type-ssrs.md).|
 |Azure SQL Database|`Data Source=<host>.database.windows.net; Initial Catalog=AdventureWorks; Encrypt=True`|Set data source type to **Microsoft Azure SQL Database**. For more information, see [Azure SQL connection type (SSRS)](../../reporting-services/report-data/sql-azure-connection-type-ssrs.md).|
-|SQL Server Parallel Data Warehouse|`HOST=<IP address>; database=AdventureWorks; port=<port>`|Set data source type to **Microsoft SQL Server Parallel Data Warehouse**. For more information, see [SQL Server Parallel Data Warehouse connection type (SSRS)](../../reporting-services/report-data/sql-server-parallel-data-warehouse-connection-type-ssrs.md).|
 |Analysis Services database on the local server|`Data Source=localhost; Initial Catalog=Adventure Works DW`|Set data source type to **Microsoft SQL Server Analysis Services**. For more information, see [Analysis Services connection type for MDX (SSRS)](../../reporting-services/report-data/analysis-services-connection-type-for-mdx-ssrs.md) or [Analysis Services connection type for DMX (SSRS)](../../reporting-services/report-data/analysis-services-connection-type-for-dmx-ssrs.md).|
 |Analysis Services tabular model database with Sales perspective|`Data Source=<servername>; Initial Catalog=Adventure Works DW; cube='Sales'`|Set data source type to **Microsoft SQL Server Analysis Services**. Specify perspective name in `cube=` setting. For more information, see [Perspectives in tabular models](/analysis-services/tabular-models/perspectives-ssas-tabular).|
 |Azure Analysis Services|`Data Source=asazure://aspaaseastus2.asazure.windows.net/<server name>; Initial Catalog=AdventureWorks`|Set data source type to **Microsoft SQL Server Analysis Services**. For more information, see [Microsoft SQL Server Analysis Services data processing extension](../../reporting-services/report-data/data-sources-supported-by-reporting-services-ssrs.md#AnalysisServices).|
@@ -81,7 +80,7 @@ Data source expressions are processed at run time or when a report is previewed.
 
 ## Related content
 
-- [Intro to report data in SQL Server Reporting Services (SSRS)](report-data-ssrs.md)
-- [Create and modify shared data sources](../../reporting-services/report-data/create-modify-and-delete-shared-data-sources-ssrs.md)
-- [Create and modify embedded data sources](../../reporting-services/report-data/create-and-modify-embedded-data-sources.md)
+- [Intro to Report Data in SQL Server Reporting Services (SSRS)](report-data-ssrs.md)
+- [Create, Modify, and Delete Shared Data Sources (SSRS)](create-modify-and-delete-shared-data-sources-ssrs.md)
+- [Create and Modify Embedded Data Sources](create-and-modify-embedded-data-sources.md)
 - [Reporting Services forum](/answers/search.html?c=&f=&includeChildren=&q=ssrs+OR+reporting+services&redirect=search%2fsearch&sort=relevance&type=question+OR+idea+OR+kbentry+OR+answer+OR+topic+OR+user)

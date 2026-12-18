@@ -3,7 +3,7 @@ title: "IBCPSession::BCPInit (OLE DB driver)"
 description: "Learn how the IBCPSession::BCPInit method performs the necessary initializations for a bulk copy of data between the workstation and SQL Server."
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "06/14/2018"
 ms.service: sql
 ms.subservice: connectivity
@@ -16,7 +16,7 @@ apiname: "IBCPSession::BCPInit (OLE DB)"
 apitype: "COM"
 ---
 # IBCPSession::BCPInit (OLE DB)
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -83,8 +83,7 @@ HRESULT BCPInit(
  E_INVALIDARG  
  One or more of the arguments was not correctly specified. For example, an invalid file name was given.  
   
-## See Also  
- [IBCPSession &#40;OLE DB&#41;](../../oledb/ole-db-interfaces/ibcpsession-ole-db.md)   
- [Performing Bulk Copy Operations](../../oledb/features/performing-bulk-copy-operations.md)  
-  
+## Related content
 
+- [IBCPSession (OLE DB)](ibcpsession-ole-db.md)
+- [Performing Bulk Copy Operations](../features/performing-bulk-copy-operations.md)

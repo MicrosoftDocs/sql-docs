@@ -1,9 +1,9 @@
 ---
 title: "Memory Optimization for Faster Temp Table and Table Variables"
 description: Learn about converting temporary tables, table variables, or table-valued parameters to memory-optimized tables and table variables to improve performance.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: wiassaf, ryanston, maghan, randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: wiassaf, ryanston
 ms.date: 05/30/2025
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -368,7 +368,7 @@ If the memory-optimized table variable is accessed only with one exact key value
 
 ## Related content
 
-- [Sample Database for In-Memory OLTP](sample-database-for-in-memory-oltp.md)
+- [Sample database for in-memory OLTP](sample-database-for-in-memory-oltp.md)
 - [Defining Durability for Memory-Optimized Objects](defining-durability-for-memory-optimized-objects.md)
-- [Cumulative Update to eliminate chance of improper Out Of Memory errors, announced in blog September 2017.](https://support.microsoft.com/help/4025208/fix-memory-leak-occurs-when-you-use-memory-optimized-tables-in-microso)
+- [Cumulative Update to eliminate chance of improper Out Of Memory errors, announced in blog September 2017](https://support.microsoft.com/help/4025208/fix-memory-leak-occurs-when-you-use-memory-optimized-tables-in-microso)
 - [KB3177312 - SQL Server 2016 build versions](/troubleshoot/sql/releases/sqlserver-2016/build-versions)

@@ -3,7 +3,7 @@ title: "Manage metadata when making a database available on another server"
 description: "Manage Metadata When Making a Database Available on Another Server"
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 12/16/2022
 ms.service: sql
 ms.topic: concept-article
@@ -263,8 +263,11 @@ Some applications depend on information, entities, and/or objects that are outsi
 > For information about how to set up logins for a mirrored database, see [Set Up Login Accounts for Database Mirroring or Always On Availability Groups (SQL Server)](../../database-engine/database-mirroring/set-up-login-accounts-database-mirroring-always-on-availability.md) and [Management of Logins and Jobs After Role Switching &#40;SQL Server&#41;](../../sql-server/failover-clusters/management-of-logins-and-jobs-after-role-switching-sql-server.md).  
   
   
-##  <a name="permissions"></a> Permissions  
- The following types of permissions might be affected when a database is made available on another server instance.  
+<a id="Permissions"></a>
+
+## Permissions
+
+The following types of permissions might be affected when a database is made available on another server instance.  
   
 -   GRANT, REVOKE, or DENY permissions on system objects  
   
@@ -333,14 +336,15 @@ The TRUSTWORTHY database property is used to indicate whether this instance of S
  For more information about this feature, see [DDL Triggers](../../relational-databases/triggers/ddl-triggers.md).  
   
   
-## See Also  
- [Contained Databases](../../relational-databases/databases/contained-databases.md)   
- [Copy Databases to Other Servers](../../relational-databases/databases/copy-databases-to-other-servers.md)   
- [Database Detach and Attach &#40;SQL Server&#41;](../../relational-databases/databases/database-detach-and-attach-sql-server.md)   
- [Fail Over to a Log Shipping Secondary &#40;SQL Server&#41;](../../database-engine/log-shipping/fail-over-to-a-log-shipping-secondary-sql-server.md)   
- [Role Switching During a Database Mirroring Session &#40;SQL Server&#41;](../../database-engine/database-mirroring/role-switching-during-a-database-mirroring-session-sql-server.md)   
- [Set Up an Encrypted Mirror Database](../../database-engine/database-mirroring/set-up-an-encrypted-mirror-database.md)   
- [SQL Server Configuration Manager](../../relational-databases/sql-server-configuration-manager.md)   
- [Troubleshoot Orphaned Users &#40;SQL Server&#41;](../../sql-server/failover-clusters/troubleshoot-orphaned-users-sql-server.md)  
- [Migrate to a new installation](../../database-engine/install-windows/choose-a-database-engine-upgrade-method.md#migrate-to-a-new-installation) 
- [Migration overview: SQL Server to SQL Server on Azure VMs](/azure/azure-sql/migration-guides/virtual-machines/sql-server-to-sql-on-azure-vm-migration-overview#server-objects) 
+## Related content
+
+- [Contained Databases](contained-databases.md)
+- [Copy databases to other servers](copy-databases-to-other-servers.md)
+- [Database detach and attach (SQL Server)](database-detach-and-attach-sql-server.md)
+- [Fail Over to a Log Shipping Secondary (SQL Server)](../../database-engine/log-shipping/fail-over-to-a-log-shipping-secondary-sql-server.md)
+- [Role Switching During a Database Mirroring Session (SQL Server)](../../database-engine/database-mirroring/role-switching-during-a-database-mirroring-session-sql-server.md)
+- [Set Up an Encrypted Mirror Database](../../database-engine/database-mirroring/set-up-an-encrypted-mirror-database.md)
+- [SQL Server Configuration Manager](../../tools/configuration-manager/sql-server-configuration-manager.md)
+- [Troubleshoot orphaned users (SQL Server)](../../sql-server/failover-clusters/troubleshoot-orphaned-users-sql-server.md)
+- [Migrate to a new installation](../../database-engine/install-windows/choose-a-database-engine-upgrade-method.md#migrate-to-a-new-installation)
+- [Migration overview: SQL Server to SQL Server on Azure VMs](/azure/azure-sql/migration-guides/virtual-machines/sql-server-to-sql-on-azure-vm-migration-overview#server-objects)

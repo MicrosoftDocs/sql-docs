@@ -70,7 +70,7 @@ Job configuration specifies U-SQL job submission properties.
   |True|The task result is based on the U-SQL job execution result. Job succeeds > task succeeds. Job fails > task fails. Task succeeds or fails > task completes.|
   |False|The task result is based on the U-SQL job submission and preparation result. Job submission succeeds and passes the preparation phase > task succeeds. Job submission fails or job fails at the preparation phase > task fails. Task succeeds or fails > task completes.|
 
-- **TimeOut:** Specifies a time-out time, in seconds, for job execution. If the job times out, it is cancelled and marked as failed. This property is not available if **Synchronous** is set to false.
+- **TimeOut:** Specifies a time-out time, in seconds, for job execution. If the job times out, it is canceled and marked as failed. This property is not available if **Synchronous** is set to false.
 
 ## Parameter Mapping page configuration
 
@@ -121,7 +121,8 @@ Note that the input and output paths are defined in **\@in** and **\@out** param
 
 You can assign all properties in the General page configuration as a property expression, to enable dynamic update of the property at runtime. For related information, see [Use Property Expressions in Packages](../../integration-services/expressions/use-property-expressions-in-packages.md).
 
-## See also
-- [Azure Data Lake Analytics Connection Manager](../../integration-services/connection-manager/azure-data-lake-analytics-connection-manager.md)
-- [Azure Data Lake Store File System Task](../../integration-services/control-flow/azure-data-lake-store-file-system-task.md)
-- [Azure Data Lake Store Connection Manager](../../integration-services/connection-manager/azure-data-lake-store-connection-manager.md)
+## Related content
+
+- [Azure Data Lake Analytics connection manager](../connection-manager/azure-data-lake-analytics-connection-manager.md)
+- [Azure Data Lake Store File System Task](azure-data-lake-store-file-system-task.md)
+- [Azure Data Lake Store Connection Manager](../connection-manager/azure-data-lake-store-connection-manager.md)

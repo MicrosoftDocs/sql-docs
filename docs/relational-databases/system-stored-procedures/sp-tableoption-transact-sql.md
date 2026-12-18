@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_tableoption (Transact-SQL)"
 description: sp_tableoption sets option values for user-defined tables.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -111,6 +111,11 @@ To execute `sp_tableoption` requires `ALTER` permission on the table.
 
 The following example specifies that the **xml** data in the `HumanResources.JobCandidate` table be stored out of row.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -143,4 +148,3 @@ EXECUTE sp_tableoption 'Production.WorkOrderRouting', 'vardecimal storage format
 - [OBJECTPROPERTY (Transact-SQL)](../../t-sql/functions/objectproperty-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
 - [Database Engine stored procedures (Transact-SQL)](database-engine-stored-procedures-transact-sql.md)
-

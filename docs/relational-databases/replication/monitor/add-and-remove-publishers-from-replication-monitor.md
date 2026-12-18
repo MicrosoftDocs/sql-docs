@@ -1,8 +1,8 @@
 ---
 title: "Add & remove Publishers from Replication Monitor (SSMS)"
 description: Learn to add and remove Publishers from Replication Monitor in SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -115,5 +115,5 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Configure Distribution](../../../relational-databases/replication/configure-distribution.md)
-- [Monitoring Replication](../../../relational-databases/replication/monitor/monitoring-replication.md)
+- [Configure Distribution](../configure-distribution.md)
+- [Monitoring (Replication)](monitoring-replication.md)

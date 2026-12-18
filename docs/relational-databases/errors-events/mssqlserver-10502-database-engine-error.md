@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_10502"
 description: "MSSQLSERVER_10502"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -32,9 +32,8 @@ A plan guide exists for the specified statement.
 ## User Action  
 Drop the existing plan guide before creating the new plan guide.  
   
-## See Also  
-[Plan Guides](~/relational-databases/performance/plan-guides.md)  
-[sp_create_plan_guide &#40;Transact-SQL&#41;](~/relational-databases/system-stored-procedures/sp-create-plan-guide-transact-sql.md)  
-[sp_create_plan_guide_from_handle &#40;Transact-SQL&#41;](~/relational-databases/system-stored-procedures/sp-create-plan-guide-from-handle-transact-sql.md)  
-  
+## Related content
 
+- [Plan Guides](../performance/plan-guides.md)
+- [sys.sp_create_plan_guide (Transact-SQL)](../system-stored-procedures/sp-create-plan-guide-transact-sql.md)
+- [sys.sp_create_plan_guide_from_handle (Transact-SQL)](../system-stored-procedures/sp-create-plan-guide-from-handle-transact-sql.md)

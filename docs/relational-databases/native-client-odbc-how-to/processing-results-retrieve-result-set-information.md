@@ -1,8 +1,8 @@
 ---
 title: "Retrieve Result Set Information (ODBC)"
 description: "Processing Results - Retrieve Result Set Information"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/03/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -12,7 +12,7 @@ helpviewer_keywords:
   - "result sets [ODBC], fetching"
 ---
 # Processing Results - Retrieve Result Set Information
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
     
 ### To get information about a result set  
@@ -27,9 +27,7 @@ helpviewer_keywords:
   
     -   Call [SQLColAttribute](../../relational-databases/native-client-odbc-api/sqlcolattribute.md) to get specific descriptor information about the result column.  
   
-## See Also  
-[Process Results &#40;ODBC&#41;](../../relational-databases/native-client-odbc-how-to/processing-results-process-results.md)
+## Related content
 
-[Determining the Characteristics of a Result Set &#40;ODBC&#41;](../../relational-databases/native-client-odbc-results/determining-the-characteristics-of-a-result-set-odbc.md)  
-  
-  
+- [Processing Results - Process Results](processing-results-process-results.md)
+- [Determining the Characteristics of a Result Set (ODBC)](../native-client-odbc-results/determining-the-characteristics-of-a-result-set-odbc.md)

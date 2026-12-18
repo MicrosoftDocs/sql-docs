@@ -2,8 +2,8 @@
 title: What Is the Java Language Extension?
 titleSuffix: SQL Server Language Extensions
 description: The Java Language Extension is a feature of SQL Server used for executing external Java code. Relational data can be used in the external Java code using the extensibility framework.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 08/28/2025
 ms.service: sql
 ms.subservice: language-extensions
@@ -46,6 +46,6 @@ The number of values in input and output buffers can't exceed `MAX_INT (2^31-1)`
 ## Related content
 
 - [Install SQL Server Java Language Extension on Windows](install/windows-java.md)
-- [Install SQL Server Java Language Extension on Linux](../linux/sql-server-linux-setup-language-extensions-java.md)
+- [Install SQL Server Java Language Extension on Linux](../linux/install-upgrade/setup-language-extensions-java.md)
 - [Microsoft Extensibility SDK for Java for SQL Server](how-to/extensibility-sdk-java-sql-server.md)
 - [Security architecture for the extensibility framework in SQL Server Machine Learning Services](../machine-learning/concepts/security.md)

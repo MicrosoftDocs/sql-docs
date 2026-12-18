@@ -3,7 +3,7 @@ title: "Load converted database objects into SQL Server (Db2ToSQL)"
 description: Learn how to load converted database objects into SQL Server with SSMA for Db2
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 09/24/2024
 ms.service: sql
 ms.subservice: ssma
@@ -98,4 +98,4 @@ After you load the converted database objects into [!INCLUDE [ssNoVersion](../..
 
 ## Related content
 
-- [Migrate Db2 Data into SQL Server (Db2ToSQL)](migrating-db2-data-into-sql-server-db2tosql.md)
+- [Migrate Db2 Data into SQL Server](migrating-db2-data-into-sql-server-db2tosql.md)

@@ -3,7 +3,7 @@ title: "Using Data Classification with Microsoft OLE DB Driver for SQL Server"
 description: Learn how to use Microsoft OLE DB Driver for SQL Server to obtain classification information.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "02/18/2022"
 ms.service: sql
 ms.subservice: connectivity
@@ -12,7 +12,7 @@ helpviewer_keywords:
   - "OLE DB Driver for SQL Server, data classification"
 ---
 # Using data classification
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../../includes/applies-to-version/sql-asdb-asa.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../../includes/applies-to-version/sql-asdb-asa.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -220,6 +220,7 @@ void PrintSensitivityClassificationInfo(SENSITIVITYCLASSIFICATION* pSensitivityC
 }
 ```
 
-## See also
- [Interfaces &#40;OLE DB&#41;](../ole-db-interfaces/oledb-driver-for-sql-server-ole-db-interfaces.md)  
- [ISSDataClassification](../ole-db-interfaces/issdataclassification-ole-db.md)
+## Related content
+
+- [OLE DB Driver for SQL Server (OLE DB) Interfaces](../ole-db-interfaces/oledb-driver-for-sql-server-ole-db-interfaces.md)
+- [ISSDataClassification](../ole-db-interfaces/issdataclassification-ole-db.md)

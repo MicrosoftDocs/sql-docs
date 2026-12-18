@@ -1,9 +1,9 @@
 ---
 title: Update a Connected Database with Power Buffer
 description: Learn how to use Power Buffer to update a database. See how to verify changes before you apply them and how to save changes in a script for later deployment.
-author: dzsquared
-ms.author: drskwier
-ms.reviewer: randolphwest
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: vanto
 ms.date: 09/09/2025
 ms.service: sql
 ms.subservice: ssdt
@@ -60,4 +60,4 @@ The following procedures utilize entities created in previous procedures in the 
 
 ## Related content
 
-- [How to: Fix Errors](how-to-fix-errors.md)
+- [How to: Fix errors](how-to-fix-errors.md)

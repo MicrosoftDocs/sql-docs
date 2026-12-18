@@ -34,7 +34,7 @@ SSRS supports and enforces extended protection that was enabled in the operating
  Common issues that occur because of changes in extended protection settings or incorrectly configured settings aren't exposed with obvious error messages or dialog windows. Issues related to extended protection configuration and compatibility result in authentication failures and errors in the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] trace logs.  
   
 > [!IMPORTANT]
->  Some data access technologies may not support extended protection. A data access technology is used to connect to SQL Server data sources and to the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] catalog database. Failure of a data access technology to support extended protection impacts [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] in the following ways:  
+>  Some data access technologies may not support extended protection. A data access technology is used to connect to SQL Server data sources and to the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] catalog database. Failure of a data access technology to support extended protection affects [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] in the following ways:  
 > 
 >  -   The SQL Server that runs the [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] catalog database cannot have extended protection enabled or the report server will not successfully connect to the catalog database and return authentication errors.  
 > -   SQL Server instances that are used as [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] report data sources cannot have extended protection enabled or tries by the report server to connect to the report data source will fail and return authentication errors.  
@@ -159,11 +159,11 @@ For more information, see [Register a service principal name &#40;SPN&#41; for a
   
 ## Related content
 
-- [Connect to the database engine by using extended protection](../../database-engine/configure-windows/connect-to-the-database-engine-using-extended-protection.md)
+- [Connect to the database engine with Extended Protection](../../database-engine/configure-windows/connect-to-the-database-engine-using-extended-protection.md)
 - [Extended protection for authentication overview](/previous-versions/dotnet/netframework-3.5/dd767318(v=vs.90))
 - [Integrated Windows authentication with extended protection](/previous-versions/visualstudio/visual-studio-2008/dd639324(v=vs.90))
 - [Microsoft Security Advisory: Extended protection for authentication](https://go.microsoft.com/fwlink/?LinkId=179923)
-- [Report server service trace log](../../reporting-services/report-server/report-server-service-trace-log.md)
-- [RsReportServer.config configuration file](../../reporting-services/report-server/rsreportserver-config-configuration-file.md)
-- [SetExtendedProtectionSettings method &#40;WMI MSReportServer_ConfigurationSetting&#41;](../../reporting-services/wmi-provider-library-reference/configurationsetting-method-setextendedprotectionsettings.md)
+- [Report server service trace log](../report-server/report-server-service-trace-log.md)
+- [RsReportServer.config configuration file](../report-server/rsreportserver-config-configuration-file.md)
+- [ConfigurationSetting method - SetExtendedProtectionSettings](../wmi-provider-library-reference/configurationsetting-method-setextendedprotectionsettings.md)
 - [Try asking the Reporting Services forum](/answers/search.html?c=&f=&includeChildren=&q=ssrs+OR+reporting+services&redirect=search%2fsearch&sort=relevance&type=question+OR+idea+OR+kbentry+OR+answer+OR+topic+OR+user)

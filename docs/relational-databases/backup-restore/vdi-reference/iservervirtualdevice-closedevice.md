@@ -2,8 +2,8 @@
 title: "IServerVirtualDevice::CloseDevice"
 titleSuffix: SQL Server VDI reference
 description: "This article provides reference for the IServerVirtualDevice::CloseDevice command."
-author: MashaMSFT
-ms.author: mathoma
+author: dnethi
+ms.author: dinethi
 ms.date: 08/30/2019
 ms.service: sql
 ms.subservice: backup-restore
@@ -33,6 +33,6 @@ HRESULT IServerVirtualDevice::CloseDevice ();
 
 CloseDevice is not required after SignalAbort is used to force abnormal termination. If CloseDevice is invoked after SignalAbort is used, no action is taken.
 
-## Next steps
+## Related content
 
-For more information, see the [SQL Server virtual device interface reference overview](reference-virtual-device-interface.md).
+- [Virtual device interface (VDI) reference](reference-virtual-device-interface.md)

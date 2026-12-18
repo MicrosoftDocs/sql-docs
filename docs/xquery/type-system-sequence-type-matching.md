@@ -1,8 +1,8 @@
 ---
 title: "Sequence Type Matching"
 description: Learn how to match the sequence type returned by an XQuery expression with a specific type.
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: xml
@@ -423,7 +423,6 @@ RETURN
   
 -   Explicitly querying for **xsi:type** or **xsi:nil** is not supported.  
   
-## See Also  
- [Type System &#40;XQuery&#41;](../xquery/type-system-xquery.md)  
-  
-  
+## Related content
+
+- [Type System (XQuery)](type-system-xquery.md)

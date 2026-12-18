@@ -1,9 +1,9 @@
 ---
 title: SqlErrorLogEvent class
 description: Provides properties for viewing events in a specified SQL Server log file.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 02/23/2023
 ms.service: sql
 ms.subservice: wmi
@@ -93,7 +93,7 @@ To connect to a [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] log fi
 
 If you're connecting through a firewall, ensure that an exception is set in the firewall for WMI on remote target computers. For more information, see [Connecting to WMI Remotely Starting with Windows Vista](/windows/win32/wmisdk/connecting-to-wmi-remotely-starting-with-vista).
 
-## See also
+## Related content
 
-- [SqlErrorLogFile Class](../../relational-databases/wmi-provider-configuration-classes/sqlerrorlogfile-class.md)
-- [View Offline Log Files](../../relational-databases/logs/view-offline-log-files.md)
+- [SqlErrorLogFile class](sqlerrorlogfile-class.md)
+- [View Offline Log Files](../logs/view-offline-log-files.md)

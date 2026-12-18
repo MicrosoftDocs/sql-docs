@@ -1,10 +1,10 @@
 ---
 title: "sys.sp_changedistpublisher (Transact-SQL)"
 description: "Changes the properties of the distribution Publisher."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
-ms.date: 06/19/2026
+author: MladjoA
+ms.author: mlandzic
+ms.reviewer: WilliamDAssafMSFT
+ms.date: 11/08/2026
 ms.service: sql
 ms.subservice: replication
 ms.topic: "reference"
@@ -60,7 +60,8 @@ This table describes the properties of Publishers and the values for those prope
 | `distribution_db` | | Name of the distribution database. |
 | `login` | | Login name. |
 | `password` | | Strong password for the supplied login. |
-| `security_mode` <sup>1</sup> | `1` | Use Windows Authentication when connecting to the Publisher. |
+| `security_mode` <sup>1</sup> | `5` | Use Microsoft Entra managed identity authentication using default managed identity of Distributor when connecting to the Publisher. Applicable only in the transactional replication when both Distributor and Publisher are Azure SQL Managed Instance resources.|
+| | `1` | Use Windows Authentication when connecting to the Publisher. 
 | | `0` | Use [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] Authentication when connecting to the Publisher. |
 | `working_directory` | | Working directory used to store data and schema files for the publication. |
 | `NULL` (default) | | All available *@property* options are printed. |
@@ -85,7 +86,7 @@ Only members of the **sysadmin** fixed server role can execute `sp_changedistpub
 ## Related content
 
 - [View and Modify Distributor and Publisher Properties](../replication/view-and-modify-distributor-and-publisher-properties.md)
-- [sp_adddistpublisher (Transact-SQL)](sp-adddistpublisher-transact-sql.md)
-- [sp_dropdistpublisher (Transact-SQL)](sp-dropdistpublisher-transact-sql.md)
-- [sp_helpdistpublisher (Transact-SQL)](sp-helpdistpublisher-transact-sql.md)
+- [sys.sp_adddistpublisher (Transact-SQL)](sp-adddistpublisher-transact-sql.md)
+- [sys.sp_dropdistpublisher (Transact-SQL)](sp-dropdistpublisher-transact-sql.md)
+- [sys.sp_helpdistpublisher (Transact-SQL)](sp-helpdistpublisher-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

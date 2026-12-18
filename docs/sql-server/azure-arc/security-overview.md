@@ -1,11 +1,11 @@
 ---
 title: "Security overview"
 description: "Introduces security architecture and implementation for SQL Server enabled by Azure Arc. Explains that Azure Connected Machine agent installs Azure Extension for SQL Server to support management from Azure portal and tools."
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.topic: concept-article 
 ai-usage: ai-assisted
-ms.date: 04/01/2026
+ms.date: 10/07/2026
 ms.custom: sfi-image-nochange
 
 # ms.service: sql defined in docfx.json
@@ -89,8 +89,8 @@ For Azure extension for SQL Server to function, register the following 2 RPs:
 
 Azure Arc Data Processing Service (DPS) is an Azure service that receives the data about SQL Server provided by the Azure Extension for SQL Server on an Arc-connected server. DPS performs the following tasks:
 
-* Processes the inventory data sent to the regional end point by the Azure Extension for SQL Server, and updates the SqlServerInstance resources accordingly via the ARM API and Microsoft.AzureArcData RP.
-* Processes the usage data sent to the regional end point by the Azure Extension for SQL Server and submits the billing requests to the Azure commerce service.
+* Processes the inventory data sent to the regional endpoint by the Azure Extension for SQL Server, and updates the SqlServerInstance resources accordingly via the ARM API and Microsoft.AzureArcData RP.
+* Processes the usage data sent to the regional endpoint by the Azure Extension for SQL Server and submits the billing requests to the Azure commerce service.
 * Monitors the user-created SQL Server physical core license resources in ARM and submits the billing requests to the Azure commerce service based on the license state.
 
 SQL Server enabled by Azure Arc requires an outbound connection from the Azure Extension for SQL Server in the Agent to DPS (`*.<region>.arcdataservices.com` TCP port 443). For specific communication requirements, review [Connect to Azure Arc data processing service](prerequisites.md#connect-to-azure-arc-data-processing-service).
@@ -157,6 +157,8 @@ The Extension Service  collects inventory and database metadata (Windows Only) a
 
 You can configure the Extension Service to run with minimal privileges. For details on how to configure least privilege mode, review [Enable least privilege](configure-least-privilege.md).
 
+[!INCLUDE [least-privilege-default](includes/least-privilege-default.md)] 
+
 When configured for least privilege, the Extension Service runs as the `NT Service\SQLServerExtension` service account.
 
 The `NT Service\SQLServerExtension` account is a local Windows service account:
@@ -200,6 +202,8 @@ The different features and services have specific security configuration aspects
 ### Audit activity
 
 You can access the activity logs from the service menu for the SQL Server enabled by Azure Arc resource in Azure portal. The activity log captures auditing information and change history for Arc-enabled SQL Server resources in Azure Resource Manager. For details, review [Use activity logs with SQL Server enabled by Azure Arc](activity-logs.md).
+
+In addition, the Azure Extension for SQL Server writes audit events to the Windows Application event log when [just-in-time SQL permissions](configure-windows-accounts-agent.md#audit-events-for-just-in-time-permission-changes) are enabled or disabled. These events provide a local, on-server audit trail for privilege elevation and revocation.
 
 ### Best practices assessment
 
@@ -304,10 +308,10 @@ Implement the following configurations to comply with current best practices to 
 
 ## Related content
 
-* [Azure security fundamentals](/azure/security/fundamentals/)
-* [Security overview for Azure Arc-enabled servers](/azure/azure-arc/servers/security-overview)
-* [Azure Arc-enabled servers Run Command](/azure/azure-arc/servers/run-command)
-* [Tutorial: Send data to Azure Monitor Logs with Logs ingestion API](/azure/azure-monitor/logs/tutorial-logs-ingestion-api)
-* [Data Collection Rules in Azure Monitor](/azure/azure-monitor/essentials/data-collection-rule-overview)
-* [Azure Automation Runbooks](/azure/automation/automation-runbook-types)
-* [Overview | SQL Server enabled by Azure Arc](overview.md)
+- [Azure security fundamentals](/azure/security/fundamentals/)
+- [Security overview for Azure Arc-enabled servers](/azure/azure-arc/servers/security-overview)
+- [Azure Arc-enabled servers Run Command](/azure/azure-arc/servers/run-command)
+- [Tutorial: Send data to Azure Monitor Logs with Logs ingestion API](/azure/azure-monitor/logs/tutorial-logs-ingestion-api)
+- [Data Collection Rules in Azure Monitor](/azure/azure-monitor/essentials/data-collection-rule-overview)
+- [Azure Automation Runbooks](/azure/automation/automation-runbook-types)
+- [SQL Server enabled by Azure Arc](overview.md)

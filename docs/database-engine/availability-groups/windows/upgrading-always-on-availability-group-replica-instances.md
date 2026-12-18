@@ -1,9 +1,9 @@
 ---
 title: "Upgrade Availability Group Replicas"
 description: Learn how to reduce downtime for the primary replica during SQL Server upgrades by performing a rolling upgrade.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/22/2026
 ms.update-cycle: 1825-days
 ms.service: sql
@@ -249,4 +249,4 @@ For background information, see [CDC functionality might break after upgrading t
 ## Related content
 
 - [Upgrade SQL Server Using the Installation Wizard (Setup)](../../install-windows/upgrade-sql-server-using-the-installation-wizard-setup.md)
-- [Install and configure SQL Server on Windows from the command prompt](../../install-windows/install-sql-server-from-the-command-prompt.md)
+- [Install, configure, or uninstall SQL Server on Windows from the command prompt](../../install-windows/install-sql-server-from-the-command-prompt.md)

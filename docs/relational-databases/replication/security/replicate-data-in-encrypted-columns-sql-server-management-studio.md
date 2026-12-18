@@ -1,8 +1,8 @@
 ---
 title: "Replicate encrypted columns (SSMS)"
 description: Learn how to replicate data in encrypted columns using SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -84,5 +84,5 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [View and modify replication security settings](../../../relational-databases/replication/security/view-and-modify-replication-security-settings.md)
-- [Create Identical Symmetric Keys on Two Servers](../../../relational-databases/security/encryption/create-identical-symmetric-keys-on-two-servers.md)
+- [View and modify replication security settings](view-and-modify-replication-security-settings.md)
+- [Create identical symmetric keys on two servers](../../security/encryption/create-identical-symmetric-keys-on-two-servers.md)

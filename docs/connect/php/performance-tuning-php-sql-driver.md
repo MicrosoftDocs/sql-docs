@@ -4,7 +4,7 @@ description: Optimize connection management, query patterns, batching, and memor
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sumitsar, jathakkar
-ms.date: 07/22/2026
+ms.date: 12/07/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -15,27 +15,27 @@ ai-usage: ai-assisted
 
 [!INCLUDE [Driver_PHP_Download](../../includes/driver_php_download.md)]
 
-This article covers how to write fast PHP code against SQL Server, Azure SQL Database, Azure SQL Managed Instance, Azure Synapse Analytics, and SQL database in Microsoft Fabric. The guidance applies to both SQLSRV and PDO_SQLSRV, which wrap the same underlying Microsoft ODBC Driver for SQL Server.
+This article covers how to write fast PHP code against SQL Server, Azure SQL Database, Azure SQL Managed Instance, Azure Synapse Analytics, and SQL database in Microsoft Fabric. The guidance applies to both SQLSRV and PDO_SQLSRV, which call the same Microsoft ODBC Driver for SQL Server. The examples use PDO_SQLSRV. Each section links to the SQLSRV equivalent where one exists.
 
 ## Start with the highest-impact changes
 
 If you can only make three changes, make these changes:
 
-- **Enable connection pooling.** Establishing a new TLS connection to SQL Server takes tens to hundreds of milliseconds depending on network path and TLS negotiation. Reusing pooled connections eliminates that cost per request. See [Manage connections efficiently](#manage-connections-efficiently).
-- **Fetch only the columns and rows you need.** `SELECT *` and unbounded queries are the most common causes of slow endpoints. See [Query only what you need](#query-only-what-you-need).
-- **Use table-valued parameters for bulk inserts.** For hundreds of rows or more, table-valued parameters (TVPs) are typically much faster than row-by-row `INSERT` statements and scale linearly with row count. See [Insert data efficiently](#insert-data-efficiently).
+- **Enable connection pooling.** Each new connection costs a Transmission Control Protocol (TCP) handshake, a Transport Layer Security (TLS) handshake, and a login before the first query runs. A pooled connection skips that work. For more information, see [Manage connections efficiently](#manage-connections-efficiently).
+- **Fetch only the columns and rows you need.** Every extra column and row costs server reads, network transfer, and PHP memory. For more information, see [Query only what you need](#query-only-what-you-need).
+- **Use table-valued parameters for bulk inserts.** A table-valued parameter (TVP) sends a set of rows in one round trip instead of one round trip per row. For more information, see [Insert data efficiently](#insert-data-efficiently).
 
 ## Manage connections efficiently
 
-Connection establishment is the single most expensive operation the driver performs. Almost every PHP performance investigation ends with a connection-management fix.
+Opening a connection is one of the most expensive things the driver does, so connection handling is the first place to look when requests are slow.
 
 ### Enable connection pooling
 
-Pooling reuses ODBC connections across PHP requests instead of tearing them down at request end. The connection object is discarded when your script ends, but the underlying ODBC handle stays alive in the ODBC driver manager's pool and gets reused by the next request that asks for the same connection string.
+Pooling keeps the ODBC connection open in the ODBC Driver Manager after your script closes it, and hands it to the next connection request that uses the same connection string. Pooling works the same way for both APIs, but it differs by platform.
 
-**Windows**: Connection pooling is on by default. To confirm, leave the `ConnectionPooling` option out of your DSN. To disable pooling for debugging, set `ConnectionPooling=0`.
+**Windows**: The Windows ODBC Driver Manager pools connections by default. To force a new physical connection, set `ConnectionPooling` to `false` in SQLSRV, or add `ConnectionPooling=0` to the PDO_SQLSRV data source name (DSN). The driver resets the session state of a pooled connection before reuse.
 
-**Linux and macOS**: Connection pooling isn't a DSN option on these platforms. Enable it in the driver manager by setting `Pooling=Yes` in the `[ODBC]` section of `odbcinst.ini`, and set a positive `CPTimeout` under the driver's stanza. For example:
+**Linux and macOS**: unixODBC pools connections only when you turn it on, or when PHP loads the PDO_ODBC extension, which turns on pooling for the whole process. Set `Pooling=Yes` in the `[ODBC]` section of `odbcinst.ini`, and set a positive `CPTimeout` in the driver section:
 
 ```ini
 [ODBC]
@@ -47,44 +47,44 @@ Driver=/opt/microsoft/msodbcsql18/lib64/libmsodbcsql-18.<version>.so.1.1
 CPTimeout=120
 ```
 
-Find the actual library path with `odbcinst -q -d -n "ODBC Driver 18 for SQL Server"` or `ls /opt/microsoft/msodbcsql18/lib64/`. The filename embeds the installed ODBC driver version and changes with each release.
+Find the library path with `odbcinst -q -d -n "ODBC Driver 18 for SQL Server"`. The file name includes the driver version and changes with each release.
 
-`CPTimeout` (in seconds) controls how long idle connections stay in the pool before they're closed. Set it high enough that most requests find a pooled connection, but low enough that stale connections to a failed-over server get retired reasonably fast. 60 to 300 seconds works well for most web workloads.
+`CPTimeout` is the number of seconds an idle connection stays in the pool. Set it long enough to cover the usual gap between requests, and short enough that connections to a server that failed over are retired.
 
-For details, see [Connection pooling](connection-pooling-microsoft-drivers-for-php-for-sql-server.md).
+With unixODBC pooling on, the `ConnectionPooling` option doesn't turn pooling off, and the session state of a pooled connection isn't reset. Temporary tables and `SET` options carry over to the next request. If SQLSRV closes a connection with a transaction open, the transaction rolls back, but the connection stays in manual-commit mode, so the next request's changes roll back when it closes the connection. Commit or roll back transactions and drop temporary tables before you close the connection. For the details and a sample that shows reuse on each platform, see [Connection pooling](connection-pooling-microsoft-drivers-for-php-for-sql-server.md).
 
 ### Understand the first-query cost
 
-Multiple Active Result Sets (MARS) is enabled by default. When MARS and connection pooling are both active, the driver resets the pooled connection on the *first* query, and that reset ignores any query timeout you've set for that first query. Later queries on the same connection honor the timeout normally. If you set aggressive first-query timeouts on a pooled workload, account for this behavior, or disable MARS with `MultipleActiveResultSets=false` if you don't need it. See the MARS and pooling note in [Connection pooling](connection-pooling-microsoft-drivers-for-php-for-sql-server.md).
+Multiple Active Result Sets (MARS) is on by default in both extensions. With MARS and pooling both on, resetting the connection takes longer on the first query, and the driver might not apply the query timeout to that first query. Later queries use the timeout. If you set a short timeout on a pooled workload, allow for the first query, or turn MARS off with `MultipleActiveResultSets=false` if you don't need it. For more information, see [Connection pooling](connection-pooling-microsoft-drivers-for-php-for-sql-server.md).
 
 ### Persistent PDO connections aren't supported
 
-PDO_SQLSRV rejects `PDO::ATTR_PERSISTENT`. Setting it on the constructor throws:
+PDO_SQLSRV rejects `PDO::ATTR_PERSISTENT`. Setting it in the constructor throws:
 
 ```output
 SQLSTATE[IMSSP]: An unsupported attribute was designated on the PDO object.
 ```
 
-Use [ODBC connection pooling](connection-pooling-microsoft-drivers-for-php-for-sql-server.md) for cross-request reuse. It's the driver-native mechanism, works for both PDO_SQLSRV and SQLSRV, and retires idle connections on `CPTimeout` (which also keeps Microsoft Entra token refresh honest).
+Use [ODBC connection pooling](connection-pooling-microsoft-drivers-for-php-for-sql-server.md) for reuse across requests. It works for both PDO_SQLSRV and SQLSRV, and `CPTimeout` retires idle connections.
 
 ### Reuse the connection within a request
 
-Even with pooling, opening a new PDO or SQLSRV connection incurs an ODBC round trip to fetch and validate a pooled handle. Open a connection once per request and pass it into every function that needs it.
+Getting a connection from the pool still costs work in the ODBC Driver Manager, and on Windows a session reset. Open one connection per request and pass it to every function that needs it.
 
 > [!TIP]
-> A dependency-injection container or a lazy accessor is enough. The point is to avoid `new PDO(...)` in the middle of a request handler.
+> A dependency-injection container or a lazy accessor is enough. Avoid calling `new PDO(...)` or `sqlsrv_connect` in the middle of a request handler.
 
 ## Query only what you need
 
-Network round trips and result set materialization dominate query latency for most PHP workloads. The fixes are the same ones that apply to every database access layer.
+The less data a query returns, the less the server reads, the network carries, and PHP stores.
 
 ### Select only the columns you use
 
-`SELECT *` pulls every column, including **varchar(max)** and **varbinary(max)** columns that dwarf the data you actually consume. Name the columns:
+`SELECT *` returns every column, including **varchar(max)** and **varbinary(max)** columns that can be far larger than the data you use. Name the columns:
 
 ```php
 <?php
-// Slow: fetches all columns, including a 2 MB LOB column
+// Slow: fetches all columns, including any large value columns
 $stmt = $conn->query("SELECT * FROM dbo.Products");
 
 // Fast: fetches only the two columns the caller uses
@@ -93,7 +93,7 @@ $stmt = $conn->query("SELECT ProductID, Name FROM dbo.Products");
 
 ### Fetch only the rows you need
 
-Push filtering to SQL Server. Never fetch a full table into PHP just to filter in a `foreach` loop.
+Filter on the server. Don't fetch a full table into PHP to filter it in a loop.
 
 ```php
 <?php
@@ -109,7 +109,7 @@ $recent = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 ### Paginate large result sets
 
-For a list view that shows a few hundred rows out of millions, don't return all rows and let the client sort it out. Use server-side pagination with `OFFSET ... FETCH`:
+For a list view that shows a page of rows out of millions, return one page at a time with `OFFSET ... FETCH`:
 
 ```php
 <?php
@@ -120,8 +120,8 @@ function fetchPage(PDO $conn, int $page, int $pageSize): array {
          ORDER BY OrderID
          OFFSET ? ROWS FETCH NEXT ? ROWS ONLY"
     );
-    // With native prepares, execute([...]) binds values as strings.
-    // OFFSET and FETCH NEXT require integer bindings; bind explicitly.
+    // execute([...]) binds values as strings, and SQL Server rejects a string
+    // row count for OFFSET and FETCH. Bind the values as integers.
     $stmt->bindValue(1, ($page - 1) * $pageSize, PDO::PARAM_INT);
     $stmt->bindValue(2, $pageSize, PDO::PARAM_INT);
     $stmt->execute();
@@ -129,18 +129,20 @@ function fetchPage(PDO $conn, int $page, int $pageSize): array {
 }
 ```
 
+If you pass the values to `execute()` instead, SQL Server returns error 1060: `The number of rows provided for a TOP or FETCH clauses row count parameter must be an integer.`
+
 ### Choose the right fetch method
 
-- Use `fetch(PDO::FETCH_ASSOC)` in a loop for streaming iteration when you don't need all rows in memory at once.
-- Use `fetchAll(PDO::FETCH_ASSOC)` when the caller genuinely needs the whole set (for example, rendering a full JSON response).
-- Use `fetchColumn()` when you only care about a single scalar (a `COUNT`, `SUM`, or `MAX`).
-- Use `PDO::FETCH_KEY_PAIR` or `PDO::FETCH_UNIQUE` to build lookup dictionaries without a second pass.
+- Use `fetch(PDO::FETCH_ASSOC)` in a loop to process one row at a time without holding the whole set in memory.
+- Use `fetchAll(PDO::FETCH_ASSOC)` when the caller needs the whole set, for example to render a full JSON response.
+- Use `fetchColumn()` when you need a single value, such as the result of `COUNT`, `SUM`, or `MAX`.
+- Use `PDO::FETCH_KEY_PAIR` or `PDO::FETCH_UNIQUE` to build lookup arrays without a second pass.
 
-Numeric fetch modes (`PDO::FETCH_NUM`) are marginally faster than associative fetch modes because they skip building the column-name map. Prefer clarity; only switch when a profiler flags fetch overhead as significant.
+For SQLSRV, `sqlsrv_fetch_array` fetches one row per call. For more information, see [Retrieve data](retrieving-data.md).
 
 ### Prefer `SET NOCOUNT ON` in stored procedures and batches
 
-Every `INSERT`, `UPDATE`, and `DELETE` statement returns a `DONE_IN_PROC` token with the affected rowcount, which PHP typically discards. The token doesn't add a round trip, but each one still costs bytes on the wire and a small amount of driver work. In a multi-statement procedure or batch that runs hundreds of statements per call, the savings add up. Turn it off:
+By default, SQL Server sends the `DONE_IN_PROC` message with the row count after each statement in a stored procedure. `SET NOCOUNT ON` stops those messages. PHP code rarely reads them, so turning them off saves network traffic in procedures that run many statements. For more information, see [SET NOCOUNT](../../t-sql/statements/set-nocount-transact-sql.md).
 
 ```sql
 CREATE OR ALTER PROCEDURE dbo.ProcessOrder
@@ -156,11 +158,11 @@ END;
 
 ## Insert data efficiently
 
-Choose the right insert method based on how many rows you're moving. The wrong choice can be 100x slower.
+Choose the insert method by how many rows you're moving.
 
-### Fewer than about 100 rows: prepared statement in a loop
+### Fewer than about 100 rows: Prepared statement in a loop
 
-For small batches, execute a single prepared statement in a loop:
+For a small set of rows, execute one prepared statement in a loop:
 
 ```php
 <?php
@@ -170,7 +172,7 @@ foreach ($products as $p) {
 }
 ```
 
-Wrap the loop in a transaction so all inserts commit as one unit and the log doesn't have to flush after every row:
+Each `execute()` is one round trip. Wrap the loop in a transaction so the rows commit together. In autocommit mode, SQL Server commits and flushes the transaction log after every row.
 
 ```php
 <?php
@@ -187,9 +189,9 @@ try {
 }
 ```
 
-### Hundreds to millions of rows: table-valued parameters
+### Hundreds to millions of rows: Table-valued parameters
 
-Table-valued parameters (TVPs) send the entire batch to SQL Server in one round trip and let SQL Server process the set as a single statement. For batches of hundreds of rows or more, TVPs are typically much faster than a prepared-statement loop and they scale linearly with row count.
+A table-valued parameter sends the whole set of rows to SQL Server in one round trip, and SQL Server inserts the set with one statement.
 
 First, create a table type on the server:
 
@@ -200,7 +202,7 @@ CREATE TYPE dbo.ProductTableType AS TABLE (
 );
 ```
 
-PDO_SQLSRV passes the TVP as an associative array whose key is the type name and whose value is the row set. Bind it with `PDO::PARAM_LOB`:
+PDO_SQLSRV takes the TVP as an associative array whose key is the type name and whose value is the rows. Bind it with `PDO::PARAM_LOB`:
 
 ```php
 <?php
@@ -217,29 +219,29 @@ $stmt->bindParam(1, $tvpInput, PDO::PARAM_LOB);
 $stmt->execute();
 ```
 
-For a non-default schema, pass the schema as the array's next element: `["ProductTableType" => $rows, "Sales"]`. For the SQLSRV procedural syntax and stored procedure examples, see [Use table-valued parameters](use-table-valued-parameters.md).
+For a type in another schema, add the schema name as the next array element: `["ProductTableType" => $rows, "Sales"]`. For the SQLSRV syntax and stored procedure examples, see [Use table-valued parameters](use-table-valued-parameters.md).
 
 ### Millions of rows: bcp or BULK INSERT
 
-For truly bulk operations (data warehouse loads, initial migrations), use [bcp](../../tools/bcp/bcp-utility.md) or [BULK INSERT](../../t-sql/statements/bulk-insert-transact-sql.md) instead of PHP. Write your data to a delimited or native-format file, then run bcp or `BULK INSERT` from a scheduled job, ETL step, or admin script.
+For bulk loads, such as data warehouse loads and initial migrations, use [bcp](../../tools/bcp/bcp-utility.md) or [BULK INSERT](../../t-sql/statements/bulk-insert-transact-sql.md) instead of PHP. Write the data to a delimited or native-format file, then run bcp or `BULK INSERT` from a scheduled job, an ETL step, or an admin script.
 
 > [!CAUTION]
-> If you shell out to bcp from PHP with `shell_exec()` or `proc_open()`, never interpolate untrusted input into the command line. Use `escapeshellarg()` on every argument, and prefer running the load out-of-band instead of in a web request path.
+> If you run bcp from PHP with `shell_exec()` or `proc_open()`, never place untrusted input on the command line. Use `escapeshellarg()` on every argument, and run the load outside the web request path.
 
 ## Reduce round trips
 
-Every network round trip between PHP and SQL Server has a fixed cost. When you send five statements as one batch, you pay that cost once instead of five times.
+Every round trip between PHP and SQL Server costs network latency. When you send five statements as one batch, you pay that latency once instead of five times.
 
 ### Combine related statements into a single batch
 
-For related work that runs together, put the statements into one batch and consume every result set:
+Place statements that run together into one batch, and consume every result set:
 
 ```php
 <?php
 $sql = "
-    SELECT * FROM dbo.Customers WHERE CustomerID = ?;
-    SELECT * FROM dbo.Orders WHERE CustomerID = ?;
-    SELECT * FROM dbo.Addresses WHERE CustomerID = ?;
+    SELECT CustomerID, Name FROM dbo.Customers WHERE CustomerID = ?;
+    SELECT OrderID, Total FROM dbo.Orders WHERE CustomerID = ?;
+    SELECT AddressID, City FROM dbo.Addresses WHERE CustomerID = ?;
 ";
 $stmt = $conn->prepare($sql);
 $stmt->execute([$id, $id, $id]);
@@ -253,35 +255,39 @@ $stmt->nextRowset();
 $addresses = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ```
 
-For SQLSRV, use [`sqlsrv_next_result`](sqlsrv-next-result.md) to advance between result sets.
+For SQLSRV, use [`sqlsrv_next_result`](sqlsrv-next-result.md) to move to the next result set.
 
 ### Enable Multiple Active Result Sets when you need it
 
-Multiple Active Result Sets (MARS) lets a single connection have multiple active statements. Without MARS, you can't issue a new query on a connection that still has an open result set. Both drivers enable MARS by default. To turn it off, set `MultipleActiveResultSets=false` in your connection string. See [Disable Multiple Active Result Sets (MARS)](how-to-disable-multiple-active-resultsets-mars.md).
+MARS lets one connection have more than one active statement. Both extensions turn MARS on by default. Fabric Data Warehouse doesn't support MARS, so turn it off with `MultipleActiveResultSets=false` for that target. For the defaults, errors, and target support, see [Multiple Active Result Sets (MARS)](how-to-disable-multiple-active-resultsets-mars.md).
 
-MARS is convenient but not free. Each active result set consumes server-side resources. Prefer consuming a result set fully before starting another one. Use MARS to unblock genuinely nested cursor patterns.
+Finish reading one result set before you start the next one where you can. Use MARS when your code needs a second statement while the first one is still open.
 
 ## Tune prepared statements
 
-Prepared statements save the driver from re-parsing SQL on the server, and they let you safely bind untrusted input as parameters.
+Prepared statements let SQL Server reuse a query plan, and they keep untrusted input out of the SQL text.
 
 ### Prefer native prepares
 
-PDO_SQLSRV can prepare statements in two modes. *Native prepares* send the SQL text to the server once and reuse the parsed statement for every execution, sending only the parameter values on each `execute()`. *Emulated prepares* keep the SQL text in the client and rebuild a full SQL string with parameters interpolated on each execution.
+PDO_SQLSRV prepares statements in one of two modes:
 
-Set `PDO::ATTR_EMULATE_PREPARES => false` so the driver uses native prepares. Native prepares let SQL Server cache and reuse the query plan, and they avoid re-parsing SQL text on every execution.
+- *Native prepares* send the SQL text with parameter markers to SQL Server, and send the parameter values separately on each `execute()`. This mode is the default.
+- *Emulated prepares* place the parameter values into the SQL text in PHP and send the result as a new batch on each execution.
+
+Leave `PDO::ATTR_EMULATE_PREPARES` set to `false`, its default. With native prepares, SQL Server can reuse one plan for every set of values. Emulated prepares also aren't supported on a connection with Always Encrypted turned on.
 
 ```php
 <?php
-$conn = new PDO($dsn, null, null, [
-    PDO::ATTR_ERRMODE          => PDO::ERRMODE_EXCEPTION,
+$conn = new PDO($dsn, $user, $password, [
     PDO::ATTR_EMULATE_PREPARES => false,
 ]);
 ```
 
+SQLSRV always sends parameter values separately from the SQL text, in both [`sqlsrv_query`](sqlsrv-query.md) and [`sqlsrv_prepare`](sqlsrv-prepare.md).
+
 ### Reuse prepared statements
 
-Prepare once, execute many. Every `prepare()` call costs an ODBC handle allocation and a server-side parse. In a hot loop, keep the `$stmt` object alive and call `execute()` inside the loop:
+Prepare once, execute many. Each `prepare()` call allocates a new statement handle and makes SQL Server prepare the statement again. In a loop, keep the statement and call `execute()` inside the loop:
 
 ```php
 <?php
@@ -298,36 +304,42 @@ foreach ($orderLines as $line) {
 }
 ```
 
+For SQLSRV, call [`sqlsrv_prepare`](sqlsrv-prepare.md) once and [`sqlsrv_execute`](sqlsrv-execute.md) in the loop.
+
 ### Watch out for `TOP (?)` and `IN (?, ?, ...)`
 
-`TOP` requires parentheses around a parameter marker, `SELECT TOP (?) ...`, so SQL Server can parse the row count as a parameter. `IN (?, ?, ?, ?)` requires a fixed placeholder count at prepare time. For dynamic `IN` list sizes, either build the placeholder string from a validated integer count, or pass the list as a table-valued parameter.
+`TOP` needs parentheses around a parameter marker, `SELECT TOP (?) ...`, and the value must be bound as an integer with `PDO::PARAM_INT`, the same as `OFFSET` and `FETCH`.
+
+`IN (?, ?, ?, ?)` needs a fixed number of markers when you prepare the statement. For a list whose size changes, build the marker string from a validated integer count, or pass the list as a table-valued parameter.
 
 > [!CAUTION]
-> Never interpolate raw user input into the SQL text (including the placeholder count). Cast the count with `(int)` before building the placeholder string, and always pass the actual values through `execute()` as parameters.
+> Never place raw user input into the SQL text, including the marker count. Cast the count with `(int)` before you build the marker string, and pass the values to `execute()` as parameters.
 
 ## Manage cursors and memory
 
-The default cursor type is `PDO::CURSOR_FWDONLY`, a forward-only firehose. It streams rows to PHP one at a time and doesn't buffer, so a large result set is bounded by row-buffer memory instead of the total row count. That's usually what you want.
+The default cursor is forward-only. The driver reads rows from the network as you fetch them, so PHP memory holds the current row rather than the whole result set. Use it for most reads.
 
 ### Use buffered cursors only when you need to move backward or count rows
 
-`PDO::SQLSRV_CURSOR_BUFFERED` (a client-side buffered static cursor) fetches the entire result set into PHP memory upfront. This approach lets you call `rowCount()`, seek backward, and reuse the statement. By default the buffer is capped at 10,240 KB (10 MB) via `PDO::SQLSRV_ATTR_CLIENT_BUFFER_MAX_KB_SIZE`, and a query whose result set exceeds the cap returns `false` instead of overflowing PHP memory. You can raise the cap toward the PHP memory limit, but doing so trades a `false` return for a real `Allowed memory size exhausted` fatal error when a query outgrows the new cap. Tune deliberately. See [Cursor types (PDO_SQLSRV)](cursor-types-pdo-sqlsrv-driver.md).
+A client-side buffered cursor (`PDO::SQLSRV_CURSOR_BUFFERED`) reads the whole result set into PHP memory when the statement runs. It lets you call `rowCount()` after `SELECT`, move backward, and run another statement on the same connection without MARS.
 
-Server-side scrollable cursors (`PDO::SQLSRV_CURSOR_STATIC`, `PDO::SQLSRV_CURSOR_DYNAMIC`, `PDO::SQLSRV_CURSOR_KEYSET`) buffer on the server instead of the client, so they don't consume PHP memory. However, they hold server-side resources for the duration of the cursor and are slower per row than forward-only.
+The buffer is capped at 10,240 KB by default. A result set larger than the cap fails with SQLSTATE `IMSSP`, code -71 in PDO_SQLSRV and -59 in SQLSRV: `Memory limit of 10240 KB exceeded for buffered query`. Change the cap with the `PDO::SQLSRV_ATTR_CLIENT_BUFFER_MAX_KB_SIZE` attribute or the `pdo_sqlsrv.client_buffer_max_kb_size` setting, or `sqlsrv.ClientBufferMaxKBSize` for SQLSRV. A higher cap moves the failure to PHP's `memory_limit`, which ends the script with a fatal error.
 
-Use the default forward-only for streaming reads. Use buffered client-side for small result sets when you need `rowCount()` or backward scrolling. Avoid server-side scrollable cursors unless you're doing something specific.
+Server-side scrollable cursors (`PDO::SQLSRV_CURSOR_STATIC`, `PDO::SQLSRV_CURSOR_DYNAMIC`, and `PDO::SQLSRV_CURSOR_KEYSET`) keep the result set on the server. They don't use PHP memory, but they hold server resources until you close the cursor, and each fetch is a round trip.
+
+Use forward-only for reads you process in order. Use a buffered cursor for small result sets when you need `rowCount()` or to move backward.
 
 ```php
 <?php
-// Fast, low memory: default forward-only, one row at a time
+// Low memory: default forward-only, one row at a time
 $stmt = $conn->prepare("SELECT OrderID, Total FROM dbo.Orders");
 $stmt->execute();
 while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-    // ...
+    // Process $row.
 }
 
-// Buffered: only when you need rowCount() or seeking
-$stmt = $conn->prepare("SELECT * FROM dbo.SmallLookup", [
+// Buffered: only when you need rowCount() or to move backward
+$stmt = $conn->prepare("SELECT Code, Label FROM dbo.SmallLookup", [
     PDO::ATTR_CURSOR                    => PDO::CURSOR_SCROLL,
     PDO::SQLSRV_ATTR_CURSOR_SCROLL_TYPE => PDO::SQLSRV_CURSOR_BUFFERED,
 ]);
@@ -335,11 +347,11 @@ $stmt->execute();
 $rowCount = $stmt->rowCount();
 ```
 
-For a complete breakdown, see [Cursor types (PDO_SQLSRV)](cursor-types-pdo-sqlsrv-driver.md) and [Cursor types (SQLSRV)](cursor-types-sqlsrv-driver.md).
+For more information, see [Cursor types (PDO_SQLSRV)](cursor-types-pdo-sqlsrv-driver.md) and [Cursor types (SQLSRV)](cursor-types-sqlsrv-driver.md).
 
 ### Stream large binary and character values
 
-For **varbinary(max)**, **varchar(max)**, **nvarchar(max)**, **xml**, and other large types, use PHP streams instead of materializing the whole value in memory:
+For **varbinary(max)**, **varchar(max)**, **nvarchar(max)**, and **xml** values, read the value as a PHP stream instead of a string:
 
 ```php
 <?php
@@ -348,70 +360,72 @@ $stmt->execute([$id]);
 $stmt->bindColumn("PhotoBlob", $photo, PDO::PARAM_LOB);
 $stmt->fetch(PDO::FETCH_BOUND);
 
-// $photo is a stream resource; write it directly to disk without loading it all
-$outFile = fopen("/tmp/photo.bin", "wb");
+// $photo is a stream. Copy it to a file in chunks.
+$outFile = fopen(tempnam(sys_get_temp_dir(), "photo-"), "wb");
 stream_copy_to_stream($photo, $outFile);
 fclose($outFile);
 ```
 
-For inserting or updating with large values, use `SendStreamParamsAtExec=false` in SQLSRV to send stream data in chunks after `sqlsrv_execute()`. For details, see [Send data as a stream](how-to-send-data-as-a-stream.md).
+To send a large value, bind a stream as the parameter. In SQLSRV, set `SendStreamParamsAtExec` to `0` and call `sqlsrv_send_stream_data` to send the data in chunks after `sqlsrv_execute`. For more information, see [Send data as a stream](how-to-send-data-as-a-stream.md).
 
 ## Set appropriate timeouts
 
-Timeouts are performance settings as much as reliability settings. Long-hanging queries hold pool connections and starve other requests.
+A query that runs too long holds its connection and the PHP worker that's waiting for it. Timeouts limit that.
 
 ### Statement timeout
 
-Set a per-statement time limit so a runaway query doesn't hold a pool connection indefinitely. For PDO_SQLSRV:
+The default statement timeout is `0`, which means no limit. Set a limit so a runaway query doesn't hold the connection. For PDO_SQLSRV:
 
 ```php
 <?php
-$stmt = $conn->prepare("SELECT ... FROM dbo.HugeTable ...");
+$stmt = $conn->prepare("SELECT OrderID, Total FROM dbo.Orders");
 $stmt->setAttribute(PDO::SQLSRV_ATTR_QUERY_TIMEOUT, 30); // seconds
 $stmt->execute();
 ```
 
+When the limit is reached, the query fails with SQLSTATE `HYT00` and the message `Query timeout expired`. You can also set `PDO::SQLSRV_ATTR_QUERY_TIMEOUT` on the connection to apply it to every statement.
+
 For SQLSRV, pass `"QueryTimeout" => 30` in the options array to [`sqlsrv_query`](sqlsrv-query.md) or [`sqlsrv_prepare`](sqlsrv-prepare.md).
 
-Set a value that matches your workload. For a synchronous web request, 15 to 30 seconds is typical. For a background batch job, several minutes might be reasonable. Never set the timeout to zero (unlimited) in a web request.
+Choose a value that matches how long the caller can wait. A web request needs a shorter limit than a background job.
 
 ### Login timeout
 
-`LoginTimeout` in the connection string controls how long the driver waits to establish a connection. Set an explicit value when connecting to Azure SQL Database or Azure SQL Managed Instance so cold starts and failover-group failovers don't hang the client indefinitely. Values from 30 to 90 seconds work well for most cloud workloads. For details on sizing `LoginTimeout` against `ConnectRetryCount * ConnectRetryInterval` and the resulting failure modes, see [Connection timeout](troubleshooting-php-sql-driver.md#connection-timeout). For the option reference, see [Connection options](connection-options.md).
+`LoginTimeout` sets how many seconds the driver waits to connect. The ODBC driver default is 15 seconds. Set an explicit value for Azure SQL Database and Azure SQL Managed Instance, where a paused serverless database or a failover can make a connection take longer. For sizing `LoginTimeout` against `ConnectRetryCount` and `ConnectRetryInterval`, see [Connection timeout](troubleshooting-php-sql-driver.md#connection-timeout). For the option reference, see [Connection options](connection-options.md).
 
 ## Route read-only workloads to a replica
 
-For read-only queries against a database in an [Always On availability group](../../database-engine/availability-groups/windows/overview-of-always-on-availability-groups-sql-server.md), Azure SQL Managed Instance, or Azure SQL Database with a read scale-out or geo-replica, add `ApplicationIntent=ReadOnly` to your connection string:
+For read-only queries against a database in an [Always On availability group](../../database-engine/availability-groups/windows/overview-of-always-on-availability-groups-sql-server.md), Azure SQL Managed Instance, or Azure SQL Database with read scale-out or a geo-replica, add `ApplicationIntent=ReadOnly` to the connection string:
 
 ```php
 <?php
 $dsn = "sqlsrv:Server=<listener>;Database=<database>;" .
-       "Encrypt=true;ApplicationIntent=ReadOnly";
+       "Encrypt=yes;ApplicationIntent=ReadOnly";
 ```
 
-Read-only routing sends the connection to a synchronized secondary replica, offloading work from the primary. Combine with `MultiSubnetFailover=true` for the fastest connection to multi-subnet availability group listeners.
+Read-only routing sends the connection to a readable secondary replica, which takes read work off the primary. For an availability group listener on more than one subnet, also set `MultiSubnetFailover=yes`. For per-target support and a sample, see [High availability and disaster recovery](php-driver-for-sql-server-support-for-high-availability-disaster-recovery.md).
 
 ## Observe performance from the server
 
-Client-side timing only tells you how long a query took end to end. To find out *why* it was slow, use SQL Server's built-in diagnostics.
+Client-side timing tells you how long a query took end to end. To find out why it was slow, use the server's diagnostics.
 
 ### Query Store
 
-Query Store captures execution plans, runtime statistics, and wait stats for every query on the database. It's enabled by default on Azure SQL Database, Azure SQL Managed Instance, and SQL database in Fabric. On SQL Server, enable it per database:
+Query Store captures execution plans, runtime statistics, and wait statistics for each query in a database. It's on by default for new databases in SQL Server 2022 and later versions, Azure SQL Database, and Azure SQL Managed Instance. To turn it on for another database:
 
 ```sql
 ALTER DATABASE <database_name> SET QUERY_STORE = ON;
 ```
 
-Then use SQL Server Management Studio's **Query Store** reports to find your slowest and most frequently executed queries. See [Monitoring performance with the Query Store](../../relational-databases/performance/monitoring-performance-by-using-the-query-store.md).
+Then use the **Query Store** reports in SQL Server Management Studio to find your slowest and most frequent queries. For more information, see [Monitor performance by using the Query Store](../../relational-databases/performance/monitoring-performance-by-using-the-query-store.md).
 
 ### Azure SQL Query Performance Insight
 
-For Azure SQL Database, the Azure portal's Query Performance Insight automatically shows the top resource-consuming queries without any configuration. For more information, see [Query Performance Insight for Azure SQL Database](/azure/azure-sql/database/query-performance-insight-use).
+For Azure SQL Database, Query Performance Insight in the Azure portal shows the queries that use the most resources, with no setup. For more information, see [Query Performance Insight for Azure SQL Database](/azure/azure-sql/database/query-performance-insight-use).
 
 ### SET STATISTICS for one-time investigation
 
-For a single query that you want to profile, run it in SQL Server Management Studio with statistics turned on:
+To profile a single query, run it in SQL Server Management Studio with statistics turned on:
 
 ```sql
 SET STATISTICS TIME ON;
@@ -420,40 +434,42 @@ SET STATISTICS IO ON;
 -- your query here
 ```
 
-High logical reads almost always mean a missing or unusable index. High CPU time with low logical reads usually means a bad plan (parameter sniffing, an implicit conversion that prevents index use, or a scalar function that prevents parallelism).
+High logical reads often point to a missing or unusable index. High CPU time with low logical reads often points to a poor plan, for example from parameter sniffing, an implicit conversion that prevents an index seek, or a scalar function that prevents parallelism.
 
 ### Extended Events for driver-level tracing
 
-To see exactly what the driver sends to SQL Server (including the actual parameter values that it interpolates), capture an [Extended Events](../../relational-databases/extended-events/extended-events.md) session by using the `rpc_completed` and `sql_batch_completed` events.
+To see the statements and parameter values that SQL Server receives from the driver, capture the `rpc_completed` and `sql_batch_completed` events in an [Extended Events](../../relational-databases/extended-events/extended-events.md) session. For client-side logging and ODBC tracing, see [Log activity](logging-activity.md).
 
 ## Performance checklist
 
-Use this checklist as a pre-deployment review of any PHP application that connects to SQL Server:
+Use this checklist to review a PHP application that connects to SQL Server before you deploy it:
 
 | Area | Check | Reference |
 | --- | --- | --- |
-| Connection | Connection pooling is enabled and configured for the platform | [Manage connections efficiently](#manage-connections-efficiently) |
-| Connection | The application reuses connections within a request and doesn't open connections per query | [Reuse the connection within a request](#reuse-the-connection-within-a-request) |
-| Connection | `LoginTimeout` covers cold starts and failover for Azure SQL | [Login timeout](#login-timeout) |
-| Query | Queries select only the columns needed, no `SELECT *` | [Select only the columns you use](#select-only-the-columns-you-use) |
-| Query | Filtering happens in SQL, not in PHP with `array_filter` | [Fetch only the rows you need](#fetch-only-the-rows-you-need) |
-| Query | Large result sets are paginated with `OFFSET ... FETCH` | [Paginate large result sets](#paginate-large-result-sets) |
-| Query | Stored procedures set `SET NOCOUNT ON` | [Prefer `SET NOCOUNT ON`](#prefer-set-nocount-on-in-stored-procedures-and-batches) |
-| Inserts | Bulk inserts use table-valued parameters, not per-row loops | [Insert data efficiently](#insert-data-efficiently) |
-| Statements | `PDO::ATTR_EMULATE_PREPARES` is set to `false` | [Prefer native prepares](#prefer-native-prepares) |
-| Statements | The application reuses prepared statements across executions | [Reuse prepared statements](#reuse-prepared-statements) |
-| Cursors | The application uses the default forward-only cursor unless buffering is needed | [Manage cursors and memory](#manage-cursors-and-memory) |
-| Memory | Large binary and character values are streamed, not materialized | [Stream large binary and character values](#stream-large-binary-and-character-values) |
-| Timeouts | Statement timeout is set on all user-facing queries | [Statement timeout](#statement-timeout) |
-| Routing | Read-only workloads set `ApplicationIntent=ReadOnly` where a replica exists | [Route read-only workloads](#route-read-only-workloads-to-a-replica) |
-| Observability | Query Store is enabled and reviewed regularly | [Query Store](#query-store) |
+| Connection | Connection pooling is on and configured for the platform. | [Manage connections efficiently](#manage-connections-efficiently) |
+| Connection | The application opens one connection per request, not one per query. | [Reuse the connection within a request](#reuse-the-connection-within-a-request) |
+| Connection | `LoginTimeout` is set for Azure SQL targets. | [Login timeout](#login-timeout) |
+| Query | Queries name the columns they need instead of `SELECT *`. | [Select only the columns you use](#select-only-the-columns-you-use) |
+| Query | Filtering happens in SQL, not in PHP with `array_filter`. | [Fetch only the rows you need](#fetch-only-the-rows-you-need) |
+| Query | Large result sets are paginated with `OFFSET ... FETCH`. | [Paginate large result sets](#paginate-large-result-sets) |
+| Query | Stored procedures set `SET NOCOUNT ON`. | [Prefer `SET NOCOUNT ON`](#prefer-set-nocount-on-in-stored-procedures-and-batches) |
+| Inserts | Bulk inserts use table-valued parameters, not one `INSERT` per row. | [Insert data efficiently](#insert-data-efficiently) |
+| Statements | `PDO::ATTR_EMULATE_PREPARES` stays `false`, the default. | [Prefer native prepares](#prefer-native-prepares) |
+| Statements | The application reuses prepared statements across executions. | [Reuse prepared statements](#reuse-prepared-statements) |
+| Cursors | Reads use the default forward-only cursor unless buffering is needed. | [Manage cursors and memory](#manage-cursors-and-memory) |
+| Memory | Large binary and character values are streamed. | [Stream large binary and character values](#stream-large-binary-and-character-values) |
+| Timeouts | User-facing queries have a statement timeout. | [Statement timeout](#statement-timeout) |
+| Routing | Read-only workloads set `ApplicationIntent=ReadOnly` where a replica exists. | [Route read-only workloads](#route-read-only-workloads-to-a-replica) |
+| Observability | Query Store is on and reviewed. | [Query Store](#query-store) |
 
 ## Related content
 
 - [Connection pooling](connection-pooling-microsoft-drivers-for-php-for-sql-server.md)
 - [Connection options](connection-options.md)
+- [Multiple Active Result Sets (MARS)](how-to-disable-multiple-active-resultsets-mars.md)
 - [Cursor types (PDO_SQLSRV)](cursor-types-pdo-sqlsrv-driver.md)
 - [Cursor types (SQLSRV)](cursor-types-sqlsrv-driver.md)
 - [Use table-valued parameters](use-table-valued-parameters.md)
-- [Troubleshooting](troubleshooting-php-sql-driver.md)
-- [Monitoring performance with the Query Store](../../relational-databases/performance/monitoring-performance-by-using-the-query-store.md)
+- [Log activity](logging-activity.md)
+- [Troubleshoot the Microsoft Drivers for PHP for SQL Server](troubleshooting-php-sql-driver.md)
+- [Monitor performance by using the Query Store](../../relational-databases/performance/monitoring-performance-by-using-the-query-store.md)

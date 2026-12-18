@@ -112,7 +112,7 @@ monikerRange: ">=sql-server-ver16"
   
 ## Improved Manageability  
   
- Improvements in manageability help to lower maintenance costs and positively impact your return on investment (ROI). These improvements include transaction log maintenance and improvements to security, and the following new features.  
+ Improvements in manageability help to lower maintenance costs and positively affect your return on investment (ROI). These improvements include transaction log maintenance and improvements to security, and the following new features.  
   
 -   Using attribute names that are longer than 50 characters.  
   
@@ -225,7 +225,8 @@ monikerRange: ">=sql-server-ver16"
 
 [!INCLUDE[get-help-options](../includes/paragraph-content/get-help-options.md)]
 
-## See Also  
- [Master Data Services and Data Quality Services Features Support](master-data-services-and-data-quality-services-features-support.md)  
- [Deprecated Features of Master Data Services](../master-data-services/deprecated-master-data-services-features.md)  
- [Discontinued Features of Master Data Services](../master-data-services/discontinued-master-data-services-features.md)
+## Related content
+
+- [Master Data Services and Data Quality Services Features Support](master-data-services-and-data-quality-services-features-support.md)
+- [Deprecated Features of Master Data Services](deprecated-master-data-services-features.md)
+- [Discontinued Features of Master Data Services](discontinued-master-data-services-features.md)

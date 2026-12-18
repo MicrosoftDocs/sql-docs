@@ -3,8 +3,8 @@ title: Use Next-gen General Purpose service tier
 description: Learn how to use the Next-gen General Purpose service tier in Azure SQL Managed Instance, which is an architectural upgrade to the existing General Purpose service tier that can be used for new and existing instances.
 author: urosmil
 ms.author: urmilano
-ms.reviewer: wiassaf, mathoma
-ms.date: 08/10/2026
+ms.reviewer: wiassaf
+ms.date: 11/02/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: service-overview
 ms.topic: how-to
@@ -43,7 +43,7 @@ You can deploy new instances using the Next-gen General Purpose service tier upg
 You can use the Next-gen General Purpose tier upgrade for new instances when you deploy them in the Azure portal. To do so, follow these steps:
 
 1. Go to the [Create Azure SQL Managed Instance](https://portal.azure.com/#create/Microsoft.SQLManagedInstance) pane in the Azure portal.
-2. On the **Networking** tab, under **Virtual network / subnet**, select a subnet from the dropdown.
+2. On the **Networking** tab, under **Virtual network / subnet**, select a subnet from the dropdown list.
 3. On the **Basics** tab, select **Configure Managed Instance** under **Compute + storage** to open the **Compute + storage** pane:
 
    :::image type="content" source="media/service-tiers-next-gen-general-purpose-use/new-instance-configure.png" alt-text="Screenshot of the Create Azure SQL Managed Instance page in the Azure portal, with Configure Managed Instance selected.":::
@@ -105,7 +105,9 @@ az sql mi create \
 
 ## Remarks
 
-- Zone redundancy for the Next-gen General Purpose service tier is currently in preview. The preview also supports flexible memory for zone-redundant instances on Premium-series hardware. For more information, see [availability through local and zone redundancy](high-availability-sla-local-zone-redundancy.md) and [flexible memory](resource-limits.md#flexible-memory).
+- Zone redundancy for the next-gen General Purpose service tier is generally available. For more information, see [availability through local and zone redundancy](high-availability-sla-local-zone-redundancy.md).
+- Use [flexible memory](resource-limits.md#flexible-memory) to adjust instance memory without changing the number of vCores.
+- Next-gen General Purpose zone redundancy requires Azure Elastic SAN zone-redundant storage (ZRS). It isn't available in some multi-zone regions that support zone redundancy for SQL Managed Instance. For Elastic SAN ZRS availability, see [Create and deploy an Azure Elastic SAN](/azure/storage/elastic-san/elastic-san-create#limitations).
 
 ## Related content
 

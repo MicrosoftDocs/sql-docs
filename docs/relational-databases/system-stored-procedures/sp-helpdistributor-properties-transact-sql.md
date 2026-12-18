@@ -1,9 +1,9 @@
 ---
 title: "sp_helpdistributor_properties (Transact-SQL)"
 description: "sp_helpdistributor_properties (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: replication
@@ -51,4 +51,4 @@ Only members of the **sysadmin** fixed server role, members of the **db_owner** 
 
 ## Related content
 
-- [sp_changedistributor_property (Transact-SQL)](sp-changedistributor-property-transact-sql.md)
+- [sys.sp_changedistributor_property (Transact-SQL)](sp-changedistributor-property-transact-sql.md)

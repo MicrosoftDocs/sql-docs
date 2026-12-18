@@ -1,9 +1,9 @@
 ---
 title: "Modify or Rename DML Triggers"
 description: Learn how to modify or rename a DML trigger in the Database Engine using SQL Server Management Studio or Transact-SQL.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: WilliamDAssafMSFT
+ms.author: wiassaf
+ms.reviewer: vanto
 ms.date: 08/08/2024
 ms.service: sql
 ms.topic: how-to
@@ -36,8 +36,8 @@ A DML trigger can also be modified to encrypt its definition.
 To view the dependencies of a trigger, you can use [!INCLUDE [ssManStudioFull](../../includes/ssmanstudiofull-md.md)] or the following function and catalog views:
 
 - [sys.sql_expression_dependencies](../system-catalog-views/sys-sql-expression-dependencies-transact-sql.md)
-- [sys.dm_sql_referenced_entities](../system-dynamic-management-views/sys-dm-sql-referenced-entities-transact-sql.md)
-- [sys.dm_sql_referencing_entities](../system-dynamic-management-views/sys-dm-sql-referencing-entities-transact-sql.md)
+- [sys.dm_sql_referenced_entities](../system-dynamic-management-objects/sys-dm-sql-referenced-entities-transact-sql.md)
+- [sys.dm_sql_referencing_entities](../system-dynamic-management-objects/sys-dm-sql-referencing-entities-transact-sql.md)
 
 ## Permissions
 
@@ -71,6 +71,11 @@ To alter a DML trigger requires `ALTER` permission on the table or view on which
 1. Copy and paste the following example into the query. Execute the first example to create a DML trigger that prints a user-defined message to the client when a user tries to add or change data in the `SalesPersonQuotaHistory` table. Execute the [ALTER TRIGGER](../../t-sql/statements/alter-trigger-transact-sql.md) statement to modify the trigger to fire only on `INSERT` activities. This trigger is helpful because it reminds the user that updates or inserts rows into this table to also notify the `Compensation` department.
 
    1. Create trigger.
+
+      ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+      > [!NOTE]
+      > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+      ::: moniker-end
 
       ```sql
       USE AdventureWorks2022;
@@ -129,11 +134,11 @@ GO
 - [ENABLE TRIGGER (Transact-SQL)](../../t-sql/statements/enable-trigger-transact-sql.md)
 - [DISABLE TRIGGER (Transact-SQL)](../../t-sql/statements/disable-trigger-transact-sql.md)
 - [EVENTDATA (Transact-SQL)](../../t-sql/functions/eventdata-transact-sql.md)
-- [sp_rename (Transact-SQL)](../system-stored-procedures/sp-rename-transact-sql.md)
+- [sys.sp_rename (Transact-SQL)](../system-stored-procedures/sp-rename-transact-sql.md)
 - [ALTER TRIGGER (Transact-SQL)](../../t-sql/statements/alter-trigger-transact-sql.md)
 - [Get Information About DML Triggers](get-information-about-dml-triggers.md)
-- [sp_help (Transact-SQL)](../system-stored-procedures/sp-help-transact-sql.md)
-- [sp_helptrigger (Transact-SQL)](../system-stored-procedures/sp-helptrigger-transact-sql.md)
+- [sys.sp_help (Transact-SQL)](../system-stored-procedures/sp-help-transact-sql.md)
+- [sys.sp_helptrigger (Transact-SQL)](../system-stored-procedures/sp-helptrigger-transact-sql.md)
 - [sys.triggers (Transact-SQL)](../system-catalog-views/sys-triggers-transact-sql.md)
 - [sys.trigger_events (Transact-SQL)](../system-catalog-views/sys-trigger-events-transact-sql.md)
 - [sys.sql_modules (Transact-SQL)](../system-catalog-views/sys-sql-modules-transact-sql.md)
@@ -142,4 +147,3 @@ GO
 - [sys.server_trigger_events (Transact-SQL)](../system-catalog-views/sys-server-trigger-events-transact-sql.md)
 - [sys.server_sql_modules (Transact-SQL)](../system-catalog-views/sys-server-sql-modules-transact-sql.md)
 - [sys.server_assembly_modules (Transact-SQL)](../system-catalog-views/sys-server-assembly-modules-transact-sql.md)
-

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_sequence_get_range (Transact-SQL)"
 description: sp_sequence_get_range returns a range of sequence values from a sequence object.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -201,5 +201,4 @@ Console.WriteLine(firstValueInRange.Value);
 - [ALTER SEQUENCE (Transact-SQL)](../../t-sql/statements/alter-sequence-transact-sql.md)
 - [DROP SEQUENCE (Transact-SQL)](../../t-sql/statements/drop-sequence-transact-sql.md)
 - [NEXT VALUE FOR (Transact-SQL)](../../t-sql/functions/next-value-for-transact-sql.md)
-- [Sequence Numbers](../sequence-numbers/sequence-numbers.md)
-
+- [Sequence numbers](../sequence-numbers/sequence-numbers.md)

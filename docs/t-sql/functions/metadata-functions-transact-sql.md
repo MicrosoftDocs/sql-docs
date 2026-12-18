@@ -1,9 +1,9 @@
 ---
 title: "Metadata Functions (Transact-SQL)"
 description: "Metadata Functions (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 01/20/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -35,9 +35,9 @@ Find out where you're running (instance and database) and who you're running as 
 | [ORIGINAL_DB_NAME](original-db-name-transact-sql.md) | Returns the original database name before a restore sequence. |
 | [APP_NAME](app-name-transact-sql.md) | Returns the application name for the current session. |
 | [DATABASE_PRINCIPAL_ID](database-principal-id-transact-sql.md) | Returns the principal ID for a database security principal. |
-| [VERSION](version-transact-sql-metadata-functions.md) | Returns the version string for Azure Synapse Analytics and Analytics Platform System (PDW). |
+| [VERSION](version-transact-sql-metadata-functions.md) | Returns the version string for Azure Synapse Analytics. |
 
-<sup>1</sup> **Applies to**: Azure Synapse Analytics and Analytics Platform System (PDW) only
+<sup>1</sup> **Applies to**: Azure Synapse Analytics only
 
 ## Object identification and name resolution
 
@@ -51,7 +51,7 @@ Resolve IDs to names across objects and schemas, and parse multipart identifiers
 | [SCHEMA_ID](schema-id-transact-sql.md) | Returns a schema's ID. |
 | [SCHEMA_NAME](schema-name-transact-sql.md) | Returns a schema's name by ID. |
 | [PARSENAME](parsename-transact-sql.md) | Returns a part of a multipart object name (server, database, schema, object). |
-| [&#x40;&#x40;PROCID](procid-transact-sql.md) | Returns the ID of the currently executing stored procedure. |
+| [@@PROCID](procid-transact-sql.md) | Returns the ID of the currently executing stored procedure. |
 
 ## Object capabilities and programmability metadata
 

@@ -1,8 +1,8 @@
 ---
 title: "Start & stop a Replication Agent (SSMS)"
 description: Learn how to start an stop a Replication Agent in SQL Server Management Studio and Replication Monitor.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -63,6 +63,6 @@ monikerRange: ">=sql-server-2017"
   
 ## Related content
 
-- [Monitoring Replication](../../../relational-databases/replication/monitor/monitoring-replication.md)
-- [Replication Agent Executables Concepts](../../../relational-databases/replication/concepts/replication-agent-executables-concepts.md)
-- [Replication Agents Overview](../../../relational-databases/replication/agents/replication-agents-overview.md)
+- [Monitoring (Replication)](../monitor/monitoring-replication.md)
+- [Replication Agent Executables Concepts](../concepts/replication-agent-executables-concepts.md)
+- [Replication Agents Overview](replication-agents-overview.md)

@@ -1,8 +1,8 @@
 ---
 title: "sys.endpoint_webmethods (Transact-SQL)"
 description: sys.endpoint_webmethods contains a row for each SOAP method defined on a SOAP-enabled HTTP endpoint.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 02/05/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -46,7 +46,5 @@ Returns a row for each SOAP method defined on a SOAP-enabled HTTP endpoint. The 
 
 ## Related content
 
-- [Endpoints Catalog Views (Transact-SQL)](../../relational-databases/system-catalog-views/endpoints-catalog-views-transact-sql.md)
-- [Catalog Views (Transact-SQL)](../../relational-databases/system-catalog-views/catalog-views-transact-sql.md)  
-  
-  
+- [Endpoints Catalog Views (Transact-SQL)](endpoints-catalog-views-transact-sql.md)
+- [System catalog views (Transact-SQL)](catalog-views-transact-sql.md)

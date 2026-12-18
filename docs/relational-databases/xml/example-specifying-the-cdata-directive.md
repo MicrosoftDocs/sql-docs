@@ -1,9 +1,9 @@
 ---
 title: "Example: Specifying the CDATA Directive"
 description: View an example of how to specify the CDATA directive to wrap the specified data in a CDATA section.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -20,6 +20,9 @@ helpviewer_keywords:
 If the directive is set to **CDATA**, the contained data isn't entity encoded, but is put in the CDATA section. The **CDATA** attributes must be nameless.
 
 The following query wraps the product model summary description in a CDATA section.
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;
@@ -43,7 +46,6 @@ This is the result:
 </ProductModel>
 ```
 
-## See also
+## Related content
 
-- [Use EXPLICIT Mode with FOR XML](../../relational-databases/xml/use-explicit-mode-with-for-xml.md)
-
+- [Use EXPLICIT mode with FOR XML](use-explicit-mode-with-for-xml.md)

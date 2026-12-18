@@ -1,9 +1,9 @@
 ---
 title: "Create CLR Triggers"
 description: Learn how to create a user-defined trigger object inside SQL Server that is programmed in a CLR assembly.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: WilliamDAssafMSFT
+ms.author: wiassaf
+ms.reviewer: vanto
 ms.date: 12/27/2024
 ms.service: sql
 ms.topic: how-to
@@ -43,6 +43,6 @@ Executing CLR code is off by default in [!INCLUDE [ssNoVersion](../../includes/s
 
 ## Related content
 
-- [DML Triggers](dml-triggers.md)
+- [DML triggers](dml-triggers.md)
 - [Common language runtime (CLR) integration programming concepts](../clr-integration/common-language-runtime-clr-integration-programming-concepts.md)
 - [Data access from CLR database objects](../clr-integration/data-access/data-access-from-clr-database-objects.md)

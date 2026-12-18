@@ -1,8 +1,8 @@
 ---
 title: "Distributor Properties dialog box"
 description: Describe the different pages within the 'Distributor Properties' dialog box in SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -81,5 +81,5 @@ The **Publishers** page of the **Distributor Properties** dialog box allows you 
   
 ## Related content
 
-- [Configure Distribution](../../relational-databases/replication/configure-distribution.md)
-- [View and Modify Distributor and Publisher Properties](../../relational-databases/replication/view-and-modify-distributor-and-publisher-properties.md)
+- [Configure Distribution](configure-distribution.md)
+- [View and Modify Distributor and Publisher Properties](view-and-modify-distributor-and-publisher-properties.md)

@@ -1,9 +1,9 @@
 ---
 title: "xml data type and columns (SQL Server)"
 description: Learn about the advantages and limitations of the xml data type for storing XML data in SQL Server.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -185,7 +185,6 @@ Note the following general limitations that apply to the **xml** data type:
 
 - XML elements can be nested up to 128 levels.
 
-## See also
+## Related content
 
-- [Examples of Bulk Import and Export of XML Documents &#40;SQL Server&#41;](../../relational-databases/import-export/examples-of-bulk-import-and-export-of-xml-documents-sql-server.md)
-
+- [Examples of bulk import and export of XML documents (SQL Server)](../import-export/examples-of-bulk-import-and-export-of-xml-documents-sql-server.md)

@@ -4,7 +4,7 @@ titleSuffix: Azure SQL Managed Instance
 description: Learn how to create instance pools for Azure SQL Managed Instance, a feature that lets you share resources for multiple instances, and provides a convenient and cost-efficient way to migrate smaller SQL Server databases to the cloud at scale. Create your instance pool by using the Azure portal, PowerShell, or the Azure CLI.
 author: MladjoA
 ms.author: mlandzic
-ms.reviewer: mathoma, randolphwest
+ms.reviewer: vanto
 ms.date: 03/18/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: deployment-configuration
@@ -12,7 +12,6 @@ ms.topic: how-to
 ms.custom:
   - devx-track-azurepowershell
   - devx-track-azurecli
-  - ignite-2024
   - sfi-image-nochange
 ---
 # Create an instance pool - Azure SQL Managed Instance
@@ -602,6 +601,10 @@ To create a new support request in the Azure portal, follow these steps:
 1. Select **Next** on the subsequent pages until you're able to **Create** your support request.
 
 To create larger SQL Managed Instance deployments (with or without instance pools), you might need to obtain a larger regional quota. For more information, see [Request quota increase](../database/quota-increase-request.md). The deployment logic for instance pools compares total vCore consumption *at the pool level* against your quota to determine whether you're allowed to create new resources without further increasing your quota.
+
+## Manage license types at scale
+
+[!INCLUDE [manage-sql-license-types-at-scale](../../docs/includes/manage-sql-license-types-at-scale.md)]
 
 ## Related content
 

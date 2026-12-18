@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_db_log_space_usage (Transact-SQL)"
 description: "The sys.dm_db_log_space_usage dynamic management view returns space usage information for the transaction log."
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 09/07/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -62,9 +62,9 @@ FROM sys.dm_db_log_space_usage;
 
 ## Related content
 
-- [System dynamic management views](system-dynamic-management-objects.md)
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
 - [Database related dynamic management views (Transact-SQL)](database-related-dynamic-management-views-transact-sql.md)
-- [sys.dm_db_file_space_usage](sys-dm-db-file-space-usage-transact-sql.md)
+- [sys.dm_db_file_space_usage (Transact-SQL)](sys-dm-db-file-space-usage-transact-sql.md)
 - [sys.dm_db_task_space_usage (Transact-SQL)](sys-dm-db-task-space-usage-transact-sql.md)
 - [sys.dm_db_session_space_usage (Transact-SQL)](sys-dm-db-session-space-usage-transact-sql.md)
 - [sys.dm_db_log_info (Transact-SQL)](sys-dm-db-log-info-transact-sql.md)

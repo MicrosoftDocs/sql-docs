@@ -1,8 +1,8 @@
 ---
 title: "Delete User-defined Functions"
 description: "Delete User-defined Functions"
-author: rwestMSFT
-ms.author: randolphwest
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.date: "06/28/2022"
 ms.service: sql
 ms.topic: language-reference
@@ -54,6 +54,11 @@ Requires ALTER permission on the schema to which the function belongs, or CONTRO
 
    The following code sample creates a user-defined function:
 
+   ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+   > [!NOTE]
+   > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+   ::: moniker-end
+
    ```sql
    -- creates function called "Sales.ufn_SalesByStore"
    USE AdventureWorks2022;
@@ -86,7 +91,6 @@ Requires ALTER permission on the schema to which the function belongs, or CONTRO
    GO
    ```
 
-## See also
+## Related content
 
-- [DROP FUNCTION &#40;Transact-SQL&#41;](../../t-sql/statements/drop-function-transact-sql.md)
-
+- [DROP FUNCTION (Transact-SQL)](../../t-sql/statements/drop-function-transact-sql.md)

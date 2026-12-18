@@ -3,7 +3,7 @@ title: "Work with SSMA for Db2 console (Db2ToSQL)"
 description: Learn about working with SSMA for Db2 Console (Db2ToSQL)
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 09/24/2024
 ms.service: sql
 ms.subservice: ssma
@@ -32,4 +32,4 @@ This section explains the procedure to migrate the Db2 database using the SSMA c
 
 ## Related content
 
-- [Get Started with SSMA for Db2 Console](getting-started-with-ssma-for-db2-console-db2tosql.md)
+- [Get started with SSMA for Db2 console](getting-started-with-ssma-for-db2-console-db2tosql.md)

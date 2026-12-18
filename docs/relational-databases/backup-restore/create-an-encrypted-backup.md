@@ -1,9 +1,9 @@
 ---
 title: "Create an encrypted backup"
 description: This article shows you how to create an encrypted backup in SQL Server using Transact-SQL. You can back up to disk or to Azure Storage.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dnethi
+ms.author: dinethi
+ms.reviewer: vanto
 ms.date: 04/25/2024
 ms.service: sql
 ms.subservice: backup-restore
@@ -124,5 +124,5 @@ GO
 ## Related content
 
 - [Restore a Database Backup Using SSMS](restore-a-database-backup-using-ssms.md)
-- [Encryption Hierarchy](../security/encryption/encryption-hierarchy.md)
+- [Encryption hierarchy](../security/encryption/encryption-hierarchy.md)
 - [Backup overview (SQL Server)](backup-overview-sql-server.md)

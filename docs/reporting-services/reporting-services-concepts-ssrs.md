@@ -113,7 +113,7 @@ You create Reporting Services mobile reports (.rsmobile files) in SQL Server Mob
   
  Use data regions to enable common data visualizations: numbers and text in a table, matrix, or list; graphical displays in a chart or gauge; and geographic displays against a map. Tables, matrices, and lists are all based on the tablix data region, which expands as needed to display all the data from the dataset. A tablix data region supports multiple row and column groups and both static and dynamic rows and columns. A chart displays multiple series and category groups in various chart formats. A gauge displays a single value or an aggregated value for a dataset. A map displays spatial data as map elements that can vary in appearance based on aggregated data from a dataset.  
   
--   **Table.** A table is a data region that presents data row by row. Table columns are static: you determine the number of columns when you design your report. Table rows are dynamic: they expand downwards to accommodate the data. You can add groups to tables, which organize data by selected fields or expressions. For more information, see [Tables, matrices, and lists (Report Builder and SSRS)](./report-design/tables-matrices-and-lists-report-builder-and-ssrs.md).  
+-   **Table.** A table is a data region that presents data row by row. Table columns are static: you determine the number of columns when you design your report. Table rows are dynamic: they expand downward to accommodate the data. You can add groups to tables, which organize data by selected fields or expressions. For more information, see [Tables, matrices, and lists (Report Builder and SSRS)](./report-design/tables-matrices-and-lists-report-builder-and-ssrs.md).  
   
 -   **Matrix.** A matrix is also known as a crosstab. A matrix data region contains both dynamic columns and rows: they expand to accommodate the data. A matrix can have dynamic columns and rows and static columns and rows. Columns or rows can contain other columns or rows, and can be used to group data. For more information, see [Tables, matrices, and lists (Report Builder and SSRS)](./report-design/tables-matrices-and-lists-report-builder-and-ssrs.md).  
   
@@ -204,6 +204,6 @@ You create Reporting Services mobile reports (.rsmobile files) in SQL Server Mob
   
 ## Related content
 
-- [Reporting Services features and tasks &#40;SSRS&#41;](../reporting-services/reporting-services-features-and-tasks-ssrs.md)
-- [Technical reference &#40;SSRS&#41;](../reporting-services/technical-reference-ssrs.md)
-- [Reporting Services &#40;SSRS&#41;](../reporting-services/create-deploy-and-manage-mobile-and-paginated-reports.md)
+- [Reporting Services features and tasks (SSRS)](reporting-services-features-and-tasks-ssrs.md)
+- [Technical reference (SSRS)](technical-reference-ssrs.md)
+- [What is SQL Server Reporting Services (SSRS)?](create-deploy-and-manage-mobile-and-paginated-reports.md)

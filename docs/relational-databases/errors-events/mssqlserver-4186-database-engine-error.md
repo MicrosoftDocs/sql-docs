@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_4186"
 description: "MSSQLSERVER_4186"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -98,6 +98,6 @@ Error 4186 can be corrected in one of the following ways:
   
 -   Remove the column from the OUTPUT clause.  
   
-## See Also  
-[OUTPUT Clause &#40;Transact-SQL&#41;](~/t-sql/queries/output-clause-transact-sql.md)  
-  
+## Related content
+
+- [OUTPUT clause (Transact-SQL)](../../t-sql/queries/output-clause-transact-sql.md)

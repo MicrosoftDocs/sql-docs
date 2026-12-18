@@ -17,6 +17,9 @@ monikerRange: ">=sql-server-ver16 || =azuresqldb-mi-current || =azuresqldb-curre
 
 [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] (Beginning with [!INCLUDE [sssql22-md](../../../includes/sssql22-md.md)]), Azure SQL Database, and Azure SQL Managed Instance support Transport Layer Security (TLS) 1.3 when Tabular Data Stream (TDS) 8.0 is used.
 
+> [!NOTE]
+   > On Linux, TLS 1.3 support is available starting with [!INCLUDE [sssql25-md](../../../includes/sssql25-md.md)]. [!INCLUDE [sssql22-md](../../../includes/sssql22-md.md)] and earlier versions on Linux don't support TLS 1.3.
+ 
 > [!IMPORTANT]
 > Even with TLS 1.3 support for TDS connections, TLS 1.2 is still required for starting up [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] satellite services. Don't disable TLS 1.2 on the machine.
 
@@ -91,7 +94,7 @@ SQL Server 2025 introduces secure-by-default configurations for several features
 
 - **Linked servers**: Uses Microsoft OLE DB Driver for SQL Server version 19 with `Encrypt=Mandatory` by default. The encryption parameter must be specified in the connection string when targeting another SQL Server instance.
 
-- **Log shipping**: Uses Microsoft OLE DB Driver for SQL Server version 19 with `Encrypt=Mandatory` and requires valid server certificates. When performing an in-place upgrade from a lower version, which doesn't support the latest security configurations, if encryption settings aren't explicitly overridden with a more secure option, log shipping will use `TrustServerCertificate=Yes` to allow for backwards compatibility. To enforce TLS 1.3 and `Encrypt=Strict` with TDS 8.0 after upgrading, drop and recreate the topology with the updated parameters in the log shipping stored procedures.
+- **Log shipping**: Uses Microsoft OLE DB Driver for SQL Server version 19 with `Encrypt=Mandatory` and requires valid server certificates. When performing an in-place upgrade from a lower version, which doesn't support the latest security configurations, if encryption settings aren't explicitly overridden with a more secure option, log shipping will use `TrustServerCertificate=Yes` to allow for backward compatibility. To enforce TLS 1.3 and `Encrypt=Strict` with TDS 8.0 after upgrading, drop and recreate the topology with the updated parameters in the log shipping stored procedures.
 
 - **Replication**: (Transactional, Snapshot, Merge) Uses Microsoft OLE DB Driver for SQL Server version 19 with `Encrypt=Mandatory` and requires valid certificates with `TrustServerCertificate=False`.
 
@@ -116,4 +119,3 @@ SQL Server 2025 introduces secure-by-default configurations for several features
 - [TDS 8.0](tds-8.md)
 - [Connect to SQL Server with strict encryption](connect-with-strict-encryption.md)
 - [Configure TLS 1.3](connect-with-tls-1-3.md)
-

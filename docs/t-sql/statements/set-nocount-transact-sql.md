@@ -3,7 +3,7 @@ title: "SET NOCOUNT (Transact-SQL)"
 description: Controls whether a message that shows the number of rows affected by a Transact-SQL statement or stored procedure is returned after the result set.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: jopilov, randolphwest
+ms.reviewer: jopilov
 ms.date: 06/07/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -27,7 +27,7 @@ monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 |
 ---
 # SET NOCOUNT (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricdw-fabricsqldb.md)]
 
 Controls whether a message that shows the number of rows affected by a [!INCLUDE [tsql](../../includes/tsql-md.md)] statement or stored procedure is returned after the result set. This message is an extra result set.
 
@@ -68,6 +68,11 @@ Requires membership in the **public** role.
 
 The following example prevents the message about the number of rows affected from being displayed. In the following example, `(5 rows affected)` is only returned to clients from the first `SELECT` statement.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -99,4 +104,3 @@ GO
 
 - [@@ROWCOUNT (Transact-SQL)](../functions/rowcount-transact-sql.md)
 - [SET Statements (Transact-SQL)](set-statements-transact-sql.md)
-

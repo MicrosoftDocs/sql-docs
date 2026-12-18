@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_addmergefilter (Transact-SQL)"
 description: Adds a new merge filter to create a partition based on a join with another table.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -136,7 +136,7 @@ Only members of the **sysadmin** fixed server role or **db_owner** fixed databas
 - [Define an Article](../replication/publish/define-an-article.md)
 - [Define and Modify a Join Filter Between Merge Articles](../replication/publish/define-and-modify-a-join-filter-between-merge-articles.md)
 - [Join Filters](../replication/merge/join-filters.md)
-- [sp_changemergefilter (Transact-SQL)](sp-changemergefilter-transact-sql.md)
-- [sp_dropmergefilter (Transact-SQL)](sp-dropmergefilter-transact-sql.md)
-- [sp_helpmergefilter (Transact-SQL)](sp-helpmergefilter-transact-sql.md)
+- [sys.sp_changemergefilter (Transact-SQL)](sp-changemergefilter-transact-sql.md)
+- [sys.sp_dropmergefilter (Transact-SQL)](sp-dropmergefilter-transact-sql.md)
+- [sys.sp_helpmergefilter (Transact-SQL)](sp-helpmergefilter-transact-sql.md)
 - [Replication stored procedures (Transact-SQL)](replication-stored-procedures-transact-sql.md)

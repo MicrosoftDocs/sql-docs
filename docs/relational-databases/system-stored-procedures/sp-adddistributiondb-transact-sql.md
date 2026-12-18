@@ -1,10 +1,10 @@
 ---
 title: "sys.sp_adddistributiondb (Transact-SQL)"
 description: Creates a new distribution database and installs the Distributor schema.
-author: mashamsft
-ms.author: mathoma
-ms.reviewer: randolphwest
-ms.date: 06/19/2026
+author: MladjoA
+ms.author: mlandzic
+ms.reviewer: WilliamDAssafMSFT
+ms.date: 11/08/2026
 ms.service: sql
 ms.subservice: replication
 ms.topic: "reference"
@@ -96,6 +96,7 @@ The security mode to use when connecting to the Distributor. *@security_mode* is
 
 - `0` specifies [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] authentication
 - `1` specifies Windows authentication
+- `5` specifies Microsoft Entra authentication by using default managed identity of the resource connecting to it. This value is applicable only when both Distributor and the resource connecting to it are Azure SQL Managed Instance resources.
 
 #### [ @login = ] N'*login*'
 
@@ -209,8 +210,8 @@ Only members of the **sysadmin** fixed server role can execute `sp_adddistributi
 ## Related content
 
 - [Configure Publishing and Distribution](../replication/configure-publishing-and-distribution.md)
-- [sp_changedistributiondb (Transact-SQL)](sp-changedistributiondb-transact-sql.md)
-- [sp_dropdistributiondb (Transact-SQL)](sp-dropdistributiondb-transact-sql.md)
-- [sp_helpdistributiondb (Transact-SQL)](sp-helpdistributiondb-transact-sql.md)
+- [sys.sp_changedistributiondb (Transact-SQL)](sp-changedistributiondb-transact-sql.md)
+- [sys.sp_dropdistributiondb (Transact-SQL)](sp-dropdistributiondb-transact-sql.md)
+- [sys.sp_helpdistributiondb (Transact-SQL)](sp-helpdistributiondb-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
 - [Configure Distribution](../replication/configure-distribution.md)

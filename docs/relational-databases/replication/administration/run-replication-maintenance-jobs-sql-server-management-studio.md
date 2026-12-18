@@ -1,8 +1,8 @@
 ---
 title: "Run replication maintenance jobs (SSMS)"
 description: Learn how to start and stop replication maintenance jobs in SQL Server management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -69,6 +69,6 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Start and Stop a Replication Agent &#40;SQL Server Management Studio&#41;](../../../relational-databases/replication/agents/start-and-stop-a-replication-agent-sql-server-management-studio.md)
-- [View Information and Perform Tasks for a Publisher &#40;Replication Monitor&#41;](../../../relational-databases/replication/monitor/view-information-and-perform-tasks-replication-monitor.md)
-- [Replication Agent Administration](../../../relational-databases/replication/agents/replication-agent-administration.md)
+- [Start and Stop a Replication Agent (SQL Server Management Studio)](../agents/start-and-stop-a-replication-agent-sql-server-management-studio.md)
+- [View information and perform tasks using Replication Monitor](../monitor/view-information-and-perform-tasks-replication-monitor.md)
+- [Replication Agent Administration](../agents/replication-agent-administration.md)

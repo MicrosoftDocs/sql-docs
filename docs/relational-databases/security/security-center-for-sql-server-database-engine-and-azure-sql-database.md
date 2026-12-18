@@ -12,12 +12,12 @@ helpviewer_keywords:
   - "security [SQL Server]"
   - "database security [SQL Server]"
   - "databases [SQL Server], security"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
 ---
 
 # Security for SQL Server Database Engine and Azure SQL Database
 
-[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 This page provides links to help you locate the information that you need about security and protection in the [!INCLUDE [ssDEnoversion](../../includes/ssdenoversion-md.md)] and [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)].
 
@@ -96,9 +96,9 @@ Additional links for application programmers:
 - [SQL Server Certificates and Asymmetric Keys](sql-server-certificates-and-asymmetric-keys.md)
 - [SQL Server encryption](encryption/sql-server-encryption.md)
 - [Surface area configuration](surface-area-configuration.md)
-- [Strong Passwords](strong-passwords.md)
+- [Strong passwords](strong-passwords.md)
 - [TRUSTWORTHY database property](trustworthy-database-property.md)
 - [What's new in SQL Server 2019](../../sql-server/what-s-new-in-sql-server-2019.md)
-- [Protecting Your SQL Server Intellectual Property](protecting-your-sql-server-intellectual-property.md)
+- [Protecting your SQL Server intellectual property](protecting-your-sql-server-intellectual-property.md)
 
 [!INCLUDE [get-help-security](../../includes/get-help-security.md)]

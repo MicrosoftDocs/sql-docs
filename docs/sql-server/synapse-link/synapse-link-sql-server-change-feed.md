@@ -3,7 +3,7 @@ title: "Azure Synapse Link change feed for SQL Server 2022 and Azure SQL Databas
 description: Learn about the Azure Synapse Link for SQL change feed, introduced for SQL Server 2022 and Azure SQL Database, to allow for real-time analytics of data from SQL Server or Azure SQL Database to Azure Synapse.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: imotiwala
+ms.reviewer: imotiwala, nanikolic
 ms.date: 10/31/2025
 ms.service: sql
 ms.subservice: data-movement
@@ -81,7 +81,7 @@ For more information, see:
 ## Related content
 
 - [What is Azure Synapse Link for SQL?](/azure/synapse-analytics/synapse-link/sql-synapse-link-overview)
-- [What's new in SQL Server 2022?](../what-s-new-in-sql-server-2022.md)
+- [What's new in SQL Server 2022](../what-s-new-in-sql-server-2022.md)
 - [Azure Synapse Link for SQL Server](/azure/synapse-analytics/synapse-link/sql-server-2022-synapse-link)
 - [Azure Synapse Link for Azure SQL Database](/azure/synapse-analytics/synapse-link/sql-database-synapse-link)
 - [Azure Synapse Link for Azure Cosmos DB](/azure/cosmos-db/synapse-link)

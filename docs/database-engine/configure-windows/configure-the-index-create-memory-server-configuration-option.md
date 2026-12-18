@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: index create memory"
 description: Learn how to configure the index create memory option, to set the maximum amount of memory that SQL Server initially allocates for sort operations, when creating indexes.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -95,4 +95,4 @@ The setting takes effect immediately without restarting the server.
 - [RECONFIGURE (Transact-SQL)](../../t-sql/language-elements/reconfigure-transact-sql.md)
 - [Server memory configuration options](server-memory-server-configuration-options.md)
 - [Server configuration options](server-configuration-options-sql-server.md)
-- [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)

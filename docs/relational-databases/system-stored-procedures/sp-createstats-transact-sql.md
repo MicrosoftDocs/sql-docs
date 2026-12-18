@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_createstats (Transact-SQL)"
 description: Calls the CREATE STATISTICS Transact-SQL statement to create single-column statistics on columns that aren't already the first column in a statistics object.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -108,4 +108,3 @@ GO
 - [UPDATE STATISTICS (Transact-SQL)](../../t-sql/statements/update-statistics-transact-sql.md)
 - [Database Engine stored procedures (Transact-SQL)](database-engine-stored-procedures-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
-

@@ -3,7 +3,7 @@ title: Using PIVOT and UNPIVOT
 description: Learn about the Transact-SQL PIVOT and UNPIVOT relational operators. Use these operators on SELECT statements to change a table-valued expression into another table.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: wiassaf, randolphwest
+ms.reviewer: wiassaf
 ms.date: 02/24/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -25,18 +25,18 @@ helpviewer_keywords:
   - "rotating columns"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # FROM - Using PIVOT and UNPIVOT
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 You can use the `PIVOT` and `UNPIVOT` relational operators to change a table-valued expression into another table. `PIVOT` rotates a table-valued expression by turning the unique values from one column in the expression into multiple columns in the output. `PIVOT` also runs aggregations where they're required on any remaining column values that are wanted in the final output. `UNPIVOT` carries out the opposite operation to `PIVOT`, by rotating columns of a table-valued expression into column values.
 
 The syntax for `PIVOT` is easier and more readable than the syntax that might otherwise be specified in a complex series of `SELECT...CASE` statements. For a complete description of the syntax for `PIVOT`, see [FROM clause](from-transact-sql.md).
 
 > [!NOTE]
-> Repeated use of `PIVOT`/`UNPIVOT` within a single T-SQL statement can negatively impact query performance.
+> Repeated use of `PIVOT`/`UNPIVOT` within a single T-SQL statement can negatively affect query performance.
 
 [!INCLUDE [article-uses-adventureworks](../../includes/article-uses-adventureworks.md)]
 
@@ -117,6 +117,11 @@ FOR <output column for names of the pivot columns>
 
 The following code example produces a two-column table that has four rows.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -167,6 +172,11 @@ AverageCost                 5.0885      223.88      359.1082    NULL        949.
 ## Complex PIVOT example
 
 A common scenario where `PIVOT` can be useful is when you want to generate cross-tabulation reports to give a summary of the data. For example, suppose you want to query the `PurchaseOrderHeader` table in the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] sample database to determine the number of purchase orders placed by certain employees. The following query provides this report, ordered by vendor.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;
@@ -287,5 +297,5 @@ The `Sales.vSalesPersonSalesByFiscalYears` view in the [!INCLUDE [ssSampleDBobje
 
 ## Related content
 
-- [FROM clause (Transact-SQL)](from-transact-sql.md)
+- [FROM clause plus JOIN, APPLY, PIVOT (Transact-SQL)](from-transact-sql.md)
 - [CASE (Transact-SQL)](../language-elements/case-transact-sql.md)

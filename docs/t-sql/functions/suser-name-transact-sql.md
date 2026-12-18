@@ -3,7 +3,7 @@ title: "SUSER_NAME (Transact-SQL)"
 description: "SUSER_NAME returns the login identification name of the user."
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 10/04/2023
 ms.service: sql
 ms.subservice: t-sql
@@ -91,7 +91,7 @@ username@contoso.com
 
 - [USER_NAME (Transact-SQL)](user-name-transact-sql.md)
 - [SUSER_SNAME (Transact-SQL)](suser-sname-transact-sql.md)
-- [SUSER_ID (Transact-SQL)](../../t-sql/functions/suser-id-transact-sql.md)
+- [SUSER_ID (Transact-SQL)](suser-id-transact-sql.md)
 - [Principals (Database Engine)](../../relational-databases/security/authentication-access/principals-database-engine.md)
 - [sys.server_principals (Transact-SQL)](../../relational-databases/system-catalog-views/sys-server-principals-transact-sql.md)
 - [sys.sql_logins (Transact-SQL)](../../relational-databases/system-catalog-views/sys-sql-logins-transact-sql.md)

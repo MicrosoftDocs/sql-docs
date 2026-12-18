@@ -1,9 +1,9 @@
 ---
 title: "sys.dm_exec_function_stats (Transact-SQL)"
 description: sys.dm_exec_function_stats (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
-ms.date: "06/19/2023"
+author: dimitri-furman
+ms.author: dfurman
+ms.date: 11/02/2026
 ms.service: sql
 ms.subservice: system-objects
 ms.topic: reference
@@ -19,13 +19,14 @@ helpviewer_keywords:
 dev_langs:
   - "TSQL"
 monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+ai-usage: ai-assisted
 ---
 # sys.dm_exec_function_stats (Transact-SQL)
 [!INCLUDE [sqlserver2016-asdb-asdbmi-fabricsqldb](../../includes/applies-to-version/sqlserver2016-asdb-asdbmi-fabricsqldb.md)]
 
   Returns aggregate performance statistics for cached functions. The view returns one row for each cached function plan, and the lifetime of the row is as long as the function remains cached. When a  function is removed from the cache, the corresponding row is eliminated from this view. At that time, a Performance Statistics SQL trace event is raised similar to **sys.dm_exec_query_stats**. Returns information about scalar functions, including in-memory functions and CLR scalar functions. Does not return information about table valued functions, and about scalar functions that are inlined with [Scalar UDF Inlining](../user-defined-functions/scalar-udf-inlining.md).
   
- In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], dynamic management views cannot expose information that would impact database containment or expose information about other databases the user has access to. To avoid exposing this information, every row that contains data that doesn't belong to the connected tenant is filtered out.  
+ In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], dynamic management views cannot expose information that would affect database containment or expose information about other databases the user has access to. To avoid exposing this information, every row that contains data that doesn't belong to the connected tenant is filtered out.  
   
 > [!NOTE]
 > The results of **sys.dm_exec_function_stats**  may vary with each execution as the data only reflects finished queries, and not ones still in-flight. 
@@ -66,6 +67,10 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
 |**last_page_server_reads**|**bigint**|Number of page server reads performed the last time the function was executed.<br /><br /> **Applies To:** Azure SQL Database Hyperscale.|  
 |**min_page_server_reads**|**bigint**|Minimum number of page server reads that this function has ever performed during a single execution.<br /><br /> **Applies To:** Azure SQL Database Hyperscale.|  
 |**max_page_server_reads**|**bigint**|Maximum number of page server reads that this function has ever performed during a single execution.<br /><br /> **Applies To:** Azure SQL Database Hyperscale.|
+|**total_version_reads**|**bigint**|Total number of row versions read from all version stores by executions of this function since it was compiled. For more information, see [Version read metrics](../sql-server-transaction-locking-and-row-versioning-guide.md#version-read-metrics).<br /><br /> **Applies To:** [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].|
+|**last_version_reads**|**bigint**|Number of row versions read from all version stores the last time the function was executed.<br /><br /> **Applies To:** [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].|
+|**min_version_reads**|**bigint**|Minimum number of row versions that this function has ever read from all version stores during a single execution.<br /><br /> **Applies To:** [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].|
+|**max_version_reads**|**bigint**|Maximum number of row versions that this function has ever read from all version stores during a single execution.<br /><br /> **Applies To:** [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].|
   
 ## Permissions  
 
@@ -89,10 +94,10 @@ FROM sys.dm_exec_function_stats AS d
 ORDER BY [total_worker_time] DESC;  
 ```  
   
-## See Also  
- [Execution Related Dynamic Management Views and Functions &#40;Transact-SQL&#41;](execution-related-dynamic-management-views-and-functions-transact-sql.md)   
- [sys.dm_exec_sql_text &#40;Transact-SQL&#41;](sys-dm-exec-sql-text-transact-sql.md)   
- [sys.dm_exec_query_stats &#40;Transact-SQL&#41;](sys-dm-exec-query-stats-transact-sql.md)   
- 
- [sys.dm_exec_trigger_stats &#40;Transact-SQL&#41;](sys-dm-exec-trigger-stats-transact-sql.md)   
- [sys.dm_exec_procedure_stats &#40;Transact-SQL&#41;](sys-dm-exec-procedure-stats-transact-sql.md)
+## Related content
+
+- [Execution Related Dynamic Management Views and Functions (Transact-SQL)](execution-related-dynamic-management-views-and-functions-transact-sql.md)
+- [sys.dm_exec_sql_text (Transact-SQL)](sys-dm-exec-sql-text-transact-sql.md)
+- [sys.dm_exec_query_stats (Transact-SQL)](sys-dm-exec-query-stats-transact-sql.md)
+- [sys.dm_exec_trigger_stats (Transact-SQL)](sys-dm-exec-trigger-stats-transact-sql.md)
+- [sys.dm_exec_procedure_stats (Transact-SQL)](sys-dm-exec-procedure-stats-transact-sql.md)

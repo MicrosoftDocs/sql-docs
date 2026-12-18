@@ -21,17 +21,16 @@ monikerRange: ">=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-cu
 You can change resource pool settings by using [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)] or [!INCLUDE[tsql](../../includes/tsql-md.md)].
 
 <a id="BeforeYouBegin"></a>
-
 <a id="LimitationsRestrictions"></a>
 
-### Limitations
+## Limitations
 
 - The maximum CPU percentage must be equal to or higher than the minimum CPU percentage. The maximum memory percentage must be equal to or higher than the minimum memory percentage.
 - The sums of the minimum CPU percentages and minimum memory percentages for all resource pools must not exceed 100.
 
 <a id="Permissions"></a>
 
-### Permissions
+## Permissions
 
 Changing resource pool settings requires the `CONTROL SERVER` permission.
 
@@ -74,7 +73,7 @@ ALTER RESOURCE GOVERNOR RECONFIGURE;
 - [Delete a resource pool](delete-a-resource-pool.md)
 - [Resource governor workload group](resource-governor-workload-group.md)
 - [Resource governor classifier function](resource-governor-classifier-function.md)
-- [ALTER RESOURCE POOL](../../t-sql/statements/alter-resource-pool-transact-sql.md)
-- [ALTER RESOURCE GOVERNOR](../../t-sql/statements/alter-resource-governor-transact-sql.md)
-- [CREATE EXTERNAL RESOURCE POOL](../../t-sql/statements/create-external-resource-pool-transact-sql.md)
-- [ALTER EXTERNAL RESOURCE POOL](../../t-sql/statements/alter-external-resource-pool-transact-sql.md)
+- [ALTER RESOURCE POOL (Transact-SQL)](../../t-sql/statements/alter-resource-pool-transact-sql.md)
+- [ALTER RESOURCE GOVERNOR (Transact-SQL)](../../t-sql/statements/alter-resource-governor-transact-sql.md)
+- [CREATE EXTERNAL RESOURCE POOL (Transact-SQL)](../../t-sql/statements/create-external-resource-pool-transact-sql.md)
+- [ALTER EXTERNAL RESOURCE POOL (Transact-SQL)](../../t-sql/statements/alter-external-resource-pool-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_fts_outstanding_batches (Transact-SQL)"
 description: sys.dm_fts_outstanding_batches (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "02/27/2023"
 ms.service: sql
 ms.subservice: system-objects
@@ -60,6 +60,7 @@ SELECT database_id, table_id, COUNT(*) AS batch_count FROM sys.dm_fts_outstandin
 GO  
 ```  
   
-## See Also  
- [Full-Text Search and Semantic Search Dynamic Management Views and Functions &#40;Transact-SQL&#41;](full-text-and-semantic-search-dynamic-management-views-functions.md)   
- [Full-Text Search](../search/full-text-search.md)
+## Related content
+
+- [Full-text and semantic search dynamic management views and functions](full-text-and-semantic-search-dynamic-management-views-functions.md)
+- [Full-Text Search](../search/full-text-search.md)

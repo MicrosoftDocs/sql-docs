@@ -3,7 +3,7 @@ title: "Delete views"
 description: "Delete (drop) views in the Database Engine using SQL Server Management Studio or Transact-SQL."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 05/10/2023
 ms.service: sql
 ms.subservice: table-view-index
@@ -15,11 +15,11 @@ helpviewer_keywords:
   - "deleting views"
   - "views [SQL Server], deleting"
   - "removing views"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # Delete views
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 You can delete (drop) views in the [!INCLUDE [ssdenoversion-md](../../includes/ssdenoversion-md.md)] by using [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)] or [!INCLUDE[tsql](../../includes/tsql-md.md)]
 
@@ -52,6 +52,11 @@ Requires ALTER permission on SCHEMA or CONTROL permission on OBJECT.
 
 1. Copy and paste the following example into the query window and select **Execute**. The example deletes the specified view only if the view already exists.
 
+   ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+   > [!NOTE]
+   > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+   ::: moniker-end
+
    ```sql
    USE AdventureWorks2022;
    GO
@@ -71,7 +76,6 @@ Requires ALTER permission on SCHEMA or CONTROL permission on OBJECT.
    GO
    ```
 
-## Next steps
+## Related content
 
 - [DROP VIEW (Transact-SQL)](../../t-sql/statements/drop-view-transact-sql.md)
-

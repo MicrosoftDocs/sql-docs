@@ -1,8 +1,8 @@
 ---
 title: "SQL Server Multi-Subnet Clustering"
 description: Learn about configuring a SQL Server failover cluster instance in a multi-subnet environment, which provides disaster recovery in addition to high availability.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 08/25/2025
 ms.service: sql
 ms.subservice: failover-cluster-instance
@@ -79,14 +79,16 @@ Following are some examples of [!INCLUDE [ssNoVersion](../../../includes/ssnover
  > [!NOTE]  
  > If you're using multiple subnets and have a static DNS, you need to have a process in place to update the DNS record associated with the listener before you perform a failover. Otherwise the network name won't come online.
 
+## Configure SQL Server Agent for multi-subnet failover and failover cluster instances
+
+When you configure a multi-subnet failover cluster instance on a custom port (other than 1433), the initial SQL Server Agent connection uses `MultiSubnetFailover=Yes`. When you configure SQL Server Agent, consider using a local alias on each node to route to the non-default TCP port. For more information, see [Problem: SQL Server Agent can't connect to a multi-subnet failover cluster instance on a custom port](failover-cluster-troubleshooting.md#problem-sql-server-agent-cant-connect-to-a-multi-subnet-failover-cluster-instance-on-a-custom-port).
+
 <a id="RelatedContent"></a>
 
 ## Related content
 
-|Description|Article|
-|-------------------------|-----------|
-|Install a SQL Server failover cluster|[Create a new SQL Server failover cluster (Setup)](../install/create-a-new-sql-server-failover-cluster-setup.md)|
-|In-place upgrade of your existing SQL Server failover cluster|[Upgrade a SQL Server failover cluster instance (Setup)](upgrade-a-sql-server-failover-cluster-instance.md)|
-|Maintain your SQL Server failover cluster|[Add or remove nodes in a SQL Server failover cluster (Setup)](../install/add-or-remove-nodes-in-a-sql-server-failover-cluster-setup.md)|
-|Use the Failover Cluster Management snap-in to view Windows Server Failover Cluster events and logs|[View events and logs for a failover cluster](https://technet.microsoft.com/library/cc772342(WS.10).aspx)|
-|Use Windows PowerShell to create a log file for all nodes (or a specific node) in a Windows Server failover cluster|[Get-ClusterLog failover cluster cmdlet](/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ee461045(v=technet.10))|
+- [Create a New Always On Failover Cluster Instance (Setup)](../install/create-a-new-sql-server-failover-cluster-setup.md)
+- [Upgrade a failover cluster instance](upgrade-a-sql-server-failover-cluster-instance.md)
+- [Add or remove nodes in a failover cluster instance (Setup)](../install/add-or-remove-nodes-in-a-sql-server-failover-cluster-setup.md)
+- [View events and logs for a failover cluster](https://technet.microsoft.com/library/cc772342(WS.10).aspx)
+- [Get-ClusterLog failover cluster cmdlet](/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ee461045(v=technet.10))

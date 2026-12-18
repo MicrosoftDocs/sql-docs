@@ -1,8 +1,8 @@
 ---
 title: Manage SQL VMs in Azure by Using the Portal
 description: Learn how to manage SQL Server on Azure VMs in the Azure portal by accessing the SQL virtual machines resource to modify SQL Server settings.
-author: MashaMSFT
-ms.author: mathoma
+author: bluefooted
+ms.author: pamela
 ms.reviewer: dpless
 ms.date: 09/17/2025
 ms.service: azure-vm-sql-server
@@ -68,6 +68,10 @@ Use the **Configure** page of the SQL virtual machines resource to change your S
 You can modify the edition of SQL Server from the **Configure** page as well, such as **Enterprise**, **Standard**, or **Developer**.
 
 Changing the license and edition metadata in the Azure portal is only supported once the version and edition of SQL Server has been modified internally to the VM. To learn more see, change the [Version](change-sql-server-version.md) and [Edition](change-sql-server-edition.md) of SQL Server on Azure VMs.
+
+## Manage license types at scale
+
+[!INCLUDE [manage-sql-license-types-at-scale](../../../docs/includes/manage-sql-license-types-at-scale.md)]
 
 ## Storage
 

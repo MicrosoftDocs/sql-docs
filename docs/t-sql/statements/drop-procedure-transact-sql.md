@@ -3,7 +3,7 @@ title: "DROP PROCEDURE (Transact-SQL)"
 description: Removes one or more stored procedures or procedure groups from the current database in the SQL Server Database Engine.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/13/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -24,11 +24,11 @@ helpviewer_keywords:
   - "removing procedure groups"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # DROP PROCEDURE (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Removes one or more stored procedures or procedure groups from the current database in [!INCLUDE [ssnoversion](../../includes/ssnoversion-md.md)].
 
@@ -42,7 +42,7 @@ Syntax for SQL Server, Azure SQL Managed Instance, and Azure SQL Database:
 DROP { PROC | PROCEDURE } [ IF EXISTS ] { [ schema_name. ] procedure } [ , ...n ]
 ```
 
-Syntax for Azure Synapse Analytics, Analytics Platform System (PDW), and Microsoft Fabric:
+Syntax for Azure Synapse Analytics and Microsoft Fabric:
 
 ```syntaxsql
 DROP { PROC | PROCEDURE } { [ schema_name. ] procedure_name }
@@ -107,5 +107,4 @@ GO
 - [CREATE PROCEDURE (Transact-SQL)](create-procedure-transact-sql.md)
 - [sys.objects (Transact-SQL)](../../relational-databases/system-catalog-views/sys-objects-transact-sql.md)
 - [sys.sql_modules (Transact-SQL)](../../relational-databases/system-catalog-views/sys-sql-modules-transact-sql.md)
-- [Delete a Stored Procedure](../../relational-databases/stored-procedures/delete-a-stored-procedure.md)
-
+- [Delete a stored procedure](../../relational-databases/stored-procedures/delete-a-stored-procedure.md)

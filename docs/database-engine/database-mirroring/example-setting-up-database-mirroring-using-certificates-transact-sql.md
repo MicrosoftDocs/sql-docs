@@ -1,8 +1,8 @@
 ---
 title: "Example: Database mirroring with certificates (T-SQL)"
 description: This article contains an example of configuring SQL Server database mirroring with certificate-based authentication by using Transact-SQL in SQL Server.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "05/17/2016"
 ms.service: sql
 ms.subservice: database-mirroring
@@ -55,11 +55,11 @@ helpviewer_keywords:
 ###  <a name="ConfiguringOutboundConnections"></a> Configuring Outbound Connections  
  **To configure Host_A for outbound connections**  
   
-1.  On the master database, create the database master key, if needed. Replace `<password>` with a valid password.
+1.  On the master database, create the database master key, if needed. Replace `<password>` with a strong password.
   
     ```  
     USE master;  
-    CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<password>';  
+    CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<password>';
     GO  
     ```  
   
@@ -100,11 +100,11 @@ helpviewer_keywords:
   
  **To configure Host_B for outbound connections**  
   
-1.  On the master database, create the database master key, if needed.  
+1.  On the master database, create the database master key, if needed. Replace `<password>` with a strong password.
   
     ```  
     USE master;  
-    CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<Strong_Password_#2>';  
+    CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<password>';
     GO  
     ```  
   
@@ -149,11 +149,11 @@ helpviewer_keywords:
 ###  <a name="ConfigureInboundConnections"></a> Configuring Inbound Connections  
  **To configure Host_A for inbound connections**  
   
-1.  Create a login on HOST_A for HOST_B. Replace `<password>` with a valid password.
+1.  Create a login on HOST_A for HOST_B. Replace `<password>` with a strong password.
   
     ```  
     USE master;  
-    CREATE LOGIN HOST_B_login WITH PASSWORD = '<password>';  
+    CREATE LOGIN HOST_B_login WITH PASSWORD = '<password>';
     GO  
     ```  
   
@@ -182,11 +182,11 @@ helpviewer_keywords:
   
  **To configure Host_B for inbound connections**  
   
-1.  Create a login on HOST_B for HOST_A.  
+1.  Create a login on HOST_B for HOST_A. Replace `<password>` with a strong password.
   
     ```  
     USE master;  
-    CREATE LOGIN HOST_A_login WITH PASSWORD = '=Sample#2_Strong_Password2';  
+    CREATE LOGIN HOST_A_login WITH PASSWORD = '<password>';
     GO  
     ```  
   
@@ -271,12 +271,11 @@ helpviewer_keywords:
   
 -   [Troubleshoot Database Mirroring Configuration &#40;SQL Server&#41;](../../database-engine/database-mirroring/troubleshoot-database-mirroring-configuration-sql-server.md)  
   
-## See Also  
- [Transport Security for Database Mirroring and Always On Availability Groups &#40;SQL Server&#41;](../../database-engine/database-mirroring/transport-security-database-mirroring-always-on-availability.md)   
- [Specify a Server Network Address &#40;Database Mirroring&#41;](../../database-engine/database-mirroring/specify-a-server-network-address-database-mirroring.md)   
- [The Database Mirroring Endpoint &#40;SQL Server&#41;](../../database-engine/database-mirroring/the-database-mirroring-endpoint-sql-server.md)   
- [Use Certificates for a Database Mirroring Endpoint &#40;Transact-SQL&#41;](../../database-engine/database-mirroring/use-certificates-for-a-database-mirroring-endpoint-transact-sql.md)   
- [ALTER DATABASE &#40;Transact-SQL&#41;](../../t-sql/statements/alter-database-transact-sql.md)   
- [Security Center for SQL Server Database Engine and Azure SQL Database](../../relational-databases/security/security-center-for-sql-server-database-engine-and-azure-sql-database.md)  
-  
-  
+## Related content
+
+- [Transport security in availability groups and database mirroring](transport-security-database-mirroring-always-on-availability.md)
+- [Specify a Server Network Address (Database Mirroring)](specify-a-server-network-address-database-mirroring.md)
+- [The database mirroring endpoint (SQL Server)](the-database-mirroring-endpoint-sql-server.md)
+- [Use Certificates for a Database Mirroring Endpoint (Transact-SQL)](use-certificates-for-a-database-mirroring-endpoint-transact-sql.md)
+- [ALTER DATABASE (Transact-SQL)](../../t-sql/statements/alter-database-transact-sql.md)
+- [Security for SQL Server Database Engine and Azure SQL Database](../../relational-databases/security/security-center-for-sql-server-database-engine-and-azure-sql-database.md)

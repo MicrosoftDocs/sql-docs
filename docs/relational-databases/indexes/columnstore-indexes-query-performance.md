@@ -1,20 +1,20 @@
 ---
 title: "Columnstore indexes - Query performance"
 description: "Columnstore index query performance recommendations for achieving the fast query performance."
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: 04/04/2025
 ms.service: sql
 ms.subservice: table-view-index
 ms.topic: best-practice
 ms.custom:
   - ignite-2025
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 
 # Columnstore indexes - query performance
 
-[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 This article includes recommendations for achieving the fast query performance with columnstore indexes.
 
@@ -28,7 +28,11 @@ Here are some recommendations for achieving the high-performance columnstore ind
 
 - **Carefully choose insert order.** In common case in traditional data warehouse, the data is indeed inserted in time order and analytics is done in time dimension. For example, analyzing sales by quarter. For this kind of workload, the rowgroup elimination happens automatically. In [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)], you can find out number rowgroups skipped as part of query processing.
 
-- **Use a rowstore clustered index.** If the common query predicate is on a column (for example, `C1`) unrelated to the insert order, create a rowstore clustered index on column `C1`. Then, drop the rowstore clustered index and create a clustered columnstore index. If you create the clustered columnstore index explicitly using `MAXDOP = 1`, the resulting clustered columnstore index is perfectly ordered on column `C1`. If you specify `MAXDOP = 8`, then you see overlap of values across eight rowgroups. For a nonclustered columnstore index (NCCI), if the table has a rowstore clustered index, the rows are already ordered by the clustered index key. In this case, the nonclustered columnstore index is also automatically ordered. A columnstore index doesn't inherently maintain the order of rows. As new rows are inserted or older rows are updated, you might need to repeat the process as the analytics query performance might deteriorate.
+- **Use a rowstore clustered index.** If the common query predicate is on a column (for example, `C1`) unrelated to the insert order, create a rowstore clustered index on column `C1`. Then, drop the rowstore clustered index and create a clustered columnstore index. Building both the rowstore clustered index and the clustered columnstore index with `MAXDOP = 1` can improve the initial ordering of segments on column `C1`, but doesn't guarantee segment ordering in the same way as the `ORDER` clause of the `CREATE COLUMNSTORE INDEX` statement does.
+
+   For a nonclustered columnstore index (NCCI), building the index from a rowstore clustered index can improve the initial segment ordering on the clustered index key. However, the presence of the rowstore clustered index doesn't guarantee nonoverlapping segment ranges or give the NCCI an explicit segment order. On versions and platforms that support ordered NCCIs, use the `ORDER` clause to specify the desired ordering columns.
+
+   A columnstore index doesn't inherently maintain the order of rows. As new rows are inserted or older rows are updated, you might need to repeat the process as the analytics query performance might deteriorate. For more information, see [Performance tuning with ordered columnstore indexes](ordered-columnstore-indexes.md).
 
 - **Implement table partitioning.** You can partition the columnstore index, then use partition elimination to reduce number of rowgroups to scan. For example, a fact table stores purchases made by customers. A common query pattern is to find quarterly purchases by `customer`. In this case, combine the insert order column with partitioning on `customer` column. Each partition contains rows for each `customer`, ordered upon insertion. Also, consider using table partitioning if there's a need to remove older data from the columnstore. Switching out and truncating partitions that aren't needed is an efficient strategy to delete data without generating fragmentation.
 
@@ -118,7 +122,7 @@ Not all query execution operators can be executed in batch mode. For example, da
 |top sort||no|no|yes||
 |window aggregates||Not available|Not available|yes|New operator in [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)].|
 
-<sup>1</sup> Applies to [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)], [!INCLUDE [ssSDS](../../includes/sssds-md.md)] Premium tiers, Standard tiers - S3 and higher, and all vCore tiers, and [!INCLUDE [ssPDW](../../includes/sspdw-md.md)]
+<sup>1</sup> Applies to [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)], [!INCLUDE [ssSDS](../../includes/sssds-md.md)] Premium tiers, Standard tiers - S3 and higher, and all vCore tiers, and [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)].
 
 For more information, see the [Query Processing Architecture Guide](../../relational-databases/query-processing-architecture-guide.md#batch-mode-execution).
 
@@ -192,11 +196,11 @@ Table 'FactResellerSalesPartCategoryFull'. Segment reads 16, segment skipped 83.
 
 ## Related content
 
-- [Columnstore Index Design Guidelines](../../relational-databases/sql-server-index-design-guide.md#columnstore_index)
-- [Columnstore indexes - Data loading guidance](columnstore-indexes-data-loading-guidance.md)
-- [Get started with Columnstore for real-time operational analytics](get-started-with-columnstore-for-real-time-operational-analytics.md)
+- [Columnstore Index Design Guidelines](../sql-server-index-design-guide.md#columnstore_index)
+- [Columnstore indexes - data loading guidance](columnstore-indexes-data-loading-guidance.md)
+- [Get started with columnstore indexes for real-time operational analytics](get-started-with-columnstore-for-real-time-operational-analytics.md)
 - [Columnstore indexes in data warehousing](columnstore-indexes-data-warehouse.md)
 - [Optimize index maintenance to improve query performance and reduce resource consumption](reorganize-and-rebuild-indexes.md)
-- [Columnstore Index Architecture](../../relational-databases/sql-server-index-design-guide.md#columnstore_index)
+- [Columnstore Index Architecture](../sql-server-index-design-guide.md#columnstore_index)
 - [CREATE INDEX (Transact-SQL)](../../t-sql/statements/create-index-transact-sql.md)
 - [ALTER INDEX (Transact-SQL)](../../t-sql/statements/alter-index-transact-sql.md)

@@ -47,9 +47,9 @@ By default, SSDT provides three project configurations:
 | **Debug**| Publish reports to a test server.|
 |**Release**| Publish reports to a production server.|
 
-**The Solution Configurations drop-down list** on the Standard toolbar shows the active configuration. To use a different configuration, select it from the list.
+**The Solution Configurations dropdown list** on the Standard toolbar shows the active configuration. To use a different configuration, select it from the list.
 
-:::image type="content" source="../../reporting-services/reports/media/ssrs-project-properties.png" alt-text="Screenshot of the tutorial Property Pages window, highlighting the Configuration drop-down list.":::
+:::image type="content" source="../../reporting-services/reports/media/ssrs-project-properties.png" alt-text="Screenshot of the tutorial Property Pages window, highlighting the Configuration dropdown list.":::
 
 For more information, see:
 
@@ -79,6 +79,6 @@ After the target server URL of the report server is specified, you can change th
 
 ## Related content
 
-- [Project property pages dialog box](../../reporting-services/tools/project-property-pages-dialog-box.md)
-- [Report Server content management &#40;SSRS Native Mode&#41;](../../reporting-services/report-server/report-server-content-management-ssrs-native-mode.md)
-- [Upgrade reports](../../reporting-services/install-windows/upgrade-reports.md)
+- [Project Property Pages dialog box](../tools/project-property-pages-dialog-box.md)
+- [Report server content management (SSRS native mode)](../report-server/report-server-content-management-ssrs-native-mode.md)
+- [Upgrade Reports (SSRS)](../install-windows/upgrade-reports.md)

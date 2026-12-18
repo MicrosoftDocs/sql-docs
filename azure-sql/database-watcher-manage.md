@@ -21,6 +21,16 @@ monikerRange: "=azuresql || =azuresql-db || =azuresql-mi"
 
 This article contains detailed steps to create, configure, and start a watcher in the Azure portal for Azure SQL Database and Azure SQL Managed Instance.
 
+> [!TIP]
+>
+> Try the [Database Hub in Microsoft Fabric](https://powerbi.com/workloads/fdh/databaseHub)! The Database Hub:
+> - automatically discovers your databases in Azure, Microsoft Fabric, on-premises, and supported multicloud environments.
+> - automatically provides prebuilt, configurable, shareable dashboards.
+> - automatically identifies top priorities and recommendations in your databases that you should investigate or correct.
+> - **is completely free**. 
+>
+> For more information, see [Database Hub in Microsoft Fabric](/fabric/database/hub).
+
 Database watcher does not require you to deploy and maintain any monitoring agents or other monitoring infrastructure. You can enable in-depth database monitoring of your Azure SQL resources in minutes.
 
 For a simplified step-by-step example to create and configure a watcher, see [Quickstart: Create a watcher to monitor Azure SQL](database-watcher-quickstart.md).
@@ -43,7 +53,7 @@ To use database watcher, the following prerequisites are required.
 - You need an active Azure subscription. If you don't have one, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn). You need to be a member of the **Contributor** role or the **Owner** role for the subscription or a resource group to be able to create resources.
 
 - To configure and start a watcher, you need an existing SQL target: an Azure SQL database, elastic pool, or SQL managed instance.
-    - If you don't already have an Azure SQL database created, visit [Quickstart: Create a single database](database/single-database-create-quickstart.md). Look for the option to use your offer to [Try Azure SQL Database for free](database/free-offer.md).
+    - If you don't already have an Azure SQL database created, visit [Quickstart: Create a single database](database/single-database-create-quickstart.md). To try Azure SQL Database at no cost, see [Deploy Azure SQL Database for free](database/free-tier.md).
     - Alternatively, [Try Azure SQL Managed Instance for free (preview)](managed-instance/free-offer.md).
 
 - The `Microsoft.DatabaseWatcher`, `Microsoft.Kusto`, and `Microsoft.Network` resource providers must be registered in your Azure subscription.
@@ -58,7 +68,7 @@ To use database watcher, the following prerequisites are required.
 
 - The user who configures the watcher must have administrator access to the Azure SQL targets. An administrator grants the watcher limited, specific access to SQL monitoring targets. For more information, see [Grant access to targets](#grant-access-to-sql-targets).
 
-- To grant a watcher access to a SQL target, an administrator needs to execute T-SQL scripts using [SQL Server Management Studio (SSMS)](/ssms/sql-server-management-studio-ssms), Visual Studio Code with the [SQL server mssql](https://marketplace.visualstudio.com/items?itemName=ms-mssql.mssql) extension, or other SQL client tools.
+- To grant a watcher access to a SQL target, an administrator needs to execute T-SQL scripts using [SQL Server Management Studio (SSMS)](/ssms/sql-server-management-studio-ssms), Visual Studio Code with the [MSSQL extension for Visual Studio Code](/sql/tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code), or other SQL client tools.
 
 - To use [Azure Private Link](/azure/private-link/private-link-overview) for private connectivity to Azure resources, the user who approves the private endpoint must be a member of the **Owner** RBAC role, or must have the required RBAC permissions. For more information, see [Approval RBAC for private endpoint](/azure/private-link/rbac-permissions#approval-rbac-for-private-endpoint).
 
@@ -334,7 +344,7 @@ There are different scripts for Microsoft Entra authentication and SQL authentic
 > [!IMPORTANT]
 > Always use provided scripts to grant access to a watcher. Granting access in a different way can block data collection. For more information, see [Watcher authorization](database-watcher-overview.md#watcher-authorization).
 
-Before executing a script, replace all instances of placeholders that might be present in the script, such as `login-name-placeholder` and `password-placeholder` with the actual values.
+Before executing a script, replace all instances of placeholders that might be present in the script, such as `login-name-placeholder` and `<password>`, with the actual values. Replace `<password>` with a strong password.
 
 #### Grant access to Microsoft Entra authenticated watchers
 
@@ -399,7 +409,7 @@ This script creates a SQL authentication login on a logical server in Azure SQL 
 The script must be executed in the `master` database on the logical server, using a login that is a logical server administrator.
 
 ```sql
-CREATE LOGIN [login-name-placeholder] WITH PASSWORD = 'password-placeholder';
+CREATE LOGIN [login-name-placeholder] WITH PASSWORD = '<password>';
 
 ALTER SERVER ROLE ##MS_ServerPerformanceStateReader## ADD MEMBER [login-name-placeholder];
 ALTER SERVER ROLE ##MS_DefinitionReader## ADD MEMBER [login-name-placeholder];
@@ -415,7 +425,7 @@ The script must be executed in the `master` database on the instance, using a lo
 ```sql
 USE master;
 
-CREATE LOGIN [login-name-placeholder] WITH PASSWORD = 'password-placeholder';
+CREATE LOGIN [login-name-placeholder] WITH PASSWORD = '<password>';
 
 GRANT CONNECT SQL, CONNECT ANY DATABASE, VIEW ANY DATABASE, VIEW ANY DEFINITION, VIEW SERVER PERFORMANCE STATE TO [login-name-placeholder];
 
@@ -623,12 +633,12 @@ The amount of SQL monitoring data that is ingested in the data store depends on 
 
 Over time, Microsoft might introduce new database watcher [datasets](database-watcher-data.md#datasets), or expand existing datasets. This means that new tables in the data store, or new columns in existing tables might be added automatically.
 
-To do this, the current managed identity of a watcher must be a member of the **Admins** RBAC role in the data store. Revoking this role membership, or replacing it with membership in any other RBAC role can impact data collection and schema management, and is not supported.
+To do this, the current managed identity of a watcher must be a member of the **Admins** RBAC role in the data store. Revoking this role membership, or replacing it with membership in any other RBAC role can affect data collection and schema management, and is not supported.
 
 Similarly, creating any new objects such as tables, external tables, materialized views, functions, etc. in the watcher data store is not supported. You can use [Cross-cluster and cross-database queries](/azure/data-explorer/kusto/query/cross-cluster-or-database-queries) to query data in your data store from other Azure Data Explorer clusters, or from other databases on the same cluster.
 
 > [!IMPORTANT]
-> If you change a watcher's access to its data store, or make any database schema or configuration changes that impact data ingestion, you might need to [change the data store](#change-the-data-store-for-a-watcher) for that watcher to a new empty database, and grant the watcher [access](#grant-access-to-data-store) to this new database to resume data collection and revert to a supported configuration.
+> If you change a watcher's access to its data store, or make any database schema or configuration changes that affect data ingestion, you might need to [change the data store](#change-the-data-store-for-a-watcher) for that watcher to a new empty database, and grant the watcher [access](#grant-access-to-data-store) to this new database to resume data collection and revert to a supported configuration.
 
 ### Stopped Azure Data Explorer clusters
 

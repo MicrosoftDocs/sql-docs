@@ -1,8 +1,8 @@
 ---
 title: "View Publication & Subscription status (Replication Monitor)"
 description: Learn how to view Publication and Subscription status using the Replication Monitor in SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -107,4 +107,4 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Monitoring Replication](../../../relational-databases/replication/monitor/monitoring-replication.md)
+- [Monitoring (Replication)](monitoring-replication.md)

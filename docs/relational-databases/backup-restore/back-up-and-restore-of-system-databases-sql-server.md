@@ -1,9 +1,9 @@
 ---
 title: "Back up and restore: System databases"
 description: SQL Server maintains system databases essential for operation of a server instance. Several system databases must be backed up after every significant update.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dnethi
+ms.author: dinethi
+ms.reviewer: vanto
 ms.date: 11/21/2023
 ms.service: sql
 ms.subservice: backup-restore
@@ -65,7 +65,7 @@ Under some circumstances, problems recovering the `model` database might require
 
 - [Distribution Database](../replication/distribution-database.md)
 - [master Database](../databases/master-database.md)
-- [msdb Database](../databases/msdb-database.md)
+- [msdb database](../databases/msdb-database.md)
 - [model Database](../databases/model-database.md)
 - [Resource Database](../databases/resource-database.md)
-- [tempdb Database](../databases/tempdb-database.md)
+- [tempdb database](../databases/tempdb-database.md)

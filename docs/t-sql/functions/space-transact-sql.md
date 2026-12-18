@@ -1,8 +1,8 @@
 ---
 title: "SPACE (Transact-SQL)"
 description: "SPACE (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/15/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -18,10 +18,10 @@ helpviewer_keywords:
   - "SPACE function"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # SPACE (Transact-SQL)
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
   Returns a string of repeated spaces.  
   
@@ -48,6 +48,11 @@ SPACE ( integer_expression )
 ## Examples  
  The following example trims the last names and concatenates a comma, two spaces, and the first names of people listed in the `Person` table in [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)].  
   
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql  
 USE AdventureWorks2022;  
 GO  
@@ -57,7 +62,7 @@ ORDER BY LastName, FirstName;
 GO  
 ```  
   
-## Examples: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]  
+## Examples: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
  The following example trims the last names and concatenates a comma, two spaces, and the first names of people listed in the `DimCustomer` table in `AdventureWorksPDW2012`.  
   
 ```sql  
@@ -69,12 +74,7 @@ ORDER BY LastName, FirstName;
 GO  
 ```  
   
-## See Also  
- [REPLICATE &#40;Transact-SQL&#41;](../../t-sql/functions/replicate-transact-sql.md)   
-    
- [Built-in Functions &#40;Transact-SQL&#41;](~/t-sql/functions/functions.md)  
-  
-  
+## Related content
 
-
-
+- [REPLICATE (Transact-SQL)](replicate-transact-sql.md)
+- [What are the SQL database functions?](functions.md)

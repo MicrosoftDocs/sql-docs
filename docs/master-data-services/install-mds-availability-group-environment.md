@@ -3,7 +3,7 @@ title: High Availability and Disaster Recovery
 description: Install and configure SQL Master Data Services on an Always On Availability group to improve high availability and disaster recovery of backend data.
 author: meetdeepak
 ms.author: dkhare
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 08/13/2026
 ms.service: sql
 ms.subservice: master-data-services
@@ -78,7 +78,7 @@ Consider your scenarios and requirements, and choose how many asynchronous and s
 
 This section covers the following tasks:
 
-1. [Install Windows Failover Cluster feature](#install-failover-cluster-feature).
+1. [Install Windows Server Failover Clustering feature](#install-failover-cluster-feature).
 1. [Create a Windows Server Failover Cluster](#create-a-windows-server-failover-cluster).
 
 As shown in Figure 1 in the previous section, the solution described in this article includes Windows Server Failover Cluster (WSFC). You need to set up WSFC because AGs depend on WSFC for failure detection and failover.

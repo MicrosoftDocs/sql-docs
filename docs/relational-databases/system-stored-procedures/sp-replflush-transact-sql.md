@@ -1,9 +1,9 @@
 ---
 title: "sp_replflush (Transact-SQL)"
 description: sp_replflush flushes the article cache.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: replication

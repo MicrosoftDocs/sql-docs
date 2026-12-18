@@ -1,8 +1,8 @@
 ---
 title: DBCC CHECKDB (Transact-SQL)
 description: DBCC CHECKDB checks the logical and physical integrity of all the objects in the specified database.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 07/10/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -473,5 +473,5 @@ GO
 
 - [DBCC (Transact-SQL)](dbcc-transact-sql.md)
 - [View the Size of the Sparse File of a Database Snapshot (Transact-SQL)](../../relational-databases/databases/view-the-size-of-the-sparse-file-of-a-database-snapshot-transact-sql.md)
-- [sp_helpdb (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-helpdb-transact-sql.md)
+- [sys.sp_helpdb (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-helpdb-transact-sql.md)
 - [System Tables (Transact-SQL)](../../relational-databases/system-tables/system-tables-transact-sql.md)

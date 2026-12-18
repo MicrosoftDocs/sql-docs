@@ -4,8 +4,8 @@ titleSuffix: Azure SQL Database and SQL database in Fabric
 description: This article explains the Transport Layer Security (TLS) version choice and the Proxy versus Redirect settings for Azure SQL Database and SQL database in Microsoft Fabric.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: wiassaf, mathoma
-ms.date: 08/27/2025
+ms.reviewer: wiassaf
+ms.date: 10/20/2026
 ms.service: azure-sql-database
 ms.subservice: connect
 ms.topic: how-to
@@ -128,7 +128,6 @@ You can configure the minimum TLS version for client connections by using the Az
 
 > [!CAUTION]
 > - The default for the minimum TLS version is to allow all versions TLS 1.2 and above. After you enforce a version of TLS, it's not possible to revert to the default.
-> - Enforcing a minimum of TLS 1.3 might cause issues for connections from clients that don't support TLS 1.3 since not all [drivers](/sql/connect/driver-feature-matrix) and operating systems support TLS 1.3.
 
 For customers with applications that rely on older versions of TLS, we recommend setting the minimal TLS version according to the requirements of your applications. If application requirements are unknown or workloads rely on older drivers that are no longer maintained, we recommend not setting any minimal TLS version.
 
@@ -213,9 +212,11 @@ You can also query [sys.fn_get_audit_file](/sql/relational-databases/system-func
 
 ## Change the connection policy
 
-[Connection policy](connectivity-architecture.md#connection-policy) determines how customers connect. We highly recommend the `Redirect` connection policy over the `Proxy` connection policy for the lowest latency and highest throughput.
+Connection policy determines how you connect. Use the `Redirect` connection policy instead of either `Proxy` or `Default` for the lowest latency and highest throughput.
 
-It's possible to change the connection policy by using the Azure portal, Azure PowerShell, and the Azure CLI.
+See [Choosing the connection policy](connectivity-connection-policy.md) for a comparison between the available policies, their impact on connectivity performance and reliability, and how to configure your network environment for each.
+
+You can change the connection policy by using the Azure portal, Azure PowerShell, and the Azure CLI.
 
 ### [Portal](#tab/azure-portal)
 

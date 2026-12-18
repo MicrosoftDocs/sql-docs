@@ -1,8 +1,8 @@
 ---
 title: "Mirrored Backup Media Sets (SQL Server)"
 description: SQL Server supports mirroring of media sets, which increases backup reliability by reducing the impact of backup-device malfunctions.
-author: MashaMSFT
-ms.author: mathoma
+author: dnethi
+ms.author: dinethi
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: backup-restore
@@ -26,14 +26,6 @@ helpviewer_keywords:
   
 > [!NOTE]  
 >  For information about media sets in general, see [Media Sets, Media Families, and Backup Sets &#40;SQL Server&#41;](../../relational-databases/backup-restore/media-sets-media-families-and-backup-sets-sql-server.md).  
-  
- **In this Topic:**  
-  
--   [Overview of Mirrored Media Sets](#OverviewofMirroredMediaSets)  
-  
--   [Hardware Requirements for Backup Mirrors](#HardwareReqs)  
-  
--   [Related Tasks](#RelatedTasks)  
   
 ##  <a name="OverviewofMirroredMediaSets"></a> Overview of Mirrored Media Sets  
  Media mirroring is a property of the media set. A *mirrored media set* consists of multiple copies (*mirrors*) of the media set. A media set contains one or more media families, each of which corresponds to a backup device. For example, if the TO clause of a BACKUP DATABASE statement lists three devices, BACKUP spreads the data among three media families, one per device. The number of media families and mirrors is defined when the media set is created (by a BACKUP DATABASE statement that specifies WITH FORMAT).  
@@ -63,10 +55,9 @@ helpviewer_keywords:
   
 -   [Back Up to a Mirrored Media Set &#40;Transact-SQL&#41;](../../relational-databases/backup-restore/back-up-to-a-mirrored-media-set-transact-sql.md)  
   
-## See Also  
- [Possible Media Errors During Backup and Restore &#40;SQL Server&#41;](../../relational-databases/backup-restore/possible-media-errors-during-backup-and-restore-sql-server.md)   
- [RESTORE VERIFYONLY &#40;Transact-SQL&#41;](../../t-sql/statements/restore-statements-verifyonly-transact-sql.md)   
- [Backup Devices &#40;SQL Server&#41;](../../relational-databases/backup-restore/backup-devices-sql-server.md)   
- [Media Sets, Media Families, and Backup Sets &#40;SQL Server&#41;](../../relational-databases/backup-restore/media-sets-media-families-and-backup-sets-sql-server.md)  
-  
-  
+## Related content
+
+- [Possible Media Errors During Backup and Restore (SQL Server)](possible-media-errors-during-backup-and-restore-sql-server.md)
+- [RESTORE Statements - VERIFYONLY (Transact-SQL)](../../t-sql/statements/restore-statements-verifyonly-transact-sql.md)
+- [Backup Devices (SQL Server)](backup-devices-sql-server.md)
+- [Media sets, media families, and backup sets (SQL Server)](media-sets-media-families-and-backup-sets-sql-server.md)

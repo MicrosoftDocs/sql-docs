@@ -1,8 +1,8 @@
 ---
 title: "Bookmarking Rows in ODBC"
 description: "Scrolling and Fetching Rows - Bookmarking Rows in ODBC"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -15,7 +15,7 @@ helpviewer_keywords:
   - "bookmarks [ODBC]"
 ---
 # Scrolling and Fetching Rows - Bookmarking Rows in ODBC
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   A bookmark is a value used to identify a row of data. The meaning of the bookmark value is known only to the driver or data source. For example, it might be as simple as a row number or as complex as a disk address. In ODBC, the application requests a bookmark for a particular row, stores it, and passes it back to the cursor to return to the row.  
   
@@ -23,7 +23,6 @@ helpviewer_keywords:
   
  Bookmarks can also be used with the **SQLBulkOperations** function to perform operations on a set of rows starting at the bookmark.  
   
-## See Also  
- [Scrolling and Fetching Rows](../../relational-databases/native-client-odbc-cursors/scrolling-and-fetching-rows.md)  
-  
-  
+## Related content
+
+- [Scrolling and Fetching Rows](scrolling-and-fetching-rows.md)

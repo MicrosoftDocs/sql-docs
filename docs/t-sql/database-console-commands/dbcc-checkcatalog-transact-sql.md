@@ -1,8 +1,8 @@
 ---
 title: "DBCC CHECKCATALOG (Transact-SQL)"
 description: DBCC CHECKCATALOG checks for catalog consistency within the specified database. The database must be online.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 12/05/2022
 ms.service: sql
 ms.subservice: t-sql
@@ -107,7 +107,7 @@ DBCC CHECKCATALOG (AdventureWorks2022);
 GO
 ```
 
-## See also
+## Related content
 
-- [DBCC (Transact-SQL)](../../t-sql/database-console-commands/dbcc-transact-sql.md)
+- [DBCC (Transact-SQL)](dbcc-transact-sql.md)
 - [System Tables (Transact-SQL)](../../relational-databases/system-tables/system-tables-transact-sql.md)

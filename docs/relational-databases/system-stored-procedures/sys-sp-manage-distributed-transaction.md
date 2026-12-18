@@ -3,7 +3,7 @@ title: "sys.sp_manage_distributed_transaction (Transact-SQL)"
 description: sp_manage_distributed_transaction commits, aborts, or forgets a specified transaction.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -61,5 +61,5 @@ EXECUTE sys.sp_manage_distributed_transaction
 
 ## Related content
 
-- [sys.dm_tran_distributed_transaction_stats (Transact-SQL)](../system-dynamic-management-views/sys-dm-tran-distributed-transaction-stats.md)
+- [sys.dm_tran_distributed_transaction_stats (Transact-SQL)](../system-dynamic-management-objects/sys-dm-tran-distributed-transaction-stats.md)
 - [sp_reset_dtc_log (Transact-SQL)](sp-reset-dtc-log.md)

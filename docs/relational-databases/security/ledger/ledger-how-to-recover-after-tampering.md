@@ -3,7 +3,7 @@ title: "Recover ledger database after tampering"
 description: This article discusses how to recover a database after discovering that it's been tampered with using the ledger feature.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 05/24/2023
 ms.service: sql
 ms.subservice: security
@@ -25,7 +25,7 @@ Depending on the type of tampering, there are cases where you can repair the led
 
 ### Tampering didn't affect further transactions
 
-The tampering event modified some data stored in the ledger but didn't affect any further transactions. This might be because the attack was detected before any transactions would operate over the tampered data or because the attack only affected data in a way that doesn't affect new transactions. For example, if you use a ledger table to store banking transaction details, tampering with details of existing transactions doesn't impact new transactions, which will work over the current balances.
+The tampering event modified some data stored in the ledger but didn't affect any further transactions. This might be because the attack was detected before any transactions would operate over the tampered data or because the attack only affected data in a way that doesn't affect new transactions. For example, if you use a ledger table to store banking transaction details, tampering with details of existing transactions doesn't affect new transactions, which will work over the current balances.
 
 Since the tampering didn't affect any transactions that occurred after the tampering event, the new transaction execution and generated results are correct. Based on that, you should ideally bring the ledger to a consistent state without affecting these transactions.
 
@@ -43,8 +43,8 @@ If the attacker tampered with the database ledger, recomputing the hashes of blo
 
 ## Related content
 
-- [Database ledger](ledger-database-ledger.md)
+- [What is the database ledger?](ledger-database-ledger.md)
 - [Verify a ledger table to detect tampering](ledger-verify-database.md)
-- [sys.database_ledger_digest_locations](../../system-catalog-views/sys-database-ledger-digest-locations-transact-sql.md)
-- [sp_verify_database_ledger_from_digest_storage](../../system-stored-procedures/sys-sp-verify-database-ledger-from-digest-storage-transact-sql.md)
-- [sp_verify_database_ledger](../../system-stored-procedures/sys-sp-verify-database-ledger-transact-sql.md)
+- [sys.database_ledger_digest_locations (Transact-SQL)](../../system-catalog-views/sys-database-ledger-digest-locations-transact-sql.md)
+- [sys.sp_verify_database_ledger_from_digest_storage (Transact-SQL)](../../system-stored-procedures/sys-sp-verify-database-ledger-from-digest-storage-transact-sql.md)
+- [sys.sp_verify_database_ledger (Transact-SQL)](../../system-stored-procedures/sys-sp-verify-database-ledger-transact-sql.md)

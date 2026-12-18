@@ -35,7 +35,7 @@ f1_keywords:
   
  Select **Filestream Data** if you are adding files (containers) to a memory-optimized filegroup.  
   
- To add files (containers) to a Filestream data filegroup, FILESTREAM must be enabled. You can enable FILESTREAM by using the [Server Properties (Advanced Page)](../../database-engine/configure-windows/server-properties-advanced-page.md) dialog box.  
+ To add files (containers) to a Filestream data filegroup, FILESTREAM must be enabled. You can enable FILESTREAM by using the [Server Properties (Advanced Page)](/ssms/server-properties/advanced-page) dialog box.  
   
  **Filegroup**  
  Select the filegroup for the file from the list. By default, the filegroup is PRIMARY. You can create a new filegroup by selecting **\<new filegroup>** and entering information about the filegroup in the **New Filegroup** dialog box. A new filegroup can also be created on the **Filegroup** page. You cannot modify the filegroup of an existing file.  
@@ -74,8 +74,7 @@ f1_keywords:
   
  For information about files, see [Database Files and Filegroups](../../relational-databases/databases/database-files-and-filegroups.md).  
   
-## See Also  
- [ALTER DATABASE &#40;Transact-SQL&#41;](../../t-sql/statements/alter-database-transact-sql.md)   
- [sys.databases &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-databases-transact-sql.md)  
-  
-  
+## Related content
+
+- [ALTER DATABASE (Transact-SQL)](../../t-sql/statements/alter-database-transact-sql.md)
+- [sys.databases (Transact-SQL)](../system-catalog-views/sys-databases-transact-sql.md)

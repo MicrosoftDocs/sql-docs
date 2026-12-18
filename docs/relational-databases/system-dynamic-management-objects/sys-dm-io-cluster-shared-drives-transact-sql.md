@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_io_cluster_shared_drives (Transact-SQL)"
 description: sys.dm_io_cluster_shared_drives (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "02/27/2023"
 ms.service: sql
 ms.subservice: system-objects
@@ -16,15 +16,12 @@ helpviewer_keywords:
   - "sys.dm_io_cluster_shared_drives dynamic management view"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
+monikerRange: ">=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
 ---
 # sys.dm_io_cluster_shared_drives (Transact-SQL)
-[!INCLUDE [sql-asdbmi-pdw](../../includes/applies-to-version/sql-asdbmi-pdw.md)]
+[!INCLUDE [sql-asdbmi](../../includes/applies-to-version/sql-asdbmi.md)]
 
   This view returns the drive name of each of the shared drives if the current server instance is a clustered server. If the current server instance is not a clustered instance it returns an empty rowset.  
-  
-> [!NOTE]  
->  To call this from [!INCLUDE[ssPDW](../../includes/sspdw-md.md)], use the name **sys.dm_pdw_nodes_io_cluster_shared_drives**.  
   
 |Column name|Data type|Description|  
 |-----------------|---------------|-----------------|  
@@ -61,8 +58,9 @@ SELECT * FROM sys.dm_io_cluster_shared_drives;
   
  n  
   
-## See also  
- [sys.dm_io_cluster_valid_path_names &#40;Transact-SQL&#41;](sys-dm-io-cluster-valid-path-names-transact-sql.md)   
- [sys.dm_os_cluster_nodes &#40;Transact-SQL&#41;](sys-dm-os-cluster-nodes-transact-sql.md)   
- [sys.fn_servershareddrives &#40;Transact-SQL&#41;](../system-functions/sys-fn-servershareddrives-transact-sql.md)   
- [Dynamic Management Views and Functions &#40;Transact-SQL&#41;](system-dynamic-management-objects.md)
+## Related content
+
+- [sys.dm_io_cluster_valid_path_names (Transact-SQL)](sys-dm-io-cluster-valid-path-names-transact-sql.md)
+- [sys.dm_os_cluster_nodes (Transact-SQL)](sys-dm-os-cluster-nodes-transact-sql.md)
+- [sys.fn_servershareddrives (Transact-SQL)](../system-functions/sys-fn-servershareddrives-transact-sql.md)
+- [System dynamic management views and functions](system-dynamic-management-objects.md)

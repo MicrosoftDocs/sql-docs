@@ -1,9 +1,9 @@
 ---
 title: "Transaction Log Disk Space for Index Operations"
 description: Transaction Log Disk Space for Index Operations
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: thesqlsith
+ms.author: derekw
+ms.reviewer: vanto
 ms.date: 09/22/2025
 ms.service: sql
 ms.subservice: table-view-index
@@ -45,4 +45,3 @@ When you run large-scale index operations, consider the following recommendation
 
 - [Disk space requirements for index DDL operations](disk-space-requirements-for-index-ddl-operations.md)
 - [Index disk space example](index-disk-space-example.md)
-

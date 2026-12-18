@@ -1,10 +1,10 @@
 ---
 title: "sys.sp_addpushsubscription_agent (Transact-SQL)"
 description: Adds a new scheduled agent job used to synchronize a push subscription to a transactional publication.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
-ms.date: 06/19/2026
+author: MladjoA
+ms.author: mlandzic
+ms.reviewer: WilliamDAssafMSFT
+ms.date: 11/08/2026
 ms.service: sql
 ms.subservice: replication
 ms.topic: "reference"
@@ -95,6 +95,7 @@ The security mode to use when connecting to a Subscriber when synchronizing. *@s
 - `2` specifies Microsoft Entra password authentication starting with [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] CU 6.
 - `3` specifies Microsoft Entra integrated authentication starting with [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] CU 6.
 - `4` specifies Microsoft Entra token authentication starting with [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] CU 6.
+- `5` specifies Microsoft Entra managed identity authentication using default managed identity of the Distributor. Applicable only in the transactional replication when Distributor is Azure SQL Managed Instance and subscriber is either Azure SQL Managed Instance or Azure SQL Database resource.
 
 > [!IMPORTANT]  
 > For queued updating subscriptions, use [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] Authentication for connections to Subscribers, and specify a different account for the connection to each Subscriber. For all other subscriptions, use Windows Authentication.
@@ -271,7 +272,7 @@ Only members of the **sysadmin** fixed server role or **db_owner** fixed databas
 - [Create a Subscription for a Non-SQL Server Subscriber](../replication/create-a-subscription-for-a-non-sql-server-subscriber.md)
 - [Subscribe to Publications](../replication/subscribe-to-publications.md)
 - [Replication stored procedures (Transact-SQL)](replication-stored-procedures-transact-sql.md)
-- [sp_addsubscription (Transact-SQL)](sp-addsubscription-transact-sql.md)
-- [sp_changesubscription (Transact-SQL)](sp-changesubscription-transact-sql.md)
-- [sp_dropsubscription (Transact-SQL)](sp-dropsubscription-transact-sql.md)
-- [sp_helpsubscription (Transact-SQL)](sp-helpsubscription-transact-sql.md)
+- [sys.sp_addsubscription (Transact-SQL)](sp-addsubscription-transact-sql.md)
+- [sys.sp_changesubscription (Transact-SQL)](sp-changesubscription-transact-sql.md)
+- [sys.sp_dropsubscription (Transact-SQL)](sp-dropsubscription-transact-sql.md)
+- [sys.sp_helpsubscription (Transact-SQL)](sp-helpsubscription-transact-sql.md)

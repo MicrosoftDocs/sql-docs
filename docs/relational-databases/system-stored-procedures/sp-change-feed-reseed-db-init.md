@@ -3,7 +3,7 @@ title: "sys.sp_change_feed_reseed_db_init (Transact-SQL)"
 description: "The sys.sp_change_feed_reseed_db_init system internal stored procedure executes a database reseed."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: imotiwala, ajayj, randolphwest
+ms.reviewer: imotiwala, ajayj, nanikolic
 ms.date: 06/19/2026
 ms.service: fabric
 ms.subservice: system-objects
@@ -70,6 +70,11 @@ A user with `CONTROL` database permissions, **db_owner** database role membershi
 
 As a best practice, test manual reseed for a specific database to understand the impact before turning on the automatic reseed functionality.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE <Mirrored database name>
 GO
@@ -83,8 +88,8 @@ EXECUTE sp_change_feed_reseed_db_init @is_init_needed = 1;
 - [sys.sp_help_change_feed_table_groups (Transact-SQL)](sp-help-change-feed-table-groups.md)
 - [sys.sp_help_change_feed_settings (Transact-SQL)](sp-help-change-feed-settings.md)
 - [sys.sp_change_feed_configure_parameters (Transact-SQL)](sp-change-feed-configure-parameters.md)
-- [sys.dm_change_feed_log_scan_sessions (Transact-SQL)](../system-dynamic-management-views/sys-dm-change-feed-log-scan-sessions.md)
-- [sys.dm_change_feed_errors (Transact-SQL)](../system-dynamic-management-views/sys-dm-change-feed-errors.md)
+- [sys.dm_change_feed_log_scan_sessions (Transact-SQL)](../system-dynamic-management-objects/sys-dm-change-feed-log-scan-sessions.md)
+- [sys.dm_change_feed_errors (Transact-SQL)](../system-dynamic-management-objects/sys-dm-change-feed-errors.md)
 - [What is Mirroring in Fabric?](/fabric/database/mirrored-database/overview)
 - [Monitor Fabric mirrored database replication](/fabric/database/mirrored-database/monitor)
 - [Explore data in your mirrored database using Microsoft Fabric](/fabric/database/mirrored-database/explore)

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_help_spatial_geometry_index (Transact-SQL)"
 description: Returns the names and values for a specified set of properties about a geometry spatial index.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -64,6 +64,6 @@ EXECUTE sp_help_spatial_geometry_index
 ## Related content
 
 - [Spatial index stored procedures - arguments and properties](spatial-index-stored-procedures-arguments-and-properties.md)
-- [sp_help_spatial_geometry_index_xml (Transact-SQL)](sp-help-spatial-geometry-index-xml-transact-sql.md)
+- [sys.sp_help_spatial_geometry_index_xml (Transact-SQL)](sp-help-spatial-geometry-index-xml-transact-sql.md)
 - [Spatial Indexes Overview](../spatial/spatial-indexes-overview.md)
 - [Spatial Data](../spatial/spatial-data-sql-server.md)

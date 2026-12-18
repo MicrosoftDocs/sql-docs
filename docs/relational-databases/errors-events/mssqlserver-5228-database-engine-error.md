@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_5228"
 description: "MSSQLSERVER_5228"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -50,6 +50,6 @@ If running DBCC CHECKDB with one of the REPAIR clauses does not correct the prob
 ### Results of Running REPAIR Options  
 Running REPAIR will cause the specified index and all its dependent indexes to be rebuilt.  
   
-## See Also  
-[DBCC CHECKDB &#40;Transact-SQL&#41;](~/t-sql/database-console-commands/dbcc-checkdb-transact-sql.md)  
-  
+## Related content
+
+- [DBCC CHECKDB (Transact-SQL)](../../t-sql/database-console-commands/dbcc-checkdb-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: "sys.allocation_units (Transact-SQL)"
 description: sys.allocation_units (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "09/01/2021"
 ms.service: sql
 ms.subservice: system-objects
@@ -69,9 +69,8 @@ ORDER BY Used_Space_kb DESC,
 
 ```  
 
-## See Also  
- [sys.partitions &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-partitions-transact-sql.md)   
- [Object Catalog Views &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/object-catalog-views-transact-sql.md)   
- [Catalog Views &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/catalog-views-transact-sql.md)  
-  
-  
+## Related content
+
+- [sys.partitions (Transact-SQL)](sys-partitions-transact-sql.md)
+- [Object catalog views (Transact-SQL)](object-catalog-views-transact-sql.md)
+- [System catalog views (Transact-SQL)](catalog-views-transact-sql.md)

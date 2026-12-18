@@ -1,8 +1,8 @@
 ---
 title: "LINKEDSERVERS Rowset (OLE DB)"
 description: "Schema Rowsets - LINKEDSERVERS Rowset in SQL Server Native Client"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -12,7 +12,7 @@ helpviewer_keywords:
   - "enumerating data sources [OLE DB]"
 ---
 # Schema Rowsets - LINKEDSERVERS Rowset in SQL Server Native Client
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-only](../../../includes/snac-removed-oledb-only.md)]
@@ -32,7 +32,6 @@ helpviewer_keywords:
   
  The rowset is sorted on SRV_NAME and a single restriction is supported on SRV_NAME.  
   
-## See Also  
- [Schema Rowset Support &#40;OLE DB&#41;](../../../relational-databases/native-client/ole-db/schema-rowset-support-ole-db.md)  
-  
-  
+## Related content
+
+- [Schema Rowset Support in SQL Server Native Client (OLE DB)](schema-rowset-support-ole-db.md)

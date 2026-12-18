@@ -1,9 +1,9 @@
 ---
 title: "Assessment rules for SQL Server to Azure SQL Managed Instance migration"
 description: Assessment rules to identify issues with the source SQL Server instance that must be addressed before migrating to Azure SQL Managed Instance.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: abhims14
+ms.author: abhishekum
+ms.reviewer: vanto
 ms.date: 01/08/2025
 ms.service: azure-sql-managed-instance
 ms.subservice: migration-guide
@@ -245,7 +245,7 @@ Review affected objects section in Azure Migrate to see all objects using BEGIN 
 
 Alternatively, migrate to SQL Server on Azure VMs.
 
-## <a id="MIHomogeneousMSDTCTransactSQL"></a> Homogenous MS DTC
+## <a id="MIHomogeneousMSDTCTransactSQL"></a> Homogeneous MS DTC
 
 **Title: BEGIN DISTRIBUTED TRANSACTION is supported across multiple servers for Azure SQL Managed Instance.**  
 **Category**: Issue

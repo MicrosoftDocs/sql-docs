@@ -1,9 +1,9 @@
 ---
 title: How Merge Replication Evaluates Partitions in Filtered Publications
 description: When one or more tables in a merge publication is filtered using parameterization, data in the published tables is partitioned.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 07/18/2025
 ms.service: sql
 ms.subservice: replication
@@ -87,9 +87,9 @@ To perform partition evaluation for a Subscriber, the Merge Agent calls the syst
 - [MSmerge_partition_groups (Transact-SQL)](../../system-tables/msmerge-partition-groups-transact-sql.md)
 - [MSmerge_past_partition_mappings (Transact-SQL)](../../system-tables/msmerge-past-partition-mappings-transact-sql.md)
 - [MSmerge_tombstone (Transact-SQL)](../../system-tables/msmerge-tombstone-transact-sql.md)
-- [sp_addmergearticle](../../system-stored-procedures/sp-addmergearticle-transact-sql.md)
-- [sp_addmergepartition](../../system-stored-procedures/sp-addmergepartition-transact-sql.md)
-- [sysmergearticles](../../system-tables/sysmergearticles-transact-sql.md)
-- [sysmergesubscriptions](../../system-tables/sysmergesubscriptions-transact-sql.md)
+- [sys.sp_addmergearticle (Transact-SQL)](../../system-stored-procedures/sp-addmergearticle-transact-sql.md)
+- [sys.sp_addmergepartition (Transact-SQL)](../../system-stored-procedures/sp-addmergepartition-transact-sql.md)
+- [sysmergearticles (Transact-SQL)](../../system-tables/sysmergearticles-transact-sql.md)
+- [sysmergesubscriptions (Transact-SQL)](../../system-tables/sysmergesubscriptions-transact-sql.md)
 - [Join Filters](join-filters.md)
 - [Parameterized Filters - Parameterized Row Filters](parameterized-filters-parameterized-row-filters.md)

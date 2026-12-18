@@ -1,7 +1,7 @@
 ---
 title: "Children (MDX)"
 description: "Returns the set of children of a specified member."
-ms.reviewer: kfollis, randolphwest
+ms.reviewer: kfollis
 ms.date: 08/08/2022
 ms.service: sql
 ms.subservice: analysis-services
@@ -47,6 +47,6 @@ FROM
     [Adventure Works]  
 ```
 
-## Next steps
+## Related content
 
-- [MDX Function Reference &#40;MDX&#41;](../mdx/mdx-function-reference-mdx.md)
+- [MDX Function Reference (MDX)](mdx-function-reference-mdx.md)

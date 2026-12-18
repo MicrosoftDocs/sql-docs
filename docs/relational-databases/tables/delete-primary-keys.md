@@ -3,7 +3,7 @@ title: "Delete Primary Keys"
 description: "Learn more about how to delete the primary key from a table in the SQL Server Database Engine."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 01/23/2025
 ms.service: sql
 ms.subservice: table-view-index
@@ -66,6 +66,11 @@ Requires `ALTER` permission on the table.
 1. Copy and paste the following example into the query window and select **Execute**.
 
    - You must first identify the name of the primary key constraint.
+
+     ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+     > [!NOTE]
+     > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+     ::: moniker-end
 
      ```sql
      USE AdventureWorks2022;

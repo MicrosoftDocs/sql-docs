@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_hadr_availability_group_states (Transact-SQL)"
 description: sys.dm_hadr_availability_group_states returns a row for each AG that possesses an availability replica on the local instance of SQL Server.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 04/17/2023
 ms.service: sql
 ms.subservice: system-objects
@@ -44,8 +44,8 @@ For [!INCLUDE [sssql19-md](../../includes/sssql19-md.md)] and earlier versions, 
 
 For [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] and later versions, requires VIEW SERVER PERFORMANCE STATE permission on the server.
 
-## See also
+## Related content
 
 - [Monitor Availability Groups (Transact-SQL)](../../database-engine/availability-groups/windows/monitor-availability-groups-transact-sql.md)
-- [Always On Availability Groups (SQL Server)](../../database-engine/availability-groups/windows/overview-of-always-on-availability-groups-sql-server.md)
-- [Always On Availability Groups Dynamic Management Views and Functions (Transact-SQL)](always-on-availability-groups-dynamic-management-views-functions.md)
+- [What is an Always On availability group?](../../database-engine/availability-groups/windows/overview-of-always-on-availability-groups-sql-server.md)
+- [Always On availability groups dynamic management views and functions](always-on-availability-groups-dynamic-management-views-functions.md)

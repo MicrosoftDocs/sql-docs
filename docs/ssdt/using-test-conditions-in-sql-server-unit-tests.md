@@ -1,9 +1,9 @@
 ---
 title: Using Test Conditions in SQL Server Unit Tests
 description: Learn about test conditions in SQL Server unit tests. See how to use predefined conditions and negative testing, and view information on custom conditions.
-author: dzsquared
-ms.author: drskwier
-ms.reviewer: randolphwest
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: vanto
 ms.date: 09/09/2025
 ms.service: sql
 ms.subservice: ssdt
@@ -141,4 +141,4 @@ In addition to the six predefined test conditions, you can write new test condit
 
 - [Create and define SQL Server unit tests](creating-and-defining-sql-server-unit-tests.md)
 - [Use Transact-SQL assertions in SQL Server unit tests](using-transact-sql-assertions-in-sql-server-unit-tests.md)
-- [Scripts in SQL Server Unit Tests](scripts-in-sql-server-unit-tests.md)
+- [Scripts in SQL Server unit tests](scripts-in-sql-server-unit-tests.md)

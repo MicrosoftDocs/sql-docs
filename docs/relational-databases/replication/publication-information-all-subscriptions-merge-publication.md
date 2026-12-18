@@ -1,8 +1,8 @@
 ---
 title: "All Subscriptions (Merge - SSMS)"
 description: Desribes the 'All Subscriptions' tab of the selected Merge Publication in SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -97,7 +97,7 @@ f1_keywords:
   
 ## Related content
 
-- [Start the Replication Monitor](../../relational-databases/replication/monitor/start-the-replication-monitor.md)
-- [View Information and Perform Tasks using Replication Monitor](../../relational-databases/replication/monitor/view-information-and-perform-tasks-replication-monitor.md)
-- [Monitoring Replication](../../relational-databases/replication/monitor/monitoring-replication.md)
-- [Web Synchronization for Merge Replication](../../relational-databases/replication/web-synchronization-for-merge-replication.md)
+- [Start the Replication Monitor](monitor/start-the-replication-monitor.md)
+- [View information and perform tasks using Replication Monitor](monitor/view-information-and-perform-tasks-replication-monitor.md)
+- [Monitoring (Replication)](monitor/monitoring-replication.md)
+- [Web Synchronization for Merge Replication](web-synchronization-for-merge-replication.md)

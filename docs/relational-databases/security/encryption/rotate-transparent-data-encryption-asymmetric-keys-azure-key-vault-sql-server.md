@@ -3,7 +3,7 @@ title: "Rotate asymmetric keys for TDE by using Azure Key Vault on SQL Server"
 description: Manually rotate the Azure Key Vault asymmetric key used for SQL Server Transparent Data Encryption with Extensible Key Management.
 author: Pietervanhove
 ms.author: pivanho
-ms.reviewer: randolphwest, vanto
+ms.reviewer: vanto
 ms.date: 06/16/2026
 ms.service: sql
 ms.subservice: security
@@ -30,7 +30,9 @@ Use this procedure after you configure TDE with Azure Key Vault. For initial set
 >
 > Don't delete previous key versions after rotation. Earlier versions might still be required to restore older backups, transaction logs, or other recovery artifacts.
 
-## Before you begin
+<a id="before-you-begin"></a>
+
+## Prerequisites
 
 - Complete the initial EKM and TDE setup.
 - Verify that SQL Server can currently access the key vault.
@@ -206,4 +208,4 @@ Choose your authentication model and follow the matching steps.
 
 - [Set up Transparent Data Encryption with Azure Key Vault for SQL Server](set-up-transparent-data-encryption-with-azure-key-vault-for-sql-server.md)
 - [Use SQL Server Connector with SQL Encryption Features](use-sql-server-connector-with-sql-encryption-features.md)
-- [SQL Server Connector Maintenance & Troubleshooting](sql-server-connector-maintenance-troubleshooting.md)
+- [SQL Server Connector maintenance and troubleshooting](sql-server-connector-maintenance-troubleshooting.md)

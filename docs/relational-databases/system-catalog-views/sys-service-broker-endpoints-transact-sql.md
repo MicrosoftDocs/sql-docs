@@ -1,8 +1,8 @@
 ---
 title: "sys.service_broker_endpoints (Transact-SQL)"
 description: sys.service_broker_endpoints contains one row for the Service Broker endpoint.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 02/05/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -50,6 +50,4 @@ Requires VIEW SERVER SECURITY STATE permission on the server.
 ## Related content
 
 - [ALTER ENDPOINT (Transact-SQL)](../../t-sql/statements/alter-endpoint-transact-sql.md)
-- [CREATE ENDPOINT (Transact-SQL)](../../t-sql/statements/create-endpoint-transact-sql.md)  
-  
-  
+- [CREATE ENDPOINT (Transact-SQL)](../../t-sql/statements/create-endpoint-transact-sql.md)

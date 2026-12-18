@@ -1,8 +1,8 @@
 ---
 title: "Validate Subscription"
 description: "Validate Subscription"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -38,4 +38,4 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017"
   
 ## Related content
 
-- [Validate Replicated Data](../../relational-databases/replication/validate-data-at-the-subscriber.md)
+- [Validate Replicated Data](validate-data-at-the-subscriber.md)

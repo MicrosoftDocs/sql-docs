@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_restoremergeidentityrange (Transact-SQL)"
 description: sp_restoremergeidentityrange ensures that automatic identity range management functions properly after a Publisher is restored from a backup.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dnethi
+ms.author: dinethi
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -59,6 +59,6 @@ Only members of the **sysadmin** fixed server role or **db_owner** fixed databas
 
 ## Related content
 
-- [sp_addmergearticle (Transact-SQL)](sp-addmergearticle-transact-sql.md)
-- [sp_changemergearticle (Transact-SQL)](sp-changemergearticle-transact-sql.md)
+- [sys.sp_addmergearticle (Transact-SQL)](sp-addmergearticle-transact-sql.md)
+- [sys.sp_changemergearticle (Transact-SQL)](sp-changemergearticle-transact-sql.md)
 - [Replicate Identity Columns](../replication/publish/replicate-identity-columns.md)

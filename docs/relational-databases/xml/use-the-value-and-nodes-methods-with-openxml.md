@@ -1,9 +1,9 @@
 ---
 title: "Use the value() and nodes() Methods with OPENXML"
 description: Learn how to extract a rowset of XML values in a SQL query using the value() and nodes() methods or the OpenXML() method.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -72,7 +72,6 @@ DEALLOCATE name_cursor;
 
 The combination of `nodes()` and `value()` functions uses XML indexes effectively. As a result, this combination can exhibit more scalability than **OpenXml**.
 
-## See also
+## Related content
 
-- [OPENXML &#40;SQL Server&#41;](../../relational-databases/xml/openxml-sql-server.md)
-
+- [OPENXML (SQL Server)](openxml-sql-server.md)

@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: min memory per query"
 description: Learn how to use the min memory per query option to specify the minimum number of kilobytes that SQL Server allocates for a query.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -34,7 +34,7 @@ The [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] query processor t
 
 Don't set the min memory per query server configuration option too high, especially on very busy systems, because the query has to wait<sup>1</sup> until it can secure the minimum memory requested, or until the value specified in the query wait server configuration option is exceeded. If more memory is available than the specified minimum value required to execute the query, the query is allowed to make use of the extra memory, if the memory can be used effectively by the query.
 
-<sup>1</sup> In this scenario, the wait type is typically `RESOURCE_SEMAPHORE`. For more information, see [sys.dm_os_wait_stats](../../relational-databases/system-dynamic-management-views/sys-dm-os-wait-stats-transact-sql.md).
+<sup>1</sup> In this scenario, the wait type is typically `RESOURCE_SEMAPHORE`. For more information, see [sys.dm_os_wait_stats](../../relational-databases/system-dynamic-management-objects/sys-dm-os-wait-stats-transact-sql.md).
 
 ## Permissions
 
@@ -93,7 +93,7 @@ The setting takes effect immediately without restarting the server.
 
 - [RECONFIGURE (Transact-SQL)](../../t-sql/language-elements/reconfigure-transact-sql.md)
 - [Server configuration options](server-configuration-options-sql-server.md)
-- [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
 - [Server configuration: index create memory](configure-the-index-create-memory-server-configuration-option.md)
-- [sys.dm_os_wait_stats (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-os-wait-stats-transact-sql.md)
-- [sys.dm_exec_query_memory_grants (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-exec-query-memory-grants-transact-sql.md)
+- [sys.dm_os_wait_stats (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-os-wait-stats-transact-sql.md)
+- [sys.dm_exec_query_memory_grants (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-exec-query-memory-grants-transact-sql.md)

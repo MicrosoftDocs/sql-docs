@@ -4,7 +4,7 @@ description: Learn about the Always Encrypted with secure enclaves feature for S
 author: Pietervanhove
 ms.author: pivanho
 ms.reviewer: vanto
-ms.date: 03/28/2025
+ms.date: 09/02/2026
 ms.service: sql
 ms.subservice: security
 ms.topic: concept-article
@@ -42,6 +42,9 @@ To use Always Encrypted with secure enclaves, an application must use a client d
 ## Supported enclave technologies
 
 Always Encrypted supports the following enclave technologies (or enclave types):
+
+> [!IMPORTANT]
+> Always Encrypted with Intel Software Guard Extensions (Intel SGX) enclaves reaches the end of support on October 31, 2027. Migrate affected databases before this date. After October 31, 2027, Azure automatically moves any database that remains on the DC-series compute tier to a supported standard-series (non-DC) compute tier and enables virtualization-based security (VBS) enclaves. For migration options, see [Always Encrypted with Intel SGX enclaves migration guide](always-encrypted-enclaves-migration.md).
 
 - [Virtualization-based Security (VBS) enclaves](https://www.microsoft.com/security/blog/2018/06/05/virtualization-based-security-vbs-memory-enclaves-data-protection-through-isolation/) (also known as Virtual Secure Mode, or VSM enclaves) - a software-based technology that relies on Windows hypervisor and doesn't require any special hardware.
 - [Intel Software Guard Extensions (Intel SGX) enclaves](https://www.intel.com/content/www/us/en/architecture-and-technology/software-guard-extensions.html) - a hardware-based trusted execution environment technology.
@@ -170,7 +173,7 @@ If an instance of SQL Server fails, its databases might be left in a state where
 > [!IMPORTANT]
 > Microsoft strongly recommends enabling [Accelerated database recovery (ADR)](../../backup-restore/restore-and-recovery-overview-sql-server.md#adr) for your database, **before** creating the first index on an enclave-enabled column encrypted with randomized encryption. ADR is enabled by default in [!INCLUDE [ssazure-sqldb](../../../includes/ssazure-sqldb.md)] and [!INCLUDE[ssazuremi-md](../../../includes/ssazuremi-md.md)]. ADR is available but not enabled by default in [!INCLUDE [sql-server-2019](../../../includes/sssql19-md.md)] and later.
 
-With the [traditional database recovery process](../../accelerated-database-recovery-concepts.md#the-traditional-database-recovery-process) (that follows the [ARIES](https://people.eecs.berkeley.edu/~brewer/cs262/Aries.pdf) recovery model), to undo a change to an index, the [!INCLUDE [ssde-md](../../../includes/ssde-md.md)] needs to wait until an application provides the column encryption key for the column to the enclave, which can take a long time. Accelerated database recovery (ADR) dramatically reduces the number of undo operations that must be deferred because a column encryption key isn't available in the cache inside the enclave. Consequently, it substantially increases database availability by minimizing a chance for a new transaction to get blocked. With ADR enabled, the [!INCLUDE [ssde-md](../../../includes/ssde-md.md)] might still need a column encryption key to complete cleaning up old data versions but it does that as a background task that doesn't impact the availability of the database or user transactions. You might see error messages in the error log, indicating failed cleanup operations due to a missing column encryption key.
+With the [traditional database recovery process](../../accelerated-database-recovery-concepts.md#the-traditional-database-recovery-process) (that follows the [ARIES](https://people.eecs.berkeley.edu/~brewer/cs262/Aries.pdf) recovery model), to undo a change to an index, the [!INCLUDE [ssde-md](../../../includes/ssde-md.md)] needs to wait until an application provides the column encryption key for the column to the enclave, which can take a long time. Accelerated database recovery (ADR) dramatically reduces the number of undo operations that must be deferred because a column encryption key isn't available in the cache inside the enclave. Consequently, it substantially increases database availability by minimizing a chance for a new transaction to get blocked. With ADR enabled, the [!INCLUDE [ssde-md](../../../includes/ssde-md.md)] might still need a column encryption key to complete cleaning up old data versions but it does that as a background task that doesn't affect the availability of the database or user transactions. You might see error messages in the error log, indicating failed cleanup operations due to a missing column encryption key.
 
 ## Security considerations
 
@@ -224,7 +227,7 @@ The following limitations are specific to Always Encrypted with secure enclaves:
 
 - [Always Encrypted with secure enclaves documentation](/azure/azure-sql/database/always-encrypted-with-secure-enclaves-landing)
 - [Azure SQL Database Always Encrypted, SIGMOD '20: Proceedings of the 2020 ACM SIGMOD International Conference on Management of Data](https://dl.acm.org/doi/abs/10.1145/3318464.3386141)
-- [Tutorial: Getting started using Always Encrypted with secure enclaves](/azure/azure-sql/database/always-encrypted-enclaves-getting-started)
+- [Getting started using Always Encrypted with secure enclaves](/azure/azure-sql/database/always-encrypted-enclaves-getting-started)
 - [Configure and use Always Encrypted with secure enclaves](configure-always-encrypted-enclaves.md)
 - [Always Encrypted with secure enclaves demos/samples](https://github.com/microsoft/sql-server-samples/tree/master/samples/features/security/always-encrypted-with-secure-enclaves)
 - [SQL Server samples](https://github.com/Microsoft/sql-server-samples)

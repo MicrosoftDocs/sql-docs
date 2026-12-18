@@ -1,9 +1,9 @@
 ---
 title: "ODBC"
 description: SQL Server supports ODBC, by using the SQL Server Native Client ODBC driver, as a native API for C and C++ applications that communicate with SQL Server.
-author: markingmyname
-ms.author: maghan
-ms.date: "03/17/2017"
+author: VanMSFT
+ms.author: vanto
+ms.date: "09/10/2026"
 ms.service: sql
 ms.subservice: native-client
 ms.topic: "reference"
@@ -17,7 +17,7 @@ helpviewer_keywords:
   - "ODBC, about SQL Server Native Client ODBC driver"
 ---
 # SQL Server Native Client (ODBC)
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-and-odbc](../../../includes/snac-removed-oledb-and-odbc.md)]
@@ -32,7 +32,7 @@ helpviewer_keywords:
   
 -   [Data Source Names and 64-Bit Operating Systems](../../../relational-databases/native-client/odbc/data-source-names-and-64-bit-operating-systems.md)  
   
--   [Creating a SQL Server Native Client ODBC Driver Application](../../../relational-databases/native-client/odbc/creating-a-driver-application.md)  
+-   [Develop C and C++ applications with the ODBC driver](../../../connect/odbc/develop-cpp-applications.md)
   
 -   [Communicating with SQL Server &#40;ODBC&#41;](../../../relational-databases/native-client-odbc-communication/communicating-with-sql-server-odbc.md)  
   
@@ -71,7 +71,7 @@ helpviewer_keywords:
   
 -   [ODBC How-to Topics](../../../relational-databases/native-client-odbc-how-to/odbc-how-to-topics.md)  
   
-## See Also  
- [SQL Server Native Client Programming](../../../relational-databases/native-client/sql-server-native-client-programming.md)   
- [Installing SQL Server Native Client](../../../relational-databases/native-client/applications/installing-sql-server-native-client.md)  
-  
+## Related content
+
+- [SQL Server Native Client Programming](../sql-server-native-client-programming.md)
+- [Installing SQL Server Native Client](../applications/installing-sql-server-native-client.md)

@@ -280,7 +280,7 @@ ALTER DATABASE [AdventureWorks2025] SET QUERY_STORE = ON;
 Once enabled, you can review performance data in several ways:
 
 - **SQL Server Management Studio (SSMS)**: Expand your database in Object Explorer, open the **Query Store** folder, and use the built-in reports like **Top Resource Consuming Queries**, **Regressed Queries**, and **Overall Resource Consumption**.
-- **Azure portal**: For Azure SQL Database, open the **Query Performance Insight** blade to see the top resource-consuming queries without installing any tools.
+- **Azure portal**: For Azure SQL Database, open the **Query Performance Insight** pane to see the top resource-consuming queries without installing any tools.
 - **Transact-SQL (T-SQL)**: Query the `sys.query_store_runtime_stats` and `sys.query_store_plan` catalog views directly from your Go application if you need programmatic access.
 
 > [!TIP]
@@ -409,11 +409,11 @@ func processBatched(ctx context.Context, db *sql.DB, batchSize int) error {
 
 ## Related content
 
-- [Query Store](/sql/relational-databases/performance/monitoring-performance-by-using-the-query-store)
-- [Performance Dashboard](/sql/relational-databases/performance/performance-dashboard)
-- [Connection pooling](connection-pooling.md)
-- [Bulk operations](bulk-operations.md)
-- [Concurrent programming](concurrent-programming.md)
-- [Data type mappings](data-type-mappings.md)
-- [Azure SQL Database](azure-sql.md)
-- [Connection options](connection-options.md)
+- [Monitor performance by using the Query Store](../../relational-databases/performance/monitoring-performance-by-using-the-query-store.md)
+- [Performance Dashboard](../../relational-databases/performance/performance-dashboard.md)
+- [Connection pooling with go-mssqldb](connection-pooling.md)
+- [Bulk operations with go-mssqldb](bulk-operations.md)
+- [Concurrent programming with go-mssqldb](concurrent-programming.md)
+- [go-mssqldb data type mappings](data-type-mappings.md)
+- [Use go-mssqldb with Azure SQL Database](azure-sql.md)
+- [go-mssqldb connection options](connection-options.md)

@@ -1,8 +1,8 @@
 ---
 title: "View information & perform tasks (Replication Monitor)"
 description: Learn how to view information and perform various tasks using Replication Monitor in SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -82,14 +82,14 @@ Replication Monitor provides the following tabs that display information about t
 ### Perform tasks
   
 1.  Expand a Publisher group in the left pane, expand a Publisher, and then click a publication.   
-2.  To view information about subscriptions, click the **All Subscriptions** tab. To view only those subscriptions in a given state, such as synchronizing, select an option from the **Show** drop-down list.    
+2.  To view information about subscriptions, click the **All Subscriptions** tab. To view only those subscriptions in a given state, such as synchronizing, select an option from the **Show** dropdown list.    
 3.  To view and modify subscription properties, right-click the subscription, and then click **Properties**. You can also access more detailed information and perform tasks on this tab. 
   
 ### To view information and perform tasks for subscriptions in the Subscription Watch List tab  
   
 1.  Expand a Publisher group in the left pane, and then click a Publisher.    
 2.  To view information about subscriptions, click the **Subscription Watch List** tab.    
-3.  Select the type of subscription to display from the **Show \<SubscriptionType> Subscriptions** drop-down list. To view only those subscriptions in a given state, such as synchronizing, select an option from the **Show** drop-down list.    
+3.  Select the type of subscription to display from the **Show \<SubscriptionType> Subscriptions** dropdown list. To view only those subscriptions in a given state, such as synchronizing, select an option from the **Show** dropdown list.    
 4.  To view and modify subscription properties, right-click the subscription, and then click **Properties**. You can also access more detailed information and perform tasks on this tab. 
   
   
@@ -152,8 +152,8 @@ Replication Monitor provides the **Agents** tab, which includes information abou
 
 ## Related content
 
-- [View and Modify Publication Properties](../../../relational-databases/replication/publish/view-and-modify-publication-properties.md)
-- [View and Modify Push Subscription Properties](../../../relational-databases/replication/view-and-modify-push-subscription-properties.md)
-- [View and Modify Pull Subscription Properties](../../../relational-databases/replication/view-and-modify-pull-subscription-properties.md)
-- [Set Thresholds and Warnings in Replication Monitor](../../../relational-databases/replication/monitor/set-thresholds-and-warnings-in-replication-monitor.md)
-- [Replication Agent Administration](../../../relational-databases/replication/agents/replication-agent-administration.md)
+- [View and Modify Publication Properties](../publish/view-and-modify-publication-properties.md)
+- [View and Modify Push Subscription Properties](../view-and-modify-push-subscription-properties.md)
+- [View and Modify Pull Subscription Properties](../view-and-modify-pull-subscription-properties.md)
+- [Set Thresholds and Warnings in Replication Monitor](set-thresholds-and-warnings-in-replication-monitor.md)
+- [Replication Agent Administration](../agents/replication-agent-administration.md)

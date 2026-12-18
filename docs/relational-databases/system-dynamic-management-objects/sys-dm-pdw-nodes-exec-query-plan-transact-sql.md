@@ -14,7 +14,7 @@ monikerRange: "=azure-sqldw-latest"
 ---
 
 # sys.pdw_nodes_dm_exec_query_plan (Transact-SQL)
-[!INCLUDE [asa](../../includes/applies-to-version/asa.md)]
+[!INCLUDE [asa-md](../../includes/applies-to-version/asa.md)]
 
 Returns the Showplan in XML format for the batch specified by the plan handle. The plan specified by the plan handle can either be cached or currently executing.  
 
@@ -41,8 +41,7 @@ The same remarks in [sys.dm_exec_query_plan](sys-dm-exec-query-plan-transact-sql
 ## Permissions  
  Require **sysadmin** server role or `VIEW SERVER STATE` permission on the server.  
   
-## See also  
- [Azure Synapse Analytics and Parallel Data Warehouse Dynamic Management Views &#40;Transact-SQL&#41;](sql-and-parallel-data-warehouse-dynamic-management-views.md)  
+## Related content
 
- ## Next steps
- For more development tips, see [Azure Synapse Analytics development overview](/azure/sql-data-warehouse/sql-data-warehouse-overview-develop).
+- [Azure Synapse Analytics dynamic management objects](azure-synapse-analytics-dynamic-management-objects.md)
+- [Azure Synapse Analytics development overview](/azure/sql-data-warehouse/sql-data-warehouse-overview-develop)

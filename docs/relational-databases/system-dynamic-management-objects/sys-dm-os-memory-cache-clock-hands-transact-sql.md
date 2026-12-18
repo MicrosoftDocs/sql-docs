@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_os_memory_cache_clock_hands (Transact-SQL)"
 description: sys.dm_os_memory_cache_clock_hands (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "02/27/2023"
 ms.service: sql
 ms.subservice: system-objects
@@ -16,15 +16,15 @@ helpviewer_keywords:
   - "sys.dm_os_memory_cache_clock_hands dynamic management view"
 dev_langs:
   - "TSQL"
-monikerRange: ">=sql-server-2017 || >=sql-server-linux-2017 || >=aps-pdw-2016 || =azure-sqldw-latest"
+monikerRange: ">=sql-server-2017 || >=sql-server-linux-2017 || =azure-sqldw-latest"
 ---
 # sys.dm_os_memory_cache_clock_hands (Transact-SQL)
-[!INCLUDE [sql-asa-pdw](../../includes/applies-to-version/sql-asa-pdw.md)]
+[!INCLUDE [sql-asa](../../includes/applies-to-version/sql-asa.md)]
 
   Returns the status of each hand for a specific cache clock.  
   
 > [!NOTE]  
->  To call this from [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] or [!INCLUDE[ssPDW](../../includes/sspdw-md.md)], use the name **sys.dm_pdw_nodes_os_memory_cache_clock_hands**. [!INCLUDE[synapse-analytics-od-unsupported-syntax](../../includes/synapse-analytics-od-unsupported-syntax.md)]  
+>  To call this from [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)], use the name **sys.dm_pdw_nodes_os_memory_cache_clock_hands**. [!INCLUDE[synapse-analytics-od-unsupported-syntax](../../includes/synapse-analytics-od-unsupported-syntax.md)]  
   
 |Column name|Data type|Description|  
 |-----------------|---------------|-----------------|  
@@ -40,7 +40,7 @@ monikerRange: ">=sql-server-2017 || >=sql-server-linux-2017 || >=aps-pdw-2016 ||
 |**last_tick_time**|**bigint**|Last time, in milliseconds, that the clock hand moved. Is not nullable.|  
 |**round_start_time**|**bigint**|Time, in milliseconds, of the previous sweep. Is not nullable.|  
 |**last_round_start_time**|**bigint**|Total time, in milliseconds, taken by the clock to complete the previous round. Is not nullable.|  
-|**pdw_node_id**|**int**|**Applies to**: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)], [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]<br /><br /> The identifier for the node that this distribution is on.|  
+|**pdw_node_id**|**int**|**Applies to**: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]<br /><br /> The identifier for the node that this distribution is on.|  
   
 ## Permissions  
 
@@ -55,6 +55,7 @@ Requires VIEW SERVER PERFORMANCE STATE permission on the server.
 ## Remarks  
  [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] stores information in memory in a structure called a memory cache. The information in the cache can be data, index entries, compiled procedure plans, and various other types of [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] information. To avoid re-creating the information, it is retained the memory cache as long as possible and is ordinarily removed from the cache when it is too old to be useful, or when the memory space is needed for new information. The process that removes old information is called a memory sweep. The memory sweep is a frequent activity, but is not continuous. A clock algorithm controls the sweep of the memory cache. Each clock can control several memory sweeps, which are called hands. The memory-cache clock hand is the current location of one of the hands of a memory sweep.  
 
-## See also  
- [SQL Server Operating System Related Dynamic Management Views &#40;Transact-SQL&#41;](sql-server-operating-system-related-dynamic-management-views-transact-sql.md)    
- [sys.dm_os_memory_cache_counters &#40;Transact-SQL&#41;](sys-dm-os-memory-cache-counters-transact-sql.md)
+## Related content
+
+- [SQL Server Operating System related dynamic management views (Transact-SQL)](sql-server-operating-system-related-dynamic-management-views-transact-sql.md)
+- [sys.dm_os_memory_cache_counters (Transact-SQL)](sys-dm-os-memory-cache-counters-transact-sql.md)

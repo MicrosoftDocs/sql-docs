@@ -63,21 +63,22 @@ DROP SYNONYM [ IF EXISTS ] [ schema. ] synonym_name
 ## Examples  
  The following example first creates a synonym, `MyProduct`, and then drops the synonym.  
   
+ Connect to a sample or test database, and then run the code sample. This sample uses the `AdventureWorks2022` sample database.
+
 ```sql  
-USE tempdb;  
-GO  
 -- Create a synonym for the Product table in AdventureWorks2022.  
 CREATE SYNONYM MyProduct  
 FOR AdventureWorks2022.Production.Product;  
 GO  
+```
+
+```sql
 -- Drop synonym MyProduct.  
-USE tempdb;  
-GO  
 DROP SYNONYM MyProduct;  
 GO  
 ```  
   
-## See Also  
- [CREATE SYNONYM &#40;Transact-SQL&#41;](../../t-sql/statements/create-synonym-transact-sql.md)   
- [EVENTDATA &#40;Transact-SQL&#41;](../../t-sql/functions/eventdata-transact-sql.md)  
+## Related content
 
+- [CREATE SYNONYM (Transact-SQL)](create-synonym-transact-sql.md)
+- [EVENTDATA (Transact-SQL)](../functions/eventdata-transact-sql.md)

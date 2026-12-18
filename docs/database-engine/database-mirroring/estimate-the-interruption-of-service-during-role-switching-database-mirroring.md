@@ -1,8 +1,8 @@
 ---
 title: "Estimate service interruption during mirror failover"
 description: Estimate the interruption of service when failover a database mirror from the primary to the secondary role.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/01/2017"
 ms.service: sql
 ms.subservice: database-mirroring
@@ -66,9 +66,8 @@ helpviewer_keywords:
   
  ![Error detection and failover time](../../database-engine/database-mirroring/media/dbm-failovauto-time.gif "Error detection and failover time")  
   
-## See Also  
- [Database Mirroring Operating Modes](../../database-engine/database-mirroring/database-mirroring-operating-modes.md)   
- [Role Switching During a Database Mirroring Session &#40;SQL Server&#41;](../../database-engine/database-mirroring/role-switching-during-a-database-mirroring-session-sql-server.md)   
- [Monitoring Database Mirroring &#40;SQL Server&#41;](../../database-engine/database-mirroring/monitoring-database-mirroring-sql-server.md)  
-  
-  
+## Related content
+
+- [Database Mirroring Operating Modes](database-mirroring-operating-modes.md)
+- [Role Switching During a Database Mirroring Session (SQL Server)](role-switching-during-a-database-mirroring-session-sql-server.md)
+- [Monitoring Database Mirroring (SQL Server)](monitoring-database-mirroring-sql-server.md)

@@ -1,8 +1,8 @@
 ---
 title: "Generate SQL Script (Replication Objects)"
 description: "Generate SQL Script (Replication Objects)"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -52,4 +52,4 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Scripting Replication](../../relational-databases/replication/scripting-replication.md)
+- [Scripting Replication](scripting-replication.md)

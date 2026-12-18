@@ -2,8 +2,8 @@
 title: Cancel Option Admin Tool
 titleSuffix: SQL Server Distributed Replay
 description: This article describes the cancel command-line option and syntax of the SQL Server Distributed Replay administration tool.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.date: 06/20/2022
 ms.service: sql
 ms.subservice: distributed-replay
@@ -58,6 +58,6 @@ You must run the administration tool as an interactive user, as either a local u
 
 For more information, see [Distributed Replay Security](../../tools/distributed-replay/distributed-replay-security.md).
 
-## See also
+## Related content
 
-- [SQL Server Distributed Replay](../../tools/distributed-replay/sql-server-distributed-replay.md)
+- [SQL Server Distributed Replay overview](sql-server-distributed-replay.md)

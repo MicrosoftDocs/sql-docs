@@ -1,8 +1,8 @@
 ---
 title: "Using the Query Store with In-Memory OLTP"
 description: Learn how SQL Server Query Store allows you to monitor the performance of natively compiled code for workloads running in-memory OLTP.
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: 09/09/2023
 ms.service: sql
 ms.subservice: performance
@@ -52,8 +52,13 @@ However, there are some specific aspects that users should be aware of when usin
 The following simple example demonstrates using Query Store with in-memory OLTP in an end-to-end user scenario. In this example, we assume that a  database (`MemoryOLTP`) is enabled for in-memory OLTP.  
     For more information on prerequisites for memory-optimized tables, see [Creating a Memory-Optimized Table and a Natively Compiled Stored Procedure](../../relational-databases/in-memory-oltp/creating-a-memory-optimized-table-and-a-natively-compiled-stored-procedure.md).
 
-```
-USE MemoryOLTP;
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
+```sql
+USE [MemoryOLTP];
 GO
 
 -- Create a simple memory-optimized table
@@ -65,7 +70,7 @@ WITH (MEMORY_OPTIMIZED=ON);
 GO
 
 -- Enable Query Store before native module compilation
-ALTER DATABASE MemoryOLTP SET QUERY_STORE = ON;
+ALTER DATABASE [MemoryOLTP] SET QUERY_STORE = ON;
 GO
 
 -- Create natively compiled stored procedure
@@ -129,10 +134,10 @@ JOIN sys.query_store_runtime_stats_interval AS rsi
 WHERE q.object_id = OBJECT_ID('dbo.OrderInsert');
 ```
 
-## See also
+## Related content
 
-- [Monitoring Performance By Using the Query Store](../../relational-databases/performance/monitoring-performance-by-using-the-query-store.md)
-- [Creating a Memory-Optimized Table and a Natively Compiled Stored Procedure](../../relational-databases/in-memory-oltp/creating-a-memory-optimized-table-and-a-natively-compiled-stored-procedure.md)
-- [Best Practice with the Query Store](../../relational-databases/performance/best-practice-with-the-query-store.md)
-- [Query Store Stored Procedures (Transact-SQL)](../../relational-databases/system-stored-procedures/query-store-stored-procedures-transact-sql.md)
-- [Query Store Catalog Views (Transact-SQL)](../../relational-databases/system-catalog-views/query-store-catalog-views-transact-sql.md)
+- [Monitor performance by using the Query Store](monitoring-performance-by-using-the-query-store.md)
+- [Creating a Memory-Optimized Table and a Natively Compiled Stored Procedure](../in-memory-oltp/creating-a-memory-optimized-table-and-a-natively-compiled-stored-procedure.md)
+- [Best practices for monitoring workloads with Query Store](best-practice-with-the-query-store.md)
+- [Query Store stored procedures (Transact-SQL)](../system-stored-procedures/query-store-stored-procedures-transact-sql.md)
+- [Query Store catalog views (Transact-SQL)](../system-catalog-views/query-store-catalog-views-transact-sql.md)

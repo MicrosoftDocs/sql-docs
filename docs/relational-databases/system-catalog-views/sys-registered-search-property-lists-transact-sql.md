@@ -1,8 +1,8 @@
 ---
 title: sys.registered_search_property_lists (Transact-SQL)
 description: sys.registered_search_property_lists contains a row for each search property list on the current database.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 07/09/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -47,6 +47,11 @@ The search property list owner can grant `REFERENCE` or `CONTROL` permissions on
 ## Examples
 
 The following example displays the ID and name of the search property lists in the [!INCLUDE [ssSampleDBnormal](../../includes/sssampledbnormal-md.md)] database.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2025;

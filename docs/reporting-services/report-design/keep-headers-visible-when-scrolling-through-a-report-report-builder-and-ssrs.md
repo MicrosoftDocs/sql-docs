@@ -51,7 +51,7 @@ The following image shows a matrix:
 
     The **Row Groups** pane displays the hierarchical static and dynamic members for the row groups hierarchy, and the **Column Groups** pane shows a similar display for the column groups hierarchy.  
   
-1. On the right side of the **Grouping** pane, select the dropdown, and then select **Advanced Mode**.  
+1. On the right side of the **Grouping** pane, select the dropdown list, and then select **Advanced Mode**.  
   
 1. Select the row or column static member that you want to remain visible while scrolling. The **Properties** pane displays the **Tablix Member** properties.  
 
@@ -67,6 +67,6 @@ As you page down or across the report, the static tablix members remain in view.
   
 ## Related content
 
-- [Tablix data region in a paginated report (Report Builder)](../../reporting-services/report-design/tablix-data-region-report-builder-and-ssrs.md)
-- [Find, view, and manage reports (Report Builder and SSRS)](../../reporting-services/report-builder/finding-viewing-and-managing-reports-report-builder-and-ssrs.md)
-- [Export paginated reports (Report Builder)](../../reporting-services/report-builder/export-reports-report-builder-and-ssrs.md)
+- [Tablix data region in a paginated report (Report Builder)](tablix-data-region-report-builder-and-ssrs.md)
+- [Find, view, and manage reports (Report Builder and SSRS)](../report-builder/finding-viewing-and-managing-reports-report-builder-and-ssrs.md)
+- [Export paginated reports (Report Builder)](../report-builder/export-reports-report-builder-and-ssrs.md)

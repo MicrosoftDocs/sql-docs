@@ -1,9 +1,9 @@
 ---
 title: "ALTER FUNCTION (Transact-SQL)"
 description: ALTER FUNCTION (Transact-SQL)
-author: markingmyname
-ms.author: maghan
-ms.date: 05/27/2025
+author: uc-msft
+ms.author: umajay
+ms.date: 11/10/2026
 ms.service: sql
 ms.subservice: t-sql
 ms.topic: reference
@@ -18,11 +18,11 @@ helpviewer_keywords:
   - "functions [SQL Server], modifying"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =azure-sqldw-latest || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =azure-sqldw-latest || =fabric || =fabric-sqldb"
 ---
 # ALTER FUNCTION (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
   Alters an existing [!INCLUDE[tsql](../../includes/tsql-md.md)] or CLR function that was previously created by executing the `CREATE FUNCTION` statement, without changing permissions and without affecting any dependent functions, stored procedures, or triggers.  
 
@@ -30,6 +30,16 @@ monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=s
 > You can specify `CREATE OR ALTER FUNCTION` to create a new function if one does not exist by that name, or alter an existing function, in a single statement.
 
  :::image type="icon" source="../../includes/media/topic-link-icon.svg" border="false"::: [Transact-SQL syntax conventions](../../t-sql/language-elements/transact-sql-syntax-conventions-transact-sql.md)  
+
+::: moniker range="=fabric"
+
+> [!NOTE]
+> For supported function syntax and options in Warehouse and SQL analytics endpoints
+> in Microsoft Fabric, see
+> [CREATE FUNCTION](create-function-sql-data-warehouse.md?view=fabric&preserve-view=true).
+> `CREATE OR ALTER FUNCTION` uses those same definition and inlining requirements.
+
+::: moniker-end
 
 ## Syntax
 
@@ -372,7 +382,7 @@ COLLATE cannot be specified for CLR table-valued functions.
 
 #### ROWGUIDCOL
 
-Indicates that the new column is a row global unique identifier column. Only one **uniqueidentifier** column per table can be designated as the **ROWGUIDCOL** column. The **ROWGUIDCOL** property can be assigned only to a **uniqueidentifier** column.
+Indicates that the new column is a row globally unique identifier column. Only one **uniqueidentifier** column per table can be designated as the **ROWGUIDCOL** column. The **ROWGUIDCOL** property can be assigned only to a **uniqueidentifier** column.
 
 The ROWGUIDCOL property does not enforce uniqueness of the values stored in the column. It also does not automatically generate values for new rows inserted into the table. To generate unique values for each column, use the `NEWID` function on `INSERT` statements. A default value can be specified; however, `NEWID` cannot be specified as the default.
 

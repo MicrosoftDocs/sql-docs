@@ -1,13 +1,14 @@
 ---
 title: "sys.dm_db_index_physical_stats (Transact-SQL)"
 description: Returns size and fragmentation information for the data and indexes of the specified table or view in the SQL Server Database Engine.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.reviewer: dfurman
-ms.date: 03/19/2026
+ms.date: 12/01/2026
 ms.service: sql
 ms.subservice: system-objects
 ms.topic: "reference"
+ai-usage: ai-assisted
 ms.custom:
   - ignite-2025
 f1_keywords:
@@ -26,7 +27,7 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
 
 [!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-fabricsqldb.md)]
 
-Returns size and fragmentation information for the data and indexes of the specified table or view in the [!INCLUDE [ssdenoversion-md](../../includes/ssdenoversion-md.md)]. For an index, one row is returned for each level of the B-tree in each partition. For a heap, one row is returned for the `IN_ROW_DATA` allocation unit of each partition. For large object (LOB) data, one row is returned for the `LOB_DATA` allocation unit of each partition. If row-overflow data exists in the table, one row is returned for the `ROW_OVERFLOW_DATA` allocation unit in each partition.
+Returns size and fragmentation information for the data and indexes of the specified table or view in the [!INCLUDE [ssdenoversion-md](../../includes/ssdenoversion-md.md)]. For an index, one row is returned for each reported level of the B-tree in each partition. For more information, see [Scanning modes](#scanning-modes). For a heap, one row is returned for the `IN_ROW_DATA` allocation unit of each partition. For large object (LOB) data, one row is returned for the `LOB_DATA` allocation unit of each partition. If row-overflow data exists in the table, one row is returned for the `ROW_OVERFLOW_DATA` allocation unit in each partition.
 
 [!INCLUDE [sql-b-tree](../../includes/sql-b-tree.md)]
 
@@ -96,9 +97,9 @@ The name of the mode. *mode* specifies the scan level that is used to obtain sta
 | `alloc_unit_type_desc` | **nvarchar(60)** | Description of the allocation unit type:<br /><br />- `IN_ROW_DATA`<br />- `LOB_DATA`<br />- `ROW_OVERFLOW_DATA`<br /><br />The `LOB_DATA` allocation unit contains the data that is stored in columns of type **text**, **ntext**, **image**, **varchar(max)**, **nvarchar(max)**, **varbinary(max)**, and **xml**. For more information, see [Data types](../../t-sql/data-types/data-types-transact-sql.md).<br /><br />The `ROW_OVERFLOW_DATA` allocation unit contains the data that is stored in columns of type **varchar(*n*)**, **nvarchar(*n*)**, **varbinary(*n*)**, and **sql_variant** that are pushed off-row. |
 | `index_depth` | **tinyint** | Number of index levels.<br /><br />`1` = Heap, or `LOB_DATA` or `ROW_OVERFLOW_DATA` allocation unit. |
 | `index_level` | **tinyint** | Current level of the index.<br /><br />`0` for index leaf levels, heaps, and `LOB_DATA` or `ROW_OVERFLOW_DATA` allocation units.<br /><br />Greater than `0` for nonleaf index levels. *index_level* is the highest at the root level of an index.<br /><br />The nonleaf levels of indexes are only processed when *mode* is `DETAILED`. |
-| `avg_fragmentation_in_percent` | **float** | Logical fragmentation for indexes, or extent fragmentation for heaps in the `IN_ROW_DATA` allocation unit.<br /><br />The value is measured as a percentage and takes into account multiple files. For definitions of logical and extent fragmentation, see [Remarks](#remarks).<br /><br />`0` for `LOB_DATA` and `ROW_OVERFLOW_DATA` allocation units. `NULL` for heaps when *mode* is `SAMPLED`. |
-| `fragment_count` | **bigint** | Number of fragments in the leaf level of an `IN_ROW_DATA` allocation unit. For more information about fragments, see [Remarks](#remarks).<br /><br />`NULL` for nonleaf levels of an index, and `LOB_DATA` or `ROW_OVERFLOW_DATA` allocation units. `NULL` for heaps when *mode* is `SAMPLED`. |
-| `avg_fragment_size_in_pages` | **float** | Average number of pages in one fragment in the leaf level of an `IN_ROW_DATA` allocation unit.<br /><br />`NULL` for nonleaf levels of an index, and `LOB_DATA` or `ROW_OVERFLOW_DATA` allocation units. `NULL` for heaps when *mode* is `SAMPLED`. |
+| `avg_fragmentation_in_percent` | **float** | Logical fragmentation for indexes, or extent fragmentation for heaps in the `IN_ROW_DATA` allocation unit.<br /><br />The value is measured as a percentage and takes into account multiple files. For definitions of logical and extent fragmentation, see [Remarks](#remarks).<br /><br />`0` for `LOB_DATA` and `ROW_OVERFLOW_DATA` allocation units.<br /><br />For heaps in `SAMPLED` mode, returns `0` regardless of partition size because extent fragmentation isn't calculated. This doesn't indicate that the heap is unfragmented. Use `LIMITED` or `DETAILED` mode to obtain heap extent fragmentation. |
+| `fragment_count` | **bigint** | Number of fragments at the reported index level in the `IN_ROW_DATA` allocation unit. For heaps, the count applies to data pages. For more information about fragments, see [Remarks](#remarks).<br /><br />`NULL` for `LOB_DATA` and `ROW_OVERFLOW_DATA` allocation units.<br /><br />For heaps in `SAMPLED` mode, returns the calculated fragment count for partitions with fewer than 10,000 in-row pages; otherwise, returns `NULL`. |
+| `avg_fragment_size_in_pages` | **float** | Average number of pages per fragment at the reported index level in the `IN_ROW_DATA` allocation unit. For heaps, the average applies to data pages.<br /><br />`NULL` for `LOB_DATA` and `ROW_OVERFLOW_DATA` allocation units.<br /><br />For heaps in `SAMPLED` mode, returns `0` for partitions with fewer than 10,000 in-row pages; otherwise, returns `NULL`. Use `LIMITED` or `DETAILED` mode to obtain the average fragment size for a heap. |
 | `page_count` | **bigint** | Total number of index or data pages.<br /><br />For an index, the total number of index pages in the current level of the B-tree in the `IN_ROW_DATA` allocation unit.<br /><br />For a heap, the total number of data pages in the `IN_ROW_DATA` allocation unit.<br /><br />For `LOB_DATA` or `ROW_OVERFLOW_DATA` allocation units, total number of pages in the allocation unit. |
 | `avg_page_space_used_in_percent` | **float** | Average percentage of available data storage space used in all pages.<br /><br />For an index, average applies to the current level of the B-tree in the `IN_ROW_DATA` allocation unit.<br /><br />For a heap, the average of all data pages in the `IN_ROW_DATA` allocation unit.<br /><br />For `LOB_DATA` or `ROW_OVERFLOW_DATA` allocation units, the average of all pages in the allocation unit. `NULL` when *mode* is `LIMITED`. |
 | `record_count` | **bigint** | Total number of records.<br /><br />For an index, total number of records applies to the current level of the B-tree in the `IN_ROW_DATA` allocation unit.<br /><br />For a heap, the total number of records in the `IN_ROW_DATA` allocation unit.<br /><br />**Note:** For a heap, the number of records returned from this function might not match the number of rows that are returned by running a `SELECT COUNT(*)` against the heap. This is because a row can contain multiple records. For example, under some update situations, a single heap row might have a forwarding record and a forwarded record as a result of the update operation. Also, most large LOB rows are split into multiple records in `LOB_DATA` storage.<br /><br />For `LOB_DATA` or `ROW_OVERFLOW_DATA` allocation units, the total number of records in the complete allocation unit. `NULL` when *mode* is `LIMITED`. |
@@ -108,7 +109,7 @@ The name of the mode. *mode* specifies the scan level that is used to obtain sta
 | `max_record_size_in_bytes` | **int** | Maximum record size in bytes.<br /><br />For an index, the maximum record size applies to the current level of the B-tree in the `IN_ROW_DATA` allocation unit.<br /><br />For a heap, the maximum record size in the `IN_ROW_DATA` allocation unit.<br /><br />For `LOB_DATA` or `ROW_OVERFLOW_DATA` allocation units, the maximum record size in the complete allocation unit. `NULL` when *mode* is `LIMITED`. |
 | `avg_record_size_in_bytes` | **float** | Average record size in bytes.<br /><br />For an index, the average record size applies to the current level of the B-tree in the `IN_ROW_DATA` allocation unit.<br /><br />For a heap, the average record size in the `IN_ROW_DATA` allocation unit.<br /><br />For `LOB_DATA` or `ROW_OVERFLOW_DATA` allocation units, the average record size in the complete allocation unit. `NULL` when *mode* is `LIMITED`. |
 | `forwarded_record_count` | **bigint** | Number of records in a heap that have forward pointers to another data location. (This state occurs during an update, when there isn't enough room to store the new row in the original location.)<br /><br />`NULL` for any allocation unit other than the `IN_ROW_DATA` allocation units for a heap. `NULL` for heaps when *mode* is `LIMITED`. |
-| `compressed_page_count` | **bigint** | The number of compressed pages.<br /><br />For heaps, newly allocated pages aren't `PAGE` compressed. A heap is `PAGE` compressed under two special conditions: when data is bulk imported or when a heap is rebuilt. Typical DML operations that cause page allocations aren't `PAGE` compressed. Rebuild a heap when the `compressed_page_count` value grows larger than the threshold you want.<br /><br />For tables that have a clustered index, the `compressed_page_count` value indicates the effectiveness of `PAGE` compression. |
+| `compressed_page_count` | **bigint** | The number of compressed pages in the `IN_ROW_DATA` allocation unit. `NULL` when *mode* is `LIMITED`, or for `LOB_DATA` and `ROW_OVERFLOW_DATA` allocation units in any mode.<br /><br />For heaps, newly allocated pages aren't `PAGE` compressed. A heap is `PAGE` compressed under two special conditions: when data is bulk imported or when a heap is rebuilt. Typical DML operations that cause page allocations aren't `PAGE` compressed. Rebuild a heap when the `compressed_page_count` value grows larger than the threshold you want.<br /><br />For tables that have a clustered index, the `compressed_page_count` value indicates the effectiveness of `PAGE` compression. |
 | `hobt_id` | **bigint** | Heap or B-tree ID of the index or partition.<br /><br />For columnstore indexes, this is the ID for a rowset that tracks internal columnstore data for a partition. The rowsets are stored as data heaps or B-trees. They have the same index ID as the parent columnstore index. For more information, see [sys.internal_partitions](../system-catalog-views/sys-internal-partitions-transact-sql.md). |
 | `columnstore_delete_buffer_state` | **tinyint** | `0` = `NOT_APPLICABLE`<br />`1` = `OPEN`<br />`2` = `DRAINING`<br />`3` = `FLUSHING`<br />`4` = `RETIRING`<br />`5` = `READY`<br /><br />**Applies to:** [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)] and later versions, Azure SQL Database, and Azure SQL Managed Instance |
 | `columnstore_delete_buffer_state_desc` | **nvarchar(60)** | `NOT VALID` - the parent index isn't a columnstore index.<br /><br />`OPEN` - deleters and scanners use this.<br /><br />`DRAINING` - deleters are draining out but scanners still use it.<br /><br />`FLUSHING` - buffer is closed and rows in the buffer are being written to the delete bitmap.<br /><br />`RETIRING` - rows in the closed delete buffer were written to the delete bitmap, but the buffer hasn't been truncated because scanners are still using it. New scanners don't need to use the retiring buffer because the open buffer is enough.<br /><br />`READY` - This delete buffer is ready for use.<br /><br />**Applies to:** [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)] and later versions, Azure SQL Database, and Azure SQL Managed Instance |
@@ -127,24 +128,34 @@ The `sys.dm_db_index_physical_stats` dynamic management function replaces the `D
 
 ## Scanning modes
 
-The mode in which the function is executed determines the level of scanning performed to obtain the statistical data that is used by the function. *mode* is specified as `LIMITED`, `SAMPLED`, or `DETAILED`. The function traverses the page chains for the allocation units that make up the specified partitions of the table or index. `sys.dm_db_index_physical_stats` requires only an Intent-Shared (IS) table lock, regardless of the mode that it runs in.
+The *mode* argument determines how the function scans each allocation unit in the specified partitions and which statistics it returns. Specify `LIMITED`, `SAMPLED`, or `DETAILED`. `sys.dm_db_index_physical_stats` acquires an intent shared (`IS`) table lock in every mode.
 
-The `LIMITED` mode is the fastest mode and scans the smallest number of pages. For an index, only the parent-level pages of the B-tree (that is, the pages above the leaf level) are scanned. For a heap, the associated PFS and IAM pages are examined and the data pages of a heap are scanned in `LIMITED` mode.
+For a B-tree's `IN_ROW_DATA` allocation unit, all three modes first traverse the complete index level immediately above the leaf level to determine leaf page counts and logical fragmentation.
 
-With `LIMITED` mode, `compressed_page_count` is `NULL` because the [!INCLUDE [ssDE](../../includes/ssde-md.md)] only scans nonleaf pages of the B-tree and the IAM and PFS pages of the heap. Use `SAMPLED` mode to get an estimated value for `compressed_page_count`, and use `DETAILED` mode to get the actual value for `compressed_page_count`. The `SAMPLED` mode returns statistics based on a 1 percent sample of all the pages in the index or heap. Results in `SAMPLED` mode should be regarded as approximate. If the index or heap has fewer than 10,000 pages, `DETAILED` mode is used instead of `SAMPLED`.
+The `LIMITED` mode scans the fewest pages and is generally the fastest. For heaps and for `LOB_DATA` and `ROW_OVERFLOW_DATA` allocation units, it examines index allocation map (IAM) and page free space (PFS) allocation information rather than scanning data page contents.
 
-The `DETAILED` mode scans all pages and returns all statistics.
+The `SAMPLED` mode selects a sampling rate separately for each partition and allocation unit. For a B-tree's `IN_ROW_DATA` allocation unit, the decision uses the leaf page count. For heaps and for `LOB_DATA` and `ROW_OVERFLOW_DATA` allocation units, it uses the allocation unit's used page count. If that count is fewer than 10,000 pages, all pages are scanned. Otherwise, approximately 1% of pages are scanned, selected at regular intervals.
 
-The modes are progressively slower from `LIMITED` to `DETAILED`, because more work is performed in each mode. To quickly gauge the size or fragmentation level of a table or index, use the `LIMITED` mode. It's the fastest and doesn't return a row for each nonleaf level in the `IN_ROW_DATA` allocation unit of the index.
+The pages read in `SAMPLED` mode provide statistics such as average page fullness, record counts and sizes, ghost record counts, and compressed page counts. These statistics aren't returned by `LIMITED`. `SAMPLED` doesn't return rows for nonleaf index levels, even when it scans all pages.
+
+For heaps and for `LOB_DATA` and `ROW_OVERFLOW_DATA` allocation units, `page_count` is estimated from the sample when only a subset of pages is scanned. B-tree leaf page counts and logical fragmentation come from the complete traversal described earlier, not from the page sample.
+
+The `DETAILED` mode is generally the slowest because it scans all pages and returns statistics for every index level. Columns that don't apply to an allocation unit remain `NULL` even in `DETAILED` mode; for example, `compressed_page_count` for `LOB_DATA` and `ROW_OVERFLOW_DATA` allocation units where page compression isn't available.
+
+For `IN_ROW_DATA`, `SAMPLED` provides an estimated `compressed_page_count` when a subset of pages is scanned, and an actual count when all pages are scanned. `DETAILED` provides the actual count.
+
+Use `LIMITED` for a quick assessment of size or fragmentation. Use `SAMPLED` for approximate page content statistics, or `DETAILED` when you need to scan all pages or obtain statistics for intermediate index levels.
 
 ## Use system functions to specify parameter values
+
+This section applies to SQL Server and Azure SQL Managed Instance. Cross-database queries are not available in [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
 
 You can use the [!INCLUDE [tsql](../../includes/tsql-md.md)] functions [DB_ID](../../t-sql/functions/db-id-transact-sql.md) and [OBJECT_ID](../../t-sql/functions/object-id-transact-sql.md) to specify a value for the *database_id* and *object_id* parameters. However, passing values that aren't valid to these functions can cause unintended results. For example, if the database or object name can't be found because they don't exist or are spelled incorrectly, both functions return `NULL`. The `sys.dm_db_index_physical_stats` function interprets `NULL` as a wildcard value specifying all databases or all objects.
 
 Additionally, the `OBJECT_ID` function is processed before the `sys.dm_db_index_physical_stats` function is called and is therefore evaluated in the context of the current database, not the database specified in *database_id*. This behavior can cause the `OBJECT_ID` function to return a `NULL` value; or, if the object name exists in both the current database context and the specified database, an error message is returned. The following examples demonstrate these unintended results.
 
 ```sql
-USE master;
+USE [master];
 GO
 -- In this example, OBJECT_ID is evaluated in the context of the master database.
 -- Because Person.Address does not exist in master, the function returns NULL.
@@ -153,15 +164,18 @@ GO
 SELECT * FROM sys.dm_db_index_physical_stats
     (DB_ID(N'AdventureWorks2022'), OBJECT_ID(N'Person.Address'), NULL, NULL , 'DETAILED');
 GO
+```
+
+```sql
 -- This example demonstrates the results of specifying a valid object name
 -- that exists in both the current database context and
 -- in the database specified in the database_id parameter of the
 -- sys.dm_db_index_physical_stats function.
 -- An error is returned because the ID value returned by OBJECT_ID does not
 -- match the ID value of the object in the specified database.
-CREATE DATABASE Test;
+CREATE DATABASE [Test];
 GO
-USE Test;
+USE [Test];
 GO
 CREATE SCHEMA Person;
 GO
@@ -496,11 +510,10 @@ FROM sys.dm_db_index_physical_stats(db_id(), object_id('ExpenseQueue'), DEFAULT,
 
 ## Related content
 
-- [System dynamic management views](system-dynamic-management-objects.md)
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
 - [Index Related Dynamic Management Views and Functions (Transact-SQL)](index-related-dynamic-management-views-and-functions-transact-sql.md)
 - [sys.dm_db_index_operational_stats (Transact-SQL)](sys-dm-db-index-operational-stats-transact-sql.md)
 - [sys.dm_db_index_usage_stats (Transact-SQL)](sys-dm-db-index-usage-stats-transact-sql.md)
 - [sys.dm_db_partition_stats (Transact-SQL)](sys-dm-db-partition-stats-transact-sql.md)
 - [sys.allocation_units (Transact-SQL)](../system-catalog-views/sys-allocation-units-transact-sql.md)
 - [Transact-SQL reference (Database Engine)](../../t-sql/language-reference.md)
-

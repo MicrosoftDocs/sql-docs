@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_io_cluster_valid_path_names (Transact-SQL)"
 description: sys.dm_io_cluster_valid_path_names returns information on all valid shared disks, including clustered shared volumes, for a SQL Server failover cluster instance.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 12/16/2024
 ms.service: sql
 ms.subservice: system-objects
@@ -57,4 +57,4 @@ FROM sys.dm_io_cluster_valid_path_names;
 
 - [sys.dm_os_cluster_nodes (Transact-SQL)](sys-dm-os-cluster-nodes-transact-sql.md)
 - [sys.dm_io_cluster_shared_drives (Transact-SQL)](sys-dm-io-cluster-shared-drives-transact-sql.md)
-- [System dynamic management views](system-dynamic-management-objects.md)
+- [System dynamic management views and functions](system-dynamic-management-objects.md)

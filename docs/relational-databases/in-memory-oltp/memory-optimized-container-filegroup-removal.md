@@ -3,7 +3,7 @@ title: "Memory-Optimized Container and Filegroup Removal"
 description: Learn how to remove the memory-optimized containers and filegroup from a SQL Server database.
 author: dimitri-furman
 ms.author: dfurman
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 04/29/2025
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -84,7 +84,7 @@ The removal of the memory-optimized containers and filegroup is successful, and 
 
 If the `ALTER DATABASE ... REMOVE FILE` statement to remove the last memory-optimized container doesn't complete immediately, additional steps are required.
 
-The [sys.dm_db_xtp_undeploy_status](../system-dynamic-management-views/sys-dm-db-xtp-undeploy-status.md) DMV provides the status of the In-Memory OLTP engine removal process. In the following steps, use this query to determine the current status and the required actions:
+The [sys.dm_db_xtp_undeploy_status](../system-dynamic-management-objects/sys-dm-db-xtp-undeploy-status.md) DMV provides the status of the In-Memory OLTP engine removal process. In the following steps, use this query to determine the current status and the required actions:
 
 ```sql
 SELECT deployment_state,
@@ -145,7 +145,7 @@ FROM sys.dm_db_xtp_undeploy_status;
 
 ## Related content
 
-- [sys.dm_db_xtp_undeploy_status](../system-dynamic-management-views/sys-dm-db-xtp-undeploy-status.md)
+- [sys.dm_db_xtp_undeploy_status (Transact-SQL)](../system-dynamic-management-objects/sys-dm-db-xtp-undeploy-status.md)
 - [In-Memory OLTP overview and usage scenarios](overview-and-usage-scenarios.md)
 - [The memory-optimized filegroup](the-memory-optimized-filegroup.md)
 - [ALTER DATABASE (Transact-SQL) File and Filegroup Options](../../t-sql/statements/alter-database-transact-sql-file-and-filegroup-options.md)

@@ -1,8 +1,8 @@
 ---
 title: "sys.query_store_query_hints (Transact-SQL)"
 description: The sys.query_store_query_hints system catalog view returns Query Store hints.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 07/25/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -73,7 +73,6 @@ WHERE query_id = 39;
 ## Related content
 
 - [Query Store hints](../performance/query-store-hints.md)
-- [sys.sp_query_store_set_hints](../system-stored-procedures/sys-sp-query-store-set-hints-transact-sql.md)
-- [sys.sp_query_store_clear_hints](../system-stored-procedures/sys-sp-query-store-clear-hints-transact-sql.md)
+- [sys.sp_query_store_set_hints (Transact-SQL)](../system-stored-procedures/sys-sp-query-store-set-hints-transact-sql.md)
+- [sp_query_store_clear_hints (Transact-SQL)](../system-stored-procedures/sys-sp-query-store-clear-hints-transact-sql.md)
 - [sys.query_store_query (Transact-SQL)](sys-query-store-query-transact-sql.md)
-

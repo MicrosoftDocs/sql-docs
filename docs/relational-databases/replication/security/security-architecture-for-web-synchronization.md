@@ -1,8 +1,8 @@
 ---
 title: "Security Architecture for Web Synchronization"
 description: "Security Architecture for Web Synchronization"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -131,5 +131,5 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Configure Web Synchronization](../../../relational-databases/replication/configure-web-synchronization.md)
-- [Replication Merge Agent](../../../relational-databases/replication/agents/replication-merge-agent.md)
+- [Configure Web Synchronization](../configure-web-synchronization.md)
+- [Replication Merge Agent](../agents/replication-merge-agent.md)

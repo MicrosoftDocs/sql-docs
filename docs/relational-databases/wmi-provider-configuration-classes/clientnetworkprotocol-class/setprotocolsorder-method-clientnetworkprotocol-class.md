@@ -1,8 +1,8 @@
 ---
 title: "SetProtocolsOrder Method (ClientNetworkProtocol)"
 description: "SetProtocolsOrder Method (ClientNetworkProtocol Class)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: wmi
@@ -39,7 +39,6 @@ object.SetProtocolsOrder(ProtocolOrderList)
   
 ## Remarks  
   
-## See Also  
- [Configure Client Protocols](../../../database-engine/configure-windows/configure-client-protocols.md)   
- [Configuring Client Network Protocols and Net-Libraries](../../../database-engine/configure-windows/configure-client-protocols.md)  
-  
+## Related content
+
+- [Configure client protocols](../../../database-engine/configure-windows/configure-client-protocols.md)

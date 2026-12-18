@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_clr_loaded_assemblies (Transact-SQL)"
 description: sys.dm_clr_loaded_assemblies (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "02/24/2023"
 ms.service: sql
 ms.subservice: system-objects
@@ -62,5 +62,6 @@ WHERE appdomain_address =
  WHERE assembly_id = 555);  
 ```  
   
-## See Also  
- [Common Language Runtime Related Dynamic Management Views &#40;Transact-SQL&#41;](common-language-runtime-related-dynamic-management-views-transact-sql.md)
+## Related content
+
+- [Common Language Runtime Related Dynamic Management Views (Transact-SQL)](common-language-runtime-related-dynamic-management-views-transact-sql.md)

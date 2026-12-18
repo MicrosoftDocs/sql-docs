@@ -1,8 +1,8 @@
 ---
 title: "Processing Results (ODBC)"
 description: Find out about processing data that SQL Server returns when an ODBC application submits a SQL statement.
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -17,7 +17,7 @@ helpviewer_keywords:
   - "COMPUTE BY clause"
 ---
 # Processing Results (ODBC)
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   After an application submits a SQL statement, [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] returns any resulting data as one or more result sets. A result set is a set of rows and columns that match the criteria of the query. SELECT statements, catalog functions, and some stored procedures produce a result set made available to an application in tabular form. If the executed SQL statement is a stored procedure, a batch containing multiple commands, or a SELECT statement containing keywords, there will be multiple result sets to process.  
   
@@ -25,7 +25,7 @@ helpviewer_keywords:
   
  Other SQL statements, such as GRANT or REVOKE, do not return result sets. For these statements, the return code from **SQLExecute** or **SQLExecDirect** is usually the only indication the statement was successful.  
   
- Each INSERT, UPDATE, and DELETE statement returns a result set containing only the number of rows affected by the modification. This count is made available when application calls [SQLRowCount](../../relational-databases/native-client-odbc-api/sqlrowcount.md). ODBC 3.*x* applications must either call **SQLRowCount** to retrieve the result set or [SQLMoreResults](../../relational-databases/native-client-odbc-api/sqlmoreresults.md) to cancel it. When an application executes a batch or stored procedure containing multiple INSERT, UPDATE, or DELETE statements, the result set from each modification statement must be processed using **SQLRowCount** or cancelled using **SQLMoreResults**. These counts can be cancelled by including a SET NOCOUNT ON statement in the batch or stored procedure.  
+ Each INSERT, UPDATE, and DELETE statement returns a result set containing only the number of rows affected by the modification. This count is made available when application calls [SQLRowCount](../../relational-databases/native-client-odbc-api/sqlrowcount.md). ODBC 3.*x* applications must either call **SQLRowCount** to retrieve the result set or [SQLMoreResults](../../relational-databases/native-client-odbc-api/sqlmoreresults.md) to cancel it. When an application executes a batch or stored procedure containing multiple INSERT, UPDATE, or DELETE statements, the result set from each modification statement must be processed using **SQLRowCount** or canceled using **SQLMoreResults**. These counts can be canceled by including a SET NOCOUNT ON statement in the batch or stored procedure.  
   
  Transact-SQL includes the SET NOCOUNT statement. When the NOCOUNT option is set on, SQL Server does not return the counts of the rows affected by a statement and **SQLRowCount** returns 0. The [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client ODBC driver version introduces a driver-specific [SQLGetStmtAttr](../../relational-databases/native-client-odbc-api/sqlgetstmtattr.md) option, SQL_SOPT_SS_NOCOUNT_STATUS, to report on whether the NOCOUNT option is on or off. Anytime **SQLRowCount** returns 0, the application should test SQL_SOPT_SS_NOCOUNT_STATUS. If SQL_NC_ON is returned, the value of 0 from **SQLRowCount** only indicates that SQL Server has not returned a row count. If SQL_NC_OFF is returned, it means that NOCOUNT is off and the value of 0 from **SQLRowCount** indicates that the statement did not affect any rows. Applications should not display the value of **SQLRowCount** when SQL_SOPT_SS_NOCOUNT_STATUS is SQL_NC_OFF. Large batches or stored procedures may contain multiple SET NOCOUNT statements so programmers cannot assume SQL_SOPT_SS_NOCOUNT_STATUS remains constant. The option should be tested each time **SQLRowCount** returns 0.  
   
@@ -69,7 +69,7 @@ helpviewer_keywords:
   
 -   [Autotranslation of Character Data](../../relational-databases/native-client-odbc-results/autotranslation-of-character-data.md)  
   
-## See Also  
- [SQL Server Native Client &#40;ODBC&#41;](../../relational-databases/native-client/odbc/sql-server-native-client-odbc.md)   
- [Processing Results How-to Topics &#40;ODBC&#41;](../native-client-odbc-how-to/processing-results-process-results.md)  
-  
+## Related content
+
+- [SQL Server Native Client (ODBC)](../native-client/odbc/sql-server-native-client-odbc.md)
+- [Processing Results - Process Results](../native-client-odbc-how-to/processing-results-process-results.md)

@@ -3,7 +3,7 @@ title: "IBCPSession::BCPColFmt (OLE DB driver)"
 description: "Learn how the IBCPSession::BCPColFmt method creates a binding between program variables and SQL Server columns in OLE DB Driver for SQL Server."
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "05/25/2020"
 ms.service: sql
 ms.subservice: connectivity
@@ -16,7 +16,7 @@ apiname: "IBCPSession::BCPColFmt (OLE DB)"
 apitype: "COM"
 ---
 # IBCPSession::BCPColFmt (OLE DB)
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -126,8 +126,7 @@ HRESULT BCPColFmt(
  E_OUTOFMEMORY  
  Out of memory error.  
   
-## See Also  
- [IBCPSession &#40;OLE DB&#41;](../../oledb/ole-db-interfaces/ibcpsession-ole-db.md)   
- [Performing Bulk Copy Operations](../../oledb/features/performing-bulk-copy-operations.md)  
-  
+## Related content
 
+- [IBCPSession (OLE DB)](ibcpsession-ole-db.md)
+- [Performing Bulk Copy Operations](../features/performing-bulk-copy-operations.md)

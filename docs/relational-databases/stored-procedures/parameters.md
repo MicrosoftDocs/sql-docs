@@ -1,9 +1,9 @@
 ---
 title: "Parameters"
 description: Learn how to use parameters to exchange data between stored procedures and functions and the application or tool that called the stored procedure or function.
-author: rwestMSFT
-ms.author: randolphwest
-ms.date: "03/16/2017"
+author: uc-msft
+ms.author: umajay
+ms.date: 09/30/2026
 ms.service: sql
 ms.subservice: stored-procedures
 ms.topic: concept-article
@@ -12,10 +12,12 @@ ms.custom:
 helpviewer_keywords:
   - "stored procedures [SQL Server], parameters"
   - "user-defined functions [SQL Server], parameters"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # Parameters
-[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+
+[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics FabricDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricdw-fabricsqldb.md)]
+
 Parameters are used to exchange data between stored procedures and functions and the application or tool that called the stored procedure or function: 
 
 *  Input parameters allow the caller to pass a data value to the stored procedure or function.
@@ -75,9 +77,10 @@ GO
 
 An application can use parameter markers bound to program variables to exchange data between application variables, parameters, and return codes.
 
-## See Also
-[CREATE PROCEDURE (Transact-SQL)](../../t-sql/statements/create-procedure-transact-sql.md)   
- [DECLARE @local_variable (Transact-SQL)](../../t-sql/language-elements/declare-local-variable-transact-sql.md)   
- [CREATE FUNCTION (Transact-SQL)](../../t-sql/statements/create-function-transact-sql.md)   
- [Parameters and Execution Plan Reuse section](../../relational-databases/query-processing-architecture-guide.md)   
- [Variables (Transact-SQL)](../../t-sql/language-elements/variables-transact-sql.md)
+## Related content
+
+- [CREATE PROCEDURE (Transact-SQL)](../../t-sql/statements/create-procedure-transact-sql.md)
+- [DECLARE @local_variable (Transact-SQL)](../../t-sql/language-elements/declare-local-variable-transact-sql.md)
+- [CREATE FUNCTION (Transact-SQL)](../../t-sql/statements/create-function-transact-sql.md)
+- [Query processing architecture guide](../query-processing-architecture-guide.md)
+- [Variables (Transact-SQL)](../../t-sql/language-elements/variables-transact-sql.md)

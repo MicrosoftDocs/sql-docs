@@ -1,8 +1,8 @@
 ---
 title: "Query Store Usage Scenarios"
 description: Learn how Query Store can be used to track and ensure predictable workload performance. Consider several examples in SQL Server.
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: 03/07/2022
 ms.service: sql
 ms.subservice: performance
@@ -96,7 +96,7 @@ In any of these scenarios apply the following workflow:
   
 5.  Decide whether to keep the change or perform roll back in case when new performance is unacceptable.  
   
-The following illustration shows Query Store analysis (step 4) in case of missing index creation. Open **Top Resource Consuming Queries** / Plan summary pane to get this view for the query that should be impacted by the index creation:  
+The following illustration shows Query Store analysis (step 4) in case of missing index creation. Open **Top Resource Consuming Queries** / Plan summary pane to get this view for the query that should be affected by the index creation:  
   
 ![Screenshot showing the Query Store analysis (step 4) in case of missing index creation.](../../relational-databases/performance/media/query-store-usage-3.png "query-store-usage-3")  
   
@@ -212,8 +212,8 @@ ALTER DATABASE [QueryStoreTest] SET QUERY_STORE = ON
     (OPERATION_MODE = READ_WRITE, QUERY_CAPTURE_MODE = AUTO);  
 ```  
   
-## Next steps
+## Related content
 
-- [Monitoring Performance By Using the Query Store](../../relational-databases/performance/monitoring-performance-by-using-the-query-store.md)   
-- [Best Practice with the Query Store](../../relational-databases/performance/best-practice-with-the-query-store.md)         
-- [Upgrading Databases by using the Query Tuning Assistant](../../relational-databases/performance/upgrade-dbcompat-using-qta.md)  
+- [Monitor performance by using the Query Store](monitoring-performance-by-using-the-query-store.md)
+- [Best practices for monitoring workloads with Query Store](best-practice-with-the-query-store.md)
+- [Upgrade databases using the Query Tuning Assistant](upgrade-dbcompat-using-qta.md)

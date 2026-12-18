@@ -1,8 +1,8 @@
 ---
 title: "Natively compiled stored procedures & set options"
 description: The SET options of a session do not affect a stored procedure execution, except that certain SET options cause stored procedures to not run.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "10/26/2017"
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -20,6 +20,6 @@ Session options are fixed in atomic blocks, as described in [Atomic Blocks](atom
   
  **SET FMTONLY** in not supported with natively compiled stored procedures. Use [sp_describe_first_result_set &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/sp-describe-first-result-set-transact-sql.md) instead.  
   
-## See Also  
- [Natively Compiled Stored Procedures](./a-guide-to-query-processing-for-memory-optimized-tables.md)  
-  
+## Related content
+
+- [A Guide to Query Processing for Memory-Optimized Tables](a-guide-to-query-processing-for-memory-optimized-tables.md)

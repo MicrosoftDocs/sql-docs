@@ -1,8 +1,8 @@
 ---
 title: "Validate Expressions (XQuery)"
 description: Learn about the validate expression in XQuery.
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "03/04/2017"
 ms.service: sql
 ms.subservice: xml
@@ -18,8 +18,7 @@ dev_langs:
 
   In this implementation, the **validate** expression is not supported. The results of XQuery construction expressions are always untyped. If the result of an XQuery expression should be typed, use the SQL CAST expression to cast the result to an **xml** data type with the preferred schema collection.  
   
-## See Also  
- [Path Expressions &#40;XQuery&#41;](../xquery/path-expressions-xquery.md)   
- [XQuery Expressions](../xquery/xquery-expressions.md)  
-  
-  
+## Related content
+
+- [Path Expressions (XQuery)](path-expressions-xquery.md)
+- [XQuery Expressions](xquery-expressions.md)

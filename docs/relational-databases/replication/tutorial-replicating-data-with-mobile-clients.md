@@ -1,15 +1,15 @@
 ---
 title: "Tutorial: Configure Merge Replication"
 description: This tutorial teaches you how to configure Merge Replication between a SQL Server and a mobile client.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
 ms.topic: tutorial
 helpviewer_keywords:
   - "replication [SQL Server], tutorials"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
 ms.custom:
   - updatefrequency5
   - sfi-image-nochange
@@ -266,6 +266,6 @@ In this section, you start the Merge Agent to initialize the subscription by usi
   
 ## Related content
 
-- [Initialize a subscription with a snapshot](../../relational-databases/replication/initialize-a-subscription-with-a-snapshot.md)
-- [Synchronize data](../../relational-databases/replication/synchronize-data.md)
-- [Synchronize a pull subscription](../../relational-databases/replication/synchronize-a-pull-subscription.md)
+- [Initialize a Subscription with a Snapshot for a New Publication](initialize-a-subscription-with-a-snapshot.md)
+- [Synchronize Data](synchronize-data.md)
+- [Synchronize a Pull Subscription](synchronize-a-pull-subscription.md)

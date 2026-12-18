@@ -1,9 +1,9 @@
 ---
 title: Uninstall Power Pivot for SharePoint
 description: This article describes how to uninstall a Power Pivot for SharePoint installation, which is a multi-step operation.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: maghan
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 03/01/2017
 ms.service: sql
 ms.subservice: install
@@ -129,7 +129,7 @@ Get-Service | where {$_.displayname -like "*sharepoint* administration*"}
 ##  <a name="bkmk_uninstall"></a> Step 3: Run SQL Server Setup to Remove Programs from the Local Computer  
  Deleting program files requires that you run SQL Server Setup to uninstall the software. Uninstall removes both files and the registry entries that were created by Setup. You can use the Programs and Features page to uninstall the software. An installation of [!INCLUDE[power-pivot-sharepoint-md](../../includes/power-pivot-sharepoint-md.md)] is part of a SQL Server installation.  
   
- You can uninstall part of an installation without impacting other SQL Server instances (or features in the same instance) that are already installed. For example, you can uninstall [!INCLUDE[power-pivot-md](../../includes/power-pivot-md.md)] for SharePoint while leaving other components, such as [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] or the Database Engine, installed.  
+ You can uninstall part of an installation without affecting other SQL Server instances (or features in the same instance) that are already installed. For example, you can uninstall [!INCLUDE[power-pivot-md](../../includes/power-pivot-md.md)] for SharePoint while leaving other components, such as [!INCLUDE[ssRSnoversion](../../includes/ssrsnoversion-md.md)] or the Database Engine, installed.  
   
 1.  Select **Microsoft SQL Server 2014 (64-bit)** from the program list.  
   
@@ -179,8 +179,9 @@ Get-Service | where {$_.displayname -like "*sharepoint* administration*"}
   
      Do not uninstall the SQL Server Reporting Services SharePoint 2010 Add-in unless you are following troubleshooting or installation instructions that specifically direct you to uninstall it. The Reporting Services Add-in is used by Access Services. It is installed by the SharePoint Products Preparation tool and should remain on the system to support functionality required by SharePoint.  
   
-     Do not uninstall the Analysis Services OLE DB provider. SharePoint installs the OLE DB provider as a prerequisite for Excel workbooks that connect to Analysis Services databases. [!INCLUDE[power-pivot-sharepoint-md](../../includes/power-pivot-sharepoint-md.md)] installs a newer version, but this version is backwards compatible so you should leave it on the system to avoid data connection problems later.  
+     Do not uninstall the Analysis Services OLE DB provider. SharePoint installs the OLE DB provider as a prerequisite for Excel workbooks that connect to Analysis Services databases. [!INCLUDE[power-pivot-sharepoint-md](../../includes/power-pivot-sharepoint-md.md)] installs a newer version, but this version is backward compatible so you should leave it on the system to avoid data connection problems later.  
   
-## See Also  
- [Install or Uninstall the Power Pivot for SharePoint Add-in &#40;SharePoint 2013&#41;](/analysis-services/instances/install-windows/install-or-uninstall-the-power-pivot-for-sharepoint-add-in-sharepoint-2013)   
- [Power Pivot Configuration Tools](/analysis-services/power-pivot-sharepoint/power-pivot-configuration-tools)
+## Related content
+
+- [Install or Uninstall the Power Pivot for SharePoint Add-in &#40;SharePoint 2013&#41;](/analysis-services/instances/install-windows/install-or-uninstall-the-power-pivot-for-sharepoint-add-in-sharepoint-2013)
+- [Power Pivot Configuration Tools](/analysis-services/power-pivot-sharepoint/power-pivot-configuration-tools)

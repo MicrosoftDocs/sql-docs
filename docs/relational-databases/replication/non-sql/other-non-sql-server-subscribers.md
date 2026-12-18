@@ -1,8 +1,8 @@
 ---
 title: "Other Non-SQL Server Subscribers"
 description: "Other Non-SQL Server Subscribers"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -109,4 +109,4 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Non-SQL Server Subscribers](../../../relational-databases/replication/non-sql/non-sql-server-subscribers.md)
+- [Non-SQL Server Subscribers](non-sql-server-subscribers.md)

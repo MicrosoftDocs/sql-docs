@@ -1,9 +1,9 @@
 ---
 title: "Access External Data: ODBC Generic Types - PolyBase"
 description: PolyBase in SQL Server allows you to connect to compatible data sources through the ODBC connector. Install the ODBC driver and create external tables.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: vanto
 ms.date: 06/11/2025
 ms.service: sql
 ms.subservice: polybase
@@ -272,5 +272,5 @@ The following Transact-SQL commands are used in this section:
 
 ## Related content
 
-- [Data virtualization with PolyBase in SQL Server](overview.md)
+- [PolyBase overview](overview.md)
 - [PolyBase Transact-SQL reference](polybase-t-sql-objects.md)

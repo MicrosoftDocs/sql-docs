@@ -1,9 +1,9 @@
 ---
 title: Hardware for SQL In-Memory OLTP
 description: Learn about hardware considerations for In-Memory OLTP performance in SQL Server. In-Memory OLTP uses memory and disk in different ways than disk-based tables.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 09/27/2023
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -61,4 +61,4 @@ In terms of disk capacity, we recommend having 2 - 3 times the size of the memor
 
 ## Related content
 
-- [Sample Database for In-Memory OLTP](sample-database-for-in-memory-oltp.md)
+- [Sample database for in-memory OLTP](sample-database-for-in-memory-oltp.md)

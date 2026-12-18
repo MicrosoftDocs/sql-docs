@@ -1,9 +1,9 @@
 ---
 title: "Tail-log backups (SQL Server)"
 description: In SQL Server, a tail-log backup captures any log records that haven't yet been backed up to prevent data loss and to keep the log chain intact.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dnethi
+ms.author: dinethi
+ms.reviewer: vanto
 ms.date: 09/28/2023
 ms.service: sql
 ms.subservice: backup-restore
@@ -69,9 +69,9 @@ To restore a transaction log backup, see [Restore a Transaction Log Backup (SQL 
 ## Related content
 
 - [BACKUP (Transact-SQL)](../../t-sql/statements/backup-transact-sql.md)
-- [RESTORE statements (Transact-SQL)](../../t-sql/statements/restore-statements-transact-sql.md)
-- [Back Up and Restore of SQL Server Databases](back-up-and-restore-of-sql-server-databases.md)
+- [RESTORE Statements (Transact-SQL)](../../t-sql/statements/restore-statements-transact-sql.md)
+- [Back up and restore of SQL Server databases](back-up-and-restore-of-sql-server-databases.md)
 - [Copy-only backups](copy-only-backups-sql-server.md)
-- [Transaction Log Backups (SQL Server)](transaction-log-backups-sql-server.md)
+- [Transaction log backups (SQL Server)](transaction-log-backups-sql-server.md)
 - [Apply Transaction Log Backups (SQL Server)](apply-transaction-log-backups-sql-server.md)
 - [SQL Server transaction log architecture and management guide](../sql-server-transaction-log-architecture-and-management-guide.md)

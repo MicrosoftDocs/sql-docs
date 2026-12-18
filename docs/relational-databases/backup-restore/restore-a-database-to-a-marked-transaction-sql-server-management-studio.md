@@ -1,8 +1,8 @@
 ---
 title: "Restore database to marked transaction (SSMS)"
 description: When a SQL Server database is restoring, use the Restore Transaction Log dialog box to restore the database to a marked transaction in available log backups.
-author: MashaMSFT
-ms.author: mathoma
+author: dnethi
+ms.author: dinethi
 ms.date: "12/17/2019"
 ms.service: sql
 ms.subservice: backup-restore
@@ -47,8 +47,7 @@ helpviewer_keywords:
     |**Database**|Name of the database where the marked transaction was committed.|  
     |**User Name**|Name of the database user who committed the marked transaction.|  
   
-## See Also  
- [Restore a Database Backup Using SSMS](../../relational-databases/backup-restore/restore-a-database-backup-using-ssms.md)   
- [Restore a Transaction Log Backup &#40;SQL Server&#41;](../../relational-databases/backup-restore/restore-a-transaction-log-backup-sql-server.md)  
-  
-  
+## Related content
+
+- [Restore a Database Backup Using SSMS](restore-a-database-backup-using-ssms.md)
+- [Restore a Transaction Log Backup (SQL Server)](restore-a-transaction-log-backup-sql-server.md)

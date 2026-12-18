@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_resource_governor_configuration (Transact-SQL)"
 description: sys.dm_resource_governor_configuration (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.reviewer: dfurman
 ms.date: 02/11/2025
 ms.service: sql
@@ -63,6 +63,6 @@ Requires the `VIEW SERVER PERFORMANCE STATE` permission on the server.
 
 ## Related content
 
-- [Dynamic Management Views and Functions (Transact-SQL)](system-dynamic-management-objects.md)
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
 - [sys.resource_governor_configuration (Transact-SQL)](../system-catalog-views/sys-resource-governor-configuration-transact-sql.md)
 - [Resource governor](../resource-governor/resource-governor.md)

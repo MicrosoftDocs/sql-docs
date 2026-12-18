@@ -1,8 +1,8 @@
 ---
 title: Import Data from Excel to SQL Server or Azure SQL Database
 description: This article describes methods to import data from Excel to SQL Server or Azure SQL Database. Some use a single step, others require an intermediate text file.
-author: rwestMSFT
-ms.author: randolphwest
+author: pochiraju
+ms.author: rajpo
 ms.date: 07/16/2025
 ms.service: sql
 ms.subservice: data-movement
@@ -205,6 +205,11 @@ For more info about the Import Flat File Wizard, see [Import Flat File to SQL Wi
 
 As described previously in the [Prerequisites](#prerequisites) section, you have to export your Excel data as text before you can use `BULK INSERT` to import it. `BULK INSERT` can't read Excel files directly. With the `BULK INSERT` command, you can import a CSV file that is stored locally or in Azure Blob storage.
 
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE ImportFromExcel;
 GO
@@ -270,5 +275,5 @@ To start learning how to copy data with Azure data factory, see the following ar
 
 - [Get started with this simple example of the Import and Export Wizard](../../integration-services/import-export-data/get-started-with-this-simple-example-of-the-import-and-export-wizard.md)
 - [Import data from Excel or export data to Excel with SQL Server Integration Services (SSIS)](../../integration-services/load-data-to-from-excel-with-ssis.md)
-- [bcp Utility](../../tools/bcp-utility.md)
+- [bcp utility](../../tools/bcp/bcp-utility.md)
 - [Move data by using Copy Activity](/azure/data-factory/data-factory-data-movement-activities)

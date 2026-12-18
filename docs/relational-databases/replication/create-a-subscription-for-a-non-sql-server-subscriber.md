@@ -1,8 +1,8 @@
 ---
 title: "Create subscription for non-SQL Subscriber"
 description: Describes how to create a subscription for a non-SQL Server Subscriber in SQL Server using SQL Server Management Studio (SSMS) or Transact-SQL (T-SQL).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -17,15 +17,7 @@ helpviewer_keywords:
 # Create a Subscription for a Non-SQL Server Subscriber
  [!INCLUDE [SQL Server](../../includes/applies-to-version/sqlserver.md)]
   This topic describes how to create a subscription for a non-SQL Server Subscriber in [!INCLUDE[ssnoversion](../../includes/ssnoversion-md.md)] by using [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)] or [!INCLUDE[tsql](../../includes/tsql-md.md)]. Transactional and snapshot replication support publishing data to non- [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Subscribers. For information about supported Subscriber platforms, see [Non-SQL Server Subscribers](../../relational-databases/replication/non-sql/non-sql-server-subscribers.md).  
-  
- **In This Topic**  
-  
--   **To create a subscription for a non-SQL Server Subscriber, using:**  
-  
-     [SQL Server Management Studio](#SSMSProcedure)  
-  
-     [Transact-SQL](#TsqlProcedure)  
-  
+
 ##  <a name="SSMSProcedure"></a> Using SQL Server Management Studio  
  To create a subscription for a non- [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Subscriber:  
   
@@ -117,7 +109,7 @@ helpviewer_keywords:
   
     -   Clear **Initialize** only if you have created all objects and added all required data in the subscription database.  
   
-    -   Select **Immediately** from the drop-down list in the **Initialize When** column to have the Distribution Agent transfer snapshot files to the Subscriber after this wizard is completed. Select **At first synchronization** to have the agent transfer the files the next time it is scheduled to run.  
+    -   Select **Immediately** from the dropdown list in the **Initialize When** column to have the Distribution Agent transfer snapshot files to the Subscriber after this wizard is completed. Select **At first synchronization** to have the agent transfer the files the next time it is scheduled to run.  
   
 12. On the **Wizard Actions** page, optionally script the subscription. For more information, see [Scripting Replication](../../relational-databases/replication/scripting-replication.md).  
   
@@ -178,8 +170,8 @@ helpviewer_keywords:
   
 ## Related content
 
-- [IBM Db2 Subscribers](../../relational-databases/replication/non-sql/ibm-db2-subscribers.md)
-- [Oracle Subscribers](../../relational-databases/replication/non-sql/oracle-subscribers.md)
-- [Other Non-SQL Server Subscribers](../../relational-databases/replication/non-sql/other-non-sql-server-subscribers.md)
-- [Replication System Stored Procedures Concepts](../../relational-databases/replication/concepts/replication-system-stored-procedures-concepts.md)
-- [Replication Security Best Practices](../../relational-databases/replication/security/replication-security-best-practices.md)
+- [IBM Db2 Subscribers](non-sql/ibm-db2-subscribers.md)
+- [Oracle Subscribers](non-sql/oracle-subscribers.md)
+- [Other Non-SQL Server Subscribers](non-sql/other-non-sql-server-subscribers.md)
+- [Replication System Stored Procedures Concepts](concepts/replication-system-stored-procedures-concepts.md)
+- [Replication Security Best Practices](security/replication-security-best-practices.md)

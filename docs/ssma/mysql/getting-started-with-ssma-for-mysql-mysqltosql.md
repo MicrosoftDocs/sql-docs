@@ -43,7 +43,7 @@ You can also perform these tasks by using the toolbars and menus.
   
 You must also connect to an instance of SQL Server. After a successful connection, a hierarchy of SQL Server databases will appear in SQL Server Metadata Explorer. After you convert MySQL schemas to SQL Server schemas, select those converted schemas in SQL Server Metadata Explorer, and then synchronize the schemas with SQL Server.  
   
-You must connect to Azure SQL Database if you have selected Azure SQL Database from the Migrate to dropdown in new project dialog box. After a successful connection, a hierarchy of Azure SQL Database databases will appear in Azure SQL Database Metadata Explorer. After you convert MySQL schemas to Azure SQL Database schemas, select those converted schemas in Azure SQL Database Metadata Explorer, and then synchronize the schemas with Azure SQL Database.  
+You must connect to Azure SQL Database if you have selected Azure SQL Database from the Migrate to dropdown list in new project dialog box. After a successful connection, a hierarchy of Azure SQL Database databases will appear in Azure SQL Database Metadata Explorer. After you convert MySQL schemas to Azure SQL Database schemas, select those converted schemas in Azure SQL Database Metadata Explorer, and then synchronize the schemas with Azure SQL Database.  
   
 After you synchronize converted schemas with SQL Server or Azure SQL Database, you can return to MySQL Metadata Explorer and migrate data from MySQL schemas into SQL Server or Azure SQL Database databases.  
   
@@ -115,6 +115,7 @@ The **View** menu provides commands to toggle the visibility of the Output pane 
   
 -   The Error List pane shows error, warning, and informational messages in a sortable list.  
   
-## See Also  
-[User Interface Reference &#40;MySQLToSQL&#41;](../../ssma/mysql/user-interface-reference-mysqltosql.md)  
-[Migrating MySQL Data into SQL Server - Azure SQL Database &#40;MySQLToSQL&#41;](../../ssma/mysql/migrating-mysql-data-into-sql-server-azure-sql-db-mysqltosql.md)  
+## Related content
+
+- [User Interface Reference](user-interface-reference-mysqltosql.md)
+- [Migrating MySQL Data into SQL Server - Azure SQL Database](migrating-mysql-data-into-sql-server-azure-sql-db-mysqltosql.md)

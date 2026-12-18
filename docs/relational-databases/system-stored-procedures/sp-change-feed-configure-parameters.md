@@ -3,7 +3,7 @@ title: "sys.sp_change_feed_configure_parameters (Transact-SQL)"
 description: "The sys.sp_change_feed_configure_parameters system stored procedure is used to increase the batch size with higher transactions."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: imotiwala, ajayj, randolphwest
+ms.reviewer: imotiwala, ajayj, nanikolic
 ms.date: 06/19/2026
 ms.service: fabric
 ms.subservice: system-objects
@@ -179,5 +179,5 @@ EXECUTE sys.sp_change_feed_configure_parameters
 - [sys.sp_help_change_feed_table (Transact-SQL)](sp-help-change-feed-table.md)
 - [sys.sp_help_change_feed_table_groups (Transact-SQL)](sp-help-change-feed-table-groups.md)
 - [sys.sp_help_change_feed_settings (Transact-SQL)](sp-help-change-feed-settings.md)
-- [sys.dm_change_feed_log_scan_sessions (Transact-SQL)](../system-dynamic-management-views/sys-dm-change-feed-log-scan-sessions.md)
-- [sys.dm_change_feed_errors (Transact-SQL)](../system-dynamic-management-views/sys-dm-change-feed-errors.md)
+- [sys.dm_change_feed_log_scan_sessions (Transact-SQL)](../system-dynamic-management-objects/sys-dm-change-feed-log-scan-sessions.md)
+- [sys.dm_change_feed_errors (Transact-SQL)](../system-dynamic-management-objects/sys-dm-change-feed-errors.md)

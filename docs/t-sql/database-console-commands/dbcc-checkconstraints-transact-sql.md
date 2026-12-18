@@ -1,8 +1,8 @@
 ---
 title: DBCC CHECKCONSTRAINTS (Transact-SQL)
 description: DBCC CHECKCONSTRAINTS checks the integrity of a specified constraint or all constraints on a specified table in the current database.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 12/05/2022
 ms.service: sql
 ms.subservice: t-sql
@@ -129,6 +129,11 @@ Requires membership in the **sysadmin** fixed server role or the **db_owner** fi
 
 The following example checks the constraint integrity of the table `Table1` in the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -162,8 +167,8 @@ DBCC CHECKCONSTRAINTS WITH ALL_CONSTRAINTS;
 GO
 ```
 
-## See also
+## Related content
 
-- [DBCC CHECKDB (Transact-SQL)](../../t-sql/database-console-commands/dbcc-checkdb-transact-sql.md)
-- [DBCC CHECKTABLE (Transact-SQL)](../../t-sql/database-console-commands/dbcc-checktable-transact-sql.md)
-- [DBCC (Transact-SQL)](../../t-sql/database-console-commands/dbcc-transact-sql.md)
+- [DBCC CHECKDB (Transact-SQL)](dbcc-checkdb-transact-sql.md)
+- [DBCC CHECKTABLE (Transact-SQL)](dbcc-checktable-transact-sql.md)
+- [DBCC (Transact-SQL)](dbcc-transact-sql.md)

@@ -3,7 +3,7 @@ title: "sys.dm_db_log_info (Transact-SQL)"
 description: "The sys.dm_db_log_info (Transact-SQL) dynamic management function returns virtual log file (VLF) information from the transaction log."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: maghan
+ms.reviewer: vanto
 ms.date: 01/06/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -71,7 +71,9 @@ The formula for how many VLFs are created based on a growth event is detailed in
 
 Requires the `VIEW SERVER STATE` permission in the database.
 
-### Permissions for SQL Server 2022 and later
+<a id="permissions-for-sql-server-2022-and-later"></a>
+
+### Permissions for SQL Server 2022 and later versions
 
 Requires VIEW DATABASE PERFORMANCE STATE permission on the database.
 
@@ -92,6 +94,11 @@ HAVING COUNT(l.database_id) > 100;
 ### B. Determine the position of the last `VLF` in transaction log before shrinking the log file
 
 The following query can be used to determine the position of the last active VLF before running SHRINK FILE on transaction log to determine if transaction log can shrink.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;
@@ -119,7 +126,7 @@ GO
 
 ## Related content
 
-- [Dynamic Management Views and Functions (Transact-SQL)](system-dynamic-management-objects.md)
-- [Database Related Dynamic Management Views (Transact-SQL)](database-related-dynamic-management-views-transact-sql.md)
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
+- [Database related dynamic management views (Transact-SQL)](database-related-dynamic-management-views-transact-sql.md)
 - [sys.dm_db_log_space_usage (Transact-SQL)](sys-dm-db-log-space-usage-transact-sql.md)
 - [sys.dm_db_log_stats (Transact-SQL)](sys-dm-db-log-stats-transact-sql.md)

@@ -1,9 +1,9 @@
 ---
 title: "sys.sql_expression_dependencies (Transact-SQL)"
 description: sys.sql_expression_dependencies contains one row for each by-name dependency on a user-defined entity in the current database.
-author: rwestMSFT
-ms.author: randolphwest
-ms.date: 02/28/2025
+author: dimitri-furman
+ms.author: dfurman
+ms.date: 09/30/2026
 ms.service: sql
 ms.subservice: system-objects
 ms.topic: "reference"
@@ -16,11 +16,11 @@ helpviewer_keywords:
   - "sys.sql_expression_dependencies catalog view"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric"
+monikerRange: "=azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =azuresqldb-current || =fabric || =fabric-sqldb"
 ---
 # sys.sql_expression_dependencies (Transact-SQL)
 
-[!INCLUDE [sql-asdbmi-asa-pdw-fabricse-fabricdw](../../includes/applies-to-version/sql-asdbmi-asa-pdw-fabricse-fabricdw.md)]
+[!INCLUDE [sql-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Contains one row for each by-name dependency on a user-defined entity in the current database. This includes dependencies between natively compiled, scalar user-defined functions and other [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] modules. A dependency between two entities is created when one entity, called the *referenced entity*, appears by name in a persisted SQL expression of another entity, called the *referencing entity*. For example, when a table is referenced in the definition of a view, the view, as the referencing entity, depends on the table, the referenced entity. If the table is dropped, the view is unusable.
 
@@ -34,7 +34,7 @@ You can use this catalog view to report dependency information for the following
 
 - Cross-database and cross-server entities. Entity names are reported; however, entity IDs aren't resolved.
 
-- Column-level dependencies on schema-bound entities. Column-level dependencies for non-schema-bound objects can be returned by using [sys.dm_sql_referenced_entities](../system-dynamic-management-views/sys-dm-sql-referenced-entities-transact-sql.md).
+- Column-level dependencies on schema-bound entities. Column-level dependencies for non-schema-bound objects can be returned by using [sys.dm_sql_referenced_entities](../system-dynamic-management-objects/sys-dm-sql-referenced-entities-transact-sql.md).
 
 - Server-level DDL triggers when in the context of the `master` database.
 
@@ -61,7 +61,7 @@ You can use this catalog view to report dependency information for the following
 The following table lists the types of entities for which dependency information is created and maintained. Dependency information isn't created or maintained for rules, defaults, temporary tables, temporary stored procedures, or system objects.
 
 > [!NOTE]  
-> Azure Synapse Analytics and Parallel Data Warehouse support tables, views, filtered statistics, and Transact-SQL stored procedures entity types from this list. Dependency information is created and maintained for tables, views, and filtered statistics only.
+> Azure Synapse Analytics supports tables, views, filtered statistics, and Transact-SQL stored procedures entity types from this list. Dependency information is created and maintained for tables, views, and filtered statistics only.
 
 | Entity type | Referencing entity | Referenced entity |
 | --- | --- | --- |
@@ -99,6 +99,11 @@ Requires VIEW DEFINITION permission on the database and SELECT permission on `sy
 ### A. Return entities that are referenced by another entity
 
 The following example returns the tables and columns referenced in the view `Production.vProductAndDescription`. The view depends on the entities (tables and columns) returned in the `referenced_entity_name` and `referenced_column_name` columns.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;
@@ -154,11 +159,18 @@ WHERE referenced_id = OBJECT_ID(N'Production.Product');
 
 The following example returns all cross-database dependencies. The example first creates the database `db1` and two stored procedures that reference tables in the databases `db2` and `db3`. The `sys.sql_expression_dependencies` table is then queried to report the cross-database dependencies between the procedures and the tables. `NULL` is returned in the `referenced_schema_name` column for the referenced entity `t3` because a schema name isn't specified for that entity in the definition of the procedure.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> When you execute `CREATE DATABASE` without additional options in [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], the database is created on the logical server with default settings. In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] or [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], if the intended databases already exist, you can skip the sample's `CREATE DATABASE` and unsupported `USE` statements. Connect directly to the  `master` and desired user databases separately.
+::: moniker-end
+
 ```sql
-CREATE DATABASE db1;
+USE [master];
+GO
+CREATE DATABASE [db1];
 GO
 
-USE db1;
+USE [db1];
 GO
 
 CREATE PROCEDURE p1 AS
@@ -187,5 +199,5 @@ DROP DATABASE db1;
 
 ## Related content
 
-- [sys.dm_sql_referenced_entities (Transact-SQL)](../system-dynamic-management-views/sys-dm-sql-referenced-entities-transact-sql.md)
-- [sys.dm_sql_referencing_entities (Transact-SQL)](../system-dynamic-management-views/sys-dm-sql-referencing-entities-transact-sql.md)
+- [sys.dm_sql_referenced_entities (Transact-SQL)](../system-dynamic-management-objects/sys-dm-sql-referenced-entities-transact-sql.md)
+- [sys.dm_sql_referencing_entities (Transact-SQL)](../system-dynamic-management-objects/sys-dm-sql-referencing-entities-transact-sql.md)

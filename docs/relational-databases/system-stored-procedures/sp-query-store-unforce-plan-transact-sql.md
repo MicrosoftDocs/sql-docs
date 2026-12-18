@@ -1,9 +1,9 @@
 ---
 title: "sp_query_store_unforce_plan (Transact-SQL)"
 description: "Enables unforcing a previously forced plan for a particular query in the Query Store."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 09/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -102,4 +102,3 @@ EXECUTE sp_query_store_unforce_plan 3, 3;
 - [Query Store catalog views (Transact-SQL)](../system-catalog-views/query-store-catalog-views-transact-sql.md)
 - [Monitor performance by using the Query Store](../performance/monitoring-performance-by-using-the-query-store.md)
 - [Best Practice with the Query Store](../performance/best-practice-with-the-query-store.md#CheckForced)
-

@@ -2,9 +2,9 @@
 title: Deprecated Database Engine Features
 titleSuffix: SQL Server 2017
 description: Find out about deprecated Database Engine features that are still available in SQL Server 2017 (14.x), but shouldn't be used in new applications.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 11/18/2025
 ms.service: sql
 ms.subservice: release-landing
@@ -31,7 +31,7 @@ Features that were deprecated in prior releases are also deprecated in [!INCLUDE
 - [Deprecated Database Engine features in SQL Server 2025 (17.x)](deprecated-database-engine-features-in-sql-server-2025.md)
 - [Deprecated Database Engine features in SQL Server 2022 (16.x)](deprecated-database-engine-features-in-sql-server-2022.md)
 - [Deprecated Database Engine features in SQL Server 2019 (15.x)](deprecated-database-engine-features-in-sql-server-2019.md)
-- [Deprecated Database Engine features in SQL Server 2016 (13.x)](deprecated-database-engine-features-in-sql-server-2016.md)
+- [Deprecated Database Engine features in SQL Server 2016 (13.x)](/previous-versions/sql/database-engine/deprecated-database-engine-features-in-sql-server-2016)
 
 ## Deprecation guidelines
 
@@ -79,7 +79,7 @@ The following [!INCLUDE [ssDEnoversion](../includes/ssdenoversion-md.md)] featur
 | Deprecated feature | Replacement | Feature name | Feature ID |
 | --- | --- | --- | --- |
 | Encryption using RC4 or RC4_128 is deprecated and is scheduled to be removed in the next version. Decrypting RC4 and RC4_128 aren't deprecated. | Use another encryption algorithm such as AES. | Deprecated encryption algorithm | 253 |
-| Using the MD2, MD4, MD5, SHA, and SHA1 is deprecated. | Use SHA2_256 or SHA2_512 instead. Older algorithms continue working, but they raise a deprecation event. | Deprecated hash algorithm | None |
+| Using the MD2, MD4, MD5, SHA, and SHA1 is deprecated. | Use SHA2_256 or SHA2_512 instead. | Deprecated hash algorithm | None |
 
 ### Remote servers
 
@@ -346,7 +346,7 @@ The following SQL Server Database Engine features are supported in the next vers
 | The indirect application of table hints to an invocation of a multi-statement table-valued function (TVF) through a view. | None. | Indirect TVF hints |
 | `ALTER DATABASE` syntax:<br /><br />`MODIFY FILEGROUP READONLY`<br /><br />`MODIFY FILEGROUP READWRITE` | `MODIFY FILEGROUP READ_ONLY`<br /><br />`MODIFY FILEGROUP READ_WRITE` | `MODIFY FILEGROUP READONLY`<br /><br />`MODIFY FILEGROUP READWRITE` |
 | `SET ANSI_NULLS OFF` and `ANSI_NULLS OFF` database option<br /><br />`SET ANSI_PADDING OFF` and `ANSI_PADDING OFF` database option<br /><br />`SET CONCAT_NULL_YIELDS_NULL OFF` and `CONCAT_NULL_YIELDS_NULL OFF` database option<br /><br />`SET OFFSETS` | None.<br /><br />`ANSI_NULLS`, `ANSI_PADDING` and CONCAT_NULLS_YIELDS_NULL are always set to `ON`. `SET OFFSETS` are unavailable. | `SET ANSI_NULLS OFF`<br /><br />`SET ANSI_PADDING OFF`<br /><br />`SET CONCAT_NULL_YIELDS_NULL OFF`<br /><br />`SET OFFSETS`<br /><br />`ALTER DATABASE SET ANSI_NULLS OFF`<br /><br />`ALTER DATABASE SET ANSI_PADDING OFF`<br /><br />`ALTER DATABASE SET CONCAT_NULL_YIELDS_NULL OFF` |
-| `SET FMTONLY` | [sys.dm_exec_describe_first_result_set](../relational-databases/system-dynamic-management-views/sys-dm-exec-describe-first-result-set-transact-sql.md), [sys.dm_exec_describe_first_result_set_for_object](../relational-databases/system-dynamic-management-views/sys-dm-exec-describe-first-result-set-for-object-transact-sql.md), [sp_describe_first_result_set](../relational-databases/system-stored-procedures/sp-describe-first-result-set-transact-sql.md), and [sp_describe_undeclared_parameters](../relational-databases/system-stored-procedures/sp-describe-undeclared-parameters-transact-sql.md). | `SET FMTONLY` |
+| `SET FMTONLY` | [sys.dm_exec_describe_first_result_set](../relational-databases/system-dynamic-management-objects/sys-dm-exec-describe-first-result-set-transact-sql.md), [sys.dm_exec_describe_first_result_set_for_object](../relational-databases/system-dynamic-management-objects/sys-dm-exec-describe-first-result-set-for-object-transact-sql.md), [sp_describe_first_result_set](../relational-databases/system-stored-procedures/sp-describe-first-result-set-transact-sql.md), and [sp_describe_undeclared_parameters](../relational-databases/system-stored-procedures/sp-describe-undeclared-parameters-transact-sql.md). | `SET FMTONLY` |
 | Specifying `NOLOCK` or `READUNCOMMITTED` in the `FROM` clause of an `UPDATE` or `DELETE` statement. | Remove the `NOLOCK` or `READUNCOMMITTED` table hints from the `FROM` clause. | `NOLOCK` or `READUNCOMMITTED` in `UPDATE` or `DELETE` |
 | Specifying table hints without using the `WITH` keyword. | Use `WITH`. | Table hint without `WITH` |
 | INSERT_HINTS | | INSERT_HINTS |

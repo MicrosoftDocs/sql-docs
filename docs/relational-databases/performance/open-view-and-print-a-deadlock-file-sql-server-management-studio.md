@@ -1,9 +1,9 @@
 ---
 title: "Open, view, print deadlock file (SSMS)"
 description: Learn how to capture deadlock information that SQL Server Profiler generates and view it in SQL Server Management Studio.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: thesqlsith
+ms.author: derekw
+ms.reviewer: vanto
 ms.date: "03/01/2017"
 ms.service: sql
 ms.subservice: performance
@@ -38,8 +38,6 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
   
 4. On the **File** menu, select **Print**.  
   
-## See also  
- [Save deadlock graphs &#40;SQL Server Profiler&#41;](../../relational-databases/performance/save-deadlock-graphs-sql-server-profiler.md)  
-  
-  
+## Related content
 
+- [Save deadlock graphs (SQL Server Profiler)](save-deadlock-graphs-sql-server-profiler.md)

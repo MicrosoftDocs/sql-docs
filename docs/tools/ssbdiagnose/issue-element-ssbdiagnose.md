@@ -1,8 +1,8 @@
 ---
 title: Issue Element
 description: In SQL Server, the Issue element reports an issue found by the ssbdiagnose utility. The XML output file has one Issue element per issue reported.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.date: 03/01/2017
 ms.service: sql
 ms.subservice: tools-other
@@ -67,7 +67,6 @@ Reports an issue that was found by the **ssbdiagnose** utility. The **ssbdiagnos
 <Issue type="Diagnosis" code="1102" server="TestComputer" database="TargetDB" object="TargetDB">The master key was not found</diagnostic>  
 ```  
   
-## See Also  
- [ssbdiagnose Utility &#40;Service Broker&#41;](../../tools/ssbdiagnose/ssbdiagnose-utility-service-broker.md)  
-  
-  
+## Related content
+
+- [ssbdiagnose utility (Service Broker)](ssbdiagnose-utility-service-broker.md)

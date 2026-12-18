@@ -1,8 +1,8 @@
 ---
 title: "COM-Based Custom Resolvers"
 description: "Advanced Merge Replication Conflict - COM-Based Custom Resolvers"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -36,5 +36,5 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Advanced Merge Replication Conflict Detection and Resolution](../../../relational-databases/replication/merge/advanced-merge-replication-conflict-detection-and-resolution.md)
-- [Microsoft COM-Based Resolvers](../../../relational-databases/replication/merge/advanced-merge-replication-conflict-com-based-resolvers.md)
+- [Advanced Merge Replication - Conflict Detection and Resolution](advanced-merge-replication-conflict-detection-and-resolution.md)
+- [Advanced Merge Replication Conflict - COM-Based Resolvers](advanced-merge-replication-conflict-com-based-resolvers.md)

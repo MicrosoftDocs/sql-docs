@@ -1,8 +1,8 @@
 ---
 title: "ASSEMBLYPROPERTY (Transact-SQL)"
 description: "ASSEMBLYPROPERTY (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "07/24/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -61,7 +61,7 @@ GO
 SELECT ASSEMBLYPROPERTY ('HelloWorld' , 'PublicKey');  
 ```  
   
-## See also
-[CREATE ASSEMBLY &#40;Transact-SQL&#41;](../../t-sql/statements/create-assembly-transact-sql.md)  
-[DROP ASSEMBLY &#40;Transact-SQL&#41;](../../t-sql/statements/drop-assembly-transact-sql.md)
-  
+## Related content
+
+- [CREATE ASSEMBLY (Transact-SQL)](../statements/create-assembly-transact-sql.md)
+- [DROP ASSEMBLY (Transact-SQL)](../statements/drop-assembly-transact-sql.md)

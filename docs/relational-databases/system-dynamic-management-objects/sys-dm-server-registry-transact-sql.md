@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_server_registry (Transact-SQL)"
 description: sys.dm_server_registry (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "02/27/2023"
 ms.service: sql
 ms.subservice: system-objects
@@ -82,5 +82,6 @@ FROM sys.dm_server_registry
 WHERE registry_key LIKE N'%SuperSocketNetLib%';  
 ```  
   
-## See Also  
- [sys.dm_server_services &#40;Transact-SQL&#41;](sys-dm-server-services-transact-sql.md)
+## Related content
+
+- [sys.dm_server_services (Transact-SQL)](sys-dm-server-services-transact-sql.md)

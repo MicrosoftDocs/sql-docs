@@ -1,8 +1,8 @@
 ---
 title: Install SQL Server Using a Configuration File
 description: You can use SQL Server Setup to generate a configuration file to deploy SQL Server across your organization using a uniform configuration.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 06/03/2025
 ms.service: sql
 ms.subservice: install
@@ -180,6 +180,6 @@ Setup.exe /SQLSVCPASSWORD="************" /AGTSVCPASSWORD="************" /ASSVCPA
 
 ## Related content
 
-- [Install and configure SQL Server on Windows from the command prompt](install-sql-server-from-the-command-prompt.md)
-- [SQL Server Failover Cluster Installation](../../sql-server/failover-clusters/install/sql-server-failover-cluster-installation.md)
+- [Install, configure, or uninstall SQL Server on Windows from the command prompt](install-sql-server-from-the-command-prompt.md)
+- [Install a SQL Server failover cluster](../../sql-server/failover-clusters/install/sql-server-failover-cluster-installation.md)
 - [Upgrade a failover cluster instance](../../sql-server/failover-clusters/windows/upgrade-a-sql-server-failover-cluster-instance.md)

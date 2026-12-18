@@ -1,9 +1,10 @@
 ---
 title: "sys.dm_xe_sessions (Transact-SQL)"
 description: sys.dm_xe_sessions (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
-ms.date: 08/29/2023
+author: dimitri-furman
+ms.author: dfurman
+ms.date: 12/14/2026
+ai-usage: ai-assisted
 ms.service: sql
 ms.subservice: system-objects
 ms.topic: "reference"
@@ -22,9 +23,7 @@ dev_langs:
 
 [!INCLUDE [SQL Server SQL Managed Instance](../../includes/applies-to-version/sql-asdbmi.md)]
 
-Returns information about server-scoped active extended events sessions. A session is a collection of events, actions, and targets.
-
-Azure SQL Database supports only database-scoped sessions. See [sys.dm_xe_database_sessions](sys-dm-xe-database-sessions-azure-sql-database.md).
+The `sys.dm_xe_sessions` dynamic management view returns information about active server-scoped Extended Events sessions in SQL Server and Azure SQL Managed Instance. A session is a collection of events, actions, and targets.
 
 | Column name | Data type | Description |
 | --- | --- | --- |
@@ -57,12 +56,14 @@ For [!INCLUDE [sssql19-md](../../includes/sssql19-md.md)] and previous versions,
 
 For [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] and later versions, requires VIEW SERVER PERFORMANCE STATE permission on the server.
 
-## Next steps
+## Remarks
 
-Learn more about related concepts in the following articles:
+Azure SQL Database and SQL database in Fabric support only database-scoped sessions. In Azure SQL Database and SQL database in Fabric, instead of `sys.dm_xe_sessions`, use [sys.dm_xe_database_sessions](sys-dm-xe-database-sessions-azure-sql-database.md).
 
-- [System dynamic management views](system-dynamic-management-objects.md)
+## Related content
+
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
 - [sys.dm_xe_session_targets (Transact-SQL)](sys-dm-xe-session-targets-transact-sql.md)
 - [sys.dm_xe_session_events (Transact-SQL)](sys-dm-xe-session-events-transact-sql.md)
-- [Extended events overview](../extended-events/extended-events.md)
-- [Quickstart: Extended events](../extended-events/quick-start-extended-events-in-sql-server.md)
+- [Extended Events overview](../extended-events/extended-events.md)
+- [Quickstart: Extended Events](../extended-events/quick-start-extended-events-in-sql-server.md)

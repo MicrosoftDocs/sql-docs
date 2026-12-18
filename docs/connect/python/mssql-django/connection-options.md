@@ -1,10 +1,10 @@
 ---
 title: Connection Options for mssql-django
-description: Configure ODBC driver selection, DSN, FreeTDS, timeouts, and connection retries in the mssql-django OPTIONS dictionary.
+description: Configure the Python database driver, ODBC driver selection, DSN, FreeTDS, MARS, timeouts, and connection retries in the mssql-django OPTIONS dictionary.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: randolphwest
-ms.date: 07/31/2026
+ms.reviewer: vanto, sharmag, sumitsar
+ms.date: 09/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -13,11 +13,33 @@ ai-usage: ai-assisted
 
 # Connection options for mssql-django
 
-This article explains the `OPTIONS` dictionary settings in your Django `DATABASES` configuration. These settings control how `mssql-django` connects to SQL Server through the ODBC driver.
+This article explains the `OPTIONS` dictionary settings in your Django `DATABASES` configuration. These settings control how `mssql-django` connects to SQL Server.
+
+## Python database driver selection
+
+`mssql-django` 2.0 and later versions connect through either `pyodbc`, the default, or Microsoft's `mssql-python` driver. Select `mssql-python` for a database alias with the `python_driver` option:
+
+```python
+DATABASES = {
+    "default": {
+        "ENGINE": "mssql",
+        "NAME": "<database>",
+        "USER": "<user_id>",
+        "PASSWORD": "<password>",
+        "HOST": "<server>",
+        "PORT": "1433",
+        "OPTIONS": {
+            "python_driver": "mssql_python",
+        },
+    },
+}
+```
+
+Don't set `driver` on this path. The `mssql-python` path ignores the `driver`, `dsn`, `host_is_server`, and `unicode_results` options, validates `extra_params` against an allow list, and doesn't enable MARS. For the full list of behavior differences, see [Select the database driver for mssql-django](select-database-driver.md). The rest of this article describes the default `pyodbc` path unless noted.
 
 ## ODBC driver selection
 
-As of `mssql-django` 1.7, the backend defaults to ODBC Driver 18 for SQL Server. If ODBC Driver 18 isn't installed, the backend automatically falls back to ODBC Driver 17.
+On the `pyodbc` path, the backend defaults to ODBC Driver 18 for SQL Server. If ODBC Driver 18 isn't installed, the backend automatically falls back to ODBC Driver 17. An explicitly configured driver doesn't fall back.
 
 > [!NOTE]
 > ODBC Driver 18 enables `Encrypt=yes` by default and validates the server certificate. Connections that worked with Driver 17 can fail with an SSL/TLS trust error. To resolve the failure:
@@ -151,9 +173,45 @@ DATABASES = {
 
 This setting is also used for [Microsoft Entra authentication](microsoft-entra-authentication.md) keywords.
 
-When connecting to Azure SQL Database, Azure SQL Managed Instance, SQL database in Microsoft Fabric, an availability group listener, or a failover cluster instance, add `MultiSubnetFailover=Yes` to `extra_params`. The driver attempts connections to all resolved endpoints in parallel and completes authentication with the first responsive one. It's safe on single-IP targets: when DNS resolves to one address, the driver does a single connect attempt with no measurable overhead, so you can leave the setting on for all Django deployments that target a Microsoft SQL family endpoint.
+When connecting to Azure SQL Database, Azure SQL Managed Instance, SQL database in Microsoft Fabric, an availability group listener, or a failover cluster instance, add `MultiSubnetFailover=Yes` to `extra_params`. When the server name resolves to more than one IP address, the driver connects to all of those addresses at the same time and uses the first one that answers. Without it, the driver tries the addresses one at a time, and an address that doesn't answer consumes the remaining authentication timeout before the driver moves on to the next one. When DNS resolves to a single address, the driver makes a single connection attempt, so the setting is safe to leave on.
+
+`MultiSubnetFailover=Yes` has the following limits:
+
+- You can't use it over a protocol other than TCP.
+
+- Connecting to a SQL Server instance configured with more than 64 IP addresses fails.
+
+- You can't use it with database mirroring. The driver returns an error when the connection string specifies `Failover_Partner`, and also when the server reports that the database is mirrored. Database mirroring is deprecated in all supported versions of SQL Server. Use Always On availability groups instead.
 
 [!INCLUDE [trust-server-certificate-caution](includes/trust-server-certificate-caution.md)]
+
+## Disable MARS
+
+On the `pyodbc` path, the backend enables Multiple Active Result Sets (MARS) by default when it uses a Microsoft ODBC driver on Windows. Some endpoints reject the `MARS_Connection` keyword, including Microsoft Fabric Warehouse. To connect to one of those endpoints, set `MARS_Connection=no` in that alias's `extra_params`:
+
+```python
+DATABASES = {
+    "warehouse": {
+        "ENGINE": "mssql",
+        "NAME": "<database>",
+        "USER": "<user_id>",
+        "PASSWORD": "<password>",
+        "HOST": "<server>.datawarehouse.fabric.microsoft.com",
+        "OPTIONS": {
+            "driver": "ODBC Driver 18 for SQL Server",
+            "extra_params": "Authentication=ActiveDirectoryServicePrincipal;MARS_Connection=no",
+        },
+    },
+}
+```
+
+Starting with `mssql-django` 2.0, an explicit `MARS_Connection` value is honored, and the match ignores case, so the backend doesn't append a conflicting default. In version 1.8.0 and earlier versions, the Windows default overwrote the explicit value and the connection failed.
+
+With MARS disabled, `QuerySet.iterator()` reads the full result into memory before yielding rows so that a nested query can reuse the connection. Account for the memory cost on large querysets.
+
+For other authentication methods, keep the corresponding authentication settings and append `MARS_Connection=no` to `extra_params`. This connection setting doesn't imply full Microsoft Fabric Warehouse support for Django migrations or other SQL Server features.
+
+The `mssql-python` path doesn't enable MARS and rejects the `MARS_Connection` keyword, so this setting applies only to `pyodbc`.
 
 ## Connection timeouts and retries
 
@@ -190,7 +248,7 @@ DATABASES = {
 
 `connection_timeout=0` is the mssql-django default. Because pyodbc only calls `SQLSetConnectAttr(SQL_ATTR_LOGIN_TIMEOUT, ...)` when you supply a positive value, the [driver-dependent default](../../../odbc/reference/syntax/sqlsetconnectattr-function.md#comments) applies (15 seconds for the Microsoft ODBC Driver for SQL Server). Set an explicit value so unresponsive connect attempts fail predictably.
 
-If the target is [Azure SQL Database serverless](/azure/azure-sql/database/serverless-tier-overview) with auto-pause enabled, use at least `60`. An auto-paused database resumes on the first connect, and the resume can take 30 to 60 seconds or more. With a shorter timeout, the first connect attempt times out before the resume completes. `connection_retries` recovers eventually, but the first request pays multiple timeout intervals before it succeeds.
+If the target is [Azure SQL Database serverless](/azure/azure-sql/database/serverless-tier-overview) with auto-pause enabled, use at least `60`. An auto-paused database resumes on the first connect attempt, and that attempt can fail with error 40613 while the database resumes. With a shorter timeout, the first connect attempt times out before the resume completes. `connection_retries` eventually succeeds, but the first request waits through several timeouts before it connects. For more information, see [Auto-pause and auto-resume](/azure/azure-sql/database/serverless-tier-auto-pause-resume).
 
 ## Collation
 
@@ -304,6 +362,7 @@ For more information about isolation levels on per-connection databases, see [Re
 ## Related content
 
 - [mssql-django configuration reference](configuration-reference.md)
+- [Select the database driver for mssql-django](select-database-driver.md)
 - [Microsoft Entra authentication with mssql-django](microsoft-entra-authentication.md)
 - [Retry logic and connection resilience with mssql-django](retry-logic.md)
 - [Security best practices for mssql-django](security-best-practices.md)

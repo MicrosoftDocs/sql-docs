@@ -1,9 +1,9 @@
 ---
 title: "COLUMNS_UPDATED (Transact-SQL)"
 description: The COLUMNS_UPDATED Transact-SQL function returns a bit pattern indicating the inserted or updated columns of a table or view.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 02/28/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -81,6 +81,9 @@ When a column set is defined on a table, the `COLUMNS_UPDATED` function behaves 
 This example creates two tables: `employeeData` and `auditEmployeeData`. The `employeeData` table holds sensitive employee payroll information and human resources department members can modify it. If the social security number (SSN), yearly salary, or bank account number for an employee changes, an audit record is generated and inserted into the `auditEmployeeData` audit table.
 
 With the `COLUMNS_UPDATED()` function, we can quickly test for any changes made to columns containing sensitive employee information. Using `COLUMNS_UPDATED()` this way works only when trying to detect changes to the first eight columns in the table.
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;
@@ -226,4 +229,3 @@ GO
 - [Bitwise operators (Transact-SQL)](../language-elements/bitwise-operators-transact-sql.md)
 - [CREATE TRIGGER (Transact-SQL)](../statements/create-trigger-transact-sql.md)
 - [UPDATE - Trigger Functions (Transact-SQL)](update-trigger-functions-transact-sql.md)
-

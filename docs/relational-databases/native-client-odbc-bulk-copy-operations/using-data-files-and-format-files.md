@@ -1,8 +1,8 @@
 ---
 title: "Using Data Files and Format Files"
 description: "Using Data Files and Format Files"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -16,7 +16,7 @@ helpviewer_keywords:
   - "bulk copy [ODBC], data files"
 ---
 # Using Data Files and Format Files
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   The simplest bulk copy program does the following:  
   
@@ -44,7 +44,6 @@ helpviewer_keywords:
   
  The **bcp_control** function controls several options when bulk copying into [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] from a data file. **bcp_control** sets options, such as the maximum number of errors before termination, the row in the file on which to start the bulk copy, the row to stop on, and the batch size.  
   
-## See Also  
- [Performing Bulk Copy Operations &#40;ODBC&#41;](../../relational-databases/native-client-odbc-bulk-copy-operations/performing-bulk-copy-operations-odbc.md)  
-  
-  
+## Related content
+
+- [Performing Bulk Copy Operations (ODBC)](performing-bulk-copy-operations-odbc.md)

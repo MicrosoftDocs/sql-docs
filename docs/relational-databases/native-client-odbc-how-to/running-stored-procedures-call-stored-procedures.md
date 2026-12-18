@@ -1,8 +1,8 @@
 ---
 title: "Call Stored Procedures (ODBC)"
 description: Learn how to add a data source by using ODBC Administrator, programmatically, or using a file, before using ODBC applications with SQL Server 2005 or later.
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -11,7 +11,7 @@ helpviewer_keywords:
   - "stored procedures [ODBC], calling"
 ---
 # Running Stored Procedures - Call Stored Procedures
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   The [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] ODBC driver supports executing stored procedures as remote stored procedures. Executing a stored procedure as a remote stored procedure allows the driver and the server to optimize the performance of executing the procedure.  
   
@@ -34,9 +34,9 @@ helpviewer_keywords:
 > [!NOTE]  
 >  If an application submits a procedure using the Transact-SQL EXECUTE syntax (as opposed to the ODBC CALL escape sequence), the SQL Server ODBC driver passes the procedure call to SQL Server as a SQL statement rather than as an RPC. Also, output parameters are not returned if the Transact-SQL EXECUTE statement is used.  
   
-## See Also  
-  [Batching Stored Procedure Calls](../../relational-databases/native-client-odbc-stored-procedures/batching-stored-procedure-calls.md)   
- [Running Stored Procedures](../../relational-databases/native-client-odbc-stored-procedures/running-stored-procedures.md)   
- [Calling a Stored Procedure](../../relational-databases/native-client-odbc-stored-procedures/calling-a-stored-procedure.md)   
- [Procedures](../../relational-databases/native-client-odbc-queries/executing-statements/procedures.md)  
-  
+## Related content
+
+- [Batching Stored Procedure Calls](../native-client-odbc-stored-procedures/batching-stored-procedure-calls.md)
+- [Running Stored Procedures](../native-client-odbc-stored-procedures/running-stored-procedures.md)
+- [Calling a Stored Procedure](../native-client-odbc-stored-procedures/calling-a-stored-procedure.md)
+- [Procedures](../native-client-odbc-queries/executing-statements/procedures.md)

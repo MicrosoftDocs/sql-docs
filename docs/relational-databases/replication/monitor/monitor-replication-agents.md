@@ -1,8 +1,8 @@
 ---
 title: "Monitor Replication Agents"
 description: SQL Server Replication Monitor provides a systemic view of replication activity and lets you find information on a specific agent.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -113,4 +113,4 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Replication Agents Overview](../../../relational-databases/replication/agents/replication-agents-overview.md)
+- [Replication Agents Overview](../agents/replication-agents-overview.md)

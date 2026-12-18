@@ -1,8 +1,8 @@
 ---
 title: "INDEXKEY_PROPERTY (Transact-SQL)"
 description: "INDEXKEY_PROPERTY (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -20,7 +20,7 @@ dev_langs:
   - "TSQL"
 ---
 # INDEXKEY_PROPERTY (Transact-SQL)
-[!INCLUDE [SQL Server Azure SQL Managed Instance](../../includes/applies-to-version/sql-asdbmi.md)]
+[!INCLUDE [sql-asdbmi-fabricse-fabricdw](../../includes/applies-to-version/sql-asdbmi-fabricse-fabricdw.md)]
 
   Returns information about the index key. Returns NULL for XML indexes.  
   
@@ -84,11 +84,10 @@ Column ID   Asc or Desc order
 (1 row(s) affected)  
 ```  
   
-## See Also  
- [INDEX_COL &#40;Transact-SQL&#41;](../../t-sql/functions/index-col-transact-sql.md)   
- [INDEXPROPERTY &#40;Transact-SQL&#41;](../../t-sql/functions/indexproperty-transact-sql.md)   
- [sys.objects &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-objects-transact-sql.md)   
- [sys.indexes &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-indexes-transact-sql.md)   
- [sys.index_columns &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-index-columns-transact-sql.md)  
-  
-  
+## Related content
+
+- [INDEX_COL (Transact-SQL)](index-col-transact-sql.md)
+- [INDEXPROPERTY (Transact-SQL)](indexproperty-transact-sql.md)
+- [sys.objects (Transact-SQL)](../../relational-databases/system-catalog-views/sys-objects-transact-sql.md)
+- [sys.indexes (Transact-SQL)](../../relational-databases/system-catalog-views/sys-indexes-transact-sql.md)
+- [sys.index_columns (Transact-SQL)](../../relational-databases/system-catalog-views/sys-index-columns-transact-sql.md)

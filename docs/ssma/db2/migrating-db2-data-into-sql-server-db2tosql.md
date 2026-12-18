@@ -3,7 +3,7 @@ title: "Migrate Db2 Data into SQL Server (Db2ToSQL)"
 description: Learn how to migrate data from a Db2 database to SQL Server or Azure SQL Database, after you synchronize the converted objects.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 09/24/2024
 ms.service: sql
 ms.subservice: ssma
@@ -90,4 +90,4 @@ When you need to migrate a large amount of data at scale within a short duration
 
 ## Related content
 
-- [Migrate Db2 Data into SQL Server (Db2ToSQL)](migrating-db2-data-into-sql-server-db2tosql.md)
+- [Migrate Db2 Data into SQL Server](migrating-db2-data-into-sql-server-db2tosql.md)

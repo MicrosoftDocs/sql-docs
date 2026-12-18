@@ -3,7 +3,8 @@ title: Migrate from pymssql to mssql-python
 description: Guide for migrating existing Python applications from pymssql to the mssql-python driver for Microsoft SQL.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/17/2026
+ms.reviewer: vanto
+ms.date: 10/13/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -26,7 +27,7 @@ The mssql-python driver is Microsoft's first-party Python driver for Microsoft S
 | Feature | pymssql | mssql-python |
 | --------- | --------- | -------------- |
 | Parameter style | `format` (`%s`, `%d`) | `qmark` (`?`) and `pyformat` (`%(name)s`) |
-| Native library | FreeTDS | DDBC (bundled) |
+| Native library | FreeTDS | Direct Database Connectivity (DDBC), installed as a package dependency |
 | Connection pooling | External | Built-in |
 | Cursors per connection | 1 | Multiple |
 | Minimum Python | 3.6 | 3.10 |
@@ -173,6 +174,8 @@ for row in cursor:
     print(f"ID={row.BusinessEntityID}, Name={row.FirstName}")
     # Index access also works: row[0], row[1]
 ```
+
+If your code passes `as_dict=True` rows to functions that expect a dictionary, use `dict(row._mapping)` to convert each row. For more information, see [Row objects](row-objects.md#convert-to-dictionary).
 
 ## Stored procedure migration
 
@@ -416,8 +419,8 @@ The structural changes are:
 
 ## Related content
 
-- [Migrate from pyodbc](migrate-from-pyodbc.md)
-- [Installation](installation.md)
-- [Connection strings](connection-strings.md)
-- [Executing queries](executing-queries.md)
-- [Stored procedures](stored-procedures.md)
+- [Migrate from pyodbc to mssql-python](migrate-from-pyodbc.md)
+- [Install mssql-python](installation.md)
+- [Connection strings for mssql-python](connection-strings.md)
+- [Execute queries with mssql-python](executing-queries.md)
+- [Call stored procedures with mssql-python](stored-procedures.md)

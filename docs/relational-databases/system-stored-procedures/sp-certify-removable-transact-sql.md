@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_certify_removable (Transact-SQL)"
 description: Verifies that a database is correctly configured for distribution on removable media and reports any problems to the user.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -89,7 +89,7 @@ EXECUTE sp_certify_removable inventory, AUTO;
 ## Related content
 
 - [Database detach and attach (SQL Server)](../databases/database-detach-and-attach-sql-server.md)
-- [sp_create_removable (Transact-SQL)](sp-create-removable-transact-sql.md)
+- [sys.sp_create_removable (Transact-SQL)](sp-create-removable-transact-sql.md)
 - [ALTER DATABASE (Transact-SQL)](../../t-sql/statements/alter-database-transact-sql.md)
-- [sp_dbremove (Transact-SQL)](sp-dbremove-transact-sql.md)
+- [sys.sp_dbremove (Transact-SQL)](sp-dbremove-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

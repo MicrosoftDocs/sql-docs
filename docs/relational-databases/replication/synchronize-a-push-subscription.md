@@ -1,8 +1,8 @@
 ---
 title: "Synchronize a Push Subscription"
 description: Learn how to synchronize a push subscription in SQL Server by using SQL Server Management Studio, replication agents, or Replication Management Objects.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -270,6 +270,6 @@ REM -- The following command must be supplied without line breaks.
   
 ## Related content
 
-- [Replication Management Objects Concepts](../../relational-databases/replication/concepts/replication-management-objects-concepts.md)
-- [Synchronize Data](../../relational-databases/replication/synchronize-data.md)
-- [Replication Security Best Practices](../../relational-databases/replication/security/replication-security-best-practices.md)
+- [Replication Management Objects Concepts](concepts/replication-management-objects-concepts.md)
+- [Synchronize Data](synchronize-data.md)
+- [Replication Security Best Practices](security/replication-security-best-practices.md)

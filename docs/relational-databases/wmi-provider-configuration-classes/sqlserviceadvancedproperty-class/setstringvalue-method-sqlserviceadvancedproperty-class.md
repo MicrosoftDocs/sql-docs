@@ -1,8 +1,8 @@
 ---
 title: "SetStringValue Method (SqlServiceAdvancedProperty class)"
 description: "SetStringValue Method (SqlServiceAdvancedProperty class)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/03/2017"
 ms.service: sql
 ms.subservice: wmi
@@ -40,7 +40,6 @@ object.SetStringValue(StrValue)
 ## Remarks  
  The property value type must be **string** to be able to set the property to a string value.  
   
-## See Also  
- [Starting and Stopping Services](https://technet.microsoft.com/library/ms174886\(v=sql.105\).aspx)  
-  
-  
+## Related content
+
+- [Starting and Stopping Services](https://technet.microsoft.com/library/ms174886\(v=sql.105\).aspx)

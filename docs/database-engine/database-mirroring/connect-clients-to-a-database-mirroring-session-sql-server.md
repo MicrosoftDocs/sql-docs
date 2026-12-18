@@ -1,8 +1,8 @@
 ---
 title: "Connect clients to a database mirror"
 description: Configure clients to connect to a database mirror using Native Client or the .NET Framework Provider for SQL Server.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: database-mirroring
@@ -238,8 +238,7 @@ Server=123.34.45.56,4724;
 |Service is manually failed over to Partner_C (disconnecting clients).|Partner_C|Partner_B|Client attempts to connect to Partner_A initially, and then to Partner_B. Both names fail, and eventually the connection request times out and fails.|  
   
   
-## See Also  
- [Database Mirroring &#40;SQL Server&#41;](../../database-engine/database-mirroring/database-mirroring-sql-server.md)   
- [Possible Failures During Database Mirroring](../../database-engine/database-mirroring/possible-failures-during-database-mirroring.md)  
-  
-  
+## Related content
+
+- [Database Mirroring (SQL Server)](database-mirroring-sql-server.md)
+- [Possible Failures During Database Mirroring](possible-failures-during-database-mirroring.md)

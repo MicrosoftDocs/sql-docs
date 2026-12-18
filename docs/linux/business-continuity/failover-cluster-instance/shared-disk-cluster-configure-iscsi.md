@@ -1,9 +1,11 @@
 ---
-title: Configure iSCSI FCI Storage - SQL Server on Linux
+title: Configure iSCSI Storage for an FCI
+titleSuffix: SQL Server on Linux
 description: Learn to configure a failover cluster instance (FCI) using iSCSI for SQL Server on Linux.
-author: rwestMSFT
-ms.author: randolphwest
-ms.date: 05/07/2026
+author: AttinderPalSingh
+ms.author: atsingh
+ms.reviewer: amitkh
+ms.date: 09/14/2026
 ms.service: sql
 ms.subservice: linux
 ms.topic: how-to
@@ -12,7 +14,7 @@ ms.custom:
   - build-2025
   - sfi-image-nochange
 ---
-# Configure failover cluster instance - iSCSI - SQL Server on Linux
+# Configure failover cluster instance on Linux (iSCSI)
 
 [!INCLUDE [SQL Server - Linux](../../../includes/applies-to-version/sql-linux.md)]
 
@@ -42,8 +44,7 @@ For more information on iSCSI initiator for the supported distributions, see the
 - [SUSE](https://documentation.suse.com/sles/15-SP2/html/SLES-all/cha-iscsi.html)
 - [Ubuntu](https://ubuntu.com/server/docs/iscsi-initiator-or-client)
 
-> [!NOTE]  
-> Starting in [!INCLUDE [sssql25-md](../../../includes/sssql25-md.md)], SUSE Linux Enterprise Server (SLES) isn't supported.
+[!INCLUDE [sles-deprecated](../../includes/sles-deprecated.md)]
 
 1. Choose one of the servers that will participate in the FCI configuration. It doesn't matter which one. iSCSI should be on a dedicated network, so configure iSCSI to recognize and use that network. Run `sudo iscsiadm -m iface -I <iSCSIIfaceName> -o new` where `<iSCSIIfaceName>` is the unique or friendly name for the network. The following example uses `iSCSINIC`:
 
@@ -71,10 +72,10 @@ For more information on iSCSI initiator for the supported distributions, see the
 1. Find the iSCSI target.
 
    ```bash
-   sudo iscsiadm -m discovery -t sendtargets -I <iSCSINetName> -p <TargetIPAddress>:<TargetPort>
+   sudo iscsiadm -m discovery -t sendtargets -I <iSCSIIfaceName> -p <TargetIPAddress>:<TargetPort>
    ```
 
-   `<iSCSINetName>` is the unique/friendly name for the network, `<TargetIPAddress>` is the IP address of the iSCSI target, and `<TargetPort>` is the port of the iSCSI target.
+   `<iSCSIIfaceName>` is the unique/friendly name for the network, `<TargetIPAddress>` is the IP address of the iSCSI target, and `<TargetPort>` is the port of the iSCSI target.
 
    Here's the expected output.
 
@@ -88,7 +89,7 @@ For more information on iSCSI initiator for the supported distributions, see the
 1. Sign in to the target.
 
    ```bash
-   sudo iscsiadm -m node -I <iSCSIIfaceName> -p TargetIPAddress -l
+   sudo iscsiadm -m node -I <iSCSIIfaceName> -p <TargetIPAddress> -l
    ```
 
    `<iSCSIIfaceName>` is the unique/friendly name for the network and `<TargetIPAddress>` is the IP address of the iSCSI target.
@@ -96,8 +97,8 @@ For more information on iSCSI initiator for the supported distributions, see the
    Here's the expected output.
 
    ```output
-   Logging in to [iface: iSCSINIC, target: ian.1991-05.com.contoso:dcl-linuxnodesl-tar get, portal: 10.181.182.1,3260] (multiple)
-   Login to [iface: iSCSINIC, target: ian.1991-05.com.contoso:dcl-linuxnodesl-tar get, portal: 10.181.182.1,3260] successful.
+   Logging in to [iface: iSCSINIC, target: iqn.1991-05.com.contoso:dcl-linuxnodes1-target, portal: 10.181.182.1,3260] (multiple)
+   Login to [iface: iSCSINIC, target: iqn.1991-05.com.contoso:dcl-linuxnodes1-target, portal: 10.181.182.1,3260] successful.
    ```
 
 1. Check to see that there's a connection to the iSCSI target.
@@ -131,7 +132,7 @@ For more information on iSCSI initiator for the supported distributions, see the
 1. Create a volume group on the iSCSI disk. Disks assigned to a single volume group are seen as a pool or collection.
 
    ```bash
-   sudo vgcreate <VolumeGroupName> /dev/devicename
+   sudo vgcreate <VolumeGroupName> /dev/<devicename>
    ```
 
    `<VolumeGroupName>` is the name of the volume group and `<devicename>` is the name of the device from Step 6.
@@ -139,7 +140,7 @@ For more information on iSCSI initiator for the supported distributions, see the
 1. Create and verify the logical volume for the disk.
 
    ```bash
-   sudo lvcreate -Lsize -n <LogicalVolumeName> <VolumeGroupName>
+   sudo lvcreate -L<size> -n <LogicalVolumeName> <VolumeGroupName>
    ```
 
    `<size>` is the size of the volume to create, and can be specified with G (gigabytes), T (terabytes), etc., `<LogicalVolumeName>` is the name of the logical volume, and `<VolumeGroupName>` is the name of the volume group from the previous step.
@@ -151,6 +152,10 @@ For more information on iSCSI initiator for the supported distributions, see the
    ```
 
    The following example creates a 25-GB volume.
+
+   ```bash
+   sudo lvcreate -L25G -n FCIDataLV1 FCIDataVG1
+   ```
 
 1. Execute `sudo lvs` to see the LVM that was created.
 
@@ -214,7 +219,7 @@ For more information on iSCSI initiator for the supported distributions, see the
    1. Delete the files from the existing SQL Server data directory. You don't receive any acknowledgment if successful.
 
       ```bash
-      rm - f /var/opt/mssql/data/*
+      rm -f /var/opt/mssql/data/*
       ```
 
    1. Verify that the files have been deleted. The following image shows an example of the entire sequence from c through h.
@@ -257,7 +262,7 @@ For more information on iSCSI initiator for the supported distributions, see the
       su mssql
       ```
 
-   1. Copy the files from the temporary directory `/var/opt/mssql/data`. You don't receive any acknowledgment if successful.
+   1. Copy the files from the temporary directory `/var/opt/mssql/TempDir`. You don't receive any acknowledgment if successful.
 
       ```bash
       cp /var/opt/mssql/TempDir/* /var/opt/mssql/data
@@ -334,26 +339,30 @@ For more information on iSCSI initiator for the supported distributions, see the
    1. Change the group of the folder created to `mssql`. You don't receive any acknowledgment if successful.
 
       ```bash
-      chown mssql <FolderName>
+      chgrp mssql <FolderName>
       ```
 
       `<FolderName>` is the name of the folder that was created. An example is shown here.
 
       ```bash
-      chown mssql /var/opt/mssql/userdata
+      chgrp mssql /var/opt/mssql/userdata
       ```
 
    1. Type `exit` to no longer be the superuser.
 
-   1. To test, create a database in that folder. The following script creates a database, switches context to it, verifies the files exist at the OS level, and then deletes the temporary location. You can use SSMS or **`sqlcmd`** to run this script.
+   1. To test, create a database in that folder. The following procedure creates a database, switches context to it, verifies the files exist at the OS level, and then deletes the test database. You can use SSMS or **`sqlcmd`** to run these commands.
 
       ```sql
       DROP DATABASE TestDB;
       GO
 
       CREATE DATABASE TestDB
-          ON (NAME = TestDB_Data, FILENAME = '/var/opt/mssql/userdata/TestDB_Data.mdf')
-          LOG ON (NAME = TestDB_Log, FILENAME = '/var/opt/mssql/userdata/TestDB_Log.ldf');
+      ON (NAME = TestDB_Data,
+          FILENAME = '/var/opt/mssql/userdata/TestDB_Data.mdf'
+      )
+      LOG ON (NAME = TestDB_Log,
+         FILENAME = '/var/opt/mssql/userdata/TestDB_Log.ldf'
+      );
       GO
 
       USE TestDB;
@@ -363,7 +372,7 @@ For more information on iSCSI initiator for the supported distributions, see the
       Run the following command in the shell to see the new database files.
 
       ```bash
-      sudo ls /var/opt/mssal/userdata
+      sudo ls /var/opt/mssql/userdata
       ```
 
       Here's the expected output.
@@ -381,7 +390,7 @@ For more information on iSCSI initiator for the supported distributions, see the
       ```
 
       ```bash
-      sudo ls /var/opt/mssal/userdata
+      sudo ls /var/opt/mssql/userdata
       ```
 
       Here's the expected output.
@@ -420,7 +429,7 @@ For more information on iSCSI initiator for the supported distributions, see the
    volume_list = [ <ListOfVGsNotUsedByPacemaker> ]
    ```
 
-   `<ListOfVGsNotUsedByPacemaker>` is the list of volume groups from the output of Step 20 that aren't used by the FCI. Put each one in quotes and separate by a comma. An example is shown here.
+   `<ListOfVGsNotUsedByPacemaker>` is the list of volume groups from the output of Step 15 that aren't used by the FCI. Put each one in quotes and separate by a comma. An example is shown here.
 
    :::image type="content" source="media/shared-disk-cluster-configure-iscsi/55-listofvgs.png" alt-text="Screenshot showing an example of a volume_list value." lightbox="media/shared-disk-cluster-configure-iscsi/55-listofvgs.png":::
 
@@ -462,6 +471,6 @@ You're now ready to configure the FCI.
 
 ## Related content
 
-- [Configure failover cluster instance - SQL Server on Linux (RHEL)](shared-disk-cluster-configure.md)
-- [Operate RHEL failover cluster instance (FCI) for SQL Server](shared-disk-cluster-red-hat-7-operate.md)
+- [Configure failover cluster instance on Linux (RHEL)](shared-disk-cluster-configure.md)
+- [Operate failover cluster instance on Linux](shared-disk-cluster-operate.md)
 - [Configure SLES shared disk cluster for SQL Server](shared-disk-cluster-sles-configure.md)

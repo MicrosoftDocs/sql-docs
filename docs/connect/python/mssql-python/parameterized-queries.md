@@ -3,7 +3,8 @@ title: Build Parameterized Queries with mssql-python
 description: Learn how to build safe parameterized queries to prevent SQL injection and improve performance with the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/01/2026
+ms.reviewer: vanto
+ms.date: 11/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -61,6 +62,8 @@ cursor.execute("""
     AND ProductSubcategoryID = %(cat)s
 """, {"search": "%Road%", "cat": 2})
 ```
+
+When you pass parameters as a dictionary, the driver replaces each `%(name)s` placeholder with a positional parameter. It doesn't replace placeholder text inside string literals, quoted or bracketed identifiers, or comments. To get a literal `%` in the statement text, write `%%`, including inside string literals and comments. You don't need to escape `%` in parameter values.
 
 ## Data types in parameters
 
@@ -491,7 +494,7 @@ for product_id in range(1, 100):
 
 ### Prepared statements
 
-Use prepared statements for queries that you run often. The driver prepares statements automatically, so running the same query template with different parameters benefits from preparation.
+Use prepared statements for queries that you run often. The driver prepares statements automatically. When you run the same statement again on the same cursor, and each parameter has the same type and size as the previous run, the driver reuses the prepared statement instead of preparing it again. The driver also caches the converted text of `pyformat` statements, so it doesn't convert the placeholders again on each run.
 
 ```python
 query = "SELECT Name, ListPrice FROM Production.Product WHERE ProductSubcategoryID = %(cat)s"
@@ -503,6 +506,6 @@ for category in [1, 2, 3, 4, 5]:
 
 ## Related content
 
-- [Executing queries](executing-queries.md)
-- [Error handling](error-handling.md)
-- [Stored procedures](stored-procedures.md)
+- [Execute queries with mssql-python](executing-queries.md)
+- [Error handling and SQLSTATE codes for mssql-python](error-handling.md)
+- [Call stored procedures with mssql-python](stored-procedures.md)

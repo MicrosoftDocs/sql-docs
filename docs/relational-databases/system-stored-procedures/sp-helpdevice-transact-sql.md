@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpdevice (Transact-SQL)"
 description: sp_helpdevice reports information about SQL Server backup devices.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -75,7 +75,7 @@ EXECUTE sp_helpdevice;
 
 ## Related content
 
-- [sp_addumpdevice (Transact-SQL)](sp-addumpdevice-transact-sql.md)
-- [sp_dropdevice (Transact-SQL)](sp-dropdevice-transact-sql.md)
+- [sys.sp_addumpdevice (Transact-SQL)](sp-addumpdevice-transact-sql.md)
+- [sys.sp_dropdevice (Transact-SQL)](sp-dropdevice-transact-sql.md)
 - [Database Engine stored procedures (Transact-SQL)](database-engine-stored-procedures-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

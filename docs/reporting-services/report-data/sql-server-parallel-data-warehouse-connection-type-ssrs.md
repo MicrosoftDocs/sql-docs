@@ -11,7 +11,7 @@ ms.custom:
 
 # SQL Server Parallel Data Warehouse Connection Type (SSRS)
 
-  [!INCLUDE[msCoName](../../includes/msconame-md.md)] [!INCLUDE[ssDWCurrentFull](../../includes/ssdwcurrentfull-md.md)] is a scalable data warehouse appliance that delivers performance and scalability through massively parallel processing. [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] uses SQL Server databases for distributed processing and data storage.  
+  [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] uses SQL Server databases for distributed processing and data storage.  
   
  The appliance partitions large database tables across multiple physical nodes, with each node running its own instance of SQL Server. When a report connects to [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] to retrieve report data, it connects to the control node, which manages query processing, in the [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] appliance. After the connection is made, there are no differences between working with an instance of [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] that is and is not within a [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] environment.  
   
@@ -64,7 +64,7 @@ HOST=<IP address>; database= CustomerSales; port=<port>
   
 -   [Text](#QueryText)  
   
- You use [!INCLUDE[DWsql](../../includes/dwsql-md.md)] with [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[tsql](../../includes/tsql-md.md)] with SQL Server. The two dialects of the SQL language are very similar. Queries written for the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] data source connection type can typically be used for the [!INCLUDE[ssDWCurrentFull](../../includes/ssdwcurrentfull-md.md)] data source connection type.  
+ You use [!INCLUDE[DWsql](../../includes/dwsql-md.md)] with [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[tsql](../../includes/tsql-md.md)] with SQL Server. The two dialects of the SQL language are very similar. Queries written for the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] data source connection type can typically be used for the Analytics Platform System (PDW) data source connection type.  
   
  A query that retrieves report data from a large database, including a data warehouse such as [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)], might generate a result set that has a very large number of rows unless you aggregate and summarize data to reduce the number of rows that the query returns. You can write queries that include aggregates and grouping by using either the graphical or text-based query designer.  
   
@@ -110,7 +110,7 @@ SELECT FirstName, LastName FROM HumanResources.Employee E INNER JOIN
 WHERE EmployeeID = (@EmpID)  
 ```  
   
- By default, each report parameter has data type Text and an automatically created dataset to provide a drop-down list of available values. After the report parameters are created, you might have to change default values. For more information, see [Report Parameters &#40;Report Builder and Report Designer&#41;](../../reporting-services/report-design/report-parameters-report-builder-and-report-designer.md).  
+ By default, each report parameter has data type Text and an automatically created dataset to provide a dropdown list of available values. After the report parameters are created, you might have to change default values. For more information, see [Report Parameters &#40;Report Builder and Report Designer&#41;](../../reporting-services/report-design/report-parameters-report-builder-and-report-designer.md).  
   
   
 ##  <a name="Remarks"></a> Remarks  
@@ -129,27 +129,14 @@ WHERE EmployeeID = (@EmpID)
  [Add a Filter to a Dataset &#40;Report Builder and SSRS&#41;](../../reporting-services/report-data/add-a-filter-to-a-dataset-report-builder-and-ssrs.md)  
   
   
-##  <a name="Related"></a> Related Sections  
- These sections of the documentation provide in-depth conceptual information about report data, and procedural information about how to define, customize, and use parts of a report that are related to data.  
-  
- [Report Datasets &#40;SSRS&#41;](../../reporting-services/report-data/report-datasets-ssrs.md)  
- Provides an overview of accessing data for your report.  
-  
- [Create data connection strings - Report Builder & SSRS](../../reporting-services/report-data/data-connections-data-sources-and-connection-strings-report-builder-and-ssrs.md)  
- Provides information about data connections and data sources.  
-  
- [Report Embedded Datasets and Shared Datasets &#40;Report Builder and SSRS&#41;](../../reporting-services/report-data/report-embedded-datasets-and-shared-datasets-report-builder-and-ssrs.md)  
- Provides information about embedded and shared datasets.  
-  
- [Dataset Fields Collection &#40;Report Builder and SSRS&#41;](../../reporting-services/report-data/dataset-fields-collection-report-builder-and-ssrs.md)  
- Provides information about the dataset field collection generated by the query.  
-  
- [Data Sources Supported by Reporting Services &#40;SSRS&#41;](../../reporting-services/report-data/data-sources-supported-by-reporting-services-ssrs.md).  
- Provides in-depth information about platform and version support for each data extension.  
-
 ## Related content
 
-- [Report Parameters](../../reporting-services/report-design/report-parameters-report-builder-and-report-designer.md)
-- [Filter, Group, and Sort Data](../../reporting-services/report-design/filter-group-and-sort-data-report-builder-and-ssrs.md)
-- [Expressions](../../reporting-services/report-design/expressions-report-builder-and-ssrs.md)
+- [Report Datasets (SSRS)](report-datasets-ssrs.md)
+- [Create data connection strings in Report Builder](data-connections-data-sources-and-connection-strings-report-builder-and-ssrs.md)
+- [Report Embedded Datasets and Shared Datasets (Report Builder and SSRS)](report-embedded-datasets-and-shared-datasets-report-builder-and-ssrs.md)
+- [Dataset Fields Collection (Report Builder and SSRS)](dataset-fields-collection-report-builder-and-ssrs.md)
+- [Data Sources Supported by Reporting Services (SSRS)](data-sources-supported-by-reporting-services-ssrs.md)
+- [Paginated report parameters in Report Builder](../report-design/report-parameters-report-builder-and-report-designer.md)
+- [Filter, group, and sort data in Report Builder paginated reports](../report-design/filter-group-and-sort-data-report-builder-and-ssrs.md)
+- [Expressions in a paginated report (Report Builder)](../report-design/expressions-report-builder-and-ssrs.md)
 - [Try asking the Reporting Services forum](https://go.microsoft.com/fwlink/?LinkId=620231)

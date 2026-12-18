@@ -3,7 +3,7 @@ title: "sys.server_file_audits (Transact-SQL)"
 description: sys.server_file_audits contains extended information about the file audit type in a SQL Server audit on a server instance.
 author: sravanisaluru
 ms.author: srsaluru
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 04/23/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -75,6 +75,6 @@ Principals with the `ALTER ANY SERVER AUDIT` or `VIEW ANY DEFINITION` permission
 - [sys.server_audit_specifications (Transact-SQL)](sys-server-audit-specifications-transact-sql.md)
 - [sys.database_audit_specifications (Transact-SQL)](sys-database-audit-specifications-transact-sql.md)
 - [sys.database_audit_specification_details (Transact-SQL)](sys-database-audit-specification-details-transact-sql.md)
-- [sys.dm_server_audit_status (Transact-SQL)](../system-dynamic-management-views/sys-dm-server-audit-status-transact-sql.md)
-- [sys.dm_audit_actions (Transact-SQL)](../system-dynamic-management-views/sys-dm-audit-actions-transact-sql.md)
-- [sys.dm_audit_class_type_map (Transact-SQL)](../system-dynamic-management-views/sys-dm-audit-class-type-map-transact-sql.md)
+- [sys.dm_server_audit_status (Transact-SQL)](../system-dynamic-management-objects/sys-dm-server-audit-status-transact-sql.md)
+- [sys.dm_audit_actions (Transact-SQL)](../system-dynamic-management-objects/sys-dm-audit-actions-transact-sql.md)
+- [sys.dm_audit_class_type_map (Transact-SQL)](../system-dynamic-management-objects/sys-dm-audit-class-type-map-transact-sql.md)

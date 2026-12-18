@@ -1,8 +1,8 @@
 ---
 title: "Type support, ODBC Date and Time"
 description: Learn about ODBC types that support SQL Server date and time data types, including data type mapping and formats for strings, literals, and data structures.
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: 12/18/2019
 ms.service: sql
 ms.subservice: native-client
@@ -12,7 +12,7 @@ helpviewer_keywords:
   - "ODBC, date/time improvements"
 ---
 # Data Type Support for ODBC Date and Time Improvements
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   This topic provides information about ODBC types that support [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] date and time data types.  
   
@@ -128,5 +128,6 @@ typedef struct tagSS_TIMESTAMPOFFSET_STRUCT {
   
  If the **timezone_hour** is negative, the **timezone_minute** must be negative or zero. If the **timezone_hour** is positive, the **timezone_minute** must be positive or zero. If the **timezone_hour** is zero, the **timezone_minute** may have any value in the range -59 through +59.  
   
-## See Also  
- [Date and Time Improvements &#40;ODBC&#41;](../../relational-databases/native-client-odbc-date-time/date-and-time-improvements-odbc.md)  
+## Related content
+
+- [Date and Time Improvements (ODBC)](date-and-time-improvements-odbc.md)

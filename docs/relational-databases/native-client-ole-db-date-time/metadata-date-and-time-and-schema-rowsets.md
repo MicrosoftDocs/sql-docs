@@ -1,8 +1,8 @@
 ---
 title: "Date and Time and Schema Rowsets"
 description: "Metadata - Date and Time and Schema Rowsets in SQL Server Native Client"
-author: markingmyname
-ms.author: maghan
+author: pochiraju
+ms.author: rajpo
 ms.date: "03/14/2017"
 ms.service: sql
 ms.topic: "reference"
@@ -10,7 +10,7 @@ helpviewer_keywords:
   - "date/time [OLE DB], schema rowsets"
 ---
 # Metadata - Date and Time and Schema Rowsets in SQL Server Native Client
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   This topic provides information about COLUMNS rowset and PROCEDURE_PARAMETERS rowset. This information relates to the OLE DB date and time enhancements introduced in [!INCLUDE[sql2008-md](../../includes/sql2008-md.md)].  
   
@@ -82,6 +82,6 @@ helpviewer_keywords:
   
  OLE DB only defines MINIMUM_SCALE and MAXIMUM_SCALE for numeric and decimal types, so [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] Native Client's use of these columns for time, datetime2 and datetimeoffset is non-standard.  
   
-## See Also  
- [Metadata &#40;OLE DB&#41;](./data-type-support-for-ole-db-date-and-time-improvements.md)  
-  
+## Related content
+
+- [SQL Server Native Client Data Type Support for OLE DB Date and Time Improvements](data-type-support-for-ole-db-date-and-time-improvements.md)

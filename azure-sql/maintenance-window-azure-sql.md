@@ -4,7 +4,7 @@ titleSuffix: Azure SQL Database & Azure SQL Managed Instance
 description: Learn more about configurable maintenance windows in Azure SQL Database and Azure SQL Managed Instance.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: mathoma, urosmil, scottkim
+ms.reviewer: urosmil, scottkim
 ms.date: 01/11/2024
 ms.service: azure-sql
 ms.subservice: service-overview
@@ -18,7 +18,7 @@ monikerRange: "=azuresql||=azuresql-db||=azuresql-mi"
 
 The maintenance window feature allows you to configure maintenance schedule for [Azure SQL Database](database/sql-database-paas-overview.md?view=azuresql-db&preserve-view=true) and [Azure SQL Managed Instance](managed-instance/sql-managed-instance-paas-overview.md?view=azuresql-mi&preserve-view=true) resources making impactful maintenance events predictable and less disruptive for your workload.
 
-The maintenance window is free of charge and can be configured on creation or for existing Azure SQL resources. It can be configured using the Azure portal, PowerShell, CLI, or Azure API.
+The maintenance window is free of charge and can be configured on creation or for existing Azure SQL resources. It can be configured using the Azure portal, PowerShell, CLI, or Azure API.
 
 ## Overview
 

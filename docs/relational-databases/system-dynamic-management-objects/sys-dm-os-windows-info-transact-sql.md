@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_os_windows_info (Transact-SQL)"
 description: The sys.dm_os_windows_info DMV returns one row that displays Windows operating system version information.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 11/20/2023
 ms.service: sql
 ms.subservice: system-objects
@@ -63,4 +63,4 @@ FROM sys.dm_os_windows_info;
 ## Related content
 
 - [sys.dm_os_sys_info (Transact-SQL)](sys-dm-os-sys-info-transact-sql.md)
-- [sys.dm_os_host_info](sys-dm-os-host-info-transact-sql.md)
+- [sys.dm_os_host_info (Transact-SQL)](sys-dm-os-host-info-transact-sql.md)

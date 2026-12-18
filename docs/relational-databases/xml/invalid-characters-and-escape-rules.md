@@ -1,9 +1,9 @@
 ---
 title: "Invalid Characters and Escape Rules"
 description: Learn how invalid XML characters are handled by the FOR XML clause, and learn the escape rules for characters that are invalid in XML names.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -64,7 +64,6 @@ There are only two non-alphabetic characters that can occur within an XML name: 
 
      WITH XMLNAMESPACES is the recommended way to add XML namespaces.
 
-## See also
+## Related content
 
-- [FOR XML &#40;SQL Server&#41;](../../relational-databases/xml/for-xml-sql-server.md)
-
+- [FOR XML (SQL Server)](for-xml-sql-server.md)

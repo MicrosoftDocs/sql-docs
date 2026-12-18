@@ -1,8 +1,8 @@
 ---
 title: Create and Manage Full-Text Indexes
 description: This article describes how to create, populate, and manage full-text indexes in SQL Server.
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: 07/20/2026
 ms.service: sql
 ms.subservice: search
@@ -122,6 +122,11 @@ This statement returns `1` if the index enforces uniqueness for the full-text ke
 #### Example
 
 The following example checks whether the `PK_Document_DocumentNode` index enforces uniqueness for the full-text key column:
+
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2025;

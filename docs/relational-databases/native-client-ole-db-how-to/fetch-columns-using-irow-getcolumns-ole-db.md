@@ -1,8 +1,8 @@
 ---
 title: "Fetch columns using IRow::GetColumns (Native Client OLE DB provider)"
 description: "Fetch Columns in SQL Server Native Client Using IRow::GetColumns (OLE DB)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -11,7 +11,7 @@ helpviewer_keywords:
   - "IRow interface"
 ---
 # Fetch Columns in SQL Server Native Client Using IRow::GetColumns (OLE DB)
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   The **IRow** interface allows direct access to columns of a single row in the result set. Thus, **IRow** is an efficient way to retrieve columns from a result set with one row.  
   
@@ -51,7 +51,10 @@ helpviewer_keywords:
   
  The third ([!INCLUDE[tsql](../../includes/tsql-md.md)]) code listing deletes the table used by the sample.  
   
-```  
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
+```sql  
 USE AdventureWorks2022;
 GO  
   
@@ -500,7 +503,7 @@ int InitializeAndEstablishConnection() {
 }  
 ```  
   
-```  
+```sql  
 USE AdventureWorks2022;
 GO  
   
@@ -509,6 +512,6 @@ if exists (select name from sysobjects where name = 'MyTable')
 go  
 ```  
   
-## See Also  
- [OLE DB How-to Topics](../../relational-databases/native-client-ole-db-how-to/ole-db-how-to-topics.md)  
-  
+## Related content
+
+- [OLE DB How-to Topics (Native Client OLE DB provider)](ole-db-how-to-topics.md)

@@ -1,9 +1,9 @@
 ---
 title: Extend Database Project Deployment to Modify the Deployment Plan
 description: Create a deployment contributor of type DeploymentPlanModifier that programs the deployment script batches to rerun if errors occur during execution.
-author: dzsquared
-ms.author: drskwier
-ms.reviewer: randolphwest
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: vanto
 ms.date: 09/09/2025
 ms.service: sql
 ms.subservice: ssdt
@@ -697,6 +697,9 @@ After you have followed one of these approaches, you can use MSBuild to pass in 
 
   1. Examine the resulting deployment script. Just before the section labeled "Pre-Deployment Script Template", you should see something that resembles the following Transact-SQL syntax:
 
+     > [!NOTE]
+     > In [!INCLUDE [ssazure-sqldb](../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../includes/fabric-sqldb.md)], update the code sample to use a desired sample or test database instead of `tempdb`.
+
      ```sql
      :setvar CompletedBatches __completedBatches_CompareProjectDB_cd1e348a-8f92-44e0-9a96-d25d65900fca
      :setvar TotalBatchCount 17
@@ -765,5 +768,5 @@ The output artifact from a SQL project build is a `.dacpac` file. A `.dacpac` fi
 ## Related content
 
 - [Customize database build and deployment by using build and deployment contributors](use-deployment-contributors-to-customize-database-build-and-deployment.md)
-- [Walkthrough: Extend Database Project Build to Generate Model Statistics](walkthrough-extend-database-project-build-to-generate-model-statistics.md)
-- [Walkthrough: Extend Database Project Deployment to Analyze the Deployment Plan](walkthrough-extend-database-project-deployment-to-analyze-the-deployment-plan.md)
+- [Walkthrough: Extend database project build to generate model statistics](walkthrough-extend-database-project-build-to-generate-model-statistics.md)
+- [Walkthrough: Extend database project deployment to analyze the deployment plan](walkthrough-extend-database-project-deployment-to-analyze-the-deployment-plan.md)

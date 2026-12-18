@@ -1,8 +1,8 @@
 ---
 title: "Queued Updating Conflict Detection and Resolution"
 description: "Updatable Subscriptions - Queued Updating Conflict Resolution"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -73,4 +73,4 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Updatable Subscriptions for Transactional Replication](../../../relational-databases/replication/transactional/updatable-subscriptions-for-transactional-replication.md)
+- [Updatable Subscriptions - For Transactional Replication](updatable-subscriptions-for-transactional-replication.md)

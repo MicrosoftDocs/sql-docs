@@ -3,7 +3,7 @@ title: Rowset properties and behaviors (OLE DB driver)
 description: These are the OLE DB Driver for SQL Server rowset properties, including property name and description.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "09/30/2020"
 ms.service: sql
 ms.subservice: connectivity
@@ -17,7 +17,7 @@ helpviewer_keywords:
   - "OLE DB rowsets, properties"
 ---
 # Rowset Properties and Behaviors
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -98,8 +98,6 @@ helpviewer_keywords:
 |SSPROP_QP_NOTIFICATION_OPTIONS|Column: No<br /><br /> R/W: Read/write<br /><br /> Type: VT_BSTR<br /><br /> Default: Empty string<br /><br /> Description: The query notification options. These are specified in a string with `name=value`. The user is responsible for creating the service and reading notifications off of the queue. The syntax of the query notifications options string is:<br /><br /> `service=<service-name>[;(local database=<database>&#124;broker instance=<broker instance>)]`<br /><br /> For example:<br /><br /> `service=mySSBService;local database=mydb`|  
 |SSPROP_QP_NOTIFICATION_TIMEOUT|Column: No<br /><br /> R/W: Read/write<br /><br /> Type: VT_UI4<br /><br /> Default: 432000 seconds (5 days)<br /><br /> Minimum: 1 seconds<br /><br /> Maximum: 2^31-1 seconds<br /><br /> Description: The number of seconds that the query notification is to remain active.|  
   
-## See Also  
- [Rowsets](../../oledb/ole-db-rowsets/rowsets.md)  
-  
-  
+## Related content
 
+- [Rowsets](rowsets.md)

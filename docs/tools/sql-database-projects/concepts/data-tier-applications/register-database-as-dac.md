@@ -1,9 +1,9 @@
 ---
 title: "Register a Database as a DAC"
 description: "Data-tier application (DAC) registration process and tools."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: drskwier, wiassaf, maghan
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: drskwier, wiassaf
 ms.date: 03/11/2025
 ms.service: sql
 ms.subservice: sql-database-projects
@@ -50,8 +50,8 @@ Registering a DAC in an instance of [!INCLUDE [ssDE](../../../../includes/ssde-m
 1. Right-click the database to be registered, point to **Tasks**, and then select **Register As Data-tier Application...**
 1. Complete the wizard dialogs:
     1. [Introduction Page](#introduction-page)
-    1. [Set Properties Page](#set-properties-page
-    1. [Validation and Summary Page](#validation-and-summary-page
+    1. [Set Properties Page](#set-properties-page)
+    1. [Validation and Summary Page](#validation-and-summary-page)
     1. [Register DAC Page](#register-dac-page)
 
 ## Introduction Page

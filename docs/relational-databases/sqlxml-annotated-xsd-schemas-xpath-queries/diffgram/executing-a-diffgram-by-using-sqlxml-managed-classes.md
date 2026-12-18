@@ -1,8 +1,8 @@
 ---
 title: "Executing a DiffGram by Using SQLXML Managed Classes"
 description: Learn how to execute a DiffGram file in the Microsoft .NET Framework environment to apply data updates to SQL Server tables using SQLXML Managed Classes.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/17/2017"
 ms.service: sql
 ms.subservice: xml
@@ -170,7 +170,6 @@ class Test
   
 8.  At the command prompt, execute DiffgramSample.exe.  
   
-## See Also  
- [DiffGram Examples &#40;SQLXML 4.0&#41;](../../../relational-databases/sqlxml-annotated-xsd-schemas-xpath-queries/diffgram/diffgram-examples-sqlxml-4-0.md)  
-  
-  
+## Related content
+
+- [DiffGram Examples (SQLXML 4.0)](diffgram-examples-sqlxml-4-0.md)

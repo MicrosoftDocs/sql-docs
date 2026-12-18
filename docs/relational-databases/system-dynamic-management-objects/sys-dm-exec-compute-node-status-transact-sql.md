@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_exec_compute_node_status (Transact-SQL)"
 description: sys.dm_exec_compute_node_status (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 11/04/2019
 ms.service: sql
 ms.subservice: system-objects
@@ -42,7 +42,8 @@ monikerRange: ">=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-cu
 |error_id|`nvarchar(36)`|Unique identifier of the last error that occurred on this node.||
 |compute_pool_id|`int`|Unique identifier for the pool.|
 
-## See Also  
- [PolyBase troubleshooting with dynamic management views](/previous-versions/sql/sql-server-2016/mt146389(v=sql.130))   
- [Dynamic Management Views and Functions &#40;Transact-SQL&#41;](system-dynamic-management-objects.md)   
- [Database Related Dynamic Management Views &#40;Transact-SQL&#41;](database-related-dynamic-management-views-transact-sql.md)
+## Related content
+
+- [PolyBase troubleshooting with dynamic management views](/previous-versions/sql/sql-server-2016/mt146389(v=sql.130))
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
+- [Database related dynamic management views (Transact-SQL)](database-related-dynamic-management-views-transact-sql.md)

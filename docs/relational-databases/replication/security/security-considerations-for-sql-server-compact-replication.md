@@ -1,8 +1,8 @@
 ---
 title: "Security considerations (Compact Replication)"
 description: Describes some security considerations for SQL Server Compact Replication.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -18,5 +18,5 @@ helpviewer_keywords:
   
 ## Related content
 
-- [View and modify replication security settings](../../../relational-databases/replication/security/view-and-modify-replication-security-settings.md)
-- [Replication Security Best Practices](../../../relational-databases/replication/security/replication-security-best-practices.md)
+- [View and modify replication security settings](view-and-modify-replication-security-settings.md)
+- [Replication Security Best Practices](replication-security-best-practices.md)

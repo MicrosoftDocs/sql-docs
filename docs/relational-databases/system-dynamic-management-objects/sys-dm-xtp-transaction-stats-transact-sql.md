@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_xtp_transaction_stats (Transact-SQL)"
 description: sys.dm_xtp_transaction_stats (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "02/27/2023"
 ms.service: sql
 ms.subservice: system-objects
@@ -66,5 +66,6 @@ dev_langs:
 
 Requires VIEW SERVER PERFORMANCE STATE permission on the server.
 
-## See also  
- [Memory-Optimized Table Dynamic Management Views &#40;Transact-SQL&#41;](memory-optimized-table-dynamic-management-views-transact-sql.md)
+## Related content
+
+- [In-Memory OLTP System Views (Transact-SQL)](memory-optimized-table-dynamic-management-views-transact-sql.md)

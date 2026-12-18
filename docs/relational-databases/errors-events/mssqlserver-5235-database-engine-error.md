@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_5235"
 description: "MSSQLSERVER_5235"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "09/05/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -51,6 +51,6 @@ The following table provides the user action that is appropriate for the specifi
 |State 4|Contact CSS.|  
 |State 6|Run the command again. If the problem persists, contact CSS.|  
   
-## See Also  
-[DBCC &#40;Transact-SQL&#41;](~/t-sql/database-console-commands/dbcc-transact-sql.md)  
-  
+## Related content
+
+- [DBCC (Transact-SQL)](../../t-sql/database-console-commands/dbcc-transact-sql.md)

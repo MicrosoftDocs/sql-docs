@@ -1,9 +1,9 @@
 ---
 title: "ALTER EVENT SESSION (Transact-SQL)"
 description: Starts or stops an Extended Event session, or changes an event session configuration.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: dfurman, randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: dfurman
 ms.date: 10/02/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -483,5 +483,5 @@ WHERE EXISTS (SELECT 1
 - [DROP EVENT SESSION (Transact-SQL)](drop-event-session-transact-sql.md)
 - [SQL Server Extended Events Targets](/previous-versions/sql/sql-server-2016/bb630339(v=sql.130))
 - [sys.server_event_sessions (Transact-SQL)](../../relational-databases/system-catalog-views/sys-server-event-sessions-transact-sql.md)
-- [sys.dm_xe_objects (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-xe-objects-transact-sql.md)
-- [sys.dm_xe_object_columns (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-xe-object-columns-transact-sql.md)
+- [sys.dm_xe_objects (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-xe-objects-transact-sql.md)
+- [sys.dm_xe_object_columns (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-xe-object-columns-transact-sql.md)

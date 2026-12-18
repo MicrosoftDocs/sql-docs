@@ -1,9 +1,9 @@
 ---
 title: "XML Indexes (SQL Server)"
 description: Learn how creating XML indexes on xml data type columns can benefit your application by improving query performance.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 08/04/2023
 ms.service: sql
 ms.subservice: xml
@@ -54,7 +54,7 @@ XML indexes fall into the following categories:
 The first index on the **xml** type column must be the primary XML index. Using the primary XML index, the following types of secondary indexes are supported: PATH, VALUE, and PROPERTY. Depending on the type of queries, these secondary indexes might help improve query performance.
 
 > [!NOTE]
-> You cannot create or modify an XML index unless the database options are set correctly for working with the **xml** data type. For more information, see [Use Full-Text Search with XML Columns](../../relational-databases/xml/use-full-text-search-with-xml-columns.md).
+> You cannot create or modify an XML index unless the database options are set correctly for working with the **xml** data type. For more information, see [Use Full-Text Search with XML Columns](use-full-text-search-with-xml-columns.md).
 
 XML instances are stored in **xml** type columns as large binary objects (BLOBs). These XML instances can be large, and the stored binary representation of **xml** data type instances can be up to 2 GB. Without an index, these binary large objects are shredded at run time to evaluate a query. This shredding can be time-consuming. For example, consider the following query:
 
@@ -115,6 +115,9 @@ WHERE CatalogDescription.exist ('/PD:ProductDescription/PD:Features') = 1
 Regarding the primary XML index, instead of shredding each XML binary large object instance in the base table, the rows in the index that correspond to each XML binary large object are searched sequentially for the expression specified in the `exist()` method. If the path is found in the Path column in the index, the `<Summary>` element together with its subtrees is retrieved from the primary XML index and converted into an XML binary large object as the result of the `query()` method.
 
 The primary XML index isn't used when retrieving a full XML instance. For example, the following query retrieves from the table the whole XML instance that describes the manufacturing instructions for a specific product model.
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;
@@ -238,12 +241,11 @@ XML index entries appear in the catalog view `sys.indexes` with the index `type`
 
 XML indexes are also recorded in the catalog view `sys.xml_indexes`. This contains all the columns of `sys.indexes` and some specific ones that are useful for XML indexes. The value `NULL` in the column `secondary_type` indicates a primary XML index; the values `P`, `R` and `V` stand for PATH, PROPERTY, and VALUE secondary XML indexes, respectively.
 
-The space use of XML indexes can be found in the table-valued function [sys.dm_db_index_physical_stats](../../relational-databases/system-dynamic-management-views/sys-dm-db-index-physical-stats-transact-sql.md). It provides information, such as the number of data pages occupied, average row size in bytes, and number of records, for all index types. This also includes XML indexes. This information is available for each database partition. XML indexes use the same partitioning scheme and partitioning function of the base table.
+The space use of XML indexes can be found in the table-valued function [sys.dm_db_index_physical_stats](../system-dynamic-management-objects/sys-dm-db-index-physical-stats-transact-sql.md). It provides information, such as the number of data pages occupied, average row size in bytes, and number of records, for all index types. This also includes XML indexes. This information is available for each database partition. XML indexes use the same partitioning scheme and partitioning function of the base table.
 
-## Next steps
+## Related content
 
 - [Create XML indexes](create-xml-indexes.md)
 - [ALTER INDEX (Selective XML Indexes)](../../t-sql/statements/alter-index-selective-xml-indexes.md)
-- [sys.dm_db_index_physical_stats (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-db-index-physical-stats-transact-sql.md)
-- [XML Data (SQL Server)](../../relational-databases/xml/xml-data-sql-server.md)
-
+- [sys.dm_db_index_physical_stats (Transact-SQL)](../system-dynamic-management-objects/sys-dm-db-index-physical-stats-transact-sql.md)
+- [XML data (SQL Server)](xml-data-sql-server.md)

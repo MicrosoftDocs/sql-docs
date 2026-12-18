@@ -3,7 +3,7 @@ title: "Create and use append-only ledger tables"
 description: Learn how to create and use append-only ledger tables.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 05/23/2023
 ms.service: sql
 ms.subservice: security
@@ -95,4 +95,4 @@ Creating append-only ledger tables requires the `ENABLE LEDGER` permission. For 
 ## Related content
 
 - [Append-only ledger tables](ledger-append-only-ledger-tables.md)
-- [How to migrate data from regular tables to ledger tables](ledger-how-to-migrate-data-to-ledger-tables.md)
+- [Migrate data from regular tables to ledger tables](ledger-how-to-migrate-data-to-ledger-tables.md)

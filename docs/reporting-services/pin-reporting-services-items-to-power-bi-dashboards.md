@@ -52,7 +52,7 @@ You can pin an on-premises [!INCLUDE[ssRSnoversion](../includes/ssrsnoversion-md
   
 1. Verify you're signed into [!INCLUDE[sspowerbi](../includes/sspowerbi-md.md)]. In the [!INCLUDE[ssRSnoversion](../includes/ssrsnoversion-md.md)] [!INCLUDE[ssRSWebPortal](../includes/ssrswebportal.md)], select the menu item **My Settings** and sign in. For more information, see [My Settings for Power BI integration &#40;web portal&#41;](my-settings-for-power-bi-integration-web-portal.md).
 
-    :::image type="content" source="../reporting-services/media/ssrs-webportal-mysettings.png" alt-text="Screenshot of the web portal highlighting My Settings in the Settings dropdown.":::
+    :::image type="content" source="../reporting-services/media/ssrs-webportal-mysettings.png" alt-text="Screenshot of the web portal highlighting My Settings in the Settings dropdown list.":::
   
 2. Navigate to the [!INCLUDE[ssRSWebPortal](../includes/ssrswebportal.md)] folder that contains your report, and then view the report.  
   
@@ -131,8 +131,6 @@ From the [!INCLUDE[sspowerbi](../includes/sspowerbi-md.md)] dashboard the pinned
 
 ## Related content
 
-- [Power BI report server integration &#40;Configuration Manager&#41;](../reporting-services/install-windows/power-bi-report-server-integration-configuration-manager.md)
-- [My Settings for Power BI Integration &#40;web portal&#41;](my-settings-for-power-bi-integration-web-portal.md)
+- [Integrate Power BI Report Server by using the configuration manager](install-windows/power-bi-report-server-integration-configuration-manager.md)
+- [My Settings for Power BI integration (web portal)](my-settings-for-power-bi-integration-web-portal.md)
 - [Introduction to dashboards for Power BI designers](https://powerbi.microsoft.com/documentation/powerbi-service-dashboards/)
-
-[!INCLUDE [feedback-qa-stackoverflow-md](../includes/feedback-qa-stackoverflow-md.md)]

@@ -3,7 +3,7 @@ title: "TRIM (Transact-SQL)"
 description: "Removes the space character or other specified characters from the start and end of a string."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -189,4 +189,3 @@ abc
 - [RTRIM (Transact-SQL)](rtrim-transact-sql.md)
 - [STRING_SPLIT (Transact-SQL)](string-split-transact-sql.md)
 - [SUBSTRING (Transact-SQL)](substring-transact-sql.md)
-

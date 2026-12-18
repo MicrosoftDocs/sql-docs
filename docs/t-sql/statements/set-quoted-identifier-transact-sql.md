@@ -3,7 +3,7 @@ title: SET QUOTED_IDENTIFIER (Transact-SQL)
 description: SET QUOTED_IDENTIFIER causes the Database Engine to follow the ISO rules regarding quotation mark delimiting identifiers and literal strings.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 04/08/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -24,11 +24,11 @@ helpviewer_keywords:
   - "SET QUOTED_IDENTIFIER statement"
 dev_langs:
   - TSQL
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # SET QUOTED_IDENTIFIER (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 The `QUOTED_IDENTIFIER` setting causes [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] to follow the ISO rules for quotation mark [delimiting identifiers](../../relational-databases/databases/database-identifiers.md#rules-for-delimited-identifiers) and literal strings. If you use double quotation marks to delimit identifiers, you can use either [!INCLUDE [tsql](../../includes/tsql-md.md)] reserved keywords, or include characters that the [!INCLUDE [tsql](../../includes/tsql-md.md)] syntax rules usually don't allow in identifiers.
 
@@ -42,7 +42,7 @@ Syntax for SQL Server, Azure SQL Database, serverless SQL pool in Azure Synapse 
 SET QUOTED_IDENTIFIER { ON | OFF }
 ```
 
-Syntax for Azure Synapse Analytics and Parallel Data Warehouse.
+Syntax for Azure Synapse Analytics.
 
 ```syntaxsql
 SET QUOTED_IDENTIFIER ON
@@ -146,6 +146,11 @@ GO
 
 The following example shows how single and double quotation marks are used in string expressions with `SET QUOTED_IDENTIFIER` set to `ON` and `OFF`.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 SET QUOTED_IDENTIFIER OFF;
 GO
@@ -240,5 +245,5 @@ GO
 - [SELECT (Transact-SQL)](../queries/select-transact-sql.md)
 - [SET Statements (Transact-SQL)](set-statements-transact-sql.md)
 - [SET ANSI_DEFAULTS (Transact-SQL)](set-ansi-defaults-transact-sql.md)
-- [sp_rename](../../relational-databases/system-stored-procedures/sp-rename-transact-sql.md)
+- [sys.sp_rename (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-rename-transact-sql.md)
 - [Database identifiers](../../relational-databases/databases/database-identifiers.md)

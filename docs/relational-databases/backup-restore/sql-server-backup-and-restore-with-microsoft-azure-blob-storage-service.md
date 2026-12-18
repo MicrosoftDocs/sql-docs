@@ -1,8 +1,8 @@
 ---
 title: "Backup & restore with Azure Blob Storage"
 description: "SQL Server Backup and Restore with Microsoft Azure Blob Storage"
-author: MashaMSFT
-ms.author: mathoma
+author: dnethi
+ms.author: dinethi
 ms.date: 03/01/2023
 ms.service: sql
 ms.subservice: backup-restore
@@ -27,7 +27,7 @@ storage: Learn about SQL Server backup to and restore from Azure Blob Storage, i
 
 ## Benefits of using Azure Blob Storage for [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] backups
 
--   Flexible, reliable, and limitless off-site storage: Storing your backups on Azure Blob Storage can be a convenient, flexible, and easy to access off-site option. Creating off-site storage for your [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] backups can be as easy as modifying your existing scripts/jobs. Off-site storage should typically be far enough from the production database location to prevent a single disaster that might impact both the off-site and production database locations. By choosing to geo replicate Blob Storage, you have an extra layer of protection in the event of a disaster that could affect the whole region. In addition, backups are available from anywhere and at any time and can easily be accessed for restores.  
+-   Flexible, reliable, and limitless off-site storage: Storing your backups on Azure Blob Storage can be a convenient, flexible, and easy to access off-site option. Creating off-site storage for your [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] backups can be as easy as modifying your existing scripts/jobs. Off-site storage should typically be far enough from the production database location to prevent a single disaster that might affect both the off-site and production database locations. By choosing to geo replicate Blob Storage, you have an extra layer of protection in the event of a disaster that could affect the whole region. In addition, backups are available from anywhere and at any time and can easily be accessed for restores.  
 
     > [!IMPORTANT]  
     >  Through the use of block blobs in [!INCLUDE[sssql16-md](../../includes/sssql16-md.md)], you can stripe your backup set to support backup files sizes up to 12.8 TB.  
@@ -52,12 +52,9 @@ storage: Learn about SQL Server backup to and restore from Azure Blob Storage, i
 
  **Data Transfers:** Inbound data transfers to Microsoft Azure are free. Outbound transfers are charged for the bandwidth use and calculated based on a graduated region-specific scale. For more information, see the [Data Transfers](https://go.microsoft.com/fwlink/?LinkId=277061) section of the Pricing Details article.  
 
-## See also
+## Related content
 
-- [SQL Server Backup to URL Best Practices and Troubleshooting](../../relational-databases/backup-restore/sql-server-backup-to-url-best-practices-and-troubleshooting.md)
-
-## Next steps
-
-- [Back Up and Restore of System Databases (SQL Server)](../../relational-databases/backup-restore/back-up-and-restore-of-system-databases-sql-server.md)
-- [Tutorial: Use Azure Blob Storage with SQL Server databases](../tutorial-use-azure-blob-storage-service-with-sql-server.md)
-- [SQL Server Backup to URL](../../relational-databases/backup-restore/sql-server-backup-to-url.md)
+- [SQL Server backup to URL for Microsoft Azure Blob Storage best practices and troubleshooting](sql-server-backup-to-url-best-practices-and-troubleshooting.md)
+- [Back up and restore: System databases (SQL Server)](back-up-and-restore-of-system-databases-sql-server.md)
+- [Tutorial: Use Azure Blob Storage with SQL Server](../tutorial-use-azure-blob-storage-service-with-sql-server.md)
+- [SQL Server backup to URL for Azure Blob Storage](sql-server-backup-to-url.md)

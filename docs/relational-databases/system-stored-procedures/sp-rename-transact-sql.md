@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_rename (Transact-SQL)"
 description: "Changes the name of a user-created object in the current database."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest, maghan
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -139,6 +139,11 @@ To rename objects, columns, and indexes, requires ALTER permission on the object
 ### A. Rename a table
 
 The following example renames the `SalesTerritory` table to `SalesTerr` in the `Sales` schema.
+
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

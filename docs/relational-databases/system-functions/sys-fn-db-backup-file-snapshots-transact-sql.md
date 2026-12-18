@@ -1,8 +1,8 @@
 ---
 title: "sys.fn_db_backup_file_snapshots (Transact-SQL)"
 description: sys.fn_db_backup_file_snapshots (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 10/20/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -48,4 +48,4 @@ Requires `VIEW DATABASE STATE` permission on the database.
 ## Related content
 
 - [sp_delete_backup_file_snapshot (Transact-SQL)](../system-stored-procedures/snapshot-backup-sp-delete-backup-file-snapshot.md)
-- [sp_delete_backup (Transact-SQL)](../system-stored-procedures/snapshot-backup-sp-delete-backup.md)
+- [sys.sp_delete_backup (Transact-SQL)](../system-stored-procedures/snapshot-backup-sp-delete-backup.md)

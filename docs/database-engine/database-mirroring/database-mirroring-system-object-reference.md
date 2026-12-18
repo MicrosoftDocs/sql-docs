@@ -1,8 +1,8 @@
 ---
 title: "Database mirroring system object reference"
 description: "See information about database mirroring system objects: system catalog views, system dynamic management views, and system tables."
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: database-mirroring
@@ -21,8 +21,8 @@ ms.topic: reference
 
 | System dynamic management view | Description|
 | :------ | :----------------------------- |
-| [sys.dm_db_mirroring_auto_page_repair](../../relational-databases/system-dynamic-management-views/database-mirroring-sys-dm-db-mirroring-auto-page-repair.md)   | Returns a row for every automatic page-repair attempt on any mirrored database on the server instance.  |
-| [sys.dm_db_mirroring_connections](../../relational-databases/system-dynamic-management-views/database-mirroring-sys-dm-db-mirroring-connections.md)    | Returns a row for each connection established for database mirroring. |
+| [sys.dm_db_mirroring_auto_page_repair](../../relational-databases/system-dynamic-management-objects/database-mirroring-sys-dm-db-mirroring-auto-page-repair.md)   | Returns a row for every automatic page-repair attempt on any mirrored database on the server instance.  |
+| [sys.dm_db_mirroring_connections](../../relational-databases/system-dynamic-management-objects/database-mirroring-sys-dm-db-mirroring-connections.md)    | Returns a row for each connection established for database mirroring. |
 
 ## System tables
 
@@ -34,8 +34,6 @@ ms.topic: reference
 | [sysdbmaintplans](../../relational-databases/system-tables/sysdbmaintplans-transact-sql.md)    | Returns information about database mirroring plans.  |
 
 
-## See Also  
- [Database Mirroring &#40;SQL Server&#41;](../../database-engine/database-mirroring/database-mirroring-sql-server.md)   
+## Related content
 
-  
-  
+- [Database Mirroring (SQL Server)](database-mirroring-sql-server.md)

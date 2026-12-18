@@ -1,8 +1,8 @@
 ---
 title: "Performance considerations in PolyBase for SQL Server"
 description: Performance considerations for PolyBase in your SQL Server instance.
-author: markingmyname
-ms.author: maghan
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: hudequei
 ms.date: 10/04/2024
 ms.service: sql
@@ -176,4 +176,4 @@ To improve query performance, you can use [!INCLUDE [ssNoVersion](../../includes
 ## Related content
 
 - [Frequently asked questions in PolyBase](polybase-faq.yml)
-- [Data virtualization with PolyBase in SQL Server](overview.md)
+- [PolyBase overview](overview.md)

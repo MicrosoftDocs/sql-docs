@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_help (Transact-SQL)"
 description: Reports information about a database object (any object listed in the sys.sysobjects compatibility view), a user-defined data type, or a data type.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -111,7 +111,7 @@ The result sets that are returned depend on whether *@name* is specified, when i
 
      | Column name | Data type | Description |
      | --- | --- | --- |
-     | `RowGuidCol` | **sysname** | Name of the global unique identifier column. |
+     | `RowGuidCol` | **sysname** | Name of the globally unique identifier column. |
 
    - The following result set is also returned on filegroups:
 
@@ -176,6 +176,11 @@ Requires membership in the **public** role. The user must have at least one perm
 
 The following example lists information about each object in the `master` database.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to the `master` database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE master;
 GO
@@ -199,11 +204,10 @@ GO
 ## Related content
 
 - [Database Engine stored procedures (Transact-SQL)](database-engine-stored-procedures-transact-sql.md)
-- [sp_helpindex (Transact-SQL)](sp-helpindex-transact-sql.md)
-- [sp_helprotect (Transact-SQL)](sp-helprotect-transact-sql.md)
-- [sp_helpserver (Transact-SQL)](sp-helpserver-transact-sql.md)
-- [sp_helptrigger (Transact-SQL)](sp-helptrigger-transact-sql.md)
-- [sp_helpuser (Transact-SQL)](sp-helpuser-transact-sql.md)
+- [sys.sp_helpindex (Transact-SQL)](sp-helpindex-transact-sql.md)
+- [sys.sp_helprotect (Transact-SQL)](sp-helprotect-transact-sql.md)
+- [sys.sp_helpserver (Transact-SQL)](sp-helpserver-transact-sql.md)
+- [sys.sp_helptrigger (Transact-SQL)](sp-helptrigger-transact-sql.md)
+- [sys.sp_helpuser (Transact-SQL)](sp-helpuser-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
 - [sys.sysobjects (Transact-SQL)](../system-compatibility-views/sys-sysobjects-transact-sql.md)
-

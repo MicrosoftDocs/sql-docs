@@ -15,18 +15,22 @@ helpviewer_keywords:
   - "disabling constraints"
   - "UPDATE statement [SQL Server], foreign key constraints"
   - "INSERT statement [SQL Server], foreign key constraints"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # Disable foreign key constraints with INSERT and UPDATE statements
-[!INCLUDE [sqlserver2016-asdb-asdbmi-asa-pdw-fabricsqldb](../../includes/applies-to-version/sqlserver2016-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [sqlserver2016-asdb-asdbmi-asa-fabricsqldb](../../includes/applies-to-version/sqlserver2016-asdb-asdbmi-asa-fabricsqldb.md)]
 
   You can disable a foreign key constraint during INSERT and UPDATE transactions in [!INCLUDE[ssnoversion](../../includes/ssnoversion-md.md)] by using [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)] or [!INCLUDE[tsql](../../includes/tsql-md.md)]. Use this option if you know that new data will not violate the existing constraint or if the constraint applies only to the data already in the database.  
   
 ##  <a name="Restrictions"></a> Limitations and restrictions  
  After you disable these constraints, future inserts or updates to the column will not be validated against the constraint conditions.  
-  
-##  <a name="Security"></a><a name="Permissions"></a> Permissions  
- Requires ALTER permission on the table.  
+
+<a id="Security"></a>
+<a id="Permissions"></a>
+
+## Permissions
+
+Requires ALTER permission on the table.  
   
 ##  <a name="SSMSProcedure"></a> Use SQL Server Management Studio
   
@@ -36,13 +40,13 @@ monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >
   
 2.  Right-click the constraint and select **Modify**.  
   
-3.  In the grid under **Table Designer**, select **Enforce Foreign Key Constraint** and select **No** from the drop-down menu.  
+3.  In the grid under **Table Designer**, select **Enforce Foreign Key Constraint** and select **No** from the dropdown list.  
   
 4.  Select **Close**.  
 
-5.  To re-enable the constraint when desired, reverse the above steps. Select **Enforce Foreign Key Constraint** and select **Yes** from the drop-down menu.  
+5.  To re-enable the constraint when desired, reverse the above steps. Select **Enforce Foreign Key Constraint** and select **Yes** from the dropdown list.  
 
-6.  To trust the constraint by checking the existing data in the foreign key's relationship, select **Check Existing Data on Creation Or Re-Enabling** and select **Yes** from the drop-down menu. This would ensure the foreign key constraint is trusted. 
+6.  To trust the constraint by checking the existing data in the foreign key's relationship, select **Check Existing Data on Creation Or Re-Enabling** and select **Yes** from the dropdown list. This would ensure the foreign key constraint is trusted. 
 
 -   If **Check Existing Data on Creation Or Re-Enabling** is set to **No**, the foreign key does not check existing data when it is re-enabled. The query optimizer is therefore unable to consider potential performance improvements. Trusted foreign keys are recommended because they can be used to simplify execution plans with assumptions based on the foreign key constraint. To check whether foreign keys are trusted in your database, see a sample query later in this article.
 
@@ -57,6 +61,11 @@ monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >
   
 3.  Copy and paste the following example into the query window and select **Execute**.  
   
+    ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+    > [!NOTE]
+    > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+    ::: moniker-end
+
     ```sql  
     USE AdventureWorks2022;  
     GO  
@@ -94,7 +103,7 @@ monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >
     GO
     ```
   
-## Next steps
+## Related content
 
-- [ALTER TABLE &#40;Transact-SQL&#41;](../../t-sql/statements/alter-table-transact-sql.md)
-- [View Foreign Key Properties](view-foreign-key-properties.md)
+- [ALTER TABLE (Transact-SQL)](../../t-sql/statements/alter-table-transact-sql.md)
+- [View foreign key properties](view-foreign-key-properties.md)

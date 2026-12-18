@@ -3,7 +3,7 @@ title: "Set or change the database collation"
 description: "Set or change the database collation"
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 09/27/2024
 ms.service: sql
 ms.topic: how-to
@@ -37,7 +37,9 @@ When you change the database collation, you change:
 
 You can change the collation of any new objects that are created in a user database by using the `COLLATE` clause of the [ALTER DATABASE](../../t-sql/statements/alter-database-transact-sql.md) statement. This statement **does not change** the collation of the columns in any existing user-defined tables. These can be changed by using the `COLLATE` clause of [ALTER TABLE](../../t-sql/statements/alter-table-transact-sql.md).
 
-## <a id="Permissions"></a> Permissions
+<a id="Permissions"></a>
+
+## Permissions
 
 To create a new database, you need the `CREATE DATABASE` permission in the `master` database, or the `CREATE ANY DATABASE`, or `ALTER ANY DATABASE` permission.
 
@@ -154,10 +156,9 @@ When a database collation is changed, only new tables inherit the new database c
 - [sys.databases (Transact-SQL)](../system-catalog-views/sys-databases-transact-sql.md)
 - [SQL Server Collation Name (Transact-SQL)](../../t-sql/statements/sql-server-collation-name-transact-sql.md)
 - [Windows collation name (Transact-SQL)](../../t-sql/statements/windows-collation-name-transact-sql.md)
-- [COLLATE (Transact-SQL)](~/t-sql/statements/collations.md)
+- [COLLATE (Transact-SQL)](../../t-sql/statements/collations.md)
 - [Collation precedence](../../t-sql/statements/collation-precedence-transact-sql.md)
 - [CREATE TABLE (Transact-SQL)](../../t-sql/statements/create-table-transact-sql.md)
 - [CREATE DATABASE](../../t-sql/statements/create-database-transact-sql.md)
 - [ALTER TABLE (Transact-SQL)](../../t-sql/statements/alter-table-transact-sql.md)
 - [ALTER DATABASE (Transact-SQL)](../../t-sql/statements/alter-database-transact-sql.md)
-

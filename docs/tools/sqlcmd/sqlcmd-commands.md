@@ -1,9 +1,9 @@
 ---
 title: Commands in the sqlcmd Utility
 description: Control sqlcmd with extra commands for editing, variables, output, and execution control.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: dlevy
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: mahyon
 ms.date: 04/22/2026
 ms.service: sql
 ms.subservice: tools-other
@@ -31,11 +31,11 @@ helpviewer_keywords:
   - "RESET command"
   - "GO command"
 zone_pivot_groups: cs1-command-shell
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =fabric-sqldb"
 ---
 # Commands in the sqlcmd utility
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 The [sqlcmd utility](sqlcmd-utility.md) accepts Transact-SQL statements, system procedures, and script files.
 
@@ -326,6 +326,11 @@ Specify **sqlcmd** input files by using the `-i` option or the `:r` command. Spe
 
 Start **sqlcmd**. At the **sqlcmd** command prompt, type the query:
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2025;
 GO
@@ -344,6 +349,11 @@ Changed database context to 'AdventureWorks2025'.
 **sqlcmd** prints a separator line that is a series of dash characters. The following output shows an example.
 
 Start **sqlcmd**. At the **sqlcmd** command prompt, type the query:
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2025;

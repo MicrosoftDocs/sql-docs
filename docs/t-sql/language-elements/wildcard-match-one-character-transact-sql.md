@@ -1,8 +1,8 @@
 ---
 title: "_ (Wildcard - Match One Character) (Transact-SQL)"
 description: Use the underscore character _ to match any single character in a string comparison operation.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 07/15/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -99,5 +99,5 @@ db_securityadmin
 - [LIKE (Transact-SQL)](like-transact-sql.md)
 - [PATINDEX (Transact-SQL)](../functions/patindex-transact-sql.md)
 - [Percent character (wildcard - characters to match) (Transact-SQL)](percent-character-wildcard-character-s-to-match-transact-sql.md)
-- [\&#91; \&#93; (Wildcard - Characters to Match) (Transact-SQL)](wildcard-character-s-to-match-transact-sql.md)
-- [\&#91;^\&#93; (Wildcard - Characters Not to Match) (Transact-SQL)](wildcard-character-s-not-to-match-transact-sql.md)
+- [\[\] (wildcard - characters to match) (Transact-SQL)](wildcard-character-s-to-match-transact-sql.md)
+- [\[^\] (Wildcard - characters not to match) (Transact-SQL)](wildcard-character-s-not-to-match-transact-sql.md)

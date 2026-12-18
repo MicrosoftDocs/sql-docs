@@ -3,7 +3,7 @@ title: "Set up Transparent Data Encryption with Azure Key Vault for SQL Server"
 description: Install and configure the SQL Server Connector for Azure Key Vault and configure Transparent Data Encryption
 author: Pietervanhove
 ms.author: pivanho
-ms.reviewer: randolphwest, vanto
+ms.reviewer: vanto
 ms.date: 06/16/2026
 ms.service: sql
 ms.subservice: security
@@ -276,27 +276,78 @@ For error code explanations, configuration settings, or maintenance tasks, see:
 
 ## Step 4: Add registry key to support EKM provider
 
-> [!WARNING]  
+> [!WARNING]
 > Only a [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)] administrator who knows exactly what they're doing should modify the registry. Incorrect changes can cause serious problems. Back up the registry before making any changes so you can restore it if a problem occurs.
 
 1. Run **regedit** to open the Registry Editor.
+
 1. Create a `SQL Server Cryptographic Provider` registry key at `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\SQL Server Cryptographic Provider`.
+
 1. Right-click the `SQL Server Cryptographic Provider` registry key, and then select **Permissions**.
+
 1. Grant **Full Control** on the `SQL Server Cryptographic Provider` key to the user account running the SQL Server service.
 
    :::image type="content" source="media/setup-steps-for-extensible-key-management-using-the-azure-key-vault/ekm-part-4-registry-permissions.png" alt-text="Screenshot of the EKM registry key in Registry Editor.":::
 
 1. Select **Apply** and then **OK**.
+
 1. Close Registry Editor and restart the SQL Server service.
 
-   > [!NOTE]  
-   > If you use TDE with EKM or Azure Key Vault on a failover cluster instance, also add `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\SQL Server Cryptographic Provider` to the Cluster Registry Checkpoint routine so the registry syncs across nodes, which facilitates database recovery after failover and key rotation.
-   >
-   > Run the following PowerShell command to add the registry key to the checkpoint routine:
-   >
-   > ```powershell
-   > Add-ClusterCheckpoint -RegistryCheckpoint "SOFTWARE\Microsoft\SQL Server Cryptographic Provider" -Resourcename "SQL Server"
-   > ```
+### Configure registry checkpoints for a failover cluster instance
+
+If you use TDE with Azure Key Vault on a failover cluster instance (FCI), add the Azure Key Vault registry key to the cluster registry checkpoint so that it syncs across nodes.
+
+Select the tab that matches your environment.
+
+#### [Single FCI](#tab/single-fci)
+
+Use this configuration when only one [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)] FCI that uses Azure Key Vault runs on the Windows Server Failover Cluster.
+
+1. On the cluster node that is the current owner of the FCI, open PowerShell as an administrator.
+
+1. Add the `SQL Server Cryptographic Provider` registry key to the checkpoint for the [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)] cluster resource:
+
+   ```powershell
+   Add-ClusterCheckpoint -RegistryCheckpoint "SOFTWARE\Microsoft\SQL Server Cryptographic Provider" -ResourceName "SQL Server" 
+   ```
+
+1. Verify the checkpoint:
+
+   ```powershell
+   Get-ClusterCheckpoint -ResourceName "SQL Server" -RegistryCheckpoint
+   ```
+
+#### [Multiple FCIs](#tab/multiple-fci)
+
+Use this configuration when two or more [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)] FCIs that use Azure Key Vault run on the same Windows Server Failover Cluster.
+
+> [!IMPORTANT]
+> Use a separate Azure Key Vault for each FCI. Don't add the parent `SQL Server Cryptographic Provider` key to a checkpoint. Instead, add a checkpoint for each instance's key vault subkey to that instance's cluster resource only. If you associate a key vault subkey with the wrong cluster resource, the instance might lose access to its keys after a failover.
+
+1. Identify the cluster resource name for each FCI:
+
+   ```powershell
+   Get-ClusterResource | Where-Object ResourceType -eq "SQL Server"
+   ```
+
+1. Identify the key vault that each instance uses. Each key vault has its own subkey at the following location:
+
+   `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\SQL Server Cryptographic Provider\Azure Key Vault\<key-vault-FQDN>`
+
+1. For each FCI, add a checkpoint for that instance's key vault subkey to the instance's cluster resource on the node that is the current owner of the FCI. For example, if `INST1` uses `contoso-kv1.vault.azure.net` and `INST2` uses `contoso-kv2.vault.azure.net`:
+
+   ```powershell
+   Add-ClusterCheckpoint -RegistryCheckpoint "SOFTWARE\Microsoft\SQL Server Cryptographic Provider\Azure Key Vault\contoso-kv1.vault.azure.net" -ResourceName "SQL Server (INST1)"
+   Add-ClusterCheckpoint -RegistryCheckpoint "SOFTWARE\Microsoft\SQL Server Cryptographic Provider\Azure Key Vault\contoso-kv2.vault.azure.net" -ResourceName "SQL Server (INST2)"
+   ```
+
+1. Verify that each resource has only its own key vault subkey listed in the cluster registry checkpoint:
+
+   ```powershell
+   Get-ClusterCheckpoint
+   ```
+
+---
 
 ## Step 5: Configure SQL Server
 
@@ -682,6 +733,37 @@ Use the cleanup steps that match the authentication model you configured.
 
 ---
 
+## Renew an expiring or expired client secret
+
+If you use service principal authentication, renew the Microsoft Entra application's client secret before it expires. If the secret has already expired, create a replacement secret and update the existing SQL Server credentials as described in this section. This procedure doesn't apply to managed identity authentication, which doesn't use a client secret.
+
+Renewing a client secret updates the credentials that SQL Server uses to authenticate to Azure Key Vault. It doesn't rotate the asymmetric key or change the database encryption key.
+
+To update a SQL Server credential, you need the `ALTER ANY CREDENTIAL` permission. For more information, see [ALTER CREDENTIAL (Transact-SQL)](../../../t-sql/statements/alter-credential-transact-sql.md).
+
+1. In the [Azure portal](https://portal.azure.com/), open **Microsoft Entra ID** > **App registrations** and select the existing application that SQL Server uses to access Azure Key Vault. Select **Certificates & secrets** > **Client secrets** > **New client secret**. Enter a description and expiration, select **Add**, and copy the new secret's **Value**, not its **Secret ID**.
+
+1. Update the existing SQL Server credential with the same identity and the new authentication value. In the following example:
+
+   - Replace `sysadmin_ekm_cred` with the name of the existing credential.
+   - Replace `DocsSampleEKMKeyVault` with the credential's existing identity. Keep the same vault name or hostname that you used when you created the credential.
+   - Replace `<client_id_without_hyphens><new_client_secret>` with the application's client ID, with its hyphens removed, followed immediately by the new client-secret value. Don't insert a space or separator, and preserve any hyphens in the client-secret value. Don't use the client-secret value alone.
+
+   ```sql
+   USE master;
+   GO
+   ALTER CREDENTIAL sysadmin_ekm_cred
+      WITH IDENTITY = 'DocsSampleEKMKeyVault',
+      SECRET = '<client_id_without_hyphens><new_client_secret>';
+   GO
+   ```
+
+1. Repeat the credential update for each SQL Server credential that uses the replaced client secret, including the credential mapped to the login created from the asymmetric key for TDE. If you use EKM in an availability group, update the affected credentials on every replica.
+
+1. Restart the SQL Server service after updating the credentials. For an availability group, perform the restart on each replica as part of your planned maintenance. A service restart interrupts connections, so coordinate the restarts with your availability requirements.
+
+1. Reconnect to SQL Server and verify that the encrypted databases are accessible. If you use SQL Server Management Studio, restart it to clear its session's cached credential. Remove the old client secret from the app registration only after all SQL Server instances and other applications that use it have been updated and validated.
+
 ## Rotate asymmetric keys for TDE with Azure Key Vault
 
 Use a dedicated operational guide for key rotation steps, including authentication-specific scripts, verification, and safety checks:
@@ -694,5 +776,5 @@ Use a dedicated operational guide for key rotation steps, including authenticati
 ## Related content
 
 - [Use SQL Server Connector with SQL Encryption Features](use-sql-server-connector-with-sql-encryption-features.md)
-- [Extensible Key Management Using Azure Key Vault (SQL Server)](extensible-key-management-using-azure-key-vault-sql-server.md)
-- [SQL Server Connector Maintenance & Troubleshooting](sql-server-connector-maintenance-troubleshooting.md)
+- [Extensible Key Management using Azure Key Vault (SQL Server)](extensible-key-management-using-azure-key-vault-sql-server.md)
+- [SQL Server Connector maintenance and troubleshooting](sql-server-connector-maintenance-troubleshooting.md)

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpreplfailovermode (Transact-SQL)"
 description: sp_helpreplfailovermode displays the current failover mode of a subscription.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -77,4 +77,4 @@ Only members of the **sysadmin** fixed server role or the **db_owner** fixed dat
 
 ## Related content
 
-- [sp_setreplfailovermode (Transact-SQL)](sp-setreplfailovermode-transact-sql.md)
+- [sys.sp_setreplfailovermode (Transact-SQL)](sp-setreplfailovermode-transact-sql.md)

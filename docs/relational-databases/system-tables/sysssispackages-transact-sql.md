@@ -1,9 +1,9 @@
 ---
 title: sysssispackages (Transact-SQL)
 description: sysssispackages (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: makromer, maghan
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: makromer
 ms.date: 06/10/2016
 ms.service: sql
 ms.subservice: system-objects
@@ -42,5 +42,6 @@ dev_langs:
 |**readrolesid**|**varbinary**|The [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] role that can load packages.|  
 |**writerolesid**|**varbinary**|The [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] role that can save packages.|  
   
-## See Also  
- [Integration Services &#40;SSIS&#41; Packages](../../integration-services/integration-services-ssis-packages.md)
+## Related content
+
+- [Integration Services (SSIS) Packages](../../integration-services/integration-services-ssis-packages.md)

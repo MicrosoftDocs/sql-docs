@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_4104"
 description: The specified multi-part identifier could not be mapped to an existing entity. See an explanation of the error and possible resolutions.
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -113,7 +113,7 @@ Error 4104 indicates that the specified multi-part identifier could not be mappe
   
 -   Use unique, clearly defined names for identifiers. Doing so makes your code easier to read and maintain, and it also minimizes the risk of ambiguous references to multiple entities.  
   
-## See Also  
-[MSSQLSERVER_107](~/relational-databases/errors-events/mssqlserver-107-database-engine-error.md)  
-[Database Identifiers](~/relational-databases/databases/database-identifiers.md)  
-  
+## Related content
+
+- [MSSQLSERVER_107](mssqlserver-107-database-engine-error.md)
+- [Database identifiers](../databases/database-identifiers.md)

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_changepublication (Transact-SQL)"
 description: sp_changepublication changes the properties of a publication.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -185,7 +185,7 @@ Only members of the **sysadmin** fixed server role or **db_owner** fixed databas
 
 - [View and Modify Publication Properties](../replication/publish/view-and-modify-publication-properties.md)
 - [Change Publication and Article Properties](../replication/publish/change-publication-and-article-properties.md)
-- [sp_addpublication (Transact-SQL)](sp-addpublication-transact-sql.md)
-- [sp_droppublication (Transact-SQL)](sp-droppublication-transact-sql.md)
-- [sp_helppublication (Transact-SQL)](sp-helppublication-transact-sql.md)
+- [sys.sp_addpublication (Transact-SQL)](sp-addpublication-transact-sql.md)
+- [sys.sp_droppublication (Transact-SQL)](sp-droppublication-transact-sql.md)
+- [sys.sp_helppublication (Transact-SQL)](sp-helppublication-transact-sql.md)
 - [Replication stored procedures (Transact-SQL)](replication-stored-procedures-transact-sql.md)

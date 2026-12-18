@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_getdefaultdatatypemapping (Transact-SQL)"
 description: "Returns information on the default mapping for data types between SQL Server and a non-SQL Server DBMS."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -140,8 +140,8 @@ Only members of the **sysadmin** fixed server role can execute `sp_getdefaultdat
 
 ## Related content
 
-- [sp_helpdatatypemap (Transact-SQL)](sp-helpdatatypemap-transact-sql.md)
-- [sp_setdefaultdatatypemapping (Transact-SQL)](sp-setdefaultdatatypemapping-transact-sql.md)
+- [sys.sp_helpdatatypemap (Transact-SQL)](sp-helpdatatypemap-transact-sql.md)
+- [sys.sp_setdefaultdatatypemapping (Transact-SQL)](sp-setdefaultdatatypemapping-transact-sql.md)
 - [Data Type Mapping for Oracle Publishers](../replication/non-sql/data-type-mapping-for-oracle-publishers.md)
 - [IBM Db2 Subscribers](../replication/non-sql/ibm-db2-subscribers.md)
 - [Oracle Subscribers](../replication/non-sql/oracle-subscribers.md)

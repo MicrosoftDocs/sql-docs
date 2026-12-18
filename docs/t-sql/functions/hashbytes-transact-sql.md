@@ -17,11 +17,11 @@ helpviewer_keywords:
   - "HASHBYTES"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # HASHBYTES (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
   Returns the MD2, MD4, MD5, SHA, SHA1, or SHA2 hash of its input in [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)].  
   
@@ -58,7 +58,7 @@ Specifies an expression that evaluates to a character or binary string to be has
 ## Remarks  
 Consider using `CHECKSUM` or `BINARY_CHECKSUM` as alternatives to compute a hash value.
 
-The MD2, MD4, MD5, SHA, and SHA1 algorithms are deprecated starting with [!INCLUDE[sssql16-md](../../includes/sssql16-md.md)]. Use SHA2_256 or SHA2_512 instead. Older algorithms will continue working, but they will raise a deprecation event.
+The MD2, MD4, MD5, SHA, and SHA1 algorithms are deprecated starting with [!INCLUDE[sssql16-md](../../includes/sssql16-md.md)]. Use SHA2_256 or SHA2_512 instead.
 
 ## Examples  
 ### Return the hash of a variable  
@@ -89,9 +89,9 @@ SELECT HASHBYTES('SHA2_256', c1) FROM dbo.Test1;
 (2 row(s) affected)  
 ```  
   
-## See Also  
-[Choose an Encryption Algorithm](../../relational-databases/security/encryption/choose-an-encryption-algorithm.md)
-[CHECKSUM_AGG &#40;Transact-SQL&#41;](../../t-sql/functions/checksum-agg-transact-sql.md)
-[CHECKSUM &#40;Transact-SQL&#41;](../../t-sql/functions/checksum-transact-sql.md)
-[BINARY_CHECKSUM  &#40;Transact-SQL&#41;](../../t-sql/functions/binary-checksum-transact-sql.md)
+## Related content
 
+- [Choose an encryption algorithm](../../relational-databases/security/encryption/choose-an-encryption-algorithm.md)
+- [CHECKSUM_AGG (Transact-SQL)](checksum-agg-transact-sql.md)
+- [CHECKSUM (Transact-SQL)](checksum-transact-sql.md)
+- [BINARY_CHECKSUM (Transact-SQL)](binary-checksum-transact-sql.md)

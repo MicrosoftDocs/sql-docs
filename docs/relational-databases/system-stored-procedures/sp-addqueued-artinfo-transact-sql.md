@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_addqueued_artinfo (Transact-SQL)"
 description: Creates the MSsubscription_articles table at the Subscriber that is used to track article subscription information.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -98,6 +98,6 @@ Only members of the **sysadmin** fixed server role or **db_owner** fixed databas
 ## Related content
 
 - [Updatable Subscriptions - For Transactional Replication](../replication/transactional/updatable-subscriptions-for-transactional-replication.md)
-- [sp_script_synctran_commands (Transact-SQL)](sp-script-synctran-commands-transact-sql.md)
+- [sys.sp_script_synctran_commands (Transact-SQL)](sp-script-synctran-commands-transact-sql.md)
 - [MSsubscription_articles (Transact-SQL)](../system-tables/mssubscription-articles-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

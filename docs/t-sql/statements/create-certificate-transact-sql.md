@@ -87,31 +87,6 @@ CREATE CERTIFICATE certificate_name [ AUTHORIZATION user_name ]
 ```  
   
    
-```syntaxsql
--- Syntax for Parallel Data Warehouse  
-  
-CREATE CERTIFICATE certificate_name   
-    { <generate_new_keys> | FROM <existing_keys> }  
-    [ ; ]  
-  
-<generate_new_keys> ::=   
-    WITH SUBJECT = 'certificate_subject_name'   
-    [ , <date_options> [ ,...n ] ]   
-  
-<existing_keys> ::=   
-    {   
-      FILE ='path_to_file'  
-      WITH PRIVATE KEY   
-         (   
-           FILE = 'path_to_private_key'  
-           , DECRYPTION BY PASSWORD ='password'   
-         )  
-    }  
-  
-<date_options> ::=  
-    START_DATE ='datetime' | EXPIRY_DATE ='datetime'  
-```  
-  
 ## Arguments
  *certificate_name*  
  Is the name for the certificate in the database.  
@@ -248,7 +223,7 @@ GO
 > Starting with [!INCLUDE[ssSQL17](../../includes/sssql17-md.md)], the ['CLR strict security'](../../database-engine/configure-windows/clr-strict-security.md) server configuration option prevents loading assemblies without first setting up the security for them. Load the certificate, create a login from it, grant `UNSAFE ASSEMBLY` to that login, and then load the assembly.
 
 ### D. Creating a self-signed certificate  
- The following example creates a certificate called `Shipping04` without specifying an encryption password. This example can be used with [!INCLUDE[ssPDW](../../includes/sspdw-md.md)].
+ The following example creates a certificate called `Shipping04` without specifying an encryption password.
   
 ```sql  
 CREATE CERTIFICATE Shipping04   
@@ -263,20 +238,19 @@ CREATE CERTIFICATE Shipping04
     FROM FILE = 'c:\storedcerts\shipping04cert.pfx'
     WITH 
     FORMAT = 'PFX', 
-	PRIVATE KEY (
+    PRIVATE KEY (
         DECRYPTION BY PASSWORD = '9n34khUbhk$w4ecJH5gh'
-	);  
+    );  
 ```
   
-## See Also  
- [ALTER CERTIFICATE &#40;Transact-SQL&#41;](../../t-sql/statements/alter-certificate-transact-sql.md)   
- [DROP CERTIFICATE &#40;Transact-SQL&#41;](../../t-sql/statements/drop-certificate-transact-sql.md)   
- [BACKUP CERTIFICATE &#40;Transact-SQL&#41;](../../t-sql/statements/backup-certificate-transact-sql.md)   
- [Encryption Hierarchy](../../relational-databases/security/encryption/encryption-hierarchy.md)   
- [EVENTDATA &#40;Transact-SQL&#41;](../../t-sql/functions/eventdata-transact-sql.md)   
- [CERTENCODED &#40;Transact-SQL&#41;](../../t-sql/functions/certencoded-transact-sql.md)   
- [CERTPRIVATEKEY &#40;Transact-SQL&#41;](../../t-sql/functions/certprivatekey-transact-sql.md)  
- [CERT_ID &#40;Transact-SQL&#41;](../../t-sql/functions/cert-id-transact-sql.md)  
- [CERTPROPERTY &#40;Transact-SQL&#41;](../../t-sql/functions/certproperty-transact-sql.md)  
-  
-  
+## Related content
+
+- [ALTER CERTIFICATE (Transact-SQL)](alter-certificate-transact-sql.md)
+- [DROP CERTIFICATE (Transact-SQL)](drop-certificate-transact-sql.md)
+- [BACKUP CERTIFICATE (Transact-SQL)](backup-certificate-transact-sql.md)
+- [Encryption hierarchy](../../relational-databases/security/encryption/encryption-hierarchy.md)
+- [EVENTDATA (Transact-SQL)](../functions/eventdata-transact-sql.md)
+- [CERTENCODED (Transact-SQL)](../functions/certencoded-transact-sql.md)
+- [CERTPRIVATEKEY (Transact-SQL)](../functions/certprivatekey-transact-sql.md)
+- [CERT_ID (Transact-SQL)](../functions/cert-id-transact-sql.md)
+- [CERTPROPERTY (Transact-SQL)](../functions/certproperty-transact-sql.md)

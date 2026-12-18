@@ -1,8 +1,8 @@
 ---
 title: "SQLBrowseConnect"
 description: "SQLBrowseConnect"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
@@ -12,7 +12,7 @@ helpviewer_keywords:
 apitype: "DLLExport"
 ---
 # SQLBrowseConnect
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   **SQLBrowseConnect** uses keywords that can be categorized into three levels of connection information. For each keyword, the following table indicates whether a list of valid values is returned and whether the keyword is optional.  
   
@@ -64,7 +64,7 @@ apitype: "DLLExport"
 |---------------------|  
 |Documented SQL_COPT_SS_BROWSE_CACHE_DATA.|  
   
-## See Also  
- [SQLBrowseConnect Function](../../odbc/reference/syntax/sqlbrowseconnect-function.md)   
- [ODBC API Implementation Details](../../relational-databases/native-client-odbc-api/odbc-api-implementation-details.md)  
-  
+## Related content
+
+- [SQLBrowseConnect Function](../../odbc/reference/syntax/sqlbrowseconnect-function.md)
+- [ODBC API implementation details](odbc-api-implementation-details.md)

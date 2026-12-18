@@ -1,9 +1,9 @@
 ---
 title: "AUTO Mode Heuristics in Shaping Returned XML"
 description: Learn how to use AUTO mode heuristics with the FOR XML clause to compare column values in adjacent rows. Also, learn how the AUTO mode determines the shape of XML returned by a query.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -67,7 +67,6 @@ Now assume that the `Name` column is of **text** type. The AUTO mode heuristics 
 </T1>
 ```
 
-## See also
+## Related content
 
-- [Use AUTO Mode with FOR XML](../../relational-databases/xml/use-auto-mode-with-for-xml.md)
-
+- [Use AUTO mode with FOR XML](use-auto-mode-with-for-xml.md)

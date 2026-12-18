@@ -3,7 +3,7 @@ title: "OLE DB Table-Valued Parameter Type Support (Methods)"
 description: Learn about standard OLE DB methods that support table-valued parameters in OLE DB Driver for SQL Server.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "06/14/2018"
 ms.service: sql
 ms.subservice: connectivity
@@ -14,7 +14,7 @@ helpviewer_keywords:
   - "table-valued parameters (OLE DB), API support (methods)"
 ---
 # OLE DB Table-Valued Parameter Type Support (Methods)
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -32,10 +32,8 @@ helpviewer_keywords:
 |IColumnsRowset::GetColumnsRowset|Retrieves metadata information about a [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] table. For table-valued parameters, this same interface provides detailed metadata information about each column, such as the following:<br /><br /> DBCOLUMN_FLAGS indicates nullability through the DBCOLUMNFLAGS_ISNULLABLE bit.<br /><br /> DBCOLUMN_ISUNIQUE indicates whether the column is an identity column.<br /><br /> DBCOLUMN_COMPUTEMODE indicates whether the column is computed.|  
 |IAccessor::CreateAccessor|To bind a table-valued parameter rowset object to a command parameter, you create an accessor with its *wType* member set to DBTYPE_TABLE. The DBOBJECT structure will contain IID_IRowset or any other valid rowset object interface in the *iid* member. The rest of the fields are treated similarly to DBTYPE_IUNKNOWN.|  
   
-## See Also  
- [OLE DB Table-Valued Parameter Type Support](../../oledb/ole-db-table-valued-parameters/ole-db-table-valued-parameter-type-support.md)   
- [Table-Valued Parameter Rowset Creation](../../oledb/ole-db-table-valued-parameters/table-valued-parameter-rowset-creation.md)   
- [Use Table-Valued Parameters &#40;OLE DB&#41;](../../oledb/ole-db-how-to/use-table-valued-parameters-ole-db.md)  
-  
-  
+## Related content
 
+- [OLE DB Table-Valued Parameter Type Support](ole-db-table-valued-parameter-type-support.md)
+- [Table-Valued Parameter Rowset Creation](table-valued-parameter-rowset-creation.md)
+- [Use Table-Valued Parameters (OLE DB)](../ole-db-how-to/use-table-valued-parameters-ole-db.md)

@@ -1,9 +1,10 @@
 ---
 title: "Supported Version and Edition Upgrades (SQL Server 2025)"
 description: The supported version and edition upgrades for SQL Server 2025.
-author: rwestMSFT
-ms.author: randolphwest
-ms.date: 11/18/2025
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: wiassaf
+ms.date: 11/06/2026
 ms.service: sql
 ms.subservice: install
 ms.topic: upgrade-and-migration-article
@@ -71,7 +72,7 @@ The following table lists the supported upgrade scenarios from earlier versions 
 | --- | --- |
 | **[!INCLUDE [sssql14-md](../../includes/sssql14-md.md)] Service Pack 3** | **[!INCLUDE [sssql25-md](../../includes/sssql25-md.md)]** |
 | Enterprise edition | Enterprise edition |
-| Developer edition | Enterprise Developer edition<br />Standard Developer edition<br />Enterprise edition |
+| Developer edition | Enterprise Developer edition<br />Enterprise edition |
 | Standard edition | Enterprise edition<br />Standard edition |
 | Web edition | Enterprise edition<br />Standard edition |
 | Express edition | Enterprise edition<br />Standard edition<br />Express edition |
@@ -79,7 +80,7 @@ The following table lists the supported upgrade scenarios from earlier versions 
 | Evaluation edition | Evaluation edition<br />Enterprise Developer edition<br />Standard Developer edition<br />Enterprise edition<br />Standard edition |
 | **[!INCLUDE [sssql16-md](../../includes/sssql16-md.md)] Service Pack 3** | **[!INCLUDE [sssql25-md](../../includes/sssql25-md.md)]** |
 | Enterprise edition | Enterprise edition |
-| Developer edition | Enterprise Developer edition<br />Standard Developer edition<br />Enterprise edition |
+| Developer edition | Enterprise Developer edition<br />Enterprise edition |
 | Standard edition | Enterprise edition<br />Standard edition |
 | Web edition | Enterprise edition<br />Standard edition |
 | Express edition | Enterprise edition<br />Standard edition<br />Express edition |
@@ -87,7 +88,7 @@ The following table lists the supported upgrade scenarios from earlier versions 
 | Evaluation edition | Evaluation edition<br />Enterprise Developer edition<br />Standard Developer edition<br />Enterprise edition<br />Standard edition |
 | **[!INCLUDE [sssql17-md](../../includes/sssql17-md.md)]** | **[!INCLUDE [sssql25-md](../../includes/sssql25-md.md)]** |
 | Enterprise edition | Enterprise edition |
-| Developer edition | Enterprise Developer edition<br />Standard Developer edition<br />Enterprise edition |
+| Developer edition | Enterprise Developer edition<br />Enterprise edition |
 | Standard edition | Enterprise edition<br />Standard edition |
 | Web edition | Enterprise edition<br />Standard edition |
 | Express edition | Enterprise edition<br />Standard edition<br />Express edition |
@@ -95,7 +96,7 @@ The following table lists the supported upgrade scenarios from earlier versions 
 | Evaluation edition | Evaluation edition<br />Enterprise Developer edition<br />Standard Developer edition<br />Enterprise edition<br />Standard edition |
 | **[!INCLUDE [sssql19-md](../../includes/sssql19-md.md)]** | **[!INCLUDE [sssql25-md](../../includes/sssql25-md.md)]** |
 | Enterprise edition | Enterprise edition |
-| Developer edition | Enterprise Developer edition<br />Standard Developer edition<br />Enterprise edition |
+| Developer edition | Enterprise Developer edition<br />Enterprise edition |
 | Standard edition | Enterprise edition<br />Standard edition |
 | Web edition | Enterprise edition<br />Standard edition |
 | Express edition | Enterprise edition<br />Standard edition<br />Express edition |
@@ -103,14 +104,13 @@ The following table lists the supported upgrade scenarios from earlier versions 
 | Evaluation edition | Evaluation edition<br />Enterprise Developer edition<br />Standard Developer edition<br />Enterprise edition<br />Standard edition |
 | **[!INCLUDE [sssql22-md](../../includes/sssql22-md.md)]** | **[!INCLUDE [sssql25-md](../../includes/sssql25-md.md)]** |
 | Enterprise edition | Enterprise edition |
-| Developer edition | Enterprise Developer edition<br />Standard Developer edition<br />Enterprise edition |
+| Developer edition | Enterprise Developer edition<br />Enterprise edition |
 | Standard edition | Enterprise edition<br />Standard edition |
 | Web edition | Enterprise edition<br />Standard edition |
 | Express edition | Enterprise edition<br />Standard edition<br />Express edition |
 | Business Intelligence edition | Enterprise edition |
 | Evaluation edition | Evaluation edition<br />Enterprise Developer edition<br />Standard Developer edition<br />Enterprise edition<br />Standard edition |
 | Release candidate <sup>1</sup> | Enterprise edition |
-| Developer edition | Enterprise edition |
 
 <sup>1</sup> Microsoft support to upgrade from release candidate software is specifically for customers who participated in the Early Adopter Program.
 
@@ -144,10 +144,11 @@ For step-by-step instructions on how to perform an edition upgrade, see [Upgrade
 | Upgrade from | Upgrade to |
 | --- | --- |
 | Enterprise (Server+CAL and Core) | Enterprise edition |
-| Evaluation Enterprise | Enterprise (Server+CAL or Core License)<br />Standard<br />Developer<br /><br />Upgrading from Evaluation (a free edition) to any of the paid editions is supported for stand-alone installations, but isn't supported for clustered installations. This limitation doesn't apply to stand-alone instances installed on a Windows Failover Cluster participating in an availability group. |
+| Evaluation Enterprise | Enterprise (Server+CAL or Core License)<br />Enterprise Developer<br />Standard<br /><br />Upgrading from Evaluation to another edition is supported for stand-alone installations, but isn't supported for clustered installations. This limitation doesn't apply to stand-alone instances installed on a Windows Server failover cluster participating in an availability group. |
 | Standard | Enterprise (Server+CAL or Core License) |
-| Developer | Enterprise (Server+CAL or Core License)<br />Standard |
-| Express | Enterprise (Server+CAL or Core License)<br />Developer<br />Standard |
+| Enterprise Developer | Enterprise (Server+CAL or Core License) |
+| Standard Developer | Enterprise (Server+CAL or Core License)<br />Standard |
+| Express | Enterprise (Server+CAL or Core License)<br />Enterprise Developer<br />Standard Developer<br />Standard |
 
 Additionally you can also perform an edition upgrade between [!INCLUDE [sssql25-md](../../includes/sssql25-md.md)] Enterprise (Server+CAL license) and [!INCLUDE [sssql25-md](../../includes/sssql25-md.md)] Enterprise (Core License):
 
@@ -170,4 +171,4 @@ Additionally you can also perform an edition upgrade between [!INCLUDE [sssql25-
 - [Hardware and software requirements for SQL Server 2025](../../sql-server/install/hardware-and-software-requirements-for-installing-sql-server-2025.md)
 - [Upgrade SQL Server](upgrade-sql-server.md)
 - [Upgrade the Database Engine](upgrade-database-engine.md)
-- [Upgrade to a different edition of SQL Server (Setup)](upgrade-downgrade-sql-server-edition-setup.md)
+- [In-place change of a SQL Server edition (Setup)](upgrade-downgrade-sql-server-edition-setup.md)

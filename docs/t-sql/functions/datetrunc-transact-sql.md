@@ -1,9 +1,9 @@
 ---
 title: DATETRUNC (Transact-SQL)
 description: DATETRUNC in Transact-SQL truncates a date, time, or datetime value to a specified datepart. Explore syntax, supported dateparts, return types, and examples.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: derekw, maghan
+author: uc-msft
+ms.author: umajay
+ms.reviewer: derekw
 ms.date: 07/26/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -15,7 +15,7 @@ f1_keywords:
   - "DATETRUNC"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 
 # DATETRUNC (Transact-SQL)
@@ -191,6 +191,11 @@ SELECT DATETRUNC(day, @d);
 
 The `TransactionDate` column from the `Sales.CustomerTransactions` table serves as an example *column* argument for the *date* parameter:
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE WideWorldImporters;
 GO
@@ -343,4 +348,3 @@ A `DATEPART` error is thrown if the `DATETRUNC` function, or the input date data
 - [@@DATEFIRST (Transact-SQL)](datefirst-transact-sql.md)
 - [DATEPART (Transact-SQL)](datepart-transact-sql.md)
 - [Date and time data types and functions (Transact-SQL)](date-and-time-data-types-and-functions-transact-sql.md)
-

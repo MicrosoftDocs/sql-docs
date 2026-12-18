@@ -21,11 +21,11 @@ helpviewer_keywords:
   - "creating logins with Management Studio"
   - "Create login [SQL Server]"
   - "SQL Server logins"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
 ---
 # Create a login
 
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 This article describes how to create a login in [!INCLUDE [ssnoversion](../../../includes/ssnoversion-md.md)] or Azure [!INCLUDE [ssSDS](../../../includes/sssds-md.md)] by using [SQL Server Management Studio (SSMS)](/ssms/sql-server-management-studio-ssms) or [!INCLUDE [tsql](../../../includes/tsql-md.md)]. A login is the identity of the person or process that is connecting to an instance of [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-md.md)].
 
@@ -309,5 +309,5 @@ The login can connect to [!INCLUDE [ssNoVersion](../../../includes/ssnoversion-m
 ## Related content
 
 - [Security for SQL Server Database Engine and Azure SQL Database](../security-center-for-sql-server-database-engine-and-azure-sql-database.md)
-- [Microsoft Entra server principals (logins)](/azure/azure-sql/database/authentication-azure-ad-logins)
+- [Microsoft Entra server principals](/azure/azure-sql/database/authentication-azure-ad-logins)
 - [Tutorial: Create and utilize Microsoft Entra server logins](/azure/azure-sql/database/authentication-azure-ad-logins-tutorial)

@@ -3,7 +3,7 @@ title: "|| (String Concatenation) (Transact-SQL)"
 description: "Use || to concatenate two or more character or binary strings, columns, or a combination of strings and column names into one expression (a string operator)."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: abhtiwar, umajay, randolphwest
+ms.reviewer: abhtiwar, umajay
 ms.date: 07/28/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -194,7 +194,7 @@ y
 - [&#124;&#124;= (Compound assignment) (Transact-SQL)](compound-assignment-pipes-transact-sql.md)
 - [+ (String concatenation) (Transact-SQL)](string-concatenation-transact-sql.md)
 - [CONCAT (Transact-SQL)](../functions/concat-transact-sql.md)
-- [+= (String Concatenation Assignment) (Transact-SQL)](string-concatenation-equal-transact-sql.md)
+- [+= (String concatenation assignment) (Transact-SQL)](string-concatenation-equal-transact-sql.md)
 - [ALTER DATABASE (Transact-SQL)](../statements/alter-database-transact-sql.md)
 - [CAST and CONVERT (Transact-SQL)](../functions/cast-and-convert-transact-sql.md)
 - [Data type conversion (Database Engine)](../data-types/data-type-conversion-database-engine.md)

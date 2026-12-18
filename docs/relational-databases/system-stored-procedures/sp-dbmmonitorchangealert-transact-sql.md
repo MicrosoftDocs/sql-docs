@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_dbmmonitorchangealert (Transact-SQL)"
 description: sp_dbmmonitorchangealert adds or changes warning threshold for a specified mirroring performance metric.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -103,5 +103,5 @@ EXECUTE sp_dbmmonitorchangealert AdventureWorks2022, 5, 8, 1;
 ## Related content
 
 - [Monitoring Database Mirroring (SQL Server)](../../database-engine/database-mirroring/monitoring-database-mirroring-sql-server.md)
-- [sp_dbmmonitorhelpalert (Transact-SQL)](sp-dbmmonitorhelpalert-transact-sql.md)
-- [sp_dbmmonitordropalert (Transact-SQL)](sp-dbmmonitordropalert-transact-sql.md)
+- [sys.sp_dbmmonitorhelpalert (Transact-SQL)](sp-dbmmonitorhelpalert-transact-sql.md)
+- [sys.sp_dbmmonitordropalert (Transact-SQL)](sp-dbmmonitordropalert-transact-sql.md)

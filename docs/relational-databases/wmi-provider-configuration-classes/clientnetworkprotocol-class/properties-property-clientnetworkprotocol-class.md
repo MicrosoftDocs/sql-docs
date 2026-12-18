@@ -1,8 +1,8 @@
 ---
 title: "Properties Property (ClientNetworkProtocol)"
 description: "Properties Property (ClientNetworkProtocol Class)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: wmi
@@ -33,6 +33,6 @@ object.Properties [= value]
   
 ## Remarks  
   
-## See Also  
- [Configuring Client Network Protocols and Net-Libraries](../../../database-engine/configure-windows/configure-client-protocols.md)  
-  
+## Related content
+
+- [Configure client protocols](../../../database-engine/configure-windows/configure-client-protocols.md)

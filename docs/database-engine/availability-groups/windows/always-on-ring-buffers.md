@@ -1,9 +1,9 @@
 ---
 title: "Ring buffers for health information on availability groups"
 description: "Obtain certain diagnostics information about Always On availability groups using the SQL Server ring buffers."
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 01/30/2023
 ms.service: sql
 ms.subservice: availability-groups
@@ -174,8 +174,8 @@ ORDER BY record.value('(./Record/@time)[1]', 'bigint') DESC;
 GO
 ```
 
-## Next steps
+## Related content
 
 - [Configure Extended Events for availability groups](always-on-extended-events.md)
 - [Identify waits associated with availability groups](always-on-wait-types.md)
-- [Ring Buffer target code for extended events in Azure SQL Database](/azure/azure-sql/database/xevent-code-ring-buffer)
+- [Create an event session with a ring_buffer target in memory](/azure/azure-sql/database/xevent-code-ring-buffer)

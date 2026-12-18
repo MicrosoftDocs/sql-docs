@@ -1,8 +1,8 @@
 ---
 title: "Glossary of Terms for Oracle Publishing"
 description: "Glossary of Terms for Oracle Publishing"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -50,7 +50,7 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Configure an Oracle Publisher](../../../relational-databases/replication/non-sql/configure-an-oracle-publisher.md)
-- [Objects Created on the Oracle Publisher](../../../relational-databases/replication/non-sql/objects-created-on-the-oracle-publisher.md)
-- [Non-SQL Server Publishers](../../../relational-databases/replication/non-sql/non-sql-server-publishers.md)
-- [Oracle Publishing Overview](../../../relational-databases/replication/non-sql/oracle-publishing-overview.md)
+- [Configure an Oracle Publisher](configure-an-oracle-publisher.md)
+- [Objects Created on the Oracle Publisher](objects-created-on-the-oracle-publisher.md)
+- [Non-SQL Server Publishers](non-sql-server-publishers.md)
+- [Oracle Publishing Overview](oracle-publishing-overview.md)

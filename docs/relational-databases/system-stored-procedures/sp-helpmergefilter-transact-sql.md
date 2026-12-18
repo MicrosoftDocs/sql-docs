@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpmergefilter (Transact-SQL)"
 description: "Returns information about merge filters. This stored procedure is executed at the Publisher on any database."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -89,7 +89,7 @@ Only members of the **sysadmin** fixed server role and the **db_owner** fixed da
 
 ## Related content
 
-- [sp_addmergefilter (Transact-SQL)](sp-addmergefilter-transact-sql.md)
-- [sp_changemergefilter (Transact-SQL)](sp-changemergefilter-transact-sql.md)
-- [sp_dropmergefilter (Transact-SQL)](sp-dropmergefilter-transact-sql.md)
+- [sys.sp_addmergefilter (Transact-SQL)](sp-addmergefilter-transact-sql.md)
+- [sys.sp_changemergefilter (Transact-SQL)](sp-changemergefilter-transact-sql.md)
+- [sys.sp_dropmergefilter (Transact-SQL)](sp-dropmergefilter-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

@@ -3,7 +3,7 @@ title: "Get Started with Database Engine Permissions"
 description: Review some basic security concepts in SQL Server and learn about a typical implementation of Database Engine permissions.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 02/28/2025
 ms.service: sql
 ms.subservice: security
@@ -13,11 +13,11 @@ ms.custom:
   - ignite-2025
 helpviewer_keywords:
   - "permissions [SQL Server], getting started"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # Get started with Database Engine permissions
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 This article reviews some basic security concepts and then describes a typical implementation of permissions. Permissions in the [!INCLUDE [ssDE](../../../includes/ssde-md.md)] are managed at the *server level* through logins and server roles, and at the *database level* through database users and database roles.
 
@@ -265,11 +265,11 @@ FROM sys.database_role_members AS dRo
 
 - [Security for SQL Server Database Engine and Azure SQL Database](../security-center-for-sql-server-database-engine-and-azure-sql-database.md)
 - [Security Functions (Transact-SQL)](../../../t-sql/functions/security-functions-transact-sql.md)
-- [Security-Related Dynamic Management Views and Functions (Transact-SQL)](../../system-dynamic-management-views/security-related-dynamic-management-views-and-functions-transact-sql.md)
+- [Security-Related Dynamic Management Views and Functions (Transact-SQL)](../../system-dynamic-management-objects/security-related-dynamic-management-views-and-functions-transact-sql.md)
 - [Security Catalog Views (Transact-SQL)](../../system-catalog-views/security-catalog-views-transact-sql.md)
 - [sys.fn_builtin_permissions (Transact-SQL)](../../system-functions/sys-fn-builtin-permissions-transact-sql.md)
 - [Determine effective Database Engine permissions](determining-effective-database-engine-permissions.md)
-- [Tutorial: Getting Started with the Database Engine](../../tutorial-getting-started-with-the-database-engine.md)
+- [Tutorial: Get started with the Database Engine](../../tutorial-getting-started-with-the-database-engine.md)
 - [Lesson 1: Create and query database objects](../../../t-sql/lesson-1-creating-database-objects.md)
 - [Tutorial: SQL Server Management Studio](/ssms/quickstarts/ssms-connect-query-sql-server)
 - [Tutorial: Write Transact-SQL statements](../../../t-sql/tutorial-writing-transact-sql-statements.md)

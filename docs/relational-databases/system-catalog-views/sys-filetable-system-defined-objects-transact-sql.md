@@ -1,8 +1,8 @@
 ---
 title: "sys.filetable_system_defined_objects (Transact-SQL)"
 description: sys.filetable_system_defined_objects (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "06/10/2016"
 ms.service: sql
 ms.subservice: system-objects
@@ -31,8 +31,7 @@ dev_langs:
 |**object_id**|**int**|Object ID of the system-defined object related to a FileTable.<br /><br /> References the object in **sys.objects**.|  
 |**parent_object_id**|**int**|Object ID of the parent FileTable.<br /><br /> References the object in **sys.objects**.|  
   
-## See Also  
- [Create, Alter, and Drop FileTables](../../relational-databases/blob/create-alter-and-drop-filetables.md)   
- [Manage FileTables](../../relational-databases/blob/manage-filetables.md)  
-  
-  
+## Related content
+
+- [Create, alter, or drop a FileTable](../blob/create-alter-and-drop-filetables.md)
+- [Manage FileTables](../blob/manage-filetables.md)

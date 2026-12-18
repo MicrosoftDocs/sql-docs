@@ -1,8 +1,8 @@
 ---
 title: "Web Synchronization for Merge Replication"
 description: "Web Synchronization for Merge Replication"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -76,5 +76,5 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Configure Web Synchronization](../../relational-databases/replication/configure-web-synchronization.md)
-- [Topologies for Web Synchronization](../../relational-databases/replication/topologies-for-web-synchronization.md)
+- [Configure Web Synchronization](configure-web-synchronization.md)
+- [Topologies for Web Synchronization](topologies-for-web-synchronization.md)

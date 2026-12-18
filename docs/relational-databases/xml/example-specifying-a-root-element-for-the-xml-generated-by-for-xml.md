@@ -1,9 +1,9 @@
 ---
 title: "Specify a root element for use with FOR XML"
 description: View an example query that specifies the ROOT option of the FOR XML clause to request a single top-level element in the resulting XML.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -21,6 +21,9 @@ helpviewer_keywords:
 By specifying the `ROOT` option in the `FOR XML` query, you can request a single, top-level element for the resulting XML, as shown in this query. The argument specified for the `ROOT` directive provides the root element name.
 
 ## Example
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;
@@ -42,7 +45,6 @@ This is the result:
 </MyRoot>
 ```
 
-## See also
+## Related content
 
-- [Use RAW Mode with FOR XML](../../relational-databases/xml/use-raw-mode-with-for-xml.md)
-
+- [Use RAW mode with FOR XML](use-raw-mode-with-for-xml.md)

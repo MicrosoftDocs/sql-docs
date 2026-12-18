@@ -1,8 +1,8 @@
 ---
 title: "sys.indexes (Transact-SQL)"
 description: "The sys.indexes catalog view contains a row per index or heap of a tabular object, such as a table, view, or table-valued function."
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 11/24/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -18,11 +18,11 @@ helpviewer_keywords:
   - "sys.indexes catalog view"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # sys.indexes (Transact-SQL)
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 Contains a row per index or heap of a tabular object, such as a table, view, or table-valued function.
 
@@ -102,11 +102,11 @@ GO
 
 - [Object catalog views (Transact-SQL)](object-catalog-views-transact-sql.md)
 - [System catalog views (Transact-SQL)](catalog-views-transact-sql.md)
-- [sys.index_columns](sys-index-columns-transact-sql.md)
-- [sys.xml_indexes](sys-xml-indexes-transact-sql.md)
-- [sys.objects](sys-objects-transact-sql.md)
-- [sys.key_constraints](sys-key-constraints-transact-sql.md)
-- [sys.filegroups](sys-filegroups-transact-sql.md)
-- [sys.partition_schemes](sys-partition-schemes-transact-sql.md)
+- [sys.index_columns (Transact-SQL)](sys-index-columns-transact-sql.md)
+- [sys.xml_indexes (Transact-SQL)](sys-xml-indexes-transact-sql.md)
+- [sys.objects (Transact-SQL)](sys-objects-transact-sql.md)
+- [sys.key_constraints (Transact-SQL)](sys-key-constraints-transact-sql.md)
+- [sys.filegroups (Transact-SQL)](sys-filegroups-transact-sql.md)
+- [sys.partition_schemes (Transact-SQL)](sys-partition-schemes-transact-sql.md)
 - [Querying the SQL Server System Catalog FAQ](querying-the-sql-server-system-catalog-faq.yml)
 - [In-Memory OLTP overview and usage scenarios](../in-memory-oltp/overview-and-usage-scenarios.md)

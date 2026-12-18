@@ -1,8 +1,8 @@
 ---
 title: "ELSE (IF...ELSE) (Transact-SQL)"
 description: ELSE (IF...ELSE) imposes conditions on the execution of a Transact-SQL statement.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 05/17/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -18,11 +18,11 @@ helpviewer_keywords:
   - "IF keyword"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # ELSE (IF...ELSE) (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Imposes conditions on the execution of a [!INCLUDE [tsql](../../includes/tsql-md.md)] statement. The [!INCLUDE [tsql](../../includes/tsql-md.md)] statement (*sql_statement*) following the *boolean_expression* is executed if the *boolean_expression* evaluates to `TRUE`. The optional `ELSE` keyword is an alternate [!INCLUDE [tsql](../../includes/tsql-md.md)] statement that is executed when *boolean_expression* evaluates to `FALSE` or `NULL`.
 
@@ -75,6 +75,11 @@ GO
 ### B. Use a query as part of a Boolean expression
 
 The following example executes a query as part of the Boolean expression. Because there are 10 bikes in the `Product` table that meet the condition in the `WHERE` clause, the first print statement executes. You can change `> 5` to `> 15`, to see how the second part of the statement could execute.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;
@@ -154,7 +159,7 @@ END;
 GO
 ```
 
-## Examples: [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE [ssPDW](../../includes/sspdw-md.md)]
+## Examples: [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
 ### E: Using a query as part of a Boolean expression
 
@@ -193,6 +198,6 @@ END
 ## Related content
 
 - [ALTER TRIGGER (Transact-SQL)](../statements/alter-trigger-transact-sql.md)
-- [Control-of-Flow Language (Transact-SQL)](control-of-flow.md)
+- [Control-of-Flow](control-of-flow.md)
 - [CREATE TRIGGER (Transact-SQL)](../statements/create-trigger-transact-sql.md)
 - [IF...ELSE (Transact-SQL)](if-else-transact-sql.md)

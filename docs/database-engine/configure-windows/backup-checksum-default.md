@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: backup checksum default"
 description: Find out about the backup checksum default option. See how to use it to turn backup checksum on or off during SQL Server backup and restore operations.
-author: rwestMSFT
-ms.author: randolphwest
+author: dnethi
+ms.author: dinethi
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -77,4 +77,4 @@ Add the trace flag as a startup parameter to [!INCLUDE [ssnoversion-md](../../in
 ## Related content
 
 - [Enable or disable backup checksums during backup or restore (SQL Server)](../../relational-databases/backup-restore/enable-or-disable-backup-checksums-during-backup-or-restore-sql-server.md)
-- [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)

@@ -2,8 +2,8 @@
 title: "IServerVirtualDeviceSet2::SignalAbort"
 titleSuffix: SQL Server VDI reference
 description: "This article provides reference for the IServerVirtualDeviceSet2::SignalAbort command."
-author: MashaMSFT
-ms.author: mathoma
+author: dnethi
+ms.author: dinethi
 ms.date: 08/30/2019
 ms.service: sql
 ms.subservice: backup-restore
@@ -34,6 +34,6 @@ This routine signals that all operations should cease. The overall interface ent
 
 The server ensures that there is no further required use of the buffers or devices returned from the virtual device interface. The server then performs abnormal termination cleanup, which should include calling the IServerVirtualDeviceSet2::Close function.
 
-## Next steps
+## Related content
 
-For more information, see the [SQL Server virtual device interface reference overview](reference-virtual-device-interface.md).
+- [Virtual device interface (VDI) reference](reference-virtual-device-interface.md)

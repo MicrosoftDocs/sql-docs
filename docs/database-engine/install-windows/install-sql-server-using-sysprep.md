@@ -1,8 +1,8 @@
 ---
 title: "Install SQL Server Using SysPrep"
 description: This article describes how to prepare and complete images by using SysPrep in SQL Server installation.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 06/03/2025
 ms.service: sql
 ms.subservice: install
@@ -49,7 +49,7 @@ Beginning in [!INCLUDE [ssSQL14](../../includes/sssql14-md.md)], SysPrep support
 
 1. Deploy the image by running Windows SysPrep Specialize.
 
-1. Create the Windows Failover Cluster.
+1. Create the Windows Server failover cluster.
 
 1. Run setup.exe with **/ACTION=PrepareFailoverCluster** all nodes. For example:
 
@@ -69,7 +69,7 @@ setup.exe /q /ACTION=CompleteFailoverCluster /InstanceName=<InstanceName> /FAILO
 
 1. Deploy the image by running Windows SysPrep Specialize.
 
-1. Join the Windows Failover Cluster.
+1. Join the Windows Server failover cluster.
 
 1. Run setup.exe with **/ACTION=AddNode** on all nodes:
 
@@ -153,7 +153,7 @@ setup.exe /q /ACTION=CompleteFailoverCluster /InstanceName=<InstanceName> /FAILO
 
 1. On the **License Terms** page, read the license agreement, and then select the check box to accept the license terms and conditions. To help improve [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)], you can also enable the feature usage option and send reports to [!INCLUDE [msCoName](../../includes/msconame-md.md)].
 
-1. On the **Select a Prepared Instance** page select the prepared instance you want to complete from the dropdown list box. Select the Unconfigured instance from the **Instance ID** list.
+1. On the **Select a Prepared Instance** page select the prepared instance you want to complete from the dropdown list. Select the Unconfigured instance from the **Instance ID** list.
 
    **Installed instances:** This grid displays all the instances including any prepared instance on this machine.
 

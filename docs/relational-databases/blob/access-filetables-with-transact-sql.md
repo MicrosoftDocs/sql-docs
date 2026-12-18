@@ -1,8 +1,8 @@
 ---
 title: "Access FileTables with Transact-SQL"
 description: Learn how Transact-SQL data manipulation language (DML) commands work with FileTables. See which system-defined constraints are enforced during DML operations.
-author: markingmyname
-ms.author: maghan
+author: pochiraju
+ms.author: rajpo
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: filestream
@@ -60,10 +60,9 @@ helpviewer_keywords:
   
 -   The value of **last_access_time** cannot be earlier than **last_write_time** and **creation_time**.  
   
-## See Also  
- [Load Files into FileTables](../../relational-databases/blob/load-files-into-filetables.md)   
- [Work with Directories and Paths in FileTables](../../relational-databases/blob/work-with-directories-and-paths-in-filetables.md)   
- [Access FileTables with File Input-Output APIs](../../relational-databases/blob/access-filetables-with-file-input-output-apis.md)   
- [FileTable DDL, Functions, Stored Procedures, and Views](../../relational-databases/blob/filetable-ddl-functions-stored-procedures-and-views.md)  
-  
-  
+## Related content
+
+- [Load files into FileTables](load-files-into-filetables.md)
+- [Work with directories and paths in FileTables](work-with-directories-and-paths-in-filetables.md)
+- [Access FileTables with File Input-Output APIs](access-filetables-with-file-input-output-apis.md)
+- [FileTable DDL, functions, stored procedures, and views](filetable-ddl-functions-stored-procedures-and-views.md)

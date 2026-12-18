@@ -1,8 +1,8 @@
 ---
 title: "Modify User-defined Functions"
 description: "Modify User-defined Functions"
-author: rwestMSFT
-ms.author: randolphwest
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.date: "06/28/2022"
 ms.service: sql
 ms.topic: language-reference
@@ -59,6 +59,11 @@ Requires ALTER permission on the function or on the schema. If the function spec
 1. Copy and paste the following examples into the query window and select **Execute**.
 
    The following code sample alters a scalar-valued function.
+
+   ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+   > [!NOTE]
+   > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+   ::: moniker-end
 
    ```sql
    -- Scalar-Valued Function
@@ -137,7 +142,6 @@ Requires ALTER permission on the function or on the schema. If the function spec
    END;
    ```
 
-## See also
+## Related content
 
-- [ALTER FUNCTION &#40;Transact-SQL&#41;](../../t-sql/statements/alter-function-transact-sql.md)
-
+- [ALTER FUNCTION (Transact-SQL)](../../t-sql/statements/alter-function-transact-sql.md)

@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_db_fts_index_physical_stats (Transact-SQL)"
 description: sys.dm_db_fts_index_physical_stats (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "02/24/2023"
 ms.service: sql
 ms.subservice: system-objects
@@ -60,5 +60,6 @@ SELECT * FROM sys.dm_db_fts_index_physical_stats;
 GO  
 ```  
   
-## See Also  
- [Manage and Monitor Semantic Search](../search/manage-and-monitor-semantic-search.md)
+## Related content
+
+- [Manage and monitor Semantic Search](../search/manage-and-monitor-semantic-search.md)

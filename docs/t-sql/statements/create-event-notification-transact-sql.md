@@ -1,9 +1,9 @@
 ---
 title: "CREATE EVENT NOTIFICATION (Transact-SQL)"
 description: CREATE EVENT NOTIFICATION creates an object that sends information about a database or server event to a Service Broker service.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 11/06/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -199,7 +199,7 @@ WHERE name = 'Notify_ALTER_T1';
 - [Event notifications](../../relational-databases/service-broker/event-notifications.md)
 - [DROP EVENT NOTIFICATION (Transact-SQL)](drop-event-notification-transact-sql.md)
 - [EVENTDATA (Transact-SQL)](../functions/eventdata-transact-sql.md)
-- [sys.event_notifications](../../relational-databases/system-catalog-views/sys-event-notifications-transact-sql.md)
-- [sys.server_event_notifications](../../relational-databases/system-catalog-views/sys-server-event-notifications-transact-sql.md)
-- [sys.events](../../relational-databases/system-catalog-views/sys-events-transact-sql.md)
-- [sys.server_events](../../relational-databases/system-catalog-views/sys-server-events-transact-sql.md)
+- [sys.event_notifications (Transact-SQL)](../../relational-databases/system-catalog-views/sys-event-notifications-transact-sql.md)
+- [sys.server_event_notifications (Transact-SQL)](../../relational-databases/system-catalog-views/sys-server-event-notifications-transact-sql.md)
+- [sys.events (Transact-SQL)](../../relational-databases/system-catalog-views/sys-events-transact-sql.md)
+- [sys.server_events (Transact-SQL)](../../relational-databases/system-catalog-views/sys-server-events-transact-sql.md)

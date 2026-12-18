@@ -3,7 +3,7 @@ title: Configure an Azure load balancer for an FCI VNN
 description: Learn to configure an Azure Load Balancer to route traffic to the virtual network name (VNN) for your failover cluster instance (FCI) with SQL Server on Azure VMs for high availability and disaster recovery (HADR).
 author: AbdullahMSFT
 ms.author: amamun
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 04/30/2025
 ms.service: azure-vm-sql-server
 ms.subservice: hadr
@@ -203,12 +203,12 @@ Get-ClusterResource $IPResourceName | Get-ClusterParameter
 
 ## Configure port exclusion 
 
-When using a health probe port between 49,152 and 65,536 (the [default dynamic port range for TCP/IP](/windows/client-management/troubleshoot-tcpip-port-exhaust#default-dynamic-port-range-for-tcpip)), add an exclusion for each health probe port on every VM. 
+When using a health probe port between 49,152 and 65,536 (the [default dynamic port range for TCP/IP](/windows/client-management/troubleshoot-tcpip-port-exhaust#default-dynamic-port-range-for-tcpip)), add an exclusion for each health probe port on every VM. 
 
 Configuring port exclusion prevents other system processes from being dynamically assigned the same port on the VM
 
 To set a port exclusion, use the following PowerShell script: 
--  for each health probe port 
+-  for each health probe port 
 -  on every VM
 
 ```powershell

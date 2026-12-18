@@ -2,8 +2,8 @@
 title: "sys.elastic_pool_resource_stats"
 titleSuffix: Azure SQL Database
 description: sys.elastic_pool_resource_stats (Azure SQL Database)
-author: rwestMSFT
-ms.author: randolphwest
+author: bluefooted
+ms.author: pamela
 ms.date: 08/11/2022
 ms.service: azure-sql-database
 ms.topic: "reference"
@@ -78,11 +78,9 @@ WHERE elastic_pool_name = '<your pool name>'
 ORDER BY end_time DESC;
 ```
 
-## Next steps
-
-Learn more about elastic pools and related concepts in the following articles:
+## Related content
 
 - [Elastic pools help you manage and scale multiple databases in Azure SQL Database](/azure/azure-sql/database/elastic-pool-overview)
 - [sys.resource_stats (Azure SQL Database)](sys-resource-stats-azure-sql-database.md)
-- [Monitoring Microsoft Azure SQL Database and Azure SQL Managed Instance performance using dynamic management views](/azure/azure-sql/database/monitoring-with-dmvs)
-- [Monitoring and performance tuning in Azure SQL Database and Azure SQL Managed Instance](/azure/azure-sql/database/monitor-tune-overview)
+- [Monitor performance using dynamic management views](/azure/azure-sql/database/monitoring-with-dmvs)
+- [Monitor and performance tuning in Azure SQL Database and Azure SQL Managed Instance](/azure/azure-sql/database/monitor-tune-overview)

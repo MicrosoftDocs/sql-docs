@@ -1,8 +1,8 @@
 ---
 title: "GetAncestor (Database Engine)"
 description: "GetAncestor (Database Engine)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "07/22/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -111,8 +111,8 @@ The following code snippet calls the `GetAncestor()` method.
 this.GetAncestor(1)  
 ```  
   
-## See also
-[IsDescendantOf &#40;Database Engine&#41;](../../t-sql/data-types/isdescendantof-database-engine.md)  
-[hierarchyid Data Type Method Reference](./hierarchyid-data-type-method-reference.md)  
-[Hierarchical Data &#40;SQL Server&#41;](../../relational-databases/hierarchical-data-sql-server.md)  
-[hierarchyid &#40;Transact-SQL&#41;](../../t-sql/data-types/hierarchyid-data-type-method-reference.md)
+## Related content
+
+- [IsDescendantOf (Database Engine)](isdescendantof-database-engine.md)
+- [hierarchyid data type method reference](hierarchyid-data-type-method-reference.md)
+- [Hierarchical data (SQL Server)](../../relational-databases/hierarchical-data-sql-server.md)

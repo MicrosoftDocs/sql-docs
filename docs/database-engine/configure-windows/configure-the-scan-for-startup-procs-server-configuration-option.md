@@ -1,8 +1,8 @@
 ---
 title: "Server Configuration: scan for startup procs"
 description: "Learn about the scan for startup procs option. See how it specifies whether SQL Server scans for and runs all automatically run stored procedures at startup."
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -34,7 +34,7 @@ Execute permissions on `sp_configure` with no parameters or with only the first 
 
 1. Select the **Advanced** node.
 
-1. Under **Miscellaneous**, change the **Scan for Startup Procs** option to True or False by selecting the value you want from the dropdown list box.
+1. Under **Miscellaneous**, change the **Scan for Startup Procs** option to True or False by selecting the value you want from the dropdown list.
 
 <a id="TsqlProcedure"></a>
 
@@ -79,5 +79,5 @@ The server must be restarted before the setting can take effect.
 
 - [RECONFIGURE (Transact-SQL)](../../t-sql/language-elements/reconfigure-transact-sql.md)
 - [Server configuration options](server-configuration-options-sql-server.md)
-- [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
-- [sp_procoption (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-procoption-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_procoption (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-procoption-transact-sql.md)

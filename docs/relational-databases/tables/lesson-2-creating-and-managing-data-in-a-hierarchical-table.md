@@ -3,7 +3,7 @@ title: "Lesson 2: Create and Manage Data in a Hierarchical Table"
 description: Learn how to create and manage data in a hierarchical table.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 01/05/2026
 ms.service: sql
 ms.subservice: table-view-index
@@ -43,6 +43,11 @@ The following example creates a table named `EmployeeOrg`, which includes employ
 ## Create the EmployeeOrg table
 
 1. In a Query Editor window, run the following code to create the `EmployeeOrg` table. Specifying the `OrgNode` column as the primary key with a clustered index creates a depth-first index:
+
+   ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+   > [!NOTE]
+   > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+   ::: moniker-end
 
    ```sql
    USE AdventureWorks2022;

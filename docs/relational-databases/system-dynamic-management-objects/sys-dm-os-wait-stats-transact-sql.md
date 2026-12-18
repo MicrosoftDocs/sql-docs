@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_os_wait_stats (Transact-SQL)"
 description: Returns information about all the waits encountered by threads that executed.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 05/28/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -18,16 +18,16 @@ helpviewer_keywords:
   - "sys.dm_os_wait_stats dynamic management view"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # sys.dm_os_wait_stats (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 Returns information about all the waits encountered by threads that executed. You can use this aggregated view to diagnose performance issues with [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] and also with specific queries and batches. [sys.dm_exec_session_wait_stats](sys-dm-exec-session-wait-stats-transact-sql.md) provides similar information by session.
 
 > [!NOTE]  
-> To call this dynamic management view from [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] or [!INCLUDE [ssPDW](../../includes/sspdw-md.md)], use the name `sys.dm_pdw_nodes_os_wait_stats`. [!INCLUDE [synapse-analytics-od-unsupported-syntax](../../includes/synapse-analytics-od-unsupported-syntax.md)]
+> To call this dynamic management view from [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)], use the name `sys.dm_pdw_nodes_os_wait_stats`. [!INCLUDE [synapse-analytics-od-unsupported-syntax](../../includes/synapse-analytics-od-unsupported-syntax.md)]
 
 | Column name | Data type | Description |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Returns information about all the waits encountered by threads that executed. Yo
 | `wait_time_ms` | **bigint** | Total wait time for this wait type in milliseconds. This time is inclusive of `signal_wait_time_ms`. |
 | `max_wait_time_ms` | **bigint** | Maximum wait time on this wait type. |
 | `signal_wait_time_ms` | **bigint** | Difference between the time that the waiting thread was signaled and when it started running. |
-| `pdw_node_id` | **int** | The identifier for the node that this distribution is on.<br /><br />**Applies to**: [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)], [!INCLUDE [ssPDW](../../includes/sspdw-md.md)] |
+| `pdw_node_id` | **int** | The identifier for the node that this distribution is on.<br /><br />**Applies to**: [!INCLUDE [ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] |
 
 ## Permissions
 
@@ -552,7 +552,7 @@ The following table lists the wait types encountered by tasks.
 | <a id="preemptive_closebackupmedia"></a> `PREEMPTIVE_CLOSEBACKUPMEDIA` | Occurs when the SQLOS scheduler switches to preemptive mode to close backup media. |
 | <a id="preemptive_closebackuptape"></a> `PREEMPTIVE_CLOSEBACKUPTAPE` | Occurs when the SQLOS scheduler switches to preemptive mode to close a tape backup device. |
 | <a id="preemptive_closebackupvdidevice"></a> `PREEMPTIVE_CLOSEBACKUPVDIDEVICE` | Occurs when the SQLOS scheduler switches to preemptive mode to close a virtual backup device. |
-| <a id="preemptive_clusapi_clusterresourcecontrol"></a> `PREEMPTIVE_CLUSAPI_CLUSTERRESOURCECONTROL` | Occurs when the SQLOS scheduler switches to preemptive mode to perform Windows failover cluster operations. |
+| <a id="preemptive_clusapi_clusterresourcecontrol"></a> `PREEMPTIVE_CLUSAPI_CLUSTERRESOURCECONTROL` | Occurs when the SQLOS scheduler switches to preemptive mode to perform Windows Server failover cluster operations. |
 | <a id="preemptive_com_cocreateinstance"></a> `PREEMPTIVE_COM_COCREATEINSTANCE` | Occurs when the SQLOS scheduler switches to preemptive mode to create a COM object. |
 | <a id="preemptive_com_cogetclassobject"></a> `PREEMPTIVE_COM_COGETCLASSOBJECT` | Internal use only. |
 | <a id="preemptive_com_createaccessor"></a> `PREEMPTIVE_COM_CREATEACCESSOR` | Internal use only. |
@@ -1060,6 +1060,5 @@ For a lock compatibility matrix, see [sys.dm_tran_locks](sys-dm-tran-locks-trans
 
 - [SQL Server Operating System related dynamic management views (Transact-SQL)](sql-server-operating-system-related-dynamic-management-views-transact-sql.md)
 - [sys.dm_exec_session_wait_stats (Transact-SQL)](sys-dm-exec-session-wait-stats-transact-sql.md)
-- [sys.dm_db_wait_stats (Azure SQL Database)](sys-dm-db-wait-stats-azure-sql-database.md)
+- [sys.dm_db_wait_stats](sys-dm-db-wait-stats-azure-sql-database.md)
 - [sys.dm_os_sys_info (Transact-SQL)](sys-dm-os-sys-info-transact-sql.md)
-

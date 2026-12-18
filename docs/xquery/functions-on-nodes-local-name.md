@@ -1,9 +1,9 @@
 ---
 title: "local-name Function (XQuery)"
 description: Learn how to use the XQuery function local-name() to return the local-name part of a node.
-author: rothja
-ms.author: jroth
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 09/26/2025
 ms.service: sql
 ms.subservice: xml
@@ -86,4 +86,4 @@ The query returns all the `<Location>` element children of the `<root>` element.
 ## Related content
 
 - [XQuery Functions against the xml Data Type](xquery-functions-against-the-xml-data-type.md)
-- [namespace-uri Function (XQuery)](functions-on-nodes-namespace-uri.md)
+- [Functions on Nodes - namespace-uri](functions-on-nodes-namespace-uri.md)

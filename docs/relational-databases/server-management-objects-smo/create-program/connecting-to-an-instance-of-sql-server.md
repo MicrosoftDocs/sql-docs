@@ -1,8 +1,8 @@
 ---
 title: "Connecting to an Instance of SQL Server"
 description: "Connecting to an Instance of SQL Server"
-author: "markingmyname"
-ms.author: "maghan"
+author: pochiraju
+ms.author: rajpo
 ms.date: 08/08/2023
 ms.service: sql
 ms.topic: "reference"
@@ -229,7 +229,7 @@ public class A {
 }
 ```
 
-## See also
+## Related content
 
-<xref:Microsoft.SqlServer.Management.Smo.Server>
-<xref:Microsoft.SqlServer.Management.Common.ServerConnection>
+- <xref:Microsoft.SqlServer.Management.Smo.Server>
+- <xref:Microsoft.SqlServer.Management.Common.ServerConnection>

@@ -1,8 +1,8 @@
 ---
 title: "UPDATE() (Transact-SQL)"
 description: "UPDATE - Trigger Functions (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/15/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -62,6 +62,9 @@ If a trigger applies to a column, the `UPDATED` value will return as `true` or `
 ## Examples  
  The following example creates a trigger that prints a message to the client when anyone tries to update the `StateProvinceID` or `PostalCode` columns of the `Address` table.  
   
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql  
 USE AdventureWorks2022;  
 GO  
@@ -85,9 +88,7 @@ WHERE PostalCode = '12345';
 GO  
 ```  
   
-## See Also  
- [COLUMNS_UPDATED &#40;Transact-SQL&#41;](../../t-sql/functions/columns-updated-transact-sql.md)   
- [CREATE TRIGGER &#40;Transact-SQL&#41;](../../t-sql/statements/create-trigger-transact-sql.md)  
-  
-  
+## Related content
 
+- [COLUMNS_UPDATED (Transact-SQL)](columns-updated-transact-sql.md)
+- [CREATE TRIGGER (Transact-SQL)](../statements/create-trigger-transact-sql.md)

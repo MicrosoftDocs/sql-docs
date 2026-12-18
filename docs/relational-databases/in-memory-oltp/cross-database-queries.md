@@ -1,8 +1,8 @@
 ---
 title: "Cross-Database Queries"
 description: Learn how to use memory-optimized table variables in cross-database queries to move data from one database to memory-optimized tables in another in SQL Server.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "08/04/2016"
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -111,6 +111,6 @@ This example illustrates a method to transfer data from one database into a memo
     GO 
     ```
    
-## See Also  
- [Migrating to In-Memory OLTP](./plan-your-adoption-of-in-memory-oltp-features-in-sql-server.md)  
-  
+## Related content
+
+- [Plan your adoption of In-Memory OLTP Features in SQL Server](plan-your-adoption-of-in-memory-oltp-features-in-sql-server.md)

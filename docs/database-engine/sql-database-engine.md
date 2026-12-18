@@ -4,7 +4,7 @@ titleSuffix: Microsoft SQL
 description: Learn about the Microsoft SQL Database Engine, the database platform.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.date: 03/10/2026
+ms.date: 12/08/2026
 ms.service: sql
 ms.topic: overview
 ai-usage: ai-assisted
@@ -107,7 +107,7 @@ Language and [driver support](../connect/driver-feature-matrix.md):
 | [.NET](../connect/ado-net/get-started-sqlclient-driver.md) | ADO.NET driver for SQL |
 | [Go](/azure/azure-sql/database/connect-query-go) | Golang go-mssqldb driver for SQL |
 | [Java](../connect/jdbc/microsoft-jdbc-driver-for-sql-server.md) | JDBC Driver for SQL |
-| [Node.js](../connect/node-js/node-js-driver-for-sql-server.md) | Node.js driver for SQL |
+| [Node.js](../connect/node-js/tedious/node-js-driver-for-sql-server.md) | Node.js driver for SQL |
 | [ODBC](../connect/odbc/microsoft-odbc-driver-for-sql-server.md) | ODBC Driver for SQL Server |
 | [OLE DB](../connect/oledb/oledb-driver-for-sql-server.md) | OLE DB Driver for SQL Server |
 | [PHP](../connect/php/getting-started-with-the-php-sql-driver.md) | PHP driver for SQL | 
@@ -134,7 +134,7 @@ In [SQL documentation](../sql-server/index.yml), the **Version** selector dropdo
 Get started today, for free. You can try the SQL Database Engine for free, with a [free Azure subscription](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn):
 
 - [SQL Server Developer editions](../sql-server/editions-and-components-of-sql-server-latest.md#sql-server-editions) for development and test systems
-- [Azure SQL Database free offer](/azure/azure-sql/database/free-offer?view=azuresql-db&preserve-view=true)
+- [Azure SQL Database free tier](/azure/azure-sql/database/free-tier?view=azuresql-db&preserve-view=true)
 - [Azure SQL Managed Instance free offer](/azure/azure-sql/managed-instance/free-offer?view=azuresql-mi&preserve-view=true)
 - [Microsoft Fabric for free trial capacity](/fabric/fundamentals/fabric-trial)
 

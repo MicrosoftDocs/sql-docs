@@ -2,8 +2,8 @@
 title: "KILL QUERY NOTIFICATION SUBSCRIPTION"
 titleSuffix: SQL Server (Transact-SQL)
 description: Remove query notification subscriptions from an instance. This statement can remove a specific subscription or all subscriptions.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "07/27/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -43,7 +43,7 @@ KILL QUERY NOTIFICATION SUBSCRIPTION
 ## Remarks  
  The KILL QUERY NOTIFICATION SUBSCRIPTION statement removes query notification subscriptions without producing a notification message.  
   
- *subscription_id* is the id for the subscription as shown in the dynamic management view [sys.dm_qn_subscriptions &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-views/query-notifications-sys-dm-qn-subscriptions.md).  
+ *subscription_id* is the id for the subscription as shown in the dynamic management view [sys.dm_qn_subscriptions &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-objects/query-notifications-sys-dm-qn-subscriptions.md).  
   
  If the specified subscription id does not exist, the statement produces an error.  
   
@@ -66,7 +66,6 @@ KILL QUERY NOTIFICATION SUBSCRIPTION ALL ;
 KILL QUERY NOTIFICATION SUBSCRIPTION 73 ;  
 ```  
   
-## See Also  
- [sys.dm_qn_subscriptions &#40;Transact-SQL&#41;](../../relational-databases/system-dynamic-management-views/query-notifications-sys-dm-qn-subscriptions.md)  
-  
-  
+## Related content
+
+- [Query Notifications - sys.dm_qn_subscriptions](../../relational-databases/system-dynamic-management-objects/query-notifications-sys-dm-qn-subscriptions.md)

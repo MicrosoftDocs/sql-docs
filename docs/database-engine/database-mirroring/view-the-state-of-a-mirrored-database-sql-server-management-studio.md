@@ -1,8 +1,8 @@
 ---
 title: "View mirrored database state"
 description: Learn how to view the state of a database configured for database mirroring within the SQL Server Management Studio (SSMS) GUI.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/01/2017"
 ms.service: sql
 ms.subservice: database-mirroring
@@ -34,7 +34,6 @@ helpviewer_keywords:
     |Failover|On the principal server instance, a manual failover (role swap) has begun but has not yet accepted by the mirror.|  
     |Synchronized|The mirror database contains the same data as the principal database. Manual and automatic failover are possible *only* in the synchronized state.|  
   
-## See Also  
- [Mirroring States &#40;SQL Server&#41;](../../database-engine/database-mirroring/mirroring-states-sql-server.md)  
-  
-  
+## Related content
+
+- [Mirroring States (SQL Server)](mirroring-states-sql-server.md)

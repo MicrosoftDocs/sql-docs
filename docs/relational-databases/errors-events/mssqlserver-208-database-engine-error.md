@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_208"
 description: The specified object cannot be found, giving rise to an invalid object name message. See an explanation of the error and possible resolutions.
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -61,8 +61,8 @@ Verify the following information and correct the statement as appropriate.
   
 -   The user has permission to access the object. To verify the permissions the user has on the object, use the **Has_Perms_By_Name** system function.  
   
-## See Also  
-[USE &#40;Transact-SQL&#41;](~/t-sql/language-elements/use-transact-sql.md)  
-[Metadata Visibility Configuration](~/relational-databases/security/metadata-visibility-configuration.md)  
-[HAS_PERMS_BY_NAME &#40;Transact-SQL&#41;](~/t-sql/functions/has-perms-by-name-transact-sql.md)  
-  
+## Related content
+
+- [USE (Transact-SQL)](../../t-sql/language-elements/use-transact-sql.md)
+- [Metadata visibility configuration](../security/metadata-visibility-configuration.md)
+- [HAS_PERMS_BY_NAME (Transact-SQL)](../../t-sql/functions/has-perms-by-name-transact-sql.md)

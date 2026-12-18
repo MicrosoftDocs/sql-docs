@@ -1,9 +1,9 @@
 ---
 title: "Examples: Using OPENXML"
 description: View examples of how to use OPENXML to create a rowset view of an XML document.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -809,10 +809,9 @@ Col1        BinaryCol
 1           0x1234567890
 ```
 
-## See also
+## Related content
 
-- [sp_xml_preparedocument &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/sp-xml-preparedocument-transact-sql.md)
-- [sp_xml_removedocument &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/sp-xml-removedocument-transact-sql.md)
-- [OPENXML &#40;Transact-SQL&#41;](../../t-sql/functions/openxml-transact-sql.md)
-- [OPENXML &#40;SQL Server&#41;](../../relational-databases/xml/openxml-sql-server.md)
-
+- [sp_xml_preparedocument (Transact-SQL)](../system-stored-procedures/sp-xml-preparedocument-transact-sql.md)
+- [sp_xml_removedocument (Transact-SQL)](../system-stored-procedures/sp-xml-removedocument-transact-sql.md)
+- [OPENXML (Transact-SQL)](../../t-sql/functions/openxml-transact-sql.md)
+- [OPENXML (SQL Server)](openxml-sql-server.md)

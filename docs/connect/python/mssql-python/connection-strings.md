@@ -3,7 +3,8 @@ title: Connection Strings for mssql-python
 description: Reference for mssql-python connection string keywords, syntax, and examples for connecting to SQL Server and Azure SQL.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/31/2026
+ms.reviewer: vanto
+ms.date: 11/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: reference
@@ -158,11 +159,13 @@ All connections use `Encrypt=yes` by default. For most applications, the default
 
 ### High availability and failover
 
-These keywords cover Always On availability groups, Azure SQL targets, and idle connection resiliency. Set `ApplicationIntent=ReadOnly` to route read-heavy workloads (reports, analytics) to secondary replicas, reducing load on the primary. Set `MultiSubnetFailover=yes` when the target is Azure SQL Database, Azure SQL Managed Instance, SQL database in Microsoft Fabric, an availability group listener, or a failover cluster instance. `MultiSubnetFailover=yes` is safe on single-IP targets: when DNS resolves to one address, the driver does a single connect attempt with no measurable overhead compared to `MultiSubnetFailover=no`, so you can leave it on for all Microsoft SQL family TCP endpoints.
+These keywords cover Always On availability groups, Azure SQL targets, and idle connection resiliency. Set `ApplicationIntent=ReadOnly` to route read-heavy workloads (reports, analytics) to secondary replicas, reducing load on the primary. Set `MultiSubnetFailover=yes` when the target is Azure SQL Database, Azure SQL Managed Instance, SQL database in Microsoft Fabric, an availability group listener, or a failover cluster instance. When the server name resolves to more than one IP address, this setting enables parallel connection attempts and the driver uses the first one that succeeds. Omitting the keyword doesn't disable it with the Rust provider. The Microsoft provider's Transparent Network IP Resolution (TNIR) behavior is separate from this setting. For provider differences, see [Native provider supported features](mssql-odbc-provider.md#supported-features).
+
+`MultiSubnetFailover=yes` has the following limits. You can't use it over a protocol other than TCP, connecting to a SQL Server instance configured with more than 64 IP addresses fails, and you can't use it with database mirroring. Database mirroring is deprecated in all supported versions of SQL Server. Use Always On availability groups instead.
 
 | Keyword | Aliases | Default | Description |
 | --------- | --------- | --------- | ------------- |
-| `MultiSubnetFailover` | `multisubnetfailover` | `no` | Try all resolved endpoints in parallel and complete authentication with the first responsive one. Speeds up failover recovery. |
+| `MultiSubnetFailover` | `multisubnetfailover` | `no` with `msodbcsql18`; normally `yes` with `mssql-odbc` | Connect to all resolved addresses at the same time and use the first connection that succeeds. For Rust-provider defaults and opt-outs, see [Multi-subnet failover defaults](mssql-odbc-provider.md#multi-subnet-failover-defaults). |
 | `ApplicationIntent` | `applicationintent` | `ReadWrite` | Declare application workload type. Use `ReadOnly` for read-only routing to secondary replicas. |
 | `ConnectRetryCount` | `connectretrycount` | `1` | Number of automatic reconnection attempts for [idle connection resiliency](/sql/connect/odbc/connection-resiliency). This is a driver-level feature for dropped idle connections, not a substitute for [application-level retry logic](retry-logic.md). |
 | `ConnectRetryInterval` | `connectretryinterval` | `10` | Seconds between idle connection resiliency reconnection attempts. |
@@ -178,12 +181,29 @@ The defaults work for most applications. Increase `PacketSize` (up to 32767) for
 | `KeepAliveInterval` | `keepaliveinterval` | None | TCP keep-alive retry interval in seconds. |
 | `IpAddressPreference` | `ipaddresspreference` | None | IP address family preference: `IPv4First`, `IPv6First`, `UsePlatformDefault`. |
 
+### Application name
+
+Set an application name so you can tell your workloads apart in server-side monitoring.
+
+| Keyword | Alias | Default | Description |
+| --- | --- | --- | --- |
+| `APP` | `Application Name` | `MSSQL-Python` | The name the server reports for your connection. |
+
+The driver adds `MSSQL-Python|` to the start of your value. For example, `APP=orders-api` reports `MSSQL-Python|orders-api` to the server.
+
+You can also pass `app="orders-api"` to `connect()`. As with other connection keywords, a keyword argument overrides the value in the connection string.
+
+The name appears in `APP_NAME()` and `sys.dm_exec_sessions.program_name`. In Azure Synapse dedicated SQL pools, query `sys.dm_pdw_exec_sessions.app_name` instead. For more information, see [sys.dm_pdw_exec_sessions](../../../relational-databases/system-dynamic-management-objects/sys-dm-pdw-exec-sessions-transact-sql.md).
+
+Synchronous connections, the experimental native async path, and bulk copy all send the same name. Different names create separate connection pools, so use one name for each workload.
+
+Your value can't be empty and must be valid Unicode. The full name, including `MSSQL-Python|`, can be up to 128 UTF-16 code units, which leaves 115 for your value. Some characters, such as emoji, use two code units. An invalid value raises `ValueError`. Passing a value that isn't a string to the `app` argument raises `TypeError`.
+
 ### Reserved keywords
 
 | Keyword | Description |
 | --------- | ------------- |
 | `Driver` | Reserved for internal use. The driver manages this value automatically. |
-| `APP` | Reserved. Always set to `"MSSQL-Python"` by the driver. |
 
 ## Microsoft Entra authentication modes
 
@@ -247,20 +267,20 @@ To register the application and grant it database access, see [Microsoft Entra s
 
 ## Connection timeout
 
-Set the connection timeout using the `timeout` parameter. Use a timeout to prevent your application from hanging indefinitely when the server is unreachable:
+Set the authentication timeout with the `timeout` parameter. Use a timeout to prevent your application from hanging indefinitely when the server is unreachable:
 
 ```python
-# 30-second connection timeout
+# 30-second authentication timeout
 conn = mssql_python.connect(connection_string, timeout=30)
 ```
 
-You can also change the timeout on an existing connection:
+`Connection.timeout` is a separate setting that bounds each statement rather than the authentication attempt. For more information, see [Connection timeout](connection-management.md#connection-timeout).
 
 ```python
 conn.timeout = 60
 ```
 
-If the target is [Azure SQL Database serverless](/azure/azure-sql/database/serverless-tier-overview) with auto-pause enabled, use at least `60`. An auto-paused database resumes on the first connect, and the resume can take 30 to 60 seconds or more. A shorter timeout expires before the resume completes and the connect attempt fails.
+If the target is [Azure SQL Database serverless](/azure/azure-sql/database/serverless-tier-overview) with auto-pause enabled, use at least `60`. An auto-paused database resumes on the first connection attempt, and a shorter timeout expires before the resume completes. The attempt can also fail with error 40613 while the database resumes, so the application must retry. For more information, see [Auto-pause and auto-resume](/azure/azure-sql/database/serverless-tier-auto-pause-resume).
 
 ## Autocommit mode
 
@@ -273,6 +293,24 @@ conn = mssql_python.connect(connection_string, autocommit=True)
 # Or after connection
 conn.setautocommit(True)
 ```
+
+## Credential objects
+
+Instead of naming an authentication mode in the connection string, you can hand the driver a credential object with the `token_provider` parameter. This parameter accepts any object with a `get_token(scope)` method, including every credential in the `azure-identity` package:
+
+```python
+import mssql_python
+from azure.identity import DefaultAzureCredential
+
+conn = mssql_python.connect(
+    "Server=<server>.database.windows.net;"
+    "Database=<database>;"
+    "Encrypt=yes",
+    token_provider=DefaultAzureCredential(),
+)
+```
+
+Don't combine `token_provider` with the `Authentication` keyword in the same connection. The driver raises `InterfaceError` when both are present. For more information, see [Microsoft Entra authentication](entra-authentication.md).
 
 ## Connection attributes
 
@@ -317,10 +355,28 @@ except mssql_python.ConnectionStringParseError as e:
     # Output: Unknown keyword 'Servr'
 ```
 
+### Keywords from other drivers
+
+Validation runs before the driver opens a connection, so a keyword that other SQL Server drivers accept fails immediately here. Connection strings ported from ADO.NET, ODBC, or pyodbc usually need these substitutions:
+
+| Keyword in other drivers | mssql-python equivalent |
+| --- | --- |
+| `Data Source` | `Server`, or its `addr` and `address` aliases |
+| `Initial Catalog` | `Database` |
+| `User ID` | `UID` |
+| `Password` | `PWD` |
+| `Connection Timeout`, `Connect Timeout`, `Timeout`, `Login Timeout` | The `timeout` parameter of `connect()`. For more information, see [Connection timeout](#connection-timeout). |
+| `Application Name`, `APP` | Supported. The driver adds its own name to the start of your value. For more information, see [Application name](#application-name). |
+| `Pooling`, `Max Pool Size` | None. Configure pooling in code. For more information, see [Connection pooling](connection-pooling.md). |
+| `Workstation ID`, `WSID` | None. Remove the keyword from the connection string. |
+| `MultipleActiveResultSets`, `MARS_Connection` | None. Remove the keyword. To run queries concurrently, use separate connections. For more information, see [Multiple cursors](cursor-management.md#multiple-cursors). |
+
+The driver sets `Driver` itself, so it reports a reserved keyword error for `Driver` instead of an unknown keyword error.
+
 ## Related content
 
 - [Build connection strings programmatically](build-connection-strings.md)
 - [Install mssql-python](installation.md)
-- [Microsoft Entra authentication](entra-authentication.md)
-- [Connection pooling](connection-pooling.md)
-- [Connection management](connection-management.md)
+- [Microsoft Entra authentication with mssql-python](entra-authentication.md)
+- [Connection pooling with mssql-python](connection-pooling.md)
+- [Manage connections with mssql-python](connection-management.md)

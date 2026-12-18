@@ -1,8 +1,8 @@
 ---
 title: "SqlToolsVSNativeHelpers"
 description: "SqlToolsVSNativeHelpers"
-author: markingmyname
-ms.author: maghan
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.date: "03/17/2017"
 ms.service: sql
 ms.topic: "reference"
@@ -22,7 +22,6 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, LPVOID /*lpReserved*/)
 ## Return Value  
  A Boolean value, **True** if the DLL entry point initialized properly, otherwise **False**.  
   
-## See Also  
- [FrameWindowVisible](../relational-databases/sqltoolsvsnativehelpers-framewindowvisible.md)  
-  
-  
+## Related content
+
+- [SqlToolsVSNativeHelpers - FrameWindowVisible](sqltoolsvsnativehelpers-framewindowvisible.md)

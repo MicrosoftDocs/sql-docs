@@ -3,7 +3,8 @@ title: Use mssql-python with Flask
 description: Learn how to build web applications with Flask and mssql-python for Microsoft SQL and Azure SQL database access.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/17/2026
+ms.reviewer: vanto
+ms.date: 11/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -20,7 +21,7 @@ Flask is a lightweight Python web framework that gives you full control over app
 - The `mssql-python` and `flask` packages. Install both with `pip install flask mssql-python`.
 - [!INCLUDE [prereq-linux-macos](includes/prereq-linux-macos.md)]
 
-[!INCLUDE [prereq-create-sql-database](includes/prereq-create-sql-database.md)]
+[!INCLUDE [prereq-create-sql-database](../../../includes/paragraph-content/prereq-create-sql-database.md)]
 
 The examples in this article use the **AdventureWorksLT** sample database, specifically the `SalesLT.Product` table. If you don't have AdventureWorksLT installed, see [AdventureWorks sample databases](/sql/samples/adventureworks-install-configure).
 
@@ -333,11 +334,11 @@ Each endpoint returns JSON. You can also open `http://localhost:5000/products` i
 
 ## Connection pooling
 
-Without connection pooling, each request opens and closes a TCP connection to Microsoft SQL, which adds latency. Connection pooling keeps a set of idle connections ready for reuse. To enable connection pooling call `mssql_python.pooling()` once at module level. With pooling enabled, `conn.close()` in the `close_db` teardown returns the connection to the pool instead of closing it.
+Connection pooling is enabled by default and keeps idle connections ready for reuse. Call `mssql_python.pooling()` once at module level before opening connections to change the pool size or idle timeout. With pooling enabled, `conn.close()` in the `close_db` teardown returns the connection to the pool instead of closing the physical connection.
 
 ### Enable connection pooling
 
-Enable pooling by calling `mssql_python.pooling()` at module level before any connections are opened:
+Configure pooling by calling `mssql_python.pooling()` at module level before any connections are opened:
 
 ```python
 # database.py with connection pooling
@@ -350,10 +351,14 @@ mssql_python.pooling(max_size=20, idle_timeout=300)
 def get_db():
     """Get a database cursor with connection pooling."""
     if "db_conn" not in g:
-        g.db_conn = mssql_python.connect(get_connection_string())
+        g.db_conn = mssql_python.connect(get_connection_string(), timeout=30)
         g.db_cursor = g.db_conn.cursor()
     return g.db_cursor
 ```
+
+With the default `msodbcsql18` provider, `timeout=30` sets the login timeout and supplies a temporary native connection-operation timeout during pooled-connection validation, in seconds. If validation fails, the driver discards the connection and attempts a replacement. Multiple validation operations, cleanup, and replacement can take longer than the configured value. This setting isn't an overall connection-checkout or request deadline, and it doesn't set a query timeout.
+
+The opt-in `mssql-odbc` provider applies the same timeout to each request when it resets a pooled connection. When it cancels a request, it waits separately for the cancellation to finish, so the total wait can be longer than the timeout. For more information, see [Native provider supported features](mssql-odbc-provider.md#supported-features).
 
 ## Error handling
 
@@ -526,8 +531,8 @@ test_app.py ....                                       [100%]
 
 ## Related content
 
-- [Connection management](connection-management.md)
-- [Connection pooling](connection-pooling.md)
-- [Error handling](error-handling.md)
-- [FastAPI integration](fastapi-integration.md)
-- [Microsoft Entra authentication](entra-authentication.md)
+- [Manage connections with mssql-python](connection-management.md)
+- [Connection pooling with mssql-python](connection-pooling.md)
+- [Error handling and SQLSTATE codes for mssql-python](error-handling.md)
+- [Use mssql-python with FastAPI](fastapi-integration.md)
+- [Microsoft Entra authentication with mssql-python](entra-authentication.md)

@@ -3,7 +3,7 @@ title: "sys.sp_add_trusted_assembly (Transact-SQL)"
 description: Adds an assembly to the list of trusted assemblies for the server.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -71,4 +71,4 @@ EXECUTE sp_add_trusted_assembly 0x8893AD6D78D14EE43DF482E2EAD44123E3A0B684A8873C
 - [CREATE ASSEMBLY (Transact-SQL)](../../t-sql/statements/create-assembly-transact-sql.md)
 - [Server configuration: clr strict security](../../database-engine/configure-windows/clr-strict-security.md)
 - [sys.assemblies (Transact-SQL)](../system-catalog-views/sys-assemblies-transact-sql.md)
-- [sys.dm_clr_loaded_assemblies (Transact-SQL)](../system-dynamic-management-views/sys-dm-clr-loaded-assemblies-transact-sql.md)
+- [sys.dm_clr_loaded_assemblies (Transact-SQL)](../system-dynamic-management-objects/sys-dm-clr-loaded-assemblies-transact-sql.md)

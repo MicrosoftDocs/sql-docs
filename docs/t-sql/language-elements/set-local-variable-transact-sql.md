@@ -1,8 +1,8 @@
 ---
 title: "SET @local_variable (Transact-SQL)"
 description: Sets the specified local variable, previously created by using the DECLARE statement, to the specified value.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 05/07/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -16,12 +16,12 @@ helpviewer_keywords:
   - "local variables [SQL Server]"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 
 # SET @local_variable (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Sets the specified local variable, previously created by using the `DECLARE @local_variable` statement, to the specified value.
 
@@ -54,7 +54,7 @@ SET
 }
 ```
 
-Syntax for Azure Synapse Analytics and Parallel Data Warehouse and [!INCLUDE [fabric](../../includes/fabric.md)]:
+Syntax for Azure Synapse Analytics and [!INCLUDE [fabric](../../includes/fabric.md)]:
 
 ```syntaxsql
 SET @local_variable { = | += | -= | *= | /= | %= | &= | ^= | |= } expression
@@ -223,6 +223,11 @@ GO
 
 The following example creates a local variable named `@state` and uses the local variable in a `SELECT` statement to find the first name (`FirstName`) and family name (`LastName`) of all employees who live in the state of `Oregon`.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
 GO
@@ -368,7 +373,7 @@ DECLARE @p AS Point = CONVERT (Point, '');
 SET @p.SetXY (22, 23);
 ```
 
-## Examples: Azure Synapse Analytics and Analytics Platform System (PDW)
+## Examples: Azure Synapse Analytics
 
 [!INCLUDE [article-uses-adventureworks](../../includes/article-uses-adventureworks.md)]
 
@@ -438,7 +443,7 @@ FROM sys.tables;
 
 ## Related content
 
-- [Compound Operators (Transact-SQL)](compound-operators-transact-sql.md)
+- [Compound operators (Transact-SQL)](compound-operators-transact-sql.md)
 - [DECLARE @local_variable (Transact-SQL)](declare-local-variable-transact-sql.md)
 - [EXECUTE (Transact-SQL)](execute-transact-sql.md)
 - [SELECT (Transact-SQL)](../queries/select-transact-sql.md)

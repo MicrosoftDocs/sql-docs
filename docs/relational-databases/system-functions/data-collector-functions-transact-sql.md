@@ -1,8 +1,8 @@
 ---
 title: "Data Collector Functions  (Transact-SQL)"
 description: "Data Collector Functions  (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/03/2017"
 ms.service: sql
 ms.subservice: system-objects
@@ -35,10 +35,9 @@ dev_langs:
     :::column-end:::
 :::row-end:::
 
-## See Also  
- [Data Collection](../../relational-databases/data-collection/data-collection.md)   
- [Data Collector Stored Procedures &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/data-collector-stored-procedures-transact-sql.md)   
- [Data Collector Views &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/data-collector-views-transact-sql.md)   
- [Management Data Warehouse Stored Procedures &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/management-data-warehouse-stored-procedures-transact-sql.md)  
-  
-  
+## Related content
+
+- [Data collection](../data-collection/data-collection.md)
+- [Data collector stored procedures (Transact-SQL)](../system-stored-procedures/data-collector-stored-procedures-transact-sql.md)
+- [Data Collector Views (Transact-SQL)](../system-catalog-views/data-collector-views-transact-sql.md)
+- [Management Data Warehouse stored procedures (Transact-SQL)](../system-stored-procedures/management-data-warehouse-stored-procedures-transact-sql.md)

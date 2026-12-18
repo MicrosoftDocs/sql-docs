@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_addlinkedsrvlogin (Transact-SQL)"
 description: Creates or updates a mapping between a login on the local instance of SQL Server and a security account on a remote server.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -176,6 +176,6 @@ WHERE s.is_linked = 1;
 ## Related content
 
 - [Linked Servers Catalog Views (Transact-SQL)](../system-catalog-views/linked-servers-catalog-views-transact-sql.md)
-- [sp_addlinkedserver (Transact-SQL)](sp-addlinkedserver-transact-sql.md)
-- [sp_droplinkedsrvlogin (Transact-SQL)](sp-droplinkedsrvlogin-transact-sql.md)
+- [sys.sp_addlinkedserver (Transact-SQL)](sp-addlinkedserver-transact-sql.md)
+- [sys.sp_droplinkedsrvlogin (Transact-SQL)](sp-droplinkedsrvlogin-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

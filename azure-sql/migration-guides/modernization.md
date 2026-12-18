@@ -1,8 +1,8 @@
 ---
 title: Migrating SQL Server Workloads FAQ
 description: Frequently Asked Questions about migrating from SQL Server to Azure SQL, and modernizing the data platform
-author: rwestMSFT
-ms.author: randolphwest
+author: bluefooted
+ms.author: pamela
 ms.reviewer: dmarinkovic
 ms.date: 06/22/2026
 ms.service: azure-sql-database
@@ -88,7 +88,7 @@ Once your SQL Server has reached the end of support stage, you have several [mod
 
 Backward compatibility is provided via [compatibility levels](../managed-instance/transact-sql-tsql-differences-sql-server.md#compatibility-levels) and [database compatibility level](/sql/relational-databases/databases/view-or-change-the-compatibility-level-of-a-database) settings. Tools like the [SQL Server migration component in SQL Server Management Studio](/ssms/migrate-sql-server-component) help you identify possible incompatibilities.
 
-Whenever a Platform as a service (PaaS) solution doesn't fit your workload, Azure SQL Virtual Machines provide the possibility to do an as-is migration. To learn more, review [Extended Security Updates for SQL Server on Azure VMs](/azure/azure-sql/virtual-machines/windows/extended-security-updates-sql-vm).
+Whenever a platform as a service (PaaS) solution doesn't fit your workload, Azure SQL Virtual Machines provide the possibility to do an as-is migration. To learn more, review [Extended Security Updates for SQL Server on Azure VMs](/azure/azure-sql/virtual-machines/windows/extended-security-updates-sql-vm).
 
 If you move your SQL Server 2014 workloads to an Azure VM, you can get [free extended security updates](../virtual-machines/windows/extended-security-updates-sql-vm.md) for significant savings. The pay structure for Extended Security Updates (ESUs) has changed starting with the SQL Server 2016 version. To learn more, see [Changes to ESU pay structure](/sql/sql-server/end-of-support/sql-server-extended-security-updates#changes-for-sql-server-2016-esus). 
 
@@ -184,7 +184,7 @@ SQL Managed Instance provides the possibility to [configure a license-free stand
 
 Yes. You can [centrally manage your Azure Hybrid Benefit](/azure/cost-management-billing/scope-level/overview-azure-hybrid-benefit-scope) for SQL Server across the scope of an entire Azure subscription or overall billing account. This feature is currently in preview.
 
-#### If I move some of SQL Servers, my workloads to SQL Managed Instance and leave some workloads on-premises, can I manage all my SQL licenses in one place?
+#### If I move some of my SQL Server instances and workloads to SQL Managed Instance and leave some workloads on-premises, can I manage all my SQL licenses in one place?
 
 You can [centrally manage your licenses](/azure/cost-management-billing/scope-level/overview-azure-hybrid-benefit-scope) that are covered by Azure Hybrid Benefit for SQL Server across the scope of an entire Azure subscription or overall billing account. This data can be combined with an overview maintained by your licensing partner/procurement department or obtaining licensing information by creating your own [custom licensing overview](https://techcommunity.microsoft.com/blog/azuresqlblog/getting-insights-into-the-utilization-of-sql-server-licenses-on-azure-to-optimiz/2051320). Your licenses must be used either on-premises or in the cloud, but you have 180 days of concurrent use rights while migrating servers.
 

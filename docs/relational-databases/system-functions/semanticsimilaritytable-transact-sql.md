@@ -1,9 +1,9 @@
 ---
 title: "semanticsimilaritytable (Transact-SQL)"
 description: Returns a table of zero, one, or more rows for documents whose content is semantically similar to a specified document.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 07/24/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -90,8 +90,8 @@ You can't query across columns for similar documents. The `SEMANTICSIMILARITYTAB
 
 For information and status about semantic similarity extraction and population, query the following dynamic management views:
 
-- [sys.dm_db_fts_index_physical_stats](../system-dynamic-management-views/sys-dm-db-fts-index-physical-stats-transact-sql.md)
-- [sys.dm_fts_semantic_similarity_population](../system-dynamic-management-views/sys-dm-fts-semantic-similarity-population-transact-sql.md)
+- [sys.dm_db_fts_index_physical_stats](../system-dynamic-management-objects/sys-dm-db-fts-index-physical-stats-transact-sql.md)
+- [sys.dm_fts_semantic_similarity_population](../system-dynamic-management-objects/sys-dm-fts-semantic-similarity-population-transact-sql.md)
 
 ## Permissions
 

@@ -3,7 +3,7 @@ title: "Setup Alerts and Notifications in Azure Portal"
 description: Use the Azure portal to create Azure SQL Managed Instance alerts, which can trigger notifications or automation when the conditions you specify are met.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: mathoma, urmilano
+ms.reviewer: urmilano
 ms.date: 08/26/2025
 ms.service: azure-sql-managed-instance
 ms.subservice: performance
@@ -78,7 +78,7 @@ The following SQL managed instance metrics are available for alerting configurat
 
 1. Select **Metrics** menu item in the Monitoring section.
 
-1. On the **Metric** dropdown list, select one of the metrics you wish to set up your alert on (Storage space used is shown in the example).
+1. On the **Metric** dropdown list, select the metric you want to set up an alert for (Storage space used is shown in the example).
 
 1. Use **Aggregation** to select the aggregation period - average, minimum, or maximum reached in the given time period (Avg, Min, or Max).
 

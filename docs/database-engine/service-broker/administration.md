@@ -1,9 +1,9 @@
 ---
 title: "Administration (Service Broker)"
 description: "This section describes the tasks that are involved in administering a database that hosts a Service Broker application."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: maghan
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 08/29/2025
 ms.service: sql
 ms.subservice: configuration

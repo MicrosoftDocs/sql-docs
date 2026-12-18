@@ -1,9 +1,9 @@
 ---
 title: SQL Projects Extensibility
 description: "Customize SQL project deployments with deployment contributors."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: drskwier, maghan
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: drskwier
 ms.date: 05/22/2025
 ms.service: sql
 ms.subservice: sql-database-projects
@@ -62,7 +62,7 @@ When integrating deployment contributors with **SqlPackage** in automation pipel
 
 ## Related content
 
-- [Extending the Database Features](../../../ssdt/extending-the-database-features.md)
+- [Extending the database features](../../../ssdt/extending-the-database-features.md)
 - [Tutorial: Create and deploy a SQL project](../tutorials/create-deploy-sql-project.md)
 - [SqlPackage Publish parameters, properties, and SQLCMD variables](../../sqlpackage/sqlpackage-publish.md)
 - [Code analysis rules extensibility overview](code-analysis-extensibility.md)

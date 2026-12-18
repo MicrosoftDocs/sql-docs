@@ -3,6 +3,7 @@ title: Handle Decimal and Money Values in mssql-python
 description: Learn how to work with decimal, numeric, and money data types for accurate financial calculations using the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
+ms.reviewer: vanto
 ms.date: 07/16/2026
 ms.service: sql
 ms.subservice: connectivity
@@ -528,6 +529,6 @@ print(subtotal / 3)  # 6855.206866666666666666666667 (28 significant digits)
 
 ## Related content
 
-- [Data type mappings](data-type-mappings.md)
-- [Custom type converters](custom-type-converters.md)
-- [Transaction management](transaction-management.md)
+- [Data type mappings for mssql-python](data-type-mappings.md)
+- [Custom type converters with mssql-python](custom-type-converters.md)
+- [Transaction management with mssql-python](transaction-management.md)

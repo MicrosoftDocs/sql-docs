@@ -1,8 +1,8 @@
 ---
 title: "SqlXmlParameter Object (SQLXML)"
 description: Learn about the properties supported by the SqlXmlParameter object, a SQLXML Managed Class.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: xml
@@ -25,9 +25,8 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
  Value  
  The value of the parameter. For a working sample, see [Executing SQL Queries &#40;SQLXML Managed Classes&#41;](../../../relational-databases/sqlxml-annotated-xsd-schemas-xpath-queries/net-framework-classes/executing-sql-queries-sqlxml-managed-classes.md).  
   
-## See Also  
- [SqlXmlCommand Object &#40;SQLXML Managed Classes&#41;](../../../relational-databases/sqlxml-annotated-xsd-schemas-xpath-queries/net-framework-classes/sqlxml-managed-classes-sqlxmlcommand-object.md)   
- [SqlXmlAdapter Object &#40;SQLXML Managed Classes&#41;](../../../relational-databases/sqlxml-annotated-xsd-schemas-xpath-queries/net-framework-classes/sqlxml-managed-classes-sqlxmladapter-object.md)   
- [Accessing SQLXML Functionality in the .NET Environment](../../../relational-databases/sqlxml-annotated-xsd-schemas-xpath-queries/net-framework-classes/accessing-sqlxml-functionality-in-the-net-environment.md)  
-  
-  
+## Related content
+
+- [SQLXML Managed Classes - SqlXmlCommand Object](sqlxml-managed-classes-sqlxmlcommand-object.md)
+- [SQLXML Managed Classes - SqlXmlAdapter Object](sqlxml-managed-classes-sqlxmladapter-object.md)
+- [Accessing SQLXML Functionality in the .NET Environment](accessing-sqlxml-functionality-in-the-net-environment.md)

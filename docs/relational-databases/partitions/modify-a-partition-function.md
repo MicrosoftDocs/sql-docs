@@ -1,8 +1,8 @@
 ---
 title: "Modify a partition function"
 description: Modify a partition function
-author: VanMSFT
-ms.author: vanto
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.date: "4/22/2022"
 ms.service: sql
 ms.topic: how-to
@@ -39,8 +39,11 @@ Table partitioning is also available in dedicated SQL pools in Azure Synapse Ana
   
 -   All filegroups that are affected by ALTER PARTITION FUNCTION must be online.  
   
-##  <a name="Permissions"></a> Permissions  
- Any one of the following permissions can be used to execute ALTER PARTITION FUNCTION:  
+<a id="Permissions"></a>
+
+## Permissions
+
+Any one of the following permissions can be used to execute ALTER PARTITION FUNCTION:  
   
 -   ALTER ANY DATASPACE permission. This permission defaults to members of the **sysadmin** fixed server role and the **db_owner** and **db_ddladmin** fixed database roles.  
   
@@ -138,12 +141,9 @@ ORDER BY PartitionFunction, PartitionScheme, SchemaName, PartitionedTable;
   
 1. In the **Delete Object** dialog box, ensure that the correct partition function is selected, and then select **OK**. 
 
-## Next steps
-
-Learn more about related concepts in the following articles:
+## Related content
 
 - [Partitioned tables and indexes](partitioned-tables-and-indexes.md)
 - [Create partitioned tables and indexes](create-partitioned-tables-and-indexes.md)
-- [ALTER PARTITION FUNCTION &#40;Transact-SQL&#41;](../../t-sql/statements/alter-partition-function-transact-sql.md)
+- [ALTER PARTITION FUNCTION (Transact-SQL)](../../t-sql/statements/alter-partition-function-transact-sql.md)
 - [Partitioning tables in dedicated SQL pool](/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-tables-partition)
-

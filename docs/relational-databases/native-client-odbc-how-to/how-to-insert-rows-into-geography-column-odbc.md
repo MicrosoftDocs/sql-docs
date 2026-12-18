@@ -1,15 +1,15 @@
 ---
 title: "How to: Insert Rows into Geography Column (ODBC)"
 description: "How to: Insert Rows into Geography Column (ODBC)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client
 ms.topic: "reference"
 ---
 # How to: Insert Rows into Geography Column (ODBC)
-[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics PDW](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE[SQL Server Azure SQL Database Synapse Analytics](../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
   This sample inserts two rows into a table with a geography column from a WellKnownBinary (WKB) using 2 different bindings (SQLCCHAR and SQLCBINARY). Then it selects one row from that table and uses ::STAsText() to display it.The WKB is 0x01010000000700ECFAD03A4C4001008000B5DF07C0 and the application prints to the console: POINT(56.4595 -2.9842).  
   
@@ -30,10 +30,9 @@ ms.topic: "reference"
   
  The third ( [!INCLUDE[tsql](../../includes/tsql-md.md)]) code listing deletes the table used by this sample.  
   
-```sql
-use tempdb  
-GO  
-  
+ Connect to a sample or test database, and then run the code sample. You will likely need to change the `szDSN` to connect to a different server and database.
+
+```sql 
 IF EXISTS (SELECT name FROM sysobjects WHERE name = 'SpatialSample')  
    DROP TABLE SpatialSample  
   
@@ -204,10 +203,7 @@ int main() {
 }  
 ```  
   
-```sql
-use tempdb  
-GO  
-  
+```sql  
 IF EXISTS (SELECT name FROM sysobjects WHERE name = 'SpatialSample')  
    DROP TABLE SpatialSample  
 GO  

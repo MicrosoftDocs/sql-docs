@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_db_mirroring_connections (Transact-SQL)"
 description: sys.dm_db_mirroring_connections returns a row for each connection established for database mirroring.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 06/12/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -78,5 +78,5 @@ Returns a row for each connection established for database mirroring.
 
 ## Related content
 
-- [System dynamic management views](system-dynamic-management-objects.md)
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
 - [Monitoring Database Mirroring (SQL Server)](../../database-engine/database-mirroring/monitoring-database-mirroring-sql-server.md)

@@ -1,8 +1,8 @@
 ---
 title: "Use the WMI Provider for Configuration Management"
 description: Learn about the WMI Provider for Configuration Management, including binding, specifying a connection string, and permissions/server authentication.
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/12/2019"
 ms.service: sql
 ms.subservice: wmi
@@ -71,7 +71,6 @@ gwmi -ns 'root\Microsoft\SqlServer' __NAMESPACE | ? {$_.name -match 'ComputerMan
   
  Security certificates are supported by the WMI Provider for Configuration Management. For more information about certificates, see [Encryption Hierarchy](../../relational-databases/security/encryption/encryption-hierarchy.md).  
   
-## See Also  
- [SQL Server Configuration Manager](../../relational-databases/sql-server-configuration-manager.md)  
-  
-  
+## Related content
+
+- [SQL Server Configuration Manager](../../tools/configuration-manager/sql-server-configuration-manager.md)

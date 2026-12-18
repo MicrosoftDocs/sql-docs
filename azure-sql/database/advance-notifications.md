@@ -4,7 +4,7 @@ titleSuffix: Azure SQL Database
 description: Learn how to configure advance notifications before planned maintenance windows in Azure SQL Database.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: scottkim, urosmil, mathoma
+ms.reviewer: scottkim, urosmil
 ms.date: 06/19/2024
 ms.service: azure-sql-database
 ms.subservice: service-overview
@@ -73,7 +73,7 @@ The following table shows the general information notifications you might receiv
 |Status|Description|
 |:---|:---|
 |**Planned**| Received 24 hours prior to the maintenance event. Maintenance is planned on DATE between 5pm - 8am<sup>1</sup> (local time) in region *region_name*. |
-|**InProgress** | Maintenance for database(s) in region *region_name* is starting. | 
+|**InProgress** | Maintenance for database(s) in region *region_name* is starting. | 
 |**Complete** | Maintenance of database(s) in region *region_name* is complete. |
 
 <sup>1</sup> Start and end time depend on the selected [maintenance window](maintenance-window.md). 
@@ -89,7 +89,9 @@ The following table shows additional notifications that might be sent while main
 
 While Advance Notifications can be sent to any email address, Azure subscription role-based access control (RBAC) policy determines who can access the links in the email. Querying resource graph is covered by [Azure RBAC](/azure/role-based-access-control/overview) access management.  To enable read access, each recipient should have resource group level read access. For more information, see [Steps to assign an Azure role](/azure/role-based-access-control/role-assignments-steps).
 
-## Retrieve the list of impacted resources
+<a id="retrieve-the-list-of-impacted-resources"></a>
+
+## Retrieve the list of affected resources
 
 [Azure Resource Graph](/azure/governance/resource-graph/overview) is an Azure service designed to extend Azure Resource Management. The Azure Resource Graph Explorer provides efficient and performant resource exploration. You can query at scale across a given set of subscriptions, so that you can effectively govern your environment.
 
@@ -116,7 +118,7 @@ In Azure Resource Graph (ARG) explorer, you might find values for the status of 
 |Status|Description|
 |:---|:---|
 |**Pending**|- Maintenance is planned on upcoming date.<br/> - Previously planned maintenance was rescheduled and is waiting to start in the next window.</br> - Maintenance started but didn't complete in previous window and will continue in the next one. |
-|**InProgress** | Maintenance for resource *region_name* is starting or is in progress. | 
+|**InProgress** | Maintenance for resource *region_name* is starting or is in progress. | 
 |**Completed** | Maintenance for resource *region_name* is complete. |
 |**NoUpdatesPending** | Previously planned maintenance for resource *region_name* is canceled and will be rescheduled for later. |
 |**RetryLater** | Planned maintenance for resource *region_name* has started but couldn't progress to the end and will continue in next maintenance window. |

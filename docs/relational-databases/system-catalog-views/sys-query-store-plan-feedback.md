@@ -1,8 +1,8 @@
 ---
 title: "sys.query_store_plan_feedback (Transact-SQL)"
 description: "The sys.query_store_plan_feedback system view contains information about Query Store tuning via memory grant, CE, and DOP feedback."
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.reviewer: derekw
 ms.date: 05/26/2026
 ms.service: sql
@@ -64,4 +64,3 @@ Requires the `VIEW DATABASE PERFORMANCE STATE` permission on the database.
 - [sys.query_store_query (Transact-SQL)](sys-query-store-query-transact-sql.md)
 - [Monitor performance by using the Query Store](../performance/monitoring-performance-by-using-the-query-store.md)
 - [Best practices for monitoring workloads with Query Store](../performance/best-practice-with-the-query-store.md)
-

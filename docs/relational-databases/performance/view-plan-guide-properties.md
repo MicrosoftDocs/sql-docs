@@ -1,8 +1,8 @@
 ---
 title: "View Plan Guide Properties"
 description: Learn how to view the properties of plan guides in SQL Server by using SQL Server Management Studio or Transact-SQL.
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: performance
@@ -18,25 +18,14 @@ helpviewer_keywords:
 # View Plan Guide Properties
 [!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-fabricsqldb.md)]
   You can view the properties of plan guides in [!INCLUDE[ssnoversion](../../includes/ssnoversion-md.md)] by using [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)] or [!INCLUDE[tsql](../../includes/tsql-md.md)]  
-  
- **In This Topic**  
-  
--   **Before you begin:**  
-  
-     [Security](#Security)  
-  
--   **To view the properties of plan guides, using:**  
-  
-     [SQL Server Management Studio](#SSMSProcedure)  
-  
-     [Transact-SQL](#TsqlProcedure)  
-  
-##  <a name="BeforeYouBegin"></a> Before You Begin  
-  
-###  <a name="Security"></a> Security  
-  
-####  <a name="Permissions"></a> Permissions  
- The visibility of the metadata in catalog views is limited to securables that either a user owns or on which the user has been granted some permission.  
+
+<a id="BeforeYouBegin"></a>
+<a id="Security"></a>
+<a id="Permissions"></a>
+
+## Permissions
+
+The visibility of the metadata in catalog views is limited to securables that either a user owns or on which the user has been granted some permission.  
   
 ##  <a name="SSMSProcedure"></a> Using SQL Server Management Studio  
   
@@ -89,9 +78,12 @@ helpviewer_keywords:
   
 3.  Copy and paste the following example into the query window and click **Execute**.  
   
-    ```  
+    > [!NOTE]
+    > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
+    ```sql  
     -- If a plan guide named "Guide1" already exists in the AdventureWorks2022 database, delete it.  
-    USE AdventureWorks2022;  
+    USE [AdventureWorks2022];  
     GO  
     IF OBJECT_ID(N'Guide1') IS NOT NULL  
        EXEC sp_control_plan_guide N'DROP', N'Guide1';  

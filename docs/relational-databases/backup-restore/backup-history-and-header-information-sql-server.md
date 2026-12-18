@@ -1,8 +1,8 @@
 ---
 title: "Backup history & header"
 description: The msdb database stores SQL Server backup and restore operation history of a server instance. Learn about Transact-SQL statements that access backup history.
-author: MashaMSFT
-ms.author: mathoma
+author: dnethi
+ms.author: dinethi
 ms.date: "12/17/2019"
 ms.service: sql
 ms.subservice: backup-restore
@@ -37,25 +37,7 @@ helpviewer_keywords:
   
 > [!IMPORTANT]  
 >  To manage the risk of losing recent changes to your backup and restore history, back up **msdb** frequently. For information about which of the system databases you must back up, see [Back Up and Restore of System Databases &#40;SQL Server&#41;](../../relational-databases/backup-restore/back-up-and-restore-of-system-databases-sql-server.md).  
-  
- **In This Topic:**  
-  
--   [Backup and Restore History Tables](#BnRHistoryTables)  
-  
--   [Transact-SQL Statements for Accessing Backup History](#TsqlStatementsForBackupHistory)  
-  
--   [Database and Transaction Log Files](#ListDbTlogFiles)  
-  
--   [Media-Header Information](#MediaHeader)  
-  
--   [Backup-Header Information](#BackupHeader)  
-  
--   [Comparison of Media-Header and Backup-Header Information](#CompareMediaHeaderBackupHeader)  
-  
--   [Backup Verification](#Verification)  
-  
--   [Related Tasks](#RelatedTasks)  
-  
+
 ##  <a name="BnRHistoryTables"></a> Backup and Restore History Tables  
  This section introduces the history tables that store backup and restore metadata in the **msdb** system database.  
   
@@ -185,11 +167,10 @@ helpviewer_keywords:
   
 -   <xref:Microsoft.SqlServer.Management.Smo.Restore.SqlVerify%2A> (SMO)  
   
-## See Also  
- [BACKUP &#40;Transact-SQL&#41;](../../t-sql/statements/backup-transact-sql.md)   
- [Media Sets, Media Families, and Backup Sets &#40;SQL Server&#41;](../../relational-databases/backup-restore/media-sets-media-families-and-backup-sets-sql-server.md)   
- [Backup Devices &#40;SQL Server&#41;](../../relational-databases/backup-restore/backup-devices-sql-server.md)   
- [Mirrored Backup Media Sets &#40;SQL Server&#41;](../../relational-databases/backup-restore/mirrored-backup-media-sets-sql-server.md)   
- [Possible Media Errors During Backup and Restore &#40;SQL Server&#41;](../../relational-databases/backup-restore/possible-media-errors-during-backup-and-restore-sql-server.md)  
-  
-  
+## Related content
+
+- [BACKUP (Transact-SQL)](../../t-sql/statements/backup-transact-sql.md)
+- [Media sets, media families, and backup sets (SQL Server)](media-sets-media-families-and-backup-sets-sql-server.md)
+- [Backup Devices (SQL Server)](backup-devices-sql-server.md)
+- [Mirrored Backup Media Sets (SQL Server)](mirrored-backup-media-sets-sql-server.md)
+- [Possible Media Errors During Backup and Restore (SQL Server)](possible-media-errors-during-backup-and-restore-sql-server.md)

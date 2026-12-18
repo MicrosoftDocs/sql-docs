@@ -1,8 +1,8 @@
 ---
 title: "Introduction to Using XPath Queries (SQLXML)"
 description: Learn the basics of using XPath queries in SQLXML 4.0.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/17/2017"
 ms.service: sql
 ms.subservice: xml
@@ -111,7 +111,6 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
   
 -   XPath can contain characters such as < or & that have special meanings in XML (and template is an XML document). You must escape these characters using XML &-encoding, or specify the XPath in the URL.  
   
-## See Also  
- [Using XPath Queries in SQLXML 4.0](../../relational-databases/sqlxml-annotated-xsd-schemas-xpath-queries/using-xpath-queries-in-sqlxml-4-0.md)  
-  
-  
+## Related content
+
+- [Using XPath Queries in SQLXML 4.0](using-xpath-queries-in-sqlxml-4-0.md)

@@ -1,8 +1,8 @@
 ---
 title: "avg Function (XQuery)"
 description: Learn about the XQuery function avg() that returns the average of a specified sequence of numbers.
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "08/09/2016"
 ms.service: sql
 ms.subservice: xml
@@ -59,7 +59,6 @@ fn:avg($arg as xdt:anyAtomicType*) as xdt:anyAtomicType?
   
 -   Sequences that mix types across base type boundaries are not supported.  
   
-## See Also  
- [XQuery Functions against the xml Data Type](../xquery/xquery-functions-against-the-xml-data-type.md)  
-  
-  
+## Related content
+
+- [XQuery Functions against the xml Data Type](xquery-functions-against-the-xml-data-type.md)

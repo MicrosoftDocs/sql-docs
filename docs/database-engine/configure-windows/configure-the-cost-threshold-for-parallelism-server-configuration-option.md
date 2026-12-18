@@ -1,8 +1,8 @@
 ---
 title: "Server configuration: cost threshold for parallelism"
 description: Learn about the cost threshold for parallelism option. See how its value affects whether SQL Server runs parallel plans for queries, and find out how to set it.
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: 08/25/2025
 ms.service: sql
 ms.subservice: configuration
@@ -108,10 +108,10 @@ The setting takes effect immediately without restarting the server.
 
 ## Related content
 
-- [Configure Parallel Index Operations](../../relational-databases/indexes/configure-parallel-index-operations.md)
+- [Configure parallel index operations](../../relational-databases/indexes/configure-parallel-index-operations.md)
 - [Query hints (Transact-SQL)](../../t-sql/queries/hints-transact-sql-query.md)
 - [ALTER WORKLOAD GROUP (Transact-SQL)](../../t-sql/statements/alter-workload-group-transact-sql.md)
-- [affinity mask (server configuration option)](affinity-mask-server-configuration-option.md)
+- [Server configuration: affinity mask](affinity-mask-server-configuration-option.md)
 - [RECONFIGURE (Transact-SQL)](../../t-sql/language-elements/reconfigure-transact-sql.md)
 - [Server configuration options](server-configuration-options-sql-server.md)
-- [sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)

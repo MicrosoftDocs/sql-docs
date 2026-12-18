@@ -1,9 +1,9 @@
 ---
 title: "T-SQL Tutorial: Configure permissions on db objects"
 description: This lesson shows you how to configure permissions and create a view and a stored procedure as the object.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 04/19/2023
 ms.service: sql
 ms.subservice: t-sql
@@ -12,11 +12,11 @@ ms.custom:
   - ignite-2025
 helpviewer_keywords:
   - "database permissions"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # Lesson 2: Configure permissions on database objects
 
-[!INCLUDE[sql-asdb-asdbmi-pdw-fabricsqldb](../includes/applies-to-version/sql-asdb-asdbmi-pdw-fabricsqldb.md)]
+[!INCLUDE[sql-asdb-asdbmi-fabricsqldb](../includes/applies-to-version/sql-asdb-asdbmi-fabricsqldb.md)]
 
 > [!NOTE]  
 > The [Get Started Querying with Transact-SQL](/training/paths/get-started-querying-with-transact-sql/) learning path provides more in-depth content, along with practical examples.
@@ -56,6 +56,9 @@ By default, administrators on your computer have full access to [!INCLUDE[ssNoVe
 
 In a Query Editor window of [!INCLUDE[ssManStudioFull](../includes/ssmanstudiofull-md.md)], type and execute the following code replacing `computer_name` with the name of your computer. `FROM WINDOWS` indicates that Windows authenticates the user. The optional `DEFAULT_DATABASE` argument connects `Mary` to the `TestData` database, unless the connection string indicates another database. This statement introduces the semicolon as an optional termination for a [!INCLUDE[tsql](../includes/tsql-md.md)] statement.
 
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../includes/fabric-sqldb.md)], Windows logins are not supported. Use Microsoft Entra ID logins instead, for example, `CREATE USER [Mary@contoso.com] FROM EXTERNAL PROVIDER`. For more information, see [CREATE USER (Transact-SQL)](statements/create-user-transact-sql.md?view=azuresqldb-current&preserve-view=true).
+
 ```sql
 CREATE LOGIN [computer_name\Mary]
     FROM WINDOWS
@@ -72,7 +75,7 @@ This authorizes a user name `Mary`, authenticated by your computer, to access th
 
 The `Mary` account now has access to this instance of [!INCLUDE[ssNoVersion](../includes/ssnoversion-md.md)], but doesn't have permission to access the databases. The account doesn't even have access to the default database `TestData` until you authorize the account as a database user.
 
-To grant `Mary` access, switch to the `TestData` database, and then use the CREATE USER statement to map the login to a user named `Mary`.
+To grant `Mary` access, switch to the `TestData` database, and then use the `CREATE USER` statement to map the login to a user named `Mary`.
 
 ### Create a user in a database
 
@@ -110,7 +113,7 @@ In this scenario, Mary can only access the `Products` table by using the stored 
 
 You must have EXECUTE permission to execute a stored procedure. You must have SELECT, INSERT, UPDATE, and DELETE permissions to access and change data. The GRANT statement is also used for other permissions, such as permission to create tables.
 
-## Next steps
+## Next step
 
 The next article teaches you how to remove database objects you created in the other lessons.
 

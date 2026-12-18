@@ -1,9 +1,9 @@
 ---
 title: Configure Last Writer Conflict Detection & Resolution
 description: Describes how to configure last writer conflict detection and resolution for peer-to-peer replication.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: vanto
 ms.date: 09/07/2025
 ms.service: sql
 ms.topic: how-to
@@ -304,6 +304,6 @@ GO
 
 - [Peer-to-Peer - Conflict Detection in Peer-to-Peer Replication](../peer-to-peer-conflict-detection-in-peer-to-peer-replication.md)
 - [Transactional Articles - Specify How Changes Are Propagated](../transactional-articles-specify-how-changes-are-propagated.md)
-- [sp_addpublication (Transact-SQL)](../../../system-stored-procedures/sp-addpublication-transact-sql.md)
+- [sys.sp_addpublication (Transact-SQL)](../../../system-stored-procedures/sp-addpublication-transact-sql.md)
 - [Configure one peer as part of availability group](single-availability-group.md)
 - [Configure both peers in availability groups](multi-availability-group.md)

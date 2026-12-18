@@ -1,8 +1,8 @@
 ---
 title: "Breaking Changes in SQL Server Replication"
 description: "Breaking Changes in SQL Server Replication"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -22,4 +22,4 @@ helpviewer_keywords:
   
 ## Related content
 
-- [Replication Backward Compatibility](../../relational-databases/replication/replication-backward-compatibility.md)
+- [Replication backward compatibility](replication-backward-compatibility.md)

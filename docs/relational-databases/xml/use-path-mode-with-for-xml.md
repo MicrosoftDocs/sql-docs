@@ -1,9 +1,9 @@
 ---
 title: "Use PATH Mode with FOR XML"
 description: Learn how to use PATH mode with nested FOR XML queries and the TYPE directive to write less complex queries that return xml type instances.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/09/2024
 ms.service: sql
 ms.subservice: xml
@@ -45,4 +45,3 @@ This section describes mapping columns in a rowset under various conditions, and
 - [Add namespaces to queries using WITH XMLNAMESPACES](add-namespaces-to-queries-with-with-xmlnamespaces.md)
 - [SELECT (Transact-SQL)](../../t-sql/queries/select-transact-sql.md)
 - [FOR XML (SQL Server)](for-xml-sql-server.md)
-

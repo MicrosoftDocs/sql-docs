@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_add_data_file_recover_suspect_db (Transact-SQL)"
 description: "Adds a data file to a filegroup when recovery can't complete on a database due to insufficient space on the file group (error 1105)."
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -103,5 +103,5 @@ EXECUTE sp_add_data_file_recover_suspect_db
 ## Related content
 
 - [ALTER DATABASE (Transact-SQL)](../../t-sql/statements/alter-database-transact-sql.md)
-- [sp_add_log_file_recover_suspect_db (Transact-SQL)](sp-add-log-file-recover-suspect-db-transact-sql.md)
+- [sys.sp_add_log_file_recover_suspect_db (Transact-SQL)](sp-add-log-file-recover-suspect-db-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

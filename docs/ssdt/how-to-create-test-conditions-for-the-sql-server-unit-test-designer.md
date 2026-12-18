@@ -1,9 +1,9 @@
 ---
 title: Create Test Conditions for the SQL Server Unit Test Designer
 description: See how to extend the TestCondition class to create a custom test condition for the SQL Server Unit Test Designer. View an example of a custom test condition.
-author: dzsquared
-ms.author: drskwier
-ms.reviewer: randolphwest
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: vanto
 ms.date: 09/09/2025
 ms.service: sql
 ms.subservice: ssdt
@@ -193,4 +193,4 @@ You must set the class library that contains your test condition to be signed, w
 
 ## Related content
 
-- [Custom Test Conditions for SQL Server Unit Tests](custom-test-conditions-for-sql-server-unit-tests.md)
+- [Custom test conditions for SQL Server unit tests](custom-test-conditions-for-sql-server-unit-tests.md)

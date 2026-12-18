@@ -4,7 +4,7 @@ description: This tutorial teaches you how to encrypt columns using Always Encry
 author: jaszymas
 ms.author: jaszymas
 ms.reviewer: vanto
-ms.date: 6/17/2026
+ms.date: 09/15/2026
 ms.service: sql
 ms.subservice: security
 ms.topic: tutorial
@@ -19,7 +19,6 @@ ms.custom:
 This tutorial shows you how to get started with [Always Encrypted](always-encrypted-database-engine.md). The tutorial covers:
 
 > [!div class="checklist"]
->
 > - How to encrypt selected columns in your database.
 > - How to query encrypted columns.
 
@@ -78,7 +77,7 @@ In this step, you'll create the **HR** schema and the **Employees** table. Then,
     )
     VALUES
     (
-        '795-73-9838'
+        '987-65-4320'
         , N'Catherine'
         , N'Abel'
         , $31692
@@ -157,7 +156,7 @@ $query = @'
     )
     VALUES
     (
-        '795-73-9838'
+        '987-65-4320'
         , N'Catherine'
         , N'Abel'
         , $31692
@@ -489,7 +488,7 @@ SSMS provides a wizard that helps you easily configure Always Encrypted by setti
 1. Paste in and execute the below query, which filters data by the encrypted **SSN** column. The query should return one row containing plaintext values.
 
     ```sql
-    DECLARE @SSN [char](11) = '795-73-9838'
+    DECLARE @SSN [char](11) = '987-65-4320'
     SELECT [SSN], [Salary] FROM [HR].[Employees]
     WHERE [SSN] = @SSN
     ```
@@ -525,15 +524,16 @@ SSMS provides a wizard that helps you easily configure Always Encrypted by setti
 
 ---
 
-## Next steps
+## Next step
 
-- [Develop applications using Always Encrypted](always-encrypted-client-development.md)
+> [!div class="nextstepaction"]
+> [Develop applications using Always Encrypted](always-encrypted-client-development.md)
 
-## See also
+## Related content
 
 - [Always Encrypted documentation](/azure/azure-sql/database/always-encrypted-landing)
 - [Always Encrypted with secure enclaves documentation](/azure/azure-sql/database/always-encrypted-with-secure-enclaves-landing)
 - [Provision Always Encrypted keys using SQL Server Management Studio](configure-always-encrypted-keys-using-ssms.md)
 - [Configure Always Encrypted using PowerShell](configure-always-encrypted-using-powershell.md)
-- [Always Encrypted wizard](./always-encrypted-wizard.md)
+- [Configure column encryption using Always Encrypted Wizard](always-encrypted-wizard.md)
 - [Query columns using Always Encrypted with SQL Server Management Studio](always-encrypted-query-columns-ssms.md)

@@ -2,8 +2,8 @@
 title: "Quickstart: Custom Instructions for GitHub Copilot and T-SQL"
 titleSuffix: MSSQL Extension for Visual Studio Code
 description: Learn how to create a custom instructions file so GitHub Copilot follows your team's T-SQL conventions across ask, edit, agent, and inline completions in Visual Studio Code.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.reviewer: roblescarlos
 ms.date: 06/01/2026
 ms.service: sql
@@ -31,7 +31,7 @@ Custom instructions teach GitHub Copilot your team's standards so every response
 
 ## Prerequisites
 
-- Visual Studio Code with the [MSSQL extension](https://aka.ms/vscode-mssql-marketplace) installed.
+- Visual Studio Code with the [MSSQL extension](../mssql/mssql-extension-visual-studio-code.md) installed.
 - An active GitHub Copilot subscription.
 - A workspace folder. This quickstart creates new files in `.github/instructions/`.
 

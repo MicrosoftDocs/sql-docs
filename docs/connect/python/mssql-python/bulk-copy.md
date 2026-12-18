@@ -3,7 +3,8 @@ title: Use Bulk Copy with mssql-python Driver
 description: Learn how to efficiently insert large amounts of data using the bulk copy feature with the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/24/2026
+ms.reviewer: vanto
+ms.date: 11/04/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -21,7 +22,7 @@ The `cursor.bulkcopy()` method provides a high-performance path for loading larg
 - Uses the optimized TDS bulk insert protocol.
 - Achieves throughput comparable to `bcp.exe` and `SqlBulkCopy`.
 
-The Rust-based `mssql_py_core` native extension powers the bulk copy feature. It runs outside the normal cursor `execute()` pipeline.
+The Rust-based `mssql_py_core` native extension powers the bulk copy feature. It runs outside the normal cursor `execute()` pipeline. The extension ships in the `mssql-python-rs` package, which `pip install mssql-python` installs automatically.
 
 ## Basic usage
 
@@ -71,24 +72,36 @@ print(f"Elapsed: {result['elapsed_time']}")
 
 ```python
 cursor.bulkcopy(
-    table_name,                    # str – target table (can include schema, e.g. "dbo.MyTable")
-    data,                          # Iterable[Tuple | Row] – rows to insert
-    batch_size=0,                  # int – rows per batch; 0 = server optimal
-    timeout=30,                    # int – operation timeout in seconds
+    table_name,                    # str - target table (can include schema, e.g. "dbo.MyTable")
+    data,                          # Iterable[Tuple | Row] - rows to insert
+    batch_size=0,                  # int - rows per batch; 0 = server optimal
+    timeout=30,                    # int - operation timeout in seconds
     column_mappings=None,          # List[str] | List[Tuple[int,str]] | None
-    keep_identity=False,           # bool – preserve identity values from source
-    check_constraints=False,       # bool – check constraints during load
-    table_lock=False,              # bool – use table-level lock
-    keep_nulls=False,              # bool – preserve NULLs instead of defaults
-    fire_triggers=False,           # bool – fire INSERT triggers on target
-    use_internal_transaction=False, # bool – use internal transaction per batch
+    keep_identity=False,           # bool - preserve identity values from source
+    check_constraints=False,       # bool - check constraints during load
+    table_lock=False,              # bool - use table-level lock
+    keep_nulls=False,              # bool - preserve NULLs instead of defaults
+    fire_triggers=False,           # bool - fire INSERT triggers on target
+    use_internal_transaction=False, # bool - use internal transaction per batch
 )
 ```
+
+### Target table names
+
+The `table_name` argument accepts one-part, two-part, and three-part names, such as `MyTable`, `dbo.MyTable`, or `MyDatabase.dbo.MyTable`. A four-part name with a server prefix raises `RuntimeError` during metadata lookup, before any rows are sent. Connect directly to the destination server instead of including a server prefix in the table name. Enclose a name part in brackets if it contains spaces or other special characters. Inside brackets, escape each `]` character as `]]`:
+
+```python
+# Schema dbo, table named Sales Data] 2026
+result = cursor.bulkcopy("dbo.[Sales Data]] 2026]", data)
+```
+
+A malformed name, such as an unclosed bracket or a missing table name like `dbo.`, raises `RuntimeError` before any rows are sent. An empty `table_name` raises `ValueError`.
 
 ## Column mappings
 
 By default, `bulkcopy()` maps columns by ordinal position. Each data column maps to the table column at the same index. Use the `column_mappings` parameter to override this behavior.
 
+Pass destination column names as they appear in the table, without brackets. The driver quotes them, so names that contain spaces or `]` characters, such as `Unit Price`, work as written. A bracketed name such as `[Unit Price]` raises `RuntimeError`, because the table has no column with that name. This rule differs from `table_name`, where you add the brackets yourself.
 ### Column name list
 
 Each position in the list corresponds to the source data index:
@@ -192,10 +205,13 @@ print(f"Imported {result['rows_copied']} rows in {result['batch_count']} batches
 
 ## Load pandas DataFrames
 
-Convert a pandas DataFrame to a list of tuples before passing it to `bulkcopy()`:
+A DataFrame is columnar, so the fastest path is `bulkcopy_arrow()`, which consumes the Arrow table that pandas already knows how to produce. `bulkcopy()` takes row tuples, so you need to flatten the columns into Python objects first.
+
+Cast the Arrow table to the types of the destination columns before you load it. `pyarrow` infers `float64` for a numeric column, which the driver can't map to **money**, **decimal**, or **numeric**:
 
 ```python
 import pandas as pd
+import pyarrow as pa
 import mssql_python
 
 df = pd.DataFrame({
@@ -212,9 +228,70 @@ cursor.execute("""
 """)
 conn.commit()
 
-data = [tuple(row) for row in df.itertuples(index=False, name=None)]
+target = pa.schema([
+    pa.field('ID', pa.int32()),
+    pa.field('Name', pa.string()),
+    pa.field('Amount', pa.decimal128(19, 4)),   # MONEY
+])
+
+table = pa.Table.from_pandas(df, preserve_index=False).cast(target)
+result = cursor.bulkcopy_arrow("##PandasDemo", table)
+```
+
+Without the cast, the load fails with `ValueError: Cannot map Arrow column 'Amount' (Float64) to SQL column 'Amount' (Money)`. Build the cast with `Table.cast()` rather than passing the schema to `Table.from_pandas()`, which can't convert a float column to `decimal128` directly. `NaN` values become SQL `NULL` on this path, so you don't need to replace them first.
+
+If you need the row-tuple path instead, `itertuples()` already yields tuples when you pass `name=None`:
+
+```python
+data = list(df.itertuples(index=False, name=None))
 result = cursor.bulkcopy("##PandasDemo", data)
 ```
+
+## Load Apache Arrow data
+
+Use `cursor.bulkcopy_arrow()` to load Apache Arrow data. This method reads directly from Arrow memory, so you don't build Python row tuples before calling it.
+
+The `source` argument accepts a `pyarrow.Table`, a `pyarrow.RecordBatch`, a `pyarrow.RecordBatchReader`, or any object that exposes the Arrow C data interface. The remaining arguments are the same as `bulkcopy()`.
+
+```python
+import mssql_python
+import pyarrow as pa
+
+conn = mssql_python.connect(connection_string)
+
+# bulkcopy_arrow() opens its own connection, so commit the table creation first.
+conn.autocommit = True
+cursor = conn.cursor()
+
+cursor.execute("""
+    CREATE TABLE ##ArrowDemo (ID INT, Name NVARCHAR(50), Amount FLOAT)
+""")
+
+table = pa.table({
+    "ID": pa.array([1, 2, 3], type=pa.int32()),
+    "Name": pa.array(["Alice", "Bob", "Carol"], type=pa.string()),
+    "Amount": pa.array([50000.0, 60000.0, 55000.0], type=pa.float64()),
+})
+
+result = cursor.bulkcopy_arrow("##ArrowDemo", table)
+print(f"Copied {result['rows_copied']} rows")
+```
+
+Each Arrow column type must be compatible with its destination SQL column type. The writer doesn't convert between type families, so passing a `float64` column to a **money** column raises `ValueError` before any rows are written. Use `decimal128` for **money**, **decimal**, and **numeric** columns.
+
+Passing an Arrow source to `bulkcopy()` raises `TypeError` and directs you to `bulkcopy_arrow()`.
+
+For more information about Arrow support, including how to stream a result set from one table into another, see [Apache Arrow integration](arrow-integration.md).
+
+## Unicode and temporal precision
+
+Both bulk copy methods support Unicode text in **nvarchar** columns and UTF-8 text in **varchar** columns with a UTF-8 collation. Choose a destination collation that can represent your data. For more information, see [Collation and Unicode support](../../../relational-databases/collations/collation-and-unicode-support.md).
+
+For **datetime2**, bulk copy preserves fractional seconds up to the precision available in the input and destination type. Python `datetime` values have microsecond precision. An Arrow `timestamp[ns]` source can preserve 100-nanosecond values in **datetime2(7)** without first converting them to Python objects.
+
+For **smalldatetime**, tuple strings and Arrow timestamps round using whole seconds. A tuple string that rounds past midnight can retain the original date. To avoid this date rollover error, load values into a **datetime2** staging column and convert them to **smalldatetime** on the server.
+
+Temporal types have different conversion limits. For more information, see [Data type mappings](data-type-mappings.md), [Datetime handling](datetime-handling.md), and [Arrow temporal precision](arrow-integration.md#temporal-precision).
 
 ## Handle NULL values
 
@@ -260,7 +337,7 @@ When `keep_identity=False` (the default), omit the identity column from your dat
 | Parameter | Default | Description |
 | --- | --- | --- |
 | `batch_size` | `0` | Rows per batch. `0` lets the server choose the optimal size. |
-| `timeout` | `30` | Operation timeout in seconds. Applies to the bulk copy operation itself, not to the internal connection. |
+| `timeout` | `30` | Operation timeout in seconds. Applies to the bulk copy operation itself, not to the internal connection. Use `0` to disable the operation timeout. |
 | `keep_identity` | `False` | Preserve identity values from source data. |
 | `check_constraints` | `False` | Check table constraints during the load. |
 | `table_lock` | `False` | Acquire a table-level lock instead of row-level locks. |
@@ -269,7 +346,7 @@ When `keep_identity=False` (the default), omit the identity column from your dat
 | `use_internal_transaction` | `False` | Wrap each batch in an internal transaction. |
 
 > [!NOTE]
-> `bulkcopy()` opens a separate internal connection to the server. Starting in mssql-python 1.12.0, that internal connection inherits the cursor's connection timeout: if you passed `timeout=<seconds>` to `mssql_python.connect()`, the same positive value is applied when the bulk copy connection is opened. If you didn't set one (or passed `timeout=0`), the internal connection uses its default 15-second connect timeout. The value is snapshotted when `bulkcopy()` is called, so later changes to the parent connection don't affect an in-flight bulk copy. Increase the connect timeout on your parent connection for slow, throttled, or high-latency endpoints (for example, over a VPN or across regions).
+> `bulkcopy()` opens a separate internal connection to the server. That internal connection inherits the cursor's query timeout: set `Connection.timeout` to a positive value before you create the cursor, and the same value bounds the bulk copy connection attempt. If the cursor's query timeout is `0`, the internal connection uses its default 15-second connect timeout. A cursor takes the value when it's created, so changing `Connection.timeout` afterward doesn't affect an existing cursor or an in-flight bulk copy. Raise the query timeout before you create the cursor for slow, throttled, or high-latency endpoints (for example, over a VPN or across regions).
 
 ## Handle errors
 
@@ -375,6 +452,10 @@ For more information about authentication, see [Microsoft Entra authentication](
 
 The following techniques help you maximize bulk copy throughput.
 
+### Start from a columnar source
+
+`bulkcopy()` takes an iterable of row tuples, so every value has to exist as a Python object before the copy starts. When the data is already columnar, `bulkcopy_arrow()` reads the Arrow buffers directly and skips that step. A pandas or Polars DataFrame, a Parquet file, and the result of `cursor.arrow()` are all Arrow sources. For more information, see [Load Apache Arrow data](#load-apache-arrow-data).
+
 ### Use generators for large datasets
 
 Generators minimize memory usage because `bulkcopy()` accepts any iterable:
@@ -464,13 +545,14 @@ The following table compares bulk copy with other data insertion methods.
 
 | Method | Use case | Performance |
 | --- | --- | --- |
-| `cursor.bulkcopy()` | Large datasets (more than 1,000 rows). | Fastest |
+| `cursor.bulkcopy_arrow()` | Large datasets that are already columnar. | Fastest |
+| `cursor.bulkcopy()` | Large datasets (more than 1,000 rows) from row-oriented sources. | Fast |
 | `cursor.executemany()` | Medium datasets with parameters. | Moderate |
 | `cursor.execute()` in a loop | Small datasets with straightforward logic. | Slowest |
 
 ## Related content
 
-- [Executing queries](executing-queries.md)
-- [Data type mappings](data-type-mappings.md)
-- [Transaction management](transaction-management.md)
-- [Performance tuning](performance-tuning.md)
+- [Execute queries with mssql-python](executing-queries.md)
+- [Data type mappings for mssql-python](data-type-mappings.md)
+- [Transaction management with mssql-python](transaction-management.md)
+- [Performance tuning for mssql-python applications](performance-tuning.md)

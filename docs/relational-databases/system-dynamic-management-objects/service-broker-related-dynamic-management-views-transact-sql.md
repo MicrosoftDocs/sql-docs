@@ -1,8 +1,8 @@
 ---
 title: "Service Broker Related Dynamic Management Views (Transact-SQL)"
 description: Service Broker related dynamic management views.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 12/07/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -28,5 +28,5 @@ This section contains the following dynamic management views.
 
 ## Related content
 
-- [System dynamic management views](system-dynamic-management-objects.md)
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
 - [Transact-SQL reference (Database Engine)](../../t-sql/language-reference.md)

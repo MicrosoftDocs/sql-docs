@@ -1,8 +1,8 @@
 ---
 title: sys.dm_fts_index_keywords_position_by_document (Transact-SQL)
 description: sys.dm_fts_index_keywords_position_by_document returns keyword positional information in the indexed documents.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 07/09/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -66,6 +66,11 @@ Requires `SELECT` permission on the columns covered by the full-text index and `
 
 The following example returns keywords from the full-text index of the `Production.Document` table of the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] sample database.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2025;
 GO
@@ -93,9 +98,9 @@ WHERE document_id = 7
 ## Related content
 
 - [Full-Text Search](../search/full-text-search.md)
-- [Improve the Performance of Full-Text Indexes](../search/improve-the-performance-of-full-text-indexes.md)
+- [Improve the performance of full-text indexes](../search/improve-the-performance-of-full-text-indexes.md)
 - [Full-Text Search and semantic search functions (Transact-SQL)](../system-functions/full-text-search-and-semantic-search-functions-transact-sql.md)
 - [Full-text and semantic search dynamic management views and functions](full-text-and-semantic-search-dynamic-management-views-functions.md)
 - [Full-Text Search and Semantic Search stored procedures (Transact-SQL)](../system-stored-procedures/full-text-search-and-semantic-search-stored-procedures-transact-sql.md)
-- [Search Document Properties with Search Property Lists](../search/search-document-properties-with-search-property-lists.md)
+- [Search document properties with search property lists](../search/search-document-properties-with-search-property-lists.md)
 - [sys.dm_fts_index_keywords_by_document (Transact-SQL)](sys-dm-fts-index-keywords-by-document-transact-sql.md)

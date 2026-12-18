@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_7911"
 description: "MSSQLSERVER_7911"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "05/25/2022"
 ms.service: sql
 ms.subservice: supportability

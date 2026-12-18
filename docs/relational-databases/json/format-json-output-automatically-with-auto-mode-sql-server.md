@@ -3,7 +3,7 @@ title: "Format JSON Output Automatically with AUTO Mode"
 description: "To format the output of the FOR JSON clause automatically based on the structure of the SELECT statement, specify the AUTO option."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: jovanpop, umajay, randolphwest
+ms.reviewer: jovanpop, umajay
 ms.date: 01/28/2026
 ms.service: sql
 ms.topic: how-to
@@ -158,4 +158,4 @@ For a visual introduction to the built-in JSON support, see [JSON as a bridge be
 
 ## Related content
 
-- [SELECT - FOR Clause (Transact-SQL)](../../t-sql/queries/select-for-clause-transact-sql.md)
+- [SELECT - FOR clause (Transact-SQL)](../../t-sql/queries/select-for-clause-transact-sql.md)

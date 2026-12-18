@@ -3,7 +3,7 @@ title: "DROP CERTIFICATE (Transact-SQL)"
 description: DROP CERTIFICATE removes a certificate from the database.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 07/24/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -60,18 +60,13 @@ Requires `CONTROL` permission on the certificate.
 
 The following example drops the certificate `Shipping04` from the `AdventureWorks` database.
 
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql
 USE AdventureWorks2022;
-
-DROP CERTIFICATE Shipping04;
-```
-
-## Examples: Analytics Platform System (PDW)
-
-The following example drops the certificate `Shipping04`.
-
-```sql
-USE master;
 
 DROP CERTIFICATE Shipping04;
 ```

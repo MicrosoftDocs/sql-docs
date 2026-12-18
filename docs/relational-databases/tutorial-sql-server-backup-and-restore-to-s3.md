@@ -159,7 +159,7 @@ In this step, restore the database using either the GUI in SQL Server Management
 
    :::image type="content" source="media/tutorial-sql-server-backup-and-restore-to-s3/s3-restore-database.png" alt-text="Screenshot showing the Select restore device screen.":::
 
-1. Select **URL** from the **Backup media type** dropdown and select **Add** to add your device.
+1. Select **URL** from the **Backup media type** dropdown list and select **Add** to add your device.
 
    :::image type="content" source="media/tutorial-sql-server-backup-and-restore-to-s3/s3-backup-device.png" alt-text="Screenshot showing the Add backup device screen.":::
 
@@ -188,7 +188,5 @@ WITH    REPLACE /* overwrite existing database */
 
 ## Related content
 
-Following is some recommended reading to understand the concepts and best practices when using S3-compatible object storage for [!INCLUDE[ssNoVersion](../includes/ssnoversion-md.md)] backups.  
-  
-- [SQL Server backup to URL for S3-compatible object storage](backup-restore/sql-server-backup-to-url-s3-compatible-object-storage.md)
-- [SQL Server back up to URL for S3-compatible object storage best practices and troubleshooting](../relational-databases/backup-restore/sql-server-backup-to-url-best-practices-and-troubleshooting.md)
+- [SQL Server back up to URL for S3-compatible object storage](backup-restore/sql-server-backup-to-url-s3-compatible-object-storage.md)
+- [SQL Server backup to URL for Microsoft Azure Blob Storage best practices and troubleshooting](backup-restore/sql-server-backup-to-url-best-practices-and-troubleshooting.md)

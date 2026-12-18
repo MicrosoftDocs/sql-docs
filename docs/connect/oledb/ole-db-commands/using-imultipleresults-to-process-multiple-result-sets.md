@@ -3,7 +3,7 @@ title: "Using IMultipleResults to Process Multiple Result Sets"
 description: Learn how consumers use the IMultipleResults interface to process results returned by OLE DB Driver for SQL Server command execution.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "06/14/2018"
 ms.service: sql
 ms.subservice: connectivity
@@ -17,7 +17,7 @@ helpviewer_keywords:
   - "multiple-rowset results"
 ---
 # Using IMultipleResults to Process Multiple Result Sets
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -48,8 +48,6 @@ COMPUTE
 > [!NOTE]  
 >  When you use [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] cursors, command execution creates the cursor. [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] returns success or failure on the cursor creation; therefore, the round trip to the instance of [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)] is complete upon the return from command execution. Each **GetNextRows** call then becomes a round trip. In this way, multiple active command objects can exist, each processing a rowset that is the result of a fetch from the server cursor. For more information, see [Rowsets and SQL Server Cursors](../../oledb/ole-db-rowsets/rowsets-and-sql-server-cursors.md).  
   
-## See Also  
- [Commands](../../oledb/ole-db-commands/commands.md)  
-  
-  
+## Related content
 
+- [Commands](commands.md)

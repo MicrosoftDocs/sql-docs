@@ -1,8 +1,8 @@
 ---
 title: "Access External Data: S3-Compatible Object Storage - PolyBase"
 description: The article explains how to use PolyBase on a SQL Server instance to query external data in S3-compatible object storage. Create external tables to reference the external data.
-author: markingmyname
-ms.author: maghan
+author: pochiraju
+ms.author: rajpo
 ms.reviewer: hudequei
 ms.date: 08/08/2025
 ms.service: sql
@@ -233,7 +233,7 @@ For PolyBase on SQL Server on Linux, more configuration is needed.
 
 ## Related content
 
-- [Data virtualization with PolyBase in SQL Server](overview.md)
+- [PolyBase overview](overview.md)
 - [Configure PolyBase to access external data in S3-compatible object storage](polybase-configure-s3-compatible.md)
 - [Virtualize parquet file in a S3-compatible object storage with PolyBase](polybase-virtualize-parquet-file.md)
 - [PolyBase Transact-SQL reference](polybase-t-sql-objects.md)

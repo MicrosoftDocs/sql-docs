@@ -3,7 +3,7 @@ title: "User interface reference (Db2ToSQL)"
 description: Overview of the SSMA for Db2 user interface reference.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 09/24/2024
 ms.service: sql
 ms.subservice: ssma
@@ -44,5 +44,5 @@ The following table lists the SSMA dialog boxes:
 
 ## Related content
 
-- [Get Started with SSMA for Db2 (Db2ToSQL)](getting-started-with-ssma-for-db2-db2tosql.md)
-- [Migrate Db2 Databases to SQL Server (Db2ToSQL)](migrating-db2-databases-to-sql-server-db2tosql.md)
+- [Get started with SSMA for Db2](getting-started-with-ssma-for-db2-db2tosql.md)
+- [Migrate Db2 databases to SQL Server](migrating-db2-databases-to-sql-server-db2tosql.md)

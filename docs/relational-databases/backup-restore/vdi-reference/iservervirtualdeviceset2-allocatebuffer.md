@@ -2,8 +2,8 @@
 title: "IServerVirtualDeviceSet2::AllocateBuffer"
 titleSuffix: SQL Server VDI reference
 description: "This article provides reference for the IServerVirtualDeviceSet2::AllocateBuffer command."
-author: MashaMSFT
-ms.author: mathoma
+author: dnethi
+ms.author: dinethi
 ms.date: 08/30/2019
 ms.service: sql
 ms.subservice: backup-restore
@@ -45,6 +45,6 @@ This specifies the alignment boundary for the buffer. For example, a value of 40
 | VD_E_MEMORY | An out of memory condition has occurred. |
 | VD_E_INVALID | A parameter was invalid. |
 
-## Next steps
+## Related content
 
-For more information, see the [SQL Server virtual device interface reference overview](reference-virtual-device-interface.md).
+- [Virtual device interface (VDI) reference](reference-virtual-device-interface.md)

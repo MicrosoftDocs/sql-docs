@@ -1,8 +1,8 @@
 ---
 title: "Best practices for managing the Query Store"
 description: Learn best practices for managing the SQL Server Query Store, including version specific details, managing custom capture policies, and other performance features.
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: 06/29/2026
 ms.service: sql
 ms.subservice: performance
@@ -37,7 +37,7 @@ This section describes optimal configuration defaults in Azure SQL Database that
 | DATA_FLUSH_INTERVAL_SECONDS |Specifies maximum period during which captured runtime statistics are kept in memory, before flushing to disk |900 |Enforced for new databases |
 
 > [!IMPORTANT]  
-> These defaults are automatically applied in the final stage of Query Store activation in an [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)]. After it's enabled, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] won't change configuration values that are set by customers, unless they negatively impact primary workload or reliable operations of the Query Store.
+> These defaults are automatically applied in the final stage of Query Store activation in an [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)]. After it's enabled, [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] won't change configuration values that are set by customers, unless they negatively affect primary workload or reliable operations of the Query Store.
 
 > [!NOTE]  
 > Query Store cannot be disabled in [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] single database and Elastic Pool. Executing `ALTER DATABASE [database] SET QUERY_STORE = OFF` will return the warning `'QUERY_STORE=OFF' is not supported in this version of SQL Server.`
@@ -192,6 +192,11 @@ To view current settings in [!INCLUDE [ssManStudio](../../includes/ssmanstudio-m
 ### [T-SQL](#tab/tsql)
 
 Execute the following T-SQL script to get the latest information about Query Store size:
+
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE [QueryStoreDB];

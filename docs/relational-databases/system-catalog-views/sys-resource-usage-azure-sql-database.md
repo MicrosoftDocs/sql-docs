@@ -2,8 +2,8 @@
 title: "sys.resource_usage"
 titleSuffix: Azure SQL Database and Azure SQL Managed Instance
 description: sys.resource_usage (Azure SQL Database and Azure SQL Managed Instance)
-author: rwestMSFT
-ms.author: randolphwest
+author: bluefooted
+ms.author: pamela
 ms.date: "04/18/2022"
 ms.service: azure-sql-database
 ms.topic: "reference"
@@ -57,12 +57,10 @@ WHERE end_time > DATEADD(dd,-2,SYSDATETIME());
 GO
 ```
   
-## Next steps
-
-Learn more about Azure SQL Database in the following articles:
+## Related content
 
 - [sys.resource_stats (Azure SQL Database)](sys-resource-stats-azure-sql-database.md)
-- [Azure SQL Database Catalog Views](azure-sql-database-catalog-views.md)
+- [Azure SQL Database and SQL database in Fabric catalog views](azure-sql-database-catalog-views.md)
 - [sys.event_log (Azure SQL Database)](sys-event-log-azure-sql-database.md)
-- [Diagnose and troubleshoot high CPU on Azure SQL Database](/azure/azure-sql/database/high-cpu-diagnose-troubleshoot)
-- [Understand and resolve Azure SQL Database blocking problems](/azure/azure-sql/database/understand-resolve-blocking)
+- [Diagnose and troubleshoot high CPU on Azure SQL Database and SQL database in Microsoft Fabric](/azure/azure-sql/database/high-cpu-diagnose-troubleshoot)
+- [Understand and resolve blocking problems](/azure/azure-sql/database/understand-resolve-blocking)

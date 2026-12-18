@@ -1,8 +1,8 @@
 ---
 title: "Troubleshooting hash indexes - memory-optimized tables"
 description: Use this information to troubleshoot hash indexes for memory-optimized tables in SQL Server and Azure SQL Database.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "12/01/2017"
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -214,7 +214,7 @@ OLTP workloads focus on individual rows. Full table scans are not usually in the
 **If memory utilization is the bigger concern:**  
   
 - Choose a bucket count close to the number of unique index key values.  
-- The bucket count should not be significantly lower than the number of unique index key values, as this impacts most DML operations as well the time it takes to recover the database after server restart.  
+- The bucket count should not be significantly lower than the number of unique index key values, as this affects most DML operations as well the time it takes to recover the database after server restart.  
   
 **If performance of equality tests is the bigger concern:**  
   

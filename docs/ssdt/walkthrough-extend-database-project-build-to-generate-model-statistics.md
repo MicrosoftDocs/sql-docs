@@ -1,9 +1,9 @@
 ---
 title: Extend Database Project Build to Generate Model Stats
 description: Find out how to create, install, and test a build contributor that outputs statistics from the SQL database model when you build a database project.
-author: dzsquared
-ms.author: drskwier
-ms.reviewer: randolphwest
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: vanto
 ms.date: 09/09/2025
 ms.service: sql
 ms.subservice: ssdt
@@ -592,4 +592,4 @@ After you have followed one of these approaches, you can use MSBuild to pass in 
 ## Related content
 
 - [Customize database build and deployment by using build and deployment contributors](use-deployment-contributors-to-customize-database-build-and-deployment.md)
-- [Walkthrough: Extend Database Project Deployment to Analyze the Deployment Plan](walkthrough-extend-database-project-deployment-to-analyze-the-deployment-plan.md)
+- [Walkthrough: Extend database project deployment to analyze the deployment plan](walkthrough-extend-database-project-deployment-to-analyze-the-deployment-plan.md)

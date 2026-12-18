@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_xe_map_values (Transact-SQL)"
 description: sys.dm_xe_map_values (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 09/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -49,10 +49,10 @@ Requires `VIEW SERVER PERFORMANCE STATE` permission on the server.
 
 ## Related content
 
-- [Dynamic Management Views and Functions (Transact-SQL)](system-dynamic-management-objects.md)
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
 - [sys.dm_xe_sessions (Transact-SQL)](sys-dm-xe-sessions-transact-sql.md)
 - [sys.dm_xe_session_events (Transact-SQL)](sys-dm-xe-session-events-transact-sql.md)
 - [Extended Events overview](../extended-events/extended-events.md)
 - [Quickstart: Extended Events](../extended-events/quick-start-extended-events-in-sql-server.md)
-- [Extended events in Azure SQL Database](/azure/azure-sql/database/xevent-db-diff-from-svr)
-- [Event File target code for extended events in Azure SQL Database and SQL Managed Instance](/azure/azure-sql/database/xevent-code-event-file)
+- [Extended Events in Azure SQL](/azure/azure-sql/database/xevent-db-diff-from-svr)
+- [Create an event session with an event_file target in Azure Storage](/azure/azure-sql/database/xevent-code-event-file)

@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_107"
 description: "MSSQLSERVER_107"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -56,7 +56,6 @@ or
 SELECT ErrorLog.* FROM dbo.ErrorLog;  
 ```  
   
-## See Also  
-[MSSQLSERVER_4104](~/relational-databases/errors-events/mssqlserver-4104-database-engine-error.md)  
-  
+## Related content
 
+- [MSSQLSERVER_4104](mssqlserver-4104-database-engine-error.md)

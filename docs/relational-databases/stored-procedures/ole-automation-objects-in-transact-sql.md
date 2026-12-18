@@ -40,18 +40,19 @@ monikerRange: ">=sql-server-2017"
  The scope of an OLE Automation object is a batch. All references to the object must be contained in a single batch, stored procedure, or trigger.  
   
  When it references objects, the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] OLE Automation objects support traversing the referenced object to other objects that it contains. For example, when using the SQL-DMO **SQLServer** object, references can be made to databases and tables contained on that server.  
-  
-## See also
 
-- [Object Hierarchy Syntax &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/object-hierarchy-syntax-transact-sql.md)  
-- [Surface Area Configuration](../../relational-databases/security/surface-area-configuration.md)  
-- [sp_OACreate &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/sp-oacreate-transact-sql.md)  
-- [sp_OAGetProperty &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/sp-oagetproperty-transact-sql.md)  
-- [sp_OASetProperty &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/sp-oasetproperty-transact-sql.md)  
-- [sp_OAMethod &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/sp-oamethod-transact-sql.md)  
-- [sp_OAGetErrorInfo &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/sp-oageterrorinfo-transact-sql.md)  
-- [sp_OADestroy &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/sp-oadestroy-transact-sql.md)  
+## Supported platforms
 
-## Next steps
+OLE Automation objects aren't available in Azure SQL Database, Azure SQL Managed Instance, SQL database in Fabric, or Fabric Data Warehouse.
 
-- [Ole Automation Procedures Server Configuration Option](../../database-engine/configure-windows/ole-automation-procedures-server-configuration-option.md)
+## Related content
+
+- [Object hierarchy syntax (Transact-SQL)](../system-stored-procedures/object-hierarchy-syntax-transact-sql.md)
+- [Surface area configuration](../security/surface-area-configuration.md)
+- [sp_OACreate (Transact-SQL)](../system-stored-procedures/sp-oacreate-transact-sql.md)
+- [sp_OAGetProperty (Transact-SQL)](../system-stored-procedures/sp-oagetproperty-transact-sql.md)
+- [sp_OASetProperty (Transact-SQL)](../system-stored-procedures/sp-oasetproperty-transact-sql.md)
+- [sp_OAMethod (Transact-SQL)](../system-stored-procedures/sp-oamethod-transact-sql.md)
+- [sp_OAGetErrorInfo (Transact-SQL)](../system-stored-procedures/sp-oageterrorinfo-transact-sql.md)
+- [sp_OADestroy (Transact-SQL)](../system-stored-procedures/sp-oadestroy-transact-sql.md)
+- [Server configuration: Ole Automation Procedures](../../database-engine/configure-windows/ole-automation-procedures-server-configuration-option.md)

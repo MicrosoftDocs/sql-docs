@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_dbfixedrolepermission (Transact-SQL)"
 description: sp_dbfixedrolepermission displays the permissions of a fixed database role.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -87,8 +87,8 @@ GO
 ## Related content
 
 - [Security stored procedures (Transact-SQL)](security-stored-procedures-transact-sql.md)
-- [sp_addrolemember (Transact-SQL)](sp-addrolemember-transact-sql.md)
-- [sp_droprolemember (Transact-SQL)](sp-droprolemember-transact-sql.md)
-- [sp_helpdbfixedrole (Transact-SQL)](sp-helpdbfixedrole-transact-sql.md)
-- [sp_srvrolepermission (Transact-SQL)](sp-srvrolepermission-transact-sql.md)
+- [sys.sp_addrolemember (Transact-SQL)](sp-addrolemember-transact-sql.md)
+- [sys.sp_droprolemember (Transact-SQL)](sp-droprolemember-transact-sql.md)
+- [sys.sp_helpdbfixedrole (Transact-SQL)](sp-helpdbfixedrole-transact-sql.md)
+- [sys.sp_srvrolepermission (Transact-SQL)](sp-srvrolepermission-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

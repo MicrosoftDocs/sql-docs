@@ -1,8 +1,8 @@
 ---
 title: "Use Updategram in a sample ASP Application (SQLXML)"
 description: View an example of using an SQLXML updategram in an Active Server Pages (ASP) application.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: xml
@@ -151,7 +151,6 @@ You may update customer information below.<br><br>
 </html>  
 ```  
   
-## See Also  
- [Updategram Security Considerations &#40;SQLXML 4.0&#41;](../../../relational-databases/sqlxml-annotated-xsd-schemas-xpath-queries/security/updategram-security-considerations-sqlxml-4-0.md)  
-  
-  
+## Related content
+
+- [Updategram Security Considerations (SQLXML 4.0)](../security/updategram-security-considerations-sqlxml-4-0.md)

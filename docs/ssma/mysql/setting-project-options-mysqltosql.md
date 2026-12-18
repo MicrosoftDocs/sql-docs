@@ -65,9 +65,9 @@ In SSMA, you can configure default settings for all projects. These settings are
   
 2.  In the **Default Project Settings** dialog box, use one of the following procedures:  
   
-    1.  Select migration project type for which settings are required to be viewed / changed from **Migration Target Version** drop down, click **General** at the bottom of the left pane, and then select **Conversion or Migration or SQL Azure** option.  
+    1.  Select migration project type for which settings are required to be viewed / changed from **Migration Target Version** dropdown list, click **General** at the bottom of the left pane, and then select **Conversion or Migration or SQL Azure** option.  
   
-    2.  To select a predefined mode, select **Default**, **Optimistic**, or **Full** from the **Mode** drop-down box.  
+    2.  To select a predefined mode, select **Default**, **Optimistic**, or **Full** from the **Mode** dropdown list.  
   
     3.  To specify custom settings, select or enter the new settings or values.  
   
@@ -81,18 +81,13 @@ You can also customize the settings for the current project. The settings get sa
   
 2.  In the **ProjectSettings** dialog box, use one of the following procedures:  
   
-    1.  To select a predefined mode, select **Default**, **Optimistic**, or **Full** from the **Mode** drop-down box.  
+    1.  To select a predefined mode, select **Default**, **Optimistic**, or **Full** from the **Mode** dropdown list.  
   
-    2.  To specify a custom mode, select **Custom** from the **Mode** drop-down box. And then select the appropriate project settings.  
+    2.  To specify a custom mode, select **Custom** from the **Mode** dropdown list. And then select the appropriate project settings.  
   
 3.  Click **OK** to save the settings.  
   
-## Next Step  
-The next step in the migration depends on your project needs:  
-  
--   To customize the mapping of source and target data types, see [Mapping MySQL and SQL Server Data Types &#40;MySQLToSQL&#41;](../../ssma/mysql/mapping-mysql-and-sql-server-data-types-mysqltosql.md)  
-  
--   Otherwise, you can convert the MySQL database object definitions into SQL Server or SQL Azure object definitions. For more information, see [Converting MySQL Databases &#40;MySQLToSQL&#41;](../../ssma/mysql/converting-mysql-databases-mysqltosql.md)  
-  
-## See Also  
-[Mapping MySQL and SQL Server Data Types &#40;MySQLToSQL&#41;](../../ssma/mysql/mapping-mysql-and-sql-server-data-types-mysqltosql.md)  
+## Related content
+
+- [Mapping MySQL and SQL Server Data Types](mapping-mysql-and-sql-server-data-types-mysqltosql.md)
+- [Convert MySQL Databases](converting-mysql-databases-mysqltosql.md)

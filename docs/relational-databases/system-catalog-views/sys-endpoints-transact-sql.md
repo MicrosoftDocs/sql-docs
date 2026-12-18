@@ -1,8 +1,8 @@
 ---
 title: "sys.endpoints (Transact-SQL)"
 description: sys.endpoints returns one row per endpoint that is created in the system, including the SYSTEM endpoint.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 02/05/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -46,7 +46,5 @@ Requires VIEW SERVER SECURITY STATE permission on the server.
 
 ## Related content
 
-- [Endpoints Catalog Views (Transact-SQL)](../../relational-databases/system-catalog-views/endpoints-catalog-views-transact-sql.md)
-- [Catalog Views (Transact-SQL)](../../relational-databases/system-catalog-views/catalog-views-transact-sql.md)  
-  
-  
+- [Endpoints Catalog Views (Transact-SQL)](endpoints-catalog-views-transact-sql.md)
+- [System catalog views (Transact-SQL)](catalog-views-transact-sql.md)

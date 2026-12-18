@@ -1,8 +1,8 @@
 ---
 title: "Use group policies for availability group health"
 description: "Learn how to view the group system policies that the Always On dashboard uses to provide information about the availability group health."
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "06/13/2017"
 ms.service: sql
 ms.subservice: availability-groups
@@ -23,6 +23,6 @@ ms.topic: how-to
   
 3.  To view all the availability groups system policies, in the **Select a page** pane, click **Policy Selection**.  
   
-## Next steps  
- [The Always On health model, part 2: Extending the health model](/archive/blogs/sqlalwayson/the-alwayson-health-model-part-2-extending-the-health-model).   
-  
+## Related content
+
+- [The Always On health model, part 2: Extending the health model](/archive/blogs/sqlalwayson/the-alwayson-health-model-part-2-extending-the-health-model)

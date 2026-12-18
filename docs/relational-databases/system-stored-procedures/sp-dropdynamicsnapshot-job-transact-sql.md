@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_dropdynamicsnapshot_job (Transact-SQL)"
 description: sp_dropdynamicsnapshot_job removes a filtered data snapshot job for a publication with parameterized row filters.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -71,4 +71,4 @@ Only members of the **sysadmin** fixed server role or **db_owner** fixed databas
 
 ## Related content
 
-- [sp_adddynamicsnapshot_job (Transact-SQL)](sp-adddynamicsnapshot-job-transact-sql.md)
+- [sys.sp_adddynamicsnapshot_job (Transact-SQL)](sp-adddynamicsnapshot-job-transact-sql.md)

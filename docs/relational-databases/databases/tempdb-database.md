@@ -3,7 +3,7 @@ title: "tempdb Database"
 description: This article provides details about the configuration and use of the tempdb database in SQL Server, Azure SQL Database, SQL database in Fabric, and Azure SQL Managed Instance.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest, dfurman
+ms.reviewer: dfurman
 ms.date: 08/06/2026
 ms.service: sql
 ms.topic: concept-article
@@ -279,7 +279,7 @@ If there's I/O contention between `tempdb` and user databases, put `tempdb` file
 #### Introduced in SQL Server 2017 (14.x)
 
 - The SQL Setup experience improves guidance for initial `tempdb` file allocation. SQL Setup warns customers if the initial file size is set to a value greater than 1 GB and if [instant file initialization](database-instant-file-initialization.md) isn't enabled, preventing instance startup delays.
-- The [sys.dm_tran_version_store_space_usage](../system-dynamic-management-views/sys-dm-tran-version-store-space-usage.md) dynamic management view tracks version store usage per database. This DMV is useful for DBAs who want to proactively plan `tempdb` sizing based on the version store usage requirement per database.
+- The [sys.dm_tran_version_store_space_usage](../system-dynamic-management-objects/sys-dm-tran-version-store-space-usage.md) dynamic management view tracks version store usage per database. This DMV is useful for DBAs who want to proactively plan `tempdb` sizing based on the version store usage requirement per database.
 - [Intelligent query processing](../performance/intelligent-query-processing.md) features such as adaptive joins and memory grant feedback reduce memory spills on consecutive executions of a query, reducing `tempdb` utilization.
 
 #### Introduced in SQL Server 2016 (13.x)
@@ -299,7 +299,7 @@ Temporary object metadata contention has historically been a bottleneck to scala
 Enabling the Memory-optimized TempDB metadata feature removes this bottleneck for workloads previously limited by temporary object metadata contention inside `tempdb`. Starting with [!INCLUDE [sql-server-2019](../../includes/sssql19-md.md)], the system tables involved in managing temporary object metadata can become latch-free, non-durable, memory-optimized tables.
 
 > [!WARNING]  
-> Because of current [limitations](#limitations-of-memory-optimized-tempdb-metadata), we recommend enabling Memory-optimized TempDB metadata only when object metadata contention occurs and significantly impacts your workloads.
+> Because of current [limitations](#limitations-of-memory-optimized-tempdb-metadata), we recommend enabling Memory-optimized TempDB metadata only when object metadata contention occurs and significantly affects your workloads.
 
 The following diagnostic query returns one or more rows if temporary object metadata contention is occurring. Each row represents a [system table](../system-tables/system-base-tables.md), and returns the number of sessions contending for access to that table at the time when this diagnostic query is executed.
 
@@ -310,7 +310,7 @@ FROM sys.dm_exec_requests AS r
 CROSS APPLY sys.fn_PageResCracker(r.page_resource) AS prc
 CROSS APPLY sys.dm_db_page_info(prc.db_id, prc.file_id, prc.page_id, 'LIMITED') AS dpi
 WHERE dpi.database_id = 2
-      AND dpi.object_id IN (3, 9, 34, 40, 41, 54, 55, 60, 74, 75)
+      AND dpi.object_id IN (3, 5, 7, 9, 34, 40, 41, 54, 55, 60, 74, 75)
       AND UPPER(r.wait_type) LIKE N'PAGELATCH[_]%'
 GROUP BY dpi.object_id, dpi.database_id;
 ```
@@ -483,7 +483,7 @@ We recommend that you analyze `tempdb` space consumption by performing the follo
 
 ## Monitor tempdb use
 
-Running out of disk space in `tempdb` can cause significant disruptions and application downtime. You can use the [sys.dm_db_file_space_usage](../system-dynamic-management-views/sys-dm-db-file-space-usage-transact-sql.md) dynamic management view to monitor the space used in the `tempdb` files.
+Running out of disk space in `tempdb` can cause significant disruptions and application downtime. You can use the [sys.dm_db_file_space_usage](../system-dynamic-management-objects/sys-dm-db-file-space-usage-transact-sql.md) dynamic management view to monitor the space used in the `tempdb` files.
 
 For example, the following example script finds:
 
@@ -501,7 +501,7 @@ SELECT SUM(unallocated_extent_page_count) * 8.0 / 1024 AS tempdb_free_data_space
 FROM tempdb.sys.dm_db_file_space_usage;
 ```
 
-To monitor page allocation or deallocation activity in `tempdb` at the session or task level, you can use the [sys.dm_db_session_space_usage](../system-dynamic-management-views/sys-dm-db-session-space-usage-transact-sql.md) and [sys.dm_db_task_space_usage](../system-dynamic-management-views/sys-dm-db-task-space-usage-transact-sql.md) dynamic management views. These views can help you identify queries, temporary tables, or table variables that are using large amounts of `tempdb` space.
+To monitor page allocation or deallocation activity in `tempdb` at the session or task level, you can use the [sys.dm_db_session_space_usage](../system-dynamic-management-objects/sys-dm-db-session-space-usage-transact-sql.md) and [sys.dm_db_task_space_usage](../system-dynamic-management-objects/sys-dm-db-task-space-usage-transact-sql.md) dynamic management views. These views can help you identify queries, temporary tables, or table variables that are using large amounts of `tempdb` space.
 
 For example, use the following example script to obtain the `tempdb` space allocated and deallocated by internal objects in all currently running tasks in each session:
 
@@ -540,7 +540,7 @@ ORDER BY session_id, request_id;
 ## Related content
 
 - [SORT_IN_TEMPDB Option For Indexes](../indexes/sort-in-tempdb-option-for-indexes.md)
-- [System databases](system-databases.md)
-- [sys.databases](../system-catalog-views/sys-databases-transact-sql.md)
-- [sys.master_files](../system-catalog-views/sys-master-files-transact-sql.md)
+- [System Databases](system-databases.md)
+- [sys.databases (Transact-SQL)](../system-catalog-views/sys-databases-transact-sql.md)
+- [sys.master_files (Transact-SQL)](../system-catalog-views/sys-master-files-transact-sql.md)
 - [Move database files](move-database-files.md)

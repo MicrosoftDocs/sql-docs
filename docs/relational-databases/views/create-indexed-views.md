@@ -3,7 +3,7 @@ title: Create Indexed Views
 description: Creating a unique clustered index on a view improves query performance, because the view is stored in the same way as a clustered index is stored.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 01/14/2025
 ms.service: sql
 ms.subservice: table-view-index
@@ -284,4 +284,3 @@ For more information, see [CREATE VIEW](../../t-sql/statements/create-view-trans
 - [SET CONCAT_NULL_YIELDS_NULL (Transact-SQL)](../../t-sql/statements/set-concat-null-yields-null-transact-sql.md)
 - [SET NUMERIC_ROUNDABORT (Transact-SQL)](../../t-sql/statements/set-numeric-roundabort-transact-sql.md)
 - [SET QUOTED_IDENTIFIER (Transact-SQL)](../../t-sql/statements/set-quoted-identifier-transact-sql.md)
-

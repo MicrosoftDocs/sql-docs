@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_changemergefilter (Transact-SQL)"
 description: "Changes some merge filter properties. This stored procedure is executed at the Publisher on the publication database."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -108,7 +108,7 @@ Only members of the **sysadmin** fixed server role or **db_owner** fixed databas
 ## Related content
 
 - [Change Publication and Article Properties](../replication/publish/change-publication-and-article-properties.md)
-- [sp_addmergefilter (Transact-SQL)](sp-addmergefilter-transact-sql.md)
-- [sp_dropmergefilter (Transact-SQL)](sp-dropmergefilter-transact-sql.md)
-- [sp_helpmergefilter (Transact-SQL)](sp-helpmergefilter-transact-sql.md)
+- [sys.sp_addmergefilter (Transact-SQL)](sp-addmergefilter-transact-sql.md)
+- [sys.sp_dropmergefilter (Transact-SQL)](sp-dropmergefilter-transact-sql.md)
+- [sys.sp_helpmergefilter (Transact-SQL)](sp-helpmergefilter-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

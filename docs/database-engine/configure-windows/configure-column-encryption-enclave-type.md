@@ -3,7 +3,7 @@ title: "Server Configuration: column encryption enclave type"
 description: Find out how to enable or disable a secure enclave for Always Encrypted. Learn how to confirm whether an enclave was correctly initialized.
 author: jaszymas
 ms.author: jaszymas
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 08/26/2025
 ms.service: sql
 ms.subservice: configuration
@@ -29,7 +29,7 @@ The `column encryption enclave type` server configuration option controls the ty
 You can check the configured enclave type value and the enclave type value currently in effect by using the [sys.configurations](../../relational-databases/system-catalog-views/sys-configurations-transact-sql.md) view.
 
 To confirm an enclave of the type (greater than 0) that is currently in effect was correctly initialized after the last restart of
-[!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)], check the [sys.dm_column_encryption_enclave](../../relational-databases/system-dynamic-management-views/sys-dm-column-encryption-enclave.md) view:
+[!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)], check the [sys.dm_column_encryption_enclave](../../relational-databases/system-dynamic-management-objects/sys-dm-column-encryption-enclave.md) view:
 
 - If the view contains exactly one row, the enclave is correctly initialized.
 - If the view contains no rows, check the SQL Server error log for enclave initialization errors - see [View the SQL Server error log in SQL Server Management Studio (SSMS)](../../relational-databases/performance/view-the-sql-server-error-log-sql-server-management-studio.md).
@@ -75,8 +75,8 @@ WHERE [name] = 'column encryption enclave type';
 ## Related content
 
 - [Server configuration options](server-configuration-options-sql-server.md)
-- [sp_configure](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
+- [sys.sp_configure (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-configure-transact-sql.md)
 - [RECONFIGURE (Transact-SQL)](../../t-sql/language-elements/reconfigure-transact-sql.md)
-- [sys.configurations](../../relational-databases/system-catalog-views/sys-configurations-transact-sql.md)
-- [sys.dm_column_encryption_enclave](../../relational-databases/system-dynamic-management-views/sys-dm-column-encryption-enclave.md)
+- [sys.configurations (Transact-SQL)](../../relational-databases/system-catalog-views/sys-configurations-transact-sql.md)
+- [sys.dm_column_encryption_enclave (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-column-encryption-enclave.md)
 - [Manage keys for Always Encrypted with secure enclaves](../../relational-databases/security/encryption/always-encrypted-enclaves-manage-keys.md)

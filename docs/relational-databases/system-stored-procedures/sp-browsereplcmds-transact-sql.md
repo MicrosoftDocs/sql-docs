@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_browsereplcmds (Transact-SQL)"
 description: Returns a result set in a readable version of the replicated commands stored in the distribution database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -107,5 +107,5 @@ Only members of the **sysadmin** fixed server role or members of the **db_owner*
 ## Related content
 
 - [sp_replcmds (Transact-SQL)](sp-replcmds-transact-sql.md)
-- [sp_replshowcmds (Transact-SQL)](sp-replshowcmds-transact-sql.md)
+- [sys.sp_replshowcmds (Transact-SQL)](sp-replshowcmds-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

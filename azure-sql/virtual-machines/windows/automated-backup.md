@@ -3,7 +3,7 @@ title: Automated Backup for SQL Server 2016 and Later
 description: This article explains the Automated Backup feature for SQL Server 2016 and later installed to SQL Server on Azure VMs. This article is specific to VMs using the Resource Manager.
 author: AbdullahMSFT
 ms.author: amamun
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 02/23/2026
 ms.service: azure-vm-sql-server
 ms.subservice: backup
@@ -105,7 +105,7 @@ These settings mean that the next available backup window is Monday at 10 PM for
 Then, on Tuesday at 10 for 6 hours, full backups of all databases start again.
 
 > [!IMPORTANT]  
-> Backups happen sequentially during each interval. For instances with a large number of databases, schedule your backup interval with enough time to accommodate all backups. If backups can't complete within the given interval, some backups could be skipped, and your time between backups for a single database might be higher than the configured backup interval time. This situation could negatively impact your restore point objective (RPO).
+> Backups happen sequentially during each interval. For instances with a large number of databases, schedule your backup interval with enough time to accommodate all backups. If backups can't complete within the given interval, some backups could be skipped, and your time between backups for a single database might be higher than the configured backup interval time. This situation could negatively affect your restore point objective (RPO).
 
 ## Configure new VMs
 
@@ -136,7 +136,7 @@ For existing SQL Server virtual machines, go to the [SQL virtual machines resour
 
 Select **Enable** on the **Automated Backup** tile to configure your Automated Backup settings: 
 
-:::image type="content" source="media/automated-backup/select-automated-backup.png" alt-text="Screenshot of how to select automated backup on the backup blade for your SQL VM in the Azure portal." lightbox="media/automated-backup/select-automated-backup.png":::
+:::image type="content" source="media/automated-backup/select-automated-backup.png" alt-text="Screenshot of how to select automated backup on the backup pane for your SQL VM in the Azure portal." lightbox="media/automated-backup/select-automated-backup.png":::
 
 On the **Backups** page, select **Enable** to turn on Automated Backup. You can configure the retention period (up to 90 days), the container for the storage account where you want to store your backups, the encryption, and the backup schedule. By default, the schedule is automated. Configure the settings as needed: 
 

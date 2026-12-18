@@ -40,7 +40,7 @@ helpviewer_keywords:
   
 4.  Click **Attribute Groups**.  
   
-5.  On the **Manage Attribute Groups** page, select member type from the **Member Types** drop-down list to expand **Leaf**, **Consolidated**, or **Collection**, depending on the type of group you want to delete.  
+5.  On the **Manage Attribute Groups** page, select member type from the **Member Types** dropdown list to expand **Leaf**, **Consolidated**, or **Collection**, depending on the type of group you want to delete.  
   
 6.  Click the attribute group you want to delete.  
   
@@ -48,6 +48,7 @@ helpviewer_keywords:
   
 8.  In the confirmation dialog box, click **OK**.  
   
-## See Also  
- [Attribute Groups &#40;Master Data Services&#41;](../master-data-services/attribute-groups-master-data-services.md)   
- [Create an Attribute Group &#40;Master Data Services&#41;](../master-data-services/create-an-attribute-group-master-data-services.md)
+## Related content
+
+- [Attribute Groups (Master Data Services)](attribute-groups-master-data-services.md)
+- [Create an Attribute Group (Master Data Services)](create-an-attribute-group-master-data-services.md)

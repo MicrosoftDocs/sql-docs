@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_fts_population_ranges (Transact-SQL)"
 description: sys.dm_fts_population_ranges returns information about the specific ranges related to a full-text index population currently in progress.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "02/27/2023"
 ms.service: sql
 ms.subservice: system-objects
@@ -54,5 +54,6 @@ Requires VIEW SERVER PERFORMANCE STATE permission on the server.
 |----------|--------|------------------|  
 |`dm_fts_population_ranges.parent_memory_address`|`dm_fts_index_population.memory_address`|Many-to-one|  
   
-## Next steps
-  [Full-Text Search and Semantic Search Dynamic Management Views and Functions &#40;Transact-SQL&#41;](full-text-and-semantic-search-dynamic-management-views-functions.md)
+## Related content
+
+- [Full-text and semantic search dynamic management views and functions](full-text-and-semantic-search-dynamic-management-views-functions.md)

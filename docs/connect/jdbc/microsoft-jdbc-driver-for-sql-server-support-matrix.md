@@ -3,8 +3,8 @@ title: Support Matrix for Microsoft JDBC Driver
 description: This page contains the support matrix and support life-cycle policy for the Microsoft JDBC Driver for SQL Server.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: randolphwest, davidengel, machavan, sunilbs
-ms.date: 08/12/2026
+ms.reviewer: davidengel, machavan, sunilbs
+ms.date: 11/06/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: feature-availability
@@ -25,7 +25,8 @@ The following Microsoft JDBC Drivers major versions are supported, until the ind
 
 | Major version | End of mainstream support | Driver name | Minor version | Upgrade by | Applicable JARs |
 | --- | --- | --- | --- | --- | --- |
-| 13 | March 13, 2031 | Microsoft JDBC Driver 13.4 for SQL Server | 13.4 | Current version | `mssql-jdbc-13.4.0.jre11.jar`<br />`mssql-jdbc-13.4.0.jre8.jar` |
+| 13 | March 13, 2031 | Microsoft JDBC Driver 13.6 for SQL Server | 13.6 | Current version | `mssql-jdbc-13.6.0.jre11.jar`<br />`mssql-jdbc-13.6.0.jre8.jar` |
+| | | Microsoft JDBC Driver 13.4 for SQL Server | 13.4 | September 10, 2027 | `mssql-jdbc-13.4.0.jre11.jar`<br />`mssql-jdbc-13.4.0.jre8.jar` |
 | | | Microsoft JDBC Driver 13.2 for SQL Server | 13.2 | March 13, 2027 | `mssql-jdbc-13.2.0.jre11.jar`<br />`mssql-jdbc-13.2.0.jre8.jar` |
 
 JDBC driver versions 12.x and older receive five years of mainstream support from the minor version release date:
@@ -77,7 +78,7 @@ All currently supported JDBC driver versions, as shown in the previous matrix, s
 - Azure Synapse Analytics
 - Azure SQL Managed Instance
 - SQL database in Microsoft Fabric
-- Microsoft Fabric Data Warehouse
+- Warehouse in Microsoft Fabric
 
 Feature support is separate from compatibility with server versions. For details on feature support, see the [Driver Feature Support Matrix](../driver-feature-matrix.md#table2) or the release notes for each driver version.
 
@@ -87,6 +88,7 @@ For the best experience, use the latest JDBC driver.
 
 | JDBC driver version | JRE versions | JDBC API version |
 | --- | --- | --- |
+| [13.6](release-notes-for-the-jdbc-driver.md#136) | 1.8, 11, 17, 21, 25, 26 | 4.2, 4.3 (partially) |
 | [13.4](release-notes-for-the-jdbc-driver.md#134) | 1.8, 11, 17, 21, 25 | 4.2, 4.3 (partially) |
 | [13.2](release-notes-for-the-jdbc-driver.md#132) | 1.8, 11, 17, 21, 24 | 4.2, 4.3 (partially) |
 | [12.10](release-notes-for-the-jdbc-driver.md#1210) | 1.8, 11, 17, 21, 23 | 4.2, 4.3 (partially) |
@@ -110,16 +112,18 @@ For the best experience, use the latest JDBC driver.
 | 4.2 | 1.7, 1.8 | 4.1, 4.2 |
 | 4.1 | 1.7 | 4.0 |
 | 4.0 | 1.5, 1.6, 1.7 | 3.0, 4.0 |
-| 3.0 | 1.5, 1.6, | 3.0, 4.0 |
+| 3.0 | 1.5, 1.6 | 3.0, 4.0 |
 | 2.0 | 1.5, 1.6 | 3.0, 4.0 |
 | 1.2 | 1.4, 1.5, 1.6 | 3.0 |
 | 1.1 | 1.4 | 3.0 |
 | 1.0 | 1.4 | 3.0 |
 | 2000 | 1.4 | 3.0 |
 
-### Java 4.3 partial compatibility
+<a id="java-43-partial-compatibility"></a>
 
-The JRE 11+ jars are built against the JDBC 4.3 interface surface, but not every method added in JDBC 4.3 is implemented. The following table summarizes runtime behavior on current drivers (7.0 and later).
+### JDBC 4.3 partial compatibility
+
+The JARs for Java 11 and later versions are built against the JDBC 4.3 interface surface, but not every method added in JDBC 4.3 is implemented. The following table summarizes runtime behavior on current drivers (7.0 and later).
 
 | JDBC 4.3 addition | Behavior |
 | --- | --- |
@@ -133,7 +137,7 @@ Applications that rely on JDBC 4.3 sharding APIs need an alternative driver or a
 
 The Microsoft JDBC driver is designed to work on any operating system that supports the use of a Java Virtual Machine (JVM). Some commonly used platforms include Windows, Windows Server, Linux, Unix, AIX, macOS, and others.
 
-The JDBC product team tests our driver on Windows, Ubuntu Linux, and macOS.
+The JDBC product team tests the driver on Windows, Ubuntu Linux, and macOS.
 
 ## Application server support
 

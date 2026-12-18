@@ -3,7 +3,7 @@ title: "sys.fn_get_audit_file (Transact-SQL)"
 description: "The sys.fn_get_audit_file system function returns information from an audit file created by a server audit in SQL Server."
 author: sravanisaluru
 ms.author: srsaluru
-ms.reviewer: wiassaf, randolphwest
+ms.reviewer: wiassaf
 ms.date: 11/17/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -290,8 +290,8 @@ Transact-SQL:
 ## Related content
 
 - [Create a Server Audit and Server Audit Specification](../security/auditing/create-a-server-audit-and-server-audit-specification.md)
-- [sys.dm_server_audit_status (Transact-SQL)](../system-dynamic-management-views/sys-dm-server-audit-status-transact-sql.md)
-- [sys.dm_audit_actions (Transact-SQL)](../system-dynamic-management-views/sys-dm-audit-actions-transact-sql.md)
-- [sys.dm_audit_class_type_map (Transact-SQL)](../system-dynamic-management-views/sys-dm-audit-class-type-map-transact-sql.md)
+- [sys.dm_server_audit_status (Transact-SQL)](../system-dynamic-management-objects/sys-dm-server-audit-status-transact-sql.md)
+- [sys.dm_audit_actions (Transact-SQL)](../system-dynamic-management-objects/sys-dm-audit-actions-transact-sql.md)
+- [sys.dm_audit_class_type_map (Transact-SQL)](../system-dynamic-management-objects/sys-dm-audit-class-type-map-transact-sql.md)
 - [sys.server_audits (Transact-SQL)](../system-catalog-views/sys-server-audits-transact-sql.md)
 - [sys.server_file_audits (Transact-SQL)](../system-catalog-views/sys-server-file-audits-transact-sql.md)

@@ -3,7 +3,7 @@ title: "Create script files (Db2ToSQL)"
 description: Learn how to create the script file, the variable value file, and the server connection file in SSMA for Db2.
 author: "F"
 ms.author: cpichuka
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 09/24/2024
 ms.service: sql
 ms.subservice: ssma
@@ -315,4 +315,4 @@ You can validate the script file against the schema definition file `O2SSConsole
 
 ## Related content
 
-- [Create variable value files (Db2ToSQL)](creating-variable-value-files-db2tosql.md)
+- [Create variable value files](creating-variable-value-files-db2tosql.md)

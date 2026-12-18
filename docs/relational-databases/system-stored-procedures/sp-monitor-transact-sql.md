@@ -1,9 +1,9 @@
 ---
 title: "sp_monitor (Transact-SQL)"
 description: sp_monitor displays statistics about SQL Server.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -100,5 +100,5 @@ total_read     total_write   total_errors    connections
 
 ## Related content
 
-- [sp_who (Transact-SQL)](sp-who-transact-sql.md)
+- [sys.sp_who (Transact-SQL)](sp-who-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

@@ -3,7 +3,7 @@ title: Move SQL Server license agreement to pay-as-you-go subscription
 description: How to transition SQL Server from the legacy licensing model to Azure pay-as-you-go subscription. 
 author: pochiraju
 ms.author: rajpo
-ms.reviewer: randolphwest, maghan
+ms.reviewer: vanto
 ms.date: 04/01/2026
 ai-usage: ai-assisted
 ms.topic: how-to
@@ -32,7 +32,7 @@ To manage the transition follow these steps.
 - Make sure you have an active Azure account with at least one subscription.
 - Make sure that all on-premises SQL Server instances covered by the license with Software assurance or by SQL subscription are connected to Azure Arc.
 - If you license virtual cores or physical cores without using VMs, make sure that the Azure extensions for SQL Server are configured with `licenseType` set to `Paid`. See [License SQL Server instances by virtual cores](manage-license-billing.md#license-vcores) and [License SQL Server instances by physical cores without VMs](manage-license-billing.md#license-pcores-without-vms) for details.
-- If you use the unlimited virtualization licensing method, make sure the physical core license or licenses are created with `billingPlan` set to `Paid`, activated and all SQL Servers instances covered by the licenses are properly configured with `licenseType` set to `Paid`. See [License SQL Server instances by physical cores with unlimited virtualization](manage-license-billing.md#unlimited-virtualization) for details.
+- If you use the unlimited virtualization licensing method, ensure that the physical core licenses are created with `billingPlan` set to `Paid`, activated, and all SQL Server instances covered by the licenses have `licenseType` set to `Paid`. For more information, see [License SQL Server instances by physical cores with unlimited virtualization](manage-license-billing.md#unlimited-virtualization).
 
 > [!IMPORTANT]
 >
@@ -63,7 +63,7 @@ Transitioning of the SQL Server instances licensed through a Services Provider L
 
 When moving customers to Azure pay-as-you-go billing, it's essential to ensure that the Azure Connected Machine agent and the SQL Server extension are healthy and can connect to Azure. If the extension is broken, blocked by firewalls, or misconfigured (for example, proxy issues), it may stop reporting SQL Server usage correctly. This can result in underreported usage, billing errors, and noncompliance.
 
-These issues also limit the functionality of SQL Servers connected via Azure Arc. Affected features include:
+These issues also limit the functionality of SQL Server instances connected via Azure Arc. Affected features include:
 
 - Monitoring
 - Inventory
@@ -94,8 +94,8 @@ If the machine reconnects within 30 days of being disconnected, pay-as-you-go bi
 
 If the machine remains disconnected for more than 30 days, the SQL Arc service switches to recurring billing based on the last known configuration. For example: edition, number of cores, high availability setup. Charges include:
 
-- Backfill charges for the previous 30 days.
-- Ongoing hourly charges until the machine reconnects.
+- Backfill charges for the previous 30 days.
+- Ongoing hourly charges until the machine reconnects.
 
 These charges use separate recurring pay-as-you-go (`PAYG`) meters to track usage during the disconnected state.
 
@@ -116,24 +116,24 @@ If you have an application that's infrequently used and can be offline longer th
 
 ### Solution overview
 
-Because the current Windows Server implementation enforces a fixed 30-day disconnection limit, the system automatically handles the re-onboarding of underlying servers without resetting SQL Server billing. This feature ensures that services like Extended Security Updates (ESU) aren't reset and that no new back-billing is triggered unnecessarily.
+Because the current Windows Server implementation enforces a fixed 30-day disconnection limit, the system automatically handles the re-onboarding of underlying servers without resetting SQL Server billing. This feature ensures that services like Extended Security Updates (ESU) aren't reset and that no new back-billing is triggered unnecessarily.
 
-The following timeline illustrates the billing behavior for both SQL Server and Windows Server, comparing scenarios where the machine reconnects within 30 days versus after 30 days.
+The following timeline illustrates the billing behavior for both SQL Server and Windows Server, comparing scenarios where the machine reconnects within 30 days versus after 30 days.
 
 | Timeline | Event | Service's actions |
 |----------|-------|-------------------|
 | Day 1 | Sets up Arc + Arc SQL using pay-as-you-go on a Windows Server. | - Billing starts based on current configuration and actual usage.<br>- Usage is uploaded and processed every 12 hours. |
-| Day 2 | Azure detects disconnection due to agent failure or blocked connectivity. | Connected machine state changes to **Disconnected**.<br>- Azure extension for SQL Server continues collecting and storing usage data locally.<br>- Warnings appear in the Arc machine Activity Log, SQL Server Configuration page, and SQL Server Overview blade.<br>- No hourly meters are emitted. |
+| Day 2 | Azure detects disconnection due to agent failure or blocked connectivity. | Connected machine state changes to **Disconnected**.<br>- Azure extension for SQL Server continues collecting and storing usage data locally.<br>- Warnings appear in the Arc machine Activity Log, SQL Server Configuration page, and SQL Server Overview pane.<br>- No hourly meters are emitted. |
 | Day 3+ | Continued disconnection | Daily reminders are emitted, warning that recurring billing will begin after 30 days. |
 | Day 30 | Still no usage records or heartbeat. | Connected machine agent's certificate expires.<br>- Connected machine state changes to Expired.<br>- SQL switches to recurring billing based on the last known configuration (edition, cores, HA setup, etc.).<br>- Charges are backfilled for the past 30 days.<br>- Hourly billing resumes using recurring meters. |
 | Day 31+ | Continued disconnection. | Hourly billing continues indefinitely using the last known configuration. |
 | Day 40 | Connectivity is restored | Hourly billing switches to regular pay-as-you-go meters and continues. |
 
-If connectivity is restored within 30 days, pay-as-you-go billing resumes based on actual usage data collected by the Azure extension for SQL Server and reported through standard pay-as-you-go meters. If connectivity is restored after 30 days, billing continues based on the last known configuration of the SQL instance using recurring pay-as-you-go meters until the connection is re-established.
+If connectivity is restored within 30 days, pay-as-you-go billing resumes based on actual usage data collected by the Azure extension for SQL Server and reported through standard pay-as-you-go meters. If connectivity is restored after 30 days, billing continues based on the last known configuration of the SQL instance using recurring pay-as-you-go meters until the connection is re-established.
 
 ## Recurring billing consent
 
-An explicit consent is required to select the pay-as-you-go billing for SQL Server in the CSP-managed Azure subscriptions.
+An explicit consent is required to select the pay-as-you-go billing for SQL Server in the CSP-managed Azure subscriptions. Users are prompted to provide this consent when enabling pay-as-you-go billing.
 
 Consent is recorded by adding a `ConsentToRecurringPAYG` property to the Azure extension for SQL Server resource. It consists of the two values:
 
@@ -232,6 +232,5 @@ To monitor, review [Use activity logs with SQL Server enabled by Azure Arc](acti
 
 ## Related content
 
-[Recurring billing for SQL Server enabled by Azure Arc FAQ](faq.yml#recurring-pay-as-you-go-billing)
-
-[Manage licensing and billing of SQL Server enabled by Azure Arc](manage-license-billing.md)
+- [Recurring billing for SQL Server enabled by Azure Arc FAQ](faq.yml#recurring-pay-as-you-go-billing)
+- [Manage licensing and billing of SQL Server enabled by Azure Arc](manage-license-billing.md)

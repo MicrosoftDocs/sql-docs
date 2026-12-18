@@ -4,8 +4,8 @@ titleSuffix: SQL Server migration in Azure Arc
 description: Prepare your SQL Server instance enabled by Azure Arc for migration to Azure SQL Managed Instance by using the Managed Instance link.
 author: danimir
 ms.author: danil
-ms.reviewer: randolphwest, mathoma
-ms.date: 06/25/2026
+ms.reviewer: vanto
+ms.date: 11/18/2026
 ms.topic: how-to
 ---
 
@@ -81,8 +81,7 @@ To prepare your SQL Server instance, complete the following steps:
 - [Restart SQL Server and validate the configuration](#restart-sql-server-and-validate-the-configuration).
 - [Set database to full recovery model](#set-database-to-full-recovery-model).
 - [Import Azure-trusted root certificate authority keys to SQL Server](#import-azure-trusted-root-certificate-authority-keys-to-sql-server).
-- [Enable accelerated database recovery](#enable-accelerated-database-recovery) if you're on SQL Server 2019 or later, and plan to use it on the target SQL managed instance.
-- [Enable Service Broker](#enable-service-broker) if you plan to use it on the target SQL managed instance.
+- [Enable Service Broker](#prepare-databases-with-service-broker-disabled) if you plan to use it on the target SQL managed instance.
 
 You need to [restart SQL Server](#restart-sql-server-and-validate-the-configuration) for these changes to take effect.
 
@@ -104,14 +103,14 @@ SELECT @@VERSION as 'SQL Server version';
 
 The link uses certificates to encrypt authentication and communication between SQL Server and SQL Managed Instance. The database master key protects the certificates used by the link. If you already have a database master key, you can skip this step.
 
-Create a database master key in the `master` database. Insert your password in place of `<strong_password>` in the following script, and keep it in a confidential and secure place. Run this T-SQL script on SQL Server:
+Create a database master key in the `master` database. Replace `<password>` with a strong password, and keep it in a confidential and secure place. Run this T-SQL script on SQL Server:
 
 ```sql
 -- Run on SQL Server
 -- Create a master key
 USE master;
 GO
-CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<strong_password>';
+CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<password>';
 ```
 
 To make sure that you have the database master key, use the following T-SQL script on SQL Server:
@@ -365,7 +364,7 @@ Follow the steps in the [Configure SSMS for government clouds](/azure/azure-sql/
 
 If you're linking a SQL Server database protected by Transparent Data Encryption (TDE) to a SQL managed instance, you must migrate the corresponding encryption certificate from the on-premises or Azure VM SQL Server instance to the SQL managed instance before using the link. For detailed steps, see [Migrate a certificate of a TDE-protected database to Azure SQL Managed Instance](/azure/azure-sql/managed-instance/tde-certificate-migrate).
 
-SQL Managed Instance databases that are encrypted with service-managed TDE keys can't be linked to SQL Server. You can only link an encrypted database to SQL Server if you encrypted it with a customer-managed key and the destination server has access to the same key used to encrypt the database. For more information, see [Set up SQL Server TDE with Azure Key Vault](../../relational-databases/security/encryption/setup-steps-for-extensible-key-management-using-the-azure-key-vault.md).
+SQL Managed Instance databases that are encrypted with service-managed TDE keys can't be linked to SQL Server. You can only link an encrypted database to SQL Server if you encrypted it with a customer-managed key and the destination server has access to the same key used to encrypt the database. For more information, see [Set up SQL Server TDE with Azure Key Vault](/sql/relational-databases/security/encryption/setup-steps-for-extensible-key-management-using-the-azure-key-vault).
 
 > [!NOTE]  
 > Azure Key Vault is supported by SQL Server on Linux starting with [Cumulative Update 14 for SQL Server 2022](/troubleshoot/sql/releases/sqlserver-2022/cumulativeupdate14).
@@ -406,12 +405,10 @@ To troubleshoot common issues when migrating to Azure SQL Managed Instance, see 
 > [!div class="nextstepaction"]
 > [Migrate to Azure SQL Managed Instance](migrate-to-azure-sql-managed-instance.md)
 
-
 ## Related content
 
-- [Managed Instance link best practices](/azure/azure-sql/managed-instance/managed-instance-link-best-practices)
+- [Managed Instance link best practices - Azure SQL Managed Instance](/azure/azure-sql/managed-instance/managed-instance-link-best-practices)
 - [SQL Server migration in Azure Arc Overview](migration-overview.md)
 - [Prepare environment for LRS migration - SQL Server migration in Azure Arc](migration-sql-mi-prepare-log-replay-service.md)
 - [SQL Server enabled by Azure Arc](overview.md)
 - [Migration experience feedback directly to the product group](https://aka.ms/arc-migrations-feedback)
-- [Migration to Azure SQL Managed Instance - SQL Server migration in Azure Arc](migrate-to-azure-sql-managed-instance.md)

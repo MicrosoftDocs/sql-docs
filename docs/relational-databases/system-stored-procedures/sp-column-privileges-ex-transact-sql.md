@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_column_privileges_ex (Transact-SQL)"
 description: sp_column_privileges_ex returns column privileges for the specified table on the specified linked server.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -91,5 +91,5 @@ EXECUTE sp_column_privileges_ex
 
 ## Related content
 
-- [sp_table_privileges_ex (Transact-SQL)](sp-table-privileges-ex-transact-sql.md)
+- [sys.sp_table_privileges_ex (Transact-SQL)](sp-table-privileges-ex-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

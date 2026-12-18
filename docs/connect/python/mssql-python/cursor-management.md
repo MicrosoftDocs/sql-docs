@@ -3,7 +3,8 @@ title: Manage Cursors and Result Sets in mssql-python
 description: Learn best practices for managing cursors, handling multiple result sets, and efficient memory usage with the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 07/01/2026
+ms.reviewer: vanto
+ms.date: 11/04/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -260,13 +261,12 @@ for col in cursor.description:
 
 ### Build dynamic result handlers
 
-Build result handlers that work with any query by constructing the column list from `cursor.description` at runtime:
+Build result handlers that work with any query by converting each row with `row._mapping`:
 
 ```python
 def query_to_dicts(cursor) -> list[dict]:
     """Convert query results to list of dictionaries."""
-    columns = [col[0] for col in cursor.description]
-    return [dict(zip(columns, row)) for row in cursor.fetchall()]
+    return [dict(row._mapping) for row in cursor.fetchall()]
 
 cursor.execute("SELECT ProductID, Name, ListPrice FROM Production.Product WHERE ProductID < 10")
 products = query_to_dicts(cursor)
@@ -308,6 +308,8 @@ print(f"Deleted {cursor.rowcount} rows")
 
 ### Handle unknown row count
 
+`cursor.rowcount` returns `-1` when the row count isn't available. Check for `-1` before reporting the number of affected rows.
+
 ```python
 # Some operations might not return row count
 cursor.execute("EXEC dbo.uspGetEmployeeManagers @BusinessEntityID = 5")
@@ -317,6 +319,44 @@ if cursor.rowcount == -1:
 else:
     print(f"Affected {cursor.rowcount} rows")
 ```
+
+### Track each result in a batch
+
+`nextset()` refreshes `rowcount` for the result you advance to. For INSERT, UPDATE, and DELETE results, it reports that statement's affected-row count. For a row-producing result, it resets to `-1` before fetching. Check `description` before calling a fetch method because a data-modification result has no rows to fetch.
+
+```python
+cursor.execute("CREATE TABLE #BatchCounts (ID int)")
+cursor.execute("""
+    SET NOCOUNT OFF;
+    INSERT INTO #BatchCounts VALUES (1);
+    INSERT INTO #BatchCounts VALUES (2), (3);
+    SELECT ID FROM #BatchCounts ORDER BY ID;
+    UPDATE #BatchCounts SET ID = ID + 10;
+    DELETE FROM #BatchCounts WHERE ID = 99;
+""")
+
+while True:
+    if cursor.description is None:
+        print(f"Affected: {cursor.rowcount}")
+    else:
+        print(f"Before fetch: {cursor.rowcount}")
+        print([row.ID for row in cursor.fetchall()])
+    if not cursor.nextset():
+        break
+```
+
+Output:
+
+```output
+Affected: 1
+Affected: 2
+Before fetch: -1
+[1, 2, 3]
+Affected: 3
+Affected: 0
+```
+
+This also applies to results emitted by stored procedures and Transact-SQL (T-SQL) loops. `SET NOCOUNT ON` suppresses affected-row results, so don't enable it when your application needs those counts. For more information, see [Stored procedures](stored-procedures.md#result-sets).
 
 ## Skip rows
 
@@ -581,7 +621,7 @@ def update_inventory(conn, items: list):
 
 ## Related content
 
-- [Executing queries](executing-queries.md)
-- [Retrieving data](retrieving-data.md)
-- [Connection pooling](connection-pooling.md)
-- [Pagination](pagination.md)
+- [Execute queries with mssql-python](executing-queries.md)
+- [Retrieve data with mssql-python](retrieving-data.md)
+- [Connection pooling with mssql-python](connection-pooling.md)
+- [Implement pagination](pagination.md)

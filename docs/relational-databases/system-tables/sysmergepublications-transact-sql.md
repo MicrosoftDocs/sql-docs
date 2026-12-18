@@ -57,7 +57,7 @@ dev_langs:
 |**validate_subscriber_info**|**nvarchar(500)**|Lists the functions that are being used to retrieve Subscriber information and validate the parameterized row filtering criteria on the Subscriber.|  
 |**ad_guidname**|**sysname**|Specifies whether the publication is published in the [!INCLUDE[msCoName](../../includes/msconame-md.md)] Active Directory. A valid GUID specifies that the publication is published in the Active Directory, and the GUID is the corresponding Active Directory publication object **objectGUID**. If NULL, the publication is not published in Active Directory.|  
 |**backward_comp_level**|**int**|Database compatibility level. Can be one of the following values:<br /><br /> **90** = [!INCLUDE[ssVersion2005](../../includes/ssversion2005-md.md)].<br /><br /> **100** = [!INCLUDE[sql2008-md](../../includes/sql2008-md.md)].|  
-|**max_concurrent_merge**|**int**|The maximum number of allowed concurrent merge processes. A value of **0** for this property means that there is no limit to the number of concurrent merge processes running at any given time. This property sets a limit as to the number of concurrent merge processes that can be run against a merge publication at one time. If there are more snapshot processes scheduled at the same time than the value allows to run, then the excess jobs will be put into a queue and wait until a currently-running merge process finishes.|  
+|**max_concurrent_merge**|**int**|The maximum number of allowed concurrent merge processes. A value of **0** for this property means that there is no limit to the number of concurrent merge processes running at any given time. This property sets a limit as to the number of concurrent merge processes that can be run against a merge publication at one time. If there are more snapshot processes scheduled at the same time than the value allows, then the excess jobs will be put into a queue and wait until a currently-running merge process finishes.|  
 |**max_concurrent_dynamic_snapshots**|**int**|The maximum number of allowed concurrent filtered data snapshot sessions that can be running against the merge publication. If **0**, there is no limit to the maximum number of concurrent filtered data snapshot sessions that can run simultaneously against the publication at any given time. This property sets a limit as to the number of concurrent snapshot processes that can be run against a merge publication at one time. If there are more snapshot processes scheduled at the same time than the value allows to run, then the excess jobs will be put into a queue and wait until a currently-running merge process finishes.|  
 |**use_partition_groups**|**smallint**|Specifies whether the publication uses precomputed partitions.|  
 |**dynamic_filters_function_list**|**nvarchar(500)**|A semi-colon delimited list of functions used in the publication's parameterized row filters.|  
@@ -77,11 +77,10 @@ dev_langs:
 |**generation_leveling_threshold**|**int**|Specifies the number of changes contained in a generation. A generation is a collection of changes that are delivered to a Publisher or Subscriber.|  
 |**automatic_reinitialization_policy**|**bit**|Indicates whether changes are uploaded from the Subscriber before an automatic reinitialization occurs.<br /><br /> **1** = Changes are uploaded from the Subscriber before an automatic reinitialization occurs.<br /><br /> **0** = Changes are not uploaded before an automatic reinitialization.|  
   
-## See Also  
- [Replication Tables &#40;Transact-SQL&#41;](../../relational-databases/system-tables/replication-tables-transact-sql.md)   
- [Replication Views &#40;Transact-SQL&#41;](../../relational-databases/system-views/replication-views-transact-sql.md)   
- [sp_addmergepublication &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/sp-addmergepublication-transact-sql.md)   
- [sp_changemergepublication &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/sp-changemergepublication-transact-sql.md)   
- [sp_helpmergepublication &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/sp-helpmergepublication-transact-sql.md)  
-  
-  
+## Related content
+
+- [Replication Tables (Transact-SQL)](replication-tables-transact-sql.md)
+- [Replication Views (Transact-SQL)](../system-views/replication-views-transact-sql.md)
+- [sys.sp_addmergepublication (Transact-SQL)](../system-stored-procedures/sp-addmergepublication-transact-sql.md)
+- [sys.sp_changemergepublication (Transact-SQL)](../system-stored-procedures/sp-changemergepublication-transact-sql.md)
+- [sys.sp_helpmergepublication (Transact-SQL)](../system-stored-procedures/sp-helpmergepublication-transact-sql.md)

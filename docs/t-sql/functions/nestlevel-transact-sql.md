@@ -1,8 +1,8 @@
 ---
 title: "@@NESTLEVEL (Transact-SQL)"
 description: "@@NESTLEVEL (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "09/17/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -19,7 +19,7 @@ helpviewer_keywords:
 dev_langs:
   - "TSQL"
 ---
-# &#x40;&#x40;NESTLEVEL (Transact-SQL)
+# @@NESTLEVEL (Transact-SQL)
 [!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-fabricsqldb.md)]
 
   Returns the nesting level of the current stored procedure execution (initially 0) on the local server.  
@@ -45,6 +45,9 @@ dev_langs:
 ### A. Using @@NESTLEVEL in a procedure  
  The following example creates two procedures: one that calls the other, and one that displays the `@@NESTLEVEL` setting of each.  
   
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql  
 USE AdventureWorks2022;  
 GO  
@@ -112,10 +115,7 @@ TwoGreater
 (1 row(s) affected)
 ```  
   
-## See Also  
+## Related content
 
- [Create a Stored Procedure](../../relational-databases/stored-procedures/create-a-stored-procedure.md)   
- [@@TRANCOUNT &#40;Transact-SQL&#41;](../../t-sql/functions/trancount-transact-sql.md)  
-  
-  
-
+- [Create a stored procedure](../../relational-databases/stored-procedures/create-a-stored-procedure.md)
+- [@@TRANCOUNT (Transact-SQL)](trancount-transact-sql.md)

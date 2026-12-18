@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpreplicationdboption (Transact-SQL)"
 description: sp_helpreplicationdboption shows whether databases at the Publisher are enabled for replication.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -84,5 +84,5 @@ Members of the **sysadmin** fixed server role can execute `sp_helpreplicationdbo
 
 ## Related content
 
-- [sp_replicationdboption (Transact-SQL)](sp-replicationdboption-transact-sql.md)
+- [sys.sp_replicationdboption (Transact-SQL)](sp-replicationdboption-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

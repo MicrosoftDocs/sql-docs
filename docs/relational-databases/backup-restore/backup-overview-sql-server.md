@@ -1,9 +1,9 @@
 ---
 title: "Backup overview (SQL Server)"
 description: Learn about the SQL Server backup component, including backup types and restrictions, and also backup devices and backup media.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dnethi
+ms.author: dinethi
+ms.reviewer: vanto
 ms.date: 10/05/2023
 ms.service: sql
 ms.subservice: backup-restore
@@ -139,8 +139,8 @@ If a backup operation overlaps with a file-management operation or shrink operat
 
 ## Related content
 
-- [Back Up and Restore of SQL Server Databases](back-up-and-restore-of-sql-server-databases.md)
+- [Back up and restore of SQL Server databases](back-up-and-restore-of-sql-server-databases.md)
 - [Restore and recovery overview (SQL Server)](restore-and-recovery-overview-sql-server.md)
 - [Maintenance plans](../maintenance-plans/maintenance-plans.md)
 - [The transaction log](../logs/the-transaction-log-sql-server.md)
-- [Recovery Models (SQL Server)](recovery-models-sql-server.md)
+- [Recovery models (SQL Server)](recovery-models-sql-server.md)

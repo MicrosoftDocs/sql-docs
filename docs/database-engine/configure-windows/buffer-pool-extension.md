@@ -1,8 +1,8 @@
 ---
 title: Buffer Pool Extension
 description: Learn about buffer pool extension and its benefits, which include improved I/O throughput. View best practices to follow when turning on this feature.
-author: rwestMSFT
-ms.author: randolphwest
+author: pochiraju
+ms.author: rajpo
 ms.date: 06/29/2026
 ms.service: sql
 ms.subservice: configuration
@@ -101,8 +101,8 @@ Consider the following best practices:
 
 You can use the following dynamic management views to display the configuration of the buffer pool extension and return information about the data pages in the extension.
 
-- [sys.dm_os_buffer_pool_extension_configuration](../../relational-databases/system-dynamic-management-views/sys-dm-os-buffer-pool-extension-configuration-transact-sql.md)
-- [sys.dm_os_buffer_descriptors](../../relational-databases/system-dynamic-management-views/sys-dm-os-buffer-descriptors-transact-sql.md)
+- [sys.dm_os_buffer_pool_extension_configuration](../../relational-databases/system-dynamic-management-objects/sys-dm-os-buffer-pool-extension-configuration-transact-sql.md)
+- [sys.dm_os_buffer_descriptors](../../relational-databases/system-dynamic-management-objects/sys-dm-os-buffer-descriptors-transact-sql.md)
 
 Performance counters are available in the `SQL Server`, `Buffer Manager` object to track the data pages in the buffer pool extension file. For more information, see [SQL Server, Buffer Manager object](../../relational-databases/performance-monitor/sql-server-buffer-manager-object.md).
 
@@ -118,6 +118,6 @@ The following extended events are available to monitor buffer pool extension in-
 ## Related content
 
 - [ALTER SERVER CONFIGURATION (Transact-SQL)](../../t-sql/statements/alter-server-configuration-transact-sql.md)
-- [sys.dm_os_buffer_pool_extension_configuration (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-os-buffer-pool-extension-configuration-transact-sql.md)
-- [sys.dm_os_buffer_descriptors (Transact-SQL)](../../relational-databases/system-dynamic-management-views/sys-dm-os-buffer-descriptors-transact-sql.md)
+- [sys.dm_os_buffer_pool_extension_configuration (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-os-buffer-pool-extension-configuration-transact-sql.md)
+- [sys.dm_os_buffer_descriptors (Transact-SQL)](../../relational-databases/system-dynamic-management-objects/sys-dm-os-buffer-descriptors-transact-sql.md)
 - [SQL Server, Buffer Manager object](../../relational-databases/performance-monitor/sql-server-buffer-manager-object.md)

@@ -3,7 +3,7 @@ title: "Bindings and Conversions (OLE DB)"
 description: Learn how OLE DB Driver for SQL Server converts between datetime and datetimeoffset values. There are several general conversion rules.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: davidengel, sunilbs, mcimfl
+ms.reviewer: vanto, davidengel, sunilbs, vbeiranvand
 ms.date: "06/14/2018"
 ms.service: sql
 ms.subservice: connectivity
@@ -16,7 +16,7 @@ helpviewer_keywords:
   - "OLE DB, bindings and conversions"
 ---
 # Conversions (OLE DB)
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 [!INCLUDE[Driver_OLEDB_Download](../../../includes/driver_oledb_download.md)]
 
@@ -66,8 +66,6 @@ helpviewer_keywords:
  [Conversions Performed from Server to Client](../../oledb/ole-db-date-time/conversions-performed-from-server-to-client.md)  
  Describes date/time conversions performed between [!INCLUDE[sql2008-md](../../../includes/sql2008-md.md)] and later versions, and a client application written with OLE DB Driver for SQL Server.  
   
-## See Also  
- [Date and Time Improvements &#40;OLE DB&#41;](../../oledb/ole-db-date-time/date-and-time-improvements-ole-db.md)  
-  
-  
+## Related content
 
+- [Date and Time Improvements in OLE DB](date-and-time-improvements-ole-db.md)

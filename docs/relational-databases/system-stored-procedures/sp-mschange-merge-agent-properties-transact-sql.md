@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_MSchange_merge_agent_properties (Transact-SQL)"
 description: "Changes the properties of a Merge Agent job that runs at a SQL Server 2005 or later version Distributor."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -102,5 +102,5 @@ Only members of the **sysadmin** fixed server role at the Distributor can execut
 
 ## Related content
 
-- [sp_addmergepushsubscription_agent (Transact-SQL)](sp-addmergepushsubscription-agent-transact-sql.md)
-- [sp_addmergesubscription (Transact-SQL)](sp-addmergesubscription-transact-sql.md)
+- [sys.sp_addmergepushsubscription_agent (Transact-SQL)](sp-addmergepushsubscription-agent-transact-sql.md)
+- [sys.sp_addmergesubscription (Transact-SQL)](sp-addmergesubscription-transact-sql.md)

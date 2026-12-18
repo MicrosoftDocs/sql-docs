@@ -1,9 +1,9 @@
 ---
 title: "sp_query_store_reset_exec_stats (Transact-SQL)"
 description: "Clears the runtime stats for a specific query plan from the Query Store."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 11/17/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -88,4 +88,3 @@ EXECUTE sp_query_store_reset_exec_stats 3;
 - [sp_query_store_flush_db (Transact-SQL)](sp-query-store-flush-db-transact-sql.md)
 - [Query Store catalog views (Transact-SQL)](../system-catalog-views/query-store-catalog-views-transact-sql.md)
 - [Monitor performance by using the Query Store](../performance/monitoring-performance-by-using-the-query-store.md)
-

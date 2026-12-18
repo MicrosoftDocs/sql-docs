@@ -3,7 +3,7 @@ title: "DECRYPTBYKEY (Transact-SQL)"
 description: DECRYPTBYKEY uses a symmetric key to decrypt data.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 09/26/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -121,7 +121,11 @@ FROM Sales.CreditCard;
 
 The following example demonstrates that `DECRYPTBYKEY` must be executed in the context of the database that contains the key. The row isn't decrypted when `DECRYPTBYKEY` is executed in the `master` database; the result is `NULL`.
 
+Because of cross-database queries, this sample is not applicable to [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] or [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
+
 ```sql
+USE [master];
+GO
 -- Create the database
 CREATE DATABASE TestingDecryptByKey;
 GO
@@ -139,7 +143,7 @@ GO
 -- Create the key, and certificate
 USE TestingDecryptByKey;
 
-CREATE MASTER KEY ENCRYPTION BY PASSWORD= 'ItIsreallyLong1AndSecured!Password#';
+CREATE MASTER KEY ENCRYPTION BY PASSWORD= '<password>';
 
 CREATE CERTIFICATE TestEncryptionCertificate
     WITH SUBJECT = 'TestEncryption';
@@ -196,4 +200,3 @@ GO
 - [DROP SYMMETRIC KEY (Transact-SQL)](../statements/drop-symmetric-key-transact-sql.md)
 - [Encryption hierarchy](../../relational-databases/security/encryption/encryption-hierarchy.md)
 - [Choose an encryption algorithm](../../relational-databases/security/encryption/choose-an-encryption-algorithm.md)
-

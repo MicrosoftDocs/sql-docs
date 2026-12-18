@@ -1,10 +1,10 @@
 ---
 title: Run Transact-SQL Commands with the sqlcmd Utility
 description: The sqlcmd utility lets you enter Transact-SQL statements, system procedures, and script files using different modes, using go-mssqldb or ODBC to run T-SQL batches.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: dlevy
-ms.date: 01/29/2026
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: mahyon
+ms.date: 10/10/2026
 ms.service: sql
 ms.subservice: tools-other
 ms.topic: concept-article
@@ -32,11 +32,11 @@ helpviewer_keywords:
   - "RESET command"
   - "GO command"
 zone_pivot_groups: cs1-command-shell
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =fabric-sqldb"
 ---
 # sqlcmd utility
 
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance Azure Synapse Analytics FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
 Use the **sqlcmd** utility to enter Transact-SQL statements, system procedures, and script files through various modes:
 
@@ -340,8 +340,8 @@ The following table lists the command-line options available in **sqlcmd**, and 
 
 Signs in to [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)] with a dedicated administrator connection (DAC). Use this kind of connection to troubleshoot a server. This connection works only with server computers that support DAC. If DAC isn't available, **sqlcmd** generates an error message, and then exits. For more information about DAC, see [Diagnostic connection for database administrators](../../database-engine/configure-windows/diagnostic-connection-for-database-administrators.md). The `-A` option isn't supported with the `-G` option. When connecting to Azure SQL Database by using `-A`, you must be an administrator on the logical SQL server. DAC isn't available for a Microsoft Entra administrator.
 
-> [!NOTE]  
-> For information on how to make a dedicated administrator connection (DAC) on macOS or Linux, see [Programming Guidelines](../../connect/odbc/linux-mac/programming-guidelines.md).
+> [!NOTE]
+> For information on how to make a dedicated administrator connection (DAC) on macOS or Linux, see [Programming guidelines](../../connect/odbc/linux-mac/programming-guidelines.md).
 
 #### -C
 
@@ -1095,7 +1095,7 @@ Using `-V 16` in combination with checking the exit code and `DOS ERRORLEVEL` ca
 - [Download and install the sqlcmd utility](sqlcmd-download-install.md)
 - [Commands in the sqlcmd utility](sqlcmd-commands.md)
 - [Use sqlcmd with scripting variables](sqlcmd-use-scripting-variables.md)
-- [Quickstart: Run SQL Server Linux container images with Docker](../../linux/quickstart-install-connect-docker.md)
+- [Quickstart: Run SQL Server Linux container images with Docker](../../linux/install-upgrade/quickstart-install-docker.md)
 - [Start the sqlcmd utility](sqlcmd-start-utility.md)
 - [Execute T-SQL from a script file with sqlcmd](sqlcmd-run-transact-sql-script-files.md)
 - [Use sqlcmd](sqlcmd-use-utility.md)

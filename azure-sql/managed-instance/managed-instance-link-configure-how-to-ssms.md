@@ -2,20 +2,20 @@
 title: "Configure link with SSMS"
 titleSuffix: Azure SQL Managed Instance
 description: Learn how to configure a link between SQL Server and Azure SQL Managed Instance with SQL Server Management Studio (SSMS).
-author: djordje-jeremic
-ms.author: djjeremi
-ms.reviewer: mathoma, danil
-ms.date: 03/31/2026
+author: danimir
+ms.author: danil
+ms.reviewer: vanto
+ms.date: 12/04/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: data-movement
-ms.custom: ignite-2023, build-2024
 ms.topic: how-to
+ai-usage: ai-assisted
 ---
 # Configure link with SSMS - Azure SQL Managed Instance
 
 [!INCLUDE[appliesto-sqlmi](../includes/appliesto-sqlmi.md)]
 
-Learn how to configure a [link](managed-instance-link-feature-overview.md) between SQL Server and Azure SQL Managed Instance by using SQL Server Management Studio (SSMS). The link replicates databases from your initial primary to your secondary replica in near-real time.
+Learn how to configure a single-database mode [link](managed-instance-link-feature-overview.md) between SQL Server and Azure SQL Managed Instance by using SQL Server Management Studio (SSMS). The link replicates databases from your initial primary to your secondary replica in near-real time.
 
 After you create the link, you can fail over to your secondary replica for migration or disaster recovery.
 
@@ -34,33 +34,63 @@ If you plan to use your secondary managed instance for only disaster recovery, y
 
 Use the instructions in this article to manually set up the link between SQL Server and Azure SQL Managed Instance. After you create the link, your source database gets a read-only copy on your target secondary replica. 
 
-## Prerequisites 
+## Prerequisites
 
 To replicate your databases to your secondary replica through the link, you need the following prerequisites: 
 
 - An active Azure subscription. If you don't have one, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - [Supported version of SQL Server](managed-instance-link-feature-overview.md#prerequisites) with required service update installed.
 - Azure SQL Managed Instance. [Get started](instance-create-quickstart.md) if you don't have it. 
-- [SQL Server Management Studio v19.2 or later](/ssms/sql-server-management-studio-ssms).
+- The latest [SQL Server Management Studio (SSMS)](/ssms/install/install). Multiple-database link mode requires SSMS 22.12.1 or later.
 - A properly [prepared environment](managed-instance-link-preparation.md).
 
 Consider the following:
 
-- The link feature supports one database per link. To replicate multiple databases from an instance, create a link for each individual database. For example, to replicate 10 databases to SQL Managed Instance, create 10 individual links.
+- This article describes single-database link mode, which replicates one database per link. For an existing Always On availability group with multiple databases, follow [Extend an Always On availability group to Azure SQL Managed Instance](managed-instance-link-extend-availability-group.md).
 - Collation between SQL Server and SQL Managed Instance should be the same. A mismatch in collation can cause a mismatch in server name casing and prevent a successful connection from SQL Server to SQL Managed Instance.
 - Error 1475 on your initial SQL Server primary indicates that you need to start a new backup chain by creating a full backup without the `COPY ONLY` option.
-- To establish a link, or fail over, *from* SQL Managed Instance to SQL Server 2025, you must configure your SQL managed instance with the [SQL Server 2025 update policy](update-policy.md#sql-server-2025-update-policy). Data replication and failover *from* SQL Managed Instance to SQL Server 2025 isn't supported by instances configured with a mismatched update policy.
-- To establish a link, or fail over, *from* SQL Managed Instance to SQL Server 2022, you must configure your SQL managed instance with the [SQL Server 2022 update policy](update-policy.md#sql-server-2022-update-policy). Data replication and failover *from* SQL Managed Instance to SQL Server 2022 isn't supported by instances configured with a mismatched update policy.
-- While you can establish a link from a supported version of SQL Server to a SQL managed instance configured with the **Always-up-to-date** update policy, after failover to SQL Managed Instance, you can't replicate data or fail back to your SQL Server instance. 
+
+Before you create the link, review the following sections to check which replication directions your SQL Server version and SQL Managed Instance update policy support.
+
+### One-way replication
+
+One-way replication supports the same or different engine versions, but replication across versions is supported **only from a lower to a higher engine version**, never from a higher to a lower engine version. For SQL Managed Instance, the [update policy](update-policy.md) determines the applicable engine version.
+
+#### SQL Server to SQL Managed Instance
+
+Supported replication from SQL Server to SQL Managed Instance:
+
+- SQL Server 2022 → SQL Managed Instance with the SQL Server **2022**, SQL Server **2025**, or **Always-up-to-date** update policy.
+- SQL Server 2025 → SQL Managed Instance with the SQL Server **2025** or **Always-up-to-date** update policy.
+
+After failover to SQL Managed Instance with a higher engine version, including instances with the **Always-up-to-date** update policy, you can't replicate data or fail back to the original SQL Server instance.
+
+#### SQL Managed Instance to SQL Server
+
+Supported replication from SQL Managed Instance to SQL Server:
+
+- SQL Managed Instance with the SQL Server **2022** update policy → SQL Server 2022 or SQL Server 2025.
+- SQL Managed Instance with the SQL Server **2025** update policy → SQL Server 2025.
+
+When replicating from SQL Managed Instance with the SQL Server **2022** update policy to SQL Server **2025**, the destination database remains inaccessible while the link is active. It becomes available after cutover, so read-only access isn't available during replication. This restriction doesn't apply when replicating from SQL Managed Instance with the SQL Server 2022 update policy to SQL Server 2022.
+
+### Two-way replication
+
+Two-way replication, including role reversal and failback, is supported **only between matching engine versions**:
+
+- SQL Server 2022 ↔ SQL Managed Instance with the SQL Server **2022** update policy.
+- SQL Server 2025 ↔ SQL Managed Instance with the SQL Server **2025** update policy.
+
+Replication flows from the current primary to the secondary, not simultaneously in both directions.
 
 ## Permissions
 
-For SQL Server, you need **sysadmin** permissions. 
+For SQL Server, you need **sysadmin** permissions.
 
 For Azure SQL Managed Instance, you need to be a member of the [SQL Managed Instance Contributor](/azure/role-based-access-control/built-in-roles#sql-managed-instance-contributor) role, or have the following custom role permissions: 
 
-|Microsoft.Sql/ resource|Necessary permissions| 
-|---- | ---- | 
+|Microsoft.Sql/ resource|Necessary permissions|
+|---- | ---- |
 |Microsoft.Sql/managedInstances| /read, /write|
 |Microsoft.Sql/managedInstances/hybridCertificate | /action |
 |Microsoft.Sql/managedInstances/databases| /read, /delete, /write, /completeRestore/action, /readBackups/action, /restoreDetails/read| 
@@ -71,25 +101,11 @@ For Azure SQL Managed Instance, you need to be a member of the [SQL Managed Inst
 
 ## Prepare databases
 
-If SQL Server is your initial primary, you need to create a backup of your database. Since Azure SQL Managed Instance takes backups automatically, skip this step if SQL Managed Instance is your initial primary. 
-
-When you create a link, the initial seeding between the primary and secondary replicas happens by taking a full backup of the database on the primary replica, transferring it to the secondary replica, and restoring it there. When you take the full backup, we recommend that you use the `WITH CHECKSUM` option to ensure that the backup is valid and doesn't have any corruption. For more information, see [BACKUP (Transact-SQL)](/sql/t-sql/statements/backup-transact-sql).
-
-Use SSMS to back up your database on SQL Server. Follow these steps:
-
-1. Connect to your SQL Server in SQL Server Management Studio (SSMS). 
-1. In **Object Explorer**, right-click the database, hover over **Tasks**, and then choose **Back up**. 
-1. Choose **Full** for backup type. 
-1. Ensure the **Back up to** option has the backup path to a disk with sufficient free storage space available. 
-1. (Optional but recommended) On the **Media Options** tab, check the box for **Perform checksum before writing to media** to have SQL Server verify the integrity of the backup after it's created.
-1. Select **OK** to complete the full backup. 
-
-For more information, see [Create a Full Database Backup](/sql/relational-databases/backup-restore/create-a-full-database-backup-sql-server).
-
-> [!NOTE]
-> The link supports replicating user databases only. Replication of system databases isn't supported. To replicate instance-level objects stored in `master` or `msdb`, script them out and run T-SQL scripts on the destination instance.
+[!INCLUDE [managed-instance-link-prepare-databases](../includes/sql-managed-instance/managed-instance-link-prepare-databases.md)]
 
 ## Create link to replicate database
+
+Before starting the wizard, enable [trace flag 12381 on supported SQL Server builds](managed-instance-link-troubleshoot-how-to.md#prevent-premature-log-truncation-with-trace-flag-12381) if you need to take transaction log backups during initial seeding. Initial seeding is the first phase of establishing the link, during which a full database backup is transferred to the secondary replica and restored. The trace flag prevents premature log truncation during this phase, see [Known issues](managed-instance-link-troubleshoot-how-to.md#prevent-premature-log-truncation-with-trace-flag-12381). Log backups can continue while required records are retained. Monitor SQL Server log growth and free disk space, and disable the flag when seeding finishes for all links you're creating.
 
 In the following steps, use the **New Managed Instance link** wizard in SSMS to create a link between your initial primary and your secondary replica. 
 
@@ -104,13 +120,13 @@ After you create the link, your source database gets a read-only copy on your ta
 1. On the **Specify Link Options** page, provide a name for your link. If you select multiple databases, the wizard automatically appends the database name to the end of the name you provide so you don't have to include it yourself. Check the boxes if you want to enable connectivity troubleshooting and, for SQL Server 2022 or SQL Server 2025, if you plan to use the link for two-way disaster recovery. Select **Next**.
 
    > [!NOTE]
-   > Starting with SSMS v22.7.0, you can preview adding multiple databases when creating a link in SSMS. This feature is temporarily disabled unless you request access. For more information, see the [access request form](https://aka.ms/milink-multidb-prpr).
+   > To replicate multiple databases through one link, use [multiple-database link mode](managed-instance-link-extend-availability-group.md) with SSMS 22.12.1 or later and enable the mode on every SQL Server replica. No access request is required. The steps in this article configure single-database links.
 
 1. On the **Requirements** page, the wizard validates requirements to establish a link to your secondary. Select **Next** after all the requirements are validated, or resolve any requirements that aren't met and then select **Re-run Validation**. 
 1. On the **Select Databases** page, choose the database you want to replicate to your secondary replica via the link. Selecting multiple databases creates multiple distributed availability groups, one for each link. Select **Next**. 
 1. On the **Specify Secondary Replica** page, select **Add secondary replica** to add your secondary replica. If your initial primary is SQL Server, this action opens the **Sign In** to Azure window. If your initial primary is SQL Managed Instance, this action opens the **Connect to server** dialog box.   
    
-   1. For a SQL Server initial primary, sign in to Azure, choose the subscription, resource group, and secondary SQL managed instance from the dropdown. Select **Login** to open the **Connect to Server** dialog box and then connect to the SQL Managed Instance you want to replicate your database to. When you see **Login successful** on the **Sign in** window, select **OK** to close window and go back to the **New Managed Instance link** wizard. 
+   1. For a SQL Server initial primary, sign in to Azure, choose the subscription, resource group, and secondary SQL managed instance from the dropdown list. Select **Login** to open the **Connect to Server** dialog box and then connect to the SQL Managed Instance you want to replicate your database to. When you see **Login successful** on the **Sign in** window, select **OK** to close window and go back to the **New Managed Instance link** wizard. 
    1. For a SQL Managed Instance initial primary, connect to the SQL Server instance you want to replicate your database to. 
    
    > [!NOTE]
@@ -140,7 +156,7 @@ Regardless of which instance is primary, you can also right-click the linked dis
 
 ## Take first transaction log backup
 
-If SQL Server is your initial primary, take the first [transaction log backup](/sql/relational-databases/backup-restore/back-up-a-transaction-log-sql-server) on SQL Server *after* initial seeding finishes. At that point, the database is no longer in the **Restoring...** state on Azure SQL Managed Instance. Then, take [SQL Server transaction log backups regularly](managed-instance-link-best-practices.md#take-log-backups-regularly) to minimize excessive log growth while SQL Server is in the primary role.
+When SQL Server is primary, you can continue transaction log backups during seeding if you enable [trace flag 12381](managed-instance-link-troubleshoot-how-to.md#prevent-premature-log-truncation-with-trace-flag-12381) on a supported build. If you pause log backups to prevent premature truncation, resume them after initial seeding finishes. If you haven't started log backups, take the first [transaction log backup](/sql/relational-databases/backup-restore/back-up-a-transaction-log-sql-server) after initial seeding finishes. After seeding completes for all links you're creating, disable the flag if you enabled it and take [SQL Server transaction log backups regularly](managed-instance-link-best-practices.md#take-log-backups-regularly) while SQL Server remains primary.
 
 If SQL Managed Instance is your primary, you don't need to take any action as Azure SQL Managed Instance takes log backups automatically.
 

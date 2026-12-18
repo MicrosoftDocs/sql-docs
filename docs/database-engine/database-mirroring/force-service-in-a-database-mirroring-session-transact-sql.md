@@ -1,8 +1,8 @@
 ---
 title: "Force database mirroring service"
 description: If the principal server fails while the mirror server is available, make the database available by forcing the service to fail over to the mirrored database.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/04/2017"
 ms.service: sql
 ms.subservice: database-mirroring
@@ -36,8 +36,7 @@ helpviewer_keywords:
   
      The mirror server immediately transitions to principal server, and mirroring is suspended.  
   
-## See Also  
- [ALTER DATABASE &#40;Transact-SQL&#41;](../../t-sql/statements/alter-database-transact-sql.md)   
- [Database Mirroring Operating Modes](../../database-engine/database-mirroring/database-mirroring-operating-modes.md)  
-  
-  
+## Related content
+
+- [ALTER DATABASE (Transact-SQL)](../../t-sql/statements/alter-database-transact-sql.md)
+- [Database Mirroring Operating Modes](database-mirroring-operating-modes.md)

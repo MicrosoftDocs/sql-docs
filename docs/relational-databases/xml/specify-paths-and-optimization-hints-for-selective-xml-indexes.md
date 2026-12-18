@@ -1,9 +1,9 @@
 ---
 title: "Paths and optimization hints for selective XML indexes"
 description: Learn how to specify node paths and optimization hints when you create or alter selective XML indexes.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -410,8 +410,7 @@ The following sample XML document is referenced in the examples in this article:
 </a>
 ```
 
-## See also
+## Related content
 
-- [Selective XML Indexes &#40;SXI&#41;](../../relational-databases/xml/selective-xml-indexes-sxi.md)
-- [Create, Alter, and Drop Selective XML Indexes](../../relational-databases/xml/create-alter-and-drop-selective-xml-indexes.md)
-
+- [Selective XML indexes (SXI)](selective-xml-indexes-sxi.md)
+- [Create, alter, and drop selective XML indexes](create-alter-and-drop-selective-xml-indexes.md)

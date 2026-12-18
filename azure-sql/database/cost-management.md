@@ -3,7 +3,7 @@ title: Plan and Manage Costs
 description: Learn how to plan for and manage costs for Azure SQL Database by using cost analysis in the Azure portal.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 06/13/2025
 ms.service: azure-sql-database
 ms.subservice: service-overview
@@ -48,6 +48,10 @@ In the provisioned compute tier of the vCore-based purchasing model, you can get
 ### Elastic pools
 
 For environments with multiple databases that have varying and unpredictable usage demands, elastic pools can provide cost savings compared to provisioning the same number of single databases. For details, see [Elastic pools](elastic-pool-overview.md).
+
+## Manage license types at scale
+
+[!INCLUDE [manage-sql-license-types-at-scale](../../docs/includes/manage-sql-license-types-at-scale.md)]
 
 ## Estimate Azure SQL Database costs
 

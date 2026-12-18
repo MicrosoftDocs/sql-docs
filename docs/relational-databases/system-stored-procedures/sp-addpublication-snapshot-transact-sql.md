@@ -1,10 +1,10 @@
 ---
 title: "sys.sp_addpublication_snapshot (Transact-SQL)"
 description: sp_addpublication_snapshot creates the Snapshot Agent for the specified publication.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
-ms.date: 06/19/2026
+author: MladjoA
+ms.author: mlandzic
+ms.reviewer: WilliamDAssafMSFT
+ms.date: 11/08/2026
 ms.service: sql
 ms.subservice: replication
 ms.topic: "reference"
@@ -144,6 +144,7 @@ The the security mode used by the agent when connecting to the Publisher. *@publ
 - `2` specifies Microsoft Entra password authentication, starting with [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] CU 6.
 - `3` specifies Microsoft Entra integrated authentication, starting with [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] CU 6.
 - `4` specifies Microsoft Entra token authentication, starting with [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] CU 6.
+- `5` specifies Microsoft Entra managed identity authentication by using the default managed identity of the Distributor. This value applies only to transactional replication when both the Publisher and Distributor are Azure SQL Managed Instance resources.
 
 #### [ @publisher_login = ] N'*publisher_login*'
 
@@ -211,7 +212,7 @@ Only members of the **sysadmin** fixed server role or **db_owner** fixed databas
 
 - [Create a publication](../replication/publish/create-a-publication.md)
 - [Create and Apply the Initial Snapshot](../replication/create-and-apply-the-initial-snapshot.md)
-- [sp_addpublication (Transact-SQL)](sp-addpublication-transact-sql.md)
-- [sp_changepublication_snapshot (Transact-SQL)](sp-changepublication-snapshot-transact-sql.md)
-- [sp_startpublication_snapshot (Transact-SQL)](sp-startpublication-snapshot-transact-sql.md)
+- [sys.sp_addpublication (Transact-SQL)](sp-addpublication-transact-sql.md)
+- [sys.sp_changepublication_snapshot (Transact-SQL)](sp-changepublication-snapshot-transact-sql.md)
+- [sys.sp_startpublication_snapshot (Transact-SQL)](sp-startpublication-snapshot-transact-sql.md)
 - [Replication stored procedures (Transact-SQL)](replication-stored-procedures-transact-sql.md)

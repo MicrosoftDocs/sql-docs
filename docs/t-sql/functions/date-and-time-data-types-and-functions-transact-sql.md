@@ -2,9 +2,9 @@
 title: "Date and Time Data Types and Functions"
 titleSuffix: SQL Server (Transact-SQL)
 description: Links to Date and Time data types and functions articles.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest, wiassaf
+author: uc-msft
+ms.author: umajay
+ms.reviewer: wiassaf
 ms.date: 02/09/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -142,5 +142,5 @@ Since [!INCLUDE [sql2008-md](../../includes/sql2008-md.md)], the [!INCLUDE [ssde
 
 ## Related content
 
-- [Functions](functions.md)
+- [What are the SQL database functions?](functions.md)
 - [Data types (Transact-SQL)](../data-types/data-types-transact-sql.md)

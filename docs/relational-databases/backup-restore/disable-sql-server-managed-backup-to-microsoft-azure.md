@@ -1,8 +1,8 @@
 ---
 title: "Disable managed back up to Azure Blob Storage"
 description: This article shows you how to disable or pause SQL Server Managed Backup to Microsoft Azure at both the database and instance levels using Transact-SQL.
-author: MashaMSFT
-ms.author: mathoma
+author: dnethi
+ms.author: dinethi
 ms.date: "03/04/2017"
 ms.service: sql
 ms.subservice: backup-restore
@@ -150,7 +150,6 @@ EXEC managed_backup.sp_backup_master_switch @new_state=1;
 GO  
 ```  
   
-## See Also  
- [Enable SQL Server Managed Backup to Microsoft Azure](../../relational-databases/backup-restore/enable-sql-server-managed-backup-to-microsoft-azure.md)  
-  
-  
+## Related content
+
+- [Enable SQL Server managed backup to Azure](enable-sql-server-managed-backup-to-microsoft-azure.md)

@@ -3,7 +3,7 @@ title: "sys.sp_change_users_login (Transact-SQL)"
 description: sp_change_users_login Maps an existing database user to a SQL Server login.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -135,7 +135,7 @@ GO
 
 - [Security stored procedures (Transact-SQL)](security-stored-procedures-transact-sql.md)
 - [CREATE LOGIN (Transact-SQL)](../../t-sql/statements/create-login-transact-sql.md)
-- [sp_adduser (Transact-SQL)](sp-adduser-transact-sql.md)
-- [sp_helplogins (Transact-SQL)](sp-helplogins-transact-sql.md)
+- [sys.sp_adduser (Transact-SQL)](sp-adduser-transact-sql.md)
+- [sys.sp_helplogins (Transact-SQL)](sp-helplogins-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)
 - [sys.database_principals (Transact-SQL)](../system-catalog-views/sys-database-principals-transact-sql.md)

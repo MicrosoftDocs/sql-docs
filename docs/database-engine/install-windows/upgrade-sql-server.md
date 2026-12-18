@@ -1,8 +1,8 @@
 ---
 title: Upgrade SQL Server
 description: This article provides links to resources that contain upgrade information for instances of different versions of SQL Server.
-author: rwestMSFT
-ms.author: randolphwest
+author: pochiraju
+ms.author: rajpo
 ms.date: 11/18/2025
 ms.service: sql
 ms.subservice: install
@@ -65,4 +65,4 @@ The following articles help you upgrade components of SQL Server:
 - [Upgrade Master Data Services](upgrade-master-data-services.md)
 - [SQL Server 2008 R2 Best Practices Analyzer](https://www.microsoft.com/download/details.aspx?id=436)
 - [Discontinued Database Engine functionality in SQL Server](../discontinued-database-engine-functionality-in-sql-server.md)
-- [Upgrade to a different edition of SQL Server (Setup)](upgrade-downgrade-sql-server-edition-setup.md)
+- [In-place change of a SQL Server edition (Setup)](upgrade-downgrade-sql-server-edition-setup.md)

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_deletetracertokenhistory (Transact-SQL)"
 description: Removes tracer token records from the MStracer_tokens and MStracer_history system tables.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication
@@ -90,4 +90,4 @@ Only the following personnel have the authority to execute `sp_deletetracertoken
 ## Related content
 
 - [Measure Latency and Validate Connections for Transactional Replication](../replication/monitor/measure-latency-and-validate-connections-for-transactional-replication.md)
-- [sp_helptracertokenhistory (Transact-SQL)](sp-helptracertokenhistory-transact-sql.md)
+- [sys.sp_helptracertokenhistory (Transact-SQL)](sp-helptracertokenhistory-transact-sql.md)

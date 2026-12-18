@@ -141,7 +141,7 @@ A message is displayed after you install the components. Click **Yes** when prom
  The CDC States table is used for automatically persisting CDC States that need to be updatable by the login used for connecting to the [!INCLUDE[ssnoversion](../../includes/ssnoversion-md.md)] CDC database. As this table is created by the SSIS developer, set the [!INCLUDE[ssnoversion](../../includes/ssnoversion-md.md)] system administrator as a user who is authorized to create [!INCLUDE[ssnoversion](../../includes/ssnoversion-md.md)] databases and perform administrative and maintenance tasks. In addition, a [!INCLUDE[ssnoversion](../../includes/ssnoversion-md.md)] system administrator who works with CDC enabled databases must be knowledgeable about [!INCLUDE[ssnoversion](../../includes/ssnoversion-md.md)] CDC technology and implementation.  
   
 ## Grouping Tables for CDC Processing  
- Database projects range in size from several tables to many thousands of tables. When designing initial load and CDC packages, it is beneficial to group tables in much smaller groups for easier management and efficiency. This section lists various considerations that impact the sorting of tables into small groups, where the tables in each are initially loaded and then updated as a group.  
+ Database projects range in size from several tables to many thousands of tables. When designing initial load and CDC packages, it is beneficial to group tables in much smaller groups for easier management and efficiency. This section lists various considerations that affect the sorting of tables into small groups, where the tables in each are initially loaded and then updated as a group.  
   
  The CDC patterns supported by the CDC components assume that this grouping is already determined. Each group defines a separate CDC context that is maintained separately from other groups. For each group, initial-load and trickle-feed update packages are created. Trickle-feed updates are scheduled for periodic runs based on the rate of change processing constraints (for example, CPU and IO consumption, impact on other systems) and the desired latency.  
   
@@ -195,16 +195,10 @@ A message is displayed after you install the components. Click **Yes** when prom
   
 -   [Define a State Variable](../../integration-services/data-flow/define-a-state-variable.md)  
   
-## Related Content  
-  
--   Technical article, [Installing Microsoft SQL Server 2012 Change Data Capture for Oracle by Attunity](https://go.microsoft.com/fwlink/?LinkId=252958), on social.technet.microsoft.com.  
-  
--   Technical article, [Troubleshoot Configuration Issues in Microsoft Change Data Capture for Oracle by Attunity](https://go.microsoft.com/fwlink/?LinkId=252960), on social.technet.microsoft.com.  
-  
--   Technical article, [Troubleshoot CDC Instance Errors in Microsoft Change Data Capture for Oracle by Attunity](https://go.microsoft.com/fwlink/?LinkId=252961), on social.technet.microsoft.com.  
-  
--   Video, [CDC for Oracle Databases using SQL Server Integration Services 2012 (SQL Server Video)](/previous-versions/dn912438(v=msdn.10)), on technet.microsoft.com.  
-  
-## See Also  
- [CDC Control Task](../../integration-services/control-flow/cdc-control-task.md)  
-  
+## Related content
+
+- [Installing Microsoft SQL Server 2012 Change Data Capture for Oracle by Attunity](https://go.microsoft.com/fwlink/?LinkId=252958)
+- [Troubleshoot Configuration Issues in Microsoft Change Data Capture for Oracle by Attunity](https://go.microsoft.com/fwlink/?LinkId=252960)
+- [Troubleshoot CDC Instance Errors in Microsoft Change Data Capture for Oracle by Attunity](https://go.microsoft.com/fwlink/?LinkId=252961)
+- [CDC for Oracle Databases using SQL Server Integration Services 2012 (SQL Server Video)](/previous-versions/dn912438(v=msdn.10))
+- [CDC Control Task](../control-flow/cdc-control-task.md)

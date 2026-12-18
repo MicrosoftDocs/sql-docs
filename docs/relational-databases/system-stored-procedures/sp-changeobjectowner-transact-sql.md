@@ -3,7 +3,7 @@ title: "sys.sp_changeobjectowner (Transact-SQL)"
 description: sp_changeobjectowner changes the owner of an object in the current database.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -76,5 +76,5 @@ GO
 - [ALTER SCHEMA (Transact-SQL)](../../t-sql/statements/alter-schema-transact-sql.md)
 - [ALTER DATABASE (Transact-SQL)](../../t-sql/statements/alter-database-transact-sql.md)
 - [ALTER AUTHORIZATION (Transact-SQL)](../../t-sql/statements/alter-authorization-transact-sql.md)
-- [sp_changedbowner (Transact-SQL)](sp-changedbowner-transact-sql.md)
+- [sys.sp_changedbowner (Transact-SQL)](sp-changedbowner-transact-sql.md)
 - [System stored procedures (Transact-SQL)](system-stored-procedures-transact-sql.md)

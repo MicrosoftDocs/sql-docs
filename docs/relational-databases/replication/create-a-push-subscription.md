@@ -1,8 +1,8 @@
 ---
 title: "Create a push subscription"
 description: Learn how to create a push subscription in SQL Server by using SQL Server Management Studio, Transact-SQL, or Replication Management Objects.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 02/03/2026
 ai-usage: ai-assisted
 ms.service: sql
@@ -68,7 +68,7 @@ Create a push subscription at the Publisher or the Subscriber by using the New S
   
 3. Right-click the **Local Subscriptions** folder, and then select **New Subscriptions**.  
   
-4. On the **Publication** page of the New Subscription Wizard, select **\<Find SQL Server Publisher>** or **\<Find Oracle Publisher>** from the **Publisher** drop-down list.  
+4. On the **Publication** page of the New Subscription Wizard, select **\<Find SQL Server Publisher>** or **\<Find Oracle Publisher>** from the **Publisher** dropdown list.  
   
 5. Connect to the Publisher in the **Connect to Server** dialog box.  
   
@@ -252,11 +252,11 @@ You can create push subscriptions programmatically by using replication stored p
 
 ## Related content
 
-- [View and modify push subscription properties](../../relational-databases/replication/view-and-modify-push-subscription-properties.md)
-- [Delete a push subscription](../../relational-databases/replication/delete-a-push-subscription.md)
-- [Replication security best practices](../../relational-databases/replication/security/replication-security-best-practices.md)
-- [Create a publication](../../relational-databases/replication/publish/create-a-publication.md)
-- [Replication management objects concepts](../../relational-databases/replication/concepts/replication-management-objects-concepts.md)
-- [Synchronize a push subscription](../../relational-databases/replication/synchronize-a-push-subscription.md)
-- [Subscribe to publications](../../relational-databases/replication/subscribe-to-publications.md)
+- [View and Modify Push Subscription Properties](view-and-modify-push-subscription-properties.md)
+- [Delete a Push Subscription](delete-a-push-subscription.md)
+- [Replication Security Best Practices](security/replication-security-best-practices.md)
+- [Create a publication](publish/create-a-publication.md)
+- [Replication Management Objects Concepts](concepts/replication-management-objects-concepts.md)
+- [Synchronize a Push Subscription](synchronize-a-push-subscription.md)
+- [Subscribe to Publications](subscribe-to-publications.md)
 - [Use sqlcmd with scripting variables](../../tools/sqlcmd/sqlcmd-use-scripting-variables.md)

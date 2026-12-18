@@ -3,7 +3,7 @@ title: "EXECUTE AS Clause (Transact-SQL)"
 description: Define the execution context of functions (except inline table-valued functions), procedures, queues, and triggers.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 08/28/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -167,6 +167,10 @@ For example, assume the following conditions:
 - The user that is creating or altering the module has permissions to create principals.
 
 When the following `CREATE PROCEDURE` statement is run, the `CompanyDomain\SqlUser1` is implicitly created as a database principal in the `Sales` database.
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample. 
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], Windows authentication is not supported. Instead, use Microsoft Entra ID authentication.
 
 ```sql
 USE Sales;

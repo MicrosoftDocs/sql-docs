@@ -1,8 +1,8 @@
 ---
 title: "true Function (XQuery)"
 description: Learn about the XQuery function true() that returns the Boolean value True.
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "08/10/2016"
 ms.service: sql
 ms.subservice: xml
@@ -79,6 +79,6 @@ DROP XML SCHEMA COLLECTION SC
 go  
 ```  
   
-## See Also  
- [Boolean Constructor Functions &#40;XQuery&#41;](./xquery-functions-against-the-xml-data-type.md)  
-  
+## Related content
+
+- [XQuery Functions against the xml Data Type](xquery-functions-against-the-xml-data-type.md)

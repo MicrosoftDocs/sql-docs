@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_db_log_stats (Transact-SQL)"
 description: sys.dm_db_log_stats returns summary level attributes and information on transaction log files of databases.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 01/28/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -107,7 +107,7 @@ FROM sys.databases AS s
 
 ## Related content
 
-- [System dynamic management views](system-dynamic-management-objects.md)
+- [System dynamic management views and functions](system-dynamic-management-objects.md)
 - [Database related dynamic management views (Transact-SQL)](database-related-dynamic-management-views-transact-sql.md)
-- [sys.dm_db_log_space_usage](sys-dm-db-log-space-usage-transact-sql.md)
-- [sys.dm_db_log_info](sys-dm-db-log-info-transact-sql.md)
+- [sys.dm_db_log_space_usage (Transact-SQL)](sys-dm-db-log-space-usage-transact-sql.md)
+- [sys.dm_db_log_info (Transact-SQL)](sys-dm-db-log-info-transact-sql.md)

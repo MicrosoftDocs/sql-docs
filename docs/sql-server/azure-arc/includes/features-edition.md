@@ -1,7 +1,7 @@
 ---
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: vanto
 ms.date: 11/26/2025
 ms.topic: include
 ms.custom:
@@ -34,7 +34,7 @@ The following table identifies features available by [!INCLUDE [ssnoversion-md](
 | [Client connection summary](../sql-connection-summary.md) | Yes | Yes | Yes | Yes | Yes | Yes |
 | [Operate with least privilege](../configure-least-privilege.md) | Yes | Yes | Yes | Yes | Yes | Yes |
 
-<sup>1</sup> [Express LocalDB isn't supported.](/azure/purview/register-scan-on-premises-sql-server#supported-capabilities)
+<sup>1</sup> [Express LocalDB isn't supported](/azure/purview/register-scan-on-premises-sql-server#supported-capabilities).
 
 ::: moniker-end
 
@@ -61,6 +61,6 @@ The following table identifies features available by [!INCLUDE [ssnoversion-md](
 | [Client connection summary](../sql-connection-summary.md) | Yes | Yes | Yes | Yes | Yes |
 | [Operate with least privilege](../configure-least-privilege.md) | Yes | Yes | Yes | Yes | Yes |
 
-<sup>1</sup> [Express LocalDB isn't supported.](/azure/purview/register-scan-on-premises-sql-server#supported-capabilities)
+<sup>1</sup> [Express LocalDB isn't supported](/azure/purview/register-scan-on-premises-sql-server#supported-capabilities).
 
 ::: moniker-end

@@ -2,16 +2,15 @@
 title: Configure & manage content reference
 titleSuffix: Azure SQL Managed Instance
 description: A reference guide of content that teaches you how to configure and manage Azure SQL Managed Instance.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: mathoma, danil
+author: bluefooted
+ms.author: pamela
+ms.reviewer: danil
 ms.date: 12/06/2024
 ms.service: azure-sql-managed-instance
 ms.subservice: deployment-configuration
 ms.topic: concept-article
 ms.custom:
   - sqldbrb=1
-  - ignite-2023
 monikerRange: "=azuresql||=azuresql-mi"
 ---
 # Azure SQL Managed Instance content reference
@@ -51,11 +50,11 @@ In this article, you can find content references to various guides, scripts, and
 - [Configure conditional access](../database/conditional-access-configure.md?view=azuresql-mi&preserve-view=true)
 - [Microsoft Entra multifactor authentication](../database/authentication-mfa-ssms-overview.md?view=azuresql-mi&preserve-view=true)
 - [Configure failover group](failover-group-configure-sql-mi.md) to automatically fail over all databases on an instance to a secondary instance in another region. 
-- [Configure a temporal retention policy](../database/temporal-tables-retention-policy.md?view=azuresql-mi&preserve-view=true)
+- [Configure a temporal retention policy](/sql/relational-databases/tables/temporal/manage-retention)
 - [Configure In-Memory OLTP](in-memory-oltp-configure.md?view=azuresql-mi&preserve-view=true)
 - [Configure Azure Automation](automation-manage.md?view=azuresql-mi&preserve-view=true)
 - [Transactional replication](replication-between-two-instances-configure-tutorial.md) enables you to replicate your data between managed instances, or from SQL Server on-premises to SQL Managed Instance, and vice versa.
-- [Configure threat detection](threat-detection-configure.md) – [threat detection](../database/threat-detection-overview.md?view=azuresql-mi&preserve-view=true) is a built-in Azure SQL Managed Instance feature that detects various potential attacks such as SQL injection or access from suspicious locations. 
+- [Configure threat detection](threat-detection-configure.md) - [threat detection](../database/threat-detection-overview.md?view=azuresql-mi&preserve-view=true) is a built-in Azure SQL Managed Instance feature that detects various potential attacks such as SQL injection or access from suspicious locations. 
 - [Creating alerts](alerts-create.md) enables you to set up alerts on monitored metrics such as CPU utilization, storage space consumption, IOPS, and others for SQL Managed Instance. 
 
 ## Transparent Data Encryption

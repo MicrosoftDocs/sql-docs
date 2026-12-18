@@ -1,9 +1,9 @@
 ---
 title: "TRANSLATE (Transact-SQL)"
 description: "TRANSLATE (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 08/23/2022
 ms.service: sql
 ms.subservice: t-sql
@@ -15,11 +15,11 @@ helpviewer_keywords:
   - "TRANSLATE function"
 dev_langs:
   - "TSQL"
-monikerRange: ">= sql-server-2017 || >= sql-server-linux-2017 || = azuresqldb-mi-current"
+monikerRange: ">= sql-server-2017 || >= sql-server-linux-2017 || = azuresqldb-mi-current || = fabric || =fabric-sqldb"
 ---
 # TRANSLATE (Transact-SQL)
 
-[!INCLUDE[sqlserver2017-asdb](../../includes/applies-to-version/sqlserver2017-asdb-asdbmi.md)]
+[!INCLUDE [sqlserver2017-asdb-asdbmi-fabricse-fabricdw](../../includes/applies-to-version/sqlserver2017-asdb-asdbmi-fabricse-fabricdw-fabricsqldb.md)]
 
 Returns the string provided as a first argument, after some characters specified in the second argument are translated into a destination set of characters, specified in the third argument.
 
@@ -130,14 +130,14 @@ SELECT TRANSLATE('abcdef','abc','bcd') AS Translated,
 | ---------|--------- |
 | bcddef | ddddef |
 
-## See also
+## Related content
 
-- [CONCAT &#40;Transact-SQL&#41;](../../t-sql/functions/concat-transact-sql.md)  
-- [CONCAT_WS &#40;Transact-SQL&#41;](../../t-sql/functions/concat-ws-transact-sql.md)  
-- [FORMATMESSAGE &#40;Transact-SQL&#41;](../../t-sql/functions/formatmessage-transact-sql.md)  
-- [QUOTENAME &#40;Transact-SQL&#41;](../../t-sql/functions/quotename-transact-sql.md)  
-- [REPLACE &#40;Transact-SQL&#41;](../../t-sql/functions/replace-transact-sql.md)  
-- [REVERSE &#40;Transact-SQL&#41;](../../t-sql/functions/reverse-transact-sql.md)  
-- [STRING_AGG &#40;Transact-SQL&#41;](../../t-sql/functions/string-agg-transact-sql.md)  
-- [STRING_ESCAPE &#40;Transact-SQL&#41;](../../t-sql/functions/string-escape-transact-sql.md)  
-- [STUFF &#40;Transact-SQL&#41;](../../t-sql/functions/stuff-transact-sql.md)  
+- [CONCAT (Transact-SQL)](concat-transact-sql.md)
+- [CONCAT_WS (Transact-SQL)](concat-ws-transact-sql.md)
+- [FORMATMESSAGE (Transact-SQL)](formatmessage-transact-sql.md)
+- [QUOTENAME (Transact-SQL)](quotename-transact-sql.md)
+- [REPLACE (Transact-SQL)](replace-transact-sql.md)
+- [REVERSE (Transact-SQL)](reverse-transact-sql.md)
+- [STRING_AGG (Transact-SQL)](string-agg-transact-sql.md)
+- [STRING_ESCAPE (Transact-SQL)](string-escape-transact-sql.md)
+- [STUFF (Transact-SQL)](stuff-transact-sql.md)

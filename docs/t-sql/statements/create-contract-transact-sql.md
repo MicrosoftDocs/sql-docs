@@ -1,8 +1,8 @@
 ---
 title: "CREATE CONTRACT (Transact-SQL)"
 description: CREATE CONTRACT (Transact-SQL)
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -113,8 +113,7 @@ CREATE CONTRACT
     ) ;  
 ```  
   
-## See Also  
- [DROP CONTRACT &#40;Transact-SQL&#41;](../../t-sql/statements/drop-contract-transact-sql.md)   
- [EVENTDATA &#40;Transact-SQL&#41;](../../t-sql/functions/eventdata-transact-sql.md)  
-  
-  
+## Related content
+
+- [DROP CONTRACT (Transact-SQL)](drop-contract-transact-sql.md)
+- [EVENTDATA (Transact-SQL)](../functions/eventdata-transact-sql.md)

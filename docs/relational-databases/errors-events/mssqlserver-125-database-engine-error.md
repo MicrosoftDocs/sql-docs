@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_125"
 description: "MSSQLSERVER_125"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability
@@ -34,7 +34,6 @@ helpviewer_keywords:
 ## User Action  
 Reduce the level of CASE statements to 10 or less.  
   
-## See Also  
-[CASE &#40;Transact-SQL&#41;](~/t-sql/language-elements/case-transact-sql.md)  
-  
+## Related content
 
+- [CASE (Transact-SQL)](../../t-sql/language-elements/case-transact-sql.md)

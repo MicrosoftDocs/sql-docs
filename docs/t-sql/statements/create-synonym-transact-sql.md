@@ -1,9 +1,9 @@
 ---
 title: "CREATE SYNONYM (Transact-SQL)"
 description: The CREATE SYNONYM statement creates a new synonym.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 09/26/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -160,6 +160,9 @@ ProductID   Name
 
 In the following example, the base object, `Contact`, resides on a remote server named `Server_Remote`.
 
+> [!NOTE]
+> This linked server example doesn't apply to [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] or [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)]. The linked-server setup and four-part names aren't supported in [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] or [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)].
+
 ```sql
 EXEC sp_addlinkedserver Server_Remote;
 GO
@@ -212,14 +215,14 @@ SELECT
     dbo.CorrectOrder(@Amt) AS ModifiedOrder;
 ```
 
+## Next step
+
+> [!div class="nextstepaction"]
+> [Create Synonyms](../../relational-databases/synonyms/create-synonyms.md)
+
 ## Related content
 
 - [DROP SYNONYM (Transact-SQL)](drop-synonym-transact-sql.md)
 - [EVENTDATA (Transact-SQL)](../functions/eventdata-transact-sql.md)
 - [GRANT (Transact-SQL)](grant-transact-sql.md)
 - [Synonyms (Database Engine)](../../relational-databases/synonyms/synonyms-database-engine.md)
-
-## Next step
-
-> [!div class="nextstepaction"]
-> [Create Synonyms](../../relational-databases/synonyms/create-synonyms.md)

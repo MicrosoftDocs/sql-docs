@@ -21,10 +21,10 @@ helpviewer_keywords:
   - "dropping roles"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
+monikerRange: "=azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current"
 ---
 # DROP ROLE (Transact-SQL)
-[!INCLUDE [sql-asdbmi-asa-pdw-fabricsqldb](../../includes/applies-to-version/sql-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdbmi-asa-fabricsqldb](../../includes/applies-to-version/sql-asdbmi-asa-fabricsqldb.md)]
 
   Removes a role from the database.  
   
@@ -38,7 +38,7 @@ Syntax for SQL Server, Azure SQL Database, Azure SQL Managed Instance, and Fabri
 DROP ROLE [ IF EXISTS ] role_name
 ```
 
-Syntax for Azure Synapse Analytics and Parallel Data Warehouse
+Syntax for Azure Synapse Analytics
 
 ```syntaxsql
 DROP ROLE role_name
@@ -79,12 +79,13 @@ GO
 ```  
   
   
-## See Also  
- [CREATE ROLE &#40;Transact-SQL&#41;](../../t-sql/statements/create-role-transact-sql.md)   
- [ALTER ROLE &#40;Transact-SQL&#41;](../../t-sql/statements/alter-role-transact-sql.md)   
- [Principals &#40;Database Engine&#41;](../../relational-databases/security/authentication-access/principals-database-engine.md)   
- [EVENTDATA &#40;Transact-SQL&#41;](../../t-sql/functions/eventdata-transact-sql.md)   
- [sp_addrolemember &#40;Transact-SQL&#41;](../../relational-databases/system-stored-procedures/sp-addrolemember-transact-sql.md)   
- [sys.database_role_members &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-database-role-members-transact-sql.md)   
- [sys.database_principals &#40;Transact-SQL&#41;](../../relational-databases/system-catalog-views/sys-database-principals-transact-sql.md)   
- [Security Functions &#40;Transact-SQL&#41;](../../t-sql/functions/security-functions-transact-sql.md)  
+## Related content
+
+- [CREATE ROLE (Transact-SQL)](create-role-transact-sql.md)
+- [ALTER ROLE (Transact-SQL)](alter-role-transact-sql.md)
+- [Principals (Database Engine)](../../relational-databases/security/authentication-access/principals-database-engine.md)
+- [EVENTDATA (Transact-SQL)](../functions/eventdata-transact-sql.md)
+- [sys.sp_addrolemember (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-addrolemember-transact-sql.md)
+- [sys.database_role_members (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-role-members-transact-sql.md)
+- [sys.database_principals (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-principals-transact-sql.md)
+- [Security Functions (Transact-SQL)](../functions/security-functions-transact-sql.md)

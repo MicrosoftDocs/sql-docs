@@ -1,8 +1,8 @@
 ---
 title: "Convert annotated XDR schemas to XSD (SQLXML)"
 description: Learn how to convert an annotated XDR schema to an equivalent XSD schema by using the XDR to XSD Converter tool in SQLXML 4.0.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: xml
@@ -48,8 +48,7 @@ cvtschema XDRFileName, [-y], [-w] [-?]
  -?  
  Returns a list of options that you can specify with **cvtschema**, along with an explanation.  
   
-## See Also  
- [Mapping XSD Data Types to XPath Data Types &#40;SQLXML 4.0&#41;](../../../relational-databases/sqlxml-annotated-xsd-schemas-using/mapping-xsd-data-types-to-xpath-data-types-sqlxml-4-0.md)   
- [XSD Annotations &#40;SQLXML 4.0&#41;](../../../relational-databases/sqlxml-annotated-xsd-schemas-using/xsd-annotations-sqlxml-4-0.md)  
-  
-  
+## Related content
+
+- [Mapping XSD Data Types to XPath Data Types (SQLXML 4.0)](../../sqlxml-annotated-xsd-schemas-using/mapping-xsd-data-types-to-xpath-data-types-sqlxml-4-0.md)
+- [XSD Annotations (SQLXML 4.0)](../../sqlxml-annotated-xsd-schemas-using/xsd-annotations-sqlxml-4-0.md)

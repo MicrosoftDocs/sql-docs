@@ -1,8 +1,8 @@
 ---
 title: "Memory-optimized table and a natively compiled stored procedure"
 description: This sample introduces you to the syntax for In-Memory OLTP to create a memory-optimized table and a natively compiled stored procedure.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -280,6 +280,6 @@ FROM dbo.SalesOrders so
 ORDER BY so.so_id, sod.lineitem_id  
 ```  
   
-## See Also  
- [In-Memory OLTP Code Samples](./sample-database-for-in-memory-oltp.md)  
-  
+## Related content
+
+- [Sample database for in-memory OLTP](sample-database-for-in-memory-oltp.md)

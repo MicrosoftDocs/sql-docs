@@ -4,7 +4,7 @@ metadata:
   description: This article provides answers to frequently asked questions about running SQL Server on Azure VMs.
   services: virtual-machines-windows
   documentationcenter: ''
-  author: MashaMSFT
+  author: bluefooted
   editor: ''
   tags: azure-service-management
   ms.assetid: 2fa5ee6b-51a6-4237-805f-518e6c57d11b
@@ -14,8 +14,8 @@ metadata:
   ms.tgt_pltfrm: vm-windows-sql-server
   ms.workload: iaas-sql-server
   ms.date: 11/18/2025
-  ms.author: mathoma
-  ms.reviewer: randolphwest, dpless
+  ms.author: pamela
+  ms.reviewer: dpless
 title: Frequently asked questions for SQL Server on Azure VMs
 summary: |
   [!INCLUDE[appliesto-sqlvm](../../includes/appliesto-sqlvm.md)]
@@ -83,12 +83,12 @@ sections:
       - question: |
           I can't find the version and edition of SQL Server that I want from the images available on Azure Marketplace. 
         answer: |
-          If the version and edition of SQL Server you're looking for isn't available in the **Images** drop-down on Azure Marketplace, deploy a Windows-only Azure virtual machine, and then manually install the version and edition of SQL Server you want. Register your SQL Server VM with the [SQL IaaS Agent extension](sql-agent-extension-manually-register-single-vm.md) if you want to manage your SQL Server VM from the Azure portal. 
+          If the version and edition of SQL Server you're looking for isn't available in the **Images** dropdown list on Azure Marketplace, deploy a Windows-only Azure virtual machine, and then manually install the version and edition of SQL Server you want. Register your SQL Server VM with the [SQL IaaS Agent extension](sql-agent-extension-manually-register-single-vm.md) if you want to manage your SQL Server VM from the Azure portal. 
 
       - question: |
           I can't find the version of Windows, such as Azure Edition, among the SQL Server images available on Azure Marketplace.
         answer: |
-          If the version of Windows you're looking for isn't available in the SQL Server images found in the **Images** drop-down of Azure Marketplace, deploy a Windows-only Azure virtual machine with the desired edition. Then, manually install the version and edition of SQL Server you want. Register your SQL Server VM with the [SQL IaaS Agent extension](sql-agent-extension-manually-register-single-vm.md) if you want to manage your SQL Server VM from the Azure portal. 
+          If the version of Windows you're looking for isn't available in the SQL Server images in the **Images** dropdown list on Azure Marketplace, deploy a Windows-only Azure virtual machine with the desired edition. Then, manually install the version and edition of SQL Server you want. Register your SQL Server VM with the [SQL IaaS Agent extension](sql-agent-extension-manually-register-single-vm.md) if you want to manage your SQL Server VM from the Azure portal. 
  
       - question: |
           Is there a free edition of SQL Server available on Azure Marketplace? 
@@ -477,7 +477,7 @@ sections:
       - question: |
           What happens to the VM if the extension ('Microsoft.SqlVirtualMachine') resource is dropped?
         answer: |
-          The Microsoft.Compute/VirtualMachine resource isn't impacted when the Microsoft.SqlVirtualMachine resource is dropped. However, the licensing default changes back to the original image source. 
+          The Microsoft.Compute/VirtualMachine resource isn't affected when the Microsoft.SqlVirtualMachine resource is dropped. However, the licensing default changes back to the original image source. 
       
       - question: |
           Is the extension necessary to receive Extended Security Updates (ESU)?

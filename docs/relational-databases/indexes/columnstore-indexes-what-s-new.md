@@ -1,9 +1,9 @@
 ---
 title: "What's New in Columnstore Indexes"
 description: "This article explains features by version and the latest new features of SQL Server columnstore indexes."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: wiassaf, dfurman, randolphwest
+author: thesqlsith
+ms.author: derekw
+ms.reviewer: wiassaf, dfurman
 ms.date: 12/29/2025
 ms.service: sql
 ms.subservice: table-view-index
@@ -11,7 +11,7 @@ ms.topic: whats-new
 ms.custom:
   - intro-whats-new
   - ignite-2025
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 
 # What's new in columnstore indexes
@@ -49,7 +49,7 @@ For feature availability in Azure SQL Managed Instance with a SQL Server [update
 | Tuple mover background merge support | No | No | Yes | Yes | Yes | Yes | Yes |
 | Ordered clustered columnstore indexes | No | No | No | Yes | Yes | Yes | Yes |
 | Ordered non-clustered columnstore indexes | No | No | No | No | Yes | Yes | No |
-| Online columnstore index create and rebuild | No | No | No | Yes | Yes | Yes | No |
+| Online columnstore index create and rebuild | No | Yes<sup>6</sup> | Yes | Yes | Yes | Yes | No |
 | Online ordered columnstore index create and rebuild | No | No | No | No | Yes | Yes | No |
 
 <sup>1</sup> For [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)] SP1 and later versions, columnstore indexes are available in all editions. For [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)] (before SP1) and earlier versions, columnstore indexes are only available in the Enterprise Edition.
@@ -57,6 +57,7 @@ For feature availability in Azure SQL Managed Instance with a SQL Server [update
 <sup>3</sup> The degree of parallelism (DOP) for [batch mode](../query-processing-architecture-guide.md#batch-mode-execution) operations is limited to 2 for [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] Standard Edition and 1 for [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] Web and Express Editions. This limitation refers to columnstore indexes created over disk-based tables and memory-optimized tables.
 <sup>4</sup> To create a read-only nonclustered columnstore index, store the index on a read-only filegroup.
 <sup>5</sup> Not supported in dedicated SQL pools but is supported in serverless SQL pool.
+<sup>6</sup> Nonclustered columnstore indexes only. Online create and rebuild of clustered columnstore indexes is available starting with [!INCLUDE [sql-server-2019](../../includes/sssql19-md.md)].
 
 ## SQL Server 2025 (17.x)
 
@@ -72,7 +73,7 @@ For feature availability in Azure SQL Managed Instance with a SQL Server [update
 
 - Improved sort quality for ordered clustered columnstore indexes.
 
-  In [!INCLUDE [sql-server-2025](../../includes/sssql25-md.md)], when an ordered clustered columnstore index is built online, the sort algorithm uses `tempdb` instead of sorting the data in memory. If `MAXDOP` for the index build is 1, the build produces a fully ordered clustered columnstore index that doesn't have overlapping segments. This can improve performance of queries using the index. However, index build might take longer because of the additional I/O required for spills to `tempdb`. If a clustered columnstore index already exists, queries can continue using it while the fully ordered online index rebuild is in progress.
+  In [!INCLUDE [sql-server-2025](../../includes/sssql25-md.md)], when an ordered clustered columnstore index is built online, the sort algorithm spills the data that doesn't fit in memory to the database where the index is built, or to `tempdb` in Azure SQL Database Hyperscale. If `MAXDOP` for the index build is 1, the build produces a fully ordered clustered columnstore index that doesn't have overlapping segments. This can improve performance of queries using the index. However, index build might take longer because of the additional I/O required for spills. If a clustered columnstore index already exists, queries can continue using it while the fully ordered online index rebuild is in progress.
 
   For more information, see [Reduce segment overlap and improve query performance](ordered-columnstore-indexes.md#reduce-segment-overlap-and-improve-query-performance).
 
@@ -157,21 +158,21 @@ Starting with [!INCLUDE [sql-server-2019](../../includes/sssql19-md.md)], the tu
 These system views are new for columnstore:
 
 - [sys.column_store_row_groups](../system-catalog-views/sys-column-store-row-groups-transact-sql.md)
-- [sys.dm_column_store_object_pool](../system-dynamic-management-views/sys-dm-column-store-object-pool-transact-sql.md)
-- [sys.dm_db_column_store_row_group_operational_stats](../system-dynamic-management-views/sys-dm-db-column-store-row-group-operational-stats-transact-sql.md)
-- [sys.dm_db_column_store_row_group_physical_stats](../system-dynamic-management-views/sys-dm-db-column-store-row-group-physical-stats-transact-sql.md)
-- [sys.dm_db_index_operational_stats](../system-dynamic-management-views/sys-dm-db-index-operational-stats-transact-sql.md)
-- [sys.dm_db_index_physical_stats](../system-dynamic-management-views/sys-dm-db-index-physical-stats-transact-sql.md)
+- [sys.dm_column_store_object_pool](../system-dynamic-management-objects/sys-dm-column-store-object-pool-transact-sql.md)
+- [sys.dm_db_column_store_row_group_operational_stats](../system-dynamic-management-objects/sys-dm-db-column-store-row-group-operational-stats-transact-sql.md)
+- [sys.dm_db_column_store_row_group_physical_stats](../system-dynamic-management-objects/sys-dm-db-column-store-row-group-physical-stats-transact-sql.md)
+- [sys.dm_db_index_operational_stats](../system-dynamic-management-objects/sys-dm-db-index-operational-stats-transact-sql.md)
+- [sys.dm_db_index_physical_stats](../system-dynamic-management-objects/sys-dm-db-index-physical-stats-transact-sql.md)
 - [sys.internal_partitions](../system-catalog-views/sys-internal-partitions-transact-sql.md)
 
 These in-memory OLTP-based DMVs contain updates for columnstore:
 
-- [sys.dm_db_xtp_hash_index_stats](../system-dynamic-management-views/sys-dm-db-xtp-hash-index-stats-transact-sql.md)
-- [sys.dm_db_xtp_index_stats](../system-dynamic-management-views/sys-dm-db-xtp-index-stats-transact-sql.md)
-- [sys.dm_db_xtp_memory_consumers](../system-dynamic-management-views/sys-dm-db-xtp-memory-consumers-transact-sql.md)
-- [sys.dm_db_xtp_nonclustered_index_stats](../system-dynamic-management-views/sys-dm-db-xtp-nonclustered-index-stats-transact-sql.md)
-- [sys.dm_db_xtp_object_stats](../system-dynamic-management-views/sys-dm-db-xtp-object-stats-transact-sql.md)
-- [sys.dm_db_xtp_table_memory_stats](../system-dynamic-management-views/sys-dm-db-xtp-table-memory-stats-transact-sql.md)
+- [sys.dm_db_xtp_hash_index_stats](../system-dynamic-management-objects/sys-dm-db-xtp-hash-index-stats-transact-sql.md)
+- [sys.dm_db_xtp_index_stats](../system-dynamic-management-objects/sys-dm-db-xtp-index-stats-transact-sql.md)
+- [sys.dm_db_xtp_memory_consumers](../system-dynamic-management-objects/sys-dm-db-xtp-memory-consumers-transact-sql.md)
+- [sys.dm_db_xtp_nonclustered_index_stats](../system-dynamic-management-objects/sys-dm-db-xtp-nonclustered-index-stats-transact-sql.md)
+- [sys.dm_db_xtp_object_stats](../system-dynamic-management-objects/sys-dm-db-xtp-object-stats-transact-sql.md)
+- [sys.dm_db_xtp_table_memory_stats](../system-dynamic-management-objects/sys-dm-db-xtp-table-memory-stats-transact-sql.md)
 
 ### Limitations
 

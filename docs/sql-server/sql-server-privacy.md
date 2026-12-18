@@ -1,9 +1,9 @@
 ---
 title: SQL Server Privacy Supplement
 description: SQL Server privacy supplement
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: wopeter, randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: wopeter
 ms.date: 06/16/2025
 ms.service: sql
 ms.subservice: release-landing
@@ -24,7 +24,7 @@ The applicable Azure services include:
 - Azure Arc-enabled Servers
 - Azure Arc-enabled VMware vSphere
 - Azure Arc-enabled Kubernetes
-- Azure Stack HCI  
+- Azure Stack HCI  
 
 Refer to the [Microsoft Privacy Statement](https://go.microsoft.com/fwlink/?LinkId=521839) for more information about privacy. 
 

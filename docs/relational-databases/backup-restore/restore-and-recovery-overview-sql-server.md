@@ -1,9 +1,9 @@
 ---
 title: "Restore and Recovery Overview (SQL Server)"
 description: Learn about the operations involved in recovering a SQL Server database from a failure by restoring a set of SQL Server backups in sequence.
-author: MashaMSFT
-ms.author: mathoma
-ms.reviewer: randolphwest
+author: dnethi
+ms.author: dinethi
+ms.reviewer: vanto
 ms.date: 12/04/2024
 ms.service: sql
 ms.subservice: backup-restore
@@ -203,5 +203,5 @@ ALTER DATABASE [<db_name>] SET ACCELERATED_DATABASE_RECOVERY = ON;
 - [Backup overview (SQL Server)](backup-overview-sql-server.md)
 - [The transaction log](../logs/the-transaction-log-sql-server.md)
 - [SQL Server transaction log architecture and management guide](../sql-server-transaction-log-architecture-and-management-guide.md)
-- [Back Up and Restore of SQL Server Databases](back-up-and-restore-of-sql-server-databases.md)
+- [Back up and restore of SQL Server databases](back-up-and-restore-of-sql-server-databases.md)
 - [Apply Transaction Log Backups (SQL Server)](apply-transaction-log-backups-sql-server.md)

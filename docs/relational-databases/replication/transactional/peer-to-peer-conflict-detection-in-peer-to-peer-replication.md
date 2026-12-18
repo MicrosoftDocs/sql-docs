@@ -1,8 +1,8 @@
 ---
 title: "Conflict Detection in Peer-to-Peer Replication"
 description: "Peer-to-Peer - Conflict Detection in Peer-to-Peer Replication"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -118,4 +118,4 @@ Use stored procedures to configure last write wins. See [Configure last writer c
 
 ## Related content
 
-- [Peer-to-Peer Transactional Replication](../../../relational-databases/replication/transactional/peer-to-peer-transactional-replication.md)
+- [Peer-to-Peer - Transactional Replication](peer-to-peer-transactional-replication.md)

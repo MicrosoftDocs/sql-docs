@@ -1,8 +1,8 @@
 ---
 title: "Caching, Refresh, & Replication Monitor performance"
 description: Learn about caching, refreshing, and optimizing Replication Monitor performance in SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -49,5 +49,5 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Run Replication Maintenance Jobs &#40;SQL Server Management Studio&#41;](../../../relational-databases/replication/administration/run-replication-maintenance-jobs-sql-server-management-studio.md)
-- [Monitoring Replication](../../../relational-databases/replication/monitor/monitoring-replication.md)
+- [Run Replication Maintenance Jobs (SQL Server Management Studio)](../administration/run-replication-maintenance-jobs-sql-server-management-studio.md)
+- [Monitoring (Replication)](monitoring-replication.md)

@@ -1,8 +1,8 @@
 ---
 title: "sys.dm_filestream_non_transacted_handles (Transact-SQL)"
 description: sys.dm_filestream_non_transacted_handles (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "06/10/2016"
 ms.service: sql
 ms.subservice: system-objects
@@ -60,5 +60,6 @@ dev_langs:
 |share_write|bit|Opened with share_write allowed.|  
 |share_delete|bit|Opened with share_delete allowed.|  
   
-## See Also  
- [Manage FileTables](../blob/manage-filetables.md)
+## Related content
+
+- [Manage FileTables](../blob/manage-filetables.md)

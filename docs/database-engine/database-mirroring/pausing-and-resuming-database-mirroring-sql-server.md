@@ -1,8 +1,8 @@
 ---
 title: "Pause & resume database mirror"
 description: Learn how to pause and later resume a SQL Server database mirroring session to preserve the session state while suspending mirroring.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: "03/04/2017"
 ms.service: sql
 ms.subservice: database-mirroring
@@ -24,14 +24,6 @@ helpviewer_keywords:
   
 > [!IMPORTANT]  
 >  Following a forced service, when the original principal server reconnects mirroring is suspended. Resuming mirroring in this situation could possibly cause data loss on the original principal server. For information about managing the potential data loss, see [Database Mirroring Operating Modes](../../database-engine/database-mirroring/database-mirroring-operating-modes.md).  
-  
- **In this Topic:**  
-  
--   [How Pausing and Resuming Affect Log Truncation](#EffectOnLogTrunc)  
-  
--   [Avoid a Full Transaction Log](#AvoidFullLog)  
-  
--   [Related Tasks](#RelatedTasks)  
   
 ##  <a name="EffectOnLogTrunc"></a> How Pausing and Resuming Affect Log Truncation  
  Normally, when an automatic checkpoint is performed on a database, its transaction log is truncated to that checkpoint after the next log backup. While a database mirroring session remains paused, all of the current log records remain active because the principal server is waiting to send them to the mirror server. The unsent log records accumulate in the transaction log of the principal database until the session resumes and the principal server has sent the log records to the mirror server.  
@@ -59,9 +51,8 @@ helpviewer_keywords:
   
 -   [Remove Database Mirroring &#40;SQL Server&#41;](../../database-engine/database-mirroring/remove-database-mirroring-sql-server.md)  
   
-## See Also  
- [ALTER DATABASE &#40;Transact-SQL&#41;](../../t-sql/statements/alter-database-transact-sql.md)   
- [Database Mirroring &#40;SQL Server&#41;](../../database-engine/database-mirroring/database-mirroring-sql-server.md)   
- [Removing Database Mirroring &#40;SQL Server&#41;](../../database-engine/database-mirroring/removing-database-mirroring-sql-server.md)  
-  
-  
+## Related content
+
+- [ALTER DATABASE (Transact-SQL)](../../t-sql/statements/alter-database-transact-sql.md)
+- [Database Mirroring (SQL Server)](database-mirroring-sql-server.md)
+- [Removing Database Mirroring (SQL Server)](removing-database-mirroring-sql-server.md)

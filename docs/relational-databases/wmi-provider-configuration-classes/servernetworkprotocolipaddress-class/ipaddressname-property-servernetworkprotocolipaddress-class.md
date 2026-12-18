@@ -1,8 +1,8 @@
 ---
 title: "IpAddressName Property (ServerNetworkProtocolIPAddress)"
 description: "IpAddressName Property (ServerNetworkProtocolIPAddress Class)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: wmi
@@ -31,7 +31,6 @@ object.IpAddressName [= value]
 ## Property Value/Return Value  
  A string value that specifies the name of the IP address.  
   
-## See Also  
- [Configuring Server Network Protocols and Net-Libraries](https://msdn.microsoft.com/library/ms177485\(v=sql.100\).aspx)  
-  
-  
+## Related content
+
+- [Configuring Server Network Protocols and Net-Libraries](https://msdn.microsoft.com/library/ms177485\(v=sql.100\).aspx)

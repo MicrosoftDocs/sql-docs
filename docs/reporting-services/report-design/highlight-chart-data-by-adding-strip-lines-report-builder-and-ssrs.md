@@ -31,9 +31,9 @@ ms.custom:
   
      To show vertical strip lines, right-click the horizontal chart axis and click **Horizontal Axis Properties**.  
   
-2.  Select the **Use interlacing** option. Grey strip lines will appear on your chart.  
+2.  Select the **Use interlacing** option. Gray strip lines will appear on your chart.  
   
-3.  (Optional) Specify a color for the strip lines using the adjacent **Color** drop-down list.  
+3.  (Optional) Specify a color for the strip lines using the adjacent **Color** dropdown list.  
   
 ### To display interlaced strip lines at custom intervals on a chart  
   
@@ -56,6 +56,6 @@ ms.custom:
   
 ## Related content
 
-- [Formatting Axis Labels on a Chart &#40;Report Builder and SSRS&#41;](../../reporting-services/report-design/formatting-axis-labels-on-a-chart-report-builder-and-ssrs.md)
-- [Formatting a Chart &#40;Report Builder and SSRS&#41;](../../reporting-services/report-design/formatting-a-chart-report-builder-and-ssrs.md)
-- [Add a Moving Average to a Chart &#40;Report Builder and SSRS&#41;](../../reporting-services/report-design/add-a-moving-average-to-a-chart-report-builder-and-ssrs.md)
+- [Formatting axis labels on a paginated report chart (Report Builder)](formatting-axis-labels-on-a-chart-report-builder-and-ssrs.md)
+- [Formatting a chart in a paginated report (Report Builder)](formatting-a-chart-report-builder-and-ssrs.md)
+- [Add a moving average to a chart in a paginated report (Report Builder)](add-a-moving-average-to-a-chart-report-builder-and-ssrs.md)

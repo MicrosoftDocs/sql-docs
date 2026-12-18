@@ -3,7 +3,7 @@ title: "Mapping Source and Target Databases (AccessToSQL)"
 description: Learn to specify a target database for Access database migration to SQL Server or Azure SQL Database, including multiple databases to multiple databases.
 author: nilabjaball
 ms.author: niball
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 12/30/2025
 ms.service: sql
 ms.subservice: ssma
@@ -82,4 +82,4 @@ Under the schema mapping tab, select any row and select **Reset to Default** to 
 ## Related content
 
 - [Migrate Access databases to SQL Server and Azure SQL](migrating-access-databases-to-sql-server-azure-sql-db-accesstosql.md)
-- [converting database objects](converting-access-database-objects-accesstosql.md)
+- [Convert Access database objects](converting-access-database-objects-accesstosql.md)

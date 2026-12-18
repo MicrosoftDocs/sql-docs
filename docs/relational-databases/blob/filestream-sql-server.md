@@ -1,9 +1,9 @@
 ---
 title: "FILESTREAM (SQL Server)"
 description: Learn about FILESTREAM, a SQL Server feature that stores data in the file system. Read about how it stores, secures, and provides access to data.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: vanto
 ms.date: 09/03/2025
 ms.service: sql
 ms.subservice: filestream
@@ -220,6 +220,6 @@ The [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)] FILESTREAM fea
 ## Related content
 
 - [FILESTREAM compatibility with other SQL Server features](filestream-compatibility-with-other-sql-server-features.md)
-- [FILESTREAM and FileTable dynamic management views (Transact-SQL)](../system-dynamic-management-views/filestream-and-filetable-dynamic-management-views-transact-sql.md)
+- [FILESTREAM and FileTable dynamic management views (Transact-SQL)](../system-dynamic-management-objects/filestream-and-filetable-dynamic-management-views-transact-sql.md)
 - [FILESTREAM and FileTable catalog views (Transact-SQL)](../system-catalog-views/filestream-and-filetable-catalog-views-transact-sql.md)
 - [FILESTREAM and FileTable system stored procedures (Transact-SQL)](../system-stored-procedures/filestream-and-filetable-system-stored-procedures.md)

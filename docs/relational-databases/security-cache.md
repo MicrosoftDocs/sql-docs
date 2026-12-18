@@ -3,7 +3,7 @@ title: Security cache
 description: Discover how the security cache in SQL Server and Azure SQL operates.
 author: Pietervanhove
 ms.author: pivanho
-ms.reviewer: randolphwest, vanto
+ms.reviewer: vanto
 ms.date: 04/29/2025
 ms.service: sql
 ms.topic: concept-article
@@ -100,7 +100,7 @@ This section describes issues with the security cache.
 
 ### Security cache invalidations
 
-Various scenarios can trigger security cache invalidations at either the database or server level. When an invalidation occurs, all current cache entries are invalidated. All future queries and permission checks follow the full "No cache" workflow until the caches are repopulated. Invalidation can significantly impact server performance, especially under high load, as all active connections need to rebuild the cached entries. Repeated cache invalidations can make this impact worse. Invalidations in the `master` database are treated as server-wide invalidations, affecting the caches in all databases on the instance. 
+Various scenarios can trigger security cache invalidations at either the database or server level. When an invalidation occurs, all current cache entries are invalidated. All future queries and permission checks follow the full "No cache" workflow until the caches are repopulated. Invalidation can significantly affect server performance, especially under high load, as all active connections need to rebuild the cached entries. Repeated cache invalidations can make this impact worse. Invalidations in the `master` database are treated as server-wide invalidations, affecting the caches in all databases on the instance. 
 
 SQL Server 2025 introduces a feature that invalidates caches for only a specific login. This means that when security cache entries are invalidated, only those entries belonging to the affected login are affected. For instance, if you grant login L1 a new permission, the tokens for login L2 remain unaffected.
 
@@ -112,7 +112,7 @@ The table below lists all security Data Definition Language (DDL) actions that i
 | --- | --- | --- |
 | `CREATE/ALTER/DROP` | `APPLICATION ROLE`<br />`SYMMETRIC KEY`<br />`ASYMMETRIC KEY`<br />`AUTHORIZATION`<br />`CERTIFICATE`<br />`ROLE`<br />`SCHEMA`<br />`USER` | Specified database |
 | `DROP` | *Any* object that appears in [sys.all_objects](system-catalog-views/sys-all-objects-transact-sql.md) or any securable listed in the database or schema-scoped [securable list](security/securables.md). | Specified database |
-| `GRANT/DENY/REVOKE` | *Any* [permission](security/permissions-database-engine.md) to securable contained by database or schema. | Specified database |
+| `GRANT/DENY/REVOKE` | *Any* [permission](security/permissions-database-engine.md) to securable contained by database or schema. | Specified database |
 | `CREATE/ALTER/DROP` | `LOGIN`<br />(`SERVICE`) `MASTER KEY` | SQL Server instance |
 | `ALTER` | `DATABASE` | Specified database |
 

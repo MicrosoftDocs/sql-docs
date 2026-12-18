@@ -21,15 +21,17 @@ helpviewer_keywords:
   
  This topic describes how to copy the state of a facet to an XML file.  
   
-##  <a name="BeforeYouBegin"></a> Permissions  
- The procedures in this topic require membership in the PolicyAdministratorRole role in the msdb database.  
+<a id="Permissions"></a>
+
+## Permissions
+
+The procedures in this topic require membership in the PolicyAdministratorRole role in the msdb database.  
   
 ## Viewing and Copying Facet States  
  [View the Policy-Based Management Facets on a SQL Server Object](../../relational-databases/policy-based-management/view-the-policy-based-management-facets-on-a-sql-server-object.md)  
   
  [Copy a Policy-Based Management Facet State to an XML File](../../relational-databases/policy-based-management/copy-a-policy-based-management-facet-state-to-an-xml-file.md)  
   
-## See Also  
- [Administer Servers by Using Policy-Based Management](../../relational-databases/policy-based-management/administer-servers-by-using-policy-based-management.md)  
-  
-  
+## Related content
+
+- [Administer Servers by Using Policy-Based Management](administer-servers-by-using-policy-based-management.md)

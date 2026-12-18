@@ -1,8 +1,8 @@
 ---
 title: "EVENTDATA (Transact-SQL)"
 description: "EVENTDATA (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -79,6 +79,9 @@ This example creates a DDL trigger that prevents creation of new database tables
 > [!NOTE]  
 >  When using **Results to Grid** in [!INCLUDE[ssManStudioFull](../../includes/ssmanstudiofull-md.md)] to query the `<TSQLCommand>` element, line breaks in the command text do not appear. Use **Results to Text** instead.  
   
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql  
 USE AdventureWorks2022;  
 GO  
@@ -142,11 +145,9 @@ DROP TABLE ddl_log;
 GO  
 ```  
   
-## See Also  
- [Use the EVENTDATA Function](../../relational-databases/triggers/use-the-eventdata-function.md)   
- [DDL Triggers](../../relational-databases/triggers/ddl-triggers.md)   
- [Event Notifications](../../relational-databases/service-broker/event-notifications.md)   
- [Logon Triggers](../../relational-databases/triggers/logon-triggers.md)  
-  
-  
+## Related content
 
+- [Use the EVENTDATA Function](../../relational-databases/triggers/use-the-eventdata-function.md)
+- [DDL triggers](../../relational-databases/triggers/ddl-triggers.md)
+- [Event notifications](../../relational-databases/service-broker/event-notifications.md)
+- [Logon triggers](../../relational-databases/triggers/logon-triggers.md)

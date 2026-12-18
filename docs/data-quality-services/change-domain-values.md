@@ -28,15 +28,19 @@ ms.custom:
   
 -   Import domain values from an Excel file  
   
-##  <a name="BeforeYouBegin"></a> Before You Begin  
+<a id="BeforeYouBegin"></a>
+<a id="Prerequisites"></a>
+
+## Prerequisites
+
+To change a domain value, you must have a knowledge base and a domain opened in the Domain Management activity.  
   
-###  <a name="Prerequisites"></a> Prerequisites  
- To change a domain value, you must have a knowledge base and a domain opened in the Domain Management activity.  
-  
-###  <a name="Security"></a> Security  
-  
-####  <a name="Permissions"></a> Permissions  
- You must have the dqs_kb_editor or the dqs_administrator role on the DQS_MAIN database to change domain values.  
+<a id="Security"></a>
+<a id="Permissions"></a>
+
+## Permissions
+
+You must have the dqs_kb_editor or the dqs_administrator role on the DQS_MAIN database to change domain values.  
   
 ##  <a name="Change"></a> Change Domain Values  
  The **Value** table displays knowledge added to the knowledge base for a single domain. You can select a different domain in the domain list at any time to display the values for that domain. The columns in the field are the following:  
@@ -62,11 +66,11 @@ ms.custom:
   
 5.  To change a value's state, proceed as follows:  
   
-    -   **Set selected domain values as corrected**: To change a value's state from Error or Invalid to Correct, select the value, and then click the **Set selected domain values as corrected** (check) from the down-arrow in the icon bar or from the Type drop-down list. If the in-error or invalid value is grouped with a correct value, delete that value after the operation.  
+    -   **Set selected domain values as corrected**: To change a value's state from Error or Invalid to Correct, select the value, and then click the **Set selected domain values as corrected** (check) from the down-arrow in the icon bar or from the Type dropdown list. If the in-error or invalid value is grouped with a correct value, delete that value after the operation.  
   
-    -   **Set selected domain values as errors**: To change a value's state from Correct or Invalid to Error, select the value, and then click the **Set selected domain values as errors** (cross) icon from the down-arrow in the icon bar or from the Type drop-down list. You can either enter a correction in the **Correct to** column, or leave it blank.  
+    -   **Set selected domain values as errors**: To change a value's state from Correct or Invalid to Error, select the value, and then click the **Set selected domain values as errors** (cross) icon from the down-arrow in the icon bar or from the Type dropdown list. You can either enter a correction in the **Correct to** column, or leave it blank.  
   
-    -   **Set selected domain values as invalid**: To change a value's state from Correct or Error to Invalid, select the value, and then click the **Set selected domain values as invalid** (triangle) icon from the down-arrow in the icon bar or from the Type drop-down list. You can either enter a correction in the **Correct to** column, or leave it blank.  
+    -   **Set selected domain values as invalid**: To change a value's state from Correct or Error to Invalid, select the value, and then click the **Set selected domain values as invalid** (triangle) icon from the down-arrow in the icon bar or from the Type dropdown list. You can either enter a correction in the **Correct to** column, or leave it blank.  
   
     -   **Correct to**: After setting a value as in error or invalid, enter a new value in the **Correct To** column. DQS will add a new row for the replacement value, designate it as correct, and then group the two values. The new value will be shown as the leading value, with the leading value in bold and the in-error or invalid value indented.  
   
@@ -115,7 +119,7 @@ ms.custom:
 ##  <a name="Display"></a> How to Display the Appropriate Values  
  You can modify the display as follows:  
   
--   **Filter** the results that you want in the table, based on their status, by selecting the status in the **Filter** drop-down list.  
+-   **Filter** the results that you want in the table, based on their status, by selecting the status in the **Filter** dropdown list.  
   
 -   **Find** the data that you want to check or modify by entering one more letters to search for in the **Find** text box. This will highlight have those letters wherever they occur in any value that is displayed.  
   

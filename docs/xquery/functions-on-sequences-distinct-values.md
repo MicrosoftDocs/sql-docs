@@ -1,8 +1,8 @@
 ---
 title: "distinct-values Function (XQuery)"
 description: Learn how to use the distinct-values function in an XQuery to remove duplicate values from a sequence.
-author: "rothja"
-ms.author: "jroth"
+author: uc-msft
+ms.author: umajay
 ms.date: "03/09/2017"
 ms.service: sql
 ms.subservice: xml
@@ -84,7 +84,6 @@ select @x.query('
   
 -   The syntactic option that provides a collation is not supported.  
   
-## See Also  
- [XQuery Functions against the xml Data Type](../xquery/xquery-functions-against-the-xml-data-type.md)  
-  
-  
+## Related content
+
+- [XQuery Functions against the xml Data Type](xquery-functions-against-the-xml-data-type.md)

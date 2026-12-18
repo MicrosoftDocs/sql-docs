@@ -18,15 +18,16 @@ helpviewer_keywords:
   - "viewing space information"
   - "space allocation [SQL Server], displaying"
   - "data space [SQL Server]"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric-sqldb"
 ---
 # Display data and log space information for a database
-[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics PDW FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Database Synapse Analytics FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricsqldb.md)]
 
   This article describes how to display the data and log space information for a database in [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)] by using [!INCLUDE [ssManStudioFull](../../includes/ssmanstudiofull-md.md)] or [!INCLUDE [tsql](../../includes/tsql-md.md)].  
 
-  
-## <a id="BeforeYouBegin"></a> Before you begin
+<a id="BeforeYouBegin"></a>
+
+## Prerequisites
   
 Permission to run **sp_spaceused** is granted to the **public** role. Only members of the **db_owner** fixed database role can specify the **\@updateusage** parameter.  
   
@@ -50,6 +51,11 @@ Permission to run **sp_spaceused** is granted to the **public** role. Only membe
   
 1. Paste the following example into the query window and then select **Execute**. This example uses the [sp_spaceused](../../relational-databases/system-stored-procedures/sp-spaceused-transact-sql.md) system stored procedure to report disk space information for the entire database, including tables and indexes.  
   
+   ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+   > [!NOTE]
+   > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+   ::: moniker-end
+
    ```sql  
    USE AdventureWorks2022;  
    GO  
@@ -107,7 +113,7 @@ Permission to run **sp_spaceused** is granted to the **public** role. Only membe
 ## Related content
 
 - [SELECT (Transact-SQL)](../../t-sql/queries/select-transact-sql.md)
-- [sys.database_files (Transact-SQL)](../../relational-databases/system-catalog-views/sys-database-files-transact-sql.md)
-- [sp_spaceused (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-spaceused-transact-sql.md)
-- [Add data or log files to a database](../../relational-databases/databases/add-data-or-log-files-to-a-database.md)
-- [Delete data or log files from a database](../../relational-databases/databases/delete-data-or-log-files-from-a-database.md)
+- [sys.database_files (Transact-SQL)](../system-catalog-views/sys-database-files-transact-sql.md)
+- [sys.sp_spaceused (Transact-SQL)](../system-stored-procedures/sp-spaceused-transact-sql.md)
+- [Add Data or Log Files to a Database](add-data-or-log-files-to-a-database.md)
+- [Delete Data or Log Files from a Database](delete-data-or-log-files-from-a-database.md)

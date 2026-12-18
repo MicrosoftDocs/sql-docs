@@ -1,8 +1,8 @@
 ---
 title: "Add & drop publication articles (SSMS)"
 description: Describes how to add articles to and drop articles from a publication using SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -39,5 +39,5 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Define an Article](../../../relational-databases/replication/publish/define-an-article.md)
-- [Publish Data and Database Objects](../../../relational-databases/replication/publish/publish-data-and-database-objects.md)
+- [Define an Article](define-an-article.md)
+- [Publish Data and Database Objects](publish-data-and-database-objects.md)

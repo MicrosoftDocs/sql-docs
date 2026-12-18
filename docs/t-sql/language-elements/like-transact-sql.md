@@ -1,8 +1,8 @@
 ---
 title: "LIKE (Transact-SQL)"
 description: "Determines whether a specific character string matches a specified pattern."
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 03/13/2023
 ms.service: sql
 ms.subservice: t-sql
@@ -16,7 +16,7 @@ f1_keywords:
   - "LIKE_TSQL"
 helpviewer_keywords:
   - "ESCAPE keyword"
-  - "% (wildcard - character(s) to match)"
+  - "% (wildcard - characters to match)"
   - "ASCII pattern matching"
   - "pattern searching [SQL Server]"
   - "wildcard characters [SQL Server]"
@@ -29,11 +29,11 @@ helpviewer_keywords:
   - "NOT LIKE keyword"
 dev_langs:
   - "TSQL"
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
 ---
 # LIKE (Transact-SQL)
 
-[!INCLUDE [sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw-fabricse-fabricdw-fabricsqldb.md)]
+[!INCLUDE [sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb](../../includes/applies-to-version/sql-asdb-asdbmi-asa-fabricse-fabricdw-fabricsqldb.md)]
 
 Determines whether a specific character string matches a specified pattern. A pattern can include regular characters and wildcard characters. During pattern matching, regular characters must exactly match the characters specified in the character string. However, wildcard characters can be matched with arbitrary fragments of the character string. Using wildcard characters makes the `LIKE` operator more flexible than using the `=` and `!=` string comparison operators. If any one of the arguments isn't of character string data type, the [!INCLUDE[ssDEnoversion](../../includes/ssdenoversion-md.md)] converts it to character string data type, if it's possible.
 
@@ -47,13 +47,13 @@ Syntax for SQL Server and Azure SQL Database:
 match_expression [ NOT ] LIKE pattern [ ESCAPE escape_character ]
 ```
 
-Syntax for Azure Synapse Analytics and Parallel Data Warehouse:
+Syntax for Azure Synapse Analytics:
 
 ```syntaxsql
 match_expression [ NOT ] LIKE pattern
 ```
 
-`ESCAPE` and `STRING_ESCAPE` are not supported in [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] or [!INCLUDE[ssPDW](../../includes/sspdw-md.md)].
+`ESCAPE` and `STRING_ESCAPE` are not supported in [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)].
 
 ## Arguments
 
@@ -304,19 +304,15 @@ Gail                  Westover             305-555-0100
 
 The following example uses the `ESCAPE` clause and the escape character to find the exact character string `10-15%` in column `c1` of the `mytbl2` table.
 
-```sql
-USE tempdb;
-GO
+Connect to a sample or test database, and then run the code sample.
 
+```sql
 IF EXISTS (
         SELECT TABLE_NAME
         FROM INFORMATION_SCHEMA.TABLES
         WHERE TABLE_NAME = 'mytbl2'
         )
     DROP TABLE mytbl2;
-GO
-
-USE tempdb;
 GO
 
 CREATE TABLE mytbl2 (c1 SYSNAME);
@@ -362,7 +358,7 @@ ORDER BY LastName ASC,
 GO
 ```
 
-## Examples: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)] and [!INCLUDE[ssPDW](../../includes/sspdw-md.md)]
+## Examples: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
 ### E. Use LIKE with the `%` wildcard character
 
@@ -409,11 +405,10 @@ WHERE phone LIKE '6_2%'
 ORDER BY LastName;
 ```
 
-## See also
+## Related content
 
 - [PATINDEX (Transact-SQL)](../functions/patindex-transact-sql.md)
-- [Expressions (Transact-SQL)](../language-elements/expressions-transact-sql.md)
+- [Expressions (Transact-SQL)](expressions-transact-sql.md)
 - [What are the SQL database functions?](../functions/functions.md)
-- [SELECT (Transact-SQL)](../queries/select-transact-sql.md)
 - [SELECT (Transact-SQL)](../queries/select-transact-sql.md)
 - [WHERE (Transact-SQL)](../queries/where-transact-sql.md)

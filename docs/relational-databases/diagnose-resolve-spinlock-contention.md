@@ -3,14 +3,14 @@ title: "Whitepaper: Diagnose & Resolve Spinlock Contention"
 description: This article is an in-depth look at diagnosing and resolving spinlock contention in SQL Server. This article was originally published by the SQLCAT team at Microsoft.
 author: bluefooted
 ms.author: pamela
-ms.reviewer: wiassaf, randolphwest, dfurman
+ms.reviewer: wiassaf, dfurman
 ms.date: 05/28/2025
 ms.service: sql
 ms.subservice: performance
 ms.topic: troubleshooting
 ms.custom:
   - ignite-2024
-monikerRange: ">=aps-pdw-2016 || =azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric"
+monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric"
 ---
 
 # Diagnose and resolve spinlock contention on SQL Server
@@ -126,8 +126,8 @@ This section provides information for diagnosing SQL Server spinlock contention.
 | Tool | Use |
 | --- | --- |
 | **Performance Monitor** | Look for high CPU conditions or divergence between throughput and CPU consumption. |
-| **Spinlock statistics** | Query the [sys.dm_os_spinlock_stats](system-dynamic-management-views/sys-dm-os-spinlock-stats-transact-sql.md) DMV to look for a high number of spins and backoff events over periods of time. |
-| **Wait statistics** | Starting with [!INCLUDE [sssql25-md](../includes/sssql25-md.md)], query the [sys.dm_os_wait_stats](system-dynamic-management-views/sys-dm-os-wait-stats-transact-sql.md) and [sys.dm_exec_session_wait_stats](system-dynamic-management-views/sys-dm-exec-session-wait-stats-transact-sql.md) DMVs using the `SPINLOCK_EXT` wait type. Requires [trace flag 8134](../t-sql/database-console-commands/dbcc-traceon-trace-flags-transact-sql.md#tf8134). For more information, see [SPINLOCK_EXT](./system-dynamic-management-views/sys-dm-os-wait-stats-transact-sql.md#spinlock_ext). |
+| **Spinlock statistics** | Query the [sys.dm_os_spinlock_stats](system-dynamic-management-objects/sys-dm-os-spinlock-stats-transact-sql.md) DMV to look for a high number of spins and backoff events over periods of time. |
+| **Wait statistics** | Starting with [!INCLUDE [sssql25-md](../includes/sssql25-md.md)], query the [sys.dm_os_wait_stats](system-dynamic-management-objects/sys-dm-os-wait-stats-transact-sql.md) and [sys.dm_exec_session_wait_stats](system-dynamic-management-objects/sys-dm-exec-session-wait-stats-transact-sql.md) DMVs using the `SPINLOCK_EXT` wait type. Requires [trace flag 8134](../t-sql/database-console-commands/dbcc-traceon-trace-flags-transact-sql.md#tf8134). For more information, see [SPINLOCK_EXT](system-dynamic-management-objects/sys-dm-os-wait-stats-transact-sql.md#spinlock_ext). |
 | **SQL Server extended events** | Used to track call stacks for spinlocks that are experiencing a high number of spins. |
 | **Memory dumps** | In some cases, memory dumps of the SQL Server process and the Windows Debugging tools. In general, this level of analysis is done when the Microsoft Support teams are engaged. |
 
@@ -356,6 +356,8 @@ The first line of defense in tuning SQL Server workloads is always the standard 
 
 ## Appendix: Automate memory dump capture
 
+**Applies to**: SQL Server only.
+
 The following extended events script has proven to be useful to automate the collection of memory dumps when spinlock contention becomes significant. In some cases, memory dumps are required to perform a complete diagnosis of the problem or are requested by the Microsoft teams to perform in-depth analysis.
 
 The following SQL script can be used to automate the process of capturing memory dumps to help analyze spinlock contention:
@@ -544,6 +546,11 @@ END;
 ## Appendix: Capture spinlock statistics over time
 
 The following script can be used to look at spinlock statistics over a specific time period. Each time it runs it will return the delta between the current values and previous values collected.
+
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../includes/fabric-sqldb.md)], the `USE` statement isn't available and direct connections to `tempdb` aren't supported. Connect to a desired sample or test database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 /* Snapshot the current spinlock stats and store so that this can be compared over a time period

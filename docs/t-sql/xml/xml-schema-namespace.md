@@ -1,8 +1,8 @@
 ---
 title: xml_schema_namespace (Transact-SQL)
 description: "xml_schema_namespace"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "07/27/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -57,6 +57,9 @@ xml_schema_namespace( Relational_schema , XML_schema_collection_name , [ Namespa
 ## Examples  
  The following example retrieves the  XML schema collection `ProductDescriptionSchemaCollection` from the production relational schema in the `AdventureWorks` database.  
   
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql
 USE AdventureWorks;  
 GO  
@@ -64,9 +67,7 @@ SELECT xml_schema_namespace(N'production',N'ProductDescriptionSchemaCollection')
 GO  
 ```  
   
-## See Also  
- [View a Stored XML Schema Collection](../../relational-databases/xml/view-a-stored-xml-schema-collection.md)   
- [XML Schema Collections &#40;SQL Server&#41;](../../relational-databases/xml/xml-schema-collections-sql-server.md)  
-  
-  
+## Related content
 
+- [View a stored XML schema collection](../../relational-databases/xml/view-a-stored-xml-schema-collection.md)
+- [XML schema collections (SQL Server)](../../relational-databases/xml/xml-schema-collections-sql-server.md)

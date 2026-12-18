@@ -3,7 +3,7 @@ title: "MSreplservers (Transact-SQL)"
 description: MSreplservers persists server metadata and shares it among the distribution database availability group replicas.
 author: tameikal-msft
 ms.author: talawren
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 03/28/2023
 ms.service: sql
 ms.subservice: replication
@@ -31,7 +31,7 @@ This table was introduced in [!INCLUDE [sssql16-md](../../includes/sssql16-md.md
 | **srvid** | **smallint** | ID of the remote server. |
 | **srvname** | **sysname** | Name of the server. May be a listener record if appropriate. |
 
-## See also
+## Related content
 
 - [Replication Tables (Transact-SQL)](replication-tables-transact-sql.md)
 - [Replication Views (Transact-SQL)](../system-views/replication-views-transact-sql.md)

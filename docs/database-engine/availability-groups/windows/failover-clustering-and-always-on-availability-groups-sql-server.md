@@ -1,8 +1,8 @@
 ---
 title: "Failover Cluster Instance with Availability Groups"
 description: "Enhance your high availability and disaster recoverability by combining the features of a SQL Server failover cluster instance and an Always On availability group."
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 08/21/2025
 ms.update-cycle: 1825-days
 ms.service: sql
@@ -115,7 +115,7 @@ For more information about [!INCLUDE [ssNoVersion](../../../includes/ssnoversion
 ## Related content
 
 - [What is an Always On availability group?](overview-of-always-on-availability-groups-sql-server.md)
-- [Enable or disable Always On availability group feature](enable-and-disable-always-on-availability-groups-sql-server.md)
+- [Enable or disable the Always On availability group feature](enable-and-disable-always-on-availability-groups-sql-server.md)
 - [Monitor Availability Groups (Transact-SQL)](monitor-availability-groups-transact-sql.md)
 - [Always On failover cluster instances (SQL Server)](../../../sql-server/failover-clusters/windows/always-on-failover-cluster-instances-sql-server.md)
 - [Configure Windows Failover Clustering for SQL Server (Availability Group or FCI) with Limited Security](/archive/blogs/sqlalwayson/configure-windows-failover-clustering-for-sql-server-availability-group-or-fci-with-limited-security)

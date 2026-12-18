@@ -1,9 +1,9 @@
 ---
 title: "OPENROWSET (Transact-SQL)"
 description: "OPENROWSET includes all connection information that is required to access remote data from an OLE DB data source."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest, hudequei, wiassaf, nzagorac, jovanpop
+author: uc-msft
+ms.author: umajay
+ms.reviewer: hudequei, wiassaf, nzagorac, jovanpop
 ms.date: 06/25/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -223,7 +223,7 @@ INNER JOIN OPENROWSET(
 - [OPENDATASOURCE (Transact-SQL)](opendatasource-transact-sql.md)
 - [OPENQUERY (Transact-SQL)](openquery-transact-sql.md)
 - [SELECT (Transact-SQL)](../queries/select-transact-sql.md)
-- [sp_addlinkedserver (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-addlinkedserver-transact-sql.md)
-- [sp_serveroption (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-serveroption-transact-sql.md)
+- [sys.sp_addlinkedserver (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-addlinkedserver-transact-sql.md)
+- [sys.sp_serveroption (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-serveroption-transact-sql.md)
 - [UPDATE (Transact-SQL)](../queries/update-transact-sql.md)
 - [WHERE (Transact-SQL)](../queries/where-transact-sql.md)

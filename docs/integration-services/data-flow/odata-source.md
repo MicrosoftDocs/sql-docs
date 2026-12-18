@@ -99,7 +99,7 @@ For the **Decimal** data type, the precision and scale are determined by the sou
   
 #### Use collection or resource path = Collection  
  **Collection**  
- Select a collection from the drop-down list.  
+ Select a collection from the dropdown list.  
   
 #### Use collection or resource path = Resource Path  
  **Resource path**  
@@ -145,6 +145,6 @@ For the **Decimal** data type, the precision and scale are determined by the sou
  **Apply**  
  Apply the error handling option to the selected cells.  
   
-## See Also  
- [OData Connection Manager](../../integration-services/connection-manager/odata-connection-manager.md)  
-  
+## Related content
+
+- [OData Connection Manager](../connection-manager/odata-connection-manager.md)

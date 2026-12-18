@@ -360,7 +360,7 @@ You can also provide a custom value to use as the default value for the paramete
 
    1. Select the **Specify values** option, and then select **Add**. A new value row is added to the **Value** box. The default value in the dropdown list is **(Null)**.
 
-   1. In the dropdown box, enter _200_.
+   1. In the dropdown list, enter _200_.
 
 1. Select **OK** to apply your changes.
 
@@ -618,6 +618,6 @@ The report is saved to the report server. The status bar at the bottom of the wi
 
 ## Related content
 
-- [Paginated report parameters (Report Builder)](../reporting-services/report-design/report-parameters-report-builder-and-report-designer.md)
-- [Report Builder tutorials](../reporting-services/report-builder-tutorials.md)
-- [Report Builder in SQL Server](../reporting-services/report-builder/report-builder-in-sql-server.md)
+- [Paginated report parameters in Report Builder](report-design/report-parameters-report-builder-and-report-designer.md)
+- [Report Builder tutorials](report-builder-tutorials.md)
+- [Microsoft Report Builder in SQL Server](report-builder/report-builder-in-sql-server.md)

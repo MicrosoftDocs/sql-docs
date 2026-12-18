@@ -1,8 +1,8 @@
 ---
 title: "View replicated commands & information in Distribution database"
 description: Learn how to view replicated commands and other replication related information in the Distribution database for SQL Server.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication
@@ -34,4 +34,4 @@ monikerRange: "=azuresqldb-mi-current || >=sql-server-2017"
   
 ## Related content
 
-- [Programmatically Monitor Replication](../../../relational-databases/replication/monitor/programmatically-monitor-replication.md)
+- [Programmatically Monitor Replication](programmatically-monitor-replication.md)

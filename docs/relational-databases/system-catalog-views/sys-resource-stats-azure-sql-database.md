@@ -1,8 +1,8 @@
 ---
 title: "sys.resource_stats (Azure SQL Database)"
 description: sys.resource_stats returns CPU usage and storage data for an Azure SQL Database.
-author: rwestMSFT
-ms.author: randolphwest
+author: bluefooted
+ms.author: pamela
 ms.reviewer: wiassaf
 ms.date: "4/18/2022"
 ms.service: azure-sql-database
@@ -58,12 +58,12 @@ Returns CPU usage and storage data for a database in Azure SQL Database. The dat
   
  When a database is a member of an elastic pool, resource statistics presented as percent values, are expressed as the percent of the max limit for the databases as set in the elastic pool configuration.  
   
- For a more granular view of this data, use `sys.dm_db_resource_stats` dynamic management view in a user database. This view captures data every 15 seconds and maintains historical data for 1 hour. For more information, see [sys.dm_db_resource_stats &#40;Azure SQL Database&#41;](../../relational-databases/system-dynamic-management-views/sys-dm-db-resource-stats-azure-sql-database.md).  
+ For a more granular view of this data, use `sys.dm_db_resource_stats` dynamic management view in a user database. This view captures data every 15 seconds and maintains historical data for 1 hour. For more information, see [sys.dm_db_resource_stats &#40;Azure SQL Database&#41;](../system-dynamic-management-objects/sys-dm-db-resource-stats-azure-sql-database.md).  
 
 > [!NOTE]
 > For more information on troubleshooting CPU utilization using dynamic management views, see [Identify CPU performance issues in Azure SQL Database performance](/azure/azure-sql/database/monitoring-with-dmvs#identify-cpu-performance-issues) or [Identify CPU performance issues in Azure SQL Managed Instance performance](/azure/azure-sql/managed-instance/monitoring-with-dmvs#identify-cpu-performance-issues). 
 
- To review recent out of memory events, use [sys.dm_os_out_of_memory_events](../system-dynamic-management-views/sys-dm-os-out-of-memory-events.md).
+ To review recent out of memory events, use [sys.dm_os_out_of_memory_events](../system-dynamic-management-objects/sys-dm-os-out-of-memory-events.md).
 
 ## Examples  
 
@@ -85,17 +85,12 @@ HAVING AVG(avg_cpu_percent) >= 80;
 GO
 ```  
     
-## See also  
+## Related content
 
- - [Service Tiers](/azure/azure-sql/database/purchasing-models)   
- - [Service tier capabilities and limits](/azure/azure-sql/database/performance-guidance) 
- - [sys.dm_os_out_of_memory_events (Azure SQL Database and Azure SQL Managed Instance)](../system-dynamic-management-views/sys-dm-os-out-of-memory-events.md)
-
-## Next steps
-
-Learn more about related concepts in the following articles:
-
-- [Monitoring Microsoft Azure SQL Database and Azure SQL Managed Instance performance using dynamic management views](/azure/azure-sql/database/monitoring-with-dmvs)
-- [Monitoring and performance tuning in Azure SQL Database and Azure SQL Managed Instance](/azure/azure-sql/database/monitor-tune-overview)
+- [Compare vCore and DTU-based purchasing models of Azure SQL Database](/azure/azure-sql/database/purchasing-models)
+- [Tune applications and databases for performance in Azure SQL Database](/azure/azure-sql/database/performance-guidance)
+- [sys.dm_os_out_of_memory_events](../system-dynamic-management-objects/sys-dm-os-out-of-memory-events.md)
+- [Monitor performance using dynamic management views](/azure/azure-sql/database/monitoring-with-dmvs)
+- [Monitor and performance tuning in Azure SQL Database and Azure SQL Managed Instance](/azure/azure-sql/database/monitor-tune-overview)
 - [sys.resource_usage (Azure SQL Database and Azure SQL Managed Instance)](sys-resource-usage-azure-sql-database.md)
-- [sys.dm_db_resource_stats (Azure SQL Database and Azure SQL Managed Instance)](../system-dynamic-management-views/sys-dm-db-resource-stats-azure-sql-database.md)
+- [sys.dm_db_resource_stats](../system-dynamic-management-objects/sys-dm-db-resource-stats-azure-sql-database.md)

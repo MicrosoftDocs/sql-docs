@@ -1,9 +1,9 @@
 ---
 title: "Query Store Hints"
 description: "Learn about the Query Store hints feature, which can be used to shape query plans without changing application code."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: thesqlsith
+ms.author: derekw
+ms.reviewer: vanto
 ms.date: 07/25/2025
 ms.service: sql
 ms.subservice: performance
@@ -213,11 +213,11 @@ EXEC sys.sp_query_store_clear_hints @query_id = 39;
 
 - [sys.query_store_query_hints (Transact-SQL)](../system-catalog-views/sys-query-store-query-hints-transact-sql.md)
 - [sys.sp_query_store_set_hints (Transact-SQL)](../system-stored-procedures/sys-sp-query-store-set-hints-transact-sql.md)
-- [sys.sp_query_store_clear_hints (Transact-SQL)](../system-stored-procedures/sys-sp-query-store-clear-hints-transact-sql.md)
+- [sp_query_store_clear_hints (Transact-SQL)](../system-stored-procedures/sys-sp-query-store-clear-hints-transact-sql.md)
 - [Save an Execution Plan in XML Format](save-an-execution-plan-in-xml-format.md)
 - [Display and save execution plans](display-and-save-execution-plans.md)
 - [Query hints (Transact-SQL)](../../t-sql/queries/hints-transact-sql-query.md)
 - [Best practices for monitoring workloads with Query Store](best-practice-with-the-query-store.md)
 - [Query Store hints best practices](query-store-hints-best-practices.md)
 - [Monitor performance by using the Query Store](monitoring-performance-by-using-the-query-store.md)
-- [Configure the max degree of parallelism (MAXDOP) in Azure SQL Database](/azure/azure-sql/database/configure-max-degree-of-parallelism)
+- [Configure the max degree of parallelism (MAXDOP) in Azure SQL Database and SQL database in Fabric](/azure/azure-sql/database/configure-max-degree-of-parallelism)

@@ -1,8 +1,8 @@
 ---
 title: "Creating, Altering, and Removing Defaults"
 description: "Creating, Altering, and Removing Defaults"
-author: "markingmyname"
-ms.author: "maghan"
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/06/2017"
 ms.service: sql
 ms.topic: "reference"
@@ -109,7 +109,6 @@ $def.UnbindFromColumn("SpecialOffer", "StartDate", "Sales")
 $def.Drop()  
 ```  
   
-## See Also  
- <xref:Microsoft.SqlServer.Management.Smo.Default>  
-  
-  
+## Related content
+
+- <xref:Microsoft.SqlServer.Management.Smo.Default>

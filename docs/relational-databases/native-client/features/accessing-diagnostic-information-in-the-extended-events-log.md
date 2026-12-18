@@ -1,15 +1,15 @@
 ---
 title: "Diagnostic Info in Extended Events log"
 description: "Accessing SQL Server Native Client Diagnostic Information in the Extended Events Log"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: 03/14/2017
 ms.service: sql
 ms.subservice: native-client
 ms.topic: "reference"
 ---
 # Accessing SQL Server Native Client Diagnostic Information in the Extended Events Log
-[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa-pdw.md)]
+[!INCLUDE [SQL Server](../../../includes/applies-to-version/sql-asdb-asdbmi-asa.md)]
 
 > [!IMPORTANT] 
 > [!INCLUDE[snac-removed-oledb-and-odbc](../../../includes/snac-removed-oledb-and-odbc.md)]
@@ -207,6 +207,6 @@ class Bid2Etw_SQLNCLI11_1_Trace_TextW : Bid2Etw_SQLNCLI11_1_Trace
 };  
 ```  
   
-## See Also  
- [Handling Errors and Messages](../../../relational-databases/native-client-odbc-error-messages/handling-errors-and-messages.md)  
-  
+## Related content
+
+- [Handling Errors and Messages](../../native-client-odbc-error-messages/handling-errors-and-messages.md)

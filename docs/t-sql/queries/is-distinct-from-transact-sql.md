@@ -3,7 +3,7 @@ title: "IS [NOT] DISTINCT FROM (Transact-SQL)"
 description: "Transact-SQL reference for the IS [NOT] DISTINCT FROM language element. Determine whether two expressions evaluate to NULL"
 author: thesqlsith
 ms.author: derekw
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 07/25/2022
 ms.service: sql
 ms.subservice: t-sql
@@ -190,9 +190,9 @@ NULL        hello
 NULL        NULL
 ```
 
-## See also
+## Related content
 
 - [Predicates](predicates.md)
 - [CONTAINS (Transact-SQL)](contains-transact-sql.md)
 - [FREETEXT (Transact-SQL)](freetext-transact-sql.md)
-- [IS &#91;NOT&#93; NULL (Transact-SQL)](is-null-transact-sql.md)
+- [IS [NOT] NULL (Transact-SQL)](is-null-transact-sql.md)

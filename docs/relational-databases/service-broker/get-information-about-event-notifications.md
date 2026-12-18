@@ -1,8 +1,8 @@
 ---
 title: "Get Information About Event Notifications"
 description: "Get Information About Event Notifications"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: pochiraju
+ms.author: rajpo
 ms.date: "03/06/2017"
 ms.service: sql
 ms.topic: how-to
@@ -36,7 +36,6 @@ helpviewer_keywords:
 > [!NOTE]  
 >  This catalog view does not return event groups.  
   
-## See Also  
- [Event Notifications](../../relational-databases/service-broker/event-notifications.md)  
-  
-  
+## Related content
+
+- [Event notifications](event-notifications.md)

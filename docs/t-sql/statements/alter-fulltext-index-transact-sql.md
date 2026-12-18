@@ -1,9 +1,9 @@
 ---
 title: "ALTER FULLTEXT INDEX (Transact-SQL)"
 description: Changes the properties of a full-text index in SQL Server and Azure SQL.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 07/28/2023
 ms.service: sql
 ms.subservice: t-sql
@@ -328,6 +328,9 @@ If SET STOPLIST is specified, the user must have REFERENCES permission on the st
 ### A. Set manual change tracking
 
 The following example sets manual change tracking on the full-text index on the `JobCandidate` table.
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;

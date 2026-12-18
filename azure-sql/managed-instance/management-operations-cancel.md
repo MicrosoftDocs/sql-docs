@@ -4,14 +4,13 @@ titleSuffix: Azure SQL Managed Instance
 description: Learn how to cancel Azure SQL Managed Instance management operations.
 author: urosmil
 ms.author: urmilano
-ms.reviewer: mathoma, bonova
+ms.reviewer: bonova
 ms.date: 09/03/2020
 ms.service: azure-sql-managed-instance
 ms.subservice: deployment-configuration
 ms.topic: how-to
 ai.usage: ai-assisted
 ms.custom:
-  - ignite-2023
   - sfi-image-nochange
 ---
 

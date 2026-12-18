@@ -1,8 +1,8 @@
 ---
 title: "Publisher Information, Subscription Watch List (Transactional)"
 description: "Publisher Information, Subscription Watch List (Transactional)"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

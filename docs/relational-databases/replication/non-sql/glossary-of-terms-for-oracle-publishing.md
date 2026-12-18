@@ -1,8 +1,8 @@
 ---
 title: "Glossary of Terms for Oracle Publishing"
 description: "Glossary of Terms for Oracle Publishing"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

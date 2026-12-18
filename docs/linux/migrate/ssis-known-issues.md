@@ -1,9 +1,9 @@
 ---
 title: Feature Support and Considerations for SSIS on Linux
 description: This article describes limitations and known issues for SQL Server Integration Services (SSIS) on Linux computers.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: lle, amitkh, atsingh, maghan
+author: AttinderPalSingh
+ms.author: atsingh
+ms.reviewer: amitkh, lle
 ms.date: 04/29/2026
 ms.service: sql
 ms.subservice: linux
@@ -149,7 +149,7 @@ The SSIS log providers for Text files, for XML files, and for SQL Server Profile
 
 ## Python 3 support
 
-Python 3 is supported in [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] Cumulative Update 21 and later versions. For more information, see [Release information for SQL Server on Linux](../sql-server-linux-release-notes.md).
+Python 3 is supported in [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)] CU 21 and later versions. For more information, see [Release information for SQL Server on Linux](../sql-server-linux-release-notes.md).
 
 | Distribution | Package name | Package version |
 | --- | --- | --- |

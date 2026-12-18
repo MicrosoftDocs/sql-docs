@@ -3,7 +3,7 @@ title: "Delete a Database"
 description: Learn how to delete a user-defined database in SQL Server Management Studio in SQL Server by using SQL Server Management Studio or Transact-SQL.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 01/26/2026
 ms.service: sql
 ms.subservice: supportability
@@ -62,6 +62,8 @@ For more information, see [DROP DATABASE](../../t-sql/statements/drop-database-t
 
 1. Copy and paste the following example into the query window and select **Execute**. This example removes the `Sales` and `NewSales` databases.
 
+  In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to the `master` database and run the rest of the code sample. In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], you an only delete one database at a time.
+  
   ```sql
   USE master;
   GO

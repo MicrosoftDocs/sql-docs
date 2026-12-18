@@ -3,7 +3,7 @@ title: Extended Security Updates (ESUs)
 description: Extended Security Updates (ESUs) for SQL Server on Azure Virtual Machines.
 author: dplessMSFT
 ms.author: dpless
-ms.reviewer: mathoma, randolphwest
+ms.reviewer: vanto
 ms.date: 05/01/2026
 ms.service: azure-vm-sql-server
 ms.subservice: management
@@ -98,6 +98,8 @@ You can get ESUs for SQL Server on Azure VMs in the following supported regions:
 #### [Europe, the Middle East, and Africa](#tab/emea)
 
 - France Central
+- Germany West Central
+- Italy North
 - North Europe
 - Norway East
 - South Africa North

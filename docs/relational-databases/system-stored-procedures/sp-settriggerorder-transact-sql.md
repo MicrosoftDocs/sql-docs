@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_settriggerorder (Transact-SQL)"
 description: sp_settriggerorder specifies the AFTER triggers that are fired first or last.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -113,6 +113,11 @@ Setting the order of a DML trigger requires `ALTER` permission on the table or v
 ### A. Set the firing order for a DML trigger
 
 The following example specifies that trigger `uSalesOrderHeader` is the first trigger to fire after an `UPDATE` operation occurs on the `Sales.SalesOrderHeader` table.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

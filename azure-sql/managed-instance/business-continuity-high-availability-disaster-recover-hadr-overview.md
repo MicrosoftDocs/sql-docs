@@ -4,14 +4,13 @@ titleSuffix: Azure SQL Managed Instance
 description: Learn how Azure SQL Managed Instance supports cloud business continuity and disaster recovery to help keep mission-critical cloud applications running.
 author: Stralle
 ms.author: strrodic
-ms.reviewer: mathoma
+ms.reviewer: vanto
 ms.date: 04/06/2025
 ms.service: azure-sql-managed-instance
 ms.subservice: high-availability
 ms.topic: concept-article
 ms.custom:
   - azure-sql-split
-  - ignite-2023
 keywords:
   - "business continuity"
   - "cloud business continuity"

@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_17204"
 description: "MSSQLSERVER_17204"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: 07/25/2020
 ms.service: sql
 ms.subservice: supportability

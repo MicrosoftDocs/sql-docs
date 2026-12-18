@@ -1,9 +1,9 @@
 ---
 title: ALTER FULLTEXT CATALOG (Transact-SQL)
 description: ALTER FULLTEXT CATALOG (Transact-SQL)
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 03/04/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -123,6 +123,11 @@ ORDER BY r1.wait_time DESC;
 The following example changes the `AccentSensitivity` property of the default full-text catalog `ftCatalog`, which is accent sensitive.
 
 1. Change catalog to accent insensitive.
+
+   ::: moniker range="=azuresqldb-current"
+   > [!NOTE]
+   > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+   ::: moniker-end
 
    ```sql
    USE AdventureWorks2025;

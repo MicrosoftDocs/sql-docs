@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_addextendedproperty (Transact-SQL)"
 description: Adds a new extended property to a database object.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -161,6 +161,11 @@ Users can add extended properties to objects they own or have ALTER or CONTROL p
 ### A. Add an extended property to a database
 
 The following example adds the property name `Caption` with a value of `AdventureWorks2022 Sample OLTP Database` to the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] sample database.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

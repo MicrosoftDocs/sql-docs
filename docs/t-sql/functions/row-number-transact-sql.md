@@ -3,7 +3,7 @@ title: ROW_NUMBER (Transact-SQL)
 description: Transact-SQL reference for the ROW_NUMBER function. This function numbers the output of a result set.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest, wiassaf
+ms.reviewer: wiassaf
 ms.date: 06/15/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -143,6 +143,11 @@ FROM sys.databases WHERE database_id < 5;
 ### B. Return the row number for salespeople
 
  The following example calculates a row number for the salespeople in [!INCLUDE[ssSampleDBCoFull](../../includes/sssampledbcofull-md.md)] based on their year-to-date sales ranking.  
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql  
 USE AdventureWorks2022;   

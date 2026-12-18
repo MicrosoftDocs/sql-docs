@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_tables (Transact-SQL)"
 description: sp_tables returns a list of objects that can be queried in the current environment.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -109,6 +109,11 @@ EXECUTE sp_tables;
 ### B. Return information about the tables in a specified schema
 
 The following example returns information about the tables that belong to the `Person` schema in the [!INCLUDE [ssSampleDBnormal](../../includes/sssampledbnormal-md.md)] database.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_updatestats (Transact-SQL)"
 description: "Runs UPDATE STATISTICS against all user-defined and internal tables in the current database."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: wiassaf, randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: wiassaf
 ms.date: 08/06/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -71,6 +71,11 @@ For [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)], you must be a m
 ## Examples
 
 The following example updates the statistics for all tables the database:
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

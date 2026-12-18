@@ -3,7 +3,7 @@ title: "View Foreign Key Properties"
 description: View the foreign key attributes of a relationship with SQL Server Management Studio or T-SQL queries.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 03/19/2024
 ms.service: sql
 ms.subservice: table-view-index
@@ -41,6 +41,11 @@ If the foreign key columns are related to a primary key, the primary key columns
 1. On the Standard bar, select **New Query**.
 
 1. Copy and paste the following example into the query window and select **Execute**. The example returns all foreign keys and their properties for the table `HumanResources.Employee` in the sample database.
+
+   ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+   > [!NOTE]
+   > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+   ::: moniker-end
 
    ```sql
    USE AdventureWorks2022;

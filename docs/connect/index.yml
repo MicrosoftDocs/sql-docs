@@ -5,9 +5,9 @@ brand: sql
 metadata:
   title: SQL Connectivity and Drivers
   description: Find resources for the platform of your choice to help you focus on building great applications, for SQL Server, Azure SQL Database, Azure SQL Managed Instance, Azure Database, and SQL Server on Azure VMs.
-  author: rwestMSFT
-  ms.author: randolphwest
-  ms.date: 08/27/2026
+  author: VanMSFT
+  ms.author: vanto
+  ms.date: 12/08/2026
   ms.service: sql
   ms.subservice: connectivity
   ms.topic: hub-page
@@ -80,6 +80,17 @@ conceptualContent:
           itemType: get-started
         - text: "Code samples"
           url: https://github.com/microsoft/go-mssqldb/tree/main/examples
+          itemType: reference
+    - title: "Node.js"
+      links:
+        - text: "Download"
+          url: node-js/tedious/install.md
+          itemType: download
+        - text: "Get started"
+          url: node-js/tedious/node-js-driver-for-sql-server.md
+          itemType: get-started
+        - text: "Code samples"
+          url: https://github.com/tediousjs/tedious/tree/master/examples
           itemType: reference
     - title: "PHP"
       links:

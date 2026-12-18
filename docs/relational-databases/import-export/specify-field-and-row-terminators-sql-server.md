@@ -1,9 +1,9 @@
 ---
 title: "Specify Field and Row Terminators (SQL Server)"
 description: Field terminators and row terminators indicate to programs that read the data file where one field or row ends and another field or row begins.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: maghan
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: vanto
 ms.date: 03/30/2025
 ms.service: sql
 ms.subservice: data-movement
@@ -198,6 +198,11 @@ The following example bulk imports the `Department-c-t.txt` data file using a `B
 | `ROWTERMINATOR = '\n'` | Specifies the row terminator as a newline character. |
 
 In [!INCLUDE [ssManStudioFull](../../includes/ssmanstudiofull-md.md)] Query Editor, execute the following code:
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

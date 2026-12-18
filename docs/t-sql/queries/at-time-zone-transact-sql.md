@@ -3,7 +3,7 @@ title: AT TIME ZONE (Transact-SQL)
 description: AT TIME ZONE converts an input date to the corresponding datetimeoffset value in the target time zone.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 09/20/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -170,6 +170,11 @@ While **datetimeoffset** isn't supported in data warehousing in [!INCLUDE [fabri
 ### A. Add target time zone offset to datetime without offset information
 
 Use `AT TIME ZONE` to add offset based on time zone rules when you know that the original **datetime** values are provided in the same time zone:
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2025;

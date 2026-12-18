@@ -4,8 +4,6 @@
   items:
   - name: What is Azure SQL?
     href: azure-sql-iaas-vs-paas-what-is-overview.md
-  - name: Azure SQL decision tree
-    href: azure-sql-decision-tree.md
   - name: Migrate to Azure SQL
     href: migration-guides/index.yml
   - name: Migrating SQL Server Workloads FAQ
@@ -83,6 +81,24 @@
           href: database/transparent-data-encryption-byok-identity.md
         - name: Cross-tenant CMK
           href: database/transparent-data-encryption-byok-cross-tenant.md
+      - name: Ransomware recovery
+        items:
+        - name: Overview
+          href: database/ransomware-recovery-overview.md
+        - name: Step 0 - Protect
+          href: database/ransomware-recovery-protect.md
+        - name: Step 1 - Detect
+          href: database/ransomware-recovery-detect.md
+        - name: Step 2 - Contain
+          href: database/ransomware-recovery-contain.md
+        - name: Step 3 - Assess
+          href: database/ransomware-recovery-assess.md
+        - name: Step 4 - Restore
+          href: database/ransomware-recovery-restore.md
+        - name: Step 5 - Validate
+          href: database/ransomware-recovery-validate.md
+        - name: Step 6 - Harden
+          href: database/ransomware-recovery-harden.md
     - name: Business continuity
       displayName: Backup, back up, restore, recovery
       items:
@@ -185,6 +201,8 @@
             href: database/authentication-aad-service-principal.md
           - name: Managed identity
             href: database/authentication-azure-ad-user-assigned-managed-identity.md
+          - name: Database-level managed identity
+            href: database/database-level-managed-identity.md
           - name: Microsoft Entra nonunique display names
             href: /sql/relational-databases/security/authentication-access/authentication-microsoft-entra-create-users-with-nonunique-names
           - name: Microsoft Entra server logins
@@ -235,6 +253,8 @@
       items:
       - name: Application development overview
         href: database/develop-overview.md
+      - name: Build apps with Azure SQL Dev Hub and AI coding agents
+        href: database/azure-sql-dev-hub.md
       - name: Working with JSON data
         href: database/json-features.md
       - name: Use Spark Connector
@@ -269,10 +289,16 @@
       href: database/sql-database-paas-overview.md
     - name: What's new?
       href: database/doc-changes-updates-release-notes-whats-new.md
-    - name: Azure SQL Database free offer
-      href: database/free-offer.md
-    - name: Azure SQL Database free offer FAQ
-      href: database/free-offer-faq.yml
+    - name: Free tier
+      items:
+      - name: Deploy a free database
+        href: database/free-tier.md
+      - name: Query sample data
+        href: database/free-tier-sample.md
+      - name: Upgrade to Hyperscale
+        href: database/free-tier-upgrade-to-hyperscale.md
+      - name: Frequently asked questions
+        href: database/free-tier-faq.yml
     - name: Intelligent applications and AI
       href: database/ai-artificial-intelligence-intelligent-applications.md
     - name: Copilot with Azure SQL Database
@@ -300,6 +326,8 @@
   - name: Quickstarts
     href: database/quickstart-content-reference-guide.md
     items:
+    - name: Build with Azure SQL Database container
+      href: database/azure-sql-database-container-quickstart.md
     - name: Create database
       items:
       - name: Azure portal, PowerShell, Az CLI
@@ -818,6 +846,8 @@
       items:
       - name: Tune applications and databases for performance
         href: database/performance-guidance.md
+      - name: Improve performance by using a cache
+        href: database/how-to-cache.md
       - name: Use Query Performance Insights
         href: database/query-performance-insight-use.md
       - name: Enable automatic tuning
@@ -1153,6 +1183,8 @@
       items:
       - name: Secure your instance
         href: managed-instance/secure-managed-instance.md
+      - name: LTR backup immutability
+        href: managed-instance/backup-immutability.md
       - name: Always Encrypted
         href: database/always-encrypted-landing.yml
       - name: SQL Server Audit in Azure SQL Managed Instance
@@ -1479,7 +1511,7 @@
         href: managed-instance/managed-instance-link-configure-how-to-ssms.md
       - name: Configure link with scripts
         href: managed-instance/managed-instance-link-configure-how-to-scripts.md
-      - name: Extend an Always On availability group (preview)
+      - name: Extend an Always On availability group
         href: managed-instance/managed-instance-link-extend-availability-group.md
       - name: Fail over a link
         href: managed-instance/managed-instance-link-failover-how-to.md
@@ -2035,7 +2067,7 @@
     - name: JDBC
       href: /sql/connect/jdbc/microsoft-jdbc-driver-for-sql-server
     - name: Node.js
-      href: /sql/connect/node-js/node-js-driver-for-sql-server
+      href: /sql/connect/node-js/tedious/node-js-driver-for-sql-server
     - name: ODBC
       href: /sql/connect/odbc/microsoft-odbc-driver-for-sql-server
     - name: PHP

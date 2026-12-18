@@ -2,9 +2,9 @@
 title: "sp_wait_for_database_copy_sync"
 titleSuffix: Azure SQL Database
 description: "sp_wait_for_database_copy_sync is scoped to an active geo-replication relationship between a primary and secondary."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: bluefooted
+ms.author: pamela
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: azure-sql-database
 ms.topic: "reference"
@@ -63,6 +63,11 @@ All transactions committed before a `sp_wait_for_database_copy_sync` call are se
 ## Examples
 
 The following example invokes `sp_wait_for_database_copy_sync` to ensure that all transactions are committed to the primary database, `AdventureWorks`, get sent to its active secondary database on the target server `serverSecondary`.
+
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks;

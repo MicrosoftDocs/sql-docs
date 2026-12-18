@@ -3,7 +3,7 @@ title: "IDENTITY (Property) (Transact-SQL)"
 description: Creates an identity column in a table.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest, wiassaf, procha
+ms.reviewer: wiassaf, procha
 ms.date: 10/30/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -127,6 +127,9 @@ Azure Synapse Analytics doesn't support `PRIMARY KEY` or `UNIQUE` constraint or 
 ### A. Use the IDENTITY property with CREATE TABLE
 
 The following example creates a new table using the `IDENTITY` property for an automatically incrementing identification number.
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;

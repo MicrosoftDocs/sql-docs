@@ -1,8 +1,8 @@
 ---
 title: CHOOSE (Transact-SQL)
 description: The CHOOSE logical function returns the item at the specified index from a list of values.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 09/30/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -81,6 +81,9 @@ Developer
 ### B. CHOOSE example based on column
 
 The following example returns a basic character string based on the value in the `ProductCategoryID` column.
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2025;

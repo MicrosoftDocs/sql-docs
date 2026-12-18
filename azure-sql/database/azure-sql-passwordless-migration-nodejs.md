@@ -3,8 +3,8 @@ title: "Migrate a Node.js Application to Use Passwordless Connections"
 description: Learn how to migrate a Node.js application to use passwordless connections with Azure SQL Database.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: rotabor, diberry, mathoma
-ms.date: 06/13/2025
+ms.reviewer: rotabor, diberry
+ms.date: 12/08/2026
 ms.service: azure-sql-database
 ms.subservice: security
 ms.topic: how-to
@@ -53,7 +53,7 @@ Create a user in Azure SQL Database. The user should correspond to the Azure acc
     AZURE_SQL_PORT=1433
     ```
 
-1. Existing application code that connects to Azure SQL Database using the [Node.js SQL Driver - tedious](/sql/connect/node-js/node-js-driver-for-sql-server) continues to work with passwordless connections with minor changes. To use a **user-assigned** managed identity, pass the `authentication.type` and `options.clientId` properties. 
+1. Existing application code that connects to Azure SQL Database by using the [Node.js SQL Driver - tedious](/sql/connect/node-js/tedious/node-js-driver-for-sql-server) continues to work with passwordless connections with minor changes. To use a **user-assigned** managed identity, pass the `authentication.type` and `options.clientId` properties. 
 
     ```nodejs
     import sql from 'mssql';

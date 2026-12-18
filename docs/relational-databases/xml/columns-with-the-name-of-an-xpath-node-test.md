@@ -1,9 +1,9 @@
 ---
 title: "Columns with the Name of an XPath Node Test"
 description: Learn how XML content is mapped when a SQL query contains columns with the name of an XPath node test, such as text() or comment().
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -28,6 +28,9 @@ If the column name is one of the XPath node tests, the content is mapped as show
 |processing-instruction(name)|For a column with the name of a processing instruction, the string value in that column is added as the PI value for the processing instruction target name.|
 
 The following query shows the use of the node tests as column names. It adds text nodes and comments in the resulting XML.
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;

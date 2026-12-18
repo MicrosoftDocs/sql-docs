@@ -3,8 +3,8 @@ title: Migrate SQL Server Databases by Using Log Replay Service
 description: Migrate SQL Server databases to Azure SQL Managed Instance by using Log Replay Service (LRS). Step-by-step guide with prerequisites, best practices, and troubleshooting tips. Start your migration today.
 author: danimir
 ms.author: danil
-ms.reviewer: mathoma, randolphwest
-ms.date: 04/16/2026
+ms.reviewer: vanto
+ms.date: 11/18/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: migration
 ms.topic: how-to
@@ -13,7 +13,6 @@ ms.collection:
 ms.custom:
   - devx-track-azurepowershell
   - devx-track-azurecli
-  - ignite-2024
   - sfi-image-nochange
 ---
 
@@ -21,7 +20,7 @@ ms.custom:
 
 [!INCLUDE [appliesto-sqlmi](../includes/appliesto-sqlmi.md)]
 
-This article explains how to migrate SQL Server databases to Azure SQL Managed Instance using [Log Replay Service (LRS)](log-replay-service-overview.md). LRS is a free cloud service for Azure SQL Managed Instance migrations, built on SQL Server log-shipping technology. Learn the complete process from prerequisites to cutover, including best practices for a successful database migration.
+This article teaches you how to migrate SQL Server databases to Azure SQL Managed Instance using [Log Replay Service (LRS)](log-replay-service-overview.md). LRS is a free cloud service for Azure SQL Managed Instance migrations, built on SQL Server log-shipping technology. Learn the complete process from prerequisites to cutover, including best practices for a successful database migration.
 
 > [!NOTE]  
 > It's now possible to migrate your SQL Server instance enabled by Azure Arc to Azure SQL Managed Instance directly through the Azure portal. To learn more, review [Migrate to Azure SQL Managed Instance](/sql/sql-server/azure-arc/migrate-to-azure-sql-managed-instance).
@@ -49,7 +48,7 @@ Before you begin, consider the requirements in this section for both your SQL Se
 
 Make sure that you meet the following requirements for SQL Server:
 
-- SQL Server versions 2008 to 2022.
+- SQL Server versions 2008 and later.
 - Your SQL Server database is using the full recovery model (mandatory).
 - A full backup of databases (one or multiple files).
 - A differential backup (one or multiple files).
@@ -58,8 +57,8 @@ Make sure that you meet the following requirements for SQL Server:
 - For SQL Server 2016 and later, you can [take your backup directly](#take-backups-directly-to-your-blob-storage-account) to your Azure Blob Storage account.
 - Although having `CHECKSUM` enabled for backups isn't required, it's highly recommended to prevent unintentionally migrating a corrupt database, and for faster restore operations.
 - Any version of Windows Server is supported based on the SQL Server version supportability.
-- For SQL Server 2019 and later, accelerated database recovery should be enabled, with the persistent version store set to `PRIMARY`. For more information, see [Known issues after migrating to SQL Managed Instance](#known-issues-after-migrating-to-sql-managed-instance) in this article.
-- To use Service Broker on a database migrated to Azure SQL Managed Instance, Service Broker must be enabled on the source database before migration. For more information, see [Known issues after migrating to SQL Managed Instance](#known-issues-after-migrating-to-sql-managed-instance) in this article.
+- If you use accelerated database recovery, ensure that the persistent version store is set to `PRIMARY`. For more information, see [Prepare databases that use accelerated database recovery (ADR)](#prepare-databases-that-use-accelerated-database-recovery-adr).
+- For databases with Service Broker disabled, enable it on the source database before migration if you plan to use it on Azure SQL Managed Instance. Migration preserves the disabled setting, so you won't be able to use Service Broker on that database or enable it yourself without contacting Microsoft Support. For more information, see [Known issues after migrating to SQL Managed Instance](#known-issues-after-migrating-to-sql-managed-instance) in this article.
 
 ### Azure
 
@@ -68,7 +67,7 @@ Make sure that you meet the following requirements for Azure:
 - PowerShell Az.SQL module version 4.0.0 or later ([installed](https://www.powershellgallery.com/packages/Az.Sql/) or accessed through [Azure Cloud Shell](/azure/cloud-shell/)).
 - Azure CLI version 2.42.0 or later ([installed](/cli/azure/install-azure-cli)).
 - A provisioned Azure Blob Storage container.
-- A shared access signature (SAS) security token with `Read` and `List` permissions generated for the Blob Storage container, or a managed identity that can access the container. Granting more permissions than `Read` and `List` will cause LRS to fail.
+- A shared access signature (SAS) security token with `Read` and `List` permissions only generated for the Blob Storage container, or a managed identity that can access the container. Granting more permissions than `Read` and `List` causes LRS to fail.
 - Place backup files for an individual database inside a separate folder in a storage account by using a flat-file structure (mandatory). Nesting folders inside database folders isn't supported.
 
 ### Azure RBAC permissions
@@ -88,7 +87,7 @@ When you're using LRS, consider the following best practices:
 - Configure a [maintenance window](#configure-a-maintenance-window) so system updates are scheduled at a specific day and time outside of the migration window to prevent delaying or interrupting the migration.
 - Plan to complete a single LRS migration job within a maximum of 30 days. On expiration of this time frame, the LRS job is automatically canceled.
 - To prevent unintentionally migrating a corrupt database, and for a faster database restore, enable `CHECKSUM` when you're taking your backups. Although SQL Managed Instance performs a basic integrity check on backups without `CHECKSUM`, catching all forms of corruption isn't guaranteed. Taking backups with `CHECKSUM` is the only way to ensure the backup restored to SQL Managed Instance isn't corrupt. The basic integrity check on backups without `CHECKSUM` increases the restore time of a database.
-- When migrating to the **Business Critical** service tier, account for a [prolonged delay](#longer-cutover-in-the-business-critical-service-tier) in database availability after cutover, while databases are seeded to secondary replicas. For especially large databases with minimal downtime requirements, consider migrating to the General Purpose service tier first and then upgrading to the **Business Critical** service tier, or using the [Managed Instance link](managed-instance-link-migrate.md) to migrate your data.
+- When migrating to the **Business Critical** service tier, account for a [prolonged delay](#longer-cutover-in-the-business-critical-service-tier) in database availability after cutover while databases are seeded to secondary replicas. For especially large databases with minimal downtime requirements, use the [Managed Instance link](managed-instance-link-migrate.md) to migrate your data. If you can't use the Managed Instance link, consider a workaround: migrate to the **General Purpose** service tier first and then perform an online upgrade to the **Business Critical** service tier.
 - Uploading thousands of database files to restore can lead to excessive migration times and even failure. Consolidate databases into fewer files to speed up the migration process, and ensure its success.
 - To minimize cutover time and reduce the risk of failure, make sure your last backup is as small as possible.
 
@@ -98,8 +97,8 @@ System updates for SQL Managed Instance take precedence over database migrations
 
 Migration is affected differently based on the service tier:
 
-- In the General Purpose service tier, all pending LRS migrations are suspended and resumed only after the update is applied. This system behavior might prolong migration time, especially for large databases.
-- In the **Business Critical** service tier, all pending LRS migrations are canceled and automatically restarted after the update is applied. This system behavior might prolong migration time, especially for large databases.
+- In the **General Purpose** service tier, all pending LRS migrations are suspended and resumed only after the update is applied. This system behavior might prolong migration time, especially for large databases.
+- In the **Business Critical** service tier, all pending LRS migrations are canceled and automatically restarted after the update is applied. This system behavior might prolong migration time, especially for large databases. To avoid this issue, consider using the [Managed Instance link](managed-instance-link-feature-overview.md) to migrate your data.
 
 To achieve a predictable time for database migrations, consider configuring a [maintenance window](maintenance-window.md) to schedule system updates for a specific day and time, and run and complete migration jobs outside the designated maintenance window time frame. For example, for a migration that starts on Monday, configure your custom maintenance window on Sunday to allow for the most time to complete the migration.
 
@@ -107,6 +106,16 @@ Configuring a maintenance window isn't required but is highly recommended for la
 
 > [!NOTE]  
 > While a maintenance window controls the predictability of *planned* updates, it doesn't guarantee that unplanned failovers, or security patch updates won't occur. An unplanned failover or a security patch (which takes precedence over all other updates) can still interrupt your migration.
+
+## Assess and discover
+
+Assess your SQL Server database for migration readiness before you migrate. You can use the **Migrate SQL Server** feature in SQL Server Management Studio (SSMS) to [assess readiness for migration](/ssms/migrate/migrate-sql-server-azure-sql?tabs=sql-standard#assess-readiness-for-migration).
+
+## Prepare databases
+
+Before you start the migration, prepare your source databases.
+
+[!INCLUDE [prepare-database-for-migration](../includes/sql-managed-instance/prepare-database-for-migration.md)]
 
 ## Migrate multiple databases
 
@@ -630,8 +639,7 @@ Consider the following limitations when migrating with LRS:
 - There are two scenarios, at the beginning and end of the migration process, where a migration is aborted if a failover occurs, and the migration job must be manually restarted from the beginning as the database is dropped from SQL Managed Instance:
   - If a failover occurs when the first full database backup is in the process of being restored to SQL Managed Instance when the migration job is first started, then the migration job must be manually restarted from the beginning.
   - If a failover occurs after migration cutover is initiated, the migration job must be manually restarted from the beginning. Ensure the last backup file is as small as possible to minimize cutover time and reduce the risk of a failover during the cutover process.
-- If [accelerated database recovery](/sql/relational-databases/accelerated-database-recovery-concepts) is disabled on your source SQL Server 2019 and later instances, you can no longer enable it after migrating to Azure SQL Managed Instance. Additionally, if the persistent version store (PVS) isn't set to `PRIMARY`, you can experience issues with restore operations on the target SQL managed instance.
-- If [Service Broker](/sql/database-engine/configure-windows/sql-server-service-broker) is disabled on the source SQL Server instance, you can't use Service Broker on the target SQL managed instance after migration.
+- If [Service Broker](/sql/database-engine/configure-windows/sql-server-service-broker) is disabled on a source SQL Server database, the disabled setting is preserved when you migrate that database to Azure SQL Managed Instance. You can't enable Service Broker yourself on the migrated database. Contact Microsoft Support to enable it on that database. This is a per-database setting, so other databases on the managed instance aren't affected.
 
 > [!NOTE]  
 > If you require a database to be read-only accessible during the migration, with a much longer time frame for performing the migration and with minimal downtime, consider using the [Overview of the Managed Instance link](managed-instance-link-feature-overview.md) feature as a recommended migration solution.
@@ -686,11 +694,22 @@ If LRS fails to start after some time and you get an error, check for the most c
 - If you started LRS in autocomplete mode, was a valid file name for the last backup file specified?
 - Does the backup URI path contain keywords `backup` or `backups`? Rename the container or folders that are using `backup` or `backups` as these are reserved keywords.
 
+## Post-migration steps
+
+After migrating your databases:
+
+- Update your application's connection string to point to the destination instance.
+- Migrate the logins your applications require.
+- If you have SQL Server Agent jobs, manually copy them to SQL Managed Instance.
+- Monitor application performance and validate the migration.
+
+For instructions, see [Post-migration steps](/data-migration/sql-server/managed-instance/guide#post-migration).
+
 ## Related content
 
 - [Overview of Log Replay Service with Azure SQL Managed Instance](log-replay-service-overview.md)
 - [Overview of the Managed Instance link](managed-instance-link-feature-overview.md)
-- [Migrate from SQL Server to Azure SQL Managed Instance](../migration-guides/managed-instance/sql-server-to-managed-instance-guide.md)
+- [Migrate from SQL Server to Azure SQL Managed Instance](/data-migration/sql-server/managed-instance/guide)
 - [T-SQL differences between SQL Server and Azure SQL Managed Instance](transact-sql-tsql-differences-sql-server.md)
 - [Best practices to cost and size workloads migrated to Azure](/azure/cloud-adoption-framework/migrate/azure-best-practices/migrate-best-practices-costs)
 - [Compare LRS with Managed Instance link](log-replay-service-compare-mi-link.md)

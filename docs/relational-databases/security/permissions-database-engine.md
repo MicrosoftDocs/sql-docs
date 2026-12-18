@@ -3,7 +3,7 @@ title: "Permissions (Database Engine)"
 description: Consult this complete list of SQL Server permissions to find out which permissions apply to platforms that you use.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/30/2025
 ms.service: sql
 ms.subservice: security
@@ -483,6 +483,9 @@ All these permissions are under the same parent-permission: **ALTER ANY DATABASE
 - ALTER LEDGER CONFIGURATION
 - ENABLE LEDGER
 - VIEW LEDGER CONTENT
+
+> [!NOTE]  
+> `VIEW LEDGER CONTENT` provides database-wide access to ledger history. A user with this permission can view ledger metadata, including table and column names, even when the user doesn't otherwise have [metadata visibility](metadata-visibility-configuration.md) on the underlying object. This permission doesn't grant access to application data stored in ledger tables.
 
 #### Other database permissions
 

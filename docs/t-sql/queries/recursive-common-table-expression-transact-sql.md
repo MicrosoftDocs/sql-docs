@@ -1,8 +1,8 @@
 ---
 title: "Recursive Queries Using Common Table Expressions"
 description: "Learn how recursive common table expressions (CTE) work."
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.reviewer: wiassaf, xiaoyul
 ms.date: 09/11/2025
 ms.service: sql
@@ -124,6 +124,11 @@ VALUES
     (16, N'David', N'Bradley', N'Marketing Manager', 4, 273),
     (23, N'Mary', N'Gibson', N'Marketing Specialist', 4, 16);
 ```
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2008R2;

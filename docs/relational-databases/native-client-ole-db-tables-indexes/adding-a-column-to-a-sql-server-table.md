@@ -1,8 +1,8 @@
 ---
 title: "Add column to SQL Server table (Native Client OLE DB provider)"
 description: "Add column to SQL Server table (Native Client OLE DB provider)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

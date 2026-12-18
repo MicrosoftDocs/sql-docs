@@ -1,8 +1,8 @@
 ---
 title: PERCENTILE_DISC (Transact-SQL)
 description: PERCENTILE_DISC computes a specific percentile for sorted values in an entire rowset or within a rowset's distinct partitions.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.reviewer: jovanpop, wiassaf
 ms.date: 10/05/2026
 ms.service: sql
@@ -92,6 +92,11 @@ The following example uses `PERCENTILE_CONT` and `PERCENTILE_DISC` to find each 
 
 - `PERCENTILE_CONT` returns the appropriate value, even if it doesn't exist in the data set.
 - `PERCENTILE_DISC` returns an actual set value.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

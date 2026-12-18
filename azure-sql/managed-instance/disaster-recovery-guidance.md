@@ -1,15 +1,13 @@
 ---
 title: Disaster recovery guidance
 description: Learn how to recover a database from a regional data center outage or failure with various Azure SQL Managed Instance features capabilities.
-author: MashaMSFT
-ms.author: mathoma
+author: dimitri-furman
+ms.author: dfurman
 ms.reviewer: strrodic
 ms.date: 06/25/2024
 ms.service: azure-sql-managed-instance
 ms.subservice: high-availability
 ms.topic: concept-article
-ms.custom:
-  - build-2024
 monikerRange: "=azuresql || =azuresql-mi"
 ---
 # Disaster recovery guidance - Azure SQL Managed Instance

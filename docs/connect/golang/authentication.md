@@ -1,9 +1,9 @@
 ---
 title: "go-mssqldb SQL Server and Windows Authentication"
 description: "Configure SQL Server authentication, Windows integrated authentication, NTLM, and Kerberos with the go-mssqldb driver."
-author: dlevy-msft
+author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 06/24/2026
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -120,25 +120,35 @@ The driver detects the backslash in the user name and uses NTLM automatically.
 
 Kerberos authentication works on Linux and macOS when the system has a valid Kerberos configuration. The driver uses the `krb5` package for Kerberos authentication. There are three methods to provide credentials.
 
+To use Kerberos, import the package and add `authenticator=krb5` to the connection string:
+
+```go
+import (
+    _ "github.com/microsoft/go-mssqldb"
+    _ "github.com/microsoft/go-mssqldb/integratedauth/krb5"
+)
+```
+
 ### Prerequisites
 
 - A valid `krb5.conf` file (default path: `/etc/krb5.conf`).
 - The SQL Server must have a registered Service Principal Name (SPN).
+- The `github.com/microsoft/go-mssqldb/integratedauth/krb5` package is imported, and the connection string includes `authenticator=krb5`.
 
 ### Method 1: Keytab file
 
 A keytab file contains encrypted Kerberos principal keys. Specify the keytab file path and the user's realm:
 
 ```text
-sqlserver://<user>@MYREALM@<server>:1433?database=AdventureWorks2025&krb5-realm=MYREALM&krb5-keytabfile=/path/to/user.keytab&encrypt=true
+sqlserver://<user>@<server>:1433?database=AdventureWorks2025&authenticator=krb5&krb5-realm=MYREALM&krb5-keytabfile=/path/to/user.keytab&encrypt=true
 ```
 
 ### Method 2: Credential cache
 
-Use an existing Kerberos credential cache created by `kinit`.
+Use an existing Kerberos credential cache created by `kinit`. Leave the user name out of the connection string, because the cache supplies the principal. If you pass a user name without a password, the driver uses a keytab from `KRB5_KTNAME` or the default keytab path instead of the cache, when one exists.
 
 ```text
-sqlserver://<user>@MYREALM@<server>:1433?database=AdventureWorks2025&krb5-realm=MYREALM&krb5-credcachefile=/tmp/krb5cc_1000&encrypt=true
+sqlserver://<server>:1433?database=AdventureWorks2025&authenticator=krb5&krb5-realm=MYREALM&krb5-credcachefile=/tmp/krb5cc_1000&encrypt=true
 ```
 
 ### Method 3: Raw credentials
@@ -146,13 +156,14 @@ sqlserver://<user>@MYREALM@<server>:1433?database=AdventureWorks2025&krb5-realm=
 Provide the password directly in the connection string. The driver uses the provided credentials to perform the Kerberos authentication exchange.
 
 ```text
-sqlserver://<user>@MYREALM:<password>@<server>:1433?database=AdventureWorks2025&krb5-realm=MYREALM&encrypt=true
+sqlserver://<user>:<password>@<server>:1433?database=AdventureWorks2025&authenticator=krb5&krb5-realm=MYREALM&encrypt=true
 ```
 
 ### Kerberos parameters
 
 | Parameter | Default | Description |
 | --- | --- | --- |
+| `authenticator` | `ntlm` on Linux and macOS, `winsspi` on Windows | Set to `krb5` to use Kerberos. |
 | `krb5-configfile` | `/etc/krb5.conf` | Path to the Kerberos configuration file. |
 | `krb5-realm` | - | Kerberos realm name, such as `MYDOMAIN.COM`. |
 | `krb5-keytabfile` | - | Path to the keytab file. |

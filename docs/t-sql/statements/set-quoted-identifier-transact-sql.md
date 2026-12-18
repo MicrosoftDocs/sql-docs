@@ -3,7 +3,7 @@ title: SET QUOTED_IDENTIFIER (Transact-SQL)
 description: SET QUOTED_IDENTIFIER causes the Database Engine to follow the ISO rules regarding quotation mark delimiting identifiers and literal strings.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 04/08/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -145,6 +145,11 @@ GO
 ### B. Use the quoted identifier setting with single and double quotation marks
 
 The following example shows how single and double quotation marks are used in string expressions with `SET QUOTED_IDENTIFIER` set to `ON` and `OFF`.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 SET QUOTED_IDENTIFIER OFF;

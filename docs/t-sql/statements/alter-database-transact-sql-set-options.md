@@ -1,9 +1,9 @@
 ---
 title: ALTER DATABASE SET Options (Transact-SQL)
 description: Learn how to set database options such as Automatic tuning, encryption, and Query Store settings.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest, wiassaf
+author: uc-msft
+ms.author: umajay
+ms.reviewer: wiassaf
 ms.date: 06/29/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -398,7 +398,7 @@ Controls automatic options.
 >  
 > Database mirroring requires AUTO_CLOSE set to OFF.
 
-When the database is set to `AUTOCLOSE = ON`, an operation that initiates an automatic database shutdown clears the plan cache for the instance of [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)]. Clearing the plan cache causes a recompilation of all subsequent execution plans and can cause a sudden, temporary decrease in query performance. Starting with [!INCLUDE[ssVersion2005](../../includes/ssversion2005-md.md)] Service Pack 2, for each cleared cache store in the plan cache, the [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] error log contains the following informational message: `SQL Server has encountered %d occurrence(s) of cachestore flush for the '%s' cachestore (part of plan cache) due to some database maintenance or reconfigure operations`. This message is logged every five minutes as long as the cache is flushed within that time interval.
+An automatic shutdown of an `AUTO_CLOSE` database removes cached plans associated with that database, so queries can require recompilation when it reopens.
 
 The AUTO_CLOSE setting can be a useful feature in some rare situations, for example, in a SQL Server instance without enough memory to operate stably with a large number of databases, or for a legacy 32-bit SQL Server instance with a large number of databases. In such scenarios, it might be useful to enable AUTO_CLOSE and conserve the memory resources required to keep a database open when there's no application using the database. When the database is open, some default memory allocations are required (for example, internal structures to represent various database metadata objects and transaction log buffers).
 
@@ -1626,7 +1626,6 @@ The plan cache for the instance of [!INCLUDE[ssNoVersion](../../includes/ssnover
 
 The plan cache is also flushed in the following scenarios.
 
-- A database has the AUTO_CLOSE database option set to ON. When no user connection references or uses the database, the background task tries to close and shut down the database automatically.
 - You run several queries against a database that has default options. Then, the database is dropped.
 - A database snapshot for a source database is dropped.
 - You successfully rebuild the transaction log for a database.
@@ -1910,7 +1909,7 @@ SET
 }
 
 <db_encryption_option> ::=
-  ENCRYPTION { ON | OFF }
+  ENCRYPTION { ON | OFF | SUSPEND | RESUME }
 
 <db_update_option> ::=
   { READ_ONLY | READ_WRITE }
@@ -2222,13 +2221,27 @@ You can determine this option's status by examining the `is_cursor_close_on_comm
 
 Controls the database encryption state.
 
-#### ENCRYPTION { ON | OFF }
+#### ENCRYPTION { ON | OFF | SUSPEND | RESUME }
 
-Sets the database to be encrypted (ON) or not encrypted (OFF). For more information about database encryption, see [Transparent data encryption (TDE)](../../relational-databases/security/encryption/transparent-data-encryption.md), and [Transparent data encryption for Azure SQL Database, Azure SQL Managed Instance, and Azure Synapse Analytics](/azure/azure-sql/database/transparent-data-encryption-tde-overview).
+- `ON`
 
-When encryption is enabled at the database level, all file groups are encrypted. Any new file groups inherit the encrypted property. If any file groups in the database are set to READ ONLY, the database encryption operation fails.
+  Sets the database to be encrypted.
 
-You can see the encryption state of the database by using the [sys.dm_database_encryption_keys](../../relational-databases/system-dynamic-management-objects/sys-dm-database-encryption-keys-transact-sql.md) dynamic management view.
+- `OFF`
+
+  Sets the database to not be encrypted.
+
+- `SUSPEND`
+
+  Pauses the encryption scan that runs after you enable or disable transparent data encryption, or after you change the encryption key. This option is in preview.
+
+- `RESUME`
+
+  Resumes a paused encryption scan. This option is in preview.
+
+For more information about database encryption, see [Transparent data encryption (TDE)](../../relational-databases/security/encryption/transparent-data-encryption.md), and [Transparent data encryption for Azure SQL Database, Azure SQL Managed Instance, and Azure Synapse Analytics](/azure/azure-sql/database/transparent-data-encryption-tde-overview).
+
+You can see the encryption state of the database and the state of the encryption scan by using the [sys.dm_database_encryption_keys](../../relational-databases/system-dynamic-management-objects/sys-dm-database-encryption-keys-transact-sql.md) dynamic management view.
 
 #### \<db_update_option> ::=
 

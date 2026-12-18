@@ -3,7 +3,7 @@ title: "sys.sp_change_feed_reseed_db_init (Transact-SQL)"
 description: "The sys.sp_change_feed_reseed_db_init system internal stored procedure executes a database reseed."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: imotiwala, ajayj, randolphwest
+ms.reviewer: imotiwala, ajayj, nanikolic
 ms.date: 06/19/2026
 ms.service: fabric
 ms.subservice: system-objects
@@ -69,6 +69,11 @@ A user with `CONTROL` database permissions, **db_owner** database role membershi
 ### A. Initiate manual reseed event
 
 As a best practice, test manual reseed for a specific database to understand the impact before turning on the automatic reseed functionality.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE <Mirrored database name>

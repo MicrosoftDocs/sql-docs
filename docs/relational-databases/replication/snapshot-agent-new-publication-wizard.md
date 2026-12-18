@@ -1,8 +1,8 @@
 ---
 title: "Snapshot Agent (New Publication Wizard)"
 description: "Snapshot Agent (New Publication Wizard)"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

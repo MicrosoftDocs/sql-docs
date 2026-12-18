@@ -1,9 +1,9 @@
 ---
 title: "Maintenance Plans Node (Object Explorer)"
 description: Maintenance Plans Node (Object Explorer)
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 03/27/2023
 ms.service: sql
 ms.subservice: supportability

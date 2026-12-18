@@ -3,7 +3,7 @@ title: "SET NOCOUNT (Transact-SQL)"
 description: Controls whether a message that shows the number of rows affected by a Transact-SQL statement or stored procedure is returned after the result set.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: jopilov, randolphwest
+ms.reviewer: jopilov
 ms.date: 06/07/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -67,6 +67,11 @@ Requires membership in the **public** role.
 ## Examples
 
 The following example prevents the message about the number of rows affected from being displayed. In the following example, `(5 rows affected)` is only returned to clients from the first `SELECT` statement.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

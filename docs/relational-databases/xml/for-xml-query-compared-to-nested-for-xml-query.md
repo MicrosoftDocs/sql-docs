@@ -1,9 +1,9 @@
 ---
 title: "FOR XML query compared to nested FOR XML query"
 description: Learn about the benefits of nested FOR XML queries by viewing an example that compares a single-level FOR XML query to a nested FOR XML query.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/24/2024
 ms.service: sql
 ms.subservice: xml
@@ -25,6 +25,9 @@ This article compares a single-level `FOR XML` query to a nested `FOR XML` query
 ## Examples
 
 The following `SELECT` query retrieves product category and subcategory information in the [!INCLUDE [ssSampleDBobject](../../includes/sssampledbobject-md.md)] database. There's no nested `FOR XML` in the query.
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;

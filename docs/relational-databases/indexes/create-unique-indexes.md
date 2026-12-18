@@ -1,8 +1,8 @@
 ---
 title: "Create a unique index"
 description: Create a unique index
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: "02/17/2017"
 ms.service: sql
 ms.subservice: table-view-index
@@ -139,7 +139,12 @@ Requires ALTER permission on the table or view. User must be a member of the **s
   
 3.  Copy and paste the following example into the query window and click **Execute**.  
   
-    ```  
+    ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+    > [!NOTE]
+    > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+    ::: moniker-end
+
+    ```sql  
     USE AdventureWorks2022;  
     GO  
     -- Find an existing index named AK_UnitMeasure_Name 

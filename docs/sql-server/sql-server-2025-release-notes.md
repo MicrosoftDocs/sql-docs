@@ -1,9 +1,9 @@
 ---
 title: SQL Server 2025 Release Notes
 description: Find information about SQL Server 2025 (17.x) limitations, known issues, help resources, and other release notes.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: vanto
 ms.date: 08/19/2026
 ms.service: sql
 ms.subservice: release-landing

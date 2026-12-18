@@ -1,0 +1,133 @@
+### YamlMime:FAQ
+metadata:
+  title: "Tedious Driver FAQ"
+  titleSuffix: Microsoft SQL
+  description: "Answers to frequently asked questions about the Tedious Node.js driver for SQL Server, Azure SQL Database, Azure SQL Managed Instance, SQL database in Microsoft Fabric, Warehouse in Microsoft Fabric, and the SQL analytics endpoint in Microsoft Fabric."
+  author: dlevy-msft-sql
+  ms.author: dlevy
+  ms.reviewer: davidengel, cmalhotra, singhsaura
+  ms.date: 12/17/2026
+  ms.service: sql
+  ms.subservice: connectivity
+  ms.topic: faq
+  ai-usage: ai-assisted
+title: Tedious driver frequently asked questions
+summary: |
+  This article answers frequently asked questions about Tedious, the Node.js driver for SQL Server, Azure SQL Database, Azure SQL Managed Instance, SQL database in Microsoft Fabric, Warehouse in Microsoft Fabric, and the SQL analytics endpoint in Microsoft Fabric. Each answer links to the article that covers the topic in detail. The answers apply to Tedious 20.6.0.
+sections:
+  - name: General
+    questions:
+      - question: What is Tedious?
+        answer: |
+          Tedious is an open-source implementation of the Tabular Data Stream (TDS) protocol, written in pure JavaScript. It connects Node.js applications to SQL Server, Azure SQL Database, Azure SQL Managed Instance, SQL database in Microsoft Fabric, Warehouse in Microsoft Fabric, and the SQL analytics endpoint in Microsoft Fabric without a native client library or an ODBC driver. For more information, see [Node.js driver for Microsoft SQL - Tedious](node-js-driver-for-sql-server.md).
+      - question: Does Microsoft support Tedious?
+        answer: |
+          Tedious is community-supported software. Microsoft contributes to Tedious but doesn't own the project or provide Microsoft product support for it. To report a bug or ask a question, open an [issue in the Tedious GitHub repository](https://github.com/tediousjs/tedious/issues). For more information, see [Support and lifecycle](support-lifecycle.md).
+      - question: Which Node.js versions does Tedious support?
+        answer: |
+          Tedious 20 requires Node.js 22.0.0 or a later version, so it runs on Node.js 22, 24, and 26. Every earlier major version of Tedious sets a minimum Node.js version that's past end of life. For more information, see [Node.js version requirements](support-lifecycle.md#nodejs-version-requirements).
+      - question: Do I need to install an ODBC driver?
+        answer: |
+          No. Tedious has no native binding, no ODBC dependency, and no build step, so the same package runs on Windows, Linux, and macOS. For more information, see [Install the Tedious driver](install.md).
+      - question: How is Tedious different from node-mssql?
+        answer: |
+          Tedious is the driver. [node-mssql](https://github.com/tediousjs/node-mssql) is a third-party package that adds a connection pool, a promise-based API, and connection string parsing on top of Tedious. It isn't a Microsoft package. Some of its defaults differ from Tedious, such as `appName` and the parameter type it infers from a JavaScript value. To move from node-mssql to Tedious, see [Migrate from node-mssql](migrate-to-tedious.md#migrate-from-node-mssql).
+  - name: Connections
+    questions:
+      - question: Where do credentials go in the configuration object?
+        answer: |
+          Place credentials in `config.authentication.options`. Place the server name in `config.server`, and the other connection settings, such as `database`, `encrypt`, and the timeouts, in `config.options`. Tedious ignores `userName` and `password` values placed in `config.options` and sends an empty user name, so the server reports `Login failed for user ''.` For more information, see [Credentials are in the wrong object](troubleshooting.md#credentials-are-in-the-wrong-object).
+      - question: Does Tedious accept a connection string?
+        answer: |
+          No. Tedious takes a configuration object. To translate an ODBC or ADO.NET connection string, map each keyword to a configuration property. Convert timeouts from seconds to milliseconds. For the keyword table, see [Map connection string keywords](migrate-to-tedious.md#map-connection-string-keywords).
+      - question: How do I connect to a named instance?
+        answer: |
+          Set `options.instanceName` and leave `options.port` unset. If you set both, the `Connection` constructor throws an error. Tedious asks the SQL Server Browser service for the port, so the service must be running and the client must reach it on UDP port 1434. For more information, see [A named instance connection fails](troubleshooting.md#a-named-instance-connection-fails).
+      - question: Why does my connection fail with "Login failed for user"?
+        answer: |
+          The server rejected the login. The client gets the same message for a wrong password and for a database the login can't open. A nonexistent or inaccessible database sends error `4060` before error `18456`, and both fail with `ELOGIN`. To connect to the login's default database when `options.database` can't be opened, set `options.fallbackToDefaultDb` to `true`. For more information, see [Login failed for a user](troubleshooting.md#login-failed-for-a-user).
+      - question: How do I keep connection settings out of source control?
+        answer: |
+          Read every value from environment variables, and stop at startup when a required variable is missing. The `config.js` file in the [production baseline](node-js-driver-for-sql-server.md#production-baseline-for-azure-sql) shows the pattern. For more information, see [Read credentials from environment variables](connection-configuration.md#read-credentials-from-environment-variables).
+  - name: Authentication and encryption
+    questions:
+      - question: Can I use Windows integrated authentication?
+        answer: |
+          No. Tedious can't use the identity of the signed-in Windows user, and it doesn't implement Kerberos. Use the `ntlm` authentication type with an explicit user name, password, and domain, or use Microsoft Entra authentication. NTLM works on Node.js 22 and later versions without the `--openssl-legacy-provider` flag. For more information, see [Windows NTLM authentication](authentication.md#windows-ntlm-authentication) and [Limitations](limitations.md).
+      - question: How do I connect with a managed identity?
+        answer: |
+          Use the `token-credential` authentication type with an instance of `ManagedIdentityCredential` from `@azure/identity`. Pass the client ID of a user-assigned identity to the credential. The `azure-active-directory-msi-vm` and `azure-active-directory-msi-app-service` types also work on those hosts. For more information, see [Managed identity authentication](authentication.md#managed-identity-authentication).
+      - question: Is the connection encrypted by default?
+        answer: |
+          Yes. `encrypt` defaults to `true` and `trustServerCertificate` defaults to `false`, so Tedious validates the server certificate. For more information, see [Encryption and certificates](encryption-certificates.md).
+      - question: How do I use TDS 8.0 strict encryption?
+        answer: |
+          Set `options.encrypt` to `'strict'`. Strict encryption requires SQL Server 2022 (16.x) or a later version, Azure SQL Database, or Azure SQL Managed Instance. For more information, see [Configure encryption](encryption-certificates.md#configure-encryption).
+      - question: Why does a connection by IP address fail on Node.js 26?
+        answer: |
+          Tedious 20.0.4 and earlier versions send the `server` value as the TLS server name, even when it's an IP address. Node.js 26 rejects that value, and Tedious reports `ConnectionError` with code `ESOCKET`. Node.js 24 and earlier versions print deprecation warning `DEP0123` and connect anyway. Upgrade to Tedious 20.0.5 or a later version. `trustServerCertificate` doesn't change the result. For more information, see [An IP address fails on Node.js 26](troubleshooting.md#an-ip-address-fails-on-nodejs-26) and [Connect by IP address](encryption-certificates.md#connect-by-ip-address).
+  - name: Pooling and concurrency
+    questions:
+      - question: Does Tedious include a connection pool?
+        answer: |
+          No. Use the Tarn adapter in the [production baseline](node-js-driver-for-sql-server.md#production-baseline-for-azure-sql), or use node-mssql. Don't use `tedious-connection-pool`, which isn't maintained. For more information, see [Connection pooling](connection-pooling.md).
+      - question: Why do I get "Requests can only be made in the LoggedIn state"?
+        answer: |
+          Each `Connection` object runs one request at a time. The error means a second request started before the first request's completion callback ran. Tedious passes `RequestError` with code `EINVALIDSTATE` to the second request's callback. It doesn't throw. In a web server, the usual cause is one shared connection serving concurrent HTTP requests. Acquire a connection from a pool for each concurrent operation. For more information, see [A second request starts too early](troubleshooting.md#a-second-request-starts-too-early).
+      - question: Do I need to reset a connection before I reuse it?
+        answer: |
+          Yes. Call `connection.reset()` before you lend a connection to the next caller. The reset clears session state such as the current database, `SET` options, and temporary tables. If the reset fails, destroy the connection instead of returning it to the pool. The baseline pool does both. For more information, see [Reset session state](connection-pooling.md#reset-session-state).
+      - question: Do temporary tables survive between requests?
+        answer: |
+          It depends on the method. `execSql` runs your text through `sp_executesql`, so a local temporary table created there is dropped when the request ends, and a later request fails with error 208, `Invalid object name '#Work'`. `execSqlBatch` runs at session scope, so the table lasts until the connection is reset or closed. For more information, see [A temporary table disappears](troubleshooting.md#a-temporary-table-disappears).
+      - question: Why does my process keep running after the work finishes?
+        answer: |
+          An open connection holds a socket, and the socket keeps the Node.js event loop alive. Close every connection when you're done, including on error paths. With a pool, destroy the pool at shutdown. For more information, see [The process doesn't exit](troubleshooting.md#the-process-doesnt-exit).
+  - name: Queries and data
+    questions:
+      - question: Which parameter placeholder syntax does Tedious use?
+        answer: |
+          Named parameters in the form `@name`, matched to the name you pass to `request.addParameter()`. The `?` placeholder used by ODBC and some other drivers fails with `RequestError`, and its `number` is `102`: `Incorrect syntax near '?'.` For more information, see [Use typed parameters](queries-statements.md#use-typed-parameters).
+      - question: Why did my decimal value lose its fractional part?
+        answer: |
+          `TYPES.Decimal` and `TYPES.Numeric` default to a scale of `0`, so `12.34` arrives as `12`. The rounding doesn't raise an error. Pass the precision and scale: `request.addParameter('price', TYPES.Decimal, 12.34, { precision: 10, scale: 2 })`. For more information, see [decimal, numeric, and money](data-type-mappings.md#decimal-numeric-and-money).
+      - question: How do I get the ID of a row I inserted?
+        answer: |
+          Add an `OUTPUT` clause to the `INSERT`, or select `SCOPE_IDENTITY()` in the same request as the `INSERT`. Tedious has no `insertId` property. `SCOPE_IDENTITY()` in a separate `execSql` request returns `NULL`, because each `execSql` request runs in its own scope. In a separate `execSqlBatch` request, it returns the identity from the last `execSqlBatch` insert on the connection, which might not be the row you just inserted. Warehouse and the SQL analytics endpoint in Microsoft Fabric don't support `OUTPUT`. For an example, see [Insert a row with parameters](quickstart.md#insert-a-row-with-parameters). For more information, see [Return changed rows with OUTPUT](queries-statements.md#return-changed-rows-with-output).
+      - question: Can I use double quotes around identifiers?
+        answer: |
+          Yes. Tedious turns on `QUOTED_IDENTIFIER` by default, so `"Order"` is an identifier, not a string. Use single quotes for string literals. For more information, see [Session SET options](connection-options.md#session-set-options).
+      - question: How do I read a large result set without running out of memory?
+        answer: |
+          Leave `rowCollectionOnRequestCompletion` and `rowCollectionOnDone` off, handle the `row` event, and call `request.pause()` and `request.resume()` when the consumer falls behind. For more information, see [Apply backpressure with pause and resume](streaming-results.md#apply-backpressure-with-pause-and-resume).
+      - question: What's the fastest way to insert many rows?
+        answer: |
+          Use bulk load with `connection.newBulkLoad()` and `connection.execBulkLoad()` instead of one `INSERT` per row. For more information, see [Bulk operations](bulk-operations.md) and [Load many rows with bulk load](performance-tuning.md#load-many-rows-with-bulk-load).
+  - name: Errors and retry
+    questions:
+      - question: How do I tell a connection error from a request error?
+        answer: |
+          Test the type with `instanceof`, not `err.name`, which is `'Error'` for both. `ConnectionError` carries a string `code`, such as `ESOCKET` or `ELOGIN`. `RequestError` carries a `code` and a numeric `number`, which is the SQL Server error number. A request that raises more than one server error completes with `AggregateError`, and the server errors are in its `errors` array. For more information, see [Identify the error type](error-handling.md#identify-the-error-type).
+      - question: Which errors should I retry?
+        answer: |
+          Retry only errors that the classifier in the production baseline marks as transient, and only for operations that are safe to repeat. Don't retry a login failure for a wrong password, because the retry can't succeed. For the classifier and the rules it follows, see [Classify errors for retry](error-handling.md#classify-errors-for-retry).
+      - question: Does Tedious retry for me?
+        answer: |
+          Only during login. When the server rejects a login with one of a short list of transient errors, Tedious waits `connectionRetryInterval` milliseconds (default `500`) and tries again, up to `maxRetriesOnTransientErrors` times (default `3`). Tedious doesn't retry network errors or requests. The production baseline sets `maxRetriesOnTransientErrors` to `0` so its own retry function is the only retry layer. For more information, see [Tedious login retries](error-handling.md#tedious-login-retries).
+      - question: Should I retry a deadlock?
+        answer: |
+          Retry the whole transaction, not the statement that failed, and only when the transaction is safe to run again. For more information, see [Retry a deadlock](error-handling.md#retry-a-deadlock).
+  - name: Testing and diagnostics
+    questions:
+      - question: Can I test Tedious code without a database?
+        answer: |
+          You can unit test the code above your data layer with a stub. A stub can't catch a type mapping mistake, a truncated parameter, or a deadlock, so run data access tests against a real SQL Server instance with isolated test data. For more information, see [Testing](testing.md).
+      - question: How do I run SQL Server in a continuous integration pipeline?
+        answer: |
+          Run SQL Server as a service container with a health check, so the job waits until it accepts a login before the first test runs. For a complete workflow, see [Complete GitHub Actions workflow](testing.md#complete-github-actions-workflow).
+      - question: How do I see what Tedious sends to the server?
+        answer: |
+          Handle the connection's `debug` event and turn on flags in `options.debug`. The `packet` and `payload` flags show the messages without row data. The `token` and `data` flags include row values, and `data` includes the login packet, so use them only in a test environment. For more information, see [Choose debug flags](logging-diagnostics.md#choose-debug-flags).
+      - question: What should I include in a bug report?
+        answer: |
+          Include the Tedious, Node.js, and server versions, a minimal reproduction, and the full error with its `code` or `number`. For a protocol problem, add the output of the `debug` event from a test environment. For more information, see [Collect information for a bug report](logging-diagnostics.md#collect-information-for-a-bug-report).

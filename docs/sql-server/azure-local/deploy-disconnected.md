@@ -1,8 +1,8 @@
 ---
 title: Deploy SQL Server on Azure Local with disconnected operations
 description: Plan and deploy SQL Server on Azure Local with disconnected operations, including local security, backups, monitoring, licensing, and offline updates.
-author: MashaMSFT
-ms.author: mathoma
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.date: 09/28/2026
 ms.topic: how-to
 ms.service: sql
@@ -173,6 +173,8 @@ Foundry Local on Azure Local is in preview. Complete its deployment and access p
 Review the supported endpoints and security requirements before using [sp_invoke_external_rest_endpoint](../../relational-databases/system-stored-procedures/sp-invoke-external-rest-endpoint-transact-sql.md). For model deployment and inference, see [Foundry Local on Azure Local](/azure/azure-sovereign-clouds/private/foundry-local/), [run inference](/azure/azure-sovereign-clouds/private/foundry-local/how-to-run-inference), and [bring your own models](/azure/azure-sovereign-clouds/private/foundry-local/concept-bring-your-own-models).
 
 Local model inference doesn't establish that developer tools can operate without cloud connectivity. Validate each tool's authentication, client, and connectivity requirements separately before including it in a disconnected workflow.
+
+- **Developer tools:** Review GitHub Copilot bring-your-own-key support for [VS Code](https://docs.github.com/en/copilot/concepts/models/bring-your-own-key) and [SQL Server Management Studio (SSMS)](/ssms/github-copilot/ai-models) for supported model endpoints and client requirements before connecting either tool to a local endpoint. In SSMS, custom models are limited to Copilot Chat, and supporting services such as embeddings, intent detection, and repository indexing might still use the Copilot API. Validate each tool's authentication and connectivity requirements before using it in a disconnected environment; a local model doesn't guarantee a fully disconnected workflow.
 
 ## Licensing and support boundaries
 

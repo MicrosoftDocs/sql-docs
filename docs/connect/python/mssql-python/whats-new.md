@@ -3,8 +3,8 @@ title: What's New in mssql-python Driver
 description: Learn about new features and changes in each version of the mssql-python driver for SQL Server.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto, randolphwest
-ms.date: 09/14/2026
+ms.reviewer: vanto
+ms.date: 11/30/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: whats-new
@@ -16,6 +16,286 @@ ai-usage: ai-assisted
 This article lists what changed in each release of the mssql-python driver, newest first. Each section covers new features, behavior changes, and bug fixes for one version.
 
 For the versions that Microsoft currently supports, see [Support lifecycle](support-lifecycle.md).
+
+## mssql-python 1.19.0
+
+**Release date**: November 27, 2026
+
+### Enhancements
+
+#### Built-in connection retry
+
+Pass a `RetryPolicy` to `connect()` to retry transient connection failures, such as network errors, login timeouts, and deadlocks during login. The policy sets the number of attempts, fixed or exponential backoff, the delay limits, jitter, and the SQLSTATE values to retry. Only the initial connection is retried. Queries aren't retried.
+
+For more information, see [Built-in connection retry](retry-logic.md#built-in-connection-retry).
+
+#### Table-valued parameters
+
+Pass a `TableValuedParameter` to `execute()` to send many rows to a stored procedure or query in one call. Rows can be a sequence or an iterator. The driver reads iterator rows during `execute()` and holds one row at a time in its binding buffers. Table-valued parameters require the default `msodbcsql18` provider. They aren't supported with `executemany()`, `setinputsizes()`, the native async API, or the `mssql-odbc` provider.
+
+For more information, see [Table-valued parameters](stored-procedures.md#table-valued-parameters).
+
+#### SQLSTATE and native error number on exceptions
+
+Driver exceptions now have `sqlstate` and `native_error` attributes, taken from the first diagnostic record. For example, a query against a missing table raises `ProgrammingError` with `sqlstate` set to `42S02` and `native_error` set to `208`. Both attributes are `None` when the driver has no diagnostic record, and on errors from the native async API.
+
+For more information, see [SQLSTATE and native error number](error-handling.md#sqlstate-and-native-error-number).
+
+#### Query cancellation
+
+Call `cursor.cancel()` from another thread to stop a running `execute()`, `executemany()`, fetch, or `nextset()` call. The canceled call raises `OperationalError`. Calling `cancel()` during an operation that can't be canceled, such as a catalog method or `bulkcopy()`, raises `NotSupportedError`.
+
+For more information, see [Cancel a running query](executing-queries.md#cancel-a-running-query).
+
+#### Hardened native binaries on Linux and macOS
+
+The native extension on Linux and macOS is now built with stack protection and source fortification. On Linux, it's also built with full RELRO, immediate symbol binding, and a non-executable stack. Windows builds don't change.
+
+### Bug fixes
+
+#### executemany() type inference
+
+`executemany()` now chooses one parameter type per column that fits every row in the batch:
+
+- Text with non-ASCII characters in any row binds as **nvarchar**, so the characters aren't replaced.
+- Embedded `NUL` characters in strings are preserved.
+- `Decimal` values, including values in the **money** range, bind as **numeric** with a precision and scale that fit the whole batch.
+- When a column mixes types that can't share one SQL type, the driver runs that batch one row at a time instead of failing.
+
+#### Korean text on manylinux
+
+The manylinux wheels now require the CP949 conversion modules. Before this fix, Korean **varchar** data could be converted incorrectly on those builds because the modules were missing.
+
+For the complete release details, see the [mssql-python 1.19.0 release](https://github.com/microsoft/mssql-python/releases/tag/v1.19.0).
+
+## mssql-python 1.18.0
+
+**Release date**: November 18, 2026
+
+### Enhancements
+
+#### Custom application names
+
+Set `APP` or `Application Name` in your connection string to identify your workload in server-side monitoring. For example, `APP=orders-api` appears as `MSSQL-Python|orders-api` in `APP_NAME()` and `sys.dm_exec_sessions.program_name`. Synchronous connections, the experimental native async path, and bulk copy all send the same name.
+
+The default name is `MSSQL-Python`. Before this version, the native async and bulk-copy paths sent `mssql-python`. If a monitoring filter matches `mssql-python` exactly, update it.
+
+For more information, see [Application name](connection-strings.md#application-name).
+
+#### Faster row fetching and conversion
+
+Common fetch patterns do less repeated work:
+
+- `dict(row._mapping)` no longer rebuilds the column-name lookup each time you call it.
+- `fetchone()`, `fetchmany(1)`, `fetchval()`, and iterating over a cursor reuse setup from the previous fetch on that cursor.
+- `fetchall()` and `fetchmany()` with output converters skip an internal text conversion before they call your converter. Converters still run in the same order and receive SQL `NULL` the same way.
+- Repeated `fetchmany(1)` calls on text results keep their setup after each row. The driver still doesn't read rows ahead.
+
+When a fetch can't use the faster path, the driver uses the existing Python code. No application change is required.
+
+#### Faster repeated parameterized queries
+
+The driver converts `pyformat` placeholders in one pass and caches the result, so running the same statement again skips the conversion. When you run the same statement again on the same cursor, and each parameter has the same type and size as the previous run, the driver reuses the prepared statement instead of preparing it again.
+
+For more information, see [Build parameterized queries](parameterized-queries.md).
+
+#### Updated Rust runtime
+
+The driver requires `mssql-python-rs==0.5.0`. This version spends less time processing SQL text and sending parameters when you use the opt-in `mssql-odbc` provider or the native async path.
+
+The `mssql-odbc` provider now applies `SQL_ATTR_CONNECTION_TIMEOUT` to the request that resets a pooled connection. Before this version, the timeout applied only to cleanup after a canceled request.
+
+On macOS, `Encrypt=Strict` connections over TCP that go through the Rust runtime, such as the `mssql-odbc` provider and the native async path, now use Apple's Network.framework for TLS. These connections can negotiate TLS 1.3. Other `Encrypt` settings don't change.
+
+The `mssql-odbc` provider now supports table-valued parameters at the ODBC level, including `NULL` cells and cell values sent with data-at-execution streaming. The `mssql-python` cursor doesn't have an API for passing table-valued parameters.
+
+The `msodbcsql18` provider remains the default. For more information, see [Use the mssql-odbc driver (Preview)](mssql-odbc-provider.md) and [Dependency requirements](support-lifecycle.md#dependency-requirements).
+
+### Bug fixes
+
+#### Synapse pooled connection close
+
+Closing a pooled connection with autocommit on no longer fails on Azure Synapse dedicated SQL pools. When the driver returned the connection to the pool, it sent `SET TRANSACTION ISOLATION LEVEL READ COMMITTED`, which dedicated SQL pools don't support. The driver no longer sends that statement.
+
+#### Explicit pooled checkout timeouts
+
+If you set `SQL_ATTR_CONNECTION_TIMEOUT` shorter than the login timeout, the check that runs before the pool reuses a connection now keeps your value. Before this fix, the check replaced it with the longer login timeout. After the check succeeds, the driver restores your original value.
+
+For more information, see [Connection health checks](connection-pooling.md#connection-health-checks).
+
+#### Arrow reader shutdown
+
+Before this fix, closing an Arrow reader from another thread sent a cancel request even when no fetch was running. That request closed the cursor, and the reading thread's next fetch raised `ProgrammingError`. Now `close()` cancels only a fetch that's running, and it returns after the fetch stops. A reader from an earlier query can't close or read a later result on the same cursor. Errors that the close didn't cause still reach your code.
+
+For more information, see [Apache Arrow integration](arrow-integration.md).
+
+#### Pyformat placeholder handling
+
+The driver no longer replaces `%(name)s` text inside string literals, quoted or bracketed identifiers, or comments. An escaped percent sign (`%%`) now always becomes a single `%` and no longer causes a mismatch between placeholders and parameter values.
+
+#### Rust runtime fixes
+
+These fixes are in `mssql-python-rs` 0.5.0. They apply to the `mssql-odbc` provider and the native async path.
+
+- The connection timeout now limits each connection-level request, including the requests that check a pooled connection before reuse.
+- Prepared statements no longer fail when the driver frees a statement descriptor at the same time it invalidates a prepared plan.
+- The driver now cleans up prepared statement handles after a canceled request.
+- Changing the transaction isolation level no longer discards valid cursor state.
+- Opening a connection on a thread with a small stack no longer overflows the stack.
+- An oversized length in a scalar `sql_variant` value now raises a protocol error. Before this fix, the length wrapped around and unread bytes were left in the stream. Valid values aren't affected.
+
+In the `mssql-odbc` provider, values sent with data-at-execution streaming now go in their bound parameter positions. Before this fix, the provider moved them after the other parameters. When you ran streamed parameters and then a parameter array on the same prepared statement, values could reach the wrong parameters.
+
+For the complete release details, see the [mssql-python 1.18.0 release](https://github.com/microsoft/mssql-python/releases/tag/v1.18.0).
+
+## mssql-python 1.17.0
+
+**Release date**: November 2, 2026
+
+### Enhancements
+
+#### Updated preview native provider
+
+The opt-in `mssql-odbc` provider in `mssql-python-rs` 0.4.0 adds Microsoft Entra ID integrated authentication, cancellation of running statements, and streaming of large Extensible Markup Language (XML) and user-defined type parameters. It also negotiates server-assisted Domain Name System (DNS) caching and enhanced routing when the server supports them. Its default multi-subnet failover behavior now enables parallel connection attempts for applicable Transmission Control Protocol (TCP) connections.
+
+The provider remains in preview. `msodbcsql18` remains the default provider. For current capabilities and limitations, see [Using the mssql-odbc driver (Preview)](mssql-odbc-provider.md).
+
+#### Faster connection pool reuse
+
+The driver skips redundant cleanup when it can confirm that a pooled connection is already clean. Connections with uncommitted work or changed session state still require cleanup before reuse. Checkout still validates the connection with a server round trip.
+
+For more information, see [Connection lifecycle](connection-pooling.md#connection-lifecycle).
+
+### Bug fixes
+
+#### Bulk copy after package upgrades
+
+The driver requires `mssql-python-rs==0.4.0`. The updated runtime fixes bulk copy failures caused by the native module layout after an upgrade. Installing or upgrading `mssql-python` with dependencies installs the matching runtime automatically.
+
+For more information, see [Dependency requirements](support-lifecycle.md#dependency-requirements).
+
+#### Bulk copy Unicode, destination names, and datetime precision
+
+`bulkcopy()` and `bulkcopy_arrow()` handle UTF-8 text correctly and fix loss of fractional seconds when loading **datetime2** values. For example, Arrow nanosecond timestamps can retain the seventh fractional digit in a **datetime2(7)** destination, rather than being truncated to microseconds. Python `datetime` objects remain limited to microsecond precision.
+
+A destination name with more than three parts now raises `RuntimeError` during metadata lookup, before rows are sent, instead of reaching a server-side error.
+
+For more information, see [Bulk copy](bulk-copy.md) and [Apache Arrow integration](arrow-integration.md).
+
+#### Bounded recovery from unresponsive pooled connections
+
+With the default `msodbcsql18` provider, checkout applies a temporary native connection-operation timeout during pooled validation. It uses a positive login timeout, or 15 seconds if the login timeout is zero or unspecified. After validation fails, the driver discards that connection and attempts a replacement login instead of validating each remaining idle connection.
+
+Multiple validation operations, cleanup, and a replacement login can exceed the temporary timeout. It isn't a total validation or `connect()` deadline. Microsoft Entra ID token acquisition isn't bounded by the login timeout.
+
+The opt-in `mssql-odbc` provider doesn't guarantee the same validation bounds. For more information, see [Connection health checks](connection-pooling.md#connection-health-checks) and [Native provider limitations](mssql-odbc-provider.md#known-issues).
+
+#### Accurate row counts after nextset()
+
+`Cursor.nextset()` refreshes `rowcount` for each subsequent data-modification result in a batch, stored procedure, or Transact-SQL (T-SQL) loop. A row-producing result starts with `rowcount == -1` before fetching. Earlier releases retained the first statement's count when advancing to another result.
+
+For more information, see [Row count](cursor-management.md#row-count).
+
+#### DB-API Timestamp() compatibility
+
+The `microsecond` argument to `Timestamp()` is optional and defaults to zero. The six-argument `Timestamp(year, month, day, hour, minute, second)` call now works as specified by [PEP 249](https://peps.python.org/pep-0249/).
+
+For more information, see [DB-API timestamp constructor](datetime-handling.md#db-api-timestamp-constructor).
+
+For the complete release details, see the [mssql-python 1.17.0 release](https://github.com/microsoft/mssql-python/releases/tag/v1.17.0).
+
+## mssql-python 1.16.0
+
+**Release date**: October 2026
+
+### Enhancements
+
+#### Python 3.15 support
+
+The Python Package Index (PyPI) now has wheels for Python 3.15 on Windows, Linux, and macOS. The release ships 41 wheels that cover Python 3.10 through 3.15.
+
+For more information, see [Support lifecycle](support-lifecycle.md#python-version-compatibility).
+
+#### Conda packages
+
+The driver is now published to the `microsoft` channel on Anaconda.org. The conda package is one self-contained package that includes the ODBC driver binaries and the Rust runtime:
+
+```bash
+conda install -c microsoft mssql-python
+```
+
+On Linux, the conda package requires glibc 2.34 and later versions. On macOS, it requires macOS 15 and later versions. For the full list of platforms and requirements, see [Install from conda](installation.md#install-from-conda).
+
+#### Opt-in `mssql-odbc` native provider
+
+You can now select a Rust-based ODBC provider named `mssql-odbc`. Microsoft ODBC Driver 18 (`msodbcsql18`) remains the default. Select the provider before the first connection with the `MSSQL_PYTHON_NATIVE_PROVIDER` environment variable or the `mssql_python.native_provider` attribute. Your application code doesn't change.
+
+For more information, see [Using the mssql-odbc driver (Preview)](mssql-odbc-provider.md).
+
+#### Dictionary-style row access with `row._mapping`
+
+Each `Row` now has a read-only `_mapping` property that maps column names to values. Use `dict(row._mapping)` to convert a row to a dictionary without combining values with `cursor.description`.
+
+For more information, see [Row objects](row-objects.md#convert-to-dictionary).
+
+#### Rust runtime ships in the `mssql-python-rs` package
+
+The Rust runtime that powers bulk copy now ships in a separate, version-matched `mssql-python-rs` package instead of inside the `mssql-python` wheel. The `pip install mssql-python` command installs it automatically. Version 0.3.0 of the package uses CPython stable application binary interface (ABI) wheels, so each wheel serves Python 3.10 and later versions.
+
+For more information, see [Dependency requirements](support-lifecycle.md#dependency-requirements).
+
+#### Updated `mssql-python-odbc` companion package
+
+The driver now requires `mssql-python-odbc` version 18.6.2.2. Linux wheels are split by C library, so glibc and musl (Alpine Linux) environments each install only the matching ODBC Driver 18.6 binaries.
+
+#### Faster fetch operations
+
+Fetch operations spend less time in Python:
+
+- `fetchmany()` and `fetchall()` build `Row` objects in the native fetch path when the connection has no output converters and no **uniqueidentifier** values are converted to strings.
+- `date`, `time`, and `datetime` values are constructed with less overhead.
+- Column metadata is reused for the current result set instead of being described again on each fetch.
+- Clean fetches skip repeated diagnostic scans.
+- Integer indexes such as `row[0]` use a direct lookup path.
+- `fetchval()` skips debug logging calls when debug logging is off.
+
+No application change is needed.
+
+### Bug fixes
+
+#### Windows processes could crash at shutdown
+
+The driver could release its ODBC environment handle after Python finalization, which risked an access violation when a Windows process exited. The handle is no longer released after finalization.
+
+#### Leading U+FEFF and U+FFFE characters were dropped from fetched text
+
+When a fetched string began with U+FEFF or U+FFFE, the driver treated that code point as a byte-order mark and removed it. The driver now returns the complete value for bounded types such as `nvarchar(n)` and `varchar(n)`. Large-value types such as `nvarchar(max)` aren't covered by this fix: a leading U+FEFF is still removed, and a leading U+FFFE causes the value to be decoded with the wrong byte order.
+
+#### Pooled connections could keep an empty transaction open
+
+A pooled connection could return to the pool with an open empty transaction or with autocommit off. The driver now rolls back the physical connection and turns autocommit on before it returns the connection to the pool. If that cleanup fails, the driver discards the connection instead of pooling it.
+
+For more information, see [Connection pooling](connection-pooling.md#connection-lifecycle).
+
+#### User-defined type parameters lacked type metadata
+
+Parameters that you declare as SQL Server user-defined types with `setinputsizes()` and `SQL_SS_UDT` (`-151`), such as **geography** and **geometry**, now get their type metadata from the server before binding. The fix covers `None` values and reused statements for declared parameters. An undeclared `None` passed to a user-defined type column in a reused statement still fails.
+
+#### `setencoding()` ignored unsupported requests without warning
+
+The driver always sends Transact-SQL (T-SQL) statements and `str` parameters as UTF-16LE. Calling `setencoding()` with an encoding or `ctype` that differs from UTF-16LE with `SQL_WCHAR` now emits `UserWarning` instead of being silently ignored. Calling `setencoding()` with no arguments restores the defaults without a warning.
+
+For more information, see [Manage connections](connection-management.md#encoding-and-decoding).
+
+#### Native logging could interpret metadata as format directives
+
+When native logging was enabled, server-supplied values such as Arrow column metadata were passed to the native logger as format strings. The driver now logs those values as literal text.
+
+#### Bulk copy didn't consistently quote destination identifiers
+
+Bulk copy now quotes and escapes destination table names, column names, and collations consistently. Multipart names and bracket-quoted names that contain spaces or `]` characters work. A malformed name, such as an unclosed bracket or a missing table name, raises an error before any rows are sent.
+
+For more information, see [Bulk copy](bulk-copy.md).
 
 ## mssql-python 1.15.0
 

@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_changemergefilter (Transact-SQL)"
 description: "Changes some merge filter properties. This stored procedure is executed at the Publisher on the publication database."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication

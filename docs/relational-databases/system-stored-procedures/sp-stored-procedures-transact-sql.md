@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_stored_procedures (Transact-SQL)"
 description: sp_stored_procedures returns a list of stored procedures in the current environment.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -100,6 +100,9 @@ Requires `SELECT` permission on the schema.
 ### A. Return all stored procedures in the current database
 
 The following example returns all stored procedures in the [!INCLUDE [ssSampleDBnormal](../../includes/sssampledbnormal-md.md)] database.
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;

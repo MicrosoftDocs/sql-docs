@@ -1,9 +1,9 @@
 ---
 title: "Lesson 2: Create an Internal Activation Procedure"
 description: "In this lesson, you learn to create a stored procedure to process messages from a Service Broker queue."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: maghan
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 09/03/2025
 ms.service: sql
 ms.subservice: configuration

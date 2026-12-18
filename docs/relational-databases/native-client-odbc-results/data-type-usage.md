@@ -1,8 +1,8 @@
 ---
 title: "Data Type Usage"
 description: "Data Type Usage"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: native-client

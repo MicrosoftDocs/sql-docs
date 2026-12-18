@@ -1,8 +1,9 @@
 ---
 title: "WSL 2: Install SQL Server on Windows Subsystem for Linux"
 description: This quickstart shows how to install SQL Server on Windows Subsystem for Linux (WSL 2) and then create and query a database with sqlcmd.
-author: rwestMSFT
-ms.author: randolphwest
+author: AttinderPalSingh
+ms.author: atsingh
+ms.reviewer: amitkh
 ms.date: 05/07/2026
 ms.service: sql
 ms.subservice: linux
@@ -117,9 +118,9 @@ This message is shown once a day. To disable it please create the
 
 ### Install SQL Server
 
-After you sign in to the Ubuntu 22.04 Bash shell, follow the steps outlined in [Quickstart: Install SQL Server and create a database on Ubuntu](quickstart-install-ubuntu.md?view=sql-server-ver16&preserve-view=true&tabs=ubuntu2204#install-sql-server) to install [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)].
+After you sign in to the Ubuntu 22.04 Bash shell, follow the steps outlined in [Quickstart: Install SQL Server and create a database on Ubuntu](quickstart-install-ubuntu.md?view=sql-server-ver16&preserve-view=true#install-sql-server) to install [!INCLUDE [sssql22-md](../../includes/sssql22-md.md)].
 
-You should also [install the SQL Server command-line tools](quickstart-install-ubuntu.md?view=sql-server-ver16&preserve-view=true&tabs=ubuntu2204#install-the-sql-server-command-line-tools).
+You should also [install the SQL Server command-line tools](quickstart-install-ubuntu.md?view=sql-server-ver16&preserve-view=true#install-the-sql-server-command-line-tools).
 
 ### Get IP address
 

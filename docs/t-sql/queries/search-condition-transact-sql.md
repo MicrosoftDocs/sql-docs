@@ -3,7 +3,7 @@ title: "Search condition (Transact-SQL)"
 description: A search condition is a combination of one or more predicates that use the logical operators AND, OR, and NOT.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 07/09/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -241,6 +241,11 @@ The order of precedence for the logical operators is `NOT` (highest), followed b
 ### A. Use WHERE with LIKE and ESCAPE syntax
 
 The following example searches for the rows in which the `LargePhotoFileName` column has the characters `green_`, and uses the `ESCAPE` option because `_` is a wildcard character. If you don't specify the `ESCAPE` option, the query searches for any description values that contain the word `green` followed by any single character other than the `_` character.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

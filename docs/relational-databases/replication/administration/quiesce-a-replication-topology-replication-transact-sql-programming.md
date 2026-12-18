@@ -1,8 +1,8 @@
 ---
 title: "Quiesce a Replication topology (Replication SP)"
 description: Learn how to use Replication stored procedures to quiesce a replication topology for SQL Server.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

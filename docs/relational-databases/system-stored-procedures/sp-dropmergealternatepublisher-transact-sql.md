@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_dropmergealternatepublisher (Transact-SQL)"
 description: "Removes an alternate Publisher from a merge publication. This stored procedure is executed at the Subscriber on the subscription database."
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: replication

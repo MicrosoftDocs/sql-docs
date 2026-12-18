@@ -3,7 +3,7 @@ title: "DB_NAME (Transact-SQL)"
 description: The DB_NAME function returns the name of a specified database.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 04/04/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -72,6 +72,11 @@ GO
 ### B. Return the database name of a specified database ID
 
 This example returns the database name for database ID `3`.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to the `master` database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE master;

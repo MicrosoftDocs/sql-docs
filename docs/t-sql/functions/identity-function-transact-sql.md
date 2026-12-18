@@ -3,7 +3,7 @@ title: "IDENTITY (Function) (Transact-SQL)"
 description: The IDENTITY (Function) is used only in a SELECT statement with an INTO table clause to insert an identity column into a new table.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: wiassaf, randolphwest, procha
+ms.reviewer: wiassaf, procha
 ms.date: 08/18/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -93,6 +93,11 @@ In Fabric Data Warehouse, you can't specify `seed` or `increment` values because
 ## Examples
 
 The following example inserts all rows from the `Contact` table in the [!INCLUDE[ssSampleDBnormal](../../includes/sssampledbnormal-md.md)] database into a new table named `NewContact`. The `IDENTITY` function sets the identification numbers to start at 100 instead of 1 in the `NewContact` table.  
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql  
 USE AdventureWorks2022;  

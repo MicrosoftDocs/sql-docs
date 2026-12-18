@@ -1,8 +1,8 @@
 ---
 title: "sys.sp_persistent_version_cleanup (Transact-SQL)"
 description: sys.sp_persistent_version_cleanup manually starts the persistent version store (PVS) cleanup process, a key element of accelerated database recovery (ADR).
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.reviewer: dfurman
 ms.date: 06/19/2026
 ms.service: sql
@@ -112,6 +112,11 @@ EXECUTE sys.sp_persistent_version_cleanup [WideWorldImporters];
 ```
 
 Or, to assume the current database context:
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE [WideWorldImporters];

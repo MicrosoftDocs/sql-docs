@@ -1,10 +1,11 @@
 ---
 title: "Configure TLS connections on a native mode report server"
 description: See how to configure TLS connections on a native mode report server so that you can encrypt connections to the report server.
-ms.date: 09/25/2024
+ms.date: 12/18/2026
 ms.service: reporting-services
 ms.subservice: security
 ms.topic: how-to
+ai-usage: ai-assisted
 helpviewer_keywords:
   - "Secure Sockets Layer (SSL)"
 ms.custom:
@@ -80,7 +81,7 @@ A few possibilities exist for obtaining a certificate:
 
   # Export the certificate to the file.
   Export-PFXCertificate -Cert $certificateStoreLocation -File $certificateFilePath -Password $secureStringPassword
-  
+
   # Import the certificate from the file to the trusted root to avoid problems with the certificate not being trusted.
   Import-PfxCertificate -FilePath $certificateFilePath cert:\LocalMachine\Root -Password $secureStringPassword
   ```

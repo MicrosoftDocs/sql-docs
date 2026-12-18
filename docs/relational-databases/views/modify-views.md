@@ -3,7 +3,7 @@ title: "Modify views"
 description: "After you define a view, you can modify its definition in the Database Engine without dropping and re-creating the view."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 05/10/2023
 ms.service: sql
 ms.subservice: table-view-index
@@ -58,6 +58,11 @@ To execute ALTER VIEW, at a minimum, ALTER permission on OBJECT is required.
 1. On the Standard bar, select **New Query**.
 
 1. Copy and paste the following example into the query window and select **Execute**. The example first creates a view and then modifies the view by using ALTER VIEW. A WHERE clause is added to the view definition.
+
+   ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+   > [!NOTE]
+   > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+   ::: moniker-end
 
    ```sql
    USE AdventureWorks2022;

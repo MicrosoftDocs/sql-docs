@@ -4,11 +4,12 @@ description: Learn how to configure Kerberos integrated authentication to connec
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, machavan, sunilbs
-ms.date: 08/28/2026
+ms.date: 11/27/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.custom: linux-related-content
 ms.topic: how-to
+ai-usage: ai-assisted
 ---
 
 # Using Kerberos integrated authentication to connect to SQL Server
@@ -74,17 +75,37 @@ For more information about service principal names (SPNs), see:
 >
 > As of the 6.2 release, the driver will be able to build the **serverSpn** by default, even when using Cross Realm Kerberos. Although one can use **serverSpn** explicitly too.
 
+## Kerberos JAAS configuration change in 13.2
+
+> [!IMPORTANT]
+> **Breaking change in 13.2.0:** The driver no longer installs a JVM-wide Java Authentication and Authorization Service (JAAS) configuration override during Kerberos authentication initialization. This change preserves application-managed JAAS settings and avoids interference with other JAAS-based libraries or application servers.
+
+If your application uses `integratedSecurity=true;authenticationScheme=JavaKerberos` and previously relied on the driver's implicit JAAS fallback, upgrading to 13.2.0 can cause authentication to fail. When the driver needs to perform a JAAS authentication and the JVM configuration doesn't provide a usable `SQLJDBCDriver` entry, you might see an error containing:
+
+```text
+Kerberos Login failed: Integrated authentication failed ...
+javax.security.auth.login.LoginException: No LoginModules configured for SQLJDBCDriver
+```
+
+The default value of `useDefaultJaasConfig` remains `false`. An existing Kerberos ticket alone doesn't supply the missing JAAS authentication module configuration.
+
+Choose one of the following mitigations:
+
+- **Use application-managed JAAS configuration.** Define a nonempty `SQLJDBCDriver` entry in your JAAS authentication configuration, as shown in [Create a login module configuration file](#creating-a-login-module-configuration-file). Load the file with `-Djava.security.auth.login.config=SQLJDBCDriver.conf`, as shown in [Enable the configuration files](#enabling-the-domain-configuration-file-and-the-login-module-configuration-file). Keep `useDefaultJaasConfig=false`. If your entry has a different name, set `jaasConfigurationName` to that name. If your application server manages JAAS programmatically, configure the entry through that server instead.
+
+- **Use the driver's built-in JAAS configuration.** Set `useDefaultJaasConfig=true` and leave `jaasConfigurationName` at its default value, `SQLJDBCDriver`. This setting selects the driver's built-in authentication module configuration for the connection without replacing the JVM-wide JAAS configuration. For example:
+
+   ```text
+   jdbc:sqlserver://server.contoso.com:14481;encrypt=true;integratedSecurity=true;authenticationScheme=JavaKerberos;useDefaultJaasConfig=true
+   ```
+
+   The built-in configuration uses `useTicketCache=true` on non-IBM JVMs and includes `useDefaultCcache=true` on IBM JVMs. You still need valid Kerberos credentials and the appropriate realm, KDC, and service principal name configuration.
+
+For more information, see [useDefaultJaasConfig](setting-the-connection-properties.md#usedefaultjaasconfig) and [jaasConfigurationName](setting-the-connection-properties.md#jaasconfigurationname).
+
 ## Creating a login module configuration file
 
-You can optionally specify a Kerberos configuration file. If a configuration file isn't specified, the following settings are in effect:
-
-Sun JVM  
- com.sun.security.auth.module.Krb5LoginModule required useTicketCache=true;
-
-IBM JVM  
- com.ibm.security.auth.module.Krb5LoginModule required useDefaultCcache = true;
-
-If you decide to create a login module configuration file, the file must follow this format:
+To use application-managed JAAS configuration, specify a login module configuration file or provide the entry through your application's JAAS configuration provider. The file must follow this format:
 
 ```java
 <name> {  
@@ -197,7 +218,7 @@ jdbc:sqlserver://servername=server_name;encrypt=true;integratedSecurity=true;aut
 
 ## Using Kerberos authentication from Unix Machines on the same domain
 
-This guide assumes a working Kerberos setup already exists. Run the following code on a Windows machine with working Kerberos authentication to verify if the aforementioned is true. The code will print "Authentication Scheme: KERBEROS" to the console if successful. No other run-time flags, dependencies, or driver settings are required outside of the ones provided. The same block of code can be run on Linux to verify successful connections.
+This guide assumes you already have a working Kerberos setup. Run the following code on a Windows machine with working Kerberos authentication to verify the connection. The code prints "Authentication Scheme: KERBEROS" to the console if successful. The sample explicitly uses the driver's built-in JAAS configuration. You still need valid Kerberos credentials and the appropriate realm, KDC, and service principal name configuration. You can run the same code on Linux to verify successful connections.
 
 ```java
 SQLServerDataSource ds = new SQLServerDataSource();
@@ -205,6 +226,7 @@ ds.setServerName("<server>");
 ds.setPortNumber(1433); // change if necessary
 ds.setIntegratedSecurity(true);
 ds.setAuthenticationScheme("JavaKerberos");
+ds.setUseDefaultJaasConfig(true);
 ds.setDatabaseName("<database>");
 
 try (Connection c = ds.getConnection(); Statement s = c.createStatement();

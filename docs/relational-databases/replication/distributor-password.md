@@ -1,8 +1,8 @@
 ---
 title: "Distributor Password"
 description: "Distributor Password"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

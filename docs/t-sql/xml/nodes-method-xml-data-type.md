@@ -1,8 +1,8 @@
 ---
 title: nodes() Method (xml Data Type)
 description: "nodes() Method (xml Data Type)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "07/26/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -118,6 +118,9 @@ The **nodes()** function can't be applied directly to the results of a user-defi
   
 The following example shows one way to use `CROSS APPLY` to select from the result of a user-defined function.  
   
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql
 USE AdventureWorks;  
 GO  

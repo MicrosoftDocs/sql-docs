@@ -1,8 +1,8 @@
 ---
 title: "Ranking Functions (Transact-SQL)"
 description: "Ranking Functions (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: "03/15/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -45,6 +45,11 @@ monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 |
 ## Examples  
  The following example shows the four ranking functions used in the same query. For function-specific examples, see each ranking function.  
   
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
+
 ```sql  
 USE AdventureWorks2022;  
 GO  

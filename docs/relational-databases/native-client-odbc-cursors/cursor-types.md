@@ -1,8 +1,8 @@
 ---
 title: "Cursor Types"
 description: "Cursor Types"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

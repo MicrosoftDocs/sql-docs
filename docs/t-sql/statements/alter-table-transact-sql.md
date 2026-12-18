@@ -1,9 +1,9 @@
 ---
 title: ALTER TABLE (Transact-SQL)
 description: ALTER TABLE modifies a table definition by altering, adding, or dropping columns and constraints. ALTER TABLE also reassigns and rebuilds partitions, or disables and enables constraints and triggers.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/5/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -1298,6 +1298,12 @@ In Fabric Data Warehouse, you can alter distributed #temp tables with `ALTER TAB
 
 ::: moniker-end
 
+::: moniker range="=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-2017 || =azuresqldb-mi-current || =fabric || =fabric-sqldb"
+
+Metadata for views can become outdated because of changes to the underlying tables upon which the view depends. To refresh a view's metadata, use [sys.sp_refreshview (Transact-SQL)](../../relational-databases/system-stored-procedures/sp-refreshview-transact-sql.md).  Views created with `SCHEMABINDING` block changes to underlying objects when those changes affect the view definition. If you don't create a view with `SCHEMABINDING`, run `sp_refreshview` when you make changes to the objects underlying the view that affect the definition of the view. Otherwise, the view might return unexpected results when you query it. 
+
+::: moniker-end
+
 ## Change the size of a column
 
 You can change the length, precision, or scale of a column by specifying a new size for the column data type. Use the `ALTER COLUMN` clause. If data exists in the column, the new size can't be smaller than the maximum size of the data. Also, you can't define the column in an index, unless the column is a **varchar**, **nvarchar**, or **varbinary** data type and the index isn't the result of a `PRIMARY KEY` constraint. See the example in the short section titled [Altering a Column Definition](#alter_column).
@@ -1588,6 +1594,11 @@ GO
 The following example creates the `PRIMARY KEY` constraint `PK_TransactionHistoryArchive_TransactionID` and sets the options `FILLFACTOR`, `ONLINE`, and `PAD_INDEX`. The resulting clustered index has the same name as the constraint.
 
 **Applies to**: [!INCLUDE [ssnoversion-md](../../includes/ssnoversion-md.md)] and [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)].
+
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

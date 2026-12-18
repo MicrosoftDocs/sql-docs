@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_updateextendedproperty (Transact-SQL)"
 description: Updates the value of an existing extended property.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -142,6 +142,11 @@ Users can update extended properties to objects they own, or on which they have 
 ### A. Update an extended property on a column
 
 The following example updates the value of property `Caption` on column `ID` in table `T1`.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

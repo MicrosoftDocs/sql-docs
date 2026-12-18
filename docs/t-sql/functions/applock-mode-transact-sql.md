@@ -1,8 +1,8 @@
 ---
 title: "APPLOCK_MODE (Transact-SQL)"
 description: "APPLOCK_MODE (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "07/24/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -76,6 +76,9 @@ Two users (User A and User B), with separate sessions, run the following sequenc
   
 User A runs:
   
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql
 USE AdventureWorks2022;  
 GO  

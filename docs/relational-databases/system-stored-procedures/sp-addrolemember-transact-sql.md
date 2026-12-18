@@ -3,7 +3,7 @@ title: "sys.sp_addrolemember (Transact-SQL)"
 description: Adds a database user, database role, Windows login, or Windows group to a database role in the current database.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -85,6 +85,11 @@ Adding members to fixed database roles requires membership in the **db_owner** f
 The following example adds the Windows login `Contoso\Mary5` to the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database as user `Mary5`. The user `Mary5` is then added to the `Production` role.
 
 Because `Contoso\Mary5` is known as the database user `Mary5` in the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database, the user name `Mary5` must be specified. The statement fails unless a `Contoso\Mary5` login exists. Test by using a login from your domain.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

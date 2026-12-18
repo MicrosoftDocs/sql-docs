@@ -27,7 +27,7 @@ Use the [Azure Key Vault forum](https://social.msdn.microsoft.com/Forums/AzureKe
 
 ## Upgrade SQL Server Connector to the latest version
 
-To upgrade the SQL Server Connector (Version: 1.0.5.0 with a Date Published: January 2025) to the latest version DLL Crypto provider, follow these steps.
+To upgrade the SQL Server Connector to the latest version DLL Crypto provider, follow these steps.
 
 ### Upgrade
 
@@ -78,6 +78,7 @@ Restart the SQL Server service after modifying the cryptographic provider.
 
 **System Requirements** - Supported SQL Server versions:
 
+- SQL Server 2025 RTM Enterprise or Standard 64-bit
 - SQL Server 2022 RTM Enterprise or Standard 64-bit
 - SQL Server 2019 RTM Enterprise or Standard 64-bit
 - SQL Server 2017 RTM Enterprise 64-bit

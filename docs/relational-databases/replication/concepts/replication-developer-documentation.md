@@ -1,8 +1,8 @@
 ---
 title: "Replication Developer Documentation"
 description: Programming interfaces and concepts for building applications that configure, maintain, and monitor SQL Server replication topologies.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 02/24/2026
 ms.service: sql
 ms.subservice: replication

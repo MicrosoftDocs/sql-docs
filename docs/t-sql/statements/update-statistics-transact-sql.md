@@ -3,7 +3,7 @@ title: "UPDATE STATISTICS (Transact-SQL)"
 description: UPDATE STATISTICS updates query optimization statistics on a table or indexed view. Updating statistics ensures that queries compile with up-to-date statistics.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: derekw, randolphwest
+ms.reviewer: derekw
 ms.date: 09/30/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -308,6 +308,11 @@ Requires `ALTER` permission on the table or view.
 ### A. Update all statistics on a table
 
 The following example updates all statistics on the `SalesOrderDetail` table.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

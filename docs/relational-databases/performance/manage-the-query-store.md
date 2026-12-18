@@ -1,8 +1,8 @@
 ---
 title: "Best practices for managing the Query Store"
 description: Learn best practices for managing the SQL Server Query Store, including version specific details, managing custom capture policies, and other performance features.
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: 06/29/2026
 ms.service: sql
 ms.subservice: performance
@@ -192,6 +192,11 @@ To view current settings in [!INCLUDE [ssManStudio](../../includes/ssmanstudio-m
 ### [T-SQL](#tab/tsql)
 
 Execute the following T-SQL script to get the latest information about Query Store size:
+
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE [QueryStoreDB];

@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_3314"
 description: "MSSQLSERVER_3314"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.reviewer: jopilov
 ms.date: 02/16/2023
 ms.service: sql

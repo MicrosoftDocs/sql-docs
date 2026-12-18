@@ -1,9 +1,9 @@
 ---
 title: Extend Database Project Deployment to Modify the Deployment Plan
 description: Create a deployment contributor of type DeploymentPlanModifier that programs the deployment script batches to rerun if errors occur during execution.
-author: dzsquared
-ms.author: drskwier
-ms.reviewer: randolphwest
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: vanto
 ms.date: 09/09/2025
 ms.service: sql
 ms.subservice: ssdt
@@ -696,6 +696,9 @@ After you have followed one of these approaches, you can use MSBuild to pass in 
   1. Choose **Generate Script** from the options at the bottom of the dialog. This action creates a script that can be used for deployment. We can examine this script to verify that our `IF` statements have been added in order to make the script restartable.
 
   1. Examine the resulting deployment script. Just before the section labeled "Pre-Deployment Script Template", you should see something that resembles the following Transact-SQL syntax:
+
+     > [!NOTE]
+     > In [!INCLUDE [ssazure-sqldb](../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../includes/fabric-sqldb.md)], update the code sample to use a desired sample or test database instead of `tempdb`.
 
      ```sql
      :setvar CompletedBatches __completedBatches_CompareProjectDB_cd1e348a-8f92-44e0-9a96-d25d65900fca

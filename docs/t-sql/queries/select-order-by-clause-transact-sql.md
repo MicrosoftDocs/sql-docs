@@ -3,7 +3,7 @@ title: ORDER BY Clause (Transact-SQL)
 description: The ORDER BY clause sorts data returned by a query in the SQL Server Database Engine.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: jovanpop, randolphwest, wiassaf
+ms.reviewer: jovanpop, wiassaf
 ms.date: 09/16/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -281,6 +281,11 @@ Examples in this section demonstrate the basic functionality of the `ORDER BY` c
 #### A. Specify a single column defined in the select list
 
 The following example orders the result set by the numeric `ProductID` column. Because you don't specify a sort order, the query uses the default ascending order.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2025;

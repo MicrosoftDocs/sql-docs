@@ -1,8 +1,8 @@
 ---
 title: How to Use the bcp Utility
 description: Learn how to use the bulk copy program (bcp) to bulk copy data between an instance of SQL Server and a data file in a user-specified format.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.reviewer: mahyon
 ms.date: 06/25/2026
 ms.service: sql
@@ -116,6 +116,11 @@ Except where specified otherwise, the examples assume that you use Windows Authe
 > Examples that connect to [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] use Microsoft Entra authentication (`-G`). For more information, see [Authenticate with Microsoft Entra ID in bcp](bcp-authentication.md).
 
 The following Transact-SQL script creates an empty copy of the `WideWorldImporters.Warehouse.StockItemTransactions` table and then adds a primary key constraint:
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE WideWorldImporters;

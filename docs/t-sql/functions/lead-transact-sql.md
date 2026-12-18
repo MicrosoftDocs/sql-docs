@@ -1,9 +1,9 @@
 ---
 title: "LEAD (Transact-SQL)"
 description: LEAD accesses data from a subsequent row in the same result set without the use of a self-join.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/16/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -82,6 +82,11 @@ The data type of the specified *scalar_expression*. `NULL` is returned if *scala
 ### A. Compare values between years
 
 The query uses the `LEAD` function to return the difference in sales quotas for a specific employee over subsequent years. Because there's no lead value available for the last row, the default of zero (0) is returned.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

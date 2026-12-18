@@ -1,8 +1,8 @@
 ---
 title: Secure your SQL Server
 description: Learn how to secure SQL Server, with best practices for protecting data, managing access, and defending against common threats.
-author: msmbaldwin
-ms.author: mbaldwin
+author: VanMSFT
+ms.author: vanto
 ms.service: sql
 ms.subservice: security
 ms.topic: best-practice

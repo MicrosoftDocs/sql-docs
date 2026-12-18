@@ -1,8 +1,8 @@
 ---
 title: PERCENTILE_CONT (Transact-SQL)
 description: PERCENTILE_CONT calculates a percentile based on a continuous distribution of the column value.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.reviewer: jovanpop, wiassaf
 ms.date: 09/21/2026
 ms.service: sql
@@ -90,6 +90,11 @@ Any nulls in the data set are ignored.
 ### A. Find median employee salary per department
 
 The following example uses `PERCENTILE_CONT` and `PERCENTILE_DISC` to find the median employee salary in each department. These functions might not return the same value. `PERCENTILE_CONT` interpolates the appropriate value, which might or might not exist in the data set, while `PERCENTILE_DISC` always returns an actual value from the set.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

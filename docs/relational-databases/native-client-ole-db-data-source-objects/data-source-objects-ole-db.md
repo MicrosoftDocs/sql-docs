@@ -1,8 +1,8 @@
 ---
 title: "Data source objects (Native Client OLE DB provider)"
 description: "SQL Server Native Client Data Source Objects (OLE DB)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: native-client

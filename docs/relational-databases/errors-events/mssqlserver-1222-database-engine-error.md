@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_1222"
 description: "MSSQLSERVER_1222"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability

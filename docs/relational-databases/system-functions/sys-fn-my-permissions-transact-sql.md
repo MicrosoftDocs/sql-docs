@@ -1,8 +1,8 @@
 ---
 title: "sys.fn_my_permissions (Transact-SQL)"
 description: "sys.fn_my_permissions (Transact-SQL)"
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 01/25/2024
 ms.service: sql
 ms.subservice: system-objects
@@ -99,6 +99,11 @@ GO
 ### B. List effective permissions on the database
 
 The following example returns a list of the effective permissions of the caller on the [!INCLUDE [ssSampleDBobject](../../includes/sssampledbobject-md.md)] database.
+
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

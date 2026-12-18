@@ -1,9 +1,9 @@
 ---
 title: Service Architecture
 description: "This section describes the database objects that specify the basic design of an application that uses Service Broker."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: maghan
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql
 ms.subservice: configuration

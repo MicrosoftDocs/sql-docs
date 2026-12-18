@@ -3,7 +3,7 @@ title: "Azure Synapse Link change feed for SQL Server 2022 and Azure SQL Databas
 description: Learn about the Azure Synapse Link for SQL change feed, introduced for SQL Server 2022 and Azure SQL Database, to allow for real-time analytics of data from SQL Server or Azure SQL Database to Azure Synapse.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: imotiwala
+ms.reviewer: imotiwala, nanikolic
 ms.date: 10/31/2025
 ms.service: sql
 ms.subservice: data-movement

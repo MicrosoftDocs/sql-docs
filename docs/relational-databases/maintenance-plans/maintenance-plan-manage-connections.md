@@ -1,9 +1,9 @@
 ---
 title: "Maintenance Plan (Manage Connections)"
 description: Maintenance Plan (Manage Connections)
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 03/27/2023
 ms.service: sql
 ms.subservice: supportability

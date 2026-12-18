@@ -1,9 +1,9 @@
 ---
 title: "sp_cursorprepexec (Transact-SQL)"
 description: Compiles a plan for the submitted cursor statement or batch, then creates and populates the cursor.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/23/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -131,6 +131,11 @@ If the *params* value returns `NULL`, the statement isn't parameterized.
 ## Examples
 
 This example demonstrates the use of `sp_cursorprepexec`. It runs a query against the `Person` table in the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database returning all records where first name is "Kirby".
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

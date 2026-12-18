@@ -1,8 +1,8 @@
 ---
 title: Setting large data (Native Client OLE DB provider)
 description: "Setting Large Data in SQL Server Native Client"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: native-client

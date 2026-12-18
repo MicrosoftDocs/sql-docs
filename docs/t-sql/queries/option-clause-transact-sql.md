@@ -3,7 +3,7 @@ title: "OPTION clause (Transact-SQL)"
 description: The OPTION clause specifies that the indicated query hint should be used throughout the entire query.
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: wiassaf, randolphwest
+ms.reviewer: wiassaf
 ms.date: 11/03/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -97,6 +97,11 @@ Keywords that indicate which optimizer hints are used to customize the way the D
 ### <a id="a-using-an-option-clause-with-a-group-by-clause"></a> A. Use an OPTION clause with a GROUP BY clause
 
 The following example shows how the `OPTION` clause is used with a `GROUP BY` clause.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

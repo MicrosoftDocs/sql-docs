@@ -1,8 +1,8 @@
 ---
 title: "Sequence Numbers"
 description: "Sequence Numbers"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.date: 12/09/2025
 ms.service: sql
 ms.topic: concept-article
@@ -259,6 +259,11 @@ FROM sys.objects;
 ### E. Generate sequence numbers for a result set by using the OVER clause
 
 The following example uses the `OVER` clause to sort the result set by `Name` before it adds the sequence number column.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

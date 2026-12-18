@@ -1,9 +1,9 @@
 ---
 title: "Modify or Rename DML Triggers"
 description: Learn how to modify or rename a DML trigger in the Database Engine using SQL Server Management Studio or Transact-SQL.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: WilliamDAssafMSFT
+ms.author: wiassaf
+ms.reviewer: vanto
 ms.date: 08/08/2024
 ms.service: sql
 ms.topic: how-to
@@ -71,6 +71,11 @@ To alter a DML trigger requires `ALTER` permission on the table or view on which
 1. Copy and paste the following example into the query. Execute the first example to create a DML trigger that prints a user-defined message to the client when a user tries to add or change data in the `SalesPersonQuotaHistory` table. Execute the [ALTER TRIGGER](../../t-sql/statements/alter-trigger-transact-sql.md) statement to modify the trigger to fire only on `INSERT` activities. This trigger is helpful because it reminds the user that updates or inserts rows into this table to also notify the `Compensation` department.
 
    1. Create trigger.
+
+      ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+      > [!NOTE]
+      > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+      ::: moniker-end
 
       ```sql
       USE AdventureWorks2022;

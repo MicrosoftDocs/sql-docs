@@ -1,6 +1,26 @@
 {
   "redirections": [
     {
+      "source_path": "docs/connect/php/how-to-connect-using-sql-server-authentication.md",
+      "redirect_url": "/sql/connect/php/sql-windows-authentication",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "docs/connect/php/how-to-connect-using-windows-authentication.md",
+      "redirect_url": "/sql/connect/php/sql-windows-authentication",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/php/sql-and-windows-authentication.md",
+      "redirect_url": "/sql/connect/php/sql-windows-authentication",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/t-sql/functions/regular-expressions-functions-transact-sql.md",
+      "redirect_url": "/sql/relational-databases/regular-expressions/overview",
+      "redirect_document_id": false
+    },
+    {
       "source_path": "docs/relational-databases/system-catalog-views/sys-pdw-database-mappings-transact-sql.md",
       "redirect_url": "/previous-versions/sql/relational-databases/system-catalog-views/sys-pdw-database-mappings-transact-sql",
       "redirect_document_id": false
@@ -55101,7 +55121,12 @@
     },
     {
       "source_path": "docs/connect/odbc/linux/connection-string-keywords-and-data-source-names-dsns.md",
-      "redirect_url": "/sql/connect/odbc/linux-mac/connection-string-keywords-and-data-source-names-dsns",
+      "redirect_url": "/sql/connect/odbc/configure-connections",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/odbc/linux-mac/connection-string-keywords-and-data-source-names-dsns.md",
+      "redirect_url": "/sql/connect/odbc/configure-connections",
       "redirect_document_id": false
     },
     {
@@ -55201,7 +55226,7 @@
     },
     {
       "source_path": "docs/connect/odbc/mac/connection-string-keywords-and-data-source-names-dsns.md",
-      "redirect_url": "/sql/connect/odbc/linux-mac/connection-string-keywords-and-data-source-names-dsns",
+      "redirect_url": "/sql/connect/odbc/configure-connections",
       "redirect_document_id": false
     },
     {
@@ -66820,8 +66845,48 @@
       "redirect_document_id": false
     },
     {
+      "source_path": "docs/connect/ado-net/connection-string-syntax.md",
+      "redirect_url": "/sql/connect/ado-net/connection-strings",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/ado-net/connection-events.md",
+      "redirect_url": "/sql/connect/ado-net/connecting-to-data-source",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/ado-net/establishing-connection.md",
+      "redirect_url": "/sql/connect/ado-net/connecting-to-data-source",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/ado-net/find-additional-sqlclient-driver-information.md",
+      "redirect_url": "/sql/connect/ado-net/microsoft-ado-net-sql-server",
+      "redirect_document_id": false
+    },
+    {
       "source_path": "docs/connect/ado-net/index.md",
       "redirect_url": "/sql/connect/ado-net/microsoft-ado-net-sql-server",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/ado-net/overview-sqlclient-driver.md",
+      "redirect_url": "/sql/connect/ado-net/microsoft-ado-net-sql-server",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/ado-net/step-1-configure-development-environment-ado-net-development.md",
+      "redirect_url": "/sql/connect/ado-net/get-started-sqlclient-driver",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/ado-net/step-2-create-sql-database-ado-net-development.md",
+      "redirect_url": "/sql/connect/ado-net/get-started-sqlclient-driver",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/ado-net/step-3-connect-sql-ado-net.md",
+      "redirect_url": "/sql/connect/ado-net/get-started-sqlclient-driver",
       "redirect_document_id": false
     },
     {
@@ -66961,7 +67026,27 @@
     },
     {
       "source_path": "docs/connect/node-js/index.md",
-      "redirect_url": "/sql/connect/node-js/node-js-driver-for-sql-server",
+      "redirect_url": "/sql/connect/node-js/tedious/node-js-driver-for-sql-server",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/node-js/node-js-driver-for-sql-server.md",
+      "redirect_url": "/sql/connect/node-js/tedious/node-js-driver-for-sql-server",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/node-js/step-1-configure-development-environment-for-node-js-development.md",
+      "redirect_url": "/sql/connect/node-js/tedious/install",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/node-js/step-2-create-a-sql-database-for-node-js-development.md",
+      "redirect_url": "/sql/connect/node-js/tedious/quickstart",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/connect/node-js/step-3-proof-of-concept-connecting-to-sql-using-node-js.md",
+      "redirect_url": "/sql/connect/node-js/tedious/quickstart",
       "redirect_document_id": false
     },
     {
@@ -68461,7 +68546,12 @@
     },
     {
       "source_path": "docs/t-sql/spatial-geography/index.md",
-      "redirect_url": "/sql/t-sql/spatial-geography/spatial-types-geography",
+      "redirect_url": "/sql/t-sql/spatial-geography/spatial-types-geography-transact-sql",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/t-sql/spatial-geography/spatial-types-geography.md",
+      "redirect_url": "/sql/t-sql/spatial-geography/spatial-types-geography-transact-sql",
       "redirect_document_id": false
     },
     {
@@ -68832,6 +68922,26 @@
     {
       "source_path": "docs/sql-server/partner-big-data-cluster.md",
       "redirect_url": "/sql/big-data-cluster/partner-big-data-cluster",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/sql-server/partner-dev-sql-server.md",
+      "redirect_url": "https://partner.microsoft.com/partnership/find-a-partner",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/sql-server/partner-hadr-sql-server.md",
+      "redirect_url": "https://partner.microsoft.com/partnership/find-a-partner",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/sql-server/partner-management-sql-server.md",
+      "redirect_url": "https://partner.microsoft.com/partnership/find-a-partner",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "docs/sql-server/partner-monitor-sql-server.md",
+      "redirect_url": "https://partner.microsoft.com/partnership/find-a-partner",
       "redirect_document_id": false
     },
     {

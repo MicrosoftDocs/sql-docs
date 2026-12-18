@@ -1,9 +1,9 @@
 ---
 title: "FOR XML Support for the Xml Data Type"
 description: Learn about the use of FOR XML queries on SQL database columns of the xml data type.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 09/26/2025
 ms.service: sql
 ms.subservice: xml
@@ -21,6 +21,9 @@ helpviewer_keywords:
 If a `FOR XML` query specifies a column of **xml** type in the `SELECT` clause, column values are mapped as elements in the returned XML, regardless of whether you specify the `ELEMENTS` directive. Any XML declaration in the **xml** type column isn't serialized.
 
 For example, the following query retrieves customer contact information such as the `BusinessEntityID`, `FirstName`, and `LastName` columns, and the telephone numbers from the `AdditionalContactInfo` column of **xml** type.
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;
@@ -138,6 +141,9 @@ FOR XML AUTO;
 - An instance of the **xml** type
 
 For example, the following user-defined function returns a table with a single column of **xml** type:
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;

@@ -1,9 +1,9 @@
 ---
 title: "Example: Specifying the ID and IDREFS Directives"
 description: Learn how specifying the ID and IDREFS directives in a SQL query can enable intra-document links.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 05/05/2022
 ms.service: sql
 ms.subservice: xml
@@ -38,6 +38,9 @@ The `SalesOrderIDList` attribute of the `<Customer>` element is a multivalued at
 Elements of **IDREFS** type also have more than one value. Therefore, you have to use a separate select clause that will reuse the same tag, parent, and key column information. The `ORDER BY` then has to ensure that the sequence of rows that make up the **IDREFS** values appears grouped together under their parent element.
 
 This is the query that produces the XML you want. The query uses the `ID` and `IDREFS` directives to overwrite the types in the column names (`SalesOrder!2!SalesOrderID!ID`, `Customer!1!SalesOrderIDList!IDREFS`).
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;

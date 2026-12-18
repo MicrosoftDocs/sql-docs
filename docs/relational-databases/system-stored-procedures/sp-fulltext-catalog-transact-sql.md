@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_fulltext_catalog (Transact-SQL)"
 description: Creates and drops a full-text catalog, and starts and stops the indexing action for a catalog.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -93,6 +93,11 @@ The caller is required to be member of the **db_owner** role. Depending on the a
 ### A. Create a full-text catalog
 
 This example creates an empty full-text catalog, `Cat_Desc`, in the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database.
+
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

@@ -1,8 +1,8 @@
 ---
 title: "How Query Store collects data"
 description: SQL Server Query Store persists query-related data in the internal tables and presents it to users through a set of views.
-author: rwestMSFT
-ms.author: randolphwest
+author: thesqlsith
+ms.author: derekw
 ms.date: "11/29/2018"
 ms.service: sql
 ms.subservice: performance
@@ -66,6 +66,9 @@ SQL Server Query Store works much like a flight data recorder, constantly collec
  During the read of the Query Store data, in-memory and on-disk data are unified transparently. 
  
  If a session is terminated or the client application restarts or crashes, query statistics won't be recorded. 
+
+> [!NOTE]
+> Query Store can't record all query executions in a database that has `AUTO_CLOSE` set to `ON`, which closes when its last connection ends. To avoid Query Store missing recording some query executions, set `AUTO_CLOSE` to `OFF`.
   
  ![Query Store process plan information](../../relational-databases/performance/media/query-store-process-4planinfo.png "query-store-process-4planinfo")    
 

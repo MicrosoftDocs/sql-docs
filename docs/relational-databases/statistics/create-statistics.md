@@ -3,7 +3,7 @@ title: Create Statistics
 description: Learn how to create query optimization statistics on columns of a table or indexed view in SQL Server by using SQL Server Management Studio or Transact-SQL.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: derekw, randolphwest
+ms.reviewer: derekw
 ms.date: 09/30/2026
 ms.service: sql
 ms.subservice: performance
@@ -98,6 +98,11 @@ Requires that the user be the table or indexed view owner, or a member of one of
 1. On the Standard bar, select **New Query**.
 
 1. Copy and paste the following example into the query window and select **Execute**.
+
+   ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+   > [!NOTE]
+   > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+   ::: moniker-end
 
    ```sql
    USE AdventureWorks2022;

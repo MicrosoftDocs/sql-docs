@@ -5,9 +5,9 @@ brand: sql
 metadata:
   title: Microsoft SQL Documentation
   description: "Links and more for Microsoft SQL, the SQL Database Engine, and all Microsoft SQL platforms."
-  author: rwestMSFT
-  ms.author: randolphwest
-  ms.reviewer: randolphwest, wiassaf
+  author: WilliamDAssafMSFT
+  ms.author: wiassaf
+  ms.reviewer: vanto
   ms.date: 09/21/2026
   ms.service: sql
   ms.topic: hub-page
@@ -21,7 +21,7 @@ highlightedContent:
   items:
     - title: Try Azure SQL Database for free
       itemType: deploy
-      url: /azure/azure-sql/database/free-offer?view=azuresql-db&preserve-view=true
+      url: /azure/azure-sql/database/free-tier?view=azuresql-db&preserve-view=true
     - title: Try Azure SQL Managed Instance for free
       itemType: deploy 
       url: /azure/azure-sql/managed-instance/free-offer?view=azuresql-mi&preserve-view=true
@@ -166,8 +166,6 @@ additionalContent:
           links: 
             - text: Get a free Azure account
               url: https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn
-            - text: Azure SQL Decision Tree
-              url: /azure/azure-sql/azure-sql-decision-tree
             - text: Azure SQL Database
               url: /azure/azure-sql/database/single-database-create-quickstart
             - text: Azure SQL Managed Instance

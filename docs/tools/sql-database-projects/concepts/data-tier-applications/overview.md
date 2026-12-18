@@ -1,9 +1,9 @@
 ---
 title: Data-Tier Applications (DAC) Overview
 description: Data-tier applications, or dacpacs, represent a database model.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: drskwier, wiassaf, maghan, tsiddique
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: drskwier, wiassaf, tsiddique
 ms.date: 03/13/2026
 ms.service: sql
 ms.subservice: sql-database-projects
@@ -65,6 +65,8 @@ Tooling support for data-tier applications enables developers and database admin
 
 > [!IMPORTANT]  
 > Protect your `.bacpac` and `.dacpac` files by securing them appropriately. The data contained in these files is compressed but not encrypted. `.bacpac` files contain the data from a database by default, and a `.dacpac` can contain data when the option is specified during extract.
+
+Signing is optional and isn't required to use `.dacpac` or `.bacpac` files. For external signing and trusted-signer verification procedures, see [Secure SqlPackage output files](../../../sqlpackage/sqlpackage-secure-output-files.md).
 
 The following tools support the `.dacpac` and `.bacpac` formats:
 

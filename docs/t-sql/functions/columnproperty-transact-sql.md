@@ -1,8 +1,8 @@
 ---
 title: "COLUMNPROPERTY (Transact-SQL)"
 description: "COLUMNPROPERTY (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
+author: uc-msft
+ms.author: umajay
 ms.date: "07/24/2017"
 ms.service: sql
 ms.subservice: t-sql
@@ -84,6 +84,9 @@ When checking the deterministic property of a column, first test whether the col
 ## Examples  
 This example returns the length of the `LastName` column.
   
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+
 ```sql
 USE AdventureWorks2022;  
 GO  

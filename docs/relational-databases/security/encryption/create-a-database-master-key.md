@@ -3,7 +3,7 @@ title: Create a Database Master Key
 description: Learn how to create a database master key in SQL Server by using Transact-SQL. This essential key encrypts other keys and certificates.
 author: jaszymas
 ms.author: jaszymas
-ms.reviewer: vanto, randolphwest
+ms.reviewer: vanto
 ms.date: 07/22/2026
 ms.service: sql
 ms.subservice: security
@@ -35,6 +35,11 @@ Requires `CONTROL` permission on the database.
 
    > [!CAUTION]  
    > You need the password to open the database master key. Make sure you store this password safely and securely.
+
+   ::: moniker range="=azuresqldb-current"
+   > [!NOTE]
+   > In [!INCLUDE [ssazure-sqldb](../../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+   ::: moniker-end
 
    ```sql
    USE AdventureWorks2025;

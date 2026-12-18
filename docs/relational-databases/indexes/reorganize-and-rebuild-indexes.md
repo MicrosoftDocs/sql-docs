@@ -1,10 +1,10 @@
 ---
 title: Maintain Indexes Optimally to Improve Performance and Reduce Resource Utilization
 description: This article describes index maintenance concepts, and a recommended strategy to maintain indexes.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: dfurman, randolphwest
-ms.date: 09/11/2026
+author: thesqlsith
+ms.author: derekw
+ms.reviewer: dfurman
+ms.date: 10/27/2026
 ms.service: sql
 ms.subservice: table-view-index
 ms.topic: how-to
@@ -109,14 +109,11 @@ You can reduce index fragmentation and increase page density by using one of the
 - Reorganize an index
 - Rebuild an index
 
-> [!TIP]  
-> For a low overhead alternative to index reorganize and rebuild, see [Automatic index compaction](automatic-index-compaction.md).
-
 For [partitioned](../partitions/partitioned-tables-and-indexes.md) indexes, you can use either of the following methods on all partitions or a single partition of an index.
 
 ### Reorganize an index
 
-Reorganizing an index is less resource intensive than rebuilding an index. For that reason it should be your preferred index maintenance method, unless there's a specific reason to use index rebuild. Reorganize is always an online operation. This means long-term object-level locks aren't held and queries or updates to the underlying table can continue during the `ALTER INDEX ... REORGANIZE` operation.
+Reorganizing an index is less resource intensive than rebuilding an index. For that reason it should be your preferred index maintenance method, unless there's a specific reason to use index rebuild. Reorganize is always an online operation. This means long-term object-level locks aren't held and queries or updates to the underlying table can continue during the `ALTER INDEX ... REORGANIZE` operation. However, on a heavily fragmented index, or on an index with low page density, reorganize can generate more transaction log than a rebuild.
 
 - For [rowstore indexes](clustered-and-nonclustered-indexes-described.md), the [!INCLUDE [ssDE-md](../../includes/ssde-md.md)] defragments only the leaf level of clustered and nonclustered indexes on tables and views. It physically reorders the leaf-level pages to match the logical order of the leaf nodes, left to right. Reorganizing also compacts index pages to make page density equal to the [fill factor](specify-fill-factor-for-an-index.md) of the index. To view the fill factor setting, use [sys.indexes](../system-catalog-views/sys-indexes-transact-sql.md). For syntax examples, see [Examples - Rowstore reorganize](../../t-sql/statements/alter-index-transact-sql.md#examples-rowstore-indexes).
 - When using [columnstore indexes](columnstore-indexes-overview.md), the delta store can end up with multiple small row groups after inserting, updating, and deleting data over time. Reorganizing a columnstore index forces delta store row groups into compressed row groups in columnstore, and combines smaller compressed row groups into larger row groups. The reorganize operation also physically removes rows that are marked as deleted in the columnstore. Reorganizing a columnstore index can require additional CPU resources to compress data. While the operation is running, performance can slow. However, once data is compressed, query performance improves. For syntax examples, see [Examples - Columnstore reorganize](../../t-sql/statements/alter-index-transact-sql.md#examples-columnstore-indexes).
@@ -282,7 +279,10 @@ There are specific but uncommon scenarios when one-time or periodic index mainte
   - [Manage file space for databases in Azure SQL Managed Instance](/azure/azure-sql/managed-instance/file-space-manage)
 
 > [!TIP]  
-> If you determine that index maintenance is necessary for your [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [ssazuremi](../../includes/ssazuremi-md.md)] workloads, you should either reorganize indexes, or use online index rebuild. This lets query workloads access tables while indexes are being rebuilt.
+> For a low overhead alternative to the traditional index maintenance (index reorganize and rebuild), see [Automatic index compaction](automatic-index-compaction.md).
+
+> [!TIP]  
+> If you determine that the traditional index maintenance is necessary for your [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [ssazuremi](../../includes/ssazuremi-md.md)] workloads, you should either reorganize indexes, or use online index rebuild. This approach lets query workloads access tables while indexes are being rebuilt.
 >
 > Additionally, making the operation resumable lets you avoid restarting it from the beginning if it gets interrupted by a planned or unplanned database failover. Using resumable index operations is particularly important when indexes are large.
 

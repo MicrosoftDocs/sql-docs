@@ -3,8 +3,8 @@ title: Use Bulk Copy with mssql-python Driver
 description: Learn how to efficiently insert large amounts of data using the bulk copy feature with the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto, randolphwest
-ms.date: 08/28/2026
+ms.reviewer: vanto
+ms.date: 11/04/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -22,7 +22,7 @@ The `cursor.bulkcopy()` method provides a high-performance path for loading larg
 - Uses the optimized TDS bulk insert protocol.
 - Achieves throughput comparable to `bcp.exe` and `SqlBulkCopy`.
 
-The Rust-based `mssql_py_core` native extension powers the bulk copy feature. It runs outside the normal cursor `execute()` pipeline.
+The Rust-based `mssql_py_core` native extension powers the bulk copy feature. It runs outside the normal cursor `execute()` pipeline. The extension ships in the `mssql-python-rs` package, which `pip install mssql-python` installs automatically.
 
 ## Basic usage
 
@@ -86,10 +86,22 @@ cursor.bulkcopy(
 )
 ```
 
+### Target table names
+
+The `table_name` argument accepts one-part, two-part, and three-part names, such as `MyTable`, `dbo.MyTable`, or `MyDatabase.dbo.MyTable`. A four-part name with a server prefix raises `RuntimeError` during metadata lookup, before any rows are sent. Connect directly to the destination server instead of including a server prefix in the table name. Enclose a name part in brackets if it contains spaces or other special characters. Inside brackets, escape each `]` character as `]]`:
+
+```python
+# Schema dbo, table named Sales Data] 2026
+result = cursor.bulkcopy("dbo.[Sales Data]] 2026]", data)
+```
+
+A malformed name, such as an unclosed bracket or a missing table name like `dbo.`, raises `RuntimeError` before any rows are sent. An empty `table_name` raises `ValueError`.
+
 ## Column mappings
 
 By default, `bulkcopy()` maps columns by ordinal position. Each data column maps to the table column at the same index. Use the `column_mappings` parameter to override this behavior.
 
+Pass destination column names as they appear in the table, without brackets. The driver quotes them, so names that contain spaces or `]` characters, such as `Unit Price`, work as written. A bracketed name such as `[Unit Price]` raises `RuntimeError`, because the table has no column with that name. This rule differs from `table_name`, where you add the brackets yourself.
 ### Column name list
 
 Each position in the list corresponds to the source data index:
@@ -270,6 +282,16 @@ Each Arrow column type must be compatible with its destination SQL column type. 
 Passing an Arrow source to `bulkcopy()` raises `TypeError` and directs you to `bulkcopy_arrow()`.
 
 For more information about Arrow support, including how to stream a result set from one table into another, see [Apache Arrow integration](arrow-integration.md).
+
+## Unicode and temporal precision
+
+Both bulk copy methods support Unicode text in **nvarchar** columns and UTF-8 text in **varchar** columns with a UTF-8 collation. Choose a destination collation that can represent your data. For more information, see [Collation and Unicode support](../../../relational-databases/collations/collation-and-unicode-support.md).
+
+For **datetime2**, bulk copy preserves fractional seconds up to the precision available in the input and destination type. Python `datetime` values have microsecond precision. An Arrow `timestamp[ns]` source can preserve 100-nanosecond values in **datetime2(7)** without first converting them to Python objects.
+
+For **smalldatetime**, tuple strings and Arrow timestamps round using whole seconds. A tuple string that rounds past midnight can retain the original date. To avoid this date rollover error, load values into a **datetime2** staging column and convert them to **smalldatetime** on the server.
+
+Temporal types have different conversion limits. For more information, see [Data type mappings](data-type-mappings.md), [Datetime handling](datetime-handling.md), and [Arrow temporal precision](arrow-integration.md#temporal-precision).
 
 ## Handle NULL values
 

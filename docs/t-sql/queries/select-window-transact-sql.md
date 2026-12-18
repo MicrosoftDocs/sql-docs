@@ -3,7 +3,7 @@ title: "WINDOW (Transact-SQL)"
 description: The WINDOW clause determines the partitioning and ordering of a rowset before the window function in an OVER clause.
 author: thesqlsith
 ms.author: derekw
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 02/02/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -106,6 +106,11 @@ The restrictions for usage of window specifications in the `OVER` clause with th
 ### A. Specify a window defined in the window clause
 
 The following example query shows uses a named window in the `OVER` clause.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 ALTER DATABASE AdventureWorks2025

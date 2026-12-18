@@ -1,9 +1,9 @@
 ---
 title: "COUNT_BIG (Transact-SQL)"
 description: "COUNT_BIG (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 01/19/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -195,6 +195,11 @@ Tool Design                  8.62        29.8462     23.5054     6
 ### E. Use COUNT_BIG and DISTINCT
 
 This example returns the number of different titles that an employee of a specific company can hold.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE ssawPDW;

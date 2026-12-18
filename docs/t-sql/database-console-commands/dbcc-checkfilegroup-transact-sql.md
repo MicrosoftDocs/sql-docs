@@ -1,8 +1,8 @@
 ---
 title: DBCC CHECKFILEGROUP (Transact-SQL)
 description: DBCC CHECKFILEGROUP checks the allocation and structural integrity of all tables and indexed views in the specified filegroup of the current database.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 07/10/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -78,7 +78,7 @@ Suppresses all informational messages.
 
 Causes `DBCC CHECKFILEGROUP` to obtain locks instead of using an internal database snapshot.
 
-#### ESTIMATE ONLY
+#### ESTIMATEONLY
 
 Displays the estimated amount of `tempdb` space required to run `DBCC CHECKFILEGROUP` with all the other specified options.
 
@@ -172,7 +172,7 @@ The dump file contains the results of the `DBCC CHECKFILEGROUP` command and addi
 
 If any errors are reported by `DBCC CHECKFILEGROUP`, we recommend restoring the database from the database backup. Repair options can't be specified to `DBCC CHECKFILEGROUP`.
 
-If no backup exists, running `DBCC CHECKDB` with a repair option specified corrects the errors reported. The repair option to use is specified at the end of the list if reported errors. Correcting the errors by using the `REPAIR_ALLOW_DATA_LOSS` option might require that some pages, and therefore data, be deleted.
+If no backup exists, running `DBCC CHECKDB` with a repair option specified corrects the errors reported. The repair option to use is specified at the end of the list of reported errors. Correcting the errors by using the `REPAIR_ALLOW_DATA_LOSS` option might require that some pages, and therefore data, be deleted.
 
 <a id="result-sets"></a>
 
@@ -241,6 +241,9 @@ GO
 ### B. Check the AdventureWorks PRIMARY filegroup without nonclustered indexes
 
 The following example checks the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database primary filegroup (excluding nonclustered indexes) by specifying the identification number of the primary filegroup, and by specifying `NOINDEX`.
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;

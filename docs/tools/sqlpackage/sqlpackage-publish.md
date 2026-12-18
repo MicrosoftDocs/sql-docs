@@ -1,9 +1,9 @@
 ---
 title: SqlPackage Publish
 description: Learn how to automate database development tasks with SqlPackage Publish. View examples and available parameters, properties, and SQLCMD variables.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: drskwier, maghan
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: drskwier
 ms.date: 07/30/2025
 ms.service: sql
 ms.subservice: tools-other
@@ -17,6 +17,8 @@ ms.custom: sfi-ropc-blocked
 The SqlPackage publish operation incrementally updates the schema of a target database to match the structure of a source database. Publishing a deployment package that contains user data for all or a subset of tables update the table data in addition to the schema. Data deployment overwrites the schema and data in existing tables of the target database. Data deployment will not change existing schema or data in the target database for tables not included in the deployment package.  A new database can be created by the publish action when the authenticated user has [create database permissions](../../t-sql/statements/create-database-transact-sql.md#permissions). The required permissions for the publish action on an existing database is *db_owner*.
 
 [!INCLUDE [entra-id](../../includes/entra-id-hard-coded.md)]
+
+SqlPackage doesn't require signed `.dacpac` files. If you choose to enforce a signed-artifact workflow, verify the file's signature against an approved signer before publishing. SqlPackage doesn't perform this external verification. See [Secure SqlPackage output files](sqlpackage-secure-output-files.md).
 
 ## Command-line syntax
 

@@ -1,9 +1,9 @@
 ---
 title: "SQL Server to Azure SQL Managed Instance: Migration Guide"
 description: This guide teaches you to migrate your SQL Server databases to Azure SQL Managed Instance.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: mathoma, danil
+author: abhims14
+ms.author: abhishekum
+ms.reviewer: danil
 ms.date: 04/27/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: migration-guide
@@ -198,6 +198,12 @@ After you verify that data is the same on both source and target, you can cut ov
 After you successfully complete the migration stage, go through a series of post-migration tasks to ensure that everything is functioning smoothly and efficiently.
 
 The post-migration phase is crucial for reconciling any data accuracy issues, verifying completeness, and addressing performance issues with the workload.
+
+### Logins and Agent jobs
+
+Migrating user databases doesn't transfer server-level objects. For instructions to migrate logins, see [Logins and groups](overview.md#logins-and-groups).
+
+If you have SQL Server Agent jobs, manually copy them to SQL Managed Instance. Script the jobs on the source instance, and run the generated Transact-SQL scripts on the destination managed instance.
 
 ### Monitor and remediate applications
 

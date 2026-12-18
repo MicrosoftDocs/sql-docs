@@ -1,8 +1,8 @@
 ---
 title: Execute T-SQL from a Script File with sqlcmd
 description: Learn how to use sqlcmd to run a Transact-SQL script file. It can contain Transact-SQL statements, sqlcmd commands, and scripting variables.
-author: rwestMSFT
-ms.author: randolphwest
+author: cwebb-msft
+ms.author: chweb
 ms.reviewer: mahyon
 ms.date: 09/27/2024
 ms.service: sql
@@ -31,6 +31,11 @@ To create a Transact-SQL script file by using Notepad, follow these steps:
 1. Select **Start**, point to **All Programs**, point to **Accessories**, and then select **Notepad**.
 
 1. Copy and paste the following Transact-SQL code into Notepad::
+
+   ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+   > [!NOTE]
+   > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+   ::: moniker-end
 
    ```sql
    USE AdventureWorks2022;

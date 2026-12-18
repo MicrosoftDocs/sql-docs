@@ -1,8 +1,8 @@
 ---
 title: DBCC DROPCLEANBUFFERS (Transact-SQL)
 description: DBCC DROPCLEANBUFFERS removes all clean buffers from the buffer pool, and columnstore objects from the columnstore object pool.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 03/23/2023
 ms.service: sql
 ms.subservice: t-sql
@@ -91,7 +91,7 @@ Applies to: [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)]
 
 Applies to: [!INCLUDE[ssazuresynapse-md](../../includes/ssazuresynapse-md.md)]
 
-- Requires membership in the **db_owner** fixed server role
+- Requires membership in the **db_owner** fixed database role
 
 ## Related content
 

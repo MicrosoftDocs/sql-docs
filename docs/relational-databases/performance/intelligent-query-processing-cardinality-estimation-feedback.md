@@ -1,9 +1,9 @@
 ---
 title: Cardinality Estimation Feedback
 description: Learn about query processing feedback features, part of the Intelligent Query Processing (IQP) feature set.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: derekw, randolphwest, wiassaf
+author: thesqlsith 
+ms.author: derekw
+ms.reviewer: rajpo, wiassaf
 ms.date: 12/08/2025
 ms.service: sql
 ms.subservice: configuration
@@ -57,6 +57,11 @@ When the Query Optimizer estimates the selectivity of predicates on a given tabl
 - **Fully correlated**, where cardinality is calculated by using the minimum selectivities for all predicates.
 
 The following example uses partial correlation when the database compatibility is set to 120 or higher:
+
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2016_EXT;

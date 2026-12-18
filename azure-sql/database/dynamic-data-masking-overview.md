@@ -1,25 +1,24 @@
 ---
 title: Dynamic Data Masking
-titleSuffix: Azure SQL Database & Azure SQL Managed Instance & Azure Synapse Analytics
-description: Dynamic data masking (DDM) limits sensitive data exposure by masking it to nonprivileged users for Azure SQL Database, Azure SQL Managed Instance, and Azure Synapse Analytics.
+titleSuffix: Azure SQL Database & Azure SQL Managed Instance
+description: Dynamic data masking (DDM) limits sensitive data exposure by masking it to nonprivileged users for Azure SQL Database and Azure SQL Managed Instance.
 author: madhumitatripathy
 ms.author: matripathy
-ms.reviewer: wiassaf, vanto, mathoma, randolphwest
-ms.date: 11/24/2025
+ms.reviewer: vanto
+ms.date: 11/25/2026
 ms.service: azure-sql
 ms.subservice: security
 ms.topic: concept-article
 ms.custom:
   - sqldbrb=1
   - ignite-2024
-tags: azure-synapse
 monikerRange: "=azuresql || =azuresql-db || =azuresql-mi || =fabricsql"
 ---
 # Dynamic data masking
 
-[!INCLUDE [appliesto-sqldb-sqlmi-asa-dedicated-only-fabricsqldb](../includes/appliesto-sqldb-sqlmi-asa-dedicated-only-fabricsqldb.md)]
+[!INCLUDE [appliesto-sqldb-sqlmi-fabricsqldb](../includes/appliesto-sqldb-sqlmi-fabricsqldb.md)]
 
-Azure SQL Database, SQL database in Microsoft Fabric, Azure SQL Managed Instance, and Azure Synapse Analytics support dynamic data masking (DDM). Dynamic data masking limits sensitive data exposure by masking it to nonprivileged users.
+Azure SQL Database, SQL database in Microsoft Fabric, and Azure SQL Managed Instance support dynamic data masking (DDM). Dynamic data masking limits sensitive data exposure by masking it to nonprivileged users.
 
 Dynamic data masking helps prevent unauthorized access to sensitive data by enabling customers to designate how much of the sensitive data to reveal with minimal effect on the application layer. It's a policy-based security feature that hides the sensitive data in the result set of a query over designated database fields, while the data in the database isn't changed.
 
@@ -41,9 +40,9 @@ This feature can't be set using the Azure portal for SQL Managed Instance or SQL
 
   | Masking function | Masking logic |
   | --- | --- |
-  | **Default** | **Full masking according to the data types of the designated fields**<br /><br />*Use `XXXX` (or fewer) if the size of the field is fewer than 4 characters for string data types (**nchar**, **ntext**, **nvarchar**).<br />* Use a zero value for numeric data types (**bigint**, **bit**, **decimal**, **int**, **money**, **numeric**, **smallint**, **smallmoney**, **tinyint**, **float**, **real**).<br />*Use `1900-01-01` for date/time data types (**date**, **datetime2**, **datetime**, **datetimeoffset**, **smalldatetime**, **time**).<br />* For **sql_variant**, the default value of the current type is used.<br />*For XML, the document `<masked />` is used.<br />* Use an empty value for special data types (**timestamp**, **table**, **HierarchyID**, **uniqueidentifier**, **binary**, **image**, **varbinary**, and spatial types). |
+  | **Default** | **Full masking according to the data types of the designated fields**<br /><br />Use `xxxx` for string data types (**char**, **nchar**, **varchar**, **nvarchar**, **text**, **ntext**), or fewer `x` characters if the size of the field is fewer than 4 characters.<br />Use a zero value for numeric data types (**bigint**, **bit**, **decimal**, **int**, **money**, **numeric**, **smallint**, **smallmoney**, **tinyint**, **float**, **real**).<br />Use `1900-01-01` for date/time data types (**date**, **datetime2**, **datetime**, **datetimeoffset**, **smalldatetime**, **time**).<br />Use a single byte with the value `0x30` (the ASCII character `0`) for binary data types (**binary**, **varbinary**, **image**).<br />Use the default value of the current type for **sql_variant**.<br />Use the document `<masked />` for **xml**.<br />Use `00000000-0000-0000-0000-000000000000` for **uniqueidentifier**.<br />Use eight zero bytes (`0x0000000000000000`) for **rowversion**. You can't add a mask to an existing **rowversion** column.<br />Use a single byte with the value `0x00` for **hierarchyid** and for spatial data types (**geography**, **geometry**). |
   | **Credit card** | **Masking method, which exposes the last four digits of the designated fields** and adds a constant string as a prefix in the form of a credit card.<br /><br />`XXXX-XXXX-XXXX-1234` |
-  | **Email** | **Masking method, which exposes the first letter and replaces the domain with XXX.com** using a constant string prefix in the form of an email address.<br /><br />`aXX@XXXX.com` |
+  | **Email** | **Masking method, which exposes the first letter and replaces the domain with XXXX.com** using a constant string prefix in the form of an email address.<br /><br />`aXXX@XXXX.com` |
   | **Random number** | **Masking method, which generates a random number** according to the selected boundaries and actual data types. If the designated boundaries are equal, then the masking function is a constant number.<br /><br />:::image type="content" source="media/dynamic-data-masking-overview/random-number.png" alt-text="Screenshot that shows the masking method for generating a random number."::: |
   | **Custom text** | **Masking method, which exposes the first and last characters** and adds a custom padding string in the middle. If the original string is shorter than the exposed prefix and suffix, only the padding string is used.<br /><br />`prefix[padding]suffix`<br />:::image type="content" source="media/dynamic-data-masking-overview/custom-text.png" alt-text="Screenshot of the navigation pane."::: |
   | **Datetime** | **Enables granular masking for date/time columns**, namely **datetime**, **datetime2**, **date**, **time**, **datetimeoffset**, and **smalldatetime**. You can mask specific components such as year (`datetime("Y")`), month (`datetime("M")`), day (`datetime("D")`), hour (`datetime("h")`), minute (`datetime("m")`), or second (`datetime("s")`). You apply this function using T-SQL.<br /><br />For example:<br /><br />- Mask year: `ALTER COLUMN BirthDay ADD MASKED WITH (FUNCTION = 'datetime("Y")')`.<br />- Mask month: `ALTER COLUMN BirthDay ADD MASKED WITH (FUNCTION = 'datetime("M")')`.<br />- Mask minute: `ALTER COLUMN BirthDay ADD MASKED WITH (FUNCTION = 'datetime("m")')`. |
@@ -316,6 +315,10 @@ Prevent unauthorized access to sensitive data and gain control by masking it to 
    REVOKE UNMASK ON SCHEMA::Service FROM ServiceManager;
    REVOKE UNMASK FROM ServiceHead;
    ```
+
+## Dynamic data masking in Azure Synapse Analytics
+
+For dedicated SQL pools in Azure Synapse Analytics, see [Dynamic data masking](/azure/synapse-analytics/sql/dynamic-data-masking-overview).
 
 ## Related content
 

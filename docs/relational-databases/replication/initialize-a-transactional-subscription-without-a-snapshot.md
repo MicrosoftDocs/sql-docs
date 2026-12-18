@@ -1,8 +1,8 @@
 ---
 title: "Initialize a subscription without a snapshot (Transactional)"
 description: Learn how to initialize a Transactional Replication without using a snapshot for SQL Server.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

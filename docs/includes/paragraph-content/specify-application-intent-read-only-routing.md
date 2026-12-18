@@ -1,12 +1,13 @@
 ---
 title: include file
 description: include file
-author: rothja
-ms.author: jroth
-ms.date: 04/05/2018
+author: bluefooted
+ms.author: pamela
+ms.date: 12/11/2026
 ms.service: azure-sql-database
 ms.topic: include
 ms.custom: include file
+ai-usage: ai-assisted
 ---
 ## Specify application intent
 
@@ -18,15 +19,13 @@ The `ApplicationIntent` keyword doesn't work with legacy read-only databases.
 
 ### Targets of ReadOnly
 
-When a connection chooses `ReadOnly`, the connection is assigned to any of the following special configurations that might exist for the database:
+| Target | What `ApplicationIntent=ReadOnly` does |
+| --- | --- |
+| [Always On availability group](../../database-engine/availability-groups/windows/overview-of-always-on-availability-groups-sql-server.md) | Routes the connection to a readable secondary when you connect to the listener, the availability group has read-only routing configured, and the secondary allows reads with `SECONDARY_ROLE (ALLOW_CONNECTIONS = READ_ONLY)` or `ALL`. |
+| [Read scale-out](/azure/azure-sql/database/read-scale-out) | Routes the connection to a read-only high availability replica of the same database. Available in Azure SQL Database Premium, Business Critical, and Hyperscale, and in Azure SQL Managed Instance Business Critical. |
+| [Geo-replication](/azure/azure-sql/database/active-geo-replication-overview) and [failover groups](/azure/azure-sql/database/failover-group-sql-db) | When the geo-secondary has read scale-out, routes the connection to one of its read-only replicas. Connect to the secondary server or to the failover group's read-only listener. Without `ReadOnly`, the connection goes to the geo-secondary's primary replica, which is also read-only. |
 
-- [Always On](../../database-engine/availability-groups/windows/overview-of-always-on-availability-groups-sql-server.md). A database can allow or disallow read workloads on the targeted availability group database. This choice is controlled by using the `ALLOW_CONNECTIONS` clause of the `PRIMARY_ROLE` and `SECONDARY_ROLE` Transact-SQL statements.
-
-- [Geo-replication](/azure/sql-database/sql-database-geo-replication-overview)
-
-- [Read scale-out](/azure/sql-database/sql-database-read-scale-out)
-
-If none of those special targets are available, the regular database is read from.
+If the database has none of these read targets, the connection goes to the primary.
 
 The `ApplicationIntent` keyword enables *read-only routing*.
 

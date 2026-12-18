@@ -1,8 +1,8 @@
 ---
 title: "Process Results (ODBC)"
 description: "Processing Results - Process Results"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/03/2017"
 ms.service: sql
 ms.subservice: native-client

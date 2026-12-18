@@ -1,9 +1,9 @@
 ---
 title: CURRENT_TIMESTAMP (Transact-SQL)
 description: CURRENT_TIMESTAMP returns the current database system timestamp as a datetime value, without the database time zone offset.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: wiassaf, randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: wiassaf
 ms.date: 09/20/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -82,7 +82,7 @@ SELECT SYSDATETIME(),
        CURRENT_TIMESTAMP,
        GETDATE(),
        GETUTCDATE(),
-       CURRENT_DATE;
+       CURRENT_DATE; --Introduced in SQL Server 2025
 ```
 
 [!INCLUDE [ssresult-md](../../includes/ssresult-md.md)]
@@ -108,7 +108,7 @@ SELECT CONVERT (DATE, SYSDATETIME()),
        CONVERT (DATE, CURRENT_TIMESTAMP),
        CONVERT (DATE, GETDATE()),
        CONVERT (DATE, GETUTCDATE()),
-       CURRENT_DATE;
+       CURRENT_DATE;  --Introduced in SQL Server 2025
 ```
 
 [!INCLUDE [ssresult-md](../../includes/ssresult-md.md)]

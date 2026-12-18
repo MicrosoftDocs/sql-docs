@@ -3,8 +3,8 @@ title: Connection Pooling with mssql-python
 description: Learn how to configure and use connection pooling to improve application performance with the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto, randolphwest
-ms.date: 08/27/2026
+ms.reviewer: vanto
+ms.date: 11/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -123,6 +123,7 @@ The driver refreshes pooled connections whose token is within 5 minutes of expir
 
 **Release (returning a connection):**
 
+1. If the driver can confirm that the physical connection is already clean, it skips redundant cleanup. Otherwise, it rolls back open transactions and turns autocommit on. Connections with changed session state still require a reset before reuse. If cleanup fails, the driver closes the connection instead of returning it to the pool.
 1. If the pool has capacity, it stores the connection for reuse.
 1. If the pool is at `max_size`, the driver closes the connection immediately.
 
@@ -134,6 +135,16 @@ The driver performs connection health checks before reusing a pooled connection.
 1. **Reset check**: Resets session state (isolation level, settings) for clean reuse.
 
 If either check fails, the pool discards the connection and creates a new one.
+
+While the driver checks a pooled connection, it temporarily sets `SQL_ATTR_CONNECTION_TIMEOUT` to the login timeout from `connect(timeout=...)` or `attrs_before[SQL_ATTR_LOGIN_TIMEOUT]`. If you set both, the `attrs_before` value wins. If the login timeout is zero or not set, the driver uses 15 seconds.
+
+If you already set a shorter `SQL_ATTR_CONNECTION_TIMEOUT` on the connection, the check uses your value instead.
+
+If the check fails, the driver doesn't try the other idle connections. It logs in on a new connection, and that login gets its own full login timeout. The timeout applies to each request, and the check can send more than one, so `connect()` can take longer than the timeout. Microsoft Entra ID token acquisition doesn't count against the login timeout. If the new login fails, `connect()` raises the error.
+
+The driver still performs a server round trip before reusing a connection, even when it skips redundant cleanup. On successful checkout, the driver restores the physical connection's previous connection timeout and applies the requested autocommit mode.
+
+Both providers apply this timeout when they reset a pooled connection. When the opt-in `mssql-odbc` provider cancels a request, it waits separately for the cancellation to finish, so the total wait can be longer than the timeout. For more information, see [Native provider supported features](mssql-odbc-provider.md#supported-features) and [Connection timeout](connection-management.md#connection-timeout).
 
 ### Automatic cleanup
 

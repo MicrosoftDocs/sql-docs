@@ -22,6 +22,8 @@
     href: python-sql-driver-mssql-python-arrow-quickstart.md
 - name: Connecting to SQL Server
   items:
+  - name: mssql-odbc provider (Preview)
+    href: mssql-odbc-provider.md
   - name: Connection strings
     href: connection-strings.md
   - name: Build connection strings programmatically

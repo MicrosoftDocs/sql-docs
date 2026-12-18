@@ -1,8 +1,8 @@
 ---
 title: "SqlServiceAdvancedProperty Class"
 description: "SqlServiceAdvancedProperty Class"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/03/2017"
 ms.service: sql
 ms.topic: "reference"

@@ -1,6 +1,7 @@
 ---
-author: rwestMSFT
-ms.author: randolphwest
+author: bluefooted
+ms.author: pamela
+ms.reviewer: diberry, vanto
 ms.date: 05/07/2026
 ms.service: sql
 ms.subservice: configuration

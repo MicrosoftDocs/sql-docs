@@ -1,9 +1,9 @@
 ---
 title: SqlPackage Import
 description: Learn how to automate database development tasks with SqlPackage Import. View examples and available parameters, properties, and SQLCMD variables.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: drskwier, maghan
+author: cwebb-msft
+ms.author: chweb
+ms.reviewer: drskwier
 ms.date: 4/29/2024
 ms.service: sql
 ms.subservice: tools-other
@@ -18,6 +18,8 @@ ms.custom: sfi-ropc-blocked
 The SqlPackage Import action imports the schema and table data from a BACPAC file (.bacpac) into a new or empty database in SQL Server or Azure SQL Database. At the time of the import operation to an existing database the target database cannot contain any user-defined schema objects. Alternatively, a new database can be created by the import action when the authenticated user has [create database permissions](../../t-sql/statements/create-database-transact-sql.md#permissions).  The Import action is part of the [database portability](sqlpackage.md#portability) functionality of SqlPackage.
 
 [!INCLUDE [entra-id](../../includes/entra-id-hard-coded.md)]
+
+SqlPackage doesn't require signed `.bacpac` files. If you choose to enforce a signed-artifact workflow, verify the file's signature against an approved signer before importing. SqlPackage doesn't perform this external verification. See [Secure SqlPackage output files](sqlpackage-secure-output-files.md).
 
 > [!NOTE]
 > SqlPackage import performs best for databases under 200GB. For larger databases, you may want to optimize the operation using properties available in this article and tips in [Troubleshooting with SqlPackage](./troubleshooting-issues-and-performance-with-sqlpackage.md) or alternatively achieve database portability through [data in parquet files](sqlpackage-with-data-in-parquet-files.md).

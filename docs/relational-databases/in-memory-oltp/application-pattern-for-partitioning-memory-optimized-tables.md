@@ -1,9 +1,9 @@
 ---
 title: Application Pattern for Partitioning Memory-Optimized Tables
 description: Learn about the In-Memory OLTP application design pattern that stores current, active data in a memory-optimized table and older data in a partitioned table.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 04/23/2026
 ms.service: sql
 ms.subservice: in-memory-oltp
@@ -81,6 +81,11 @@ GO
 ### Create a memory-optimized table for hot data
 
 This section creates the memory-optimized table that holds the latest data, which is mostly still hot data.
+
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE PartitionSample;

@@ -3,7 +3,7 @@ title: "HAVING (Transact-SQL)"
 description: "SELECT - HAVING (Transact-SQL)"
 author: VanMSFT
 ms.author: vanto
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 02/02/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -51,6 +51,11 @@ You can't use the **text**, **image**, and **ntext** data types in a `HAVING` cl
 ### A. Retrieve total for each sales order
 
 The following example uses a `HAVING` clause to retrieve the total for each `SalesOrderID` from the `SalesOrderDetail` table that exceeds `$100000.00`.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2025;

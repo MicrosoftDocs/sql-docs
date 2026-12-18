@@ -1,8 +1,8 @@
 ---
 title: "Lock:Deadlock Event Class"
 description: "Lock:Deadlock Event Class"
-author: rwestMSFT
-ms.author: randolphwest
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: supportability

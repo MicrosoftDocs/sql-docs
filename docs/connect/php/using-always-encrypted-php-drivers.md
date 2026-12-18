@@ -1,359 +1,499 @@
 ---
-title: Using Always Encrypted
-description: Learn how to use Always Encrypted with the PHP Drivers for SQL Server to protect sensitive data in your application.
+title: "Using Always Encrypted with the PHP Drivers for SQL Server"
+description: "Enable Always Encrypted in SQLSRV and PDO_SQLSRV, insert and query encrypted columns, choose a column master key store, and troubleshoot encryption errors."
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sumitsar, jathakkar
-ms.date: 09/15/2026
+ms.date: 12/06/2026
 ms.service: sql
 ms.subservice: connectivity
-ms.topic: concept-article
+ms.topic: how-to
+ai-usage: ai-assisted
+helpviewer_keywords:
+  - "Always Encrypted, PHP drivers"
+  - "ColumnEncryption, PHP driver"
+  - "KeyStoreAuthentication, PHP driver"
 ---
-# Using Always Encrypted with the PHP Drivers for SQL Server
+# Use Always Encrypted with the PHP drivers
+
+<a id="using-always-encrypted-with-the-php-drivers-for-sql-server"></a>
 
 [!INCLUDE[Driver_PHP_Download](../../includes/driver_php_download.md)]
 
-## Applicable to
+<a id="applicable-to"></a>
+<a id="introduction"></a>
 
-- Microsoft Drivers 5.2 for PHP for SQL Server
+[Always Encrypted](../../relational-databases/security/encryption/always-encrypted-database-engine.md) keeps sensitive column values encrypted in the database and decrypts them only in the client. The database never sees the plaintext values or the keys that decrypt them, as long as the client encrypts every sensitive parameter. The client relies on encryption metadata from the server to decide which parameters to encrypt. ODBC can force a parameter's encryption through the `SQL_CA_SS_FORCE_ENCRYPT` descriptor field, but the PHP extensions don't set it in version 5.14.0. A compromised server that returns no encryption metadata for a parameter receives that value in plaintext. For more information, see [Force column encryption](../odbc/using-always-encrypted-with-the-odbc-driver.md#force-column-encryption).
 
-## Introduction
+The Microsoft ODBC Driver for SQL Server does the encryption and decryption. The SQLSRV extension and the PDO_SQLSRV driver for PHP Data Objects (PDO) turn it on, describe parameters so ODBC can encrypt them, and pass Azure Key Vault credentials to ODBC. This article covers what each extension adds and where it differs from ODBC.
 
-This article provides information on how to develop PHP applications using [Always Encrypted (Database Engine)](../../relational-databases/security/encryption/always-encrypted-database-engine.md) and the [PHP Drivers for SQL Server](Microsoft-php-driver-for-sql-server.md).
+| Requirement | Version |
+| --- | --- |
+| Microsoft Drivers for PHP for SQL Server | Current version. This article was verified against 5.14.0. |
+| Microsoft ODBC Driver for SQL Server | ODBC Driver 18, which the examples use. ODBC Driver 17 also supports Always Encrypted. |
+| Database | A target that supports Always Encrypted. For more information, see [Check target support](#check-target-support). |
 
-Always Encrypted allows client applications to encrypt sensitive data and never reveal the data or the encryption keys to SQL Server or Azure SQL Database. An Always Encrypted enabled driver, such as the ODBC Driver for SQL Server, transparently encrypts and decrypts sensitive data in the client application. The driver automatically determines which query parameters correspond to sensitive database columns (protected using Always Encrypted), and encrypts the values of those parameters before passing the data to SQL Server or Azure SQL Database. Similarly, the driver transparently decrypts data retrieved from encrypted database columns in query results. For more information, see [Always Encrypted (Database Engine)](../../relational-databases/security/encryption/always-encrypted-database-engine.md). The PHP Drivers for SQL Server use the ODBC Driver for SQL Server to encrypt sensitive data.
+For secure enclaves, see [Always Encrypted with secure enclaves](always-encrypted-secure-enclaves.md).
 
-## Prerequisites
+## Quick reference
 
-- Configure Always Encrypted in your database. This configuration involves provisioning Always Encrypted keys and setting up encryption for selected database columns. If you don't already have a database with Always Encrypted configured, follow the directions in [Tutorial: Getting started with Always Encrypted](../../relational-databases/security/encryption/always-encrypted-tutorial-getting-started.md). In particular, your database should contain the metadata definitions for a Column Master Key (CMK), a Column Encryption Key (CEK), and a table containing one or more columns encrypted using that CEK.
-- Make sure ODBC Driver for SQL Server version 17 or higher is installed on your development machine. For details, see [ODBC Driver for SQL Server](../odbc/microsoft-odbc-driver-for-sql-server.md).
+Terms used in this article:
 
-## Enabling Always Encrypted in a PHP application
+- *Column master key (CMK)*: a key that protects column encryption keys. It stays in a key store outside the database, such as the Windows certificate store or Azure Key Vault. The database stores only its location.
+- *Column encryption key (CEK)*: the key that encrypts column data. The database stores it encrypted by the CMK.
+- *Deterministic encryption* gives the same ciphertext for the same value, so equality lookups work. *Randomized encryption* doesn't, so it allows no comparisons without a secure enclave.
 
-The easiest way to enable the encryption of parameters targeting the encrypted columns and the decryption of query results is by setting the value of the `ColumnEncryption` connection string keyword to `Enabled`. The following are examples of enabling Always Encrypted in the SQLSRV and PDO_SQLSRV drivers:
+To use Always Encrypted from PHP:
 
-SQLSRV:
+1. Create the keys and the encrypted column in the database, and grant the key metadata permissions.
+1. Give the PHP process access to the CMK.
+1. Connect with `'ColumnEncryption' => 'Enabled'` in the SQLSRV options array, or `ColumnEncryption=Enabled` in the PDO_SQLSRV DSN.
+1. Send every value for an encrypted column as a bound parameter. With SQLSRV `sqlsrv_query()`, give each parameter its SQL type, for example `SQLSRV_SQLTYPE_CHAR(11)`. With PDO_SQLSRV, use `PDO::prepare()` and leave `PDO::ATTR_EMULATE_PREPARES` and `PDO::SQLSRV_ATTR_DIRECT_QUERY` off.
 
-```php
-$connectionInfo = array("Database"=>$databaseName, "UID"=>$uid, "PWD"=>$pwd, "ColumnEncryption"=>"Enabled");
-$conn = sqlsrv_connect($server, $connectionInfo);
-```
+A CMK in the Windows certificate store works only for PHP running on Windows. On Linux and macOS, use Azure Key Vault.
 
-PDO_SQLSRV:
+<a id="prerequisites"></a>
 
-```php
-$connectionInfo = "Database = $databaseName; ColumnEncryption = Enabled;";
-$conn = new PDO("sqlsrv:server = $server; $connectionInfo", $uid, $pwd);
-```
+## Prepare the database and keys
 
-Enabling Always Encrypted isn't sufficient for encryption or decryption to succeed; you also need to make sure that:
+Before a PHP application can read or write encrypted columns:
 
-- The application has the VIEW ANY COLUMN MASTER KEY DEFINITION and VIEW ANY COLUMN ENCRYPTION KEY DEFINITION database permissions, required to access the metadata about Always Encrypted keys in the database. For details, see [Database Permission](../../relational-databases/security/encryption/always-encrypted-database-engine.md#database-permissions).
-- The application can access the CMK that protects the CEKs for the queried encrypted columns. This requirement is dependent on the key store provider that stores the CMK. For more information, see [Working with Column Master Key Stores](#working-with-column-master-key-stores).
+1. Provision a column master key (CMK), a column encryption key (CEK), and at least one encrypted column. For the steps, see [Tutorial: Getting started with Always Encrypted](../../relational-databases/security/encryption/always-encrypted-tutorial-getting-started.md).
+1. Grant the application's database user `VIEW ANY COLUMN MASTER KEY DEFINITION` and `VIEW ANY COLUMN ENCRYPTION KEY DEFINITION`. ODBC needs them to read key metadata. For more information, see [Database permissions](../../relational-databases/security/encryption/always-encrypted-database-engine.md#database-permissions).
+1. Give the PHP process access to the CMK in its key store. For more information, see [Choose a column master key store](#choose-a-column-master-key-store).
 
-## Retrieving and modifying data in encrypted columns
-
-Once you enable Always Encrypted on a connection, you can use standard SQLSRV APIs (see [SQLSRV Driver API Reference](sqlsrv-driver-api-reference.md)) or PDO_SQLSRV APIs (see [PDO_SQLSRV Driver API Reference](pdo-sqlsrv-driver-reference.md)) to retrieve or modify data in encrypted database columns. Assuming your application has the required database permissions and can access the column master key, the driver encrypts any query parameters that target encrypted columns and decrypt data retrieved from encrypted columns, behaving transparently to the application as if the columns weren't encrypted.
-
-If Always Encrypted isn't enabled, queries with parameters that target encrypted columns fail. Data can still be retrieved from encrypted columns, as long as the query has no parameters targeting encrypted columns. However, the driver doesn't attempt any decryption and the application receives the binary encrypted data (as byte arrays).
-
-The following table summarizes the behavior of queries, depending on whether Always Encrypted is enabled or not:
-
-|Query characteristic|Always Encrypted is enabled and application can access the keys and key metadata|Always Encrypted is enabled and application can't access the keys or key metadata|Always Encrypted is disabled|
-|---|---|---|---|
-|Parameters targeting encrypted columns.|Parameter values are transparently encrypted.|Error|Error|
-|Retrieving data from encrypted columns, without parameters targeting encrypted columns.|Results from encrypted columns are transparently decrypted. The application receives plaintext column values. |Error|Results from encrypted columns aren't decrypted. The application receives encrypted values as byte arrays.|
-
-The following examples illustrate retrieving and modifying data in encrypted columns. The examples assume a table with the following schema. The SSN and BirthDate columns are encrypted.
+The examples in this article use this table. Replace `CEK1` with the name of your column encryption key.
 
 ```sql
-CREATE TABLE [dbo].[Patients](
- [PatientId] [int] IDENTITY(1,1),
- [SSN] [char](11) COLLATE Latin1_General_BIN2
- ENCRYPTED WITH (ENCRYPTION_TYPE = DETERMINISTIC,
- ALGORITHM = 'AEAD_AES_256_CBC_HMAC_SHA_256',
- COLUMN_ENCRYPTION_KEY = CEK1) NOT NULL,
- [FirstName] [nvarchar](50) NULL,
- [LastName] [nvarchar](50) NULL,
- [BirthDate] [date]
- ENCRYPTED WITH (ENCRYPTION_TYPE = RANDOMIZED,
- ALGORITHM = 'AEAD_AES_256_CBC_HMAC_SHA_256',
- COLUMN_ENCRYPTION_KEY = CEK1) NOT NULL
- PRIMARY KEY CLUSTERED ([PatientId] ASC) ON [PRIMARY])
- GO
+CREATE TABLE dbo.Patients (
+    PatientId int IDENTITY(1, 1) PRIMARY KEY,
+    SSN char(11) COLLATE Latin1_General_BIN2
+        ENCRYPTED WITH (COLUMN_ENCRYPTION_KEY = CEK1,
+            ENCRYPTION_TYPE = DETERMINISTIC,
+            ALGORITHM = 'AEAD_AES_256_CBC_HMAC_SHA_256') NOT NULL,
+    FirstName nvarchar(50)
+        ENCRYPTED WITH (COLUMN_ENCRYPTION_KEY = CEK1,
+            ENCRYPTION_TYPE = RANDOMIZED,
+            ALGORITHM = 'AEAD_AES_256_CBC_HMAC_SHA_256') NULL,
+    LastName nvarchar(50) NULL,
+    BirthDate date
+        ENCRYPTED WITH (COLUMN_ENCRYPTION_KEY = CEK1,
+            ENCRYPTION_TYPE = RANDOMIZED,
+            ALGORITHM = 'AEAD_AES_256_CBC_HMAC_SHA_256') NOT NULL
+);
 ```
 
-### Data insertion example
+`SSN` uses deterministic encryption, so you can filter it with `=`. `FirstName` and `BirthDate` use randomized encryption, so you can read and write them but not filter them. `LastName` isn't encrypted.
 
-The following examples demonstrate how to use the SQLSRV and PDO_SQLSRV drivers to insert a row into the Patient table. Note the following points:
+<a id="enabling-always-encrypted-in-a-php-application"></a>
 
-- There's nothing specific to encryption in the sample code. The driver automatically detects and encrypts the values of the SSN and BirthDate parameters, which target encrypted columns. This mechanism makes encryption transparent to the application.
-- The values inserted into database columns, including the encrypted columns, are passed as bound parameters. While using parameters is optional when sending values to non-encrypted columns (although it's highly recommended because it helps prevent SQL injection), it's required for values targeting encrypted columns. If the values inserted in the SSN or BirthDate columns were passed as literals embedded in the query statement, the query would fail because the driver doesn't attempt to encrypt or otherwise process literals in queries. As a result, the server would reject them as incompatible with the encrypted columns.
-- When inserting values using bind parameters, a SQL type that is identical to the data type of the target column or whose conversion to the data type of the target column is supported must be passed to the database. This requirement is because Always Encrypted supports few type conversions (for details, see [Always Encrypted (Database Engine)](../../relational-databases/security/encryption/always-encrypted-database-engine.md)). The two PHP drivers, SQLSRV and PDO_SQLSRV, each has a mechanism to help the user determine the SQL type of the value. As such, the user doesn't have to provide the SQL type explicitly.
-  - For the SQLSRV driver, the user has two options:
-    - Rely on the PHP driver to determine and set the right SQL type. In this case, the user must use `sqlsrv_prepare` and `sqlsrv_execute` to execute a parameterized query.
-    - Set the SQL type explicitly.
-  - For the PDO_SQLSRV driver, the user can't explicitly set the SQL type of a parameter. The PDO_SQLSRV driver automatically helps the user determine the SQL type when binding a parameter.
-- For the drivers to determine the SQL type, some limitations apply:
-  - SQLSRV Driver:
-    - If the user wants the driver to determine the SQL types for the encrypted columns, the user must use `sqlsrv_prepare` and `sqlsrv_execute`.
-    - If `sqlsrv_query` is preferred, the user is responsible for specifying the SQL types for all parameters. The specified SQL type must include the string length for string types, and the scale and precision for decimal types.
-  - PDO_SQLSRV Driver:
-    - The statement attribute `PDO::SQLSRV_ATTR_DIRECT_QUERY` isn't supported in a parameterized query.
-    - The statement attribute `PDO::ATTR_EMULATE_PREPARES` isn't supported in a parameterized query.
+## Turn on Always Encrypted
 
-SQLSRV driver and [sqlsrv_prepare](sqlsrv-prepare.md):
+Set `ColumnEncryption` to `Enabled` in the SQLSRV connection options array or the PDO_SQLSRV data source name (DSN).
+
+| Option | SQLSRV | PDO_SQLSRV | Behavior |
+| --- | --- | --- | --- |
+| `ColumnEncryption` | `'ColumnEncryption' => 'Enabled'` in the options array | `ColumnEncryption=Enabled` in the DSN | `Enabled` turns on encryption and decryption. `Disabled` or omitting the option turns it off. |
+| `KeyStoreAuthentication` | Options array | DSN | Azure Key Vault only. `KeyVaultPassword` or `KeyVaultClientSecret`. |
+| `KeyStorePrincipalId` | Options array | DSN | Azure Key Vault only. A Microsoft Entra user name or application client ID. |
+| `KeyStoreSecret` | Options array | DSN | Azure Key Vault only. The password or client secret. |
+
+The extensions treat any `ColumnEncryption` value other than `Disabled`, compared without case, as enabled. They pass the value to ODBC as written. ODBC accepts `Enabled`, `Disabled`, or an attestation value for secure enclaves. For more information, see `column_encryption_set_func` in [core_conn.cpp](https://github.com/microsoft/msphpsql/blob/v5.14.0/source/shared/core_conn.cpp).
+
+The extensions don't support Always Encrypted per statement. The setting applies to every statement on the connection.
+
+<a id="retrieving-and-modifying-data-in-encrypted-columns"></a>
+
+## How queries behave
+
+With Always Encrypted on, ODBC calls [sys.sp_describe_parameter_encryption](../../relational-databases/system-stored-procedures/sp-describe-parameter-encryption-transact-sql.md) for each parameterized query, encrypts the parameters that target encrypted columns, and decrypts encrypted columns in results. Your code uses the same SQLSRV and PDO_SQLSRV calls it uses for plaintext columns.
+
+| Query | Enabled, and the process can reach the keys | Enabled, but the process can't reach the keys and the CEK isn't cached | Disabled |
+| --- | --- | --- | --- |
+| Parameters that target encrypted columns | ODBC encrypts the values. | Error. | Error. |
+| Read encrypted columns | ODBC decrypts the values. | Error. | You get ciphertext as a binary string. |
+| Literal value compared with an encrypted column | Error. | Error. | Error. |
+
+Send every value that targets an encrypted column as a bound parameter. A literal such as `WHERE SSN = '987-65-4320'` fails with SQLSTATE `22018` and native error `206`, `Operand type clash`.
+
+### SQLSRV parameters need SQL types with sqlsrv_query
+
+When Always Encrypted is enabled, `sqlsrv_query()` requires a SQL type for every parameter. Without one, it fails with IMSSP error `-63`, `Must specify the SQL type for each parameter in a parameterized query when using sqlsrv_query in a column encryption enabled connection.`
+
+`sqlsrv_prepare()` doesn't need SQL types. When Always Encrypted is enabled, the extension calls [SQLDescribeParam](../../odbc/reference/syntax/sqldescribeparam-function.md) for each parameter after it prepares the statement and binds the parameter with the type, size, and precision that ODBC reports. ODBC answers from the metadata it already retrieved, so this step adds no round trip.
+
+Supply the column's exact type and size. For a **char(11)** column, use `SQLSRV_SQLTYPE_CHAR(11)`.
+
+### PDO_SQLSRV needs real prepared statements
+
+PDO_SQLSRV binds parameters through `PDO::prepare()` without SQL types. ODBC supplies the metadata. Two attributes are incompatible with Always Encrypted when a query has parameters:
+
+| Attribute | Error |
+| --- | --- |
+| `PDO::SQLSRV_ATTR_DIRECT_QUERY => true` | IMSSP `-81` |
+| `PDO::ATTR_EMULATE_PREPARES => true` | IMSSP `-82` |
+
+Input string declarations don't work with Always Encrypted. In version 5.14.0, a nonzero `PDO::SQLSRV_ATTR_DEFAULT_STR_LENGTH` on the connection makes `PDO::prepare()` and `PDO::query()` fail with IMSSP `-109`, even for a statement without parameters. If an existing connection sets it, set it back to `0` before you create statements. Explicit input string declarations on a bound parameter aren't supported either. For more information, see [Declare input string types and lengths](pdo-input-string-declarations.md).
+
+## Run the examples
+
+Each example connects with Always Encrypted enabled. It deletes any earlier row with the example's SSN, inserts one row, reads it back by SSN, and prints the decrypted values. Running it again gives the same output.
+
+### Prepare the PHP process
+
+1. Install a supported [PHP extension and ODBC Driver 18](system-requirements-for-the-php-sql-driver.md). Verify `sqlsrv`, or `PDO` and `pdo_sqlsrv`, in the process that runs the program. For more information, see [Load the drivers](loading-the-php-sql-driver.md).
+1. Use a dedicated test database. The examples delete and insert rows in `dbo.Patients`, so don't run them against a production table with that name.
+1. Create the `dbo.Patients` table from [Prepare the database and keys](#prepare-the-database-and-keys).
+1. Grant the database user `SELECT`, `INSERT`, and `DELETE` on `dbo.Patients`, plus the two key metadata permissions.
+1. Make the CMK available to the PHP process. With the Windows certificate store, the certificate and its private key must be in the store location named in the CMK's key path, for the account that runs PHP.
+1. Supply these variables through protected configuration in the PHP process's environment.
+
+| Variable | Value |
+| --- | --- |
+| `SQL_SERVER` | `<server>,<port>`. Use a host name covered by the server's certificate. |
+| `SQL_DATABASE` | `<database>`, the database that contains `dbo.Patients`. |
+| `SQL_USER` | `<user_id>`, a SQL login or contained database user. |
+| `SQL_PASSWORD` | The password, from your secret store or protected host configuration. |
+| `SQL_HOST_NAME_IN_CERTIFICATE` | Optional. The certificate name to expect when it differs from the name in `SQL_SERVER`. |
+
+These examples use SQL authentication so that they run against SQL Server. For Azure SQL Database and Azure SQL Managed Instance, prefer [Microsoft Entra authentication](azure-active-directory.md). The Always Encrypted options are the same.
+
+Don't copy angle-bracket placeholders literally. Don't place passwords in source control, a command-line argument, or diagnostic output. The programs escape the database and credential values once for ODBC connection syntax: they double closing braces and enclose each value in braces. Run the examples with `-d zend.exception_ignore_args=1` so exception traces omit function arguments, including credentials.
+
+<a id="data-insertion-example"></a>
+<a id="plaintext-data-retrieval-example"></a>
+
+### SQLSRV Always Encrypted example
+
+Save this program as `ae-sqlsrv.php`. Run `php -d zend.exception_ignore_args=1 ae-sqlsrv.php`.
 
 ```php
-// insertion into encrypted columns must use a parameterized query
-$query = "INSERT INTO [dbo].[Patients] ([SSN], [FirstName], [LastName], [BirthDate]) VALUES (?, ?, ?, ?)";
-$ssn = "987-65-4320";
-$firstName = "Catherine";
-$lastName = "Abel;
-$birthDate = "1996-10-19";
-$params = array($ssn, $firstName, $lastName, $birthDate);
-// during sqlsrv_prepare, the driver determines the SQL types for each parameter and pass them to SQL Server
-$stmt = sqlsrv_prepare($conn, $query, $params);
-sqlsrv_execute($stmt);
+<?php
+$config = [];
+foreach (['SQL_SERVER', 'SQL_DATABASE', 'SQL_USER', 'SQL_PASSWORD'] as $name) {
+    $value = getenv($name);
+    if ($value === false || $value === '') {
+        throw new RuntimeException("Set $name before running this example.");
+    }
+    $config[$name] = $value;
+}
+$escape = static fn(string $value): string => '{' . str_replace('}', '}}', $value) . '}';
+$options = [
+    'Driver' => 'ODBC Driver 18 for SQL Server',
+    'Database' => $escape($config['SQL_DATABASE']),
+    'UID' => $escape($config['SQL_USER']),
+    'PWD' => $escape($config['SQL_PASSWORD']),
+    'Encrypt' => true,
+    'TrustServerCertificate' => false,
+    'LoginTimeout' => 30,
+    'CharacterSet' => 'UTF-8',
+    'ReturnDatesAsStrings' => true,
+    'ColumnEncryption' => 'Enabled',
+];
+$hostName = getenv('SQL_HOST_NAME_IN_CERTIFICATE');
+if ($hostName !== false && $hostName !== '') {
+    $options['HostNameInCertificate'] = $hostName;
+}
+$conn = sqlsrv_connect($config['SQL_SERVER'], $options);
+if ($conn === false) {
+    throw new RuntimeException(print_r(sqlsrv_errors(), true));
+}
+
+$ssn = '987-65-4321';
+$ssnParam = [$ssn, SQLSRV_PARAM_IN, null, SQLSRV_SQLTYPE_CHAR(11)];
+$run = static function (string $sql, array $params) use ($conn) {
+    $stmt = sqlsrv_query($conn, $sql, $params);
+    if ($stmt === false) {
+        throw new RuntimeException(print_r(sqlsrv_errors(), true));
+    }
+    return $stmt;
+};
+
+$stmt = null;
+try {
+    sqlsrv_free_stmt($run('DELETE FROM dbo.Patients WHERE SSN = ?', [$ssnParam]));
+    sqlsrv_free_stmt($run(
+        'INSERT INTO dbo.Patients (SSN, FirstName, LastName, BirthDate) VALUES (?, ?, ?, ?)',
+        [
+            $ssnParam,
+            ['Ken', SQLSRV_PARAM_IN, null, SQLSRV_SQLTYPE_NVARCHAR(50)],
+            ['Sánchez', SQLSRV_PARAM_IN, null, SQLSRV_SQLTYPE_NVARCHAR(50)],
+            ['1969-01-29', SQLSRV_PARAM_IN, null, SQLSRV_SQLTYPE_DATE],
+        ]
+    ));
+
+    $stmt = $run(
+        'SELECT SSN, FirstName, LastName, BirthDate FROM dbo.Patients WHERE SSN = ?',
+        [$ssnParam]
+    );
+    $rows = 0;
+    while (($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) !== null) {
+        if ($row === false) {
+            throw new RuntimeException(print_r(sqlsrv_errors(), true));
+        }
+        $rows++;
+        printf("%s %s %s %s\n", $row['SSN'], $row['FirstName'], $row['LastName'], $row['BirthDate']);
+    }
+    echo "Rows: $rows", PHP_EOL;
+} finally {
+    if (is_resource($stmt)) {
+        sqlsrv_free_stmt($stmt);
+    }
+    sqlsrv_close($conn);
+}
 ```
 
-SQLSRV driver and [sqlsrv_query](sqlsrv-query.md):
+### PDO_SQLSRV Always Encrypted example
+
+Save this separate program as `ae-pdo.php`. Run `php -d zend.exception_ignore_args=1 ae-pdo.php`.
 
 ```php
-// insertion into encrypted columns must use a parameterized query
-$query = "INSERT INTO [dbo].[Patients] ([SSN], [FirstName], [LastName], [BirthDate]) VALUES (?, ?, ?, ?)";
-$ssn = "987-65-4320";
-$firstName = "Catherine";
-$lastName = "Abel";
-$birthDate = "1996-10-19";
-// need to provide the SQL types for ALL parameters
-// note the SQL types (including the string length) have to be the same at the column definition
-$params = array(array(&$ssn, null, null, SQLSRV_SQLTYPE_CHAR(11)),
-                array(&$firstName, null, null, SQLSRV_SQLTYPE_NVARCHAR(50)),
-                array(&$lastName, null, null, SQLSRV_SQLTYPE_NVARCHAR(50)),
-                array(&$birthDate, null, null, SQLSRV_SQLTYPE_DATE));
-sqlsrv_query($conn, $query, $params);
+<?php
+$config = [];
+foreach (['SQL_SERVER', 'SQL_DATABASE', 'SQL_USER', 'SQL_PASSWORD'] as $name) {
+    $value = getenv($name);
+    if ($value === false || $value === '') {
+        throw new RuntimeException("Set $name before running this example.");
+    }
+    $config[$name] = $value;
+}
+$escape = static fn(string $value): string => '{' . str_replace('}', '}}', $value) . '}';
+$dsn = 'sqlsrv:Server=' . $config['SQL_SERVER']
+    . ';Database=' . $escape($config['SQL_DATABASE'])
+    . ';Driver={ODBC Driver 18 for SQL Server}'
+    . ';Encrypt=yes;TrustServerCertificate=no;LoginTimeout=30'
+    . ';ColumnEncryption=Enabled';
+$hostName = getenv('SQL_HOST_NAME_IN_CERTIFICATE');
+if ($hostName !== false && $hostName !== '') {
+    $dsn .= ';HostNameInCertificate=' . $escape($hostName);
+}
+$pdo = new PDO(
+    $dsn,
+    $escape($config['SQL_USER']),
+    $escape($config['SQL_PASSWORD']),
+    [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::SQLSRV_ATTR_ENCODING => PDO::SQLSRV_ENCODING_UTF8,
+    ]
+);
+
+$ssn = '987-65-4322';
+$stmt = null;
+try {
+    $stmt = $pdo->prepare('DELETE FROM dbo.Patients WHERE SSN = ?');
+    $stmt->execute([$ssn]);
+
+    $stmt = $pdo->prepare(
+        'INSERT INTO dbo.Patients (SSN, FirstName, LastName, BirthDate) VALUES (?, ?, ?, ?)'
+    );
+    $stmt->execute([$ssn, 'Ken', 'Sánchez', '1969-01-29']);
+
+    $stmt = $pdo->prepare(
+        'SELECT SSN, FirstName, LastName, BirthDate FROM dbo.Patients WHERE SSN = ?'
+    );
+    $stmt->execute([$ssn]);
+    $rows = 0;
+    while (($row = $stmt->fetch(PDO::FETCH_ASSOC)) !== false) {
+        $rows++;
+        printf("%s %s %s %s\n", $row['SSN'], $row['FirstName'], $row['LastName'], $row['BirthDate']);
+    }
+    echo "Rows: $rows", PHP_EOL;
+} finally {
+    $stmt = null;
+    $pdo = null;
+}
 ```
 
-PDO_SQLSRV driver and [PDO::prepare](pdo-prepare.md):
+### Check the results
 
-```php
-// insertion into encrypted columns must use a parameterized query
-$query = "INSERT INTO [dbo].[Patients] ([SSN], [FirstName], [LastName], [BirthDate]) VALUES (?, ?, ?, ?)";
-$ssn = "987-65-4320";
-$firstName = "Catherine";
-$lastName = "Able";
-$birthDate = "1996-10-19";
-// during PDO::prepare, the driver determines the SQL types for each parameter and pass them to SQL Server
-$stmt = $conn->prepare($query);
-$stmt->bindParam(1, $ssn);
-$stmt->bindParam(2, $firstName);
-$stmt->bindParam(3, $lastName);
-$stmt->bindParam(4, $birthDate);
-$stmt->execute();
+The SQLSRV program prints:
+
+```output
+987-65-4321 Ken Sánchez 1969-01-29
+Rows: 1
 ```
 
-### Plaintext data retrieval example
+The PDO_SQLSRV program prints:
 
-The following examples demonstrate filtering data based on encrypted values, and retrieving plaintext data from encrypted columns using the SQLSRV and PDO_SQLSRV drivers. Note the following points:
-
-- The value used in the WHERE clause to filter on the SSN column needs to be passed using bind parameter, so that the driver can transparently encrypt it before sending it to the server.
-- When executing a query  with bound parameters, the PHP drivers automatically determines the SQL type for the user unless the user explicitly specifies the SQL type when using the SQLSRV driver.
-- All values printed by the program are in plaintext, since the driver transparently decrypts the data retrieved from the SSN and BirthDate columns.
-
-> [!NOTE]
-> Queries can perform equality comparisons on encrypted columns only if the encryption is [deterministic](../../relational-databases/security/encryption/always-encrypted-database-engine.md#selecting--deterministic-or-randomized-encryption).
-
-SQLSRV:
-
-```php
-// since SSN is an encrypted column, need to pass the value in the WHERE clause through bind parameter
-$query = "SELECT [SSN], [FirstName], [LastName], [BirthDate] FROM [dbo].[Patients] WHERE [SSN] = ?";
-$ssn = "987-65-4320";
-$stmt = sqlsrv_prepare($conn, $query, array(&$ssn));
-// during sqlsrv_execute, the driver encrypts the ssn value and passes it to the database
-sqlsrv_execute($stmt);
-// fetch like usual
-$row = sqlsrv_fetch_array($stmt);
+```output
+987-65-4322 Ken Sánchez 1969-01-29
+Rows: 1
 ```
 
-PDO_SQLSRV:
+Both programs send `Sánchez` as UTF-8 and read it back as UTF-8. The SQLSRV program sets `ReturnDatesAsStrings` so that `BirthDate` is a string. Without it, SQLSRV returns the date as `DateTime`. PDO_SQLSRV returns the date as a string.
 
-```php
-// since SSN is an encrypted column, need to pass the value in the WHERE clause through bind parameter
-$query = "SELECT [SSN], [FirstName], [LastName], [BirthDate] FROM [dbo].[Patients] WHERE [SSN] = ?";
-$ssn = "987-65-4320";
-$stmt = $conn->prepare($query);
-$stmt->bindParam(1, $ssn);
-// during PDOStatement::execute, the driver encrypts the ssn value and passes it to the database
-$stmt->execute();
-// fetch like usual
-$row = $stmt->fetch();
-```
+If the CMK isn't reachable from the PHP process and ODBC hasn't cached the plaintext CEK, the first statement that touches an encrypted column fails. ODBC caches plaintext CEKs for the whole driver, not per connection, for two hours by default, so revoking access to the key store doesn't stop decryption in a process that already holds the CEK. For more information, see [Column encryption key caching](../odbc/using-always-encrypted-with-the-odbc-driver.md#column-encryption-key-caching). On Linux and macOS with a CMK in the Windows certificate store, the error is SQLSTATE `CE200`, `Keystore provider MSSQL_CERTIFICATE_STORE not found`.
 
-### Ciphertext data retrieval example
+The SQLSRV program releases its statement and connection in its `finally` block. The PDO_SQLSRV program releases them by clearing the last references.
 
-If Always Encrypted isn't enabled, a query can still retrieve data from encrypted columns, as long as the query has no parameters targeting encrypted columns.
+<a id="ciphertext-data-retrieval-example"></a>
 
-The following examples illustrate retrieving binary encrypted data from encrypted columns using the SQLSRV and PDO_SQLSRV drivers. Note the following points:
+## Read ciphertext with Always Encrypted off
 
-- As Always Encrypted isn't enabled in the connection string, the query returns encrypted values of SSN and BirthDate as byte arrays (the program converts the values to strings).
-- A query retrieving data from encrypted columns with Always Encrypted disabled can have parameters, as long as none of the parameters target an encrypted column. The following query filters by LastName, which isn't encrypted in the database. If the query filters by SSN or BirthDate, the query would fail.
+With `ColumnEncryption` set to `Disabled` or omitted, a query without parameters on encrypted columns still runs. The driver doesn't decrypt, and each encrypted value arrives as a binary string. For the `dbo.Patients` table, each encrypted value was 65 bytes and began with byte `0x01`. SQLSRV reports the field type as `SQL_VARBINARY` (`-3`) in `sqlsrv_field_metadata()`. Plaintext columns read normally.
 
-SQLSRV:
+Use this to confirm that a column is encrypted in the database. Don't use it to move ciphertext between databases. For that, see [Migrate data to or from columns using Always Encrypted with SQL Server Import and Export Wizard](../../relational-databases/security/encryption/always-encrypted-migrate-using-import-export-wizard.md).
 
-```php
-$query = "SELECT [SSN], [FirstName], [LastName], [BirthDate] FROM [dbo].[Patients] WHERE [LastName] = ?";
-$lastName = "Abel";
-$stmt = sqlsrv_prepare($conn, $query, array(&$lastName));
-sqlsrv_execute($stmt);
-$row = sqlsrv_fetch_array($stmt);
-```
+<a id="avoiding-common-problems-when-querying-encrypted-columns"></a>
+<a id="unsupported-data-type-conversion-errors"></a>
+<a id="errors-due-to-passing-plaintext-instead-of-encrypted-values"></a>
 
-PDO_SQLSRV:
+## Troubleshoot Always Encrypted
 
-```php
-$query = "SELECT [SSN], [FirstName], [LastName], [BirthDate] FROM [dbo].[Patients] WHERE [LastName] = ?";
-$lastName = "Abel";
-$stmt = $conn->prepare($query);
-$stmt->bindParam(1, $lastName);
-$stmt->execute();
-$row = $stmt->fetch();
-```
+| Symptom | Cause and fix |
+| --- | --- |
+| IMSSP `-63`, `Must specify the SQL type for each parameter` | SQLSRV only. `sqlsrv_query()` with parameters on an Always Encrypted connection. Supply the `SQLSRV_SQLTYPE_*` constant for every parameter, or use `sqlsrv_prepare()`. |
+| SQLSTATE `22018`, native error `206`, `Operand type clash` | A literal value is compared with or assigned to an encrypted column, or a parameter's type doesn't match the column. Send the value as a bound parameter. Always Encrypted supports only limited data type conversions. Use the column's exact type, length, precision, and scale to avoid unsupported conversions. |
+| SQLSTATE `42000`, native error `33277`, `Encryption scheme mismatch` | `LIKE` on a deterministic column, or `=` on a randomized column. Deterministic encryption supports equality only. Randomized encryption supports no comparison. For richer queries, see [Always Encrypted with secure enclaves](always-encrypted-secure-enclaves.md). |
+| SQLSTATE `CE200`, `Keystore provider MSSQL_CERTIFICATE_STORE not found` | The CMK is in the Windows certificate store and the process runs on Linux or macOS. Store the CMK in Azure Key Vault. |
+| IMSSP `-110` (SQLSRV) or `-85` (PDO_SQLSRV), `Invalid option for the KeyStoreAuthentication keyword` | `KeyStoreAuthentication` isn't `KeyVaultPassword` or `KeyVaultClientSecret`. |
+| IMSSP `-111` (SQLSRV) or `-86` (PDO_SQLSRV), `The authentication method for Azure Key Vault is missing` | `KeyStorePrincipalId` or `KeyStoreSecret` is set without `KeyStoreAuthentication`. |
+| IMSSP `-81` or `-82` | PDO_SQLSRV only. `PDO::SQLSRV_ATTR_DIRECT_QUERY` or `PDO::ATTR_EMULATE_PREPARES` with parameters. Turn the attribute off. |
+| Encrypted columns return binary values | `ColumnEncryption` is missing or `Disabled`. Set it to `Enabled`. |
+| Valid Azure Key Vault options have no effect | `ColumnEncryption` is `Disabled`. The extensions don't configure Azure Key Vault when Always Encrypted is disabled. Invalid or empty key store option values still cause connection errors. |
 
-### Avoiding common problems when querying encrypted columns
+<a id="controlling-performance-impact-of-always-encrypted"></a>
+<a id="round-trips-to-retrieve-metadata-for-query-parameters"></a>
 
-This section describes common categories of errors when querying encrypted columns from PHP applications and a few guidelines on how to avoid them.
+## Performance
 
-#### Unsupported data type conversion errors
+Most of the cost of Always Encrypted is in the client:
 
-Always Encrypted supports few conversions for encrypted data types. See [Always Encrypted (Database Engine)](../../relational-databases/security/encryption/always-encrypted-database-engine.md) for the detailed list of supported type conversions. Do the following to avoid data type conversion errors:
+- ODBC makes one extra round trip per parameterized query to call `sys.sp_describe_parameter_encryption`. ODBC caches that metadata for prepared statements, so reusing a prepared statement avoids the round trip on later executions.
+- The SQLSRV and PDO_SQLSRV calls to `SQLDescribeParam` read metadata ODBC already holds. They don't add round trips.
+- ODBC calls the key store to decrypt a CEK the first time it needs that key.
 
-- When using the SQLSRV driver with `sqlsrv_prepare` and `sqlsrv_execute` the SQL type, along with the column size and the number of decimal digits of the parameter is automatically determined.
-- When using the PDO_SQLSRV driver to execute a query, the SQL type with the column size and the number of decimal digits of the parameter is also automatically determined
-- When using the SQLSRV driver with `sqlsrv_query` to execute a query:
-  - The SQL type of the parameter is either exactly the same as the type of the targeted column, or the conversion from the SQL type to the type of the column is supported.
-  - The precision and scale of the parameters targeting columns of the `decimal` and `numeric` SQL Server data types is the same as the precision and scale configure for the target column.
-  - The precision of parameters targeting columns of `datetime2`, `datetimeoffset`, or `time` SQL Server data types isn't greater than the precision for the target column, in queries that modify the target column.
-- Don't use PDO_SQLSRV statement attributes `PDO::SQLSRV_ATTR_DIRECT_QUERY` or `PDO::ATTR_EMULATE_PREPARES` in a parameterized query
-
-#### Errors due to passing plaintext instead of encrypted values
-
-Any value that targets an encrypted column needs to be encrypted before being sent to the server. An attempt to insert, modify, or filter by a plaintext value on an encrypted column results in an error. To prevent such errors, make sure that:
-
-- Always Encrypted is enabled (in the connection string, set the `ColumnEncryption` keyword to `Enabled`).
-- You use bind parameter to send data targeting encrypted columns. The following example shows a query that incorrectly filters by a literal/constant on an encrypted column (SSN):
-
-```php
-$query = "SELECT [SSN], [FirstName], [LastName], [BirthDate] FROM [dbo].[Patients] WHERE SSN='987-65-4320'";
-```
-
-## Controlling performance impact of Always Encrypted
-
-Because Always Encrypted is a client-side encryption technology, most of the performance overhead is observed on the client side, not in the database. Apart from the cost of encryption and decryption operations, the other sources of performance overhead on the client side are:
-
-- Extra round-trips to the database to retrieve metadata for query parameters.
-- Calls to a column master key store to access a column master key.
-
-### Round-trips to retrieve metadata for query parameters
-
-If Always Encrypted is enabled for a connection, the ODBC Driver will, by default, call [sys.sp_describe_parameter_encryption](../../relational-databases/system-stored-procedures/sp-describe-parameter-encryption-transact-sql.md) for each parameterized query, passing the query statement (without any parameter values) to SQL Server. This stored procedure analyzes the query statement to find out if any parameters need to be encrypted, and if so, returns the encryption-related information for each parameter to allow the driver to encrypt them.
-
-Since the PHP drivers allow the user to bind a parameter in a prepared statement without providing the SQL type, when binding a parameter in an Always Encrypted enabled connection, the PHP Drivers call [SQLDescribeParam](../../odbc/reference/syntax/sqldescribeparam-function.md) on the parameter to get the SQL type, column size, and decimal digits. The metadata is then used to call [SQLBindParameter](../../odbc/reference/syntax/sqlbindparameter-function.md). These extra `SQLDescribeParam` calls don't require extra round-trips to the database as the ODBC Driver has already stored the information on the client side when `sys.sp_describe_parameter_encryption` was called.
-
-The preceding behaviors ensure a high level of transparency to the client application (and the application developer) doesn't need to be aware of which queries access encrypted columns, as long as the values targeting encrypted columns are passed to the driver in parameters.
-
-Unlike the ODBC Driver for SQL Server, enabling Always Encrypted at the statement/query-level isn't yet supported in the PHP drivers.
+To reduce the cost, prepare statements you run more than once and reuse them. For more information, see [Controlling the performance impact of Always Encrypted](../odbc/using-always-encrypted-with-the-odbc-driver.md#controlling-the-performance-impact-of-always-encrypted) in the ODBC article.
 
 ### Column encryption key caching
 
-To reduce the number of calls to a column master key store to decrypt column encryption keys (CEK), the driver caches the plaintext CEKs in memory. After receiving the encrypted CEK (ECEK) from database metadata, the ODBC driver first tries to find the plaintext CEK corresponding to the encrypted key value in the cache. The driver calls the key store containing the CMK only if it can't find the corresponding plaintext CEK in the cache.
+ODBC caches decrypted CEKs in memory, globally for the driver, and evicts each entry after two hours by default. ODBC can change that time through the `SQL_COPT_SS_CEKCACHETTL` connection attribute. Neither PHP extension exposes that attribute, so PHP applications use the default.
 
-Note: In the ODBC Driver for SQL Server, the entries in the cache are evicted after a two-hour timeout. This behavior means that for a given ECEK, the driver contacts the key store only once during the lifetime of the application or every two hours, whichever is less.
+<a id="working-with-column-master-key-stores"></a>
 
-## Working with Column Master Key stores
+## Choose a column master key store
 
-To encrypt or decrypt data, the driver needs to obtain a CEK that is configured for the target column. CEKs are stored in encrypted form (ECEKs) in the database metadata. Each CEK has a corresponding CMK that was used to encrypt it. The [database metadata](../../t-sql/statements/create-column-master-key-transact-sql.md) doesn't store the CMK itself; it only contains the name of the key store and information that the key store can use to locate the CMK.
+CEKs are stored encrypted in the database. ODBC reads the CMK's key store name and key path from the database metadata, then asks that key store to decrypt the CEK. The PHP extensions support two of the ODBC key store providers:
 
-To obtain the plaintext value of an ECEK, the driver first obtains the metadata about both the CEK and its corresponding CMK, and then it uses this information to contact the key store containing the CMK and requests it to decrypt the ECEK. The driver communicates with a key store using a key store provider.
+| Key store | Provider name | Windows | Linux | macOS |
+| --- | --- | --- | --- | --- |
+| Windows certificate store | `MSSQL_CERTIFICATE_STORE` | Yes | No | No |
+| Azure Key Vault | `AZURE_KEY_VAULT` | Yes | Yes | Yes |
 
-For Microsoft Driver 5.3.0 for PHP for SQL Server, only Windows Certificate Store Provider and Azure Key Vault are supported. The other Keystore Provider supported by the ODBC Driver (Custom Keystore Provider) isn't yet supported.
+The extensions don't support custom key store providers.
 
-### Using the Windows Certificate Store provider
+<a id="using-the-windows-certificate-store-provider"></a>
 
-The ODBC Driver for SQL Server on Windows includes a built-in column master key store provider for the Windows Certificate Store, named `MSSQL_CERTIFICATE_STORE`. (This provider isn't available on macOS or Linux.) With this provider, the CMK is stored locally on the client machine and no other configuration by the application is necessary to use it with the driver. However, the application must have access to the certificate and its private key in the store. For more information, see [Create and Store Column Master Keys (Always Encrypted)](../../relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted.md).
+### Use the Windows certificate store
 
-### Using Azure Key Vault
+The ODBC driver on Windows includes the `MSSQL_CERTIFICATE_STORE` provider. The application doesn't set any key store options. The certificate with its private key must be in the store named in the CMK path, `CurrentUser` or `LocalMachine`, and readable by the account that runs PHP. Under Internet Information Services (IIS), that account is the application pool identity. For more information, see [Create and store column master keys](../../relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted.md).
 
-Azure Key Vault offers a way to store encryption keys, passwords, and other secrets using Azure and can be used to store keys for Always Encrypted. The ODBC Driver for SQL Server (version 17 and higher) includes a built-in master key store provider for Azure Key Vault. The following connection options handle Azure Key Vault configuration: `KeyStoreAuthentication`, `KeyStorePrincipalId`, and `KeyStoreSecret`.
+<a id="using-azure-key-vault"></a>
 
-- `KeyStoreAuthentication` can take one of two possible string values: `KeyVaultPassword` and `KeyVaultClientSecret`. These values control what kind of authentication credentials are used with the other two keywords.
-- `KeyStorePrincipalId` takes a string representing an identifier for the account seeking to access the Azure Key Vault.
-  - If `KeyStoreAuthentication` is set to `KeyVaultPassword`, then `KeyStorePrincipalId` must be the name of a Microsoft Entra user.
-  - If `KeyStoreAuthentication` is set to `KeyVaultClientSecret`, then `KeyStorePrincipalId` must be an application client ID.
-- `KeyStoreSecret` takes a string representing a credential secret.
-  - If `KeyStoreAuthentication` is set to `KeyVaultPassword`, then `KeyStoreSecret` must be the user's password.
-  - If `KeyStoreAuthentication` is set to `KeyVaultClientSecret`, then `KeyStoreSecret` must be the application secret associated with the application client ID.
+### Use Azure Key Vault
 
-All three options must be present in the connection string to use Azure Key Vault. Also, `ColumnEncryption` must be set to `Enabled`. If `ColumnEncryption` is set to `Disabled` but the Azure Key Vault options are present, the script will continue without errors but no encryption will be performed.
+Use Azure Key Vault when the application runs on Linux or macOS, or when more than one computer needs the CMK. Set `ColumnEncryption=Enabled` and all three key store options:
 
-The following examples show how to connect to SQL Server using Azure Key Vault.
+| `KeyStoreAuthentication` | `KeyStorePrincipalId` | `KeyStoreSecret` |
+| --- | --- | --- |
+| `KeyVaultPassword` | A Microsoft Entra user principal name. | That user's password. |
+| `KeyVaultClientSecret` | An application client ID. | That application's client secret. |
 
-SQLSRV:
+The extensions accept only these two values. ODBC also supports `KeyVaultManagedIdentity` and `KeyVaultInteractive`, but the PHP extensions reject them with IMSSP `-110` or `-85`. The extensions don't add the key store options to the ODBC connection string. They pass them to the ODBC `AZURE_KEY_VAULT` provider through a connection attribute after the connection opens. For more information, see `load_azure_key_vault` in [core_conn.cpp](https://github.com/microsoft/msphpsql/blob/v5.14.0/source/shared/core_conn.cpp).
 
-Using a Microsoft Entra account:
+On Linux and macOS, ODBC needs `libcurl` to reach Azure Key Vault. For other ODBC requirements, see [Using the Azure Key Vault provider](../odbc/using-always-encrypted-with-the-odbc-driver.md#using-the-azure-key-vault-provider).
+
+Keep the key store secret out of source code, the same as a database password. To use Azure Key Vault with an application client ID and secret, set `AKV_CLIENT_ID` and `AKV_CLIENT_SECRET` in the PHP process's environment and add these lines to either example before it connects.
+
+The extensions copy the key store values to ODBC exactly as received. Don't escape them with braces. In a PDO_SQLSRV DSN, the parser keeps the braces as part of the value, so a braced secret reaches Azure Key Vault with the braces included. A PDO_SQLSRV DSN therefore can't carry a key store value that contains a semicolon or starts with `{`. The following code rejects those values. SQLSRV takes the values from the options array, but it rejects a key store value that contains an unpaired right brace (`}`) with IMSSP error `-4`, *An unescaped right brace (}) was found in option KeyStoreSecret.* Doubling the brace passes that check, but the extension then sends both braces to Azure Key Vault. SQLSRV therefore can't carry a key store value that contains a single `}`.
+
+SQLSRV, after `$options` is defined:
 
 ```php
-$connectionInfo = array("Database"=>$databaseName, "UID"=>$uid, "PWD"=>$pwd, "ColumnEncryption"=>"Enabled", "KeyStoreAuthentication"=>"KeyVaultPassword", "KeyStorePrincipalId"=>$MSEntraUsername, "KeyStoreSecret"=>$MSEntraPassword);
-$conn = sqlsrv_connect($server, $connectionInfo);
+foreach (['AKV_CLIENT_ID', 'AKV_CLIENT_SECRET'] as $name) {
+    $value = getenv($name);
+    if ($value === false || $value === '') {
+        throw new RuntimeException("Set $name before running this example.");
+    }
+    $config[$name] = $value;
+}
+$options['KeyStoreAuthentication'] = 'KeyVaultClientSecret';
+$options['KeyStorePrincipalId'] = $config['AKV_CLIENT_ID'];
+$options['KeyStoreSecret'] = $config['AKV_CLIENT_SECRET'];
 ```
 
-Using an Azure application client ID and secret:
+PDO_SQLSRV, after `$dsn` is defined:
 
 ```php
-$connectionInfo = array("Database"=>$databaseName, "UID"=>$uid, "PWD"=>$pwd, "ColumnEncryption"=>"Enabled", "KeyStoreAuthentication"=>"KeyVaultClientSecret", "KeyStorePrincipalId"=>$applicationClientID, "KeyStoreSecret"=>$applicationClientSecret);
-$conn = sqlsrv_connect($server, $connectionInfo);
-```
-
-PDO_SQLSRV:
-Using a Microsoft Entra account:
-
-```php
-$connectionInfo = "Database = $databaseName; ColumnEncryption = Enabled; KeyStoreAuthentication = KeyVaultPassword; KeyStorePrincipalId = $AADUsername; KeyStoreSecret = $AADPassword;";
-$conn = new PDO("sqlsrv:server = $server; $connectionInfo", $uid, $pwd);
-```
-
-Using an Azure application client ID and secret:
-
-```php
-$connectionInfo = "Database = $databaseName; ColumnEncryption = Enabled; KeyStoreAuthentication = KeyVaultClientSecret; KeyStorePrincipalId = $applicationClientID; KeyStoreSecret = $applicationClientSecret;";
-$conn = new PDO("sqlsrv:server = $server; $connectionInfo", $uid, $pwd);
+foreach (['AKV_CLIENT_ID', 'AKV_CLIENT_SECRET'] as $name) {
+    $value = getenv($name);
+    if ($value === false || $value === '') {
+        throw new RuntimeException("Set $name before running this example.");
+    }
+    if (str_contains($value, ';') || str_starts_with($value, '{')) {
+        throw new RuntimeException("$name can't be passed in a PDO_SQLSRV DSN.");
+    }
+    $config[$name] = $value;
+}
+$dsn .= ';KeyStoreAuthentication=KeyVaultClientSecret'
+    . ';KeyStorePrincipalId=' . $config['AKV_CLIENT_ID']
+    . ';KeyStoreSecret=' . $config['AKV_CLIENT_SECRET'];
 ```
 
 ## Limitations of the PHP drivers when using Always Encrypted
 
-SQLSRV and PDO_SQLSRV:
+Both extensions:
 
-- Linux/macOS don't support Windows Certificate Store Provider
-- Forcing parameter encryption
-- Enabling Always Encrypted at the statement level
-- When using the Always Encrypted feature and non-UTF8 locales on Linux and macOS (such as "en_US.ISO-8859-1"), inserting null data or an empty string into an encrypted char(n) column may not work unless Code Page 1252 has been installed on your system
+- Don't support the Windows certificate store on Linux or macOS. Use Azure Key Vault.
+- Don't support custom key store providers, or Azure Key Vault authentication by managed identity or interactive sign-in.
+- Don't support forced parameter encryption or Always Encrypted per statement.
+- Need an explicit column list in `INSERT` statements that target a table with an identity column. For more information, see msphpsql issue [#1050](https://github.com/microsoft/msphpsql/issues/1050).
+- On glibc-based Linux distributions, depend on the glibc CP1252 converter for **char** and **varchar** data in a code page 1252 collation, such as `Latin1_General_BIN2`. The ODBC driver uses the glibc `iconv` CP1252 module for this conversion in every locale, with or without Always Encrypted. If the module is missing, any statement that sends such a parameter fails with `Unicode conversion failed`. The glibc packages in Ubuntu 24.04 and Red Hat Enterprise Linux 9 include the module. Alpine Linux uses musl, whose `iconv` differs from glibc. For more information, see [Programming guidelines](../odbc/linux-mac/programming-guidelines.md).
 
 SQLSRV only:
 
-- Using `sqlsrv_query` for binding parameter without specifying the SQL type
-- Using `sqlsrv_prepare` for binding parameters in a batch of SQL statements
+- `sqlsrv_query()` with parameters needs a SQL type for each parameter.
+- `sqlsrv_prepare()` doesn't support parameters in a batch of statements.
 
 PDO_SQLSRV only:
 
-- `PDO::SQLSRV_ATTR_DIRECT_QUERY` statement attribute specified in a parameterized query
-- `PDO::ATTR_EMULATE_PREPARE` statement attribute specified in a parameterized query
-- binding parameters in a batch of SQL statements
+- Parameters in subqueries aren't supported with Always Encrypted, whether you use named or positional placeholders. The extension calls ODBC's `SQLDescribeParam` to get each parameter's metadata, and `SQLDescribeParam` can't describe a parameter inside a subquery. Rewrite the query without the parameterized subquery, for example with [EXCEPT](../../t-sql/language-elements/set-operators-except-and-intersect-transact-sql.md), or run it on a connection without `ColumnEncryption` when it doesn't touch encrypted columns. For more information, see msphpsql issue [#716](https://github.com/microsoft/msphpsql/issues/716).
+- `PDO::SQLSRV_ATTR_DIRECT_QUERY` and `PDO::ATTR_EMULATE_PREPARES` aren't supported with parameters.
+- Binding parameters in a batch of statements isn't supported.
 
-The PHP drivers also inherit the limitations imposed by the ODBC Driver for SQL Server and the database. See [Limitations of the ODBC driver when using Always Encrypted](../odbc/using-always-encrypted-with-the-odbc-driver.md) and [Always Encrypted limitations](../../relational-databases/security/encryption/always-encrypted-database-engine.md#limitations).
+The extensions also inherit the [ODBC driver limitations](../odbc/using-always-encrypted-with-the-odbc-driver.md#limitations-of-the-odbc-driver-when-using-always-encrypted) and the [Always Encrypted feature limitations](../../relational-databases/security/encryption/always-encrypted-database-engine.md#limitations).
+
+## Check target support
+
+| Target | Always Encrypted |
+| --- | --- |
+| SQL Server | Supported in all supported versions of SQL Server. |
+| Azure SQL Database | Supported. |
+| Azure SQL Managed Instance | Supported. |
+| Azure Synapse Analytics | Not supported. |
+| SQL database in Microsoft Fabric | Not supported. For more information, see [Limitations in SQL database in Fabric](/fabric/database/sql/limitations). |
+| Warehouse in Microsoft Fabric | Not supported. |
+
+For the SQL Server and Azure SQL targets, see the applies-to list in [CREATE COLUMN MASTER KEY](../../t-sql/statements/create-column-master-key-transact-sql.md).
+
+## Who owns each behavior
+
+| Behavior | Owner |
+| --- | --- |
+| Parsing `ColumnEncryption` and the key store options, and rejecting unsupported key store authentication | PHP extension. |
+| Requiring SQL types in `sqlsrv_query()`, and rejecting direct queries and emulated prepares | PHP extension. |
+| Describing parameters with `SQLDescribeParam` | PHP extension, answered by the ODBC driver. |
+| Encrypting parameters, decrypting results, parameter metadata round trips, and CEK caching | Microsoft ODBC Driver for SQL Server. |
+| Windows certificate store and Azure Key Vault providers | Microsoft ODBC Driver for SQL Server. |
+| Certificate and private key access | The operating system and the account that runs PHP. |
+| Key vault access policy and credentials | Azure Key Vault and Microsoft Entra ID. |
+| Which comparisons work on encrypted columns, and key metadata permissions | The SQL product. |
 
 ## Related content
 
-- [Programming Guide for the Microsoft Drivers for PHP for SQL Server](programming-guide-for-php-sql-driver.md)
-- [SQLSRV Driver API Reference](sqlsrv-driver-api-reference.md)
-- [PDO_SQLSRV Driver Reference](pdo-sqlsrv-driver-reference.md)
+- [Always Encrypted with secure enclaves](always-encrypted-secure-enclaves.md)
+- [Using Always Encrypted with the ODBC Driver for SQL Server](../odbc/using-always-encrypted-with-the-odbc-driver.md)
+- [Always Encrypted](../../relational-databases/security/encryption/always-encrypted-database-engine.md)
+- [Encryption and certificate validation from PHP](encryption-certificate-validation.md)
+- [Security considerations for the PHP drivers](security-considerations-for-php-sql-driver.md)
+- [Connection options](connection-options.md)

@@ -3,8 +3,8 @@ title: Try Azure SQL Managed Instance for Free
 description: Learn how to deploy Azure SQL Managed Instance for free.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: mathoma, randolphwest, vladiv, strrodic
-ms.date: 03/18/2026
+ms.reviewer: vladiv, strrodic
+ms.date: 12/08/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: service-overview
 ms.topic: how-to
@@ -16,7 +16,7 @@ monikerRange: "=azuresql || =azuresql-mi"
 # Try Azure SQL Managed Instance for free
 
 > [!div class="op_single_selector"]
-> - [Azure SQL Database](../database/free-offer.md?view=azuresql&preserve-view=true)
+> - [Azure SQL Database](../database/free-tier.md?view=azuresql&preserve-view=true)
 > - [Azure SQL Managed Instance](free-offer.md?view=azuresql&preserve-view=true)
 
 This article describes the free offer of [Azure SQL Managed Instance](sql-managed-instance-paas-overview.md), which provides a free instance with up to 500 databases, 720 vCore hours of compute, and 64 GB of storage for the first 12 months.
@@ -302,6 +302,7 @@ Additionally, the following limitations apply:
 - The offer is valid for 12 months from the day you activate the offer. You can apply it to only one instance at a time, per subscription.
 - After 12 months, the free SQL managed instance stops. If you don't upgrade the instance to a paid version within 30 days, the instance and all databases are deleted and no longer recoverable.
 - The following capabilities aren't supported: [Zone redundancy](high-availability-sla-local-zone-redundancy.md#zone-redundant-availability), [Failover groups](failover-group-sql-mi.md), [Long-term backup retention](../database/long-term-retention-overview.md), modifying the backup storage redundancy.
+- Free-offer instances support [stop and start](instance-stop-start-how-to.md) with single-database mode [Managed Instance links](managed-instance-link-configure-how-to-ssms.md) only, subject to the feature's other requirements. Stop and start isn't supported with multiple-database mode links.
 - You can only scale up and down within the free offer limits.
 - The free offer is available in all [regions that support Azure SQL Managed Instance](region-availability.md).
 - If you delete a free SQL managed instance, you delete all its databases and can't restore them.

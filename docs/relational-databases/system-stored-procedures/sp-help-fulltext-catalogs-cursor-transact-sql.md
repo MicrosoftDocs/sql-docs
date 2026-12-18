@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_help_fulltext_catalogs_cursor (Transact-SQL)"
 description: Uses a cursor to return the ID, name, root directory, status, and number of full-text indexed tables for the specified full-text catalog.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -68,6 +68,11 @@ Execute permissions default to the **public** role.
 ## Examples
 
 The following example returns information about the `Cat_Desc` full-text catalog.
+
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

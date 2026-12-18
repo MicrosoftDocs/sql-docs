@@ -1,9 +1,9 @@
 ---
 title: "COL_NAME (Transact-SQL)"
 description: "COL_NAME (Transact-SQL)"
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 08/07/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -69,6 +69,11 @@ For more information about obtaining table and column identification numbers, se
 ### A. Return names of first two columns in a table
 
 This example returns the name of the first two columns in the `Person.Person` table.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

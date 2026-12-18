@@ -2,15 +2,15 @@
 title: Prepare Environment for Link
 titleSuffix: Azure SQL Managed Instance
 description: Learn how to prepare your environment to create a link between SQL Server and Azure SQL Managed Instance.
-author: djordje-jeremic
-ms.author: djjeremi
-ms.reviewer: mathoma, danil, randolphwest
-ms.date: 09/28/2026
+author: danimir
+ms.author: danil
+ms.reviewer: vanto
+ms.date: 12/09/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: data-movement
 ms.topic: how-to
+ai-usage: ai-assisted
 ms.custom:
-  - ignite-2023
   - sfi-image-nochange
 ---
 
@@ -66,9 +66,7 @@ To prepare your SQL Server instance, you need to validate that:
 - You've [created a database master key](#create-a-database-master-key-in-the-master-database) in the `master` database.
 - You've [enabled the availability groups feature](#enable-availability-groups).
 - You've [added the proper trace flags](#enable-startup-trace-flags) at startup.
-- Your backups use [checksums](#use-backups-with-checksums).
-- You've enabled [accelerated database recovery](#enable-accelerated-database-recovery) if you're on SQL Server 2019 or later, and plan to use it on the target SQL managed instance.
-- You've enabled [Service Broker](#enable-service-broker) if you plan to use it on the target SQL managed instance.
+- You enabled [Service Broker](#prepare-databases-with-service-broker-disabled) if you plan to use it on the target SQL managed instance.
 
 You need to restart SQL Server for these changes to take effect.
 
@@ -113,7 +111,7 @@ SELECT * FROM sys.symmetric_keys WHERE name LIKE '%DatabaseMasterKey%';
 
 The link feature relies on the Always On availability groups feature, which is disabled by default when you first install SQL Server. For more information, see [Enable the Always On availability groups feature](/sql/database-engine/availability-groups/windows/enable-and-disable-always-on-availability-groups-sql-server).
 
-If you already have an Always On availability group with multiple databases, follow [Extend an Always On availability group to Azure SQL Managed Instance (preview)](managed-instance-link-extend-availability-group.md). This scenario requires specific cumulative updates and a separate opt-in on every SQL Server replica. Enabling Always On availability groups alone doesn't enable multiple-database link mode. Review the [supportability requirements](managed-instance-link-extend-availability-group.md#supportability) and [stored-procedure opt-in](managed-instance-link-extend-availability-group.md#enable-multiple-database-link-mode) before creating the link.
+To replicate multiple databases through one link, extend an existing Always On availability group or create a new one. For the workflow and supported SQL Server versions, editions, and cumulative updates, see [Extend an Always On availability group to Azure SQL Managed Instance](managed-instance-link-extend-availability-group.md). Multiple-database link mode must be enabled on every SQL Server replica. Enabling Always On availability groups alone doesn't enable this mode. Follow the [steps to enable multiple-database link mode](managed-instance-link-extend-availability-group.md#enable-multiple-database-link-mode) before creating the link.
 
 > [!NOTE]  
 > For SQL Server on Linux, see [Enable Always On availability groups](/sql/linux/sql-server-linux-create-availability-group#enable-the-availability-groups-feature).
@@ -181,10 +179,6 @@ To enable these trace flags at startup, use the following steps:
 
 For more information, see the [syntax to enable trace flags](/sql/t-sql/database-console-commands/dbcc-traceon-transact-sql).
 
-### Use backups with checksums
-
-When you create a link, the initial seeding between the primary and secondary replicas is done by taking a full backup of the database on the primary replica, transferring it to the secondary replica, and restoring it there. When you take the full backup, we recommend that you use the `WITH CHECKSUM` option to ensure that the backup is valid and doesn't have any corruption. For more information, see [BACKUP (Transact-SQL)](/sql/t-sql/statements/backup-transact-sql).
-
 ### Restart SQL Server and validate the configuration
 
 After you've ensured that you're on a supported version of SQL Server, enabled the Always On availability groups feature, and added your startup trace flags, restart your SQL Server instance to apply all of these changes:
@@ -216,7 +210,6 @@ Your SQL Server version should be one of the supported versions applied with the
 :::image type="content" source="media/managed-instance-link-preparation/ssms-results-expected-outcome.png" alt-text="Screenshot that shows the expected outcome in SSMS.":::
 
 
-[!INCLUDE [prepare-database-for-migration](../includes/sql-managed-instance/prepare-database-for-migration.md)]
  
 Before creating links, review [Prevent premature log truncation with trace flag 12381](managed-instance-link-troubleshoot-how-to.md#prevent-premature-log-truncation-with-trace-flag-12381), especially for large databases or many databases in multiple-database link mode. On supported builds, enable the flag before seeding, monitor SQL Server log growth and free disk space, and disable it when seeding finishes for all links being created.
 
@@ -301,18 +294,53 @@ The following lists the resources that should be added to your allow list:
 
 Follow the steps in the [Configure SSMS for government clouds](#configure-ssms-for-government-clouds) section to access the **Tools** interface in SQL Server Management Studio (SSMS) and identify the specific URLs for the resources within your cloud you need to add to your allow list.
 
+### Internet access for certificate-chain validation
+
+SQL Server must validate the certificate chain from SQL Managed Instance to accept replacement endpoint certificates when SQL Managed Instance automatically rotates them. If validation fails, authentication between SQL Server and SQL Managed Instance can fail and replication through the link can stop.
+
+Certificate-chain validation requires outbound internet connectivity from the SQL Server host so that host operating system services can retrieve certificate-chain information and perform certificate revocation checks. Connectivity between SQL Server and SQL Managed Instance alone doesn't provide this access. If your environment restricts outbound connections, work with your network administrator to allow access to the certificate-validation endpoints required by the SQL Managed Instance certificate chain.
+
+After importing the SQL Managed Instance endpoint certificate and Azure-trusted root certificates during link configuration, follow the applicable guidance in [Validate the certificate chain on SQL Server](managed-instance-link-best-practices.md#validate-the-certificate-chain-on-sql-server).
+
+If your environment doesn't allow the required internet access, you must periodically import the current replacement SQL Managed Instance endpoint certificate manually as previously imported certificates expire. For instructions, see [Get the certificate public key from SQL Managed Instance and import it to SQL Server](managed-instance-link-configure-how-to-scripts.md#get-the-certificate-public-key-from-sql-managed-instance-and-import-it-to-sql-server).
+
 ## Test network connectivity
 
 [!INCLUDE [azure-sql-managed-instance-link-check-network](../includes/sql-managed-instance/azure-sql-managed-instance-link-check-network.md)]
 
-## Migrate a certificate of a TDE-protected database (optional)
+## Prepare databases
 
-If you're linking a SQL Server database protected by Transparent Data Encryption (TDE) to a SQL managed instance, you must migrate the corresponding encryption certificate from the on-premises or Azure VM SQL Server instance to the SQL managed instance before using the link. For detailed steps, see [Migrate a certificate of a TDE-protected database to Azure SQL Managed Instance](tde-certificate-migrate.md).
+Before you configure the link, prepare your source databases.
 
-SQL Managed Instance databases that are encrypted with service-managed TDE keys can't be linked to SQL Server. You can only link an encrypted database to SQL Server if it was encrypted with a customer-managed key and the destination server has access to the same key used to encrypt the database. For more information, see [Set up SQL Server TDE with Azure Key Vault](/sql/relational-databases/security/encryption/setup-steps-for-extensible-key-management-using-the-azure-key-vault).
+### Configure databases to use full recovery model
 
-> [!NOTE]  
-> Azure Key Vault is supported by SQL Server on Linux starting with [Cumulative Update 14 for SQL Server 2022](/troubleshoot/sql/releases/sqlserver-2022/cumulativeupdate14).
+If SQL Server is your initial primary, each database you replicate through the link must use the full recovery model. If SQL Managed Instance is your initial primary, skip this step.
+
+Run the following Transact-SQL script on SQL Server for each database you want to replicate. Replace `<DatabaseName>` with the database name.
+
+```sql
+ALTER DATABASE [<DatabaseName>] SET RECOVERY FULL;
+GO
+```
+
+### Create full database backup
+
+If SQL Server is your initial primary, each database you replicate through the link must have at least one full backup. If SQL Managed Instance is your initial primary, skip this step because it takes backups automatically.
+
+Although `CHECKSUM` isn't required, it's highly recommended to help detect database corruption when taking the backup and reduce the risk of migrating a corrupt database.
+
+Run the following Transact-SQL script on SQL Server for each database you want to replicate. Replace `<DatabaseName>` with the database name and `<DiskPath>` with the full path and file name for the backup.
+
+```sql
+BACKUP DATABASE [<DatabaseName>]
+    TO DISK = N'<DiskPath>'
+    WITH CHECKSUM;
+GO
+```
+
+For more information, see [Create a full database backup](/sql/relational-databases/backup-restore/create-a-full-database-backup-sql-server).
+
+[!INCLUDE [prepare-database-for-migration](../includes/sql-managed-instance/prepare-database-for-migration.md)]
 
 ## Install SSMS
 

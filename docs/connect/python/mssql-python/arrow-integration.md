@@ -3,8 +3,8 @@ title: Use mssql-python with Apache Arrow
 description: Learn how to use Apache Arrow fetch methods in mssql-python for high-performance columnar data retrieval from Microsoft SQL and Azure SQL.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto, randolphwest
-ms.date: 08/28/2026
+ms.reviewer: vanto
+ms.date: 11/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -106,6 +106,8 @@ cursor.execute("SELECT COUNT(*) FROM Production.TransactionHistory")
 ```
 
 You can also call `reader.close()` directly. Calling it more than once is safe, and the `reader.closed` property reports whether you closed it.
+
+You can call `reader.close()` from another thread. If a fetch is running, `close()` cancels it and returns after the fetch stops. If no fetch is running, `close()` doesn't send a cancel request. Closing a reader from an earlier query doesn't affect a later query on the same cursor. Don't run queries on the same connection or cursor from more than one thread at a time.
 
 ## Common patterns
 
@@ -287,6 +289,12 @@ The method accepts the same options as `cursor.bulkcopy()`, including `batch_siz
 
 > [!NOTE]
 > Passing an Arrow source to `cursor.bulkcopy()` raises `TypeError` and directs you to `cursor.bulkcopy_arrow()`.
+
+### Temporal precision
+
+`bulkcopy_arrow()` can preserve a nanosecond timestamp source at the 100-nanosecond precision of **datetime2(7)**. Keep the values in Arrow format when you need the seventh fractional digit. Converting them to Python `datetime` objects first loses that digit because Python supports only microseconds.
+
+The Arrow fetch methods return `timestamp[us]` for **datetime2**, so fetching a **datetime2(7)** value through this driver and bulk copying it to another table doesn't preserve a seventh fractional digit that was already lost during fetch. The bulk copy precision fix doesn't change the fetch mappings in this article.
 
 ## Data type mappings
 

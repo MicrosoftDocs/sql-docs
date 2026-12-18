@@ -1,8 +1,8 @@
 ---
 title: "sys.stats (Transact-SQL)"
 description: The sys.stats system catalog view contains a row for each statistics object that exists for the tables, indexes, and indexed views in a SQL Server database.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 09/30/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -64,6 +64,11 @@ For more information about statistics, see [Statistics](../statistics/statistics
 ## Examples
 
 The following examples return all the statistics and statistics columns for the `HumanResources.Employee` table.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

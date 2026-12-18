@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helptrigger (Transact-SQL)"
 description: sp_helptrigger returns the type or types of DML triggers defined on the specified table for the current database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -78,6 +78,11 @@ Requires [Metadata Visibility Configuration](../security/metadata-visibility-con
 ## Examples
 
 The following example executes `sp_helptrigger` to produce information about the triggers on the `Person.Person` table in the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] database.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

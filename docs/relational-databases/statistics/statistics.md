@@ -3,8 +3,8 @@ title: Statistics
 description: The Query Optimizer uses statistics to create query plans that improve query performance. Learn about concepts and guidelines for using query optimization.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: derekw, randolphwest
-ms.date: 09/30/2026
+ms.reviewer: derekw
+ms.date: 12/07/2026
 ms.service: sql
 ms.subservice: performance
 ms.topic: concept-article
@@ -166,7 +166,7 @@ The `AUTO_UPDATE_STATISTICS` option applies to statistics objects created for in
 
 You can use the [sys.dm_db_stats_properties](../system-dynamic-management-objects/sys-dm-db-stats-properties-transact-sql.md) to accurately track the number of rows changed in a table and decide if you want to update statistics manually.
 
-`AUTO_UPDATE_STATISTICS` is always `OFF` for memory-optimized tables.
+Starting with database compatibility level 130, `AUTO_UPDATE_STATISTICS` applies to memory-optimized tables. Before compatibility level 130, `AUTO_UPDATE_STATISTICS` is always `OFF` for memory-optimized tables. For more information, see [Statistics for memory-optimized tables](../in-memory-oltp/statistics-for-memory-optimized-tables.md). If a database has memory-optimized tables that were created in an earlier version of SQL Server or under a lower compatibility level than 130, the statistics need to be updated manually once to enable automatic update going forward. For more information, see [Enable automatic update of statistics in existing tables](../in-memory-oltp/statistics-for-memory-optimized-tables.md#enabling-automatic-update-of-statistics-in-existing-tables).
 
 ### AUTO_UPDATE_STATISTICS_ASYNC
 
@@ -299,6 +299,11 @@ If the columns are already in the same index, the multicolumn statistics object 
 When you create multicolumn statistics, the order of the columns in the statistics object definition affects the effectiveness of densities for making cardinality estimates. The statistics object stores densities for each prefix of key columns in the statistics object definition. For more information about densities, see the [Density](#density) section in this article.
 
 To create densities that are useful for cardinality estimates, the columns in the query predicate must match one of the prefixes of columns in the statistics object definition. For example, the following example creates a multicolumn statistics object on the columns `LastName`, `MiddleName`, and `FirstName`.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;
@@ -524,6 +529,11 @@ To improve cardinality estimates for variables and functions, follow these guide
 - If a stored procedure contains a query that uses a passed-in parameter, avoid changing the parameter value within the stored procedure before using it in the query. The cardinality estimates for the query are based on the passed-in parameter value and not the updated value. To avoid changing the parameter value, you can rewrite the query to use two stored procedures.
 
   For example, the following stored procedure `Sales.GetRecentSales` changes the value of the parameter `@date` when `@date` is `NULL`.
+
+  ::: moniker range="=azuresqldb-current || =fabric-sqldb"
+  > [!NOTE]
+  > In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+  ::: moniker-end
 
   ```sql
   USE AdventureWorks2022;

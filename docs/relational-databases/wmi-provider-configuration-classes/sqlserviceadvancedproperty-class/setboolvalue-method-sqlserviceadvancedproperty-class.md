@@ -1,8 +1,8 @@
 ---
 title: "SetBoolValue Method (SqlServiceAdvancedProperty)"
 description: "SetBoolValue Method (SqlServiceAdvancedProperty Class)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: wmi

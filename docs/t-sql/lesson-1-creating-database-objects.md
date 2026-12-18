@@ -1,9 +1,9 @@
 ---
 title: "T-SQL Tutorial: Create and Query Database Objects"
 description: This lesson shows you how to create a database, create a table in the database, and then access and change the data in the table.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 09/03/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -80,6 +80,11 @@ For a list of data types and links for a description of each, see [Data types](d
 ### Switch the Query Editor connection to the TestData database
 
 In a Query Editor window, type and execute the following code to change your connection to the `TestData` database.
+
+::: moniker range="=azuresqldb-current"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE TestData

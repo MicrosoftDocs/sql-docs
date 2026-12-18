@@ -1,8 +1,8 @@
 ---
 title: "ExpirationDate Property (SecurityCertificate)"
 description: "ExpirationDate Property (SecurityCertificate Class)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: wmi

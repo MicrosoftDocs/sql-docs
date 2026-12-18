@@ -1,9 +1,9 @@
 ---
 title: "System Information Schema Views (Transact-SQL)"
 description: System information schema views are one method to provide SQL Server Database Engine metadata.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 07/16/2025
 ms.service: sql
 ms.subservice: system-objects
@@ -63,6 +63,9 @@ This name-mapping convention applies to the following [!INCLUDE [ssNoVersion](..
 Also, some views contain references to different classes of data such as character data or binary data.
 
 When you reference the information schema views, you must use a qualified name that includes the `INFORMATION_SCHEMA` schema name. For example:
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;

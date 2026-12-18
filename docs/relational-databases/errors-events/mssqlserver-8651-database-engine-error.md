@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_8651"
 description: "MSSQLSERVER_8651"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability

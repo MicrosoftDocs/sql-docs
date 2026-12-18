@@ -1,9 +1,9 @@
 ---
 title: "FILESTREAM (SQL Server)"
 description: Learn about FILESTREAM, a SQL Server feature that stores data in the file system. Read about how it stores, secures, and provides access to data.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: pochiraju
+ms.author: rajpo
+ms.reviewer: vanto
 ms.date: 09/03/2025
 ms.service: sql
 ms.subservice: filestream

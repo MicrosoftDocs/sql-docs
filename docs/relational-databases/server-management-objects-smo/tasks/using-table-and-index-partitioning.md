@@ -1,8 +1,8 @@
 ---
 title: "Using Table and Index Partitioning"
 description: "Using Table and Index Partitioning"
-author: "markingmyname"
-ms.author: "maghan"
+author: pochiraju
+ms.author: rajpo
 ms.date: "08/06/2017"
 ms.service: sql
 ms.topic: "reference"

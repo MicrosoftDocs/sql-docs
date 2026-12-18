@@ -7921,6 +7921,8 @@ items:
           href: relational-databases/security/encryption/sql-server-connector-maintenance-troubleshooting.md
         - name: SQL Server Connector logging
           href: relational-databases/security/encryption/sql-server-connector-registry-modification.md
+        - name: Upgrade SQL Server Connector for TDE
+          href: relational-databases/security/encryption/sql-server-connector-migrate-connector.md
       - name: Back up service master key
         href: relational-databases/security/encryption/back-up-the-service-master-key.md
       - name: Restore service master key
@@ -8759,6 +8761,8 @@ items:
       href: tools/sqlpackage/cli-reference.md
     - name: SqlPackage in development pipelines
       href: tools/sqlpackage/sqlpackage-pipelines.md
+    - name: Secure SqlPackage output files
+      href: tools/sqlpackage/sqlpackage-secure-output-files.md
     - name: SqlPackage Actions
       items:
       - name: SqlPackage Extract
@@ -8975,7 +8979,7 @@ items:
           href: tools/visual-studio-code-extensions/mssql/mssql-schema-designer.md
         - name: Schema designer with GitHub Copilot
           href: tools/visual-studio-code-extensions/mssql/mssql-schema-designer-copilot.md
-        - name: Local SQL Server container
+        - name: Build local with Azure SQL Database container
           href: tools/visual-studio-code-extensions/mssql/mssql-local-container.md
         - name: Database operations
           href: tools/visual-studio-code-extensions/mssql/mssql-database-operations.md
@@ -9544,6 +9548,8 @@ items:
         href: sql-server/azure-arc/migration-inventory.md
       - name: Discover & assess
         href: sql-server/azure-arc/migration-assessment.md
+      - name: Migrate from Arc-registered (agentless) SQL Server instances
+        href: sql-server/azure-arc/migrate-from-arc-registered-agentless-sql-server-instances.md
       - name: Migrate to Azure SQL Managed Instance
         items:
         - name: Prepare MI link migration
@@ -9970,16 +9976,6 @@ items:
       href: https://feedback.azure.com/forums/908035-sql-server
     - name: Edit SQL Documentation!
       href: sql-server/sql-server-docs-contribute.md
-  - name: Partners
-    items:
-    - name: Monitoring
-      href: sql-server/partner-monitor-sql-server.md
-    - name: High availability & disaster recovery
-      href: sql-server/partner-hadr-sql-server.md
-    - name: Management
-      href: sql-server/partner-management-sql-server.md
-    - name: Development
-      href: sql-server/partner-dev-sql-server.md
 - name: Reference
   items:
   - name: Database samples
@@ -12120,18 +12116,30 @@ items:
         href: relational-databases/system-dynamic-management-objects/change-tracking-sys-dm-tran-commit-table.md
     - name: Change event streaming
       items:
-      - name: sys.sp_enable_event_stream
-        href: relational-databases/system-stored-procedures/sys-sp-enable-event-stream-transact-sql.md
-      - name: sys.sp_disable_event_stream
-        href: relational-databases/system-stored-procedures/sys-sp-disable-event-stream-transact-sql.md
-      - name: sys.sp_create_event_stream_group
-        href: relational-databases/system-stored-procedures/sys-sp-create-event-stream-group-transact-sql.md
-      - name: sys.sp_drop_event_stream_group
-        href: relational-databases/system-stored-procedures/sys-sp-drop-event-stream-group-transact-sql.md
-      - name: sys.sp_add_object_to_event_stream_group
-        href: relational-databases/system-stored-procedures/sys-sp-add-object-to-event-stream-group-transact-sql.md
-      - name: sys.sp_remove_object_from_event_stream_group
-        href: relational-databases/system-stored-procedures/sys-sp-remove-object-from-event-stream-group-transact-sql.md
+      - name: sys.sp_enable_change_event_stream
+        href: relational-databases/system-stored-procedures/sys-sp-enable-change-event-stream-transact-sql.md
+      - name: sys.sp_disable_change_event_stream
+        href: relational-databases/system-stored-procedures/sys-sp-disable-change-event-stream-transact-sql.md
+      - name: sys.sp_create_change_event_stream_group
+        href: relational-databases/system-stored-procedures/sys-sp-create-change-event-stream-group-transact-sql.md
+      - name: sys.sp_drop_change_event_stream_group
+        href: relational-databases/system-stored-procedures/sys-sp-drop-change-event-stream-group-transact-sql.md
+      - name: sys.sp_add_object_to_change_event_stream_group
+        href: relational-databases/system-stored-procedures/sys-sp-add-object-to-change-event-stream-group-transact-sql.md
+      - name: sys.sp_remove_object_from_change_event_stream_group
+        href: relational-databases/system-stored-procedures/sys-sp-remove-object-from-change-event-stream-group-transact-sql.md
+      - name: sys.sp_help_change_event_stream
+        href: relational-databases/system-stored-procedures/sys-sp-help-change-event-stream-transact-sql.md
+      - name: sys.sp_help_change_event_stream_settings
+        href: relational-databases/system-stored-procedures/sys-sp-help-change-event-stream-settings-transact-sql.md
+      - name: sys.sp_help_change_event_stream_groups
+        href: relational-databases/system-stored-procedures/sys-sp-help-change-event-stream-groups-transact-sql.md
+      - name: sys.sp_help_change_event_stream_tables
+        href: relational-databases/system-stored-procedures/sys-sp-help-change-event-stream-tables-transact-sql.md
+      - name: sys.dm_change_event_stream_errors
+        href: relational-databases/system-dynamic-management-objects/sys-dm-change-event-stream-errors-transact-sql.md
+      - name: sys.dm_change_event_stream_log_scan_sessions
+        href: relational-databases/system-dynamic-management-objects/sys-dm-change-event-stream-log-scan-sessions-transact-sql.md
     - name: Common Language Runtime
       href: relational-databases/system-dynamic-management-objects/common-language-runtime-related-dynamic-management-views-transact-sql.md
       items:
@@ -15082,7 +15090,7 @@ items:
       - name: ntext, text, & image
         href: t-sql/data-types/ntext-text-and-image-transact-sql.md
     - name: Spatial geography & instances (geography Data Type)
-      href: t-sql/spatial-geography/spatial-types-geography.md
+      href: t-sql/spatial-geography/spatial-types-geography-transact-sql.md
       items:
       - name: OGC Methods on Geography Instances
         href: t-sql/spatial-geography/ogc-methods-on-geography-instances.md
@@ -15964,7 +15972,6 @@ items:
         - name: JSON_VALUE
           href: t-sql/functions/json-value-transact-sql.md
       - name: Regular expressions
-        href: t-sql/functions/regular-expressions-functions-transact-sql.md
         items:
         - name: REGEXP_LIKE
           href: t-sql/functions/regexp-like-transact-sql.md

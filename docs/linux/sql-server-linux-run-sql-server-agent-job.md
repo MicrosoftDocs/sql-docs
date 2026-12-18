@@ -1,8 +1,9 @@
 ---
 title: Create and Run Jobs for SQL Server on Linux
 description: Learn how to create a SQL Server Agent job on Linux using both Transact-SQL and SQL Server Management Studio (SSMS).
-author: rwestMSFT
-ms.author: randolphwest
+author: AttinderPalSingh
+ms.author: atsingh
+ms.reviewer: amitkh
 ms.date: 05/07/2026
 ms.service: sql
 ms.subservice: linux
@@ -162,7 +163,7 @@ You can also create and manage jobs remotely using SQL Server Management Studio 
 
    :::image type="content" source="media/sql-server-linux-run-sql-server-agent-job/ssms-agent-0.png" alt-text="Screenshot of creating a SampleDB database." lightbox="media/sql-server-linux-run-sql-server-agent-job/ssms-agent-0.png":::
 
-1. Verify that [SQL Server Agent is installed](install-upgrade/setup-sql-agent.md) and configured correctly. Look for the plus sign next to SQL Server Agent in Object Explorer. If SQL Server Agent isn't enabled, try restarting the **mssql-server** service on Linux.
+1. Verify that [SQL Server Agent is installed](install-upgrade/setup-sql-agent.md) and configured correctly. Look for the plus sign next to SQL Server Agent in Object Explorer. If SQL Server Agent isn't enabled, try restarting the `mssql-server` service on Linux.
 
    :::image type="content" source="media/sql-server-linux-run-sql-server-agent-job/ssms-agent-1.png" alt-text="Screenshot showing how to verify SQL Server Agent was installed.":::
 

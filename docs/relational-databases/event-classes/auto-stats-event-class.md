@@ -3,7 +3,7 @@ title: "Auto Stats Event Class"
 description: "Auto Stats Event Class"
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.date: "03/14/2017"
+ms.date: 12/02/2026
 ms.service: sql
 ms.subservice: supportability
 ms.topic: reference
@@ -13,7 +13,7 @@ helpviewer_keywords:
   - "Auto Stats event class"
 ---
 # Auto Stats Event Class
-[!INCLUDE [SQL Server Azure SQL Database Azure SQL Managed Instance FabricSQLDB](../../includes/applies-to-version/sql-asdb-asdbmi-fabricsqldb.md)]
+[!INCLUDE [SQL Server Azure SQL Managed Instance](../../includes/applies-to-version/sql-asdbmi.md)]
   The **Auto Stats** event class indicates that an automatic updating of index and column statistics has occurred.  **Auto Stats** also fires when statistics are being loaded for use by the optimizer.
   
 ## Auto Stats Event Class Data Columns  

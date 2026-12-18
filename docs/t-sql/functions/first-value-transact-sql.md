@@ -1,9 +1,9 @@
 ---
 title: "FIRST_VALUE (Transact-SQL)"
 description: Returns the first value in an ordered set of values.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: kendalv, randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: kendalv
 ms.date: 12/23/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -75,6 +75,11 @@ The same type as *scalar_expression*.
 ### A. Use FIRST_VALUE over a query result set
 
 The following example uses `FIRST_VALUE` to return the name of the product that is the least expensive in a given product category.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

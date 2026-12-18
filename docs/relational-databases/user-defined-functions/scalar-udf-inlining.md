@@ -1,10 +1,10 @@
 ---
 title: Scalar UDF Inlining
 description: The scalar UDF inlining feature improves performance of queries that invoke scalar UDFs in SQL Server 2019 and later versions.
-author: rwestMSFT
-ms.author: randolphwest
+author: WilliamDAssafMSFT
+ms.author: wiassaf
 ms.reviewer: karam, wiassaf, srdjanmatin
-ms.date: 06/29/2026
+ms.date: 11/10/2026
 ms.service: sql
 ms.topic: concept-article
 ms.custom:
@@ -21,9 +21,22 @@ This article introduces scalar UDF inlining, a feature under the [Intelligent qu
 
 User-defined functions (UDFs) that are implemented in [!INCLUDE [tsql](../../includes/tsql-md.md)] and return a single data value are referred to as T-SQL scalar user-defined functions. T-SQL UDFs are an elegant way to achieve code reuse and modularity across [!INCLUDE [tsql](../../includes/tsql-md.md)] queries. Some computations, such as complex business rules, are easier to express in imperative UDF form. UDFs help you build such logic without requiring expertise in writing SQL queries. For more information about UDFs, see [Create user-defined functions (Database Engine)](create-user-defined-functions-database-engine.md).
 
+> [!NOTE]
+> Microsoft Fabric Warehouse and SQL analytics endpoints use **Expression Block inlining** and **Scalar UDF inlining** to execute eligible functions as part of distributed queries. In these Microsoft Fabric items, scalar UDFs must be inlined to be used in queries over user tables. The following performance problems concern execution without inlining. The benchmarks shown later are SQL Server measurements, not Microsoft Fabric results. For supported capabilities and requirements in Microsoft Fabric, see [CREATE FUNCTION](../../t-sql/statements/create-function-sql-data-warehouse.md?view=fabric&preserve-view=true).
+
 ## Performance of scalar UDFs
 
+::: moniker range="=fabric"
+
+Without inlining, scalar UDFs typically perform poorly for the following reasons:
+
+::: moniker-end
+
+::: moniker range="=azuresqldb-current || >=sql-server-ver15 || >=sql-server-linux-ver15 || =fabric-sqldb"
+
 Scalar UDFs typically perform poorly for the following reasons:
+
+::: moniker-end
 
 - **Iterative invocation.** The [SQL Database Engine](../../database-engine/sql-database-engine.md) invokes UDFs iteratively, once per qualifying tuple. This process adds extra cost because of repeated context switching due to function invocation. UDFs that execute [!INCLUDE [tsql](../../includes/tsql-md.md)] queries in their definition are severely affected.
 
@@ -41,9 +54,13 @@ By using the UDF inlining feature, the database engine automatically transforms 
 
 ### Automatic inlining of scalar UDFs in Microsoft Fabric Data Warehouse
 
-In Microsoft Fabric Data Warehouse, scalar UDF inlining is available as a preview feature. 
+Warehouse and the SQL analytics endpoint in Microsoft Fabric support two scalar UDF inlining techniques: **Scalar UDF inlining** and **Expression Block inlining**. The Microsoft Fabric Data Warehouse engine selects the applicable technique based on the function definition. Together, these techniques support a broader range of function definitions and query shapes. For example, Expression Block inlining supports procedural constructs such as `WHILE` loops and multiple `RETURN` statements, and supports time-dependent built-ins.
 
-In Fabric Data Warehouse, scalar UDFs are automatically inlined at compile time when the function body and the calling query meet requirements for inlining. For more information, see [CREATE FUNCTION](../../t-sql/statements/create-function-sql-data-warehouse.md?view=fabric&preserve-view=true) and [Scalar UDF inlining](../../relational-databases/user-defined-functions/scalar-udf-inlining.md?view=fabric&preserve-view=true). For examples of code changes to make a non-inlinable UDF inlinable, see [How to create scalar user-defined functions in Fabric Data Warehouse (preview)](/fabric/data-warehouse/how-to-inline-udf).
+Inlining is enabled by default. Eligible scalar UDFs are inlined into the calling query during compilation when both the function body and the calling query meet the inlining requirements. No syntax is required to select an inlining technique.
+
+By default, `CREATE OR ALTER FUNCTION` requires the function body to meet the requirements for inlining. To create an intentionally non-inlineable function, specify the `WITH INLINE = AUTO` function option. This option permits the function to be created, but it doesn't make the function inlineable. **A non-inlineable scalar UDF can't be used in a query over user tables.**
+
+For Microsoft Fabric Data Warehouse-specific requirements, supported constructs, and function options, see [CREATE FUNCTION](../../t-sql/statements/create-function-sql-data-warehouse.md?view=fabric&preserve-view=true) and [Inlining of scalar UDF](../../t-sql/statements/create-function-sql-data-warehouse.md?view=fabric&preserve-view=true#inlining-of-scalar-udf). For examples of supported use and changes to function definitions or calling queries, see [Create scalar user-defined functions in Microsoft Fabric Data Warehouse](/fabric/data-warehouse/how-to-inline-udf).
 
 ## Examples
 
@@ -92,7 +109,17 @@ GROUP BY L_SHIPDATE, O_SHIPPRIORITY
 ORDER BY L_SHIPDATE;
 ```
 
+::: moniker range="=fabric"
+
+Without inlining, the query with the UDF performs poorly, due to the reasons outlined previously. With scalar UDF inlining, the scalar expression in the body of the UDF is substituted directly in the query. The results of running this query are shown in the following table:
+
+::: moniker-end
+
+::: moniker range="=azuresqldb-current || >=sql-server-ver15 || >=sql-server-linux-ver15 || =fabric-sqldb"
+
 The query with the UDF performs poorly, due to the reasons outlined previously. With scalar UDF inlining, the scalar expression in the body of the UDF is substituted directly in the query. The results of running this query are shown in the following table:
+
+::: moniker-end
 
 | Query | Query without UDF | Query with UDF (without inlining) | Query with scalar UDF inlining |
 | --- | --- | --- | --- |
@@ -207,7 +234,7 @@ All of the following conditions of the *UDF definition* must be true:
 
 <sup>9</sup> Because signatures could be added and dropped after a UDF is created, the decision whether to inline is done when the query referencing a scalar UDF is compiled. For example, system functions are typically signed with a certificate. You can use [sys.crypt_properties](../system-catalog-views/sys-crypt-properties-transact-sql.md) to find which objects are signed.
 
-All of the following requirement of the *execution context* must be true:
+All of the following requirements of the *execution context* must be true:
 
 - The UDF isn't used in `ORDER BY` clause.
 - The query invoking a scalar UDF doesn't reference a scalar UDF call in its `GROUP BY` clause.
@@ -252,6 +279,8 @@ If all the preconditions are satisfied and [!INCLUDE [ssNoVersion](../../include
 
 - The plan XML doesn't have a `<UserDefinedFunction>` XML node for a UDF that is inlined successfully.
 - Certain Extended Events are emitted.
+
+::: moniker range="=azuresqldb-current || >=sql-server-ver15 || >=sql-server-linux-ver15 || =fabric-sqldb"
 
 ## Enable scalar UDF inlining
 
@@ -333,6 +362,8 @@ END
 
 The `INLINE` clause isn't mandatory. If you don't specify the `INLINE` clause, it's automatically set to `ON` or `OFF` based on whether the UDF can be inlined. If you specify `INLINE = ON` but the UDF is found ineligible for inlining, an error is thrown.
 
+::: moniker-end
+
 ## Remarks
 
 As described in this article, scalar UDF inlining transforms a query with scalar UDFs into a query with an equivalent scalar subquery. Because of this transformation, you might notice some differences in behavior in the following scenarios:
@@ -343,7 +374,11 @@ As described in this article, scalar UDF inlining transforms a query with scalar
 
 - Query level join hints might not be valid anymore, as inlining can introduce new joins. You must use local join hints instead.
 
+::: moniker range="=azuresqldb-current || >=sql-server-ver15 || >=sql-server-linux-ver15 || =fabric-sqldb"
+
 - You can't index views that reference inline scalar UDFs. If you need to create an index on such views, disable inlining for the referenced UDFs.
+
+::: moniker-end
 
 - There might be some differences in the behavior of [Dynamic data masking](../security/dynamic-data-masking.md) with UDF inlining.
 
@@ -351,7 +386,11 @@ As described in this article, scalar UDF inlining transforms a query with scalar
 
 - If a UDF references built-in functions such as `SCOPE_IDENTITY()`, `@@ROWCOUNT`, or `@@ERROR`, the value returned by the built-in function changes with inlining. This change in behavior is because inlining changes the scope of statements inside the UDF. Starting with [!INCLUDE [sql-server-2019](../../includes/sssql19-md.md)] CU2, inlining is blocked if the UDF references certain intrinsic functions (for example `@@ROWCOUNT`).
 
+::: moniker range="=azuresqldb-current || >=sql-server-ver15 || >=sql-server-linux-ver15 || =fabric-sqldb"
+
 - If you assign a variable with the result of an inlined UDF and also use it as `index_column_name` in `FORCESEEK` [Query hints (Transact-SQL)](../../t-sql/queries/hints-transact-sql-query.md), it results in error 8622. This error indicates that the query processor couldn't produce a query plan because of the hints defined in the query.
+
+::: moniker-end
 
 ## Related content
 

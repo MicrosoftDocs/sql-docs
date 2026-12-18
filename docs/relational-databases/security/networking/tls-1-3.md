@@ -17,6 +17,9 @@ monikerRange: ">=sql-server-ver16 || =azuresqldb-mi-current || =azuresqldb-curre
 
 [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] (Beginning with [!INCLUDE [sssql22-md](../../../includes/sssql22-md.md)]), Azure SQL Database, and Azure SQL Managed Instance support Transport Layer Security (TLS) 1.3 when Tabular Data Stream (TDS) 8.0 is used.
 
+> [!NOTE]
+   > On Linux, TLS 1.3 support is available starting with [!INCLUDE [sssql25-md](../../../includes/sssql25-md.md)]. [!INCLUDE [sssql22-md](../../../includes/sssql22-md.md)] and earlier versions on Linux don't support TLS 1.3.
+ 
 > [!IMPORTANT]
 > Even with TLS 1.3 support for TDS connections, TLS 1.2 is still required for starting up [!INCLUDE [ssnoversion-md](../../../includes/ssnoversion-md.md)] satellite services. Don't disable TLS 1.2 on the machine.
 

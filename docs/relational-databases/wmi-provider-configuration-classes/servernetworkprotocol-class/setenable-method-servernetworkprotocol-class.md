@@ -1,8 +1,8 @@
 ---
 title: "SetEnable Method (ServerNetworkProtocol)"
 description: "SetEnable Method (ServerNetworkProtocol Class)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/14/2017"
 ms.service: sql
 ms.subservice: wmi

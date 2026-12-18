@@ -1,9 +1,9 @@
 ---
 title: "CREATE SCHEMA (Transact-SQL)"
 description: CREATE SCHEMA creates a schema in the current database.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 08/18/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -157,6 +157,11 @@ In Fabric Data Warehouse, in addition to the `CREATE SCHEMA` permission, the use
 ### A. Create a schema and granting permissions
 
 The following example creates schema `Sprockets` owned by `Annik` that contains table `NineProngs`. The statement grants `SELECT` to `Mandar` and denies `SELECT` to `Prasanna`. `Sprockets` and `NineProngs` are created in a single statement.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

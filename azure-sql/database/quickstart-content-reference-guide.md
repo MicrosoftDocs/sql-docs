@@ -3,7 +3,7 @@ title: Single Database Quickstart Content Reference
 description: "Find a content reference of all the quickstarts that help you quickly get started with Azure SQL Database."
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: mathoma, randolphwest
+ms.reviewer: vanto
 ms.date: 01/26/2026
 ms.service: azure-sql-database
 ms.subservice: service-overview
@@ -24,6 +24,8 @@ In this section, you'll see an overview of available articles that can help you 
 
 - [Create a single database using the Azure portal](single-database-create-quickstart.md).
 - After creating the database, you would need to [secure your database by configuring firewall rules](firewall-create-server-level-portal-quickstart.md).
+
+For local development without an Azure subscription, see [Build with Azure SQL Database container](azure-sql-database-container-quickstart.md).
 
 ## Automate management operations
 

@@ -1,8 +1,8 @@
 ---
 title: sys.dm_fts_index_keywords_position_by_document (Transact-SQL)
 description: sys.dm_fts_index_keywords_position_by_document returns keyword positional information in the indexed documents.
-author: rwestMSFT
-ms.author: randolphwest
+author: dimitri-furman
+ms.author: dfurman
 ms.date: 07/09/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -65,6 +65,11 @@ Requires `SELECT` permission on the columns covered by the full-text index and `
 ## Examples
 
 The following example returns keywords from the full-text index of the `Production.Document` table of the [!INCLUDE [sssampledbobject-md](../../includes/sssampledbobject-md.md)] sample database.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2025;

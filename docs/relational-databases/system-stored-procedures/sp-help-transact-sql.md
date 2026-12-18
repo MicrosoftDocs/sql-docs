@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_help (Transact-SQL)"
 description: Reports information about a database object (any object listed in the sys.sysobjects compatibility view), a user-defined data type, or a data type.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -175,6 +175,11 @@ Requires membership in the **public** role. The user must have at least one perm
 ### A. Return information about all objects
 
 The following example lists information about each object in the `master` database.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to the `master` database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE master;

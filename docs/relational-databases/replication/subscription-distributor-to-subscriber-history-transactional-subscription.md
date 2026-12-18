@@ -1,8 +1,8 @@
 ---
 title: "Distributor to Subscriber History"
 description: Describes the options found on the 'Distributor to Subscriber History' tab within SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

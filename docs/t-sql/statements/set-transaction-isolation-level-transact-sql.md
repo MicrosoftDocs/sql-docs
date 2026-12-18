@@ -1,9 +1,9 @@
 ---
 title: "SET TRANSACTION ISOLATION LEVEL (Transact-SQL)"
 description: SET TRANSACTION ISOLATION LEVEL (Transact-SQL)
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: wiassaf, randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: wiassaf
 ms.date: 09/26/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -170,6 +170,11 @@ FILESTREAM-enabled databases support the following transaction isolation levels.
 ## Examples
 
 The following example sets the `TRANSACTION ISOLATION LEVEL` for the session. For each [!INCLUDE [tsql](../../includes/tsql-md.md)] statement that follows, [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] holds all of the shared locks until the end of the transaction.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

@@ -1,8 +1,8 @@
 ---
 title: "MSSQLSERVER_825"
 description: "MSSQLSERVER_825"
-author: MashaMSFT
-ms.author: mathoma
+author: VanMSFT
+ms.author: vanto
 ms.date: "04/04/2017"
 ms.service: sql
 ms.subservice: supportability

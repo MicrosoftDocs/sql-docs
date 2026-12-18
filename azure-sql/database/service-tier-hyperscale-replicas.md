@@ -4,7 +4,7 @@ description: This article describes the different types of secondary replicas av
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: atsingh, mahyon
-ms.date: 10/17/2025
+ms.date: 11/16/2026
 ms.service: azure-sql-database
 ms.subservice: service-overview
 ms.topic: overview
@@ -100,7 +100,7 @@ For troubleshooting and testing application fault resiliency, see [Test applicat
 
 ## Geo-replica
 
-With [active geo-replication](active-geo-replication-overview.md), you can create a readable secondary replica of the primary Hyperscale database in the same or in a different Azure region. Geo-replicas must be created on a different logical server. The database name of a geo-replica always matches the database name of the primary.
+With [active geo-replication](active-geo-replication-overview.md), you can create up to four readable secondary replicas of the primary Hyperscale database in the same or in a different Azure region. Geo-replicas must be created on a different logical server. The database name of a geo-replica always matches the database name of the primary.
 
 When you create a geo-replica, all data is copied from the primary to a different set of page servers. A geo-replica doesn't share page servers with the primary, even if they are in the same region. This architecture provides the necessary redundancy for geo-failovers.
 
@@ -108,12 +108,8 @@ Geo-replicas are used to maintain a transactionally consistent copy of the datab
 
 Geo-replication for Hyperscale database has following current limitations:
 
-- Only one geo-replica can be created (in the same or different region).
 - Point in time restore of the geo-replica isn't supported.
 - Creating geo-replica of a geo-replica (also known as "geo-replica chaining") isn't supported.
-
-> [!IMPORTANT]  
-> The ability to create multiple geo-replicas in the same or different regions is a preview feature.
 
 ## Troubleshoot
 

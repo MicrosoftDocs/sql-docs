@@ -1,8 +1,8 @@
 ---
 title: "THROW (Transact-SQL)"
 description: THROW raises an exception and transfers execution to a CATCH block of a TRY...CATCH construct.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 07/26/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -93,9 +93,9 @@ The record does not exist.
 
 The following example shows how to use the `THROW` statement to raise the last thrown exception again.
 
+Connect to a desired sample or test database to run these code samples.
+
 ```sql
-USE tempdb;
-GO
 CREATE TABLE dbo.TestRethrow
 (    ID INT PRIMARY KEY
 );

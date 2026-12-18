@@ -1,8 +1,8 @@
 ---
 title: "Initialization and authorization properties (Native Client OLE DB provider)"
 description: "Initialization and authorization properties (Native Client OLE DB provider)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/16/2017"
 ms.service: sql
 ms.subservice: native-client

@@ -1,25 +1,30 @@
 ---
-title: "Step 1: Configure development environment for Ruby"
-description: "Step 1 of this getting started guide involves installing Ruby and an ODBC driver for SQL Server into your development environment."
+title: "Step 1: Configure Development Environment for Ruby"
+description: "Step 1 of this getting started guide involves installing Ruby and the TinyTDS gem into your development environment."
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel
-ms.date: "03/25/2026"
+ms.date: 12/05/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.custom: linux-related-content
 ms.topic: how-to
+ai-usage: ai-assisted
 ---
 # Step 1: Configure development environment for Ruby development
 
-Configure your development environment with the prerequisites to develop an application by using the Ruby Driver for SQL Server.
+Configure your development environment with the prerequisites to develop an application by using TinyTDS, the Ruby driver for SQL Server.
 
-The Ruby Driver uses the TDS protocol, which is enabled by default in SQL Server and Azure SQL Database. No additional configuration is required.
+TinyTDS uses the Tabular Data Stream (TDS) protocol, which is enabled by default in SQL Server and Azure SQL Database. No additional configuration is required.
 
-## Windows
+## Install Ruby and TinyTDS
+
+### [Windows](#tab/windows)
+
+The TinyTDS gem for Windows x64 includes FreeTDS and OpenSSL.
 
 1. **Download Ruby Installer**
-   If your machine doesn't have Ruby, install it. Go to the [Ruby download page](https://rubyinstaller.org/downloads/) and download the latest **Ruby+Devkit** installer for your architecture (x64 or x86). For example, download **Ruby+Devkit 3.2.x (x64)**.
+   If your machine doesn't have Ruby, install it. Go to the [Ruby download page](https://rubyinstaller.org/downloads/) and download the latest **Ruby+Devkit (x64)** installer. On Windows on Arm, use the x64 installer too.
 
 1. **Install Ruby**
    Run the installer:
@@ -30,14 +35,13 @@ The Ruby Driver uses the TDS protocol, which is enabled by default in SQL Server
 1. **Open a new command prompt**
 
 1. **Install TinyTDS gem**
-   ```
+   ```console
    gem install tiny_tds
    ```
 
-> [!NOTE]
-> Previous versions of Ruby (2.x) required a separate DevKit download and `dk.rb init` / `dk.rb install` commands. Ruby 3.0 and later versions include the MSYS2 DevKit in the installer, so separate DevKit setup is no longer required.
+### [Ubuntu](#tab/ubuntu)
 
-## Ubuntu Linux
+The TinyTDS gem for Linux on x64 and ARM64 includes FreeTDS and OpenSSL. That gem requires Ruby 3.0 or later. Use Ubuntu 24.04 or later.
 
 1. **Open terminal**
 
@@ -52,19 +56,17 @@ The Ruby Driver uses the TDS protocol, which is enabled by default in SQL Server
    ruby -v
    ```
 
-1. **Install FreeTDS**
+1. **Install TinyTDS**
+
+   Install the gem in your home directory:
+
    ```bash
-   sudo apt-get install -y freetds-dev freetds-bin
+   gem install --user-install tiny_tds
    ```
 
-1. **Install TinyTDS**
-   ```bash
-   gem install tiny_tds
-   ```  
-  
-## macOS
+### [macOS](#tab/macos)
 
-macOS includes a system Ruby installation, but for best results, install a current version by using Homebrew.
+TinyTDS requires Ruby 2.7 or later. Install Ruby and FreeTDS by using Homebrew. The gem compiles against FreeTDS when you install it.
 
 1. **Open terminal**
 
@@ -73,20 +75,31 @@ macOS includes a system Ruby installation, but for best results, install a curre
    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
    ```
 
-1. **Install Ruby** (optional, if you need a newer version than the system Ruby)
+1. **Install Ruby**
    ```bash
    brew install ruby
    ```
 
+1. **Put Homebrew Ruby on your PATH**
+
+   Add the Homebrew Ruby directory ahead of `/usr/bin`, so `ruby` and `gem` run the Homebrew version. Add the same line to `~/.zshrc` to keep the setting for new terminals.
+
+   ```bash
+   export PATH="$(brew --prefix ruby)/bin:$PATH"
+   ruby -v
+   ```
+
 1. **Install FreeTDS**
    ```bash
-   brew install FreeTDS
+   brew install freetds
    ```
 
 1. **Install TinyTDS gem**
    ```bash
    gem install tiny_tds
    ```
+
+---
 
 ## Related content
 

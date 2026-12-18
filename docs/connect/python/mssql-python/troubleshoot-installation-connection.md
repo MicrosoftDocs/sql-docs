@@ -3,8 +3,8 @@ title: Troubleshoot Installation and Connection Issues with mssql-python
 description: Diagnose and resolve mssql-python installation, connection, container, and continuous integration issues.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto, randolphwest, sumitsar
-ms.date: 09/17/2026
+ms.reviewer: vanto, sumitsar
+ms.date: 11/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: troubleshooting
@@ -175,6 +175,20 @@ OperationalError: [HYT01] (0) Connection timeout expired
   - Try to connect during off-peak hours.
   - Contact your database administrator.
 
+### Slow checkout after a network interruption
+
+If a `connect()` call stalls while reusing a pooled connection, upgrade the driver and set a positive login timeout:
+
+```python
+conn = mssql_python.connect(connection_string, timeout=30)
+```
+
+With the default `msodbcsql18` provider, the driver checks a pooled connection before reusing it, and each request in that check uses this value as its timeout. If you set `SQL_ATTR_LOGIN_TIMEOUT` in `attrs_before`, the driver uses that value instead. If the login timeout is zero or not set, the driver uses 15 seconds.
+
+If the check fails, the driver logs in on a new connection, and that login gets its own full login timeout. The check can send more than one request, so `timeout=30` doesn't limit the whole call to 30 seconds. Microsoft Entra ID token acquisition doesn't count against the login timeout. If the server or network stays unavailable, handle the connection error with your application's retry policy.
+
+The opt-in `mssql-odbc` provider applies the same timeout to each request when it resets a pooled connection. When it cancels a request, it waits separately for the cancellation to finish, so the total wait can be longer than the timeout. For more information, see [Connection health checks](connection-pooling.md#connection-health-checks), [Native provider supported features](mssql-odbc-provider.md#supported-features), and [Retry logic](retry-logic.md).
+
 ### SSL certificate errors
 
 **Symptoms:**
@@ -220,9 +234,16 @@ conn = mssql_python.connect(
 
 **Symptoms:**
 
+When `libltdl` or the Kerberos libraries are missing, `import mssql_python` succeeds, but the first `connect()` call raises `OperationalError`:
+
 ```text
-ImportError: libltdl.so.7: cannot open shared object file: No such file or directory
-ImportError: libkrb5.so.3: cannot open shared object file
+OperationalError: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies.
+```
+
+On Alpine Linux, when `libstdc++` is missing, `import mssql_python` fails:
+
+```text
+ImportError: Error loading shared library libstdc++.so.6: No such file or directory
 ```
 
 **Solution:**
@@ -233,7 +254,7 @@ Install the required system packages for your distribution:
 | --- | --- |
 | Ubuntu or Debian | `sudo apt-get install libltdl7 libkrb5-3 libgssapi-krb5-2` |
 | Red Hat or Fedora | `sudo dnf install libtool-ltdl krb5-libs` |
-| Alpine | `apk add libltdl krb5-libs` |
+| Alpine | `apk add libltdl krb5-libs libstdc++` |
 
 For Dockerfile examples, see [Container and local development](container-local-development.md).
 

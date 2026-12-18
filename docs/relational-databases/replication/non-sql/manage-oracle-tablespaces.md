@@ -1,8 +1,8 @@
 ---
 title: "Manage Oracle Tablespaces"
 description: "Manage Oracle Tablespaces"
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

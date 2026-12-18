@@ -4,7 +4,7 @@ titleSuffix: Azure SQL Managed Instance
 description: Learn how to perform an online move or copy operation of your database across instances for Azure SQL Managed Instance.
 author: MladjoA
 ms.author: mlandzic
-ms.reviewer: mathoma, danil, randolphwest, wiassaf
+ms.reviewer: danil, wiassaf
 ms.date: 09/15/2025
 ms.service: azure-sql-managed-instance
 ms.subservice: data-movement
@@ -12,8 +12,6 @@ ms.topic: how-to
 ms.custom:
   - devx-track-azurecli
   - devx-track-azurepowershell
-  - ignite-2023
-  - build-2024
 ---
 
 # Copy or move a database - Azure SQL Managed Instance

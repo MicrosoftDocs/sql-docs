@@ -1,8 +1,8 @@
 ---
 title: "Replication Agents Overview"
 description: Learn about the agents that SQL Server replication uses to carry out tasks associated with tracking changes and distributing data.
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

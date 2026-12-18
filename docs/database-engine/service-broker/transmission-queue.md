@@ -1,9 +1,9 @@
 ---
 title: Transmission Queue
 description: "Service Broker uses a transmission queue as a holding area for messages."
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: maghan
+author: VanMSFT
+ms.author: vanto
+ms.reviewer: vanto
 ms.date: 09/10/2025
 ms.service: sql
 ms.subservice: configuration

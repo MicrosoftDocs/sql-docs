@@ -1,9 +1,9 @@
 ---
 title: "CREATE DEFAULT (Transact-SQL)"
 description: CREATE DEFAULT creates an object called a default, which specifies a value to be inserted into a column.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 10/20/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -91,6 +91,9 @@ To use `CREATE DEFAULT`, at a minimum, a user must have `CREATE DEFAULT` permiss
 ### A. Create a basic character default
 
 The following example creates a character default called `unknown`.
+
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
 
 ```sql
 USE AdventureWorks2022;

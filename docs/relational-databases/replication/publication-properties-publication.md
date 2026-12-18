@@ -1,8 +1,8 @@
 ---
 title: "Publication Properties - Dialog box"
 description: Describes the pages found within the 'Publication Properties Dialog Box in SQL Server Management Studio (SSMS).
-author: "MashaMSFT"
-ms.author: "mathoma"
+author: VanMSFT
+ms.author: vanto
 ms.date: 09/25/2024
 ms.service: sql
 ms.subservice: replication

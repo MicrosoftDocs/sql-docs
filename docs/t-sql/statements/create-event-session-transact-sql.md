@@ -1,10 +1,10 @@
 ---
 title: "CREATE EVENT SESSION (Transact-SQL)"
 description: Creates an Extended Events session that identifies the source of the events, the event session targets, and the event session options.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: dfurman, randolphwest
-ms.date: 10/02/2025
+author: uc-msft
+ms.author: umajay
+ms.reviewer: dfurman
+ms.date: 12/14/2026
 ms.service: sql
 ms.subservice: t-sql
 ms.topic: reference
@@ -112,7 +112,9 @@ The user-defined name for the event session. *event_session_name* is alphanumeri
 
 Determines whether the event session is in the context of the server or database.
 
-[!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)] require `DATABASE`.
+- [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)] require `ON DATABASE`, and do not support `ON SERVER`.
+- [!INCLUDE[ssnoversion-md](../../includes/ssnoversion-md.md)] requires `ON SERVER`, and does not support `ON DATABASE`.
+- [!INCLUDE [ssazuremi-md](../../includes/ssazuremi-md.md)] supports both `ON SERVER` and `ON DATABASE`, though `ON SERVER` is recommended.
 
 #### ADD EVENT [*event_module_guid*].*event_package_name*.*event_name*
 

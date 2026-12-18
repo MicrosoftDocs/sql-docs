@@ -1,8 +1,8 @@
 ---
 title: "Comparability for IRowsetFind"
 description: "SQL Server Native Client Comparability for IRowsetFind"
-author: markingmyname
-ms.author: maghan
+author: pochiraju
+ms.author: rajpo
 ms.date: "03/04/2017"
 ms.service: sql
 ms.topic: "reference"

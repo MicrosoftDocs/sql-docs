@@ -1,9 +1,9 @@
 ---
 title: "BINARY_CHECKSUM (Transact-SQL)"
 description: BINARY_CHECKSUM returns the binary checksum value computed over a row of a table, or over a list of expressions.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 07/06/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -83,6 +83,11 @@ For example, the strings `McCavity` and `Mccavity` have different `BINARY_CHECKS
 ## Examples
 
 This example uses `BINARY_CHECKSUM` to detect changes in a table row.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

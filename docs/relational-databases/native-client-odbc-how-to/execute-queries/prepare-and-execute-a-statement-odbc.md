@@ -1,8 +1,8 @@
 ---
 title: "Prepare and Execute a Statement (ODBC)"
 description: "Prepare and Execute a Statement (ODBC)"
-author: markingmyname
-ms.author: maghan
+author: VanMSFT
+ms.author: vanto
 ms.date: "03/06/2017"
 ms.service: sql
 ms.subservice: native-client

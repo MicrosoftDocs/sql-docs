@@ -4,8 +4,8 @@ titleSuffix: SQL Server migration in Azure Arc
 description: Prepare your SQL Server instance enabled by Azure Arc for migration to Azure SQL Managed Instance by using the Log Replay Service.
 author: danimir
 ms.author: danil
-ms.reviewer: randolphwest, mathoma
-ms.date: 06/25/2026
+ms.reviewer: vanto
+ms.date: 11/18/2026
 ms.topic: how-to
 ---
 
@@ -27,7 +27,7 @@ With LRS, you can migrate your SQL Server databases to Azure SQL Managed Instanc
 To migrate your SQL Server databases to Azure SQL Managed Instance through the Azure portal, you need the following prerequisites:
 
 - An active Azure subscription. If you don't have one, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- A [supported](#supported-sql-server-versions) instance of SQL Server [enabled by Azure Arc](overview.md) with the [latest version](release-notes.md) of the Azure extension for SQL Server. To upgrade your extension, see [Upgrade the extension](connect.md#upgrade-the-extension).
+- A [supported](#supported-sql-server-versions) instance of SQL Server [enabled by Azure Arc](overview.md) with the [latest version](release-notes.md) of the Azure extension for SQL Server or [registered with Azure Arc](migrate-from-arc-registered-agentless-sql-server-instances.md). To upgrade your extension, see [Upgrade the extension](connect.md#upgrade-the-extension).
 
 ## Supported SQL Server versions
 
@@ -162,7 +162,7 @@ RESTORE HEADERONLY
 
 ## Configure source SQL Server database
 
-Enable accelerated database recovery and Service Broker on your source SQL Server instance if you plan to use these features on the target SQL Managed Instance after migration, as these features can't be enabled after migration if they aren't already enabled on the source SQL Server instance. 
+Service Broker is enabled by default on SQL Server. If you disable Service Broker on the source database and plan to use it after migration, enable it before migrating. This database setting is preserved during migration. If Service Broker is disabled on the source database, you can't enable it on the migrated database on the managed instance.
 
 [!INCLUDE [prepare-database-for-migration](../../../azure-sql/includes/sql-managed-instance/prepare-database-for-migration.md)]
 

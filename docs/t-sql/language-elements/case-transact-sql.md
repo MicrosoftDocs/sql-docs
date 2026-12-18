@@ -1,8 +1,8 @@
 ---
 title: "CASE (Transact-SQL)"
 description: "Transact-SQL reference for the CASE expression. CASE evaluates a list of conditions to return specific results."
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 09/18/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -139,6 +139,11 @@ You must also ensure that at least one of the expressions in the `THEN` or `ELSE
 ### A. Use a SELECT statement with a simple CASE expression
 
 Within a `SELECT` statement, a simple `CASE` expression allows for only an equality check; no other comparisons are made. The following example uses the `CASE` expression to change the display of product line categories to make them more understandable.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

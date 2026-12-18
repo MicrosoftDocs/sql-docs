@@ -3,7 +3,7 @@ title: "TRUNCATE TABLE (Transact-SQL)"
 description: TRUNCATE TABLE removes all rows from a table or specified partitions of a table.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
-ms.reviewer: randolphwest
+ms.reviewer: vanto
 ms.date: 02/14/2025
 ms.service: sql
 ms.subservice: t-sql
@@ -152,6 +152,11 @@ The minimum permission required is `ALTER` on *table_name*. `TRUNCATE TABLE` per
 ### A. Truncate a table
 
 The following example removes all data from the `JobCandidate` table. `SELECT` statements are included before and after the `TRUNCATE TABLE` statement to compare results.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

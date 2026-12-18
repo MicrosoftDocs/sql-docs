@@ -1,8 +1,8 @@
 ---
 title: SYSDATETIME (Transact-SQL)
 description: SYSDATETIME returns a datetime2(7) value that contains the date and time of the computer running the Database Engine.
-author: rwestMSFT
-ms.author: randolphwest
+author: uc-msft
+ms.author: umajay
 ms.date: 09/20/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -80,7 +80,7 @@ SELECT SYSDATETIME(),
        CURRENT_TIMESTAMP,
        GETDATE(),
        GETUTCDATE(),
-       CURRENT_DATE;
+       CURRENT_DATE;  --Introduced in SQL Server 2025
 ```
 
 [!INCLUDE [ssresult-md](../../includes/ssresult-md.md)]
@@ -106,7 +106,7 @@ SELECT CONVERT (DATE, SYSDATETIME()),
        CONVERT (DATE, CURRENT_TIMESTAMP),
        CONVERT (DATE, GETDATE()),
        CONVERT (DATE, GETUTCDATE()),
-       CURRENT_DATE;
+       CURRENT_DATE;  --Introduced in SQL Server 2025
 ```
 
 [!INCLUDE [ssresult-md](../../includes/ssresult-md.md)]

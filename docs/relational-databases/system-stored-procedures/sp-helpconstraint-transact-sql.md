@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_helpconstraint (Transact-SQL)"
 description: sp_helpconstraint returns a list of all constraint types and their information.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -67,6 +67,11 @@ Requires membership in the **public** role.
 [!INCLUDE [article-uses-adventureworks](../../includes/article-uses-adventureworks.md)]
 
 The following example shows all constraints for the `Product.Product` table.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

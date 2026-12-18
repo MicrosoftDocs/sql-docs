@@ -1,9 +1,9 @@
 ---
 title: "ALTER DATABASE Compatibility Level (Transact-SQL)"
 description: Sets Transact-SQL and query processing behaviors to be compatible with the specified version of the Database Engine.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: uc-msft
+ms.author: umajay
+ms.reviewer: vanto
 ms.date: 08/25/2026
 ms.service: sql
 ms.subservice: t-sql
@@ -223,7 +223,7 @@ This section describes new behaviors introduced with compatibility level 170.
 | Compatibility level setting of 160 or lower | Compatibility level setting of 170 |
 | :--- | :--- |
 | To protect the key material of the symmetric key, database master key and service master key, SQL Server and Azure SQL stores the key material in encrypted form. The encryption uses PKCS#1 v1.5 padding mode. | To protect the key material of the symmetric key, database master key and service master key, SQL Server and Azure SQL stores the key material in encrypted form. The encryption uses OAEP-256 padding mode. In the dm_database_encryption_keys, the encryptor_type will be displayed as `CERTIFICATE_OAEP_256` instead of `CERTIFICATE`. |
-| Regular expressions can be used to match complex patterns and manipulate data in SQL Server and Azure SQL database. Regular expression support within T-SQL has been added. Some regular expression functions aren't available in all database compatibility levels For more information, see [Regular expressions functions preview](../functions/regular-expressions-functions-transact-sql.md). | Regular expression functions such as `REGEXP_LIKE`, `REGEXP_MATCHES`, and `REGEXP_SPLIT_TO_TABLE` have been introduced to enable pattern matching, extraction, and splitting directly in T-SQL. |
+| Regular expressions can be used to match complex patterns and manipulate data in SQL Server and Azure SQL database. Regular expression support within T-SQL has been added. Some regular expression functions aren't available in all database compatibility levels For more information, see [Regular expressions functions](../../relational-databases/regular-expressions/overview.md). | Regular expression functions such as `REGEXP_LIKE`, `REGEXP_MATCHES`, and `REGEXP_SPLIT_TO_TABLE` have been introduced to enable pattern matching, extraction, and splitting directly in T-SQL. |
 | The ability to create AI embeddings (vector arrays) from text expressions has been added the Database engine. For more information, see [AI functions](../functions/ai-functions-transact-sql.md). | Introduces the `AI_GENERATE_CHUNKS` function, which enables chunking of text input for AI model consumption, improving integration with AI services. |
 | Parameterized queries can have multiple cached query plans for different selectivity categories of a parameter. Parameter sensitive plan optimization is enabled by default in compatibility level 160 for select queries only | When [Parameter sensitive plan optimization](../../relational-databases/performance/parameter-sensitive-plan-optimization.md#remarks) is operating under compatibility level 170, DML query support as well as support for `tempdb` is also available |
 | Parameterized queries which have optional parameters might suffer from suboptimal plans due to parameter sniffing. | Query plan optimization for optional parameters, improving performance by generating more appropriate plans for NULL and non-NULL values. |
@@ -282,7 +282,6 @@ This section describes new behaviors introduced with compatibility level 130.
 | Trace 2371 is `OFF` by default in [!INCLUDE [ssSQL14](../../includes/sssql14-md.md)]. | [Trace flag 2371](/archive/blogs/psssql/default-auto-statistics-update-threshold-change-for-sql-server-2016) is `ON` by default in [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)]. Trace flag 2371 tells the auto statistics updater to sample a smaller yet wiser subset of rows, in a table that has a great many rows.<br /><br />One improvement is to include in the sample more rows that were inserted recently.<br /><br />Another improvement is to let queries run while the update statistics process is running, rather than blocking the query. |
 | For level 120, statistics are sampled by a single-threaded process. | For level 130, statistics are sampled by a multi-threaded process (parallel process). |
 | 253 incoming foreign keys is the limit. | A given table can be referenced by up to 10,000 incoming foreign keys or similar references. For restrictions, see [Create foreign key relationships](../../relational-databases/tables/create-foreign-key-relationships.md). |
-| The deprecated MD2, MD4, MD5, SHA, and SHA1 hash algorithms are permitted. | Only SHA2_256 and SHA2_512 hash algorithms are permitted. |
 | | [!INCLUDE [sssql16-md](../../includes/sssql16-md.md)] includes improvements in some data types conversions and some (mostly uncommon) operations. For details see [SQL Server and Azure SQL Database improvements in handling some data types and uncommon operations](/troubleshoot/sql/database-engine/general/sql-server-azure-sql-database-improvements). |
 | The `STRING_SPLIT` function isn't available. | The `STRING_SPLIT` function is available under compatibility level 130 or above. If your database compatibility level is lower than 130, [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] won't be able to find and execute `STRING_SPLIT` function. |
 
@@ -469,6 +468,11 @@ This returns results such as the following:
 ### E. Variable assignment - top-level UNION operator
 
 Under the database compatibility level setting of 90, variable assignment is allowed in a statement containing a top-level `UNION` operator, but returns unexpected results. For example, in the following statements, local variable `@v` is assigned the value of the column `BusinessEntityID` from the union of two tables. By definition, when the `SELECT` statement returns more than one value, the variable is assigned the last value that is returned. In this case, the variable is correctly assigned the last value, however, the result set of the `SELECT UNION` statement is also returned.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 ALTER DATABASE AdventureWorks2022

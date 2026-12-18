@@ -1,9 +1,9 @@
 ---
 title: DATETRUNC (Transact-SQL)
 description: DATETRUNC in Transact-SQL truncates a date, time, or datetime value to a specified datepart. Explore syntax, supported dateparts, return types, and examples.
-author: rwestMSFT
-ms.author: randolphwest
-ms.reviewer: derekw, maghan
+author: uc-msft
+ms.author: umajay
+ms.reviewer: derekw
 ms.date: 07/26/2024
 ms.service: sql
 ms.subservice: t-sql
@@ -190,6 +190,11 @@ SELECT DATETRUNC(day, @d);
 ### E. Columns and the *date* parameter
 
 The `TransactionDate` column from the `Sales.CustomerTransactions` table serves as an example *column* argument for the *date* parameter:
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE WideWorldImporters;

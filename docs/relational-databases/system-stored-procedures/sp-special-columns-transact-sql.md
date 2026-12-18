@@ -1,9 +1,9 @@
 ---
 title: "sys.sp_special_columns (Transact-SQL)"
 description: sp_special_columns returns the optimal set of columns that uniquely identify a row in the table.
-author: markingmyname
-ms.author: maghan
-ms.reviewer: randolphwest
+author: dimitri-furman
+ms.author: dfurman
+ms.reviewer: vanto
 ms.date: 06/19/2026
 ms.service: sql
 ms.subservice: system-objects
@@ -111,6 +111,11 @@ Requires `SELECT` permission on the schema.
 ## Examples
 
 The following example returns information about the column that uniquely identifies rows in the `HumanResources.Department` table.
+
+::: moniker range="=azuresqldb-current || =fabric-sqldb"
+> [!NOTE]
+> In [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] and [!INCLUDE [fabric-sqldb](../../includes/fabric-sqldb.md)], the `USE` statement isn't available. Instead, connect directly to intended database and run the rest of the code sample.
+::: moniker-end
 
 ```sql
 USE AdventureWorks2022;

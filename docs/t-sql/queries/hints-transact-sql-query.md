@@ -85,7 +85,6 @@ Query hints specify that the indicated hints are used in the scope of a query. T
 { { HASH | ORDER } GROUP
   | { CONCAT | HASH | MERGE } UNION
   | { LOOP | MERGE | HASH } JOIN
-  | DISABLE_OPTIMIZED_PLAN_FORCING
   | EXPAND VIEWS
   | FAST <integer_value>
   | FORCE ORDER
@@ -158,14 +157,6 @@ Specifies that all `UNION` operations are run by merging, hashing, or concatenat
 Specifies that all join operations are performed by `LOOP JOIN`, `MERGE JOIN`, or `HASH JOIN` in the whole query. If you specify more than one join hint, the optimizer selects the least expensive join strategy from the allowed ones.
 
 If you specify a join hint in the same query's `FROM` clause for a specific table pair, this join hint takes precedence in the joining of the two tables. The query hints, though, must still be honored. The join hint for the pair of tables might only restrict the selection of allowed join methods in the query hint. For more information, see [Join hints](hints-transact-sql-join.md).
-
-#### DISABLE_OPTIMIZED_PLAN_FORCING
-
-**Applies to:** [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] (Starting with [!INCLUDE [sql-server-2022](../../includes/sssql22-md.md)])
-
-Disables [Optimized plan forcing](../../relational-databases/performance/optimized-plan-forcing-query-store.md) for a query.
-
-Optimized plan forcing reduces compilation overhead for repeating forced queries. Once the query execution plan is generated, specific compilation steps are stored for reuse as an optimization replay script. An optimization replay script is stored as part of the compressed showplan XML in [Query Store](../../relational-databases/performance/monitoring-performance-by-using-the-query-store.md), in a hidden `OptimizationReplay` attribute.
 
 #### EXPAND VIEWS
 
@@ -343,6 +334,7 @@ The following hint names are supported:
 | `'DISABLE_DEFERRED_COMPILATION_TV'` | Disables table variable deferred compilation. For more information, see [Table variable deferred compilation](../../relational-databases/performance/intelligent-query-processing-details.md#table-variable-deferred-compilation).<br /><br />**Applies to**: [!INCLUDE [sql-server-2019](../../includes/sssql19-md.md)] and later versions, and [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] |
 | `'DISABLE_INTERLEAVED_EXECUTION_TVF'` | Disables interleaved execution for multi-statement table-valued functions. For more information, see [Interleaved execution for multi-statement table-valued functions](../../relational-databases/performance/intelligent-query-processing-details.md#interleaved-execution-for-mstvfs).<br /><br />**Applies to**: [!INCLUDE [ssSQL17](../../includes/sssql17-md.md)] and later versions, and [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] |
 | `'DISABLE_OPTIMIZED_NESTED_LOOP'` | Instructs the query processor not to use a sort operation (batch sort) for optimized nested loop joins when generating a query plan. This hint name is equivalent to [trace flag](../database-console-commands/dbcc-traceon-trace-flags-transact-sql.md) 2340. This hint also applies to explicit sorts and batch sorts. |
+| `'DISABLE_OPTIMIZED_PLAN_FORCING'` | Disables [Optimized plan forcing](../../relational-databases/performance/optimized-plan-forcing-query-store.md) for a query.<br /><br />Optimized plan forcing reduces compilation overhead for repeating forced queries. Once the query execution plan is generated, specific compilation steps are stored for reuse as an optimization replay script. An optimization replay script is stored as part of the compressed showplan XML in [Query Store](../../relational-databases/performance/monitoring-performance-by-using-the-query-store.md), in a hidden `OptimizationReplay` attribute.<br /><br />**Applies to**: [!INCLUDE [sql-server-2022](../../includes/sssql22-md.md)] and later versions |
 | `'DISABLE_OPTIMIZER_ROWGOAL'` <a id="use_hint_rowgoal"></a> | Causes SQL Server to generate a plan that doesn't use row goal modifications with queries that contain these keywords:<br /><br />- `TOP`<br />- `OPTION (FAST N)`<br />- `IN`<br />- `EXISTS`<br /><br />This hint name is equivalent to [trace flag](../database-console-commands/dbcc-traceon-trace-flags-transact-sql.md) 4138. |
 | `'DISABLE_PARAMETER_SNIFFING'` | Instructs Query Optimizer to use average data distribution while compiling a query with one or more parameters. This instruction makes the query plan independent on the parameter value that was first used when the query was compiled. This hint name is equivalent to [trace flag](../database-console-commands/dbcc-traceon-trace-flags-transact-sql.md) 4136 or [database scoped configuration](../statements/alter-database-scoped-configuration-transact-sql.md) setting `PARAMETER_SNIFFING = OFF`. |
 | `'DISABLE_ROW_MODE_MEMORY_GRANT_FEEDBACK'` | Disables row mode memory grant feedback. For more information, see [Row mode memory grant feedback](../../relational-databases/performance/intelligent-query-processing-memory-grant-feedback.md#row-mode-memory-grant-feedback).<br /><br />**Applies to**: [!INCLUDE [sql-server-2019](../../includes/sssql19-md.md)] and later versions, and [!INCLUDE [ssazure-sqldb](../../includes/ssazure-sqldb.md)] |

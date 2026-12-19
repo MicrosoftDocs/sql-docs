@@ -3,7 +3,7 @@ title: "go-mssqldb Limitations"
 description: "Known limitations, unsupported features, and constraints of the go-mssqldb driver."
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 11/30/2026
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: reference
@@ -22,7 +22,7 @@ LastInsertId is not supported. Please use the OUTPUT clause or add
 'select ID = convert(bigint, SCOPE_IDENTITY())' to the end of your query.
 ```
 
-**Workaround**: Use an `OUTPUT` clause in the INSERT statement or query `SCOPE_IDENTITY()` separately.
+**Workaround**: Use an `OUTPUT` clause in the `INSERT`, or run `SELECT SCOPE_IDENTITY()` after the `INSERT` in the same SQL batch. A separate query runs in a different scope, even on the same connection. `OUTPUT` without `INTO` fails with error 334 if the table has enabled `INSERT` triggers. For `AFTER INSERT` triggers, use `OUTPUT ... INTO` a table variable and select from it in the same batch. For `INSTEAD OF INSERT` triggers, query the table for the new row, because `OUTPUT` reports rows that the trigger might not insert.
 
 ## Multiple Active Result Sets (MARS) isn't supported
 
@@ -50,12 +50,6 @@ For implementation patterns, see [Temporary tables and stored procedures](stored
 - **Provider registration**: You must import the key provider package (`localcert`, `akv`) as a side-effect import. Without it, the driver can't decrypt data.
 - **Exact parameter type matching**: Encrypted parameters must closely match the SQL Server column type. A default Go `string` becomes `nvarchar`, which can fail against more specific encrypted parameter types.
 - **Encrypted `char` and `varchar` text**: Inserts and updates against encrypted `char` or `varchar` columns are currently limited. Prefer encrypted `nchar` or `nvarchar` columns when you need Always Encrypted for text data.
-
-## Older SQL Server versions and TLS
-
-Older, out-of-support SQL Server versions might not support TLS 1.2 or later. When connecting to these versions with `encrypt=true`, the connection might fail if the server can't negotiate a compatible TLS version.
-
-**Workaround**: Use `encrypt=false` or upgrade to a supported SQL Server version.
 
 ## Deprecated mssql driver name
 

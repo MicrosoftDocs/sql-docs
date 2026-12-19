@@ -1,9 +1,9 @@
 ---
 title: "go-mssqldb Performance Tuning"
 description: "Performance tuning guidance for the go-mssqldb driver, including pool configuration, packet size, prepared statements, and bulk copy."
-author: dlevy-msft
+author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 04/30/2026
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -125,7 +125,7 @@ return rows.Err()
 ## Reduce round trips
 
 - **Batch queries** into a single call when possible: `"SELECT ...; SELECT ...;"`.
-- **Use `OUTPUT` clauses** instead of separate `SELECT SCOPE_IDENTITY()` calls.
+- **Use the `OUTPUT` clause** to return generated values from the `INSERT`. If the table has enabled `AFTER INSERT` triggers, add `INTO` a table variable, because `OUTPUT` without `INTO` fails with error 334. With an `INSTEAD OF INSERT` trigger, `OUTPUT` reports rows that the trigger might not insert, so query the table instead. If you use `SCOPE_IDENTITY()`, call it in the same SQL batch as the `INSERT`.
 - **Use table-valued parameters** to send multiple rows in a single call instead of looping over individual inserts.
 
 ## Performance checklist

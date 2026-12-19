@@ -1,10 +1,10 @@
 ---
 title: "Install the go-mssqldb Driver"
 description: "Install the go-mssqldb driver for Go and verify your development environment for Microsoft SQL platform connectivity."
-author: dlevy-msft
+author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto
-ms.date: 08/27/2026
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -122,7 +122,7 @@ go get -u github.com/microsoft/go-mssqldb
 To upgrade to a specific version:
 
 ```bash
-go get github.com/microsoft/go-mssqldb@v1.11.0
+go get github.com/microsoft/go-mssqldb@v1.12.0
 ```
 
 After upgrading, run `go mod tidy` to remove unused indirect dependencies.

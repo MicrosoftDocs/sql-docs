@@ -1,10 +1,10 @@
 ---
 title: "go-mssqldb Support and Lifecycle"
 description: "Go version support, SQL Server version compatibility, and support lifecycle for the go-mssqldb driver."
-author: dlevy-msft
+author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto
-ms.date: 08/27/2026
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: reference
@@ -16,10 +16,11 @@ This article describes the Go version requirements, SQL Server version compatibi
 
 ## Go version support
 
-The `go-mssqldb` driver is tested against the two most recent stable Go releases. When a new Go version is released, the driver team validates compatibility and updates the continuous integration (CI) matrix.
+The `go-mssqldb` driver is tested against its minimum supported Go version and the two most recent stable Go releases. When a new Go version is released, the driver team validates compatibility and updates the continuous integration (CI) matrix.
 
 | Driver version | Minimum Go version |
 | --- | --- |
+| v1.12.x | Go 1.25 |
 | v1.11.x | Go 1.25 |
 | v1.10.x | Go 1.25 |
 | v1.9.x | Go 1.23 |
@@ -38,9 +39,6 @@ The driver works with the following Microsoft SQL platforms:
 | SQL database in Microsoft Fabric | All tiers |
 | Fabric Data Warehouse | All tiers |
 | Azure Synapse Analytics | Serverless and dedicated SQL pools |
-
-> [!NOTE]
-> Older, out-of-support SQL Server versions might not support TLS 1.2 or later. To connect to these versions, set `encrypt=false` or upgrade to a supported SQL Server version. See [Limitations](known-limitations.md) for more information.
 
 ## Operating system support
 

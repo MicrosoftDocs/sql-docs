@@ -1,9 +1,9 @@
 ---
 title: "Migrate to go-mssqldb from Other Drivers"
 description: "Migrate Go applications from lib/pq, pgx, go-sql-driver/mysql, and other database drivers to go-mssqldb for SQL Server."
-author: dlevy-msft
+author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 06/23/2026
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -34,7 +34,7 @@ Review these items before you start porting queries line by line:
 | Consideration | What to change |
 | --- | --- |
 | Placeholder syntax differs from many Go drivers. | Replace `?`, `$1`, and similar placeholders with `@name` or `@p1`, then pass `sql.Named()` arguments where appropriate. |
-| `LastInsertId()` isn't supported. | Use `OUTPUT INSERTED.<column>` or `SELECT SCOPE_IDENTITY()` instead. |
+| `LastInsertId()` isn't supported. | Use `OUTPUT INSERTED.<column>` in the `INSERT`, or run `SELECT SCOPE_IDENTITY()` in the same SQL batch as the `INSERT`. |
 | Go `string` values map to Unicode types by default. | Expect `nvarchar` semantics unless you choose a driver-specific type such as `mssql.VarChar` for non-Unicode data. |
 | Temporary tables are scoped to the physical connection. | Keep create-and-use temp table logic on the same connection or inside the same transaction if later statements depend on that table. |
 | Microsoft Entra authentication uses a different driver registration. | Import `github.com/microsoft/go-mssqldb/azuread`, use `sql.Open("azuresql", ...)`, and set Azure SQL TLS options explicitly with `encrypt=true&TrustServerCertificate=false`. |
@@ -87,7 +87,7 @@ db.QueryContext(ctx, "SELECT ProductID, Name FROM Production.Product WHERE Produ
 | Operation | PostgreSQL | SQL Server |
 | --- | --- | --- |
 | Auto-increment | `SERIAL` or `GENERATED ALWAYS AS IDENTITY` | `IDENTITY(1,1)` |
-| Get inserted ID | `RETURNING id` | `OUTPUT INSERTED.id` or `SELECT SCOPE_IDENTITY()` |
+| Get inserted ID | `RETURNING id` | `OUTPUT INSERTED.id`, or `SELECT SCOPE_IDENTITY()` in the same SQL batch as the `INSERT` |
 | Boolean type | `BOOLEAN` | `BIT` |
 | String concatenation | `\|\|` | `+` or `CONCAT()` |
 | Current timestamp | `NOW()` or `CURRENT_TIMESTAMP` | `GETUTCDATE()` or `SYSDATETIMEOFFSET()` |
@@ -212,7 +212,7 @@ db.QueryContext(ctx, "SELECT ProductID, Name FROM Production.Product WHERE Produ
 | Operation | MySQL | SQL Server |
 | --- | --- | --- |
 | Auto-increment | `AUTO_INCREMENT` | `IDENTITY(1,1)` |
-| Get inserted ID | `LAST_INSERT_ID()` | `SCOPE_IDENTITY()` or `OUTPUT INSERTED.id` |
+| Get inserted ID | `LAST_INSERT_ID()` | `OUTPUT INSERTED.id`, or `SELECT SCOPE_IDENTITY()` in the same SQL batch as the `INSERT` |
 | Limit rows | `LIMIT 10 OFFSET 20` | `OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY` |
 | Current timestamp | `NOW()` | `GETUTCDATE()` |
 | If null | `IFNULL(expr, default)` | `ISNULL(expr, default)` or `COALESCE(expr, default)` |
@@ -262,26 +262,44 @@ OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY;
 
 ### Get the last inserted identity
 
-Use the `OUTPUT` clause or `SCOPE_IDENTITY()` to retrieve the inserted row's identity value:
+To retrieve the inserted row's identity value, use the `OUTPUT` clause in the `INSERT` or run `SELECT SCOPE_IDENTITY()` after the `INSERT` in the same SQL batch.
+
+The `OUTPUT` clause returns the identity value from the `INSERT` itself:
 
 ```go
-// Pattern 1: OUTPUT clause (recommended, works with batch inserts).
 var id int64
 err := db.QueryRowContext(ctx,
     "INSERT INTO HumanResources.Department (Name, GroupName) OUTPUT INSERTED.DepartmentID VALUES (@name, @groupName)",
-    sql.Named("name", "Engineering"),
+    sql.Named("name", "Data Science"),
     sql.Named("groupName", "Research and Development")).Scan(&id)
+```
 
-// Pattern 2: SCOPE_IDENTITY (works with single-row inserts).
+For a single-row insert, `SCOPE_IDENTITY()` returns the same value when it runs in the same SQL batch as the `INSERT`:
+
+```go
 var id int64
 err := db.QueryRowContext(ctx,
     "INSERT INTO HumanResources.Department (Name, GroupName) VALUES (@name, @groupName); SELECT SCOPE_IDENTITY()",
-    sql.Named("name", "Engineering"),
+    sql.Named("name", "Site Reliability"),
     sql.Named("groupName", "Research and Development")).Scan(&id)
 ```
 
 > [!TIP]
-> Prefer the `OUTPUT` clause over `SCOPE_IDENTITY()`. The `OUTPUT` clause works with batch inserts and doesn't depend on statement ordering.
+> Prefer the `OUTPUT` clause over `SCOPE_IDENTITY()`. The `OUTPUT` clause works with multi-row inserts and doesn't depend on statement ordering.
+
+If the target table has enabled `INSERT` triggers, `OUTPUT` without `INTO` fails with error 334. For `AFTER INSERT` triggers, send the output to a table variable in the same SQL batch, and then select from it. `QueryRowContext` reads only the first result set, so the trigger must not return results:
+
+```go
+var id int64
+err := db.QueryRowContext(ctx,
+    `DECLARE @ids TABLE (id int);
+     INSERT INTO HumanResources.Department (Name, GroupName) OUTPUT INSERTED.DepartmentID INTO @ids VALUES (@name, @groupName);
+     SELECT id FROM @ids;`,
+    sql.Named("name", "Platform Engineering"),
+    sql.Named("groupName", "Research and Development")).Scan(&id)
+```
+
+With an `INSTEAD OF INSERT` trigger, `OUTPUT` reports the rows from the original `INSERT`, even if the trigger doesn't insert them. Query the table for the new row instead.
 
 ### Upsert (insert or update)
 

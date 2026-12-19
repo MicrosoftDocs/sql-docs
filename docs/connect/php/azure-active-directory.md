@@ -4,7 +4,7 @@ description: "Choose a Microsoft Entra identity and authentication method for SQ
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sumitsar, jathakkar
-ms.date: 12/01/2026
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -532,6 +532,8 @@ Configure the account, identity federation, and operating-system dependencies re
 
 With `ActiveDirectoryIntegrated`, ODBC can use ordinary Windows authentication when the server doesn't request federated authentication. Selecting this keyword or passing the database-user assertion alone doesn't prove Microsoft Entra token use. Confirm that the target is configured for Microsoft Entra authentication and check the identity provider's authentication records.
 
+The integrated examples set `Driver` to ODBC Driver 18 for SQL Server. When ODBC Driver 17 and 18 are both installed, the PHP drivers use 17 unless `Driver` selects another version, and integrated sign-in through ODBC Driver 17 can fail with SQLSTATE `HY000`. For the selection order, see the `Driver` row in [Connection options](connection-options.md#table-of-connection-options).
+
 ### SQLSRV integrated example
 
 Save as `entra-integrated-sqlsrv.php` and run `php -d zend.exception_ignore_args=1 entra-integrated-sqlsrv.php` under the configured process identity. Omit `UID` and `PWD`.
@@ -548,6 +550,7 @@ foreach (['SQL_SERVER', 'SQL_DATABASE', 'SQL_EXPECTED_USER'] as $name) {
 }
 $escape = static fn(string $value): string => '{' . str_replace('}', '}}', $value) . '}';
 $conn = sqlsrv_connect($config['SQL_SERVER'], [
+    'Driver' => 'ODBC Driver 18 for SQL Server',
     'Database' => $escape($config['SQL_DATABASE']),
     'Authentication' => 'ActiveDirectoryIntegrated',
     'Encrypt' => true,
@@ -605,9 +608,9 @@ foreach (['SQL_SERVER', 'SQL_DATABASE', 'SQL_EXPECTED_USER'] as $name) {
 $escape = static fn(string $value): string => '{' . str_replace('}', '}}', $value) . '}';
 $server = $config['SQL_SERVER'];
 $database = $escape($config['SQL_DATABASE']);
-$dsn = "sqlsrv:Server=$server;Database=$database;Encrypt=true;"
-    . "TrustServerCertificate=false;LoginTimeout=30;MultipleActiveResultSets=false;"
-    . "Authentication=ActiveDirectoryIntegrated";
+$dsn = "sqlsrv:Server=$server;Database=$database;Driver={ODBC Driver 18 for SQL Server};"
+    . "Encrypt=true;TrustServerCertificate=false;LoginTimeout=30;"
+    . "MultipleActiveResultSets=false;Authentication=ActiveDirectoryIntegrated";
 $pdo = new PDO($dsn, null, null, [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
     PDO::SQLSRV_ATTR_ENCODING => PDO::SQLSRV_ENCODING_UTF8,
@@ -655,13 +658,14 @@ In web applications, catch failures at the request boundary and return a generic
 | --- | --- |
 | `IMSSP` reports incompatible access-token options | Remove `Authentication` and all credential options. For PDO, use `null`, not empty-string constructor credentials. |
 | `IMSSP` reports an empty access token | Stop before connecting and repair token acquisition. Don't replace a missing token with a placeholder or anonymous connection. |
-| "Login failed for user '&lt;token-identified principal&gt;'" or `28000` | Check token tenant, SQL audience, expiry, identity, selected database, and database-user provisioning. A successfully issued token doesn't prove SQL authorization. |
+| "Login failed for user '&lt;token-identified principal&gt;'" or `28000` | Check token tenant, SQL audience, expiry, identity, selected database, and database-user provisioning. A successfully issued token doesn't prove SQL authorization. On Azure SQL Database, a wrong database name also fails with this error. |
 | `AADSTS` error or a required interactive challenge | Follow the identity provider's error and tenant policy. Use an approved sign-in flow; don't weaken multifactor authentication or conditional access to make password code work. |
 | Managed-identity endpoint unavailable or identity not found | Run on the intended host, enable/assign the identity, and check the host-specific selector. Don't substitute a developer token silently. |
 | Service principal sign-in fails | Check client ID, secret value and expiry, tenant, and database principal. Never log the secret to inspect it. |
+| Integrated sign-in fails with SQLSTATE `HY000`, error `0`, and "An unknown error has occurred" from ODBC Driver 17 | Set `Driver` to ODBC Driver 18 for SQL Server, as the integrated examples do. |
 | Integrated sign-in fails on Linux/macOS | Check federation, ticket expiry, cache access, name resolution, and the worker's actual identity. An ordinary SQL Server Kerberos test doesn't prove Entra token acquisition. |
 | Works with one PHP API but not the other | Check array option versus DSN versus constructor placement. A token in PDO's attributes array isn't the `AccessToken` DSN keyword. |
-| Fabric connection fails or opens the wrong item | Recopy that item's connection details, check item/workspace access and database name, and disable MARS for Microsoft Fabric Warehouse. Don't substitute the SQL analytics endpoint for SQL database. |
+| Fabric connection fails or opens the wrong item | Recopy that item's connection details, check item/workspace access and database name, and disable MARS for Microsoft Fabric Warehouse. A wrong database name fails with error `40532`, "Cannot open server", on SQL database in Fabric and with `18456` on Warehouse. Don't substitute the SQL analytics endpoint for SQL database. |
 | `08001`, `HYT00`, or certificate errors | Check network access, name resolution, host name, and certificate trust before changing the identity. Authentication and transport validation are separate. |
 | Connection succeeds but a query is denied | Grant the database principal the required operation. Don't infer query rights from Azure or Fabric administration rights alone. |
 

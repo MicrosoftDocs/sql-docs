@@ -4,7 +4,7 @@ description: "Reference for the connection options that SQLSRV accepts in the sq
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sumitsar, jathakkar
-ms.date: 12/07/2026
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -70,7 +70,7 @@ In the **API** column, *Both* means that SQLSRV accepts the key in the options a
 | `BatchErrorContinue` | SQLSRV only | Boolean | `false` | Extension | Version 5.13.0 and later versions. When `true`, `sqlsrv_next_result()` reports an error in a later result of a batch through `sqlsrv_errors()` and keeps the remaining results available, instead of returning `false`. PDO_SQLSRV uses the `PDO::SQLSRV_ATTR_BATCH_ERROR_CONTINUE` attribute instead, and rejects this DSN keyword. |
 | `CharacterSet` | SQLSRV only | `SQLSRV_ENC_CHAR`, `UTF-8`, or `SQLSRV_ENC_UTF8_VARCHAR` | `SQLSRV_ENC_CHAR` | Extension | The encoding for strings sent to and read from the server. Version 5.14.0 adds `SQLSRV_ENC_UTF8_VARCHAR`. PDO_SQLSRV uses the `PDO::SQLSRV_ATTR_ENCODING` attribute instead, and rejects this DSN keyword. For more information, see [How to: Send and retrieve UTF-8 data using built-in UTF-8 support](how-to-send-and-retrieve-utf-8-data-using-built-in-utf-8-support.md). |
 | `ColumnEncryption` | Both | `Enabled`, `Disabled`, or an attestation protocol and URL | `Disabled` | Extension, then ODBC | Turns on Always Encrypted. An attestation protocol and URL turn on Always Encrypted with secure enclaves. For more information, see [Using Always Encrypted with secure enclaves with the PHP drivers](always-encrypted-secure-enclaves.md). |
-| `ComputePool` | Both | String | Not set. | ODBC | Passed to the ODBC driver unchanged. ODBC Driver 18.7 doesn't recognize the keyword: `sqlsrv_connect()` fails with SQLSTATE `01S00`, `Invalid connection string attribute`, and PDO_SQLSRV connects without it. Don't set this option. |
+| `ComputePool` | Both | String | Not set. | ODBC | Passed to the ODBC driver unchanged. ODBC Driver 18.7 doesn't recognize the keyword, and `sqlsrv_connect()` can fail with SQLSTATE `01S00`, `Invalid connection string attribute`. PDO_SQLSRV connects without it. Don't set this option. |
 | `ConnectionPooling` | Both | Boolean | `true` | Extension | On Windows, `true` takes the connection from the ODBC Driver Manager pool and `false` opens a dedicated connection. On Linux and macOS, this option has no effect. Pooling is controlled by unixODBC `odbcinst.ini`, or by `pdo_odbc.connection_pooling` when PHP loads PDO_ODBC. For more information, see [Connection pooling](connection-pooling-microsoft-drivers-for-php-for-sql-server.md). |
 | `ConnectRetryCount` | Both | Integer from 0 through 255 | `1` | ODBC | The number of times the ODBC driver tries to reconnect a broken idle connection. `0` turns off reconnection. For more information, see [Connection resiliency](php-driver-for-sql-server-support-for-high-availability-disaster-recovery.md#connection-resiliency). |
 | `ConnectRetryInterval` | Both | Integer from 1 through 60 | `10` | ODBC | The number of seconds between reconnection attempts. Ignored when `ConnectRetryCount` is `0`. |

@@ -3,8 +3,8 @@ title: Support Lifecycle for mssql-python Driver
 description: Learn about the support lifecycle, versioning policy, and compatibility for the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 11/30/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: lifecycle
@@ -21,13 +21,14 @@ Always use the latest release to get new features, performance improvements, and
 
 ### Current version
 
-Version 1.19.0 is the current general availability (GA) release.
+Version 1.20.0 is the current general availability (GA) release.
 
 ### Version history
 
 | Version | Release date | Status | Key features |
 | --------- | -------------- | -------- | -------------- |
-| 1.19.0 | November 27, 2026 | **Current** | Connection retry policy, table-valued parameters, `sqlstate` and `native_error` on exceptions, `Cursor.cancel()`, `executemany()` type inference fixes |
+| 1.20.0 | December 18, 2026 | **Current** | Opt-in statement retry, `skip_non_query_results` on `execute()`, float16 vectors with `VectorTypeSupport=v2`, updated ODBC and Rust runtimes |
+| 1.19.0 | November 27, 2026 | Previous | Connection retry policy, table-valued parameters, `sqlstate` and `native_error` on exceptions, `Cursor.cancel()`, `executemany()` type inference fixes |
 | 1.18.0 | November 18, 2026 | Previous | Custom application names; faster fetching and repeated parameterized queries; pooled timeout and Synapse close fixes; Arrow reader shutdown fixes; updated Rust runtime |
 | 1.17.0 | November 2, 2026 | Previous | Bulk copy upgrade, Unicode, and datetime precision fixes; faster pool reuse and bounded checkout recovery; accurate `nextset()` row counts; optional `Timestamp()` microsecond |
 | 1.16.0 | October 2026 | Previous | Python 3.15, conda packages, opt-in [`mssql-odbc` native provider](mssql-odbc-provider.md), `row._mapping`, required `mssql-python-rs` companion package |
@@ -49,7 +50,7 @@ Version 1.19.0 is the current general availability (GA) release.
 | 1.0.0 | November 2025 | Previous | Initial GA release |
 
 > [!IMPORTANT]
-> Only the current version (1.19.0) receives new features and bug fixes. Previous versions remain functional but don't receive updates.
+> Only the current version (1.20.0) receives new features and bug fixes. Previous versions remain functional but don't receive updates.
 
 ## Python version compatibility
 
@@ -109,7 +110,7 @@ The mssql-python driver uses DDBC (Direct Database Connectivity) and doesn't req
 
 ## Feature compatibility
 
-The following tables list SQL Server features and their support status in the current version (1.19.0) of the mssql-python driver. If a feature you need isn't supported, such as Always Encrypted or MARS, consider using [pyodbc](/sql/connect/python/pyodbc/python-sql-driver-pyodbc) instead. For information about features added in earlier versions, see [What's new in mssql-python](whats-new.md).
+The following tables list SQL Server features and their support status in the current version (1.20.0) of the mssql-python driver. If a feature you need isn't supported, such as Always Encrypted or MARS, consider using [pyodbc](/sql/connect/python/pyodbc/python-sql-driver-pyodbc) instead. For information about features added in earlier versions, see [What's new in mssql-python](whats-new.md).
 
 ### SQL Server features
 
@@ -136,10 +137,10 @@ The following tables list SQL Server features and their support status in the cu
 | Cursor interface | Mostly compliant |
 | Type objects | Compliant |
 | Exceptions | Compliant |
-| `callproc()` | Not implemented |
+| `callproc()` | Supported |
 
 > [!NOTE]
-> The `callproc()` method isn't implemented. Call stored procedures by using `EXECUTE` statements with standard query methods.
+> `callproc()` returns **vector** output parameters, but not scalar output parameters. To get scalar output values, use T-SQL variables. For more information, see [Call procedures with callproc()](stored-procedures.md#call-procedures-with-callproc).
 
 ## Dependency requirements
 
@@ -148,12 +149,12 @@ The mssql-python driver has minimal dependencies:
 | Dependency | Purpose | Version |
 | ------------ | --------- | --------- |
 | azure-identity | Microsoft Entra ID authentication | Required (>= 1.12.0) |
-| mssql-python-odbc | Companion package that ships the ODBC driver binaries | Required as of mssql-python 1.13.0. Versions 1.16.0 through 1.19.0 pin `== 18.6.2.2`. Versions 1.13.0 through 1.15.0 pin `== 18.6.2.1`. |
-| mssql-python-rs | Companion package that ships the Rust runtime for bulk copy and the [`mssql-odbc` provider](mssql-odbc-provider.md) | Required as of mssql-python 1.16.0. Versions 1.18.0 and 1.19.0 pin `== 0.5.0`. Version 1.17.0 pins `== 0.4.0`. Version 1.16.0 pins `== 0.3.0`. |
+| mssql-python-odbc | Companion package that ships the ODBC driver binaries | Required as of mssql-python 1.13.0. Version 1.20.0 pins `== 18.7.2.1`. Versions 1.16.0 through 1.19.0 pin `== 18.6.2.2`. Versions 1.13.0 through 1.15.0 pin `== 18.6.2.1`. |
+| mssql-python-rs | Companion package that ships the Rust runtime for bulk copy and the [`mssql-odbc` provider](mssql-odbc-provider.md) | Required as of mssql-python 1.16.0. Version 1.20.0 pins `== 0.6.0`. Versions 1.18.0 and 1.19.0 pin `== 0.5.0`. Version 1.17.0 pins `== 0.4.0`. Version 1.16.0 pins `== 0.3.0`. |
 
 The `pip install mssql-python` command installs both companion packages automatically. The `mssql-python-odbc` package supplies the ODBC driver binaries that the driver loads at startup. You don't need to install the Microsoft ODBC Driver for SQL Server separately. The `mssql-python-rs` package supplies the `mssql_py_core` module.
 
-The companion packages are required at runtime. The driver doesn't fall back to binaries inside the `mssql-python` wheel. For mssql-python 1.19.0, install `mssql-python-odbc==18.6.2.2` and `mssql-python-rs==0.5.0` explicitly in these conditions:
+The companion packages are required at runtime. The driver doesn't fall back to binaries inside the `mssql-python` wheel. For mssql-python 1.20.0, install `mssql-python-odbc==18.7.2.1` and `mssql-python-rs==0.6.0` explicitly in these conditions:
 
 - You install with `--no-deps`.
 - You install from a private index that doesn't mirror the companion packages.
@@ -168,7 +169,7 @@ The mssql-python driver simplifies deployment (no ODBC driver required) and prov
 | --------------- | ------- |
 | Parameter style | pyodbc uses `qmark` positional parameters. mssql-python defaults to `pyformat` named parameters and also supports `qmark` for compatibility. |
 | Row access | Attribute access is supported in both. |
-| Stored procedures | Use `EXECUTE` (no `callproc`). |
+| Stored procedures | Use `EXECUTE`, as in pyodbc. `callproc()` is also available. |
 | Connection pooling | Built-in pooling in the mssql-python driver. |
 
 See [Migrate from pyodbc](migrate-from-pyodbc.md) for detailed guidance.
@@ -182,7 +183,7 @@ The pymssql driver is no longer actively maintained. The mssql-python driver off
 | FreeTDS dependency | Not required. The mssql-python driver uses DDBC. |
 | Connection parameters | Similar style, but different parameter names. |
 | Row access | Both support dictionary-style and attribute access patterns. |
-| Stored procedures | Use `EXECUTE` (no `callproc`). |
+| Stored procedures | `callproc()` works for input parameters and result sets. Use T-SQL variables for scalar output parameters. |
 
 See [Migrate from pymssql](migrate-from-pymssql.md) for detailed guidance.
 

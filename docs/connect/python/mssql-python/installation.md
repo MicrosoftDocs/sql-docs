@@ -3,8 +3,8 @@ title: Install mssql-python
 description: Learn how to install the mssql-python driver on Windows, Linux, and macOS. No external ODBC driver is required.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 11/30/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -41,13 +41,13 @@ pip install --upgrade mssql-python
 To install a specific version:
 
 ```bash
-pip install mssql-python==1.19.0
+pip install mssql-python==1.20.0
 ```
 
 The `pip install mssql-python` command also installs two companion packages that the driver requires at runtime:
 
-- `mssql-python-odbc==18.6.2.2` ships the Microsoft ODBC Driver 18 binaries.
-- `mssql-python-rs==0.5.0` ships the Rust runtime that powers bulk copy and the opt-in `mssql-odbc` provider.
+- `mssql-python-odbc==18.7.2.1` ships the Microsoft ODBC Driver 18 binaries.
+- `mssql-python-rs==0.6.0` ships the Rust runtime that powers bulk copy and the opt-in `mssql-odbc` provider.
 
 The driver pins exact versions of both packages. Install or upgrade `mssql-python` rather than selecting companion versions independently. For the pins by version, see [Dependency requirements](support-lifecycle.md#dependency-requirements).
 
@@ -110,7 +110,7 @@ print(f"Parameter style: {mssql_python.paramstyle}")
 Expected output:
 
 ```output
-mssql-python version: 1.19.0
+mssql-python version: 1.20.0
 DB-API level: 2.0
 Thread safety: 1
 Parameter style: pyformat

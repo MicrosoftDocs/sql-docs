@@ -3,8 +3,8 @@ title: Error Handling and SQLSTATE Codes for mssql-python
 description: Reference for mssql-python exception classes, error handling patterns, and SQLSTATE code mappings.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 11/30/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: reference
@@ -418,7 +418,7 @@ Use this table to map common symptoms to the exception type you should catch:
 | "Conversion failed" | `DataError` | Type mismatch. Use the correct Python type for the column. |
 | "Unknown keyword" | `ConnectionStringParseError` | Misspelled keyword, or a keyword that another driver accepts. For more information, see [Keywords from other drivers](connection-strings.md#keywords-from-other-drivers). |
 | "Reserved keyword" | `ConnectionStringParseError` | The driver controls this value. For more information, see [Reserved keywords](connection-strings.md#reserved-keywords). |
-| "callproc is not supported" | `NotSupportedError` | Use `cursor.execute("EXECUTE ...")` instead. |
+| "callproc() does not support table-valued parameters" | `NotSupportedError` | Pass table-valued parameters with `cursor.execute()`. For more information, see [Table-valued parameters](stored-procedures.md#table-valued-parameters). |
 | "Operation canceled" | `OperationalError` | Another thread called `cursor.cancel()`. For more information, see [Cancel a running query](executing-queries.md#cancel-a-running-query). |
 
 ## Best practices

@@ -3,8 +3,8 @@ title: "Quickstart: Python SQL Driver - mssql-python Bulk Copy with the Python D
 description: This quickstart describes bulk copying data between databases using mssql-python and Apache Arrow (Parquet).
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 11/30/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: quickstart-sdk
@@ -100,7 +100,7 @@ code .
    readme = "README.md"
    requires-python = ">=3.11"
    dependencies = [
-       "mssql-python>=1.19.0",
+       "mssql-python>=1.20.0",
        "python-dotenv>=1.1.1",
        "pyarrow>=19.0.0",
    ]

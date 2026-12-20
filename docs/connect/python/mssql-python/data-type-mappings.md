@@ -3,8 +3,8 @@ title: Data Type Mappings for mssql-python
 description: Reference for how Python data types map to SQL Server types when using the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 11/30/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: reference
@@ -81,7 +81,7 @@ When the driver retrieves data from SQL Server, the driver converts values to Py
 | **uniqueidentifier** | `uuid.UUID` | Python UUID objects. |
 | **xml** | `str` | XML as text. |
 | **json** | `str` | JSON document as text. |
-| **vector** | `Vector` or `str` | Starting with version 1.19.0, connect with `VectorTypeSupport=v1` to return float32 vectors as `mssql_python.Vector`. With the default, `VectorTypeSupport=off`, and for float16 vectors, the driver returns a JSON array string. For more information, see [Vectors](#vectors). |
+| **vector** | `Vector` or `str` | Connect with `VectorTypeSupport=v1` to return float32 vectors as `mssql_python.Vector`, or with `VectorTypeSupport=v2` to also return float16 vectors as `Vector`. With the default, `VectorTypeSupport=off`, the driver returns a JSON array string. For more information, see [Vectors](#vectors). |
 | **geography**, **geometry** | `bytes` | Spatial types as binary. |
 | **hierarchyid** | `bytes` | Hierarchy data as binary. |
 | **sql_variant** | Varies | Resolved to the underlying base type. `sql_variant` columns use a streaming fetch path, which might have a slight performance impact compared to fixed-type columns. |
@@ -324,7 +324,22 @@ embedding = cursor.fetchone()[0]  # Vector
 print(list(embedding), embedding.base_type)  # [1.25, -2.5, 0.0] float32
 ```
 
-Float16 vectors require ODBC Driver 18.7.1.1 or later. Version 1.19.0 bundles ODBC Driver 18.6.2.2, so the driver returns float16 vectors as JSON array strings. The preview `mssql-odbc` provider doesn't support `Vector`. For more information, see [Vector data type](../../../t-sql/data-types/vector-data-type.md).
+The driver also handles float16 vectors. Connect with `VectorTypeSupport=v2`, and create the `Vector` with `base_type="float16"`:
+
+```python
+conn = connect(connection_string, VectorTypeSupport="v2")
+cursor = conn.cursor()
+cursor.execute("CREATE TABLE #Half (ID int PRIMARY KEY, Embedding vector(3, float16))")
+cursor.execute("INSERT INTO #Half VALUES (?, ?)", (1, Vector([1.5, -2.0, 0.25], base_type="float16")))
+
+cursor.execute("SELECT Embedding FROM #Half WHERE ID = 1")
+embedding = cursor.fetchone()[0]  # Vector
+print(embedding.base_type)  # float16
+```
+
+`v2` returns float32 and float16 columns as `Vector`. With `v1`, float32 columns return `Vector`, float16 columns return a JSON array string, and binding a float16 `Vector` raises `DatabaseError` with SQLSTATE `22031`. A float32 `Vector` holds 1 to 1,998 elements. A float16 `Vector` holds 1 to 3,996 elements, each between -65,504 and 65,504. Values outside these limits raise `ValueError` when you create the `Vector`.
+
+In SQL Server 2025, the **float16** base type is in preview, and you must turn on the `PREVIEW_FEATURES` database scoped configuration to use it. The preview `mssql-odbc` provider supports `Vector` with the same settings. For more information, see [Vector data type](../../../t-sql/data-types/vector-data-type.md).
 
 ## Stream large value types
 

@@ -3,8 +3,8 @@ title: Configure mssql-python Module Settings
 description: Learn how to configure global module settings in the mssql-python driver, including lowercase queries, decimal separator, and custom settings.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 11/30/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -172,7 +172,7 @@ Check which version of the driver is installed:
 import mssql_python
 
 # Driver version
-print(mssql_python.__version__)  # For example, '1.19.0'
+print(mssql_python.__version__)  # For example, '1.20.0'
 ```
 
 ## Configure settings at startup

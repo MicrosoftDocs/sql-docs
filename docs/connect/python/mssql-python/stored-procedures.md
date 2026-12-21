@@ -3,8 +3,8 @@ title: Call Stored Procedures with mssql-python
 description: Learn how to execute stored procedures and work with output parameters using the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 11/30/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -13,7 +13,7 @@ ai-usage: ai-assisted
 
 # Call stored procedures with mssql-python
 
-The mssql-python driver doesn't implement the `callproc()` method from the DB-API 2.0 specification. Calling `callproc()` raises `NotSupportedError`. Instead, use the ODBC `{CALL ...}` escape sequence with standard query execution methods. Starting with version 1.19.0, you can pass table-valued parameters to `execute()`. For more information, see [Table-valued parameters](#table-valued-parameters).
+Call a stored procedure by using the DB-API 2.0 `callproc()` method. Provide the procedure name and a sequence of parameter values. For scalar output parameters, table-valued parameters, and large string values, pass an `EXECUTE` statement or the ODBC `{CALL ...}` escape sequence to `execute()`. For more information, see [Call procedures with callproc()](#call-procedures-with-callproc) and [Table-valued parameters](#table-valued-parameters).
 
 ## Basic stored procedure execution
 
@@ -452,11 +452,61 @@ One statement can combine several table-valued parameters with scalar parameters
 
 The native async API doesn't accept table-valued parameters.
 
-## Unsupported features
+## Call procedures with callproc()
 
-### callproc()
+To call a procedure by using the DB-API 2.0 `callproc()` method, pass the procedure name and a sequence of parameter values:
 
-The `mssql-python` driver raises `NotSupportedError` if you call `cursor.callproc()`. Use `cursor.execute("{CALL ...}")` or `cursor.execute("EXECUTE ...")` instead, as shown throughout this article.
+```python
+params = cursor.callproc("dbo.uspGetManagerEmployees", (16,))
+
+for row in cursor.fetchall():
+    print(row.FirstName, row.LastName)
+```
+
+`callproc()` returns a list of the parameter values, here `[16]`. The driver reads the procedure's results before `callproc()` returns. Read them with `fetchone()`, `fetchmany()`, or `fetchall()`, and call `nextset()` to move to the next result set. The Arrow methods `arrow()`, `arrow_batch()`, and `arrow_reader()` raise `NotSupportedError` on these results.
+
+The procedure name can have one to three parts, such as `uspGetManagerEmployees`, `dbo.uspGetManagerEmployees`, or `AdventureWorks2025.dbo.uspGetManagerEmployees`. Parts can already be in square brackets, such as `[dbo].[uspGetManagerEmployees]`.
+
+### Output parameters with callproc()
+
+To get scalar output values, such as **int** or **nvarchar** values, use T-SQL variables as shown in [Output parameters](#output-parameters). `callproc()` returns the value you passed for those parameters unchanged.
+
+`callproc()` returns **vector** output parameters. Connect with `VectorTypeSupport=v1` or `v2`, then pass an `OutputParameter` for an `OUTPUT` parameter, or an `InputOutputParameter` for an `OUTPUT` parameter that also takes an input value. This procedure copies its input vector to both output parameters:
+
+```sql
+CREATE PROCEDURE dbo.CopyEmbedding
+    @source VECTOR(3),
+    @copy VECTOR(3) OUTPUT,
+    @updated VECTOR(3) OUTPUT
+AS
+BEGIN
+    SET @copy = @source;
+    SET @updated = @source;
+END;
+```
+
+Create an `OutputParameter` with `SQL_SS_VECTOR` and the number of dimensions, and an `InputOutputParameter` with its input `Vector`:
+
+```python
+import mssql_python
+from mssql_python import SQL_SS_VECTOR, InputOutputParameter, OutputParameter, Vector
+
+conn = mssql_python.connect(connection_string, VectorTypeSupport="v1")
+cursor = conn.cursor()
+
+copy = OutputParameter(SQL_SS_VECTOR, 3)
+updated = InputOutputParameter(Vector([9.0, 9.0, 9.0]))
+
+params = cursor.callproc("dbo.CopyEmbedding", (Vector([1.0, 2.0, 3.0]), copy, updated))
+print(list(copy.value), list(updated.value))  # [1.0, 2.0, 3.0] [1.0, 2.0, 3.0]
+```
+
+After the call, the `value` attribute of each output object holds the new `Vector`, and the returned list holds the new values in the output positions. With the default, `VectorTypeSupport=off`, the call raises `ProgrammingError`. An `OutputParameter` with a scalar SQL type, such as `SQL_INTEGER`, raises `NotSupportedError`.
+
+### callproc() limits
+
+- String parameter values longer than 4,000 UTF-16 code units raise `ValueError`. Characters outside the Basic Multilingual Plane, such as most emoji, take two code units each, so 2,001 of them exceed the limit. Binary values, such as `bytes`, longer than 8,000 bytes also raise `ValueError`. Pass large values with `execute()` instead.
+- Table-valued parameters raise `NotSupportedError`. Pass them with `execute()`, as shown in [Table-valued parameters](#table-valued-parameters).
 
 ## Related content
 

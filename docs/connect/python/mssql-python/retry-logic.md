@@ -3,8 +3,8 @@ title: Retry Logic and Connection Resiliency with mssql-python
 description: Learn how to implement robust retry logic and handle transient failures when connecting to SQL Server and Azure SQL using the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto, sumitsar
-ms.date: 11/30/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -54,7 +54,9 @@ Delays can be from 0 through 86,400 seconds. The driver checks every argument wh
 
 By default, the policy retries these SQLSTATE codes: `HYT00`, `HYT01`, `08001`, `08S01`, `08007`, `40001`, and `40003`. These codes are the transient signals listed in [Reliable transient signals](#reliable-transient-signals). The default set doesn't include `08004` (server rejected the connection), because the server answered and refused.
 
-To retry a different set, pass a list or set of five-character codes. Your set replaces the default set instead of adding to it. Codes are case-insensitive. Passing a single string, such as `"08S01"`, raises `ValueError`.
+The default policy also retries a connection attempt that fails with one of these Azure SQL engine errors: `10928`, `10929`, `40197`, `40501`, `40613`, `49918`, `49919`, and `49920`. The driver checks the `native_error` number, so other errors that share the same SQLSTATE aren't retried.
+
+To retry a different set, pass a list or set of five-character codes. Your set replaces the default set instead of adding to it, and it turns off the Azure SQL engine error check. Codes are case-insensitive. Passing a single string, such as `"08S01"`, raises `ValueError`.
 
 ```python
 policy = mssql_python.RetryPolicy(
@@ -67,13 +69,54 @@ policy = mssql_python.RetryPolicy(
 
 The policy behaves as follows:
 
-- It retries only the connection attempt. It doesn't retry statements, transactions, or errors after the connection opens. Use the patterns later in this article for those operations.
-- It retries only errors that come from the native connection attempt with a SQLSTATE in the set. Other errors, such as a failure in your token provider, are raised right away with their original type.
+- It retries only the connection attempt. Cursors on the connection don't inherit it. To retry statements, give the cursor its own policy, as described in [Built-in statement retry](#built-in-statement-retry). For transactions, use the patterns later in this article.
+- It retries only errors that come from the native connection attempt with a SQLSTATE in the set or, with the default set, one of the Azure SQL engine errors listed earlier. Other errors, such as a failure in your token provider, are raised right away with their original type.
 - The driver parses the connection string once. A token that the Python layer gets, from `token_provider`, `Authentication=ActiveDirectoryDefault`, or a token in `attrs_before`, is acquired once and reused for every attempt. With managed identity, interactive, and device code authentication, the driver might get a new token for each attempt.
 - The login timeout applies to each attempt separately. The total time is about the sum of the attempt timeouts plus the delays.
 - The driver logs each retry, and the final failure after a retry, at the `WARNING` level. These messages appear after you call `setup_logging()`. For more information, see [Enable driver logging](troubleshooting.md#enable-driver-logging).
 
-Azure SQL throttling errors usually arrive with SQLSTATE `42000`, which also covers syntax errors and permission errors. Don't add `42000` to `retriable_sqlstates`. To handle throttling, use the patterns in [Azure SQL throttling](#azure-sql-throttling-best-effort).
+Azure SQL throttling errors usually arrive with SQLSTATE `42000`, which also covers syntax errors and permission errors. Don't add `42000` to `retriable_sqlstates`. To handle throttling after the connection opens, use the patterns in [Azure SQL throttling](#azure-sql-throttling-best-effort).
+
+## Built-in statement retry
+
+A cursor can retry a statement that fails with a transient error. Connect with autocommit on, and pass a `RetryPolicy` to `cursor()`:
+
+```python
+import mssql_python
+
+conn = mssql_python.connect(connection_string, autocommit=True)
+policy = mssql_python.RetryPolicy(max_attempts=5, backoff="fixed", base_delay=1.0)
+cursor = conn.cursor(retry_policy=policy)
+
+cursor.execute("UPDATE dbo.Inventory SET Qty = Qty - 1 WHERE ID = ?", 42)
+```
+
+If the `UPDATE` waits on a lock longer than the session's `LOCK_TIMEOUT`, the server returns error `1222`. The cursor waits up to one second, because the policy adds random jitter by default, and runs the statement again, up to five tries in total. When the lock clears, `execute()` returns normally and your code doesn't see the failed attempts.
+
+To set a policy for one call, pass `retry_policy` to `execute()`. It overrides the cursor's policy for that call only. To make a single attempt on a cursor that has a policy, pass `RetryPolicy(max_attempts=1)`. Passing `None` uses the cursor's policy.
+
+```python
+cursor.execute(
+    "UPDATE dbo.Inventory SET Qty = Qty - 1 WHERE ID = ?",
+    42,
+    retry_policy=mssql_python.RetryPolicy(max_attempts=1),
+)
+```
+
+A statement is retried only when all these conditions are true:
+
+- The connection is in autocommit mode when the statement fails. With autocommit off, the driver can't tell what the failure did to the open transaction, so it raises the error right away. Retry the whole transaction in your code instead. The driver can't see a transaction that you open in SQL with `BEGIN TRANSACTION` or `SET IMPLICIT_TRANSACTIONS ON`. After a deadlock rolls back that transaction, the driver reruns only the failed statement, so don't use a retry policy with those transactions.
+- The error's SQLSTATE is in the policy's `retriable_sqlstates`. Class `08` codes, `HYT01`, and `40003` are never retried on the same connection, because the connection itself is suspect. If the set includes `HYT00`, which the default set does, lock timeout error `1222` is also retried.
+- The error isn't one of the Azure SQL engine errors listed in [Built-in connection retry](#built-in-connection-retry). Those errors need a new connection. The cursor doesn't reconnect.
+
+A policy that you pass to `connect()` doesn't apply to statements. `Connection.execute()` never retries, because it runs on a new cursor without a policy. `bulkcopy()` doesn't retry. Retry covers running the statement only. Errors from fetching rows, or from moving past leading results with `skip_non_query_results=True`, aren't retried.
+
+> [!IMPORTANT]
+> A retried statement runs again from its beginning. Autocommit doesn't make a statement run exactly once. In a batch or stored procedure, statements that completed before the failure run again. A query timeout can also arrive after the server committed the statement. For writes that must not repeat, use an idempotency key, or check what was committed before you run the statement again.
+
+Each attempt gets its own query timeout, so the total time is about the sum of the timeouts plus the delays. Table-valued parameter rows from an iterator are never retried, because the first attempt used them up. Rows that you pass as a list or tuple are sent again. If you call `cursor.cancel()` from another thread during a delay, the statement doesn't run again, and `execute()` raises `OperationalError` with SQLSTATE `HY008`. The original error is its `__cause__`.
+
+The driver logs each retry at the `WARNING` level, without the SQL text or parameter values.
 
 ## Identify transient errors
 
@@ -454,21 +497,25 @@ rows = execute_with_failover_retry(
 
 ### Retry on deadlock
 
-Deadlocks (error 1205) are transient. Retry with a short random delay to break the deadlock cycle. Retrying handles the immediate failure, but recurring deadlocks indicate a design problem that you should investigate server-side. For guidance on analyzing and resolving the root cause, see [Deadlock errors](troubleshoot-query-data-and-operations.md#deadlock-errors).
+Deadlocks (error 1205) are transient. The server rolls back the whole transaction, so retry the whole transaction after a short random delay to break the deadlock cycle. Retrying handles the immediate failure, but recurring deadlocks indicate a design problem that you should investigate server-side. For guidance on analyzing and resolving the root cause, see [Deadlock errors](troubleshoot-query-data-and-operations.md#deadlock-errors).
 
 ```python
-def execute_with_deadlock_retry(cursor, query: str, params: dict,
-                                max_retries: int = 3):
-    """Automatically retry deadlocked transactions.
+def run_with_deadlock_retry(conn, work, max_retries: int = 3):
+    """Run work(cursor) as one transaction and retry the whole transaction on deadlock.
 
     Deadlocks (SQL Server error 1205) surface as OperationalError with
-    driver_error == "Serialization failure" (SQLSTATE 40001).
+    driver_error == "Serialization failure" (SQLSTATE 40001). The server
+    rolls back the whole transaction, so every statement runs again.
     """
+    conn.autocommit = False
     for attempt in range(max_retries + 1):
         try:
-            cursor.execute(query, params)
-            return cursor.fetchall()
+            cursor = conn.cursor()
+            result = work(cursor)
+            conn.commit()
+            return result
         except mssql_python.OperationalError as e:
+            conn.rollback()
             if getattr(e, "driver_error", "") == "Serialization failure":
                 if attempt < max_retries:
                     delay = random.uniform(0.1, 0.5) * (attempt + 1)
@@ -476,27 +523,29 @@ def execute_with_deadlock_retry(cursor, query: str, params: dict,
                     time.sleep(delay)
                     continue
             raise
+        except Exception:
+            conn.rollback()
+            raise
 
-# Usage in transaction
-conn.autocommit = False
-try:
-    cursor = conn.cursor()
-    rows = execute_with_deadlock_retry(
-        cursor,
-        "SELECT TOP 5 Name, ListPrice FROM Production.Product WHERE ListPrice > %(price)s",
-        {"price": 100}
+def reprice(cursor):
+    cursor.execute(
+        "UPDATE Production.Product SET ListPrice = ListPrice * 1.05 WHERE ProductID = %(id)s",
+        {"id": 680},
     )
-    conn.commit()
-except Exception:
-    conn.rollback()
-    raise
+    cursor.execute(
+        "SELECT Name, ListPrice FROM Production.Product WHERE ProductID = %(id)s",
+        {"id": 680},
+    )
+    return cursor.fetchall()
+
+rows = run_with_deadlock_retry(conn, reprice)
 ```
 
 ## Structured retry with configuration
 
 ### Retry policy class
 
-Encapsulate retry configuration in a dataclass for reuse across different operations. This example retries statements, so it's separate from the driver's built-in `mssql_python.RetryPolicy`, which retries only the connection attempt. The example uses a different class name so the two don't conflict:
+Encapsulate retry configuration in a dataclass for reuse across different operations. The example uses a different class name from the driver's built-in `mssql_python.RetryPolicy` so the two don't conflict. `execute_with_policy()` retries one statement, so use it only for statements that are safe to run again in autocommit mode. A deadlock rolls back the whole transaction, so for transactional work, retry the whole transaction instead. The following example defines the policy and a helper that applies it:
 
 ```python
 from dataclasses import dataclass, field

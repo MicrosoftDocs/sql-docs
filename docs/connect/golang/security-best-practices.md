@@ -1,9 +1,9 @@
 ---
 title: "go-mssqldb Security Best Practices"
 description: "Prevent SQL injection, manage secrets, configure encryption, and follow security best practices with the go-mssqldb driver."
-author: dlevy-msft
+author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 06/24/2026
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: best-practice
@@ -59,7 +59,7 @@ func queryByColumn(ctx context.Context, db *sql.DB, column, value string) (*sql.
 }
 ```
 
-> [!CAUTION]
+> [!IMPORTANT]
 > Never place user-supplied input directly in SQL identifiers, even with bracket escaping. Always validate against an allow list of permitted values.
 
 ### Stored procedures and SQL injection
@@ -196,15 +196,42 @@ GRANT EXECUTE ON SCHEMA::dbo TO [app_user];
 
 If your app has distinct read and write paths, create separate database users with appropriate permissions.
 
-```go
-// Read-only queries use a restricted user.
-readDB, _ := sql.Open("sqlserver",
-    "sqlserver://app_reader:password@<server>?database=AdventureWorks2025&ApplicationIntent=ReadOnly&encrypt=true")
+Set `SQLSERVER_READ_DSN` to the read-only user's connection string and `SQLSERVER_WRITE_DSN` to the writer's connection string. Set `encrypt=true` in both. For read-only routing, specify the database and set `ApplicationIntent=ReadOnly` in `SQLSERVER_READ_DSN`.
 
-// Write operations use a user with write permissions.
-writeDB, _ := sql.Open("sqlserver",
-    "sqlserver://app_writer:password@<server>?database=AdventureWorks2025&encrypt=true")
+```go
+import (
+    "database/sql"
+    "errors"
+    "fmt"
+    "os"
+    "strings"
+
+    _ "github.com/microsoft/go-mssqldb"
+)
+
+func openPools() (*sql.DB, *sql.DB, error) {
+    readDSN := strings.TrimSpace(os.Getenv("SQLSERVER_READ_DSN"))
+    writeDSN := strings.TrimSpace(os.Getenv("SQLSERVER_WRITE_DSN"))
+    if readDSN == "" || writeDSN == "" {
+        return nil, nil, errors.New("set SQLSERVER_READ_DSN and SQLSERVER_WRITE_DSN")
+    }
+
+    readDB, err := sql.Open("sqlserver", readDSN)
+    if err != nil {
+        return nil, nil, fmt.Errorf("open read pool from SQLSERVER_READ_DSN: %w", err)
+    }
+
+    writeDB, err := sql.Open("sqlserver", writeDSN)
+    if err != nil {
+        readDB.Close()
+        return nil, nil, fmt.Errorf("open write pool from SQLSERVER_WRITE_DSN: %w", err)
+    }
+
+    return readDB, writeDB, nil
+}
 ```
+
+Call `PingContext` on each pool to check connectivity. Close both pools when your app shuts down.
 
 ### Avoid using sa or dbo in applications
 

@@ -3,8 +3,8 @@ title: Migrate from pymssql to mssql-python
 description: Guide for migrating existing Python applications from pymssql to the mssql-python driver for Microsoft SQL.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 10/13/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -31,7 +31,7 @@ The mssql-python driver is Microsoft's first-party Python driver for Microsoft S
 | Connection pooling | External | Built-in |
 | Cursors per connection | 1 | Multiple |
 | Minimum Python | 3.6 | 3.10 |
-| `callproc()` | Supported | Not implemented |
+| `callproc()` | Supported | Scalar output parameters aren't returned. |
 | `as_dict` cursor | Extension | Row objects (default) |
 | Bulk copy | `conn.bulk_copy()` | `cursor.bulkcopy()` |
 | Autocommit default | Off | Off |
@@ -179,13 +179,7 @@ If your code passes `as_dict=True` rows to functions that expect a dictionary, u
 
 ## Stored procedure migration
 
-The mssql-python driver doesn't implement `callproc()`. Use `EXECUTE` statements instead.
-
-### Use EXECUTE for stored procedures
-
-pymssql supports `callproc()`, but the mssql-python driver doesn't. Use `EXECUTE` instead:
-
-Before (pymssql):
+A pymssql `callproc()` call that passes input parameters and reads the result rows works without changes:
 
 ```python
 cursor.callproc("uspGetEmployeeManagers", (5,))
@@ -193,23 +187,17 @@ for row in cursor:
     print(row)
 ```
 
-After (mssql-python):
-
-```python
-cursor.execute("EXECUTE dbo.uspGetEmployeeManagers @BusinessEntityID = ?", (5,))
-for row in cursor:
-    print(row)
-```
+For more information, see [Call procedures with callproc()](stored-procedures.md#call-procedures-with-callproc).
 
 ### Output parameters
 
-Use T-SQL variables to capture output values instead of relying on `callproc()` output parameters:
+pymssql returns output parameter values from `callproc()` when you pass `pymssql.output` objects. The mssql-python driver's `callproc()` returns scalar output parameters unchanged. Use T-SQL variables to capture output values:
 
 Before (pymssql):
 
 ```python
-cursor.callproc("GetProductCount", (category_id,))
-count = cursor.fetchval()
+result = cursor.callproc("GetProductCount", (category_id, pymssql.output(int)))
+count = result[1]
 ```
 
 After (mssql-python, T-SQL variables):

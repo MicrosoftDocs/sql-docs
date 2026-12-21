@@ -3,8 +3,8 @@ title: What's New in mssql-python Driver
 description: Learn about new features and changes in each version of the mssql-python driver for SQL Server.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 11/30/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: whats-new
@@ -16,6 +16,74 @@ ai-usage: ai-assisted
 This article lists what changed in each release of the mssql-python driver, newest first. Each section covers new features, behavior changes, and bug fixes for one version.
 
 For the versions that Microsoft currently supports, see [Support lifecycle](support-lifecycle.md).
+
+## mssql-python 1.20.0
+
+**Release date**: December 18, 2026
+
+### Enhancements
+
+#### Built-in statement retry
+
+Pass a `RetryPolicy` to `cursor()` or to `execute()` to retry statements that fail with a transient error, such as a lock timeout. The driver retries statements only in autocommit mode. It can't see a transaction that you open in SQL with `BEGIN TRANSACTION` or `SET IMPLICIT_TRANSACTIONS ON`, so don't use a retry policy with those transactions. The connection's retry policy doesn't apply to cursors. Set it on each cursor or call.
+
+During `connect()`, a `RetryPolicy` with the default SQLSTATE set now also retries Azure SQL errors that report an unavailable or throttled database, by native error number.
+
+For more information, see [Built-in statement retry](retry-logic.md#built-in-statement-retry).
+
+#### Skip to the first query result
+
+Pass `skip_non_query_results=True` to `execute()` to move past the row counts from leading `INSERT`, `UPDATE`, and `DELETE` statements to the first result that has columns. The skipped counts are in `cursor.skipped_rowcounts`.
+
+For more information, see [Skip to the first query result](cursor-management.md#skip-to-the-first-query-result).
+
+#### float16 vectors
+
+Connect with `VectorTypeSupport=v2` to read and write **vector** columns with the **float16** base type as `mssql_python.Vector`. `v1` still covers only **float32**. The preview `mssql-odbc` provider now supports `Vector` too.
+
+For more information, see [Vectors](data-type-mappings.md#vectors).
+
+#### Vector bulk copy
+
+`bulkcopy()` loads `Vector` values into **vector** columns. `bulkcopy_arrow()` loads Arrow `fixed_size_list` columns of `float32`, and the `mssql.vector.base_type` field metadata selects **float16**.
+
+For more information, see [Vector columns](bulk-copy.md#vector-columns).
+
+#### Updated runtimes
+
+`mssql-python-odbc` moves to 18.7.2.1 and `mssql-python-rs` moves to 0.6.0.
+
+For more information, see [Support lifecycle](support-lifecycle.md).
+
+#### Lower memory use and faster repeated statements
+
+Fetching short values from wide text columns uses less resident memory. Running the same parameterized statement again with parameters of the same shape reuses the existing parameter bindings.
+
+### Bug fixes
+
+#### Access token validation
+
+The driver checks the structure and length of an access token buffer before it passes the buffer to ODBC or takes a connection from the pool. A malformed buffer raises an error instead of crashing the process. The check doesn't test whether the token itself is valid.
+
+#### Connection pool race
+
+Closing or resetting a pool while connections open or fail no longer releases pool capacity early, so the pool doesn't admit more connections than its limit.
+
+#### macOS reliability
+
+The newer ODBC runtime fixes OpenSSL lookup failures and failures during concurrent fetches over encrypted connections on macOS.
+
+#### Bulk copy decimals and source errors
+
+Bulk copy rounds `Decimal` values to the destination column's scale, half away from zero. When the source iterator raises an exception, `bulkcopy()` raises that exception, and rows in the batch that was being built aren't stored.
+
+For more information, see [Decimal scale](bulk-copy.md#decimal-scale) and [Handle errors](bulk-copy.md#handle-errors).
+
+#### Strict UTF-8 decoding in the Rust runtime
+
+The `mssql-python-rs` runtime, which bulk copy, the native async API, and the `mssql-odbc` provider use, raises a decoding error for malformed UTF-8 instead of returning replacement characters. Queries through the default `msodbcsql18` provider don't change.
+
+For the complete release details, see the [mssql-python 1.20.0 release](https://github.com/microsoft/mssql-python/releases/tag/v1.20.0).
 
 ## mssql-python 1.19.0
 
@@ -34,6 +102,12 @@ For more information, see [Built-in connection retry](retry-logic.md#built-in-co
 Pass a `TableValuedParameter` to `execute()` to send many rows to a stored procedure or query in one call. Rows can be a sequence or an iterator. The driver reads iterator rows during `execute()` and holds one row at a time in its binding buffers. Table-valued parameters require the default `msodbcsql18` provider. They aren't supported with `executemany()`, `setinputsizes()`, the native async API, or the `mssql-odbc` provider.
 
 For more information, see [Table-valued parameters](stored-procedures.md#table-valued-parameters).
+
+#### callproc()
+
+Call `cursor.callproc()` with a procedure name and a sequence of parameter values. It returns the parameter values as a list, and you read the procedure's result sets with the fetch methods and `nextset()`. To get **vector** output parameters, connect with `VectorTypeSupport=v1` and pass `OutputParameter` or `InputOutputParameter` objects. `callproc()` returns scalar output parameters, such as **int**, unchanged. Use T-SQL variables for those parameters.
+
+For more information, see [Call procedures with callproc()](stored-procedures.md#call-procedures-with-callproc).
 
 #### SQLSTATE and native error number on exceptions
 

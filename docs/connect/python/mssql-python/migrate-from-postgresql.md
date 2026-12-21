@@ -3,8 +3,8 @@ title: Migrate from PostgreSQL to Microsoft SQL with mssql-python
 description: Guide for migrating Python applications from PostgreSQL to Microsoft SQL using the mssql-python driver, covering installation, SQL dialect differences, and data migration.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 11/30/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -729,7 +729,7 @@ Review these differences before migrating:
 
 | Topic | PostgreSQL | mssql-python / SQL Server |
 | --- | --- | --- |
-| `callproc()` | Supported | Raises `NotSupportedError`. Use `cursor.execute("EXECUTE ...")` instead. |
+| `callproc()` | Supported | Scalar output parameters aren't returned. Use T-SQL variables, as shown in [Output parameters](stored-procedures.md#output-parameters). |
 | Table-valued parameters (TVPs) | No direct equivalent | Supported as of version 1.19.0 through `TableValuedParameter` with `cursor.execute()`. For more information, see [Table-valued parameters](stored-procedures.md#table-valued-parameters). |
 | Native `ARRAY` columns | Supported | No array type. Use normalized tables, JSON arrays, or `STRING_SPLIT()`. |
 | `LISTEN`/`NOTIFY` | Supported | No direct equivalent. Use Service Broker or application-level polling. |

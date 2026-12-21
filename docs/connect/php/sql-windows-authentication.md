@@ -4,7 +4,7 @@ description: "Choose SQL or Windows authentication for PHP, connect with SQLSRV 
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sumitsar, jathakkar
-ms.date: 12/01/2026
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -225,7 +225,7 @@ Check the stage that failed before changing credentials. Certificate and network
 | Symptom | Check and action |
 | --- | --- |
 | `28000`, error `18456`, or "Login failed" | Check the target, mixed mode or Entra-only policy, login status, and secret version. Ask the administrator for the server-side failure reason. Don't retry a wrong password repeatedly or log it. |
-| Error `4060` or "Cannot open database" | Confirm `SQL_DATABASE`, the login-to-user mapping, and permission to connect. A valid server login doesn't grant access to every database. |
+| Error `18456` or `4060`, "Cannot open database", after you change only `SQL_DATABASE` | The login might lack access to that database. SQL Server returns both SQLSTATE `28000`, error `18456`, and SQLSTATE `42000`, error `4060`, and either one can come first, depending on the client. PDO's exception code and message show only the first error, so check every entry in `sqlsrv_errors()` or PDO's `errorInfo`. Confirm `SQL_DATABASE`, the login-to-user mapping, and permission to connect. A valid server login doesn't grant access to every database. |
 | A Windows or Kerberos error, or conflicting authentication settings, when you expected SQL authentication | Check that `SQL_USER` is available and nonempty in the actual worker. Missing credentials can add an unintended `Trusted_Connection` setting. |
 | Certificate validation failure | Repair the host name or certificate trust configuration. It occurs before a successful login and isn't proof of an incorrect password. Don't disable certificate validation to fix credentials. |
 | `08001`, `HYT00`, or a connection timeout | Check name resolution, routing, firewall rules, port, and server availability before changing credentials. `LoginTimeout` isn't a query timeout. |

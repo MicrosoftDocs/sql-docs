@@ -4,7 +4,7 @@ description: "Connect PHP applications to availability groups, failover cluster 
 author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: davidengel, sumitsar, jathakkar
-ms.date: 12/07/2026
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -119,11 +119,11 @@ Don't combine `MultiSubnetFailover=true` with `Failover_Partner`. The result dep
 | Client | Result |
 | --- | --- |
 | Windows | The connection fails in both APIs with SQLSTATE `IMH01`: `Connecting to a mirrored SQL Server instance using the MultiSubnetFailover connection option is not supported.` |
-| Linux | ODBC doesn't recognize `Failover_Partner` and reports SQLSTATE `01S00`, `Invalid connection string attribute`. SQLSRV treats the warning as an error and `sqlsrv_connect` returns `false`. PDO_SQLSRV connects without mirroring. |
+| Linux and macOS | ODBC doesn't recognize `Failover_Partner` and reports SQLSTATE `01S00`, `Invalid connection string attribute`. SQLSRV treats the warning as an error and `sqlsrv_connect` returns `false`. PDO_SQLSRV connects without mirroring. |
 
 The driver also returns an error when `MultiSubnetFailover` is `true` and the server reports that it's part of a database mirroring pair. That condition happens when the connection targets a primary replica that uses database mirroring directly, instead of the availability group listener.
 
-If the connection uses `Failover_Partner` without `MultiSubnetFailover`, or with `MultiSubnetFailover=false`, the application uses database mirroring.
+On Windows, if the connection uses `Failover_Partner` without `MultiSubnetFailover`, or with `MultiSubnetFailover=false`, the application uses database mirroring. On Linux and macOS, ODBC reports the same `01S00` warning whether or not `MultiSubnetFailover` is set, so `sqlsrv_connect` returns `false` and PDO_SQLSRV connects without mirroring.
 
 [!INCLUDE[specify-application-intent_read-only-routing](~/includes/paragraph-content/specify-application-intent-read-only-routing.md)]
 

@@ -3,8 +3,8 @@ title: "Quickstart: Python SQL Driver - mssql-python Repeatable Deployments with
 description: Use uv to create repeatable Python environments for database applications that use the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 11/30/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: quickstart-sdk
@@ -75,7 +75,7 @@ In the same directory, install the `mssql-python`, `python-dotenv`, and `rich` p
 uv add mssql-python python-dotenv rich
 ```
 
-For an existing project, first update any exact driver pin in `pyproject.toml` to `1.19.0`. Then update the driver and its pinned runtime dependencies through the lockfile:
+For an existing project, first update any exact driver pin in `pyproject.toml` to `1.20.0`. Then update the driver and its pinned runtime dependencies through the lockfile:
 
 ```console
 uv lock --upgrade-package mssql-python
@@ -106,7 +106,7 @@ code .
    readme = "README.md"
    requires-python = ">=3.11"
    dependencies = [
-       "mssql-python>=1.19.0",
+       "mssql-python>=1.20.0",
        "python-dotenv>=1.1.1",
        "rich>=14.1.0",
    ]

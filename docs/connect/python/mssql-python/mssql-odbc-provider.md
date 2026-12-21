@@ -3,8 +3,8 @@ title: Use the mssql-odbc Driver (Preview)
 description: Select the preview mssql-odbc provider in mssql-python, configure connections, and review supported features and known issues.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: tkotian
-ms.date: 11/30/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: concept-article
@@ -22,7 +22,7 @@ ai-usage: ai-assisted
 | `msodbcsql18` | Microsoft ODBC Driver 18 for SQL Server | Default |
 | `mssql-odbc` | Rust-based ODBC driver | Preview, opt-in |
 
-This article covers the `mssql-odbc` provider shipped in **`mssql-python-rs` 0.5.0**
+This article covers the `mssql-odbc` provider shipped in **`mssql-python-rs` 0.6.0**
 and what differs from `msodbcsql18`.
 
 > [!NOTE]
@@ -173,9 +173,12 @@ If a fetch is running when you close an `arrow_reader()`, `close()` cancels the 
 
 ### Data types
 
-The driver returns **xml**, **json**, and **vector** values as Python `str`
-objects, with **vector** represented as a JavaScript Object Notation (JSON) array.
-It returns common language runtime (CLR) types such as **geometry**,
+The driver returns **xml** and **json** values as Python `str` objects. It handles
+**vector** values the same way as `msodbcsql18`: with the default,
+`VectorTypeSupport=off`, it returns a JavaScript Object Notation (JSON) array string.
+Connect with `VectorTypeSupport=v1` or
+`VectorTypeSupport=v2` to send and return `mssql_python.Vector` objects. For details,
+see [Vectors](data-type-mappings.md#vectors). The driver returns common language runtime (CLR) types such as **geometry**,
 **geography**, and **hierarchyid** as Python `bytes` objects. For more information, see
 [Data type mappings](data-type-mappings.md) and [Known issues](#known-issues).
 
@@ -195,7 +198,7 @@ The following table marks intentional exclusions.
 | **Isolation changes after raw SQL** | After raw `SET TRANSACTION ISOLATION LEVEL`, setting the connection attribute to the driver's cached level can return success without restoring that level on the server. ([#798](https://github.com/microsoft/mssql-rs/issues/798)) | Avoid mixing raw SQL and attribute-based isolation changes. Use an explicit `SET TRANSACTION ISOLATION LEVEL` when restoring the level. |
 | **Out-of-memory failures** | Some driver allocation failures end the Python process instead of raising `MemoryError`. ([#484](https://github.com/microsoft/mssql-rs/issues/484)) | Limit the size of values you send and fetch. |
 | **Large-value read performance** | Chunked reads of **varchar(max)** and **nvarchar(max)** data can be slower than with `msodbcsql18`. Results depend on the platform and workload. ([#473](https://github.com/microsoft/mssql-rs/issues/473)) | Benchmark your workload. |
-| **Table-valued parameters** | `mssql-python` 1.19.0 passes `TableValuedParameter` values only through the `msodbcsql18` provider. | Use `msodbcsql18`, or insert the rows into a temporary table that the procedure reads. |
+| **Table-valued parameters** | `TableValuedParameter` values work only through the `msodbcsql18` provider. With `mssql-odbc`, `execute()` raises `NotSupportedError`. | Use `msodbcsql18`, or insert the rows into a temporary table that the procedure reads. |
 
 This list isn't exhaustive.
 

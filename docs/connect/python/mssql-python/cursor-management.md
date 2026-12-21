@@ -3,8 +3,8 @@ title: Manage Cursors and Result Sets in mssql-python
 description: Learn best practices for managing cursors, handling multiple result sets, and efficient memory usage with the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 11/04/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -357,6 +357,27 @@ Affected: 0
 ```
 
 This also applies to results emitted by stored procedures and Transact-SQL (T-SQL) loops. `SET NOCOUNT ON` suppresses affected-row results, so don't enable it when your application needs those counts. For more information, see [Stored procedures](stored-procedures.md#result-sets).
+
+### Skip to the first query result
+
+A batch or stored procedure often runs `INSERT`, `UPDATE`, or `DELETE` statements before the `SELECT` that you want. Pass `skip_non_query_results=True` to `execute()` to move past those row counts to the first result that has columns:
+
+```python
+cursor.execute("""
+    SET NOCOUNT OFF;
+    CREATE TABLE #Orders (ID int);
+    INSERT INTO #Orders VALUES (1), (2), (3);
+    UPDATE #Orders SET ID = ID + 10 WHERE ID > 1;
+    SELECT ID FROM #Orders ORDER BY ID;
+""", skip_non_query_results=True)
+
+print(cursor.skipped_rowcounts)  # (3, 2)
+print([row.ID for row in cursor.fetchall()])  # [1, 12, 13]
+```
+
+`execute()` returns with `description` set for the `SELECT`, so you can fetch right away. `skipped_rowcounts` holds the affected-row counts that the driver moved past, in order. A count that isn't available is `None`. Fetching and `nextset()` don't change `skipped_rowcounts`. The next `execute()` replaces it.
+
+The driver stops at the first result that has columns, even when it has no rows. Results after that one still need `nextset()`. `Connection.execute()` accepts the same argument. Passing a value that isn't a `bool` raises `TypeError`.
 
 ## Skip rows
 

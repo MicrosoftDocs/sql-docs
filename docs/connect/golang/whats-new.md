@@ -1,10 +1,10 @@
 ---
 title: "What's new in go-mssqldb"
 description: "Version history and release highlights for the go-mssqldb driver across the Microsoft SQL platform."
-author: dlevy-msft
+author: dlevy-msft-sql
 ms.author: dlevy
 ms.reviewer: vanto
-ms.date: 08/27/2026
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: overview
@@ -16,6 +16,19 @@ This article lists significant changes in each release of the `go-mssqldb` drive
 
 > [!NOTE]
 > Some version numbers aren't sequential. For example, versions v1.2.0 through v1.4.0 were never published. The version jumps reflect the actual release history of the Microsoft fork.
+
+## v1.12.0 (November 2026)
+
+- Added the ADO.NET `Authentication` connection string keyword as an alias for `fedauth`. With the `azuresql` driver, `Authentication=Active Directory Default` is equivalent to `fedauth=ActiveDirectoryDefault`.
+- Switched the Kerberos dependency from `github.com/jcmturner/gokrb5/v8` to `github.com/go-krb5/krb5` `v0.1.0`.
+
+## v1.11.2 (September 2026)
+
+- Accepted `yes` and `no` (case-insensitive) for boolean connection string keywords such as `TrustServerCertificate`.
+
+## v1.11.1 (September 2026)
+
+- Fixed `msdsn.Config.URL()` dropping `encrypt=strict`. Parsing the returned URL made encryption optional and defaulted `TrustServerCertificate` to `true`.
 
 ## v1.11.0 (August 2026)
 

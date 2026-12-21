@@ -3,8 +3,8 @@ title: Use Bulk Copy with mssql-python Driver
 description: Learn how to efficiently insert large amounts of data using the bulk copy feature with the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 11/04/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -283,6 +283,49 @@ Passing an Arrow source to `bulkcopy()` raises `TypeError` and directs you to `b
 
 For more information about Arrow support, including how to stream a result set from one table into another, see [Apache Arrow integration](arrow-integration.md).
 
+## Vector columns
+
+Bulk copy loads **vector** columns. In `bulkcopy()`, pass a `mssql_python.Vector` for each value. Set `base_type="float16"` for a **vector(n, float16)** column:
+
+```python
+from mssql_python import Vector
+
+cursor.execute("CREATE TABLE ##VectorDemo (ID INT, Embedding vector(3), Half vector(3, float16))")
+conn.commit()
+
+data = [
+    (1, Vector([1.25, -2.5, 0]), Vector([1.5, -2.0, 0.25], base_type="float16")),
+    (2, Vector([1, 2, 3]), Vector([0.5, 0.5, 0.5], base_type="float16")),
+]
+cursor.bulkcopy("##VectorDemo", data)
+```
+
+The first non-`NULL` `Vector` in a column sets the dimensions and base type for the whole load. A later `Vector` that doesn't match raises `ValueError` that names the column.
+
+In `bulkcopy_arrow()`, use a `fixed_size_list` of `float32` for a **vector** column. To load a **float16** column, add the field metadata `mssql.vector.base_type` with the value `float16`:
+
+```python
+import pyarrow as pa
+
+schema = pa.schema([
+    pa.field("ID", pa.int32()),
+    pa.field("Embedding", pa.list_(pa.float32(), 3)),
+    pa.field("Half", pa.list_(pa.float32(), 3), metadata={"mssql.vector.base_type": "float16"}),
+])
+table = pa.table({
+    "ID": [3],
+    "Embedding": [[1.0, 2.0, 3.0]],
+    "Half": [[1.5, 2.5, 3.5]],
+}, schema=schema)
+cursor.bulkcopy_arrow("##VectorDemo", table)
+```
+
+On a connection with `VectorTypeSupport=v2`, Arrow fetch returns **vector** columns in the same shape, with the same metadata, so you can stream vectors from one table into another. `VectorTypeSupport=v1` returns only **float32** columns this way. Vector elements can't be `NULL`. For more information, see [Vectors](data-type-mappings.md#vectors).
+
+## Decimal scale
+
+Bulk copy rounds a `Decimal` value or an Arrow `decimal128` value to the scale of the destination **decimal** or **numeric** column. It rounds half away from zero. For example, `Decimal("123.455")` loads into a **decimal(10,2)** column as `123.46`, and `Decimal("-123.455")` loads as `-123.46`.
+
 ## Unicode and temporal precision
 
 Both bulk copy methods support Unicode text in **nvarchar** columns and UTF-8 text in **varchar** columns with a UTF-8 collation. Choose a destination collation that can represent your data. For more information, see [Collation and Unicode support](../../../relational-databases/collations/collation-and-unicode-support.md).
@@ -378,6 +421,8 @@ except (mssql_python.DatabaseError, ValueError) as e:
     # back on the bulk copy connection.
     print(f"Bulk copy failed: {e}")
 ```
+
+If the source iterator or generator raises an exception, `bulkcopy()` stops and raises that same exception. Rows in the batch that was being built aren't stored.
 
 To gate a load behind your own validation logic, bulk copy into a staging table, then promote the rows to the target table with an `INSERT ... SELECT` inside a transaction on your main connection. That `INSERT` runs on your connection, so `conn.rollback()` undoes it if validation fails.
 

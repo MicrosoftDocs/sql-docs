@@ -1,9 +1,9 @@
 ---
 title: "go-mssqldb Troubleshooting"
 description: "Troubleshoot common errors, connection failures, and certificate issues with the go-mssqldb driver."
-author: dlevy-msft
+author: dlevy-msft-sql
 ms.author: dlevy
-ms.date: 08/12/2026
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: troubleshooting
@@ -137,7 +137,7 @@ The following sections cover query execution error messages.
 
 **Error message**: `LastInsertId is not supported. Please use the OUTPUT clause or add 'select ID = convert(bigint, SCOPE_IDENTITY())' to the end of your query.`
 
-**Solution**: The `go-mssqldb` driver doesn't support `LastInsertId()`. Use an `OUTPUT` clause or query `SCOPE_IDENTITY()` separately.
+**Solution**: Use an `OUTPUT` clause in the `INSERT`, or run `SELECT SCOPE_IDENTITY()` after the `INSERT` in the same SQL batch. A separate query runs in a different scope, even on the same connection. `OUTPUT` without `INTO` fails with error 334 if the table has enabled `INSERT` triggers. For `AFTER INSERT` triggers, use `OUTPUT ... INTO` a table variable and select from it in the same batch. For `INSTEAD OF INSERT` triggers, query the table for the new row, because `OUTPUT` reports rows that the trigger might not insert.
 
 ### Temporary table not found
 
@@ -171,15 +171,17 @@ Use the following shared list as the reference for transient connection-establis
 
 ### Resource limit reached
 
-**Error message**: `mssql: Resource ID: 1. The session limit for the database is 300 and has been reached.`
+**Error message**: `mssql: Resource ID : 1. The request limit for the database is <n> and has been reached.`
+
+Resource ID 1 means the database reached its worker limit. Resource ID 2 means it reached its session limit.
 
 **Causes and solutions**:
 
-- Too many concurrent connections for the Azure SQL tier. Lower `MaxOpenConns` in your pool configuration.
-- Connection leaks (unclosed rows or transactions). Check for missing `defer rows.Close()` or `defer tx.Rollback()` calls.
-- Multiple applications sharing the database. Divide the connection limit across all clients.
+- Too many concurrent requests for the Azure SQL tier. Lower `MaxOpenConns` in your pool configuration. Each connection runs one request at a time, but a parallel query can use more than one worker.
+- Connection leaks. Unclosed `rows` and transactions keep connections checked out of the pool. Without a `MaxOpenConns` cap, the pool opens more sessions to replace them. With a cap, leaked connections count against it, and new requests wait for a free connection. Unread results also keep a worker busy while SQL Server waits for the client, and an open transaction holds locks that can block other requests. Check for missing `defer rows.Close()` and `defer tx.Rollback()` calls.
+- Multiple applications sharing the database. Active requests from every client count against the same worker limit. Leave headroom for parallel queries and for other clients.
 
-For Azure SQL connection limits by tier, see [Azure SQL Database](azure-sql.md).
+For Azure SQL resource limits by tier, see [Connection limits by service tier](azure-sql.md#connection-limits-by-service-tier).
 
 ### The service is currently busy (throttling)
 
@@ -233,7 +235,7 @@ Configure the pool to handle Azure gateway timeouts and failovers:
 db.SetConnMaxLifetime(5 * time.Minute)  // Rotate connections to recover from failovers.
 db.SetConnMaxIdleTime(2 * time.Minute)  // Recycle before Azure gateway drops idle connections (30 min).
 db.SetMaxIdleConns(10)                  // Keep warm connections for quick recovery.
-db.SetMaxOpenConns(20)                  // Stay below your tier's connection limit.
+db.SetMaxOpenConns(20)                  // Size for your workload and the tier's session limit.
 ```
 
 For on-premises SQL Server, `ConnMaxIdleTime` is less critical because there's no gateway idle timeout. However, setting it prevents stale connections after network disruptions.
@@ -268,7 +270,7 @@ log.Printf("Pool: open=%d inUse=%d idle=%d waitCount=%d waitDuration=%v",
 | --- | --- | --- |
 | `rows.Close()` not called | `InUse` grows over time, never decreases. | Add `defer rows.Close()` after every `QueryContext`. |
 | Long-running transactions | `InUse` stays high during batch processing. | Keep transactions short. Process large batches in smaller chunks. |
-| `MaxOpenConns` too low | `WaitCount` grows steadily under normal load after you rule out pinned resources and leaks. | Increase `MaxOpenConns`. |
+| `MaxOpenConns` too low | `WaitCount` grows steadily under normal load after you rule out pinned resources and leaks. | Increase `MaxOpenConns` if the database has worker and session headroom. |
 | `MaxOpenConns` not set | Hundreds of open connections under spike load. | Set `MaxOpenConns` to a bounded value. |
 | Goroutine leak calling `db.Conn` | `InUse` grows without corresponding request growth. | Ensure every `db.Conn()` result is closed with `defer conn.Close()`. |
 
@@ -318,35 +320,35 @@ Repeated deadlocks on the same query indicate a design problem. Use the deadlock
 
 **Error message**: `x509: negative serial number`
 
-**Cause**: Go 1.23 strictly enforces RFC 5280. The self-signed certificate that SQL Server generates in Docker containers uses a negative serial number, which Go rejects.  
+**Cause**: Go 1.23 strictly enforces RFC 5280. Older SQL Server container images, such as SQL Server 2017, generate a self-signed certificate with a negative serial number, which Go rejects. Go parses the certificate before it checks `TrustServerCertificate`, so `TrustServerCertificate=true` doesn't avoid this error.
 
 **Solutions**:
 
-- For test environments, add `TrustServerCertificate=true` to skip certificate validation, or `encrypt=disable` to turn off encryption entirely.
-- For CI/CD, set the `GODEBUG=x509negativeserial=1` environment variable to restore the pre-Go 1.23 behavior without changing your connection string.
+- Use a newer image, such as `mcr.microsoft.com/mssql/server:2025-latest`.
+- Set the `GODEBUG=x509negativeserial=1` environment variable to restore the pre-Go 1.23 behavior without changing your connection string.
 - In `go.mod` (Go 1.23 and later versions), add a `godebug x509negativeserial=1` directive to apply the override at build time.
+- If the server doesn't force encryption, add `encrypt=disable` to skip TLS entirely.
 
-> [!CAUTION]
-> Don't use `TrustServerCertificate=true` or `encrypt=disable` in production. These options disable security checks. For production, use a properly signed certificate.
+> [!IMPORTANT]
+> Don't use `GODEBUG=x509negativeserial=1`, `TrustServerCertificate=true`, or `encrypt=disable` in production. These options weaken or disable security checks. For production, use a properly signed certificate.
 
 ### SHA-1 certificate errors (Go 1.24 and later versions)
 
-**Error message**: `tls: handshake failure` or `TLS Handshake failed: EOF` when connecting to older SQL Server instances.
+**Error message**: `TLS Handshake failed` with `x509: cannot verify signature: insecure algorithm SHA1-RSA`.
 
-**Cause**: Go 1.24 disallows SHA-1 signature algorithms in TLS certificates by default. Older SQL Server versions and some on-premises installations use certificates signed with SHA-1.
+**Cause**: Go 1.24 and later versions can't verify a SHA-1 signature on any certificate in the chain that Go checks: the server certificate and any intermediate CA certificates. Go doesn't check the self-signature of a trusted root certificate, so a SHA-1 self-signed root doesn't cause this error. Some on-premises certificate authorities still issue certificates signed with SHA-1. No `GODEBUG` setting restores SHA-1 certificate verification.
 
 **Solutions**:
 
-- Reissue the server certificate with SHA-256 or later (recommended).
-- Set the `GODEBUG=tlssha1=1` environment variable to temporarily re-enable SHA-1 support.
-- In `go.mod` (Go 1.23 and later versions), add a `godebug tlssha1=1` directive.
+- Reissue the server certificate, and any intermediate CA certificate signed with SHA-1, with SHA-256 or later (recommended).
+- For development and testing only, set `TrustServerCertificate=true` to skip certificate chain verification.
 
 ### When to use `encrypt=disable` vs. `TrustServerCertificate=true`
 
 | Setting | What it does | When to use |
 | --- | --- | --- |
 | `TrustServerCertificate=true` | Encrypts traffic but skips certificate validation. | Local development and testing where the server uses a self-signed certificate. |
-| `encrypt=disable` | Sends traffic in plaintext (no TLS). | Legacy environments where TLS isn't available. Not recommended. |
+| `encrypt=disable` | Sends traffic in plaintext (no TLS). | Isolated development and test environments only. Don't use in production. |
 | `encrypt=strict` | TDS 8.0 with full TLS validation from the first byte. | Production on SQL Server 2022 or Azure SQL. |
 
 For more information, see [Testing](testing.md) and [Encryption and certificates](encryption-certificates.md).
@@ -400,7 +402,7 @@ For programmatic logging, use `SetLogger` or `SetContextLogger`. See [Logging an
 | Azure SQL firewall | Add your IP to Azure SQL firewall rules. |
 | Throttling errors | Implement retry with exponential backoff. Scale up the tier. |
 | Bad connection | Set `ConnMaxIdleTime` below 30 minutes for Azure SQL. Implement retry logic. |
-| Pool exhaustion | Monitor `db.Stats()`. Fix unclosed rows/transactions. Increase `MaxOpenConns`. |
+| Pool exhaustion | Monitor `db.Stats()`. Fix unclosed rows or transactions. If no leaks remain and the database has worker and session headroom, increase `MaxOpenConns`. |
 | Slow queries | Set context timeouts. Query DMVs for expensive queries. |
 | Deadlocks | Implement retry on error 1205. Access tables in consistent order. |
 | Implicit conversion | Use `mssql.VarChar` for `varchar` columns. |

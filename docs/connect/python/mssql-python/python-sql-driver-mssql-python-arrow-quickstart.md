@@ -3,8 +3,8 @@ title: "Quickstart: Apache Arrow with the mssql-python Driver"
 description: Use the mssql-python driver's Arrow fetch methods to retrieve SQL Server data as columnar Apache Arrow tables for high-performance analytics.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 11/30/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: quickstart-sdk
@@ -97,7 +97,7 @@ code .
    readme = "README.md"
    requires-python = ">=3.11"
    dependencies = [
-       "mssql-python>=1.19.0",
+       "mssql-python>=1.20.0",
        "pyarrow>=19.0.0",
        "python-dotenv>=1.1.1",
        "rich>=14.1.0",

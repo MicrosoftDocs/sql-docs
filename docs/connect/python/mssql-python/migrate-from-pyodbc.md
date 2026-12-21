@@ -3,8 +3,8 @@ title: Migrate from pyodbc to mssql-python
 description: Guide for migrating existing Python applications from pyodbc to the mssql-python driver for Microsoft SQL.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 11/30/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/18/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -28,7 +28,7 @@ The mssql-python driver is Microsoft's first-party Python driver for Microsoft S
 | ODBC driver required | Yes | No |
 | Connection pooling | External | Built-in |
 | Minimum Python | 3.6 | 3.10 |
-| `callproc()` | Not implemented | Not implemented |
+| `callproc()` | Not implemented | Supported |
 | Autocommit default | Off | Off |
 
 ## Basic migration steps
@@ -116,7 +116,7 @@ cursor.executemany("INSERT INTO #MigrateDemo (ID, Name) VALUES (?, ?)", data)
 
 ## Stored procedure migration
 
-Neither pyodbc nor the mssql-python driver implements `callproc()`. Both call stored procedures with `execute()` and an `EXECUTE` statement.
+Call stored procedures with `execute()` and an `EXECUTE` statement, as you do in pyodbc. You can also use `callproc()`. For more information, see [Call procedures with callproc()](stored-procedures.md#call-procedures-with-callproc).
 
 ### Use EXECUTE for stored procedures
 

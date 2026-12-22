@@ -3,8 +3,8 @@ title: Test and Deploy FastAPI Applications with mssql-python
 description: Learn how to configure, secure, test, and deploy FastAPI applications that use mssql-python with Microsoft SQL.
 author: mahyon
 ms.author: mahyon
-ms.reviewer: vanto
-ms.date: 11/18/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -273,6 +273,9 @@ def test_create_product():
     assert data["product_number"] == f"TEST-{suffix}"
     assert data["price"] == 19.99
 
+    response = client.delete(f"/products/{data['id']}")
+    assert response.status_code == 204
+
 
 def test_get_product_not_found():
     response = client.get("/products/99999")
@@ -291,7 +294,7 @@ Run the tests from the project root:
 pytest
 ```
 
-These tests use the configured database, and `test_create_product` inserts a row into `SalesLT.Product`. Use a dedicated test database and reset its data between test runs.
+These tests use the configured database. `test_create_product` inserts a row into `SalesLT.Product` and then deletes it through the `DELETE /products/{product_id}` route. If an assertion fails before the delete runs, the row stays in the table. Use a dedicated test database and reset its data between test runs.
 
 ## Deployment checklist
 

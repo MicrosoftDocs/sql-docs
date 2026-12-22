@@ -25,7 +25,7 @@ The `mssql-python` driver doesn't require any external dependencies on Windows m
 
 ## Prerequisites
 
-- Python 3.10 or later.
+- Python 3.11 or later.
 
 - If you don't already have Python, install the **Python runtime** and **pip package manager** from [python.org](https://www.python.org/downloads/).
 
@@ -90,7 +90,7 @@ code .
 
 1. Open the [`pyproject.toml`](https://docs.astral.sh/uv/concepts/projects/layout/#the-pyprojecttoml) file in your editor. This file contains the metadata for your project.
 
-1. Review the contents of the file. It should be similar to this example. Note the Python version and dependency for `mssql-python` uses `>=` to define a minimum version. If you prefer an exact version, change the `>=` before the version number to `==`. The resolved versions of each package are then stored in the [uv.lock](https://docs.astral.sh/uv/concepts/projects/layout/#the-lockfile). The lockfile ensures that developers working on the project are using consistent package versions. It also ensures that the exact same set of package versions is used when distributing your package to end users. You shouldn't edit the `uv.lock` file.
+1. Review the contents of the file. It should be similar to this example. Note the Python version and dependency for `mssql-python` use `>=` to define a minimum version. If you prefer an exact version, change the `>=` before the version number to `==`. The resolved versions of each package are then stored in the [uv.lock](https://docs.astral.sh/uv/concepts/projects/layout/#the-lockfile). The lockfile keeps the package versions consistent for everyone who works on the project. Commit both `pyproject.toml` and `uv.lock`, and don't edit the `uv.lock` file directly.
 
    ```toml
    [project]
@@ -129,7 +129,7 @@ code .
 1. Replace the contents of `main.py` with the following code blocks. Each block builds on the previous one and should be placed in `main.py` in order.
 
    > [!TIP]  
-   > If Visual Studio Code is having trouble resolving packages, you need to [update the interpreter to use the virtual environment](https://code.visualstudio.com/docs/python/environments).
+   > If Visual Studio Code can't resolve packages, [update the interpreter to use the virtual environment](https://code.visualstudio.com/docs/python/environments).
 
 1. At the top of `main.py`, add the imports and constants. The script uses `mssql_python` for database connectivity and Arrow fetch, `pyarrow` and `pyarrow.parquet` for columnar data handling and Parquet file I/O, `python-dotenv` for loading connection strings from a `.env` file, and a compiled regex pattern that validates SQL identifiers to prevent injection.
 
@@ -155,7 +155,7 @@ code .
        return name
    ```
 
-1. Below the imports, add the SQL-to-Arrow type mapping. This dictionary translates SQL Server column types to their Apache Arrow equivalents so that data fidelity is preserved when writing to Parquet. The helper functions build exact SQL type strings (for example, `NVARCHAR(100)` or `DECIMAL(18,2)`) from `INFORMATION_SCHEMA` metadata and resolve the matching Arrow type for each column. These types are stored as field metadata in the Parquet files so that the destination table can be recreated with exact column definitions.
+1. After the `_validate_ident` function, add the SQL-to-Arrow type mapping. This dictionary translates SQL column types to their Apache Arrow equivalents so that data fidelity is preserved when writing to Parquet. The helper functions build exact SQL type strings (for example, `NVARCHAR(100)` or `DECIMAL(18,2)`) from `INFORMATION_SCHEMA` metadata and resolve the matching Arrow type for each column. These types are stored as field metadata in the Parquet files so that the destination table can be recreated with exact column definitions.
 
    ```python
    _SQL_TO_ARROW = {
@@ -203,7 +203,7 @@ code .
        return pa.string()
    ```
 
-1. Add the schema introspection and DDL generation functions. `_get_arrow_schema` queries `INFORMATION_SCHEMA.COLUMNS` using parameterized queries, builds an Arrow schema, and stores the original SQL type as field metadata so the destination table can be recreated with exact column definitions. `_create_table_ddl` reads that metadata back to generate `DROP`/`CREATE TABLE` DDL. The `timestamp` (rowversion) type is remapped to `VARBINARY(8)` because it's auto-generated and not directly insertable.
+1. Add the schema introspection and DDL generation functions. `_get_arrow_schema` queries `INFORMATION_SCHEMA.COLUMNS` using parameterized queries, builds an Arrow schema, and stores the original SQL type as field metadata so the destination table can be recreated with exact column definitions. `_create_table_ddl` reads that metadata back to generate `DROP` and `CREATE TABLE` DDL. The `timestamp` (rowversion) type is remapped to `VARBINARY(8)` because it's auto-generated and not directly insertable.
 
    ```python
    def _get_arrow_schema(cursor, schema_name: str, table_name: str) -> pa.Schema:
@@ -300,7 +300,7 @@ code .
        elapsed = time.perf_counter() - t0
        rate = f"{int(row_count / elapsed):,} rows/sec" if elapsed > 0 else "n/a"
        print(
-           f"{schema_name}.{table_name} -> {parquet_file}: {row_count:,} rows downloaded "
+           f"{schema_name}.{table_name} to {parquet_file}: rows downloaded: {row_count:,} "
            f"in {elapsed:.2f}s ({rate})"
        )
        return row_count
@@ -316,11 +316,11 @@ code .
        return parquet_file
    ```
 
-1. Add the upload function. `upload_parquet` reads the Arrow schema from the Parquet file, generates and executes `DROP`/`CREATE TABLE` DDL to prepare the destination, then streams the file's record batches into a single `cursor.bulkcopy_arrow()` call for high-performance bulk insert. Because the Parquet batches are already Apache Arrow record batches, this method loads them without converting every value into a Python object first. The `table_lock=True` option improves throughput by minimizing lock contention. The method returns the copied row count and timing, and the function then runs a `SELECT COUNT(*)` and raises an error if the destination row count doesn't match the uploaded row count.
+1. Add the upload function. `upload_parquet` reads the Arrow schema from the Parquet file, generates and runs `DROP` and `CREATE TABLE` DDL to prepare the destination, then streams the file's record batches into a single `cursor.bulkcopy_arrow()` call for high-performance bulk insert. Because the Parquet batches are already Apache Arrow record batches, this method loads them without converting every value into a Python object first. The `table_lock=True` option takes one table-level lock instead of row-level locks, which reduces locking overhead. The method returns the copied row count and timing, and the function then runs a `SELECT COUNT(*)` and raises an error if the destination row count doesn't match the uploaded row count.
 
    ```python
    def upload_parquet(conn, parquet_file: str, target: str) -> int:
-       """Upload a parquet file into a SQL table via BCP. Returns row count."""
+       """Upload a parquet file into a SQL table with bulkcopy_arrow(). Returns row count."""
        # ── Create target table from parquet schema ──
        pf_schema = pq.read_schema(parquet_file)
        with conn.cursor() as cursor:
@@ -346,13 +346,16 @@ code .
            )
 
        print(
-           f"{parquet_file} -> {target}: {uploaded:,} rows uploaded "
+           f"{parquet_file} to {target}: rows uploaded: {uploaded:,} "
            f"in {result['elapsed_time']:.2f}s "
-           f"({result['rows_per_second']:,.0f} rows/sec, {result['batch_count']} batches) "
+           f"({result['rows_per_second']:,.0f} rows/sec, batches: {result['batch_count']}) "
            f"| destination rows: {count:,}"
        )
        return uploaded
    ```
+
+   > [!CAUTION]  
+   > The generated DDL drops any existing table in the destination schema that has the same name as a source table, and the data in that table is lost. Point `DEST_CONNECTION_STRING` and the `dest_schema` argument in `main` at a database and schema where that's safe.
 
    > [!TIP]  
    > Pass the batch iterator to a single `bulkcopy_arrow` call instead of calling the method once per batch. The method opens its own connection and closes it when the call returns, so a per-batch loop logs in and acquires the table lock once for every batch.
@@ -384,7 +387,7 @@ code .
                )
                tables = [row[0] for row in cursor.fetchall()]
 
-           print(f"Found {len(tables)} {source_schema} tables: {', '.join(tables)}\n")
+           print(f"{source_schema} tables found: {len(tables)} ({', '.join(tables)})\n")
 
            parquet_files = []
            for table_name in tables:
@@ -461,7 +464,7 @@ code .
    DEST_CONNECTION_STRING="Server=<destination_server>;Database=<destination_database>;Encrypt=yes;TrustServerCertificate=no;Authentication=ActiveDirectoryInteractive"
    ```
 
-   The connection string depends on the type of SQL database you're connecting to. For Azure SQL Database or SQL database in Fabric, use the ODBC connection string from the connection strings tab, and adjust the authentication type for your scenario. For more information about connection string syntax, see [Connection strings for mssql-python](connection-strings.md).
+   The connection string depends on the type of SQL database you're connecting to. For Azure SQL Database or SQL database in Fabric, use the server and database values from the connection strings tab to build a mssql-python connection string with a supported authentication mode. If you start with an ODBC string, remove its `Driver` keyword because mssql-python doesn't accept it. For more information about connection string syntax, see [Connection strings for mssql-python](connection-strings.md).
 
    > [!TIP]  
    > On macOS, both `ActiveDirectoryInteractive` and `ActiveDirectoryDefault` work for Microsoft Entra authentication. `ActiveDirectoryInteractive` prompts you to sign in every time you run the script. To avoid repeated sign-in prompts, sign in once with the [Azure CLI](/cli/azure/install-azure-cli) `az login` command, and use `ActiveDirectoryDefault`. `ActiveDirectoryDefault` reuses the cached credential.
@@ -477,22 +480,22 @@ code .
    Here's the expected output when the script completes.
 
    ```output
-   Found 10 SalesLT tables: Address, Customer, CustomerAddress, ...
+   SalesLT tables found: 10 (Address, Customer, CustomerAddress, ...)
 
-   SalesLT.Address -> SalesLT/Address.parquet: 450 rows downloaded in 0.15s (3,000 rows/sec)
+   SalesLT.Address to SalesLT/Address.parquet: rows downloaded: 450 in 0.15s (3,000 rows/sec)
    ...
    Enriching SalesLT/Address.parquet (no-op)
    ...
-   SalesLT/Address.parquet -> dbo.[Address]: 450 rows uploaded in 0.10s (4,500 rows/sec, 1 batches) | destination rows: 450
+   SalesLT/Address.parquet to dbo.[Address]: rows uploaded: 450 in 0.10s (4,500 rows/sec, batches: 1) | destination rows: 450
    ...
    Total: 2.35s
    ```
 
 1. Connect to the destination database by using the [MSSQL extension for VS Code](../../../tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code.md), and verify that the tables and data were created successfully.
 
-1. To deploy your script to another machine, copy all files except for the `.venv` folder to the other machine. The virtual environment is recreated with the first run.
+1. To deploy your script to another machine, copy the project files, including `pyproject.toml` and `uv.lock`, but not the `.venv` folder or your local `.env` file. The virtual environment is recreated with the first run, and each user creates their own `.env` file with their own connection strings.
 
-### How the code works
+## How the code works
 
 Arrow fetch returns temporal values at microsecond precision. Although `bulkcopy_arrow()` can preserve 100-nanosecond values supplied by a nanosecond Arrow source, this quickstart can't recover a seventh fractional digit lost during fetch. For more information, see [Arrow temporal precision](arrow-integration.md#temporal-precision).
 

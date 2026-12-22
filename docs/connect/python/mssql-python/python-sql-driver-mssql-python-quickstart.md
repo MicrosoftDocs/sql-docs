@@ -3,8 +3,8 @@ title: "Quickstart: Python SQL Driver - mssql-python"
 description: Install mssql-python, connect to a SQL database, run queries, and insert data from a Python script.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 10/14/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: quickstart-sdk
@@ -26,7 +26,7 @@ Use the local SQL authentication example in this article only for local developm
 
 ## Prerequisites
 
-- Python 3.10 or later.
+- Python 3.11 or later.
 
 - If you don't already have Python, install the **Python runtime** and **pip package manager** from [python.org](https://www.python.org/downloads/).
 
@@ -105,7 +105,7 @@ pip list
    from mssql_python import connect
    ```
 
-1. Use the [`mssql-python.connect`](connection-management.md) function to connect to a SQL database.
+1. Use the [`mssql_python.connect`](connection-management.md) function to connect to a SQL database.
 
    ```python
    load_dotenv()
@@ -128,7 +128,7 @@ pip list
    SQL_CONNECTION_STRING="Server=localhost,1433;Database=<database>;UID=<user_id>;PWD=<password>;Encrypt=yes;TrustServerCertificate=yes"
    ```
 
-   > [!CAUTION]  
+   > [!IMPORTANT]  
    > Treat `.env` as a local development convenience, not a deployment mechanism. Never commit it, never reuse this SQL authentication sample in shared or production environments, and keep certificate validation enabled outside local development.
 
    Use [Connection strings](connection-strings.md) to adapt the sample for named instances, containers, or advanced settings. If you're connecting to Azure SQL Database or SQL database in Fabric, use [Microsoft Entra authentication](entra-authentication.md) for passwordless and interactive sign-in options. For broader secret and certificate guidance, see [Security best practices](security-best-practices.md).
@@ -154,7 +154,7 @@ Use a Transact-SQL (T-SQL) query string to execute a query and parse the results
    GROUP BY
        c.CustomerID,
        c.CompanyName
-   ORDER BY OrderCount DESC;
+   ORDER BY OrderCount DESC, c.CustomerID;
    """
    ```
 
@@ -166,7 +166,7 @@ Use a Transact-SQL (T-SQL) query string to execute a query and parse the results
    ```
 
    > [!NOTE]  
-   > This function accepts any query and returns a result set. To iterate over the result set, use [cursor.fetchone()](retrieving-data.md#fetchone).
+   > The `execute()` method runs any T-SQL statement. When the statement returns rows, read them with a fetch method such as [cursor.fetchone()](retrieving-data.md#fetchone).
 
 1. Use [`cursor.fetchall`](retrieving-data.md#fetchall) with a `for` loop to get all the records from the database. Then, print the records.
 
@@ -198,20 +198,17 @@ Use a Transact-SQL (T-SQL) query string to execute a query and parse the results
 
 Execute an [INSERT](../../../t-sql/statements/insert-transact-sql.md) statement safely and pass parameters. Passing parameters as values protects your application from [SQL injection](../../../relational-databases/security/sql-injection.md) attacks.
 
-1. Add an import for `randrange` from the [`random`](https://docs.python.org/3/library/random.html) library to the top of `app.py`.
+1. Add an import for `uuid4` from the [`uuid`](https://docs.python.org/3/library/uuid.html) library to the top of `app.py`.
 
    ```python
-   from random import randrange
+   from uuid import uuid4
    ```
 
-1. At the end of `app.py` add code to generate a random product number.
+1. At the end of `app.py`, generate a product number with a unique value.
 
    ```python
-   productNumber = randrange(1000)
+   productNumber = uuid4().hex[:16]
    ```
-
-   > [!TIP]  
-   > A random product number reduces the chance of a duplicate key error when you run this sample more than once.
 
 1. Create a T-SQL statement string.
 
@@ -247,7 +244,7 @@ Execute an [INSERT](../../../t-sql/statements/insert-transact-sql.md) statement 
 
    ```python
    result = cursor.fetchone()
-   print(f"Inserted Product ID : {result.ProductID}")
+   print(f"Inserted Product ID: {result.ProductID}")
    conn.commit()
    ```
 
@@ -267,11 +264,18 @@ Execute an [INSERT](../../../t-sql/statements/insert-transact-sql.md) statement 
    python app.py
    ```
 
-   Here's the expected output.
+   Here's the expected output. The query results print first, followed by the new product ID.
 
    ```output
-   Inserted Product ID : 1001
+   29485   1       Professional Sales and Service
+   29531   1       Remarkable Bike Store
+   29546   1       Bulk Discount Store
+   29568   1       Coalition Bike Company
+   29584   1       Futuristic Bikes
+   Inserted Product ID: <generated ID>
    ```
+
+   The database generates the product ID, so the value depends on the database state.
 
 ## Related content
 

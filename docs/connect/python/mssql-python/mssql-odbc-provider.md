@@ -32,11 +32,11 @@ and what differs from `msodbcsql18`.
 ## Availability
 
 The driver ships inside the `mssql-python-rs` package as prebuilt wheels for
-CPython 3.10 and later versions:
+CPython 3.11 and later versions:
 
 | Platform | Architectures |
 |---|---|
-| Windows | x64; ARM64 on CPython 3.11 and later versions |
+| Windows | x64 and ARM64 |
 | macOS | universal2 (x86_64 and arm64), macOS 15 and later versions |
 | Linux (glibc) | x86_64 and aarch64 (`manylinux_2_28` and `manylinux_2_34`) |
 | Linux (musl) | x86_64 and aarch64 (`musllinux_1_2`) |
@@ -95,7 +95,7 @@ import mssql_python
 with mssql_python.connect(os.environ["MSSQL_CONNECTION_STRING"], timeout=45) as connection:
     with connection.cursor() as cursor:
         cursor.execute("SELECT 1")
-        print(cursor.fetchone()[0])
+        print(cursor.fetchone()[0])  # 1
 ```
 
 The example prints `1`.
@@ -134,7 +134,7 @@ that require SQL Server Browser discovery. These also reject explicit
 
 On Windows, the default is also disabled for bare local targets such as `localhost`.
 An explicit TCP prefix or port, such as `tcp:localhost` or `localhost,1433`, avoids
-this local-target exclusion. Explicit `MultiSubnetFailover=yes` also overrides it. See
+this local-target exclusion. Explicit `MultiSubnetFailover=yes` also overrides it. For more information, see
 [High availability and failover](connection-strings.md#high-availability-and-failover).
 
 <a id="what-works-today"></a>
@@ -153,7 +153,7 @@ The following features are supported, subject to the [known issues](#known-issue
 | ODBC escape syntax | Function, date/time, outer-join, globally unique identifier (GUID), `LIKE ... {escape ...}`, interval, and `{encrypt ...}` escape forms. |
 | Stored procedures | Call them with Transact-SQL (T-SQL) or positional `{call ...}` syntax through `execute()`, read result sets, and advance with `nextset()`. |
 | Input parameters | Scalar parameters, SQL `NULL`, `setinputsizes()`, and mixed regular/streamed parameters. |
-| Large parameters | Large text and binary parameters stream to the server on the ordinary binding path. Explicit `SQL_SS_XML` and `SQL_SS_UDT` bindings through `setinputsizes()` also stream when Python selects data-at-execution: the declared size must exceed 4000 for `str` or 8000 for `bytes` or `bytearray`. User-defined type (UDT) binding requires the server to describe the parameter's type. Some custom and mixed bindings still buffer. For more information, see [Known issues](#known-issues). |
+| Large parameters | Large text and binary parameters stream to the server on the ordinary binding path. Explicit `SQL_SS_XML` and `SQL_SS_UDT` bindings through `setinputsizes()` also stream when Python selects data-at-execution: the declared size must exceed 4,000 for `str` or 8,000 for `bytes` or `bytearray`. User-defined type (UDT) binding requires the server to describe the parameter's type. Some custom and mixed bindings still buffer. For more information, see [Known issues](#known-issues). |
 | `executemany()` | Batched with ODBC parameter arrays. Rows containing streamed values fall back to row-by-row execution. |
 | Row fetching | `fetchone()`, `fetchmany()`, `fetchall()`, iteration, `fetchval()`, typed conversion, and large text/binary streaming. |
 | Arrow fetching | `arrow_batch()`, `arrow()`, and `arrow_reader()`. Requires `pyarrow`. |
@@ -233,7 +233,7 @@ $env:MSSQL_TDS_TRACE_MAX_FILE_SIZE_MB = "100"
 filter, and `MSSQL_TDS_TRACE_DIR` selects the directory for per-process trace
 files from the native ODBC driver instead of standard error output.
 `MSSQL_TDS_TRACE_MAX_FILE_SIZE_MB` sets the per-file rollover threshold
-(100 MiB by default; accepts 1-1024). It isn't a total disk-space cap:
+(100 MiB by default; accepts 1 through 1,024). It isn't a total disk-space cap:
 individual files can exceed the threshold, and old files aren't deleted.
 The Rust companion package also creates log files under `mssql_python_logs` in
 the current directory. Restart Python after changing these settings.

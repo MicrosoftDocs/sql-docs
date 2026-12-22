@@ -3,8 +3,8 @@ title: Microsoft Python Driver for SQL Server - mssql-python
 description: mssql-python is Microsoft's Python driver for SQL Server, Azure SQL Database, Azure SQL Managed Instance, and SQL database in Microsoft Fabric.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto, sumitsar
-ms.date: 11/04/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: get-started
@@ -15,7 +15,7 @@ ai-usage: ai-assisted
 
 # Microsoft Python Driver for SQL Server - mssql-python
 
-`mssql-python` is Microsoft's Python driver for SQL Server, Azure SQL Database, Azure SQL Managed Instance, and SQL database in Microsoft Fabric. It uses Direct Database Connectivity (DDBC), so you can connect without installing an external driver manager. The driver supports Python 3.10 or later and complies with the [Python Database API Specification 2.0](https://peps.python.org/pep-0249/) while adding Python-friendly improvements for day-to-day development.
+`mssql-python` is Microsoft's Python driver for SQL Server, Azure SQL Database, Azure SQL Managed Instance, and SQL database in Microsoft Fabric. It uses Direct Database Connectivity (DDBC), so you can connect without installing an external driver manager. The driver supports Python 3.11 or later and complies with the [Python Database API Specification 2.0](https://peps.python.org/pep-0249/) while adding Python-friendly improvements for day-to-day development.
 
 ## Choose your starting point
 
@@ -34,7 +34,7 @@ Use this helper only for idempotent read queries that are safe to repeat. Don't 
 
 The `ConnectRetryCount` and `ConnectRetryInterval` keywords in the connection string enable SQL Server *idle connection resiliency*: the driver transparently reconnects a dropped idle connection. That's distinct from the application-level retry in this sample, which retries a *query* that fails with a transient error such as a deadlock or query timeout. The two are complementary, so keep both.
 
-The Azure error check matches the standard English error 40501 message even when the diagnostic omits the error number. It also checks `ddbc_error` for known numbers when present. Matching is best-effort: localized or differently formatted messages might not match. For more information, see [Transient connection errors](retry-logic.md#azure-sql-specific-handling).
+The Azure error check uses the engine error number in the exception's `native_error` attribute. When `native_error` isn't set, it falls back to the message text: it matches the standard English error 40501 message even when the diagnostic omits the error number, and checks `ddbc_error` for known numbers. The text fallback is best-effort: localized or differently formatted messages might not match. For more information, see [Transient connection errors](retry-logic.md#azure-sql-specific-handling).
 
 ```python
 import logging
@@ -69,9 +69,12 @@ _AZURE_40501_MESSAGE = "The service is currently busy. Retry the request after 1
 
 
 def is_azure_throttling(error: BaseException) -> bool:
-    """Best-effort detection of Azure SQL throttling in ProgrammingError text."""
+    """Detect Azure SQL throttling by error number, with a best-effort text fallback."""
     if not isinstance(error, mssql_python.ProgrammingError):
         return False
+    native_error = getattr(error, "native_error", None)
+    if native_error is not None:
+        return native_error in AZURE_THROTTLING_ERRORS
     ddbc_text = getattr(error, "ddbc_error", "") or ""
     return (
         _AZURE_40501_MESSAGE in ddbc_text
@@ -95,6 +98,9 @@ def query_with_retry(
                 with conn.cursor() as cursor:
                     cursor.execute(sql, *params)
                     rows = cursor.fetchall()
+                    # Errors from later statements in a batch surface only on nextset()
+                    while cursor.nextset():
+                        pass
             logger.info("query succeeded on attempt %d/%d", attempt, max_attempts)
             return rows
         except mssql_python.Error as exc:
@@ -159,7 +165,16 @@ if __name__ == "__main__":
     main()
 ```
 
-For deeper guidance on each concern in this sample, see [Microsoft Entra authentication](entra-authentication.md), [Connection pooling](connection-pooling.md), [Encryption and certificates](encryption-certificates.md), [Retry logic](retry-logic.md), and [Error handling](error-handling.md).
+Against the `AdventureWorks` sample database, the sample prints the first 10 people:
+
+```output
+1	Ken	Sánchez
+2	Terri	Duffy
+3	Roberto	Tamburello
+...
+```
+
+For more about each technique in this sample, see [Microsoft Entra authentication](entra-authentication.md), [Connection pooling](connection-pooling.md), [Encryption and certificates](encryption-certificates.md), [Retry logic](retry-logic.md), and [Error handling](error-handling.md).
 
 ## Key features
 
@@ -169,8 +184,8 @@ For deeper guidance on each concern in this sample, see [Microsoft Entra authent
 - **SQL Server and Windows authentication**: SQL logins, Kerberos, and Windows single sign-on (SSO) on supported platforms.
 - **Bulk copy**: [High-performance bulk insert](bulk-copy.md) for large data loads with native TDS protocol support.
 - **Native data type support**: [JSON, XML, spatial, sparse columns, datetimeoffset, and decimal/money](data-type-mappings.md) with precise handling.
-- **Apache Arrow integration**: [Zero-copy result sets](arrow-integration.md) for fast data interchange with pandas, Polars, and DuckDB.
-- **Async patterns**: Use the driver with `asyncio`-based applications and FastAPI through ThreadPoolExecutor workarounds. See [Async patterns](asynchronous-patterns.md) for integration patterns.
+- **Apache Arrow integration**: [Arrow result sets](arrow-integration.md) for fast columnar data interchange with pandas, Polars, and DuckDB.
+- **Async patterns**: Use the driver with `asyncio`-based applications and FastAPI through ThreadPoolExecutor workarounds. For more information about integration patterns, see [Async patterns](asynchronous-patterns.md).
 - **TLS by default**: [TLS encryption and certificate validation](encryption-certificates.md) on by default with either [native ODBC provider](mssql-odbc-provider.md). TDS 8.0 encryption available when you set `Encrypt=strict`.
 
 ## Get started
@@ -203,11 +218,11 @@ For deeper guidance on each concern in this sample, see [Microsoft Entra authent
 
 | Article | Description |
 | --- | --- |
-| [Executing queries](executing-queries.md) | `execute`, `executemany`, multi-statement batches, and result sets. |
-| [Retrieving data](retrieving-data.md) | `fetchone`, `fetchmany`, `fetchall`, and streaming patterns. |
+| [Execute queries](executing-queries.md) | `execute`, `executemany`, multi-statement batches, and result sets. |
+| [Retrieve data](retrieving-data.md) | `fetchone`, `fetchmany`, `fetchall`, and streaming patterns. |
 | [Parameterized queries](parameterized-queries.md) | Bind parameters safely to prevent SQL injection. |
 | [Stored procedures](stored-procedures.md) | Call procedures, read output parameters, and process result sets. |
-| [Cursor management](cursor-management.md) | Cursor lifetimes, scrolling, and arraysize tuning. |
+| [Cursor management](cursor-management.md) | Cursor lifetimes, fetch strategies, multiple result sets, and column metadata. |
 | [Row objects](row-objects.md) | Access rows by index, name, or as mappings. |
 | [Transaction management](transaction-management.md) | Commit, rollback, savepoints, and isolation levels. |
 | [Pagination](pagination.md) | Keyset and offset pagination patterns over large result sets. |
@@ -223,8 +238,8 @@ For deeper guidance on each concern in this sample, see [Microsoft Entra authent
 | [Decimal and money types](decimal-money.md) | Exact numeric types and `decimal.Decimal` precision. |
 | [String and Unicode data](string-unicode.md) | `varchar`, `nvarchar`, collations, and code pages. |
 | [NULL handling](null-handling.md) | Three-valued logic, sentinels, and pandas interop. |
-| [Binary data](binary-data.md) | `varbinary`, `image`, and streaming large objects. |
-| [Custom type converters](custom-type-converters.md) | Register input and output converters for custom types. |
+| [Binary data](binary-data.md) | `binary`, `varbinary`, `image`, and large binary values. |
+| [Custom type converters](custom-type-converters.md) | Register output converters that transform fetched values. |
 | [Bulk copy operations](bulk-copy.md) | High-throughput inserts with the bulk copy API. |
 | [JSON data](json-data.md) | Store, query, and shred JSON with `FOR JSON` and `OPENJSON`. |
 | [XML data](xml-data.md) | Work with the `xml` data type, XPath, and XQuery. |
@@ -236,7 +251,7 @@ For deeper guidance on each concern in this sample, see [Microsoft Entra authent
 
 | Article | Description |
 | --- | --- |
-| [Apache Arrow integration](arrow-integration.md) | Fetch results as Arrow tables for zero-copy analytics. |
+| [Apache Arrow integration](arrow-integration.md) | Fetch results as Arrow tables for columnar analytics. |
 | [pandas integration](pandas-integration.md) | Load query results into DataFrames and write them back. |
 | [Polars integration](polars-integration.md) | Use Polars with mssql-python for columnar workloads. |
 | [DuckDB integration](duckdb-integration.md) | Query SQL Server data alongside local DuckDB tables. |
@@ -252,11 +267,11 @@ For deeper guidance on each concern in this sample, see [Microsoft Entra authent
 | Article | Description |
 | --- | --- |
 | [Container and local development](container-local-development.md) | Set up Docker containers, devcontainers, and CI pipelines for Python applications that connect to SQL. |
-| [Performance tuning](performance-tuning.md) | Pool tuning, prepared statements, batch sizes, and bulk copy. |
+| [Performance tuning](performance-tuning.md) | Pool tuning, query optimization, insert methods, and bulk copy. |
 | [Troubleshooting](troubleshooting.md) | Find guidance by symptom or error message. |
 | [Installation and connection troubleshooting](troubleshoot-installation-connection.md) | Resolve installation, connection, container, and CI issues. |
 | [Query, data, and operation troubleshooting](troubleshoot-query-data-and-operations.md) | Resolve query, data type, performance, transaction, and bulk copy issues. |
-| [Module configuration](module-configuration.md) | Module-level settings, logging hooks, and feature flags. |
+| [Module configuration](module-configuration.md) | Module-level settings, DB API constants, and native provider selection. |
 
 ## Migrate to mssql-python
 

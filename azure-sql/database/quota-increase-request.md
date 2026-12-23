@@ -102,6 +102,8 @@ Use *Zone Redundant Access (Availability Zones)* to request [zone redundant stor
 
 `Provisioning of zone redundant database/pool is not supported for your current request`. 
 
+If your database deployment is blocked by constrained zonal capacity, review [deployment considerations for constrained capacity](enable-zone-redundancy.md#deployment-considerations-for-constrained-capacity). Backup storage redundancy and database zone redundancy are separate settings; don't disable zone redundancy if your workload requires availability zone resilience.
+
 To request zone redundant access, follow these steps: 
 
 1. Select the **Zone Redundant Access (Availability Zones)** quota type on the **Quota details** window. 

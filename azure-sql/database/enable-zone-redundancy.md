@@ -4,13 +4,14 @@ description: Learn how to update your Azure SQL Database to enable availability 
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: anaharris
-ms.date: 07/25/2025
+ms.date: 12/22/2026
 ms.service: azure-sql-database
 ms.subservice: high-availability
 ms.topic: upgrade-and-migration-article
 ms.custom:
   - subject-reliability
 monikerRange: "=azuresql || =azuresql-db"
+ai-usage: ai-assisted
 ---
 # Enable zone redundancy for Azure SQL Database
 
@@ -31,6 +32,21 @@ Before you enable availability zone support, ensure that your Azure SQL Database
 | Business Critical | Single database or Elastic Pool | [All regions that support availability zones](/azure/reliability/regions-list) |
 | General Purpose  | Single database or Elastic Pool | [Selected regions that support availability zones](high-availability-sla.md?view=azuresql-db&preserve-view=true#general-purpose-service-tier-zone-redundant-availability)|
 | Hyperscale | Single database | [All regions that support availability zones](/azure/reliability/regions-list) |
+
+## Deployment considerations for constrained capacity
+
+Database zone redundancy and [backup storage redundancy](automated-backups-overview.md#backup-storage-redundancy) are separate settings. Selecting locally redundant storage (LRS) for backups doesn't automatically disable database zone redundancy. Review both settings before creating a database rather than relying on the initial portal selections.
+
+If a deployment fails because zone-redundant capacity isn't available, first review your workload's availability and recovery requirements. Only consider a non-zone-redundant deployment if your workload doesn't require resilience to an availability zone outage. If locally redundant backups also meet your recovery requirements, explicitly configure both settings when you [create a single database](single-database-create-quickstart.md):
+
+1. On the **Basics** tab, under **Compute + storage**, select **Configure database**. For a service tier that supports zone redundancy, select **No** for **Would you like to make this database zone redundant?**, and then select **Apply**.
+1. Under **Backup storage redundancy**, select locally redundant storage (LRS).
+1. Review both settings before selecting **Create**.
+
+> [!IMPORTANT]
+> A non-zone-redundant database doesn't provide the same protection against availability zone outages as a zone-redundant database. LRS keeps backup copies within a single physical location and doesn't support [geo-restore](recovery-using-backups.md#geo-restore). Don't reduce redundancy if your workload requires these protections. For Hyperscale, also review the [zone redundancy requirements](hyperscale-create-zone-redundant-database.md) before choosing a configuration.
+
+This configuration doesn't resolve general regional capacity constraints or guarantee successful deployment. If zone redundancy is required, retain it and review [zone redundant access requests](quota-increase-request.md#zone-redundant-access) with Azure support.
 
 ## Downtime requirements
 

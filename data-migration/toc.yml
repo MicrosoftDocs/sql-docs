@@ -64,3 +64,5 @@
       href: sql-server/database/guide.md
     - name: Migration tutorial
       href: sql-server/database/database-migration-service.md
+    - name: Migrate using Azure Catalyst
+      href: sql-server/database/catalyst-database-migration.md

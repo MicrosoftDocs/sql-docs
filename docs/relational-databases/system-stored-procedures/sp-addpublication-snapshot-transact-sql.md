@@ -137,7 +137,7 @@ The name of an existing Snapshot Agent job name if an existing job is being used
 
 [!INCLUDE [entra-id](../../includes/entra-id.md)]
 
-The the security mode used by the agent when connecting to the Publisher. *@publisher_security_mode* is **int**, with a default of `1`. A value of `0` must be specified for non-[!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] Publishers. [!INCLUDE [ssNoteWinAuthentication](../../includes/ssnotewinauthentication-md.md)]. The following values define the security mode:
+The security mode used by the agent when connecting to the Publisher. *@publisher_security_mode* is **int**, with a default of `1`. A value of `0` must be specified for non-[!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] Publishers. [!INCLUDE [ssNoteWinAuthentication](../../includes/ssnotewinauthentication-md.md)]. The following values define the security mode:
 
 - `0` specifies [!INCLUDE [ssNoVersion](../../includes/ssnoversion-md.md)] authentication.
 - `1` specifies Windows authentication.

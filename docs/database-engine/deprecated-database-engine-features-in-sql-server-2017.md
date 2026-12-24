@@ -368,7 +368,7 @@ The following SQL Server Database Engine features are supported in the next vers
 
 | Deprecated feature | Replacement | Feature name |
 | --- | --- | --- |
-| Inline XDR Schema Generation | The XMLDATA directive to the `FOR XML` option is deprecated. Use XSD generation in the case of `RAW` and `AUTO` modes. There's no replacement for the XMLDATA directive in EXPLICT mode. | XMLDATA |
+| Inline XDR Schema Generation | The XMLDATA directive to the `FOR XML` option is deprecated. Use XSD generation in the case of `RAW` and `AUTO` modes. There's no replacement for the XMLDATA directive in EXPLICIT mode. | XMLDATA |
 
 > [!NOTE]  
 > The cookie `OUTPUT` parameter for `sp_setapprole` is currently documented as **varbinary(8000)** which is the correct maximum length. However the current implementation returns **varbinary(50)**. If developers have allocated **varbinary(50)** the application might require changes if the cookie return size increases in a future release. Though not a deprecation issue this is mentioned in this topic because the application adjustments are similar. For more information, see [sp_setapprole](../relational-databases/system-stored-procedures/sp-setapprole-transact-sql.md).

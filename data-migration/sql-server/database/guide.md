@@ -31,6 +31,12 @@ Migrate your data using your chosen [migration method](overview.md#compare-migra
 
 For a detailed step-by-step tutorial, see [Tutorial: Migrate SQL Server to Azure SQL Database (offline)](database-migration-service.md).
 
+### Migrate using Azure Catalyst
+
+Use Azure Catalyst to discover and assess SQL Server databases and group them into migration waves. This preview method supports all Azure SQL Database targets, including Hyperscale elastic pools. Stop writes to the source database before the offline copy starts.
+
+For the migration steps, see [Tutorial: Migrate SQL Server to Azure SQL Database with Azure Catalyst (offline)](catalyst-database-migration.md).
+
 ## Data sync and cutover
 
 When using migration options that continuously replicate / sync data changes from source to the target, the source data and schema can change and drift from the target. During data sync, ensure that all changes on the source are captured and applied to the target during the migration process.
@@ -135,7 +141,7 @@ You might encounter a wide variety of compatibility issues, depending both on th
 
 - [Services and tools available for data migration scenarios](/azure/dms/dms-tools-matrix)
 - [Tutorial: Migrate SQL Server to Azure SQL Database (offline)](database-migration-service.md)
-- [About Azure Migrate](/azure/migrate/migrate-services-overview)
+- [About Azure Catalyst](/azure/migrate/migrate-services-overview)
 - [What is Azure SQL Database?](/azure/azure-sql/database/sql-database-paas-overview)
 - [Cloud Adoption Framework for Azure](/azure/cloud-adoption-framework/migrate/azure-best-practices/contoso-migration-scale)
 - [Best practices for costing and sizing workloads for migration to Azure](/azure/cloud-adoption-framework/migrate/azure-best-practices/migrate-best-practices-costs)

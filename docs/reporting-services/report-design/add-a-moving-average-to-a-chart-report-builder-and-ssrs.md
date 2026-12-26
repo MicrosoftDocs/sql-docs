@@ -17,7 +17,7 @@ A moving average is an average of the data in your series, calculated over a def
 :::image type="content" source="../../reporting-services/media/report-builder-column-chart-tutorial.png" alt-text="Screenshot of a Sales chart with a bar graph and line graph.":::
 
   
- The Moving Average formula is the most popular price indicator used in technical analyses. Many other formulas, including mean, median and standard deviation, can also be derived from a series on the chart. When when you specify a moving average, each formula might have one or more parameters that must be specified.  
+ The Moving Average formula is the most popular price indicator used in technical analyses. Many other formulas, including mean, median and standard deviation, can also be derived from a series on the chart. When you specify a moving average, each formula might have one or more parameters that must be specified.  
  
  The [Tutorial: Add a column chart to your report (Report Builder)](../tutorial-add-a-column-chart-to-your-report-report-builder.md) walks you through adding a moving average to a chart, if you'd like to try it with sample data.
   

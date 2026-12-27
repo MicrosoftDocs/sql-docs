@@ -58,7 +58,7 @@ Requires membership in the **dc_admin** (with EXECUTE permission) fixed database
 
 ## Examples
 
-The following example disables the data collector, configures the cache window to retain data for up to three failed uploads, and then enables to data collector.
+The following example disables the data collector, configures the cache window to retain data for up to three failed uploads, and then enables the data collector.
 
 ```sql
 USE msdb;

@@ -4,7 +4,8 @@ description: Use application roles to enable access to data only for those users
 author: VanMSFT
 ms.author: vanto
 ms.reviewer: jopilov
-ms.date: 06/30/2023
+ms.date: 12/11/2026
+ai-usage: ai-assisted
 ms.service: sql
 ms.subservice: security
 ms.topic: concept-article
@@ -26,7 +27,133 @@ monikerRange: "=azuresqldb-current || >=sql-server-2017 || >=sql-server-linux-20
 
 An application role is a database principal that enables an application to run with its own, user-like permissions. You can use application roles to enable access to specific data to only those users who connect through a particular application. Unlike database roles, application roles contain no members and are inactive by default. Application roles are enabled by using **sp_setapprole**, which requires a password. Because application roles are a database-level principal, they can access other databases only through permissions granted in those databases to **guest**. Therefore, any database in which **guest** has been disabled is inaccessible to application roles in other databases.
 
-In [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)], application roles can't access server-level metadata because they aren't associated with a server-level principal. To disable this restriction and thereby allow application roles to access server-level metadata, set the global [trace flag 4616](../../../t-sql/database-console-commands/dbcc-traceon-trace-flags-transact-sql.md#tf4616) using -T4616 or `DBCC TRACEON (4616, -1)`. If you prefer to not enable this trace flag, you can use a certificate-signed stored procedure to allow application roles to view server state. For sample code, see [this sample script on GitHub](https://github.com/microsoft/mssql-support/blob/master/sample-scripts/security/application_roles/UseAppRoleToViewServerInfo.sql).
+In [!INCLUDE[ssNoVersion](../../../includes/ssnoversion-md.md)], application roles can't access server-level metadata because they aren't associated with a server-level principal. To disable this restriction and thereby allow application roles to access server-level metadata, set the global [trace flag 4616](../../../t-sql/database-console-commands/dbcc-traceon-trace-flags-transact-sql.md#tf4616) by using -T4616 or `DBCC TRACEON (4616, -1)`. If you prefer to not enable this trace flag, you can use a certificate-signed stored procedure to allow application roles to view server state, as shown in the following example.
+
+## Example: View server information with an application role
+
+The following example uses a certificate-signed stored procedure to give an application role access to server principals and active requests without enabling trace flag 4616. For the requests DMV, it grants `VIEW SERVER PERFORMANCE STATE` on SQL Server 2022 (16.x) and later versions, or `VIEW SERVER STATE` on earlier versions.
+
+> [!IMPORTANT]
+> Run this example only in a test SQL Server instance with an account that has permission to create databases and logins and grant server-level permissions. Run the setup, test, and cleanup steps in the connections specified.
+
+Before running the example, replace each password placeholder, including the angle brackets, with a strong password. Use a different password for each login, the application role, and the certificate. Use the same replacement wherever a placeholder repeats.
+
+1. In the original connection, create the database, application role, signed stored procedure, and certificate-based login. The certificate file is written to the instance's default data directory. Ensure a file named `signing_cert.cer` doesn't already exist there.
+
+   ```sql
+   USE master;
+   GO
+
+   CREATE DATABASE approle_db;
+   GO
+
+   CREATE LOGIN some_login WITH PASSWORD = '<SomeLoginPassword>';
+   GO
+
+   USE approle_db;
+   GO
+
+   CREATE USER some_user FOR LOGIN some_login;
+   GO
+
+   CREATE APPLICATION ROLE an_approle WITH PASSWORD = '<ApplicationRolePassword>';
+   GO
+
+   CREATE LOGIN execute_as_login WITH PASSWORD = '<ExecuteAsLoginPassword>';
+   GO
+
+   USE master;
+   GO
+
+   GRANT VIEW ANY DEFINITION TO execute_as_login;
+   IF CONVERT(int, SERVERPROPERTY('ProductMajorVersion')) >= 16
+       EXEC ('GRANT VIEW SERVER PERFORMANCE STATE TO execute_as_login;');
+   ELSE
+       GRANT VIEW SERVER STATE TO execute_as_login;
+   GO
+
+   USE approle_db;
+   GO
+
+   CREATE USER execute_as_user FOR LOGIN execute_as_login;
+   GO
+
+   -- The application role has no server identity, so use an execution
+   -- context with the required server-level permissions.
+   CREATE PROC usp_access_server_system_tables
+     WITH EXECUTE AS 'execute_as_user'
+   AS
+     SELECT * FROM master.sys.server_principals;
+     SELECT * FROM master.sys.dm_exec_requests;
+   GO
+
+   GRANT EXECUTE ON usp_access_server_system_tables TO an_approle;
+   GO
+
+   CREATE CERTIFICATE signing_cert ENCRYPTION BY PASSWORD = '<CertificatePassword>'
+       WITH SUBJECT = 'Signing Cert';
+   GO
+
+   BACKUP CERTIFICATE signing_cert TO FILE = 'signing_cert.cer';
+   GO
+
+   ADD SIGNATURE TO usp_access_server_system_tables
+       BY CERTIFICATE signing_cert WITH PASSWORD = '<CertificatePassword>';
+   GO
+
+   -- Copy the signing certificate into master to authenticate
+   -- execution contexts that enter from the signed procedure.
+   USE master;
+   GO
+
+   CREATE CERTIFICATE signing_cert FROM FILE = 'signing_cert.cer';
+   GO
+
+   -- Server-level permissions require AUTHENTICATE SERVER
+   -- on a login mapped to the certificate.
+   CREATE LOGIN signing_cert_login FROM CERTIFICATE signing_cert;
+   GO
+
+   GRANT AUTHENTICATE SERVER TO signing_cert_login;
+   GO
+   ```
+
+1. Open a new connection as `some_login`. Enable the application role and run the stored procedure to verify that the application role can access server information.
+
+   ```sql
+   USE approle_db;
+   GO
+
+   EXEC sp_setapprole 'an_approle', '<ApplicationRolePassword>';
+   GO
+
+   EXEC usp_access_server_system_tables;
+   GO
+   ```
+
+1. Close the test connection. Return to the original connection and remove the objects created by the example.
+
+   ```sql
+   USE master;
+   GO
+
+   DROP DATABASE approle_db;
+   GO
+
+   DROP LOGIN some_login;
+   GO
+
+   DROP LOGIN execute_as_login;
+   GO
+
+   DROP LOGIN signing_cert_login;
+   GO
+
+   DROP CERTIFICATE signing_cert;
+   GO
+   ```
+
+1. Delete the `signing_cert.cer` file from the instance's default data directory.
 
 ## Connect with an Application Role
 

@@ -36,7 +36,7 @@ Use the Microsoft OLE DB Driver for SQL Server (MSOLEDBSQL) and configure:
 - **User name (User ID)**: Application (client) ID of your service principal
 - **Password**: Client secret associated with the app registration
 - **Initial Catalog**: Fabric SQL Database name (from Settings → Connection strings)
-- **Server name (Data Source)**: Fabric SQL host (for example, `<server-unique-identifer>.database.fabric.microsoft.com`)
+- **Server name (Data Source)**: Fabric SQL host (for example, `<server-unique-identifier>.database.fabric.microsoft.com`)
 
   :::image type="content" source="media/ole-db-connection-1.png" alt-text="Screenshot of OLE DB Connection Manager part 1.":::
 

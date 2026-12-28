@@ -86,8 +86,12 @@ The Azure portal provides a **Workload environment** option that helps to preset
    - **Compute + storage** is General Purpose, Provisioned with 2 vCores and 32 GB of storage. This can be further modified in the next step.
 
 1. Under **Compute + storage**, select **Configure database**.
-1. This quickstart uses a serverless database, so leave **Service tier** set to **General Purpose (Most budget-friendly, serverless compute)** and set **Compute tier** to **Serverless**. Select **Apply**.
+1. This quickstart uses a serverless database, so leave **Service tier** set to **General Purpose (Most budget-friendly, serverless compute)** and set **Compute tier** to **Serverless**. Review **Would you like to make this database zone redundant?** for your workload's availability requirements. Select **Apply**.
 1. Under **Backup storage redundancy**, choose a redundancy option for the storage account where your backups will be saved. To learn more, see [backup storage redundancy](automated-backups-overview.md#backup-storage-redundancy).
+
+   > [!NOTE]
+   > Backup storage redundancy and database zone redundancy are separate settings. Selecting locally redundant backups doesn't automatically disable database zone redundancy. For deployment failures related to zonal capacity, review [deployment considerations for constrained capacity](enable-zone-redundancy.md#deployment-considerations-for-constrained-capacity) before changing either setting.
+
 1. Select **Next: Networking**.
 
    :::image type="content" source="media/single-database-create-quickstart/new-sql-database-basics.png" alt-text="Screenshot of the Create SQL Database page, Basic tab from the Azure portal." lightbox="media/single-database-create-quickstart/new-sql-database-basics.png":::

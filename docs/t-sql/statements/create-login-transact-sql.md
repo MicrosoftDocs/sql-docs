@@ -802,6 +802,12 @@ Specifies that the login is for Microsoft Entra authentication.
 Specifies the name of the login that is created. SQL Analytics in Azure Synapse supports only SQL logins. To create accounts for Microsoft Entra users, use the [CREATE USER](create-user-transact-sql.md) statement.
 
 #### PASSWORD ='password'
+
+> [!NOTE]
+> For Azure Synapse Analytics serverless SQL pools, SQL login passwords must contain at least 14 characters and meet the applicable password complexity requirements. Creating a login with a shorter password can return the following error: "Password validation failed. The password does not meet the operating system policy requirements because it is too short."
+>
+> Update provisioning scripts and deployment pipelines that create SQL logins to use passwords containing at least 14 characters. This requirement is specific to serverless SQL pools; do not apply it to dedicated SQL pools based on this guidance.
+
 Specifies the password for the SQL login that is being created. Use a strong password. For more information, see [Strong Passwords](../../relational-databases/security/strong-passwords.md) and [Password Policy](../../relational-databases/security/password-policy.md). Beginning with [!INCLUDE [ssSQL11](../../includes/sssql11-md.md)], stored password information is calculated using SHA-512 of the salted password.
 
 Passwords are case-sensitive. Passwords should always be at least eight characters long, and can't exceed 128 characters. Passwords can include a-z, A-Z, 0-9, and most nonalphanumeric characters. Passwords can't contain single quotes, or the *login_name*.

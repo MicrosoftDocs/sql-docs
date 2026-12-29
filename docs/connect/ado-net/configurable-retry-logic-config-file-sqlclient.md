@@ -46,7 +46,7 @@ Set the default retry logic for all <xref:Microsoft.Data.SqlClient.SqlConnection
 
 - **minTime**: Sets the allowed minimum gap time interval as a <xref:System.TimeSpan> object.
 
-- **maxTime**: Sets the allowed maximum gap time interval as a <xref:System.TimeSpan> object.
+- **maxTime**: Sets the allowed maximum gap time interval as a <xref:System.TimeSpan> object. The default is zero. If you omit both `minTime` and `maxTime`, the built-in providers retry without a delay, even when you set `deltaTime`. If `maxTime` is less than `minTime`, the built-in providers don't retry. When you set `minTime`, also set `maxTime` to the same or a larger value.
 
 - **transientErrors**: Sets a comma-separated list of error numbers to retry. If you omit it, the provider uses the [built-in transient error list](internal-retry-logic-providers-sqlclient.md#built-in-transient-error-list). If you specify it, your list replaces the built-in list.
 
@@ -72,7 +72,7 @@ Set the default retry logic for all <xref:Microsoft.Data.SqlClient.SqlCommand> i
 
   ```xml
   <SqlConfigurableRetryLogicConnection retryMethod ="CreateFixedRetryProvider"
-                                          numberOfTries ="3" deltaTime ="00:00:01"/>
+                                          numberOfTries ="3" deltaTime ="00:00:01" maxTime ="00:00:02"/>
   ```
 
 - Attempts to establish a connection up to five times with up to a 45-second delay between tries by using the <xref:Microsoft.Data.SqlClient.SqlConfigurableRetryFactory.CreateExponentialRetryProvider%2A?displayProperty=nameWithType> method and the default transient error list:

@@ -170,7 +170,7 @@ class Program
 
 ---
 
-On .NET, the output is:
+On .NET with version 7.1.2, the output is:
 
 ```output
 Connect Timeout: 15
@@ -193,6 +193,8 @@ Application Name: Core Microsoft SqlClient Data Provider
 Type System Version: Latest
 Transaction Binding: Implicit Unbind
 ```
+
+Starting with version 8.0, the output shows `Multi Subnet Failover: True`.
 
 `Encrypt: True` is the `Mandatory` option. On .NET Framework, the default application name is `Framework Microsoft SqlClient Data Provider`.
 
@@ -268,11 +270,11 @@ For the full validation rules, see [Encryption and certificate validation](encry
 
 | Keyword | Aliases | Builder property | Default | Description |
 | --- | --- | --- | --- | --- |
-| `Multi Subnet Failover` | `MultiSubnetFailover` | `MultiSubnetFailover` | `false` | Tries all IP addresses that the server name resolves to in parallel. Use it for availability group listeners and failover cluster instances reached over TCP. Not supported with database mirroring. Named instances depend on the networking implementation. The managed implementation, which .NET uses on Linux and macOS and on Windows when [managed networking](appcontext-switches.md#enable-managed-networking-on-windows) is on, supports a named instance and sends the SQL Server Browser request to every resolved address in parallel. The native implementation on Windows can reject a named instance with SNI error 48. |
+| `Multi Subnet Failover` | `MultiSubnetFailover` | `MultiSubnetFailover` | `true` starting with version 8.0, `false` in earlier versions | Tries all IP addresses that the server name resolves to in parallel. Use it for availability group listeners and failover cluster instances reached over TCP. Not supported with database mirroring. Named instances depend on the networking implementation. The managed implementation, which .NET uses on Linux and macOS and on Windows when [managed networking](appcontext-switches.md#enable-managed-networking-on-windows) is on, supports a named instance and sends the SQL Server Browser request to every resolved address in parallel. The native implementation on Windows can reject a named instance with SNI error 48. |
 | `IP Address Preference` | `IPAddressPreference` | `IPAddressPreference` | `IPv4First` | The order for trying resolved addresses: `IPv4First`, `IPv6First`, or `UsePlatformDefault`. |
 | `Packet Size` | `PacketSize` | `PacketSize` | `8000` | The Tabular Data Stream (TDS) packet size in bytes, from 512 through 32,768. |
 
-A process-wide AppContext switch can change the `Multi Subnet Failover` default to `true`. For more information, see [AppContext switches in SqlClient](appcontext-switches.md).
+The `true` default for `Multi Subnet Failover` applies only to TCP connections. For the exceptions, see [MultiSubnetFailover and TNIR defaults in 8.0](microsoft-data-sql-client-release-notes.md#multisubnetfailover-default). A process-wide AppContext switch can change the default. For more information, see [AppContext switches in SqlClient](appcontext-switches.md).
 
 ## Timeout options
 
@@ -325,7 +327,7 @@ These keywords are accepted only on .NET Framework. On .NET, the builder throws 
 | --- | --- | --- | --- | --- |
 | `Network Library` | `Net`, `Network` | `NetworkLibrary` | Empty | The network library. Don't combine it with a `tcp:` or `np:` prefix in `Data Source`, because the connection fails. On .NET, prefix `Data Source` with `tcp:` or `np:` instead. |
 | `Connection Reset` | None | `ConnectionReset` | `true` | Obsolete. |
-| `Transparent Network IP Resolution` | `TransparentNetworkIPResolution` | `TransparentNetworkIPResolution` | `true` | Obsolete. |
+| `Transparent Network IP Resolution` | `TransparentNetworkIPResolution` | `TransparentNetworkIPResolution` | `false` starting with version 8.0, `true` in earlier versions | Obsolete. |
 
 ## Unsupported keywords
 

@@ -45,7 +45,7 @@ You can also enable this switch in your App.Config:
 </runtime>
 ```
 
-When enabled, all connections behave as if `MultiSubnetFailover=true` is set in the connection string. This switch is disabled by default.
+Before version 8.0, this switch is disabled by default. When you enable it, all connections behave as if `MultiSubnetFailover=true` is set in the connection string. Starting with version 8.0, the switch is enabled by default and applies only to TCP connections. To restore the earlier default, set the switch to `false`. For the connections that keep the earlier default, see [MultiSubnetFailover and TNIR defaults in 8.0](microsoft-data-sql-client-release-notes.md#multisubnetfailover-default).
 
 ## Enable packet multiplexing for async reads
 
@@ -104,18 +104,18 @@ Transparent Network IP Resolution (TNIR) is a revision of the existing MultiSubn
 | False | True | The driver attempts the DNS-resolved IP addresses in parallel and completes the authentication with the first responder. |
 | False | False | The driver attempts each DNS-resolved IP address sequentially until one succeeds or `Connect Timeout` is reached. |
 
-`TransparentNetworkIPResolution` is enabled by default on .NET Framework, and `MultiSubnetFailover` is disabled by default. On .NET 5 and later versions, `TransparentNetworkIPResolution` isn't a recognized connection-string keyword and setting it (with any value) throws `ArgumentException` (`KeywordNotSupported`). Those versions honor `MultiSubnetFailover` only. The rest of this section (the automatic override, the failure modes in the following warning, and the AppContext switch) applies to .NET Framework.
+In version 7.1 and earlier versions, `TransparentNetworkIPResolution` is enabled by default on .NET Framework, and `MultiSubnetFailover` is disabled by default. Starting with version 8.0, `TransparentNetworkIPResolution` is disabled by default, and `MultiSubnetFailover` is enabled by default for TCP connections. On .NET 5 and later versions, `TransparentNetworkIPResolution` isn't a recognized connection-string keyword and setting it (with any value) throws `ArgumentException` (`KeywordNotSupported`). Those versions honor `MultiSubnetFailover` only. The rest of this section (the automatic override, the failure modes in the following warning, and the AppContext switch) applies to .NET Framework.
 
 > [!TIP]  
 > Set `MultiSubnetFailover=True` on every connection string, regardless of .NET version or whether the target is Azure SQL or on-premises SQL Server. `MultiSubnetFailover=True` selects a parallel-connect code path that finds the first responsive replica quickly. On .NET Framework, it also bypasses TNIR's sequential per-IP retry loop, which is a common cause of long connect delays and pre-authentication handshake timeouts.
 
 On .NET Framework, when `TransparentNetworkIPResolution` isn't specified in the connection string, the driver automatically disables TNIR when the data source is a recognized Azure SQL endpoint, when the `Authentication` key is set to any Microsoft Entra ID method (`Active Directory Password`, `Active Directory Integrated`, `Active Directory Interactive`, `Active Directory Service Principal`, `Active Directory Device Code Flow`, `Active Directory Managed Identity`, `Active Directory MSI`, `Active Directory Default`, or `Active Directory Workload Identity`), or when the [`SqlConnection.AccessToken`](/dotnet/api/microsoft.data.sqlclient.sqlconnection.accesstoken) property is set. For the endpoint suffixes the driver recognizes, see the `TransparentNetworkIPResolution` entry in [SqlConnection.ConnectionString](/dotnet/api/microsoft.data.sqlclient.sqlconnection.connectionstring).
 
-An explicit `TransparentNetworkIPResolution` value bypasses this automatic behavior: `True` enables TNIR, and `False` disables TNIR unconditionally. To restore the automatic behavior, remove the keyword from the connection string. The automatic override also doesn't apply when the connection string points at Azure SQL through a custom CNAME or vanity DNS name whose suffix isn't recognized as an Azure SQL endpoint. The automatic override targets Azure SQL specifically; it doesn't fire for on-premises SQL Server, so TNIR is on by default there.
+An explicit `TransparentNetworkIPResolution` value bypasses this automatic behavior: `True` enables TNIR, and `False` disables TNIR unconditionally. To restore the automatic behavior, remove the keyword from the connection string. The automatic override also doesn't apply when the connection string points at Azure SQL through a custom CNAME or vanity DNS name whose suffix isn't recognized as an Azure SQL endpoint. The automatic override targets Azure SQL specifically; it doesn't fire for on-premises SQL Server, so TNIR is on by default there in version 7.1 and earlier versions.
 
 ### Long connect delays on .NET Framework
 
-On .NET Framework, `TransparentNetworkIPResolution=True` (the default) can cause long connect delays and pre-authentication handshake timeouts whenever the target DNS name resolves to multiple IPs and one of the earlier IPs is unhealthy, stale, or unreachable. TNIR tries the resolved IPs sequentially and increases the per-attempt timeout each round until the overall `Connect Timeout` is reached. You typically observe an unexpectedly long connect delay that ends in this error:
+On .NET Framework, `TransparentNetworkIPResolution=True` (the default in version 7.1 and earlier versions) can cause long connect delays and pre-authentication handshake timeouts whenever the target DNS name resolves to multiple IPs and one of the earlier IPs is unhealthy, stale, or unreachable. TNIR tries the resolved IPs sequentially and increases the per-attempt timeout each round until the overall `Connect Timeout` is reached. You typically observe an unexpectedly long connect delay that ends in this error:
 
 ```output
 Connection Timeout Expired.  The timeout period elapsed while attempting to consume the pre-authentication handshake acknowledgement.  This could be because the pre-authentication handshake failed or the server was unable to respond back in time.
@@ -139,11 +139,13 @@ For process-wide control without editing every connection string, use the [Enabl
 
 ### Disable TNIR with an AppContext switch
 
-To flip the default value of `TransparentNetworkIPResolution` from `true` to `false` on .NET Framework, set the AppContext switch `Switch.Microsoft.Data.SqlClient.DisableTNIRByDefaultInConnectionString` to `true` at application startup. This switch only changes the default value when `TransparentNetworkIPResolution` isn't in the connection string; it doesn't override an explicit value.
+In version 7.1 and earlier versions, to flip the default value of `TransparentNetworkIPResolution` from `true` to `false` on .NET Framework, set the AppContext switch `Switch.Microsoft.Data.SqlClient.DisableTNIRByDefaultInConnectionString` to `true` at application startup. This switch only changes the default value when `TransparentNetworkIPResolution` isn't in the connection string; it doesn't override an explicit value.
 
 ```csharp
 AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.DisableTNIRByDefaultInConnectionString", true);
 ```
+
+Starting with version 8.0, this switch defaults to `true`. To restore the earlier default, set it to `false`. The driver still ignores TNIR when `MultiSubnetFailover` is on.
 
 For more information about setting these properties, see the documentation for [SqlConnection.ConnectionString Property](/dotnet/api/microsoft.data.sqlclient.sqlconnection.connectionstring).
 
@@ -244,7 +246,9 @@ Starting in version 7.1.0, time spent waiting for a connection from the pool can
 AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.UseOverallConnectTimeoutForPoolWait", true);
 ```
 
-The switch defaults to `false`. This default preserves the legacy connect-timeout behavior, where the pool operation receives a full `Connect Timeout` and the network connection attempt receives another full timeout. As a result, `Open` or `OpenAsync` can take longer than the configured `Connect Timeout`.
+In version 7.1, the switch defaults to `false`. This default preserves the legacy connect-timeout behavior, where the pool operation receives a full `Connect Timeout` and the network connection attempt receives another full timeout. As a result, `Open` or `OpenAsync` can take longer than the configured `Connect Timeout`.
+
+Starting with version 8.0, the switch defaults to `true`. To restore the legacy behavior, set it to `false`.
 
 ## Revert to legacy failover alternation on login errors
 

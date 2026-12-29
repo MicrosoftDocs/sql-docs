@@ -47,12 +47,12 @@ The setting doesn't shorten the server's failover or database recovery time. All
 
 | Option | Default | Behavior and limitations |
 | --- | --- | --- |
-| `MultiSubnetFailover` | `false`, unless a process-wide override is enabled. | Parallel TCP attempts. Not supported with named-instance discovery, non-TCP protocols, database mirroring, or more than 64 server IP addresses. |
-| `TransparentNetworkIPResolution` | `true` on .NET Framework, subject to automatic endpoint and authentication handling. | Tries an initial address before parallel attempts to alternatives. .NET Framework only; obsolete. Modern .NET rejects the keyword. `MultiSubnetFailover=true` takes precedence. |
+| `MultiSubnetFailover` | `true` for TCP connections starting with version 8.0. `false` in earlier versions. A process-wide AppContext switch can change the default. | Parallel TCP attempts. Not supported with named-instance discovery, non-TCP protocols, database mirroring, or more than 64 server IP addresses. |
+| `TransparentNetworkIPResolution` | On .NET Framework, `false` starting with version 8.0. In earlier versions, `true`, subject to automatic endpoint and authentication handling. | Tries an initial address before parallel attempts to alternatives. .NET Framework only; obsolete. Modern .NET rejects the keyword. `MultiSubnetFailover=true` takes precedence. |
 | `Failover Partner` | Empty. | Legacy database mirroring only. Requires `Initial Catalog` or `Database`. Incompatible with `MultiSubnetFailover=true` and `ApplicationIntent=ReadOnly`. |
 | `ApplicationIntent` | `ReadWrite`. | Sends workload intent to the server. Read-only routing requires server configuration and doesn't apply to arbitrary read-only databases. |
 
-The default for `MultiSubnetFailover` is still `false` in the connection string. A process-wide AppContext switch can enable it for all connections. Prefer explicit connection configuration when an application also uses incompatible targets, such as LocalDB or database mirroring. See [AppContext switches](../appcontext-switches.md).
+Starting with version 8.0, `MultiSubnetFailover` defaults to `true` for TCP connections. For the exceptions, see [MultiSubnetFailover and TNIR defaults in 8.0](../microsoft-data-sql-client-release-notes.md#multisubnetfailover-default). In earlier versions, the default is `false`. A process-wide AppContext switch can change the default. Prefer explicit connection configuration when an application also uses incompatible targets, such as LocalDB or database mirroring. See [AppContext switches](../appcontext-switches.md).
 
 Transparent Network IP Resolution (TNIR) is obsolete starting with SqlClient 7.1. Don't copy the TNIR keyword into modern .NET connection strings. On .NET Framework, explicit TNIR configuration can override the driver's automatic handling for some endpoints and authentication modes. Don't assume every connection without `MultiSubnetFailover` always tries addresses strictly sequentially.
 

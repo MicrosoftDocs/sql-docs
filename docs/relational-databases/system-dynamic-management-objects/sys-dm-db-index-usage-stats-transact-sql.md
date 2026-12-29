@@ -2,8 +2,8 @@
 title: "sys.dm_db_index_usage_stats (Transact-SQL)"
 description: sys.dm_db_index_usage_stats (Transact-SQL)
 author: dimitri-furman
-ms.author: dfurman
-ms.date: "06/19/2023"
+ms.author: dfurman,dialmoth
+ms.date: "12/29/2023"
 ms.service: sql
 ms.subservice: system-objects
 ms.topic: "reference"
@@ -63,8 +63,10 @@ monikerRange: "=azuresqldb-current || =azure-sqldw-latest || >=sql-server-2017 |
   
  The counters are initialized to empty whenever the database engine is started. Use the `sqlserver_start_time` column in [sys.dm_os_sys_info](sys-dm-os-sys-info-transact-sql.md) to find the last database engine startup time. In addition, whenever a database is detached or is shut down (for example, because AUTO_CLOSE is set to ON), all rows associated with the database are removed.  
   
- When an index is used, a row is added to `sys.dm_db_index_usage_stats` if a row does not already exist for the index. When the row is added, its counters are initially set to zero.  
-  
+ When an index is used, a row is added to `sys.dm_db_index_usage_stats` if a row does not already exist for the index. When the row is added, its counters are initially set to zero.
+
+ In Azure Synapse Analytics dedicated SQL pools, sys.dm_pdw_nodes_db_index_usage_stats provides index-usage statistics but may not capture every table-access operation. Depending on query execution behavior, workload complexity, and result-set caching, some executions may not result in corresponding usage statistics. A missing usage entry does not necessarily mean a table or index is unused. For a more complete understanding of table-access activity, consider reviewing query execution history through sys.dm_pdw_exec_requests and, where configured, Azure Monitor or Log Analytics. This DMV should not be used as the sole source for determining table usage or making index removal decisions.
+ 
  During upgrade to [!INCLUDE[sql2008r2](../../includes/sql2008r2-md.md)], [!INCLUDE[ssSQL11](../../includes/sssql11-md.md)], or [!INCLUDE[ssSQL14](../../includes/sssql14-md.md)], entries in `sys.dm_db_index_usage_stats` are removed. Beginning with [!INCLUDE[sssql16-md](../../includes/sssql16-md.md)], entries are retained as they were prior to [!INCLUDE[sql2008r2](../../includes/sql2008r2-md.md)].  
   
 ## Permissions  

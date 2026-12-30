@@ -179,7 +179,7 @@ This script configures a local publisher on the SQL managed instance, adds a lin
 
 ## 9 - Create login on subscriber
 
-Connect to your subscriber SQL managed instance (`sql-mi-subscriber`) using SQL Server Management Studio as an account that can create Microsoft Entra logins. Run the following T-SQL code to create a login for the publisher/distributor's default managed identity. The push Distribution Agent uses this identity to connect to the subscriber.
+Connect to your subscriber SQL managed instance (`sql-mi-subscriber`) by using SQL Server Management Studio as an account that can create Microsoft Entra logins. Run the following T-SQL code to create a login for the publisher/distributor's default managed identity. The push Distribution Agent uses this identity to connect to the subscriber.
 
 ```sql
 USE [master]

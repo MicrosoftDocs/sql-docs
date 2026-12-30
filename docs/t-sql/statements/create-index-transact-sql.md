@@ -763,6 +763,7 @@ If the `SET` options are incorrect, the following conditions can occur:
 - Creating the filtered index fails.
 - The [!INCLUDE[ssDE](../../includes/ssde-md.md)] generates an error and rolls back the `INSERT`, `UPDATE`, `DELETE`, or `MERGE` statement that changes data in the index.
 - Query optimizer doesn't consider the index in the execution plan for any Transact-SQL statements.
+- The rebuilding of all non-clustered indexes on the table will fail.
 
 For more information, see [Create filtered indexes](../../relational-databases/indexes/create-filtered-indexes.md) and the [SQL Server index architecture and design guide](../../relational-databases/sql-server-index-design-guide.md).
 

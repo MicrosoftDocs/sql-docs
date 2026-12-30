@@ -161,7 +161,7 @@ Number of distribution agents configured to run continuously is limited to 30 on
 
 ### Microsoft Entra authentication limitations
 
-Microsoft Entra authentication using default managed identity of instance is in preview for transactional replication in Azure SQL Managed Instance.
+Microsoft Entra authentication by using the default managed identity of the instance is in preview for transactional replication in Azure SQL Managed Instance.
 
 SSMS wizard for configuring transactional replication does not support Microsoft Entra authentication using default managed identity of instance. Use T-SQL script for configuration instead.
 

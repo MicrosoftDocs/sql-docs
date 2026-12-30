@@ -130,7 +130,7 @@ GO
 
 ## 6 - Create login on publisher
 
-Connect to your publisher SQL managed instance (`sql-mi-publisher`) using SQL Server Management Studio as an account that can create Microsoft Entra logins. Run the following T-SQL code to create a login for the publisher/distributor's default managed identity. Replication agents use this identity to connect to the publisher/distributor.
+Connect to your publisher SQL managed instance (`sql-mi-publisher`) by using SQL Server Management Studio as an account that can create Microsoft Entra logins. Run the following T-SQL code to create a login for the publisher/distributor's default managed identity. Replication agents use this identity to connect to the publisher/distributor.
 
 ```sql
 USE [master]

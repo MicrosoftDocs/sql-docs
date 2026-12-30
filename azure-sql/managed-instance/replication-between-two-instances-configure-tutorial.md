@@ -130,13 +130,20 @@ GO
 
 ## 6 - Create login on publisher
 
-Connect to your publisher SQL managed instance (`sql-mi-publisher`) by using SQL Server Management Studio as an account that can create Microsoft Entra logins. Run the following T-SQL code to create a login for the publisher/distributor's default managed identity. Replication agents use this identity to connect to the publisher/distributor.
+Connect to your publisher SQL managed instance (`sql-mi-publisher`) by using SQL Server Management Studio as an account that can create Microsoft Entra logins. Run the following T-SQL code to create a login for the publisher/distributor's default managed identity and grant it the `db_owner` role in the publication database. Replication agents use this identity to connect to the publisher.
 
 ```sql
 USE [master]
 GO
 
 CREATE LOGIN [sql-mi-publisher] FROM EXTERNAL PROVIDER;
+GO
+
+USE [ReplTran_PUB]
+GO
+
+CREATE USER [sql-mi-publisher] FOR LOGIN [sql-mi-publisher];
+ALTER ROLE [db_owner] ADD MEMBER [sql-mi-publisher];
 GO
 ```
 
@@ -150,6 +157,13 @@ GO
 
 EXEC sp_adddistributor @distributor = @@ServerName;
 EXEC sp_adddistributiondb @database = N'distribution';
+GO
+
+USE [distribution]
+GO
+
+CREATE USER [sql-mi-publisher] FOR LOGIN [sql-mi-publisher];
+ALTER ROLE [db_owner] ADD MEMBER [sql-mi-publisher];
 GO
 ```
 
@@ -179,13 +193,20 @@ This script configures a local publisher on the SQL managed instance, adds a lin
 
 ## 9 - Create login on subscriber
 
-Connect to your subscriber SQL managed instance (`sql-mi-subscriber`) by using SQL Server Management Studio as an account that can create Microsoft Entra logins. Run the following T-SQL code to create a login for the publisher/distributor's default managed identity. The push Distribution Agent uses this identity to connect to the subscriber.
+Connect to your subscriber SQL managed instance (`sql-mi-subscriber`) by using SQL Server Management Studio as an account that can create Microsoft Entra logins. Run the following T-SQL code to create a login for the publisher/distributor's default managed identity and grant it the `db_owner` role in the subscription database. The push Distribution Agent uses this identity to connect to the subscriber.
 
 ```sql
 USE [master]
 GO
 
 CREATE LOGIN [sql-mi-publisher] FROM EXTERNAL PROVIDER;
+GO
+
+USE [ReplTran_SUB]
+GO
+
+CREATE USER [sql-mi-publisher] FOR LOGIN [sql-mi-publisher];
+ALTER ROLE [db_owner] ADD MEMBER [sql-mi-publisher];
 GO
 ```
 

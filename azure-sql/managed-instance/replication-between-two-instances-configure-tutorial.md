@@ -194,7 +194,7 @@ GO
 
 ## 10 - Create publication and subscriber
 
-Using [SQLCMD](/sql/ssms/scripting/edit-sqlcmd-scripts-with-query-editor) mode, run the following T-SQL script on your publisher SQL managed instance (`sql-mi-publisher`) to configure replication between your publisher/distributor instance, and subscriber instance.
+By using [SQLCMD](/sql/ssms/scripting/edit-sqlcmd-scripts-with-query-editor) mode, run the following T-SQL script on your publisher SQL managed instance (`sql-mi-publisher`) to configure replication between your publisher/distributor instance and subscriber instance.
 
 ```sql
 -- Set variables

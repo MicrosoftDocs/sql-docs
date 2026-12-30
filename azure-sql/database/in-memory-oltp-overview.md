@@ -105,7 +105,7 @@ The following items count toward your In-Memory OLTP storage cap:
 
 If you hit the cap, you receive an out-of-quota error, and you are no longer able to insert or update data. To mitigate this error, delete data or increase the service objective of the database or elastic pool.
 
-If you use [Active Geo-Replication](active-geo-replication-overview.md) or [Failover groups](failover-group-sql-db.md) in the Business Critical or Premium service tiers, **it is required** that the compute size of all geo-secondaries match the compute size of the primary. A geo-secondary with a lower compute size might not have sufficient memory for memory-optimized tables. If this condition occurs, it can lead to a recurring loss of availability for the geo-secondary, and can affect the reliability and performance of the primary.
+If you use [Active Geo-Replication](active-geo-replication-overview.md) or [Failover groups](failover-group-sql-db.md) in the Business Critical or Premium service tiers, **the compute size of all geo-secondaries must match the compute size of the primary**. A geo-secondary with a lower compute size might not have sufficient memory for memory-optimized tables. If this condition occurs, it can lead to a recurring loss of availability for the geo-secondary, and can affect the reliability and performance of the primary.
 
 For details about monitoring In-Memory OLTP storage utilization and configuring alerts when you almost hit the cap, see [Monitor In-Memory OLTP storage](in-memory-oltp-monitor-space.md?view=azuresql-db&preserve-view=true).
 

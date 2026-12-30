@@ -39,7 +39,8 @@ This tutorial is intended for an experienced audience and assumes that the user 
 Configuring SQL Managed Instance to function as a publisher and/or a distributor requires:
 
 - The publisher SQL managed instance is on the same virtual network as the distributor and the subscriber, or [VNet peering](/azure/virtual-network/tutorial-connect-virtual-networks-portal) or [VPN gateways](/azure/vpn-gateway/vpn-gateway-howto-vnet-vnet-resource-manager-portal) have been configured between the virtual networks of all three entities.
-- Microsoft Entra managed identity authentication is used between replication participants. SQL authentication is supported but not recommended.
+- Configure a [Microsoft Entra administrator](../database/authentication-aad-configure.md#provision-azure-ad-admin-sql-managed-instance) on both SQL managed instances. Assign the Directory Readers role, or equivalent Microsoft Graph permissions, to each instance's managed identity so it can resolve Microsoft Entra principals. For more information, see [Directory Readers role for Azure SQL](../database/authentication-aad-directory-readers-role.md).
+- Microsoft Entra managed identity authentication uses the publisher/distributor's default managed identity for connections between replication participants. SQL authentication is supported but not recommended.
 - An Azure storage account share for the replication working directory.
 - Port 445 (TCP outbound) is open in the security rules of NSG for the SQL managed instances to access the Azure file share. If you encounter the error `failed to connect to azure storage <storage account name> with os error 53`, you'll need to add an outbound rule to the NSG of the appropriate SQL Managed Instance subnet.
 
@@ -129,7 +130,7 @@ GO
 
 ## 6 - Create login on publisher
 
-Connect to your publisher SQL managed instance (`sql-mi-publisher`) using SQL Server Management Studio, and run the following T-SQL code to create login for the managed identity of the instance. SQL Server agent jobs for replication will use that login to connect to publisher/distributor.  
+Connect to your publisher SQL managed instance (`sql-mi-publisher`) using SQL Server Management Studio as an account that can create Microsoft Entra logins. Run the following T-SQL code to create a login for the publisher/distributor's default managed identity. Replication agents use this identity to connect to the publisher/distributor.
 
 ```sql
 USE [master]
@@ -178,7 +179,7 @@ This script configures a local publisher on the SQL managed instance, adds a lin
 
 ## 9 - Create login on subscriber
 
-Connect to your subscriber SQL managed instance (`sql-mi-subscriber`) using SQL Server Management Studio, and run the following T-SQL code to create login for the managed identity of the publisher/distributor instance. SQL Server agent jobs for replication will use that login to connect to subscriber.  
+Connect to your subscriber SQL managed instance (`sql-mi-subscriber`) using SQL Server Management Studio as an account that can create Microsoft Entra logins. Run the following T-SQL code to create a login for the publisher/distributor's default managed identity. The push Distribution Agent uses this identity to connect to the subscriber.
 
 ```sql
 USE [master]
@@ -187,6 +188,9 @@ GO
 CREATE LOGIN [sql-mi-publisher] FROM EXTERNAL PROVIDER;
 GO
 ```
+
+> [!NOTE]
+> SQL Managed Instance automatically creates and manages the internal `replAgentUser` login used by replication agents. This is separate from the publisher/distributor's default managed identity created as a login in this tutorial; don't create or configure `replAgentUser` manually.
 
 ## 10 - Create publication and subscriber
 

@@ -190,7 +190,7 @@ GO
 ```
 
 > [!NOTE]
-> SQL Managed Instance automatically creates and manages the internal `replAgentUser` login used by replication agents. This is separate from the publisher/distributor's default managed identity created as a login in this tutorial; don't create or configure `replAgentUser` manually.
+> SQL Managed Instance automatically creates and manages the internal `replAgentUser` login used by replication agents. This login is separate from the publisher/distributor's default managed identity that you create as a login in this tutorial. Don't create or configure `replAgentUser` manually.
 
 ## 10 - Create publication and subscriber
 

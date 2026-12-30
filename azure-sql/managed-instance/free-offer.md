@@ -4,7 +4,7 @@ description: Learn how to deploy Azure SQL Managed Instance for free.
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vladiv, strrodic
-ms.date: 12/08/2026
+ms.date: 12/30/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: service-overview
 ms.topic: how-to
@@ -33,6 +33,8 @@ To create a free SQL managed instance, you need:
 ## Create a free SQL managed instance
 
 You can create a free SQL managed instance by using the Azure portal, Azure PowerShell, Azure CLI, or the REST API.
+
+The command and REST examples explicitly select Next-gen General Purpose for earlier API versions. If you adapt them to API version `2026-11-01` or later, see the [create request rules for standalone instances in Azure public cloud](service-tiers-next-gen-general-purpose-use.md#create-requests).
 
 ### [Azure portal](#tab/azure-portal)
 

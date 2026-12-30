@@ -5,7 +5,7 @@ description: This article provides an overview of the resource limits for Azure 
 author: vladai78
 ms.author: vladiv
 ms.reviewer: sachinp, wiassaf
-ms.date: 11/02/2026
+ms.date: 12/30/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: service-overview
 ms.topic: reference
@@ -49,7 +49,7 @@ Hardware generations have different characteristics, as described in the followi
 <sup>1</sup> You can only deploy a 2-vCore instance inside an [instance pool](instance-pools-overview.md).   
 <sup>2</sup> Dependent on [the number of vCores](#service-tier-characteristics).   
 <sup>3</sup> The [following regions](#regional-supports-for-memory-optimized-premium-series-hardware-and-for-premium-series-hardware-with-16-tb-storage) can provide 16 TB of storage, while other regions limit available storage to 5.5 TB.   
-<sup>4</sup> 16 TB for classic General Purpose. 32 TB only for [Next-gen General Purpose service tier](service-tiers-next-gen-general-purpose-use.md)
+<sup>4</sup> Up to 16 TB for Classic General Purpose and up to 32 TB for [Next-gen General Purpose](service-tiers-next-gen-general-purpose-use.md).
 
 > [!NOTE]  
 > If your workload requires storage sizes greater than the available resource limits for Azure SQL Managed Instance, consider the Azure SQL Database [Hyperscale service tier](../database/service-tier-hyperscale.md).
@@ -85,7 +85,7 @@ The amount of In-memory OLTP space in the [Business Critical](../database/servic
 
 ## Service tier characteristics
 
-SQL Managed Instance has two [service tiers](service-tiers-managed-instance-vcore.md#compute-tiers): General Purpose and Business Critical. You can choose to use the upgraded [Next-gen General Purpose service tier](service-tiers-next-gen-general-purpose-use.md).
+SQL Managed Instance has two [service tiers](service-tiers-managed-instance-vcore.md#compute-tiers): General Purpose and Business Critical. The limits for General Purpose depend on whether your instance runs on Classic or Next-gen. For rollout dates and scope, see [Transition to Next-gen General Purpose](service-tiers-next-gen-general-purpose-use.md#transition-to-next-gen-general-purpose).
 
 > [!IMPORTANT]  
 > The Business Critical service tier provides an extra built-in copy of the SQL Managed Instance (secondary replica) that it uses for read-only workloads. If you separate read-write queries from read-only, analytic, or reporting queries, you get twice the vCores and memory for the same price. The secondary replica might lag a few seconds behind the primary instance, so it's designed to offload reporting and analytic workloads that don't need the exact current state of data. In the following table, **read-only queries** are the queries that run on the secondary replica.
@@ -104,7 +104,7 @@ In this section:
 
 ### Number of vCores 
 
-| Hardware generation | General Purpose | Next-gen General Purpose | Business Critical |
+| Hardware generation | Classic General Purpose | Next-gen General Purpose | Business Critical |
 | --- | --- | --- | --- |
 | **Standard-series (Gen5)** | 2<sup>1</sup>, 4, 8, 16, 24, 32, 40, 64, 80 | 4, 8, 16, 24, 32, 40, 64, 80 | 4, 8, 16, 24, 32, 40, 64, 80 |
 | **Premium-series** | 2<sup>1</sup>, 4, 8, 16, 24, 32, 40, 64, 80 | 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 128 | 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 128 |
@@ -114,7 +114,7 @@ In this section:
 
 ### Max memory
 
-| Hardware generation | General Purpose | Next-gen General Purpose | Business Critical |
+| Hardware generation | Classic General Purpose | Next-gen General Purpose | Business Critical |
 | --- | --- | --- | --- |
 | **Standard-series (Gen5)** | 20.4 GB - 408 GB<br />5.1 GB/vCore | 20.4 GB - 408 GB<br />5.1 GB/vCore | 20.4 GB - 408 GB<br />5.1 GB/vCore on each replica |
 | **Premium-series** | 28 GB - 560 GB<br />7 GB/vCore | 28 GB - 560 GB<br />7 GB/vCore | 28 GB - 560 GB<br />7 GB/vCore up to 80 vCores<sup>1</sup> on each replica |
@@ -126,7 +126,7 @@ In this section:
 
 The following table lists the maximum storage size based on the number of vCores for each hardware generation and service tier: 
 
-| Hardware generation | General Purpose<sup>1</sup> | Next-gen General Purpose | Business Critical<sup>2</sup> |
+| Hardware generation | Classic General Purpose<sup>1</sup> | Next-gen General Purpose | Business Critical<sup>2</sup> |
 | --- | --- | --- | --- |
 | **Standard-series (Gen5)** | - 2 TB for 4 vCores<br />- 8 TB for 8 vCores<br />- 16 TB for other sizes | - 2 TB for 4 vCores<br />- 8 TB for 8 vCores<br />- 16 TB for 16, 24 vCores<br />- 32 TB for 32, 40, 64, 80 vCores | - 1 TB for 4, 8, 16 vCores<br />- 2 TB for 24 vCores<br />- 4 TB for 32, 40, 64, 80 vCores |
 | **Premium-series** | - 2 TB for 4 vCores<br />- 8 TB for 8 vCores<br />- 16 TB for other sizes | - 2 TB for 4 vCores<br />- 4 TB for 6 vCores<br />- 8 TB for 8 vCores<br />- 10 TB for 10 vCores<br />- 12 TB for 12 vCores<br />- 16 TB for 16 vCores<br />- 20 TB for 20 vCores<br />- 24 TB for 24 vCores<br />- 32 TB for 32, 40, 48, 56, 64, 80, 96, 128 vCores | - 1 TB for 4, 6 vCores<br />- 2 TB for 8, 10, 12 vCores<br />- 4 TB for 16, 20 vCores<br />- 5.5 TB for 24, 32, 40, 48, 56 vCores<br />- 5.5 TB or 16 TB (depending on the region) for 64, 80, 96, 128 vCores<sup>3</sup> |
@@ -142,13 +142,13 @@ The following table lists the maximum storage size based on the number of vCores
 
 ### Service tier characteristics comparison
 
-| Feature | General Purpose | Next-gen General Purpose | Business Critical |
+| Feature | Classic General Purpose | Next-gen General Purpose | Business Critical |
 | --- | --- | --- | --- |
 | Max database size | Up to currently available instance size (depending on the number of vCores). | Up to currently available instance size (depending on the number of vCores). | Up to currently available instance size (depending on the number of vCores). |
 | Max `tempdb` database size | Limited to 24 GB/vCore (96 - 1,920 GB).<br />Add more vCores to get more `tempdb` space.<br />Log file size is limited to 119 GB. | Limited to 24 GB/vCore (96 - 1,920 GB).<br />Add more vCores to get more `tempdb` space.<br />Log file size is limited to 119 GB. | Up to currently available instance storage size. |
 | Max number of `tempdb` files | 128 | 128 | 128 |
 | Max number of databases per instance | 100 user databases, unless the instance storage size limit has been reached. | 500 user databases | 100 user databases, unless the instance storage size limit has been reached. |
-| Max number of database files | 280 per instance, unless the instance storage size or [Azure Premium Disk storage allocation space](doc-changes-updates-known-issues.md#exceeding-storage-space-with-small-database-files) limit has been reached. | 4,096 files per database | 32,767 files per database, unless the instance storage size limit has been reached. |
+| Max number of database files | 280 per instance, unless the instance storage size or [Azure Premium Disk storage allocation space](doc-changes-updates-known-issues.md#exceeding-storage-space-with-small-database-files) limit has been reached. | 4,096 files per database. With the [Next-gen rollout](service-tiers-next-gen-general-purpose-use.md#transition-to-next-gen-general-purpose), this limit changes to 4,096 files per instance, combined across all databases. | 32,767 files per database, unless the instance storage size limit has been reached. |
 | Max data file size | Maximum size of each data file is 8 TB. Use at least two data files for databases larger than 8 TB. | Up to currently available instance size (depending on the number of vCores). | Up to currently available instance size (depending on the number of vCores). |
 | Max log file size | Limited to 2 TB and currently available instance storage size. | Limited to 2 TB and currently available instance storage size. | Limited to 2 TB and currently available instance storage size. |
 | Data/Log IOPS (approximate) | 500 - 7500 per file<br />\*[Increase file size to get more IOPS](#iops-and-throughput) | Reserved storage * 3 - up to the VM limit. 300 in case of 32 GB, 64 GB, and 96 GB of reserved storage.<br />VM limit depends on the number of vCores<br />6400 IOPS for a VM with 4 vCores - 80 K IOPS for a VM with 128 vCores | 16 K - 320 K (4000 IOPS/vCore)<br />Add more vCores to get better IO performance. |
@@ -162,7 +162,7 @@ The following table lists the maximum storage size based on the number of vCores
 | Compute isolation | Not supported as General Purpose instances might share physical hardware with other instances | Not supported as Next-gen General Purpose instances might share physical hardware with other instances | **Standard-series (Gen5)**:<br />Supported for configurations with 64 or more vCores<br />**Premium-series**: Supported for configurations with 64 or more vCores<br />**Memory optimized premium-series**: Supported for configurations with 64 or more vCores |
 | Replicas for availability | Stand by nodes for high availability | Stand by nodes for high availability | Four high availability replicas, 1 is also a [read-scale replica](../database/read-scale-out.md) |
 | Read-only replicas with [failover groups](failover-group-sql-mi.md) enabled | One additional read-only replica. Two total readable replicas, which include the primary replica. | One additional read-only replica. Two total readable replicas, which include the primary replica. | Two additional read-only replicas, three total read-only replicas. Four total readable replicas, which include the primary replica. |
-| Pricing/billing | [vCore, reserved storage, and backup storage](https://azure.microsoft.com/pricing/details/sql-database/managed/) is charged.<br />IOPS aren't charged | vCore, reserved storage, backup storage and IOPS (over the free quota) are charged. | [vCore, reserved storage, and backup storage](https://azure.microsoft.com/pricing/details/sql-database/managed/) is charged.<br />IOPS aren't charged. |
+| Pricing/billing | [vCore, reserved storage, and backup storage](https://azure.microsoft.com/pricing/details/sql-database/managed/) is charged.<br />IOPS aren't charged | Same baseline charges as Classic General Purpose. Additional IOPS and memory beyond the included amounts are billed separately. | [vCore, reserved storage, and backup storage](https://azure.microsoft.com/pricing/details/sql-database/managed/) is charged.<br />IOPS aren't charged. |
 | Discount models | [Azure Reservations](../database/reservations-discount-overview.md)<br />[Azure Hybrid Benefit - Azure SQL Database & SQL Managed Instance](../azure-hybrid-benefit.md) (not available on dev/test subscriptions)<br />[Enterprise](https://azure.microsoft.com/offers/ms-azr-0148p/) and [pay-as-you-go Dev/Test](https://azure.microsoft.com/offers/ms-azr-0023p/) subscriptions | [Azure Reservations](../database/reservations-discount-overview.md)<br />[Azure Hybrid Benefit - Azure SQL Database & SQL Managed Instance](../azure-hybrid-benefit.md) (not available on dev/test subscriptions)<br />[Enterprise](https://azure.microsoft.com/offers/ms-azr-0148p/) and [pay-as-you-go Dev/Test](https://azure.microsoft.com/offers/ms-azr-0023p/) subscriptions |[Azure Reservations](../database/reservations-discount-overview.md)<br />[Azure Hybrid Benefit - Azure SQL Database & SQL Managed Instance](../azure-hybrid-benefit.md) (not available on dev/test subscriptions)<br />[Enterprise](https://azure.microsoft.com/offers/ms-azr-0148p/) and [pay-as-you-go Dev/Test](https://azure.microsoft.com/offers/ms-azr-0023p/) subscriptions |
 
 <sup>1</sup> This is an average range. Although the vast majority of IO request durations will fall under the top of the range, outliers which exceed the range are possible.
@@ -174,16 +174,16 @@ IOPS and throughput are characteristics of the IO file system.
 IOPS and throughput differ by service tier in the following ways: 
 
 - In the **Business Critical** service tier, throughput is unlimited.
-- In the **General Purpose** service tier, throughput depends on the file size.
-- In the **Next-gen General Purpose** service tier, throughput scales proportionally with the number of IOPS allocated to the instance.
+- In **Classic General Purpose**, throughput depends on the file size.
+- In **Next-gen General Purpose**, throughput scales proportionally with the number of IOPS allocated to the instance.
 
 The following sections describe IO characteristics by service tier in more detail. 
 
-#### IOPS and throughput in the General Purpose service tier
+#### <a id="iops-and-throughput-in-the-general-purpose-service-tier"></a> IOPS and throughput in Classic General Purpose
 
-In the General Purpose service tier, every database file gets dedicated IOPS and throughput that depend on the file size. Larger files get more IOPS and throughput. 
+In Classic General Purpose, every database file gets dedicated IOPS and throughput that depend on the file size. Larger files get more IOPS and throughput.
 
-The following table shows IO characteristics of database files in the **General Purpose** service tier:
+The following table shows I/O characteristics of database files in Classic General Purpose:
 
 | File size | >=0 and <=129 GiB | >129 and <=513 GiB | >513 and <=1025 GiB | >1025 and <=2049 GiB | >2049 and <=4097 GiB | >4097 GiB and <=8 TiB |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -295,9 +295,9 @@ Storage for database backups is allocated to support the [point-in-time restore 
 
 - Both data and log file size in the user and system databases are included in the instance storage size that is compared with the max storage size limit. Use the [sys.master_files](/sql/relational-databases/system-catalog-views/sys-master-files-transact-sql) system view to determine the total used space by databases. Error logs aren't persisted and not included in the size. Backups aren't included in storage size.
 
-- Throughput and IOPS in the General Purpose tier also depends on the [file size](#iops-and-throughput), and isn't explicitly limited by the SQL Managed Instance.
+- In Classic General Purpose, data file throughput and IOPS depend on the [file size](#iops-and-throughput-in-the-general-purpose-service-tier) rather than a shared instance quota.
 
-- Max instance IOPS depend on the file layout and distribution of workload. As an example, if you create 7 x 1-TB files with max 5 K IOPS each and seven small files (smaller than 128 GB) with 500 IOPS each, you can get 38500 IOPS per instance (7x5000+7x500) if your workload can use all files. Some IOPS are also used for autobackups.
+- In Classic General Purpose, max instance IOPS depend on the file layout and distribution of workload. As an example, if you create 7 x 1-TB files with max 5 K IOPS each and seven small files (smaller than 128 GB) with 500 IOPS each, you can get 38500 IOPS per instance (7x5000+7x500) if your workload can use all files. Some IOPS are also used for autobackups.
 
 - You can create another readable replica in a different Azure region using [failover groups](failover-group-configure-sql-mi.md)
 

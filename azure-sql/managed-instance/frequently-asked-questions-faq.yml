@@ -6,7 +6,7 @@ metadata:
   author: bonova
   ms.author: bonova
   ms.reviewer: urmilano, danil, nnikolic, wiassaf
-  ms.date: 11/02/2026
+  ms.date: 12/30/2026
   ms.service: azure-sql-managed-instance
   ms.subservice: service-overview
   ms.topic: faq
@@ -51,13 +51,13 @@ sections:
         answer: |
           SQL Managed Instance has two default limits: a limit on the number of subnets you can use and a limit on the number of vCores you can provision. Limits vary across the subscription types and regions. For the list of regional resource limitations by subscription type, see the table from [Regional resource limitation](resource-limits.md#regional-resource-limitations). These soft limits can be increased on demand. If you need to provision more managed instances in your current regions, send a support request to increase the quota using the Azure portal. For more information, see [Request quota increases for Azure SQL Database](../database/quota-increase-request.md).
 
-      - question: Can I increase the number of databases limit (100) on my SQL managed instance on demand?
+      - question: Can I increase the maximum number of databases on my SQL managed instance?
         answer: |
-          The limit of 100 databases per SQL Managed Instance is a hard limit that can't be changed in the General Purpose and Business Critical service tiers. You can have up to 500 databases in the [Next-gen General Purpose](service-tiers-managed-instance-vcore.md#next-gen-general-purpose) service tier.
+          You can't raise the database limit by requesting a quota increase. Classic General Purpose and Business Critical support up to 100 user databases per instance, and [Next-gen General Purpose](service-tiers-managed-instance-vcore.md#next-gen-general-purpose) supports up to 500. If your Classic instance is eligible, you can get the higher limit by [upgrading it in place](service-tiers-next-gen-general-purpose-use.md#upgrade-existing-instances).
 
       - question: Where can I migrate if I have more than 16 TB of data?
         answer: |
-          You can consider migrating to other Azure flavors that suit your workload: [Azure SQL Database Hyperscale](../database/service-tier-hyperscale.md) or [SQL Server on Azure Virtual Machines](../virtual-machines/windows/sql-server-on-azure-vm-iaas-what-is-overview.md).
+          Next-gen General Purpose supports up to 32 TB of storage on [supported configurations](resource-limits.md#maximum-instance-storage-size-reserved). If you need more storage, consider [Azure SQL Database Hyperscale](../database/service-tier-hyperscale.md) or [SQL Server on Azure Virtual Machines](../virtual-machines/windows/sql-server-on-azure-vm-iaas-what-is-overview.md).
 
       - question: Where can I migrate if I have specific hardware requirements such as larger RAM to vCore ratio or more CPUs?
         answer: |
@@ -272,7 +272,7 @@ sections:
     questions:
       - question: What is the maximum storage size for SQL Managed Instance?
         answer: |
-          Storage size for SQL Managed Instance depends on the selected service tier (General Purpose, Next-gen General Purpose, or Business Critical). For storage limitations of these service tiers, see [Resource limits](resource-limits.md#service-tier-characteristics).
+          The maximum storage size depends on the service tier, hardware, and number of vCores. For the limits for Classic General Purpose, Next-gen General Purpose, and Business Critical, see [Maximum instance storage size](resource-limits.md#maximum-instance-storage-size-reserved).
 
       - question: What is the minimum storage size available for a SQL managed instance?
         answer: |
@@ -616,10 +616,22 @@ sections:
   - name: Next-gen General Purpose service tier upgrade
     questions:
 
+      - question: Do I need to upgrade my Classic General Purpose instance myself?
+        answer: |
+          No. If you have a standalone instance in Azure public cloud, you can [upgrade it yourself](service-tiers-next-gen-general-purpose-use.md#upgrade-existing-instances) or wait for Azure to upgrade it during your configured maintenance window. You stay in the General Purpose service tier and don't need to redeploy. See the [transition timeline](service-tiers-next-gen-general-purpose-use.md#transition-to-next-gen-general-purpose) for rollout details.
+
+      - question: Do I need to change my deployment automation for Next-gen General Purpose?
+        answer: |
+          Starting February 1, 2027, omit `isGeneralPurposeV2` to create a standalone Next-gen General Purpose instance in Azure public cloud with API version `2026-11-01` or later. These API versions reject `isGeneralPurposeV2: false`. If you still need Classic before February 1, 2028, use an earlier supported API version and follow its Classic provisioning rules. To explicitly upgrade an existing Classic instance, set `isGeneralPurposeV2` to `true` and specify the General Purpose SKU. The change doesn't apply to instance pools or Azure Government. See [Deployment automation](service-tiers-next-gen-general-purpose-use.md#deployment-automation) for create and update rules.
+
+      - question: Does the Next-gen General Purpose rollout apply to Azure Government regions?
+        answer: |
+          No. The current rollout applies only to standalone instances in Azure public cloud. In Azure Government, deployment behavior stays the same, including with API version `2026-11-01`. You don't need to change your deployment automation. The transition starts applying in each Azure national cloud when Next-gen General Purpose becomes available there.
+
       - question: Can I enable zone redundancy for my Next-gen General Purpose SQL managed instance?
         answer: |
           Yes. Zone redundancy for the Next-gen General Purpose service tier is generally available (GA). For more information, see [Configure zone redundancy](instance-zone-redundancy-configure.md).
 
       - question: Can I enable the Next-gen General Purpose upgrade for my instance pool?
         answer: |
-          No, the Next-gen General Purpose service tier upgrade isn't currently supported for [instance pools](instance-pools-overview.md), or instances inside a pool. 
+          No. Next-gen General Purpose isn't currently supported for [instance pools](instance-pools-overview.md) or instances inside a pool. Azure doesn't automatically upgrade pooled instances as part of this rollout. Deployment behavior stays the same, including with API version `2026-11-01`, so you don't need to change your deployment automation for pools.

@@ -2,7 +2,7 @@
 author: bluefooted
 ms.author: pamela
 ms.reviewer: vanto
-ms.date: 11/02/2026
+ms.date: 12/30/2026
 ms.service: azure-sql-managed-instance
 ms.topic: include
 ai-usage: ai-assisted
@@ -10,11 +10,11 @@ ms.custom:
   - ignite-2025
 ---
 
-The Next-gen General Purpose service tier is an architectural upgrade of the existing General Purpose service tier that offers the following key characteristics: 
+Next-gen General Purpose is an architectural upgrade of the Classic General Purpose platform within the General Purpose service tier. It offers the following key characteristics:
 
-- Designed for businesses with higher performance requirements while offering the same baseline cost as the General Purpose service tier 
+- Designed for businesses with higher performance requirements while offering the same baseline cost as Classic General Purpose
 - Support of up to **500 databases per instance**, and a max storage size of 32 TB
-- Significant upgrades to performance, scalability and resource flexibility over the General Purpose service tier
+- Significant upgrades to performance, scalability and resource flexibility over Classic General Purpose
 - Log write throughput of **6 MiB/s per vCore**, up to **220 MiB/s per instance**, on standard-series (Gen5), premium-series, and memory optimized premium-series hardware.
 - Uses [Elastic SAN](/azure/storage/elastic-san/elastic-san-introduction) instead of page blobs, which drastically improve storage performance metrics 
 - 3 free IOPS for every GB of reserved storage
@@ -22,15 +22,15 @@ The Next-gen General Purpose service tier is an architectural upgrade of the exi
 
    :::image type="content" source="media/azure-sql-managed-instance-next-gen-general-purpose-upgrade/scale-next-gen-resources.png" alt-text="Screenshot of scaling your SQL managed instance resources independently in the Azure portal.":::
 
-Because the Next-gen General Purpose service tier is an upgrade to the existing General Purpose service tier, your billing statement always reflects the *General Purpose* service tier. 
+Because Next-gen General Purpose is an upgrade within the General Purpose service tier, your billing statement always reflects the *General Purpose* service tier, and your existing General Purpose reservations continue to apply.
 
 #### Architectural model
 
-The Next-gen General Purpose service tier is an upgrade to the existing General Purpose service tier that uses an upgraded remote storage layer to store instance data and log files on Elastic SAN instead of page blobs. This upgrade offers faster storage latency, IOPS, and throughput than the existing General Purpose service tier, with increased limits to storage, the number of vCores, and the max number of databases. Additionally, since the performance quotas are shared by the whole instance, you no longer have to resize individual files to improve their performance. The baseline cost of the Next-gen General Purpose service tier is the same as the General Purpose service tier, but you can use sliders to increase your IO performance and memory to vCore ratio, which is then billed separately. 
+Next-gen General Purpose is an upgrade to Classic General Purpose that uses an upgraded remote storage layer to store instance data and log files on Elastic SAN instead of page blobs. This upgrade offers faster storage latency, IOPS, and throughput than Classic General Purpose, with increased limits to storage, the number of vCores, and the max number of databases. Additionally, since the performance quotas are shared by the whole instance, you no longer have to resize individual files to improve their performance. The baseline cost of Next-gen General Purpose is the same as Classic General Purpose, but you can use sliders to increase your IO performance and memory to vCore ratio, which is then billed separately.
 
-The next-gen General Purpose service tier supports [flexible memory](../../managed-instance/resource-limits.md#flexible-memory), which allows you to choose the amount of memory you want to allocate to your instance. This feature is a significant improvement over the General Purpose service tier, which has a fixed memory allocation based on the number of selected vCores.
+Next-gen General Purpose supports [flexible memory](../../managed-instance/resource-limits.md#flexible-memory), which allows you to choose the amount of memory you want to allocate to your instance. This feature is a significant improvement over Classic General Purpose, which has a fixed memory allocation based on the number of selected vCores.
 
-The Next-gen General Purpose service tier helps reduce cost by offering free IOPS at three IOPS for every GB of reserved storage. The price of the storage includes the minimum IOPS. If you go above the minimum, you're charged as follows: 1 IOPS = storage price (by region) divided by three. 
+Next-gen General Purpose helps reduce cost by offering free IOPS at three IOPS for every GB of reserved storage. The price of the storage includes the minimum IOPS. If you go above the minimum, you're charged as follows: 1 IOPS = storage price (by region) divided by three.
 
 For example: 
 - If 1 GB of storage costs 0.115, then 1 IOPS = 0.115/3 = 0.038 per IOPS. 
@@ -38,9 +38,9 @@ For example:
 
 #### When to choose this service tier
 
-Choose this service tier if your business is budget-oriented but the performance metrics and limits of the General Purpose service tier are insufficient. 
+Choose Next-gen General Purpose if your business is budget-oriented but the performance metrics and limits of Classic General Purpose are insufficient.
 
-The key reasons why you should choose the Next-gen General Purpose service tier instead of the General Purpose tier are:
+The key reasons why you should choose Next-gen General Purpose instead of Classic General Purpose are:
 
 - Better performance for the same baseline cost
 - Improved latency, throughput, and IOPS

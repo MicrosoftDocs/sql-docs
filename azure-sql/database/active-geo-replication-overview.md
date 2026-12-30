@@ -4,7 +4,7 @@ description: Use active geo-replication to create readable secondary databases o
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer:  vanto
-ms.date: 10/23/2026
+ms.date: 12/30/2026
 ai-usage: ai-assisted
 ms.service: azure-sql-database
 ms.subservice: high-availability
@@ -106,6 +106,8 @@ To ensure that your application can immediately access the new primary after geo
 Both the primary and geo-secondary are required to have the same service tier. It's also strongly recommended that the geo-secondary is configured with the same backup storage redundancy, [compute tier](./service-tiers-sql-database-vcore.md#compute) (provisioned or serverless) and compute size (DTUs or vCores) as the primary. If the primary is experiencing a heavy write workload, a geo-secondary with a lower compute size might not be able to keep up. That causes replication lag on the geo-secondary, and might eventually cause unavailability of the geo-secondary. To mitigate these risks, active geo-replication reduces (throttles) the primary's transaction log rate if necessary to allow its secondaries to catch up.
 
 Another consequence of an imbalanced geo-secondary configuration is that after failover, application performance can suffer due to insufficient compute capacity of the new primary. In that case, it's necessary to scale up the database to have sufficient resources, which might take significant time, and requires a [high availability](high-availability-sla-local-zone-redundancy.md) failover at the end of the scale up process, which can interrupt application workloads.
+
+If you use [In-Memory OLTP](in-memory-oltp-overview.md#in-memory-oltp) in the Business Critical or Premium service tiers, **the compute size of all geo-secondaries must match the compute size of the primary**. A geo-secondary with a lower compute size might not have sufficient memory for memory-optimized tables. If this condition occurs, it can lead to a recurring loss of availability for the geo-secondary, and can affect the reliability and performance of the primary.
 
 > [!TIP]
 > For detailed troubleshooting guidance on lag with geo-replication, see [Troubleshoot geo-replication redo lag](troubleshoot-geo-replication-redo.md).

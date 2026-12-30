@@ -165,7 +165,7 @@ Microsoft Entra authentication by using the default managed identity of the inst
 
 SSMS wizard for configuring transactional replication does not support Microsoft Entra authentication using default managed identity of instance. Use T-SQL script for configuration instead.
 
-Pre- and post-snapshot scripts are not supported with Microsoft Entra authentication using default managed identity of instance. Manual execution is required if 
+Pre- and post-snapshot scripts aren't supported with Microsoft Entra authentication by using the default managed identity of the instance. If pre- and post-snapshot steps are necessary, you need to manually execute them.
 pre- and post-snapshot steps are necessary.
 
 ## With failover groups

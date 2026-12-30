@@ -4,7 +4,7 @@ description: Create Azure SQL Managed Instance by using the Azure portal, PowerS
 author: vladai78
 ms.author: vladiv
 ms.reviewer: vanto
-ms.date: 12/10/2026
+ms.date: 12/30/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: deployment-configuration
 ms.topic: quickstart
@@ -84,7 +84,7 @@ The following table provides recommendations for the compute and storage for you
 
 | Setting| Suggested value | Description |
 | ------ | --------------- | ----------- |
-| **Service Tier** | General Purpose | The **General Purpose** tier is suitable for most production workloads, and is the default option. The improved [Next-gen General Purpose](service-tiers-next-gen-general-purpose-use.md) service tier is also a great choice for most workloads. For more information, review [resource limits](resource-limits.md).|
+| **Service Tier** | General Purpose | **General Purpose** is the default service tier and suits most production workloads. Next-gen General Purpose is the upgraded platform within this tier. See [Transition to Next-gen General Purpose](service-tiers-next-gen-general-purpose-use.md#transition-to-next-gen-general-purpose) for rollout dates and [resource limits](resource-limits.md) to compare the platforms. |
 | **Hardware generation** | Standard-series (Gen5) | Standard-series (Gen5) is the default [hardware generation](resource-limits.md#hardware-configuration-characteristics), which defines compute and memory limits. **Standard-series (Gen5)** is the default.|
 | **vCores** | Designate a value. | vCores represent the exact amount of compute resources that are always provisioned for your workload. **Eight vCores** is the default.|
 | **Storage in GB** | Designate a value. | Storage size in GB, select based on expected data size. |

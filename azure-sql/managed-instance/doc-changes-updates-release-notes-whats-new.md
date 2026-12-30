@@ -5,7 +5,7 @@ description: Learn about the new features and documentation improvements for Azu
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: vanto
-ms.date: 11/05/2026
+ms.date: 12/30/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: service-overview
 ms.topic: whats-new
@@ -77,6 +77,12 @@ The following table lists features of Azure SQL Managed Instance that became gen
 ## Documentation changes
 
 Learn about significant changes to the Azure SQL Managed Instance documentation. For previous years, see the [What's new archive](doc-changes-updates-release-notes-whats-new-archive.md).
+
+### December 2026
+
+| Changes | Details |
+| --- | --- |
+| **Transition to Next-gen General Purpose announced** | Standalone General Purpose instances in Azure public cloud are moving from the Classic platform to Next-gen within the same service tier. See the [transition timeline](service-tiers-next-gen-general-purpose-use.md#transition-to-next-gen-general-purpose) for changes to new deployments, existing instances, and deployment automation. |
 
 ### November 2026
 

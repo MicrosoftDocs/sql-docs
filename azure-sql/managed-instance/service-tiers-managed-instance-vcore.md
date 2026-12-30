@@ -4,7 +4,7 @@ description: The vCore purchasing model lets you independently scale compute and
 author: WilliamDAssafMSFT
 ms.author: wiassaf
 ms.reviewer: sashan, moslake, vladiv
-ms.date: 05/19/2025
+ms.date: 12/30/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: performance
 ms.topic: concept-article
@@ -65,13 +65,14 @@ Storage for database backups is allocated to support the capabilities of SQL Man
 
 The service tier generally defines the storage architecture, space and I/O limits, and business continuity options related to availability and disaster recovery.
 
-Azure SQL Managed Instance has two service tiers: 
-- General Purpose. You can choose to use the upgraded [Next-gen General Purpose service tier](service-tiers-next-gen-general-purpose-use.md).
+Azure SQL Managed Instance has two service tiers:
+
+- General Purpose. Classic and next-gen are platforms within this tier. For rollout dates and scope, see [Transition to Next-gen General Purpose](service-tiers-next-gen-general-purpose-use.md#transition-to-next-gen-general-purpose).
 - Business Critical. 
 
 For a detailed comparison between service tiers, review [resource limits](resource-limits.md), but use the following table for a brief overview: 
 
-|**Category**|**General Purpose**| **Next-gen General Purpose** | **Business Critical**|
+|**Category**|**Classic General Purpose**| **Next-gen General Purpose** | **Business Critical**|
 |---|---|---|
 |**Best for**|Most business workloads. Offers budget-oriented, balanced, and scalable compute and storage options. | Budget-oriented business workloads that need greater capacity, improved throughput, and resource flexibility. |Offers business applications the highest resilience to failures by using several isolated replicas, and provides the highest I/O performance.|
 |**Max number of vCores** | 80 | 128 | 128| 
@@ -79,22 +80,22 @@ For a detailed comparison between service tiers, review [resource limits](resour
 |**Max databases per instance**| 100 | 500 | 100 | 
 |**Read-only replicas**| 0 |0 |  1 | 
 |**Replicas for availability**|Standby nodes for high availability| Standby nodes for high availability| Three high availability replicas, 1 is also a [read-scale replica](../database/read-scale-out.md) |
-|**Pricing/billing**| [vCore, reserved storage, and backup storage](https://azure.microsoft.com/pricing/details/sql-database/managed/) is charged. <br/>IOPS is not charged| vCore, reserved storage, backup storage and IOPS (over the free quota) is charged. | [vCore, reserved storage, and backup storage](https://azure.microsoft.com/pricing/details/sql-database/managed/) is charged. <br/>IOPS is not charged. | 
+|**Pricing/billing**| [vCore, reserved storage, and backup storage](https://azure.microsoft.com/pricing/details/sql-database/managed/) is charged. <br/>IOPS is not charged| Same baseline charges as Classic General Purpose. Additional IOPS and memory beyond the included amounts are billed separately. | [vCore, reserved storage, and backup storage](https://azure.microsoft.com/pricing/details/sql-database/managed/) is charged. <br/>IOPS is not charged. |
 
 
 > [!NOTE]
 > For more information on the Service Level Agreement (SLA), see [SLA for Azure SQL Managed Instance](https://azure.microsoft.com/support/legal/sla/azure-sql-sql-managed-instance/). 
 
 
-### General Purpose
+### <a id="general-purpose"></a> Classic General Purpose
 
-The architectural model for the General Purpose service tier is based on a separation of compute and storage. This architectural model relies on the high availability and reliability of Azure Blob storage that transparently replicates database files and guarantees no data loss if underlying infrastructure failure happens.
+Classic General Purpose separates compute from storage. This architecture relies on the high availability and reliability of Azure Blob storage, which transparently replicates database files and guarantees no data loss if the underlying infrastructure fails.
 
 The following figure shows four nodes in standard architectural model with the separated compute and storage layers.
 
 :::image type="content" source="../database/media/service-tiers-managed-instance-vcore/general-purpose-service-tier.png" alt-text="Screenshot of a diagram showing the separation of compute and storage.":::
 
-In the architectural model for the General Purpose service tier, there are two layers:
+The Classic platform has two layers:
 
 - A stateless compute layer that is running the `sqlservr.exe` process and contains only transient and cached data (for example – plan cache, buffer pool, columnstore pool). This stateless node is operated by Azure Service Fabric that initializes process, controls health of the node, and performs failover to another place if necessary.
 - A stateful data layer with database files (.mdf/.ldf) that are stored in Azure Blob storage. Azure Blob storage guarantees that there will be no data loss of any record that is placed in any database file. Azure Storage has built-in data availability/redundancy that ensures that every record in log file or page in data file will be preserved even if the process crashes.
@@ -103,11 +104,11 @@ Whenever the database engine or operating system is upgraded, some part of under
 
 #### When to choose this service tier
 
-The General Purpose service tier is the default service tier in Azure SQL Managed Instance designed for most of generic workloads. If you need a fully managed database engine with a default SLA and storage latency between 5 and 10 ms, the General Purpose tier is the option for you.
+Classic General Purpose has typical storage latency of 5 to 10 ms. For lower latency within the same service tier, consider Next-gen General Purpose.
 
 ### Next-gen General Purpose
 
-To get started, [use the Next-gen General Purpose service tier upgrade](service-tiers-next-gen-general-purpose-use.md) for eligible new and existing instances. 
+To get started, [deploy or upgrade to Next-gen General Purpose](service-tiers-next-gen-general-purpose-use.md).
 
 [!INCLUDE [azure-sql-managed-instance-compare-service-tiers](../includes/sql-managed-instance/azure-sql-managed-instance-next-gen-general-purpose-upgrade.md)]
 

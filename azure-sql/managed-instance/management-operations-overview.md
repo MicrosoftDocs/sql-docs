@@ -5,7 +5,7 @@ description: Learn about Azure SQL Managed Instance management operations.
 author: urosmil
 ms.author: urmilano
 ms.reviewer: vanto
-ms.date: 06/18/2025
+ms.date: 12/30/2026
 ms.service: azure-sql-managed-instance
 ms.subservice: deployment-configuration
 ms.topic: overview
@@ -56,14 +56,15 @@ The seeding process typically involves the following stages, regardless of the s
 - **Synchronization**: Once initial data transfer completes, the system synchronizes any subsequent updates or changes through the replication of transaction log blocks to ensure data integrity. 
 - **Validation and finalization**: The process is finalized, and the target SQL Database Engine process is validated to confirm successful replication and seeding. Failover occurs so that traffic is routed to the new SQL Database Engine process. 
 
-There is no data seeding in the **General Purpose** service tier except when you change the service tier to the **Business Critical** service tier. Management operations in the **General Purpose** service tier involve detaching remote storage from the old SQL Database Engine process and attaching it to the new SQL Database Engine process.
+General Purpose management operations that reuse the same remote storage can detach it from the old SQL Database Engine process and attach it to the new process without seeding. An upgrade from Classic to Next-gen General Purpose requires seeding because Azure moves the data to a different storage platform.
 
 Conversely, the **Business Critical** service tier, designed for high-performance workloads, requires local storage and the codependency of compute and storage layers. Consequently, almost every operation and scenario in this service tier necessitates seeding to ensure data availability and consistency.
 
 Whether or not seeding is triggered depends on the particular scenario and service tier, such as: 
 
-- **General Purpose and [Next-gen General Purpose](service-tiers-next-gen-general-purpose-use.md)** service tiers:  
-   - *Changing to the Business Critical service tier* – data must be transferred from the remote storage to the local storage used in the General Purpose service tier.
+- **General Purpose service tier**:
+   - *[Upgrading from Classic to Next-gen General Purpose](service-tiers-next-gen-general-purpose-use.md#upgrade-existing-instances)*: Azure copies data from page blobs to Elastic SAN.
+   - *Changing to the Business Critical service tier*: Azure copies data from remote storage to the local storage used by Business Critical.
    - *Enabling or disabling [zone redundancy](high-availability-sla-local-zone-redundancy.md#high-availability-through-zone-redundancy)* – data must be copied to or from the zone redundant regions.
 - **Business Critical** service tier: 
    - *Scaling storage*: Since storage is physically attached to the local machine, every storage change requires creating a new VM group, so data must be transferred from the old machine to the new machine (on all 4 replicas). 

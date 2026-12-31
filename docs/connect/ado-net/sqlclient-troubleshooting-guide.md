@@ -117,7 +117,7 @@ Microsoft.Data.SqlClient.SqlException (0x80131904): Connection Timeout Expired. 
 
 #### Possible reasons and solutions
 
-On .NET Framework with version 7.1 and earlier versions, `TransparentNetworkIPResolution=True` is the default. When the target DNS name resolves to multiple IPs and an earlier IP is unhealthy, stale, or unreachable, the driver tries the resolved IPs sequentially and increases the per-attempt timeout each round until the overall `Connect Timeout` is reached. The long connect delay surfaces as a pre-login handshake timeout.
+On .NET Framework with version 7.1 and earlier versions, `TransparentNetworkIPResolution=True` is the default, unless the driver [disables it automatically](appcontext-switches.md#disable-transparent-network-ip-resolution), for example for a recognized Azure SQL endpoint. When the target DNS name resolves to multiple IPs and an earlier IP is unhealthy, stale, or unreachable, the driver tries the resolved IPs sequentially and increases the per-attempt timeout each round until the overall `Connect Timeout` is reached. The long connect delay surfaces as a pre-login handshake timeout.
 
 Common topologies where this problem appears include:
 

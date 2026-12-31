@@ -3,7 +3,8 @@ title: sys.dm_fts_index_keywords (Transact-SQL)
 description: sys.dm_fts_index_keywords (Transact-SQL)
 author: dimitri-furman
 ms.author: dfurman
-ms.date: 07/09/2026
+ms.date: 12/14/2026
+ai-usage: ai-assisted
 ms.service: sql
 ms.subservice: system-objects
 ms.topic: reference
@@ -81,7 +82,7 @@ The `document_count` returned by `sys.dm_fts_index_keywords` might be less accur
 
 ## Permissions
 
-Requires membership in the **sysadmin** fixed server role.
+[!INCLUDE [full-text-index-keyword-permissions](includes/full-text-index-keyword-permissions.md)]
 
 ## Examples
 

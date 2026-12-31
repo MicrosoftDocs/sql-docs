@@ -3,7 +3,8 @@ title: sys.dm_fts_index_keywords_position_by_document (Transact-SQL)
 description: sys.dm_fts_index_keywords_position_by_document returns keyword positional information in the indexed documents.
 author: dimitri-furman
 ms.author: dfurman
-ms.date: 07/09/2026
+ms.date: 12/14/2026
+ai-usage: ai-assisted
 ms.service: sql
 ms.subservice: system-objects
 ms.topic: reference
@@ -60,7 +61,7 @@ Use the DMV to identify the location of indexed words in indexed documents. This
 
 ## Permissions
 
-Requires `SELECT` permission on the columns covered by the full-text index and `CREATE FULLTEXT CATALOG` permissions.
+[!INCLUDE [full-text-index-keyword-permissions](includes/full-text-index-keyword-permissions.md)]
 
 ## Examples
 

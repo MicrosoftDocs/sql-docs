@@ -106,7 +106,7 @@ sections:
 
           The native **vector** data type and [vector functions](/sql/t-sql/functions/vector-functions-transact-sql) such as `VECTOR_DISTANCE` provide semantic search directly on live business data, eliminating data duplication, reducing risk from stale context, and accelerating AI outcomes without adding new platforms.
                     
-          You can process relational and vector data in the same ACID-compliant transactions, use the same security model, and protect all data consistently with same the HA/DR solution.
+          You can process relational and vector data in the same ACID-compliant transactions, use the same security model, and protect all data consistently with the same HA/DR solution.
           
           Your agents can retrieve context and write transactional state in a single round-trip, eliminating the synchronization overhead that adds latency.        
 

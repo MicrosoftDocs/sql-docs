@@ -743,6 +743,8 @@ A filtered index is an optimized nonclustered index, suited for queries that sel
 The `SET` options in the **Required value** column are required whenever any of the following conditions occur:
 
 - You create a filtered index.
+- You rebuild a filtered index.
+- You create or rebuild any other index on a table that has a filtered index. Some of these operations, such as an offline rebuild of a clustered rowstore index, might succeed without the required options. Set the options in all cases to avoid errors.
 - An `INSERT`, `UPDATE`, `DELETE`, or `MERGE` statement modifies data in a filtered index.
 - The filtered index is used by the query optimizer to produce the query plan.
 

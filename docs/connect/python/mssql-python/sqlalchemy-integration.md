@@ -1,10 +1,10 @@
 ---
 title: Use mssql-python with SQLAlchemy
 description: Learn how to use the mssql-python driver with SQLAlchemy ORM and Core for Microsoft SQL and Azure SQL database access.
-author: dlevy-msft-sql
+author: mahyon
 ms.author: mahyon
-ms.reviewer: vanto
-ms.date: 09/24/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/17/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -13,34 +13,38 @@ ai-usage: ai-assisted
 
 # Use mssql-python with SQLAlchemy
 
-**SQLAlchemy** is the most widely used Python ORM and database toolkit. **SQLAlchemy** 2.1 includes a built-in dialect for the `mssql-python` driver that you can use to work with **SQLAlchemy** ORM and Core with Microsoft SQL and Azure SQL Database.
+SQLAlchemy is the most widely used Python ORM and database toolkit. SQLAlchemy 2.1 includes a built-in dialect for the `mssql-python` driver that you can use to work with SQLAlchemy ORM and Core with Microsoft SQL and Azure SQL Database.
 
 ## Prerequisites
 
-- Python 3.11 or later. **SQLAlchemy** 2.1 dropped support for Python 3.10 and earlier.
-- The `mssql-python` and `sqlalchemy` packages (2.1 or later).
+- Python 3.11 and later versions. SQLAlchemy 2.1 dropped support for Python 3.10 and earlier.
+- The `mssql-python` and `sqlalchemy` packages (SQLAlchemy 2.1 and later versions).
 
-The examples in this article use the **AdventureWorksLT** sample database. If you don't have AdventureWorksLT installed, see [AdventureWorks sample databases](/sql/samples/adventureworks-install-configure).
+The examples in this article use the AdventureWorksLT sample database. If you don't have AdventureWorksLT installed, see [AdventureWorks sample databases](../../../samples/adventureworks-install-configure.md).
 
 ## Install SQLAlchemy and mssql-python
 
-Use **SQLAlchemy**'s `mssql-python` optional dependency to install both packages:
+Use SQLAlchemy's `mssql-python` optional dependency to install both packages:
 
 ```bash
 pip install "sqlalchemy[mssql-python]>=2.1"
 ```
 
-**SQLAlchemy** defines the `mssql-python` extra with `mssql-python>=1.9.0`. The existing separate-package form is also supported:
+SQLAlchemy defines the `mssql-python` extra with `mssql-python>=1.9.0`. The existing separate-package form is also supported:
 
 ```bash
 pip install "sqlalchemy>=2.1" mssql-python
 ```
 
-Verify the installed version:
+Verify that the installed version is 2.1.0 or later. Earlier versions don't include the dialect:
 
 ```python
 import sqlalchemy
-print(sqlalchemy.__version__)  # Should show 2.1.0 or later
+print(sqlalchemy.__version__)
+```
+
+```output
+2.1.10
 ```
 
 ## Connection URLs
@@ -58,7 +62,7 @@ For SQL authentication, include the username and password in the connection URL:
 ```python
 from sqlalchemy import create_engine
 
-# Replace <password> with your actual password. Avoid using the sa account in production.
+# Replace <password> and <database> with your connection details.
 engine = create_engine(
     "mssql+mssqlpython://dbuser:<password>@localhost:1433/<database>"
 )
@@ -100,7 +104,7 @@ engine = create_engine(url)
 
 ## Define ORM models
 
-Use **SQLAlchemy**'s declarative mapping to define models that map to Microsoft SQL tables.
+Use SQLAlchemy's declarative mapping to define models that map to Microsoft SQL tables.
 
 ```python
 from datetime import datetime
@@ -135,7 +139,7 @@ class Product(Base):
 ```
 
 > [!TIP]
-> Microsoft SQL uses `IDENTITY` for auto-incrementing columns. **SQLAlchemy** maps this automatically for integer primary key columns. The explicit `Identity()` shown above is optional unless you need to control the start and increment values.
+> Microsoft SQL uses `IDENTITY` for auto-incrementing columns. SQLAlchemy maps this automatically for integer primary key columns. The explicit `Identity()` in the `Product` model is optional unless you need to control the start and increment values.
 
 ## CRUD operations
 
@@ -185,6 +189,12 @@ with Session(engine) as session:
     print(f"Inserted ProductID: {new_id}")
 ```
 
+The output shows the generated key. Your value differs:
+
+```output
+Inserted ProductID: 1019
+```
+
 > [!NOTE]
 > In `SalesLT.Product`, both `Name` and `ProductNumber` have unique constraints. If you run this insert more than once, change these values or delete the earlier row first. The [complete example](#complete-example) deletes the row it creates, so it can run repeatedly.
 
@@ -208,6 +218,16 @@ with Session(engine) as session:
         print(f"{p.name}: ${p.list_price}")
 ```
 
+The output starts with the inserted product, followed by the 159 products priced under $500:
+
+```output
+Classic Road Bike: $1299.9900
+All-Purpose Bike Stand: $159.0000
+AWC Logo Cap: $8.9900
+Bike Wash - Dissolver: $7.9500
+...
+```
+
 ### Update rows
 
 Modify a field on an existing row and commit:
@@ -218,6 +238,11 @@ with Session(engine) as session:
     if product:
         product.list_price = Decimal("1349.99")
         session.commit()
+        print(f"Updated price to ${product.list_price}")
+```
+
+```output
+Updated price to $1349.9900
 ```
 
 ### Delete rows
@@ -230,13 +255,18 @@ with Session(engine) as session:
     if product:
         session.delete(product)
         session.commit()
+        print(f"Deleted ProductID: {new_id}")
+```
+
+```output
+Deleted ProductID: 1019
 ```
 
 ### Complete example
 
-The previous sections showed each piece separately. This section combines them into one self-contained script that you can copy, run, and run again.
+The other [CRUD operations](#crud-operations) sections show each piece separately. This section combines them into one self-contained script that you can copy, run, and run again.
 
-Create a file named `crud.py` and add the following code. Replace the connection details in `create_engine` with your own (see [Connection URLs](#connection-urls)):
+Create a file named `crud.py` and add the following code. Replace the connection details in `create_engine` with your own. For the URL format, see [Connection URLs](#connection-urls).
 
 ```python
 from datetime import datetime
@@ -325,7 +355,7 @@ The script deletes the row it creates, so it doesn't hit the unique constraints 
 
 ## Core queries
 
-**SQLAlchemy** Core provides a lower-level SQL expression API. You can use Core with the same engine and table definitions, including ORM-mapped classes.
+SQLAlchemy Core provides a lower-level SQL expression API. You can use Core with the same engine and table definitions, including ORM-mapped classes.
 
 ```python
 from sqlalchemy import text
@@ -335,10 +365,16 @@ with engine.connect() as conn:
     print(result.scalar())
 ```
 
+The output shows the version string for your server, for example:
+
+```output
+Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64) ...
+```
+
 Use table-level constructs for type-safe SQL generation:
 
 ```python
-from sqlalchemy import insert, select, update, delete
+from sqlalchemy import insert, select, delete
 
 with engine.connect() as conn:
     # Insert
@@ -357,7 +393,7 @@ with engine.connect() as conn:
     stmt = select(
         Product.name.label("name"),
         Product.list_price.label("list_price"),
-    ).where(Product.list_price > 100)
+    ).where(Product.list_price > 100).order_by(Product.product_id)
     for row in conn.execute(stmt):
         print(row.name, row.list_price)
 
@@ -366,12 +402,21 @@ with engine.connect() as conn:
     conn.commit()
 ```
 
+The select returns 206 rows, including the inserted `Touring Bike`:
+
+```output
+HL Road Frame - Black, 58 1431.5000
+HL Road Frame - Red, 58 1431.5000
+HL Road Frame - Red, 62 1431.5000
+...
+```
+
 > [!NOTE]
 > When you select individual mapped columns whose database name differs from the attribute name (for example, `Product.name` maps to the `Name` column), Core rows are keyed by the database column name. Add `.label("name")` to access the value as `row.name` instead of `row.Name`.
 
 ## Connection pooling
 
-**SQLAlchemy** manages a connection pool by default. Tune pool settings for your workload:
+SQLAlchemy manages a connection pool by default. Tune pool settings for your workload:
 
 ```python
 engine = create_engine(
@@ -392,13 +437,13 @@ engine = create_engine(
 
 ## Use with web frameworks
 
-**SQLAlchemy** is commonly used as the database layer for Flask and FastAPI. The mssql-python dialect works with any framework that supports **SQLAlchemy**.
+SQLAlchemy is commonly used as the database layer for Flask and FastAPI. The mssql-python dialect works with any framework that supports SQLAlchemy.
 
 The following snippets show the recommended session-per-request pattern for each framework. They're illustrative fragments that assume the `engine` and `Product` model from the earlier sections, not complete apps. For complete, runnable applications, see the [FastAPI integration](fastapi-integration.md) and [Flask integration](flask-integration.md) articles.
 
 ### FastAPI example
 
-Use a generator dependency to provide a session per request:
+Install FastAPI by running `pip install fastapi`. Use a generator dependency to provide a session per request:
 
 ```python
 from fastapi import Depends, FastAPI, HTTPException
@@ -429,11 +474,11 @@ def read_product(product_id: int, db: Session = Depends(get_db)):
 
 ### Flask example
 
-Use a context manager to scope the session to the request:
+Install Flask by running `pip install flask`. Use a context manager to scope the session to the request:
 
 ```python
 from flask import Flask, jsonify
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.orm import sessionmaker
 from sqlalchemy import create_engine
 
 engine = create_engine("mssql+mssqlpython://dbuser:<password>@<server>/<database>")
@@ -453,7 +498,7 @@ def read_product(product_id):
 
 ## Alembic migrations
 
-[Alembic](https://alembic.sqlalchemy.org/) handles schema migrations for **SQLAlchemy** projects, and it works with the mssql-python dialect. Alembic's autogenerate feature compares your models to the live database, so a few extra steps keep it from proposing changes to tables you don't manage.
+[Alembic](https://alembic.sqlalchemy.org/) handles schema migrations for SQLAlchemy projects, and it works with the mssql-python dialect. Alembic's autogenerate feature compares your models to the live database, so a few extra steps keep it from proposing changes to tables you don't manage.
 
 ### Set up Alembic
 
@@ -472,7 +517,7 @@ sqlalchemy.url = mssql+mssqlpython://dbuser:<password>@localhost/<database>
 
 ### Point Alembic at your models
 
-Autogenerate needs your models' metadata. Put the models Alembic manages in an importable module, such as `models.py`. Because autogenerate proposes dropping any column that a model omits, define a model that fully owns its table rather than reusing the simplified `Product` model from earlier in this article:
+Autogenerate needs your models' metadata. Put the models Alembic manages in an importable module, such as `models.py`. Because autogenerate proposes dropping any column that a model omits, define a model that fully owns its table rather than reusing the simplified `Product` model from [Define ORM models](#define-orm-models):
 
 ```python
 # models.py
@@ -576,30 +621,34 @@ alembic upgrade head
 
 ## Differences from pyodbc dialect
 
-If you're migrating from `mssql+pyodbc`, the mssql-python dialect is similar because both drivers are based on the same ODBC framework. Key differences:
+If you're migrating from `mssql+pyodbc`, the mssql-python dialect is similar because both drivers are based on the same ODBC framework. The following table lists where the two dialects differ:
 
 | Topic | `mssql+pyodbc` | `mssql+mssqlpython` |
 | --- | --- | --- |
 | ODBC driver installation | Requires separate ODBC driver (for example, ODBC Driver 18 for SQL Server). | Installed automatically as a package dependency. No separate ODBC driver installation needed. |
 | Connection URL | `mssql+pyodbc://user:pass@host/db?driver=ODBC+Driver+18+for+SQL+Server` | `mssql+mssqlpython://user:pass@host/db` |
-| `fast_executemany` | Supported via `create_engine(..., fast_executemany=True)`. | Not applicable. The driver handles batch performance internally. |
-| Availability | Stable, included in **SQLAlchemy** since 1.x. | Stable, included in **SQLAlchemy** 2.1 or later. |
+| `fast_executemany` | Supported through `create_engine(..., fast_executemany=True)`. | Not applicable. The driver handles batch performance internally. |
+| Availability | Stable, included in SQLAlchemy for many major versions. | Stable, included in SQLAlchemy 2.1 and later versions. |
 
 ## Upgrade considerations
 
 SQLAlchemy 2.1 includes behavioral changes that might affect applications upgrading from earlier releases:
 
-- SQLAlchemy 2.1 requires Python 3.11 or later.
+- SQLAlchemy 2.1 requires Python 3.11 or a later version.
 - Upgrade SQLAlchemy 1.x applications to SQLAlchemy 2.0 before moving to 2.1.
-- Test existing SQLAlchemy 2.0 applications against the behavioral changes described in [What's New in SQLAlchemy 2.1?](https://docs.sqlalchemy.org/en/21/changelog/migration_21.html)
+- Test existing SQLAlchemy 2.0 applications against the behavioral changes described in [What's New in SQLAlchemy 2.1?](https://docs.sqlalchemy.org/en/21/changelog/migration_21.html).
 
 The examples in this article use SQLAlchemy's synchronous API. Applications that use SQLAlchemy asyncio support must install the `asyncio` extra because SQLAlchemy 2.1 no longer installs `greenlet` by default.
 
 ## Troubleshooting
 
-### "No module named 'sqlalchemy.dialects.mssql.mssqlpython'"
+Use these sections to resolve common problems when you use SQLAlchemy with mssql-python.
 
-This error means that your installed **SQLAlchemy** version doesn't include the `mssql-python` dialect. Install SQLAlchemy 2.1 or later with its `mssql-python` dependency:
+<a id="no-module-named-sqlalchemydialectsmssqlmssqlpython"></a>
+
+### NoSuchModuleError when you create the engine
+
+`create_engine` raises `NoSuchModuleError` for `sqlalchemy.dialects:mssql.mssqlpython` when your installed SQLAlchemy version doesn't include the `mssql-python` dialect. Install SQLAlchemy 2.1 or a later version with its `mssql-python` dependency:
 
 ```bash
 pip install --upgrade "sqlalchemy[mssql-python]>=2.1"
@@ -621,7 +670,13 @@ print(cursor.fetchone())
 conn.close()
 ```
 
-If the direct connection works but **SQLAlchemy** doesn't, check for URL encoding issues in special characters within your password or server name.
+A working connection prints one row:
+
+```output
+(1,)
+```
+
+If the direct connection works but SQLAlchemy doesn't, check for URL encoding issues in special characters within your password or server name.
 
 ## Related content
 

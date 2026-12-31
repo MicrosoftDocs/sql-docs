@@ -3,8 +3,8 @@ title: "Quickstart: Python SQL Driver - mssql-python Connect to a SQL Database f
 description: Connect to a SQL database from a Jupyter Notebook in Visual Studio Code by using the mssql-python driver.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 10/14/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/22/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: quickstart-sdk
@@ -24,7 +24,7 @@ The `mssql-python` driver doesn't require any external dependencies on Windows m
 
 ## Prerequisites
 
-- Python 3.10 or later.
+- Python 3.11 or later.
 
 - If you don't already have Python, install the **Python runtime** and **pip package manager** from [python.org](https://www.python.org/downloads/).
 
@@ -72,10 +72,10 @@ The `mssql-python` driver doesn't require any external dependencies on Windows m
 
 ### Add dependencies
 
-In the same directory, install the `mssql-python`, `python-dotenv`, `rich`, `pandas`, and `matplotlib` packages. Then add `ipykernel` and `uv` as dev dependencies. VS Code requires `ipykernel` to run notebook cells and `uv` to manage packages from within your notebook cells.
+In the same directory, install the `mssql-python` package with its `pyarrow` extra, along with the `python-dotenv`, `rich`, `pandas`, and `matplotlib` packages. Then add `ipykernel` and `uv` as dev dependencies. VS Code requires `ipykernel` to run notebook cells and `uv` to manage packages from within your notebook cells.
 
 ```console
-uv add mssql-python python-dotenv rich pandas matplotlib
+uv add "mssql-python[pyarrow]" python-dotenv rich pandas matplotlib
 uv add --dev ipykernel
 uv add --dev uv
 ```
@@ -130,7 +130,7 @@ code .
    SQL_CONNECTION_STRING="Server=<server>;Database=<database>;Encrypt=yes;TrustServerCertificate=no;Authentication=ActiveDirectoryInteractive"
    ```
 
-   The connection string depends on the type of SQL database you're connecting to. For Azure SQL Database or SQL database in Fabric, use the ODBC connection string from the connection strings tab, and adjust the authentication type for your scenario. For more information about connection string syntax, see [Connection strings for mssql-python](connection-strings.md).
+   The connection string depends on the type of SQL database you're connecting to. For Azure SQL Database or SQL database in Fabric, use the server and database values from the connection strings tab to build a mssql-python connection string with a supported authentication mode. If you start with an ODBC string, remove its `Driver` keyword because mssql-python doesn't accept it. For more information about connection string syntax, see [Connection strings for mssql-python](connection-strings.md).
 
    > [!TIP]  
    > On macOS, both `ActiveDirectoryInteractive` and `ActiveDirectoryDefault` work for Microsoft Entra authentication. `ActiveDirectoryInteractive` prompts you to sign in every time you run the script. To avoid repeated sign-in prompts, sign in once with the [Azure CLI](/cli/azure/install-azure-cli) `az login` command, and use `ActiveDirectoryDefault`. `ActiveDirectoryDefault` reuses the cached credential.
@@ -149,7 +149,6 @@ code .
    from dotenv import load_dotenv
    from rich.console import Console
    from rich.table import Table
-   import pandas as pd
    import matplotlib.pyplot as plt
    ```
 
@@ -179,7 +178,7 @@ code .
    GROUP BY
        c.CustomerID,
        c.CompanyName
-   ORDER BY OrderCount DESC;
+   ORDER BY OrderCount DESC, c.CustomerID;
    """
 
    SQL_QUERY_SPEND_BY_CATEGORY = """
@@ -194,7 +193,7 @@ code .
    INNER JOIN SalesLT.ProductCategory AS pc
        ON p.ProductCategoryID = pc.ProductCategoryID
    GROUP BY pc.Name
-   ORDER BY Spend;
+   ORDER BY Spend DESC, pc.Name;
    """
    ```
 
@@ -219,19 +218,18 @@ code .
    with connect(getenv("SQL_CONNECTION_STRING")) as conn: # type: ignore
        with conn.cursor() as cursor:
            cursor.execute(SQL_QUERY_ORDERS_BY_CUSTOMER)
-           if cursor:
-               table = Table(title="Orders by Customer")
-               # https://rich.readthedocs.io/en/stable/appendix/colors.html
-               table.add_column("Customer ID", style="bright_blue", justify="center")
-               table.add_column("Company Name", style="bright_white", justify="left")
-               table.add_column("Order Count", style="bold green", justify="right")
+           table = Table(title="Orders by Customer")
+           # https://rich.readthedocs.io/en/stable/appendix/colors.html
+           table.add_column("Customer ID", style="bright_blue", justify="center")
+           table.add_column("Company Name", style="bright_white", justify="left")
+           table.add_column("Order Count", style="bold green", justify="right")
 
-               records = cursor.fetchall()
+           records = cursor.fetchall()
 
-               for r in records:
-                   table.add_row(f"{r.CustomerID}", f"{r.CompanyName}", f"{r.OrderCount}")
+           for r in records:
+               table.add_row(f"{r.CustomerID}", f"{r.CompanyName}", f"{r.OrderCount}")
 
-               Console().print(table)
+           Console().print(table)
    ```
 
 1. Use the **Run All** button at the top of the notebook to run the notebook.
@@ -240,7 +238,20 @@ code .
 
 ### Display results in a chart
 
-1. Review the output of the previous cell. You should see a table with three columns and five rows.
+1. Review the output of the previous cell. Here's the expected output against the `AdventureWorksLT` sample database.
+
+   ```output
+                         Orders by Customer
+   ┏━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓
+   ┃ Customer ID ┃ Company Name                   ┃ Order Count ┃
+   ┡━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩
+   │    29485    │ Professional Sales and Service │           1 │
+   │    29531    │ Remarkable Bike Store          │           1 │
+   │    29546    │ Bulk Discount Store            │           1 │
+   │    29568    │ Coalition Bike Company         │           1 │
+   │    29584    │ Futuristic Bikes               │           1 │
+   └─────────────┴────────────────────────────────┴─────────────┘
+   ```
 
 1. Use the **+ Markdown** button at the top of the notebook to add a new markdown cell.
 
@@ -258,13 +269,17 @@ code .
 
    ```python
    with connect(getenv("SQL_CONNECTION_STRING")) as conn: # type: ignore
-       data = pd.read_sql_query(SQL_QUERY_SPEND_BY_CATEGORY, conn)
-       # Set the style - use print(plt.style.available) to see all options
-       plt.style.use('seaborn-v0_8-notebook')
-       plt.barh(data['ProductCategory'], data['Spend'])
+       with conn.cursor() as cursor:
+           cursor.execute(SQL_QUERY_SPEND_BY_CATEGORY)
+           data = cursor.arrow().to_pandas()
+   # Set the style. Run print(plt.style.available) to see all options.
+   plt.style.use('seaborn-v0_8-notebook')
+   plt.barh(data['ProductCategory'], data['Spend'])
    ```
 
-1. Use the **Execute Cell** button or `Ctrl+Alt+Enter` to run the cell.
+   `cursor.arrow()` returns the result set as a `pyarrow.Table`, and `to_pandas()` converts it to a DataFrame. Column names come from the result set. The `Spend` column holds `Decimal` values, which matplotlib plots directly. For more ways to move data between the driver and pandas, see [Use mssql-python with pandas](pandas-integration.md).
+
+1. Use the **Run** icon to the left of the cell or `Ctrl+Enter` to run the cell.
 
 1. Review the chart.
 

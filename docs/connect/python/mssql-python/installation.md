@@ -17,9 +17,9 @@ The `mssql-python` driver is Microsoft's official Python driver for SQL Server, 
 
 ## Prerequisites
 
-- The driver requires **Python 3.10 or later** and doesn't support earlier Python versions.
-- To install with pip, the **pip** package manager, which is included with Python.
-- To install with conda, the **conda** package manager.
+- The driver requires **Python 3.11 or later** and doesn't support earlier Python versions.
+- To install with pip, you need the **pip** package manager, which is included with Python.
+- To install with conda, you need the **conda** package manager.
 
 > [!IMPORTANT]
 > The mssql-python driver uses **DDBC** (Direct Database Connectivity), which bundles and manages the ODBC layer internally. You don't need to install the Microsoft ODBC Driver for SQL Server separately.
@@ -63,11 +63,11 @@ pip installs the driver from prebuilt wheels on these platforms:
 
 | Platform | Python versions | Requirement |
 | --- | --- | --- |
-| Windows x64 | 3.10 through 3.15 | None. |
+| Windows x64 | 3.11 through 3.15 | None. |
 | Windows Arm64 | 3.11 through 3.15 | None. |
-| Linux x64, Linux Arm64 (glibc) | 3.10 through 3.15 | glibc 2.28 and later versions (`manylinux_2_28`). Also install the system libraries listed in [Linux](#linux). |
-| Linux x64, Linux Arm64 (musl) | 3.10 through 3.15 | musl 1.2 and later versions (`musllinux_1_2`), such as Alpine Linux. Also install the system libraries listed in [Linux](#linux). |
-| macOS Intel, macOS Apple Silicon | 3.10 through 3.15 | macOS 15 and later versions (`universal2`). Encrypted connections require OpenSSL installed on the system, as described in [macOS](#macos). |
+| Linux x64, Linux Arm64 (glibc) | 3.11 through 3.15 | glibc 2.28 and later versions (`manylinux_2_28`). Also install the system libraries listed in [Linux](#linux). |
+| Linux x64, Linux Arm64 (musl) | 3.11 through 3.15 | musl 1.2 and later versions (`musllinux_1_2`), such as Alpine Linux. Also install the system libraries listed in [Linux](#linux). |
+| macOS Intel, macOS Apple silicon | 3.11 through 3.15 | macOS 15 and later versions (`universal2`). Encrypted connections require OpenSSL installed on the system, as described in [macOS](#macos). |
 
 ## Install from conda
 
@@ -89,10 +89,10 @@ The conda package has these platform requirements:
 
 | Platform | Python versions | Requirement |
 | --- | --- | --- |
-| Windows x64 | 3.10 through 3.15 | None. |
+| Windows x64 | 3.11 through 3.15 | None. |
 | Windows Arm64 | 3.12 through 3.15 | None. |
-| Linux x64, Linux Arm64 | 3.10 through 3.15 | glibc 2.34 and later versions. Use pip on Red Hat Enterprise Linux (RHEL) 8, Alpine Linux, and other distributions with an older glibc or with musl. |
-| macOS Intel, macOS Apple Silicon | 3.10 through 3.15 | macOS 15 and later versions. Encrypted connections require OpenSSL installed on the system, as described in [macOS](#macos). The driver doesn't load OpenSSL from the conda environment. |
+| Linux x64, Linux Arm64 | 3.11 through 3.15 | glibc 2.34 and later versions. Use pip on Red Hat Enterprise Linux (RHEL) 8, Alpine Linux, and other distributions with an older glibc or with musl. |
+| macOS Intel, macOS Apple silicon | 3.11 through 3.15 | macOS 15 and later versions. Encrypted connections require OpenSSL installed on the system, as described in [macOS](#macos). The driver doesn't load OpenSSL from the conda environment. |
 
 ## Verify the installation
 
@@ -107,7 +107,7 @@ print(f"Thread safety: {mssql_python.threadsafety}")
 print(f"Parameter style: {mssql_python.paramstyle}")
 ```
 
-Expected output:
+The output shows the installed version and the DB-API constants:
 
 ```output
 mssql-python version: 1.20.0
@@ -118,6 +118,8 @@ Parameter style: pyformat
 
 ## Platform-specific notes
 
+The following sections describe what each operating system needs to run the driver.
+
 ### Windows
 
 The driver ships as a prebuilt wheel that includes all necessary components.
@@ -126,14 +128,14 @@ The driver ships as a prebuilt wheel that includes all necessary components.
 
 The driver requires certain system libraries for Kerberos authentication and dynamic loading. Install them using your distribution's package manager:
 
-**Ubuntu/Debian:**
+On Ubuntu or Debian, run these commands:
 
 ```bash
 sudo apt-get update
 sudo apt-get install libltdl7 libkrb5-3 libgssapi-krb5-2
 ```
 
-**Red Hat/CentOS/Fedora:**
+On Red Hat Enterprise Linux, CentOS, or Fedora, run this command:
 
 ```bash
 sudo dnf install libtool-ltdl krb5-libs
@@ -142,7 +144,7 @@ sudo dnf install libtool-ltdl krb5-libs
 > [!NOTE]
 > On RHEL 8 and other glibc 2.28 compatible distributions (AlmaLinux 8, Rocky Linux 8), the driver installs from the standard `manylinux_2_28` wheel published to PyPI.
 
-**Alpine Linux:**
+On Alpine Linux, run this command:
 
 ```bash
 apk add libltdl krb5-libs libstdc++
@@ -150,7 +152,7 @@ apk add libltdl krb5-libs libstdc++
 
 ### macOS
 
-The driver ships as a `universal2` fat binary that runs natively on both Apple Silicon (arm64) and Intel (x86_64) Macs. You don't need a separate unixODBC install.
+The driver ships as a `universal2` fat binary that runs natively on both Apple silicon (arm64) and Intel (x86_64) Macs. You don't need a separate unixODBC install.
 
 The driver requires OpenSSL. Install it by using Homebrew:
 
@@ -158,12 +160,7 @@ The driver requires OpenSSL. Install it by using Homebrew:
 brew install openssl
 ```
 
-If you encounter SSL-related errors, ensure OpenSSL is properly linked:
-
-```bash
-export LDFLAGS="-L/opt/homebrew/opt/openssl/lib"
-export CPPFLAGS="-I/opt/homebrew/opt/openssl/include"
-```
+The driver loads OpenSSL at run time from fixed system locations that Homebrew and MacPorts use. It doesn't load OpenSSL from a conda or virtual environment, and build variables such as `LDFLAGS` and `CPPFLAGS` don't change where the driver looks. If an encrypted connection fails with an SSL error, install OpenSSL with Homebrew or MacPorts.
 
 ## Virtual environments
 
@@ -185,19 +182,23 @@ pip install mssql-python
 
 ## Development installation
 
-To install the driver with development dependencies for contributing to the driver:
+To contribute to the driver, clone the repository and install the development requirements:
 
 ```bash
 git clone https://github.com/microsoft/mssql-python.git
 cd mssql-python
-pip install -e ".[dev]"
+pip install -r requirements.txt
 ```
+
+The driver includes a native extension that you build from source. For build steps, see the [build instructions for developers](https://github.com/microsoft/mssql-python/blob/main/mssql_python/pybind/README.md) in the repository.
 
 ## Troubleshoot installation issues
 
+The following sections describe common installation errors and how to fix them.
+
 ### pip install fails with "no matching distribution"
 
-Ensure you're using Python 3.10 or later:
+Make sure you're using a 64-bit Python 3.11 or later. The [wheel table](#install-from-pypi) lists the supported combinations. Check your version:
 
 ```bash
 python --version

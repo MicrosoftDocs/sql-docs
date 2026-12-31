@@ -3,8 +3,8 @@ title: Use mssql-python with Flask
 description: Learn how to build web applications with Flask and mssql-python for Microsoft SQL and Azure SQL database access.
 author: dlevy-msft-sql
 ms.author: dlevy
-ms.reviewer: vanto
-ms.date: 11/18/2026
+ms.reviewer: sumitsar, spaitandi
+ms.date: 12/31/2026
 ms.service: sql
 ms.subservice: connectivity
 ms.topic: how-to
@@ -17,15 +17,17 @@ Flask is a lightweight Python web framework that gives you full control over app
 
 ## Prerequisites
 
-- Python 3.10 or later.
+- Python 3.11 or later.
 - The `mssql-python` and `flask` packages. Install both with `pip install flask mssql-python`.
 - [!INCLUDE [prereq-linux-macos](includes/prereq-linux-macos.md)]
 
 [!INCLUDE [prereq-create-sql-database](../../../includes/paragraph-content/prereq-create-sql-database.md)]
 
-The examples in this article use the **AdventureWorksLT** sample database, specifically the `SalesLT.Product` table. If you don't have AdventureWorksLT installed, see [AdventureWorks sample databases](/sql/samples/adventureworks-install-configure).
+The examples in this article use the **AdventureWorksLT** sample database, specifically the `SalesLT.Product` table. If you don't have AdventureWorksLT installed, see [AdventureWorks sample databases](../../../samples/adventureworks-install-configure.md).
 
 ## Project setup
+
+Install the packages and create the project files.
 
 ### Install dependencies
 
@@ -71,9 +73,9 @@ class Config:
 
 ### Create database.py
 
-The `database.py` module manages the connection lifecycle. Flask's `g` object is a per-request namespace, so storing the connection there ensures each request gets its own connection that's cleaned up when the request finishes.
+The `database.py` module manages the connection lifecycle. Flask's `g` object is a per-request namespace, so storing the connection there gives each request its own connection that closes when the request finishes.
 
-The `get_connection_string()` function builds the connection string from the app config. The `get_db()` function creates a connection on first call and reuses it for the rest of the request. The `close_db()` function runs automatically at the end of each request, rolling back the transaction if an exception occurred and committing otherwise. The `init_app()` function registers this teardown behavior with the Flask app.
+The `get_connection_string()` function builds the connection string from the app config. The `get_db()` function creates a connection on first call and reuses it for the rest of the request. The `close_db()` function runs automatically at the end of each request. It rolls back the transaction when Flask passes it an unhandled exception and commits otherwise. Flask doesn't pass an exception that an error handler handled, so call `rollback_db()` from any error handler that catches a database error, as shown in [Error handling](#error-handling). The `rollback_db()` function removes the connection from `g` so the teardown can't commit it, and it logs a failed rollback instead of raising, so the handler still returns its response. The `init_app()` function registers this teardown behavior with the Flask app.
 
 ```python
 # database.py
@@ -109,11 +111,31 @@ def close_db(exception=None):
     if cursor is not None:
         cursor.close()
     if conn is not None:
-        if exception:
-            conn.rollback()
-        else:
-            conn.commit()
-        conn.close()
+        try:
+            if exception:
+                conn.rollback()
+            else:
+                conn.commit()
+        finally:
+            conn.close()
+
+def rollback_db():
+    """Roll back and discard the current request's connection, if one is open."""
+    cursor = g.pop("db_cursor", None)
+    conn = g.pop("db_conn", None)
+    if conn is None:
+        return
+    try:
+        if cursor is not None:
+            cursor.close()
+        conn.rollback()
+    except mssql_python.Error:
+        current_app.logger.exception("Rollback failed")
+    finally:
+        try:
+            conn.close()
+        except mssql_python.Error:
+            current_app.logger.exception("Close failed")
 
 def init_app(app):
     """Register database teardown with the Flask app."""
@@ -130,6 +152,8 @@ The following example shows a complete Flask application with routes for listing
 ### Create app.py
 
 The application module creates the Flask app, loads configuration, and registers the database teardown. Each route function calls `get_db()` to get a cursor, executes queries with [parameterized SQL](parameterized-queries.md) (using `%(name)s` placeholders and a dictionary of values), and returns JSON responses.
+
+`list_products` converts `page` and `page_size` with `int()` so that a non-numeric value returns 400. With `request.args.get("page", 1, type=int)`, Flask returns the default for a value it can't convert, so `?page=abc` silently returns page 1.
 
 ```python
 # app.py
@@ -148,8 +172,13 @@ def index():
 @app.route("/products")
 def list_products():
     """List products with pagination."""
-    page = request.args.get("page", 1, type=int)
-    page_size = request.args.get("page_size", 10, type=int)
+    try:
+        page = int(request.args.get("page", 1))
+        page_size = int(request.args.get("page_size", 10))
+    except ValueError:
+        abort(400)
+    if page < 1 or not 1 <= page_size <= 100:
+        abort(400)
     skip = (page - 1) * page_size
 
     cursor = get_db()
@@ -302,8 +331,8 @@ def health_check():
         cursor = get_db()
         cursor.execute("SELECT 1")
         return jsonify({"status": "healthy", "database": "connected"})
-    except Exception as e:
-        return jsonify({"status": "unhealthy", "error": str(e)}), 503
+    except Exception:
+        return jsonify({"status": "unhealthy", "database": "unavailable"}), 503
 ```
 
 ### Run the application
@@ -328,7 +357,7 @@ curl http://localhost:5000/products/680
 ```
 
 > [!NOTE]
-> In PowerShell, `curl` is an alias for `Invoke-WebRequest`. The simple GET commands here run fine, but the response comes back as an object rather than printed JSON. Commands that use `curl` flags like `-X`, `-H`, or `-d` (such as the `POST` example later) don't work as written. On Windows, use `curl.exe` to run the commands exactly as shown, or use PowerShell's `Invoke-RestMethod` (for example, `Invoke-RestMethod http://localhost:5000/health`), which also parses the JSON response for you.
+> In Windows PowerShell 5.1, `curl` is an alias for `Invoke-WebRequest`, so these commands return a response object instead of printed JSON, and `curl` flags like `-X`, `-H`, or `-d` don't work. Use `curl.exe` to run the commands exactly as shown, or use `Invoke-RestMethod` (for example, `Invoke-RestMethod http://localhost:5000/health`), which parses the JSON response. PowerShell 7 doesn't define the alias, so `curl` runs `curl.exe`.
 
 Each endpoint returns JSON. You can also open `http://localhost:5000/products` in a browser to view the paginated list.
 
@@ -338,15 +367,16 @@ Connection pooling is enabled by default and keeps idle connections ready for re
 
 ### Enable connection pooling
 
-Configure pooling by calling `mssql_python.pooling()` at module level before any connections are opened:
+Configure pooling by calling `mssql_python.pooling()` at module level in `database.py`, before any connections are opened. The following example reads the pool size from `Config.POOL_SIZE` and passes a login timeout to `connect()`. The `get_connection_string()`, `close_db()`, `rollback_db()`, and `init_app()` functions stay the same.
 
 ```python
 # database.py with connection pooling
 import mssql_python
 from flask import g, current_app
+from config import Config
 
 # Configure pool at module level
-mssql_python.pooling(max_size=20, idle_timeout=300)
+mssql_python.pooling(max_size=Config.POOL_SIZE, idle_timeout=300)
 
 def get_db():
     """Get a database cursor with connection pooling."""
@@ -362,29 +392,31 @@ The opt-in `mssql-odbc` provider applies the same timeout to each request when i
 
 ## Error handling
 
-Flask lets you register handlers for specific exception types. Catching `mssql_python.DatabaseError` and `mssql_python.IntegrityError` lets you return structured JSON error responses instead of default HTML error pages.
+Flask lets you register handlers for specific exception types. Catching `mssql_python.DatabaseError` and `mssql_python.IntegrityError` lets you return structured JSON error responses instead of default HTML error pages. Flask picks the most specific handler, so an `IntegrityError` goes to its own handler instead of the `DatabaseError` handler.
 
 ### Register error handlers
 
-Add these handlers to the existing `app.py`, after the `app = Flask(__name__)` line. Because the handlers reference the `app` object, they must come after the app is created. `app.py` needs `import mssql_python` at the top. The handlers return structured JSON responses instead of default HTML error pages:
+Add these handlers to the existing `app.py`, after the `app = Flask(__name__)` line. Because the handlers reference the `app` object, they must come after the app is created. Add `import mssql_python` and `from database import rollback_db` to the imports at the top of `app.py`. Each database error handler calls `rollback_db()` because Flask doesn't pass a handled exception to the `close_db` teardown, which would otherwise commit the statements that succeeded before the error. The integrity handler classifies the error by its `native_error` number instead of parsing message text:
 
 ```python
 # app.py
 import mssql_python
+from database import rollback_db
 
 @app.errorhandler(mssql_python.DatabaseError)
 def handle_database_error(error):
     """Handle database errors."""
+    rollback_db()
     return jsonify({"error": "Database error occurred"}), 500
 
 @app.errorhandler(mssql_python.IntegrityError)
 def handle_integrity_error(error):
     """Handle integrity constraint violations."""
-    error_msg = str(error)
-    if "UNIQUE" in error_msg:
+    rollback_db()
+    if error.native_error in (2601, 2627):  # duplicate key
         return jsonify({"error": "Resource already exists"}), 409
-    if "FOREIGN KEY" in error_msg:
-        return jsonify({"error": "Referenced resource not found"}), 400
+    if error.native_error == 547:  # FOREIGN KEY, REFERENCE, or CHECK constraint conflict
+        return jsonify({"error": "The request violates a data constraint"}), 409
     return jsonify({"error": "Data integrity error"}), 400
 
 @app.errorhandler(404)
@@ -501,32 +533,33 @@ def test_create_product(client):
     data = response.get_json()
     assert data["name"] == name
 
+    response = client.delete(f"/products/{data['id']}")
+    assert response.status_code == 204
+
 def test_get_product_not_found(client):
     response = client.get("/products/99999")
     assert response.status_code == 404
 ```
 
-These tests run against your live database rather than mocks, so `test_create_product` inserts a real row into `SalesLT.Product`. In AdventureWorksLT, both `Name` and `ProductNumber` have unique constraints, so the test generates a unique value for each on every run. If you hardcode those values instead, the test fails with a conflict on the second run unless you delete the row first.
+These tests run against your live database rather than mocks, so `test_create_product` inserts a real row into `SalesLT.Product`. In AdventureWorksLT, both `Name` and `ProductNumber` have unique constraints, so the test generates a unique value for each on every run and deletes the row when it finishes. If you hardcode those values instead, the test fails with a conflict on the second run whenever an earlier run stopped before it deleted the row.
 
 ### Run the tests
 
-Save the tests as `test_app.py` in your project folder. With your virtual environment activated, install `pytest` and run it from that folder. Installing and running `pytest` inside the same virtual environment as `flask` and `mssql-python` ensures the tests import the packages your app uses. `pytest` automatically discovers `test_app.py` and reports the results:
+Save the tests as `test_app.py` in your project folder. Install and run `pytest` from that folder in the same virtual environment as `flask` and `mssql-python`, so the tests import the packages your app uses.
 
 ```bash
 pip install pytest
 pytest
 ```
 
-
-`pytest` discovers `test_app.py` automatically and reports the results:
+`pytest` discovers `test_app.py` automatically. The end of the output shows the results:
 
 ```output
-==================== test session starts ====================
 collected 4 items
 
-test_app.py ....                                       [100%]
+test_app.py ....                                                         [100%]
 
-===================== 4 passed in 3.21s =====================
+============================= 4 passed in 11.16s ==============================
 ```
 
 ## Related content

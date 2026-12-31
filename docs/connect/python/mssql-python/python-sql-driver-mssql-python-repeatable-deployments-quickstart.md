@@ -16,7 +16,7 @@ ai-usage: ai-assisted
 
 # Quickstart: Repeatable deployments with the mssql-python driver for Python
 
-In this quickstart, you use [`uv`](https://docs.astral.sh/uv/) to manage project dependencies and environments for a Python script that connects to a database that you created and loaded with sample data. You use the `mssql-python` driver for Python to connect to your database and perform basic operations, such as reading and writing data.
+In this quickstart, you use [`uv`](https://docs.astral.sh/uv/) to manage project dependencies and environments for a Python script that connects to a database that you created and loaded with sample data. You use the `mssql-python` driver for Python to connect to your database and perform basic operations, such as reading data.
 
 The `mssql-python` driver doesn't require any external dependencies on Windows machines. The driver installs everything that it needs with a single `pip` install, allowing you to use the latest version of the driver for new scripts without breaking other scripts that you don't have time to upgrade and test.
 
@@ -24,7 +24,7 @@ The `mssql-python` driver doesn't require any external dependencies on Windows m
 
 ## Prerequisites
 
-- Python 3.10 or later.
+- Python 3.11 or later.
 
 - If you don't already have Python, install the **Python runtime** and **pip package manager** from [python.org](https://www.python.org/downloads/).
 
@@ -96,7 +96,7 @@ code .
 
 1. Open the [`pyproject.toml`](https://docs.astral.sh/uv/concepts/projects/layout/#the-pyprojecttoml) file in your editor. This file contains the metadata for your project.
 
-1. Review the contents of the file. It should be similar to this example. Note the Python version and dependency for `mssql-python` use `>=` to define a minimum version. If you prefer an exact version, change the `>=` before the version number to `==`. The resolved versions of each package are stored in the [uv.lock](https://docs.astral.sh/uv/concepts/projects/layout/#the-lockfile). The lockfile ensures that developers working on the project use consistent package versions. It also ensures that the exact same set of package versions is used when distributing your package to end users. Commit both `pyproject.toml` and `uv.lock`, review lockfile changes in pull requests, and run an organization-approved dependency scanner in CI. Don't edit the `uv.lock` file directly.
+1. Review the contents of the file. It should be similar to this example. Note the Python version and dependency for `mssql-python` use `>=` to define a minimum version. If you prefer an exact version, change the `>=` before the version number to `==`. The resolved versions of each package are stored in the [uv.lock](https://docs.astral.sh/uv/concepts/projects/layout/#the-lockfile). The lockfile ensures that developers working on the project use consistent package versions. Commit both `pyproject.toml` and `uv.lock`, review lockfile changes in pull requests, and run an organization-approved dependency scanner in CI. Don't edit the `uv.lock` file directly.
 
    ```toml
    [project]
@@ -135,7 +135,7 @@ code .
 1. At the top of the file, add the following imports before the line with `def main()`.
 
    > [!TIP]  
-   > If Visual Studio Code is having trouble resolving packages, you need to [update the interpreter to use the virtual environment](https://code.visualstudio.com/docs/python/environments).
+   > If Visual Studio Code can't resolve packages, [update the interpreter to use the virtual environment](https://code.visualstudio.com/docs/python/environments).
 
    ```python
    from os import getenv
@@ -176,8 +176,7 @@ code .
            for r in records:
                table.add_row(f"{r.CustomerID}", f"{r.CompanyName}", f"{r.OrderCount}")
 
-           if cursor:
-               cursor.close()
+           cursor.close()
 
            # Simulate a slow connection for demo purposes
            sleep(sleep_time)
@@ -211,7 +210,7 @@ code .
        GROUP BY
            c.CustomerID,
            c.CompanyName
-       ORDER BY OrderCount DESC;
+       ORDER BY OrderCount DESC, c.CustomerID;
        """
 
        conn = get_connection()
@@ -280,7 +279,7 @@ code .
    > [!IMPORTANT]  
    > Keep `.env` local and out of source control. For CI and deployed environments, inject the connection string or its component secrets from your platform secret store instead of copying `.env` between machines.
 
-   The connection string depends on the type of SQL database you're connecting to. For Azure SQL Database or SQL database in Fabric, use the ODBC connection string from the connection strings tab, and adjust the authentication type for your scenario. For more information about connection string syntax, see [Connection strings for mssql-python](connection-strings.md).
+   The connection string depends on the type of SQL database you're connecting to. For Azure SQL Database or SQL database in Fabric, use the server and database values from the connection strings tab to build a mssql-python connection string with a supported authentication mode. If you start with an ODBC string, remove its `Driver` keyword because mssql-python doesn't accept it. For more information about connection string syntax, see [Connection strings for mssql-python](connection-strings.md).
 
    > [!TIP]  
    > On macOS, both `ActiveDirectoryInteractive` and `ActiveDirectoryDefault` work for Microsoft Entra authentication. `ActiveDirectoryInteractive` prompts you to sign in every time you run the script. To avoid repeated sign-in prompts, sign in once with the [Azure CLI](/cli/azure/install-azure-cli) `az login` command, and use `ActiveDirectoryDefault`. `ActiveDirectoryDefault` reuses the cached credential.
@@ -302,7 +301,7 @@ code .
    Here's the expected output when the script completes.
 
    ```output
-                            Orders by Customer
+                         Orders by Customer
    ┏━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓
    ┃ Customer ID ┃ Company Name                   ┃ Order Count ┃
    ┡━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩

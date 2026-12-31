@@ -94,11 +94,11 @@ sections:
       - question: |
           Is Azure SQL Database Hyperscale an AI-ready database?
         answer: |
-          Yes, Hyperscale supports [modern AI applications](/sql/sql-server/ai/artificial-intelligence-intelligent-applications?view=azuresqldb-current&preserve-view=true) with [multi-model capabilities](../multi-model-features.md?view=azuresql-db&preserve-view=true) that support relational and non-relational data in the same database, including vector, graph, JSON or XML, spatial data, and key-value pairs. You can avoid complexity of multiple platforms and langauges with modern cloud applications. 
+          Yes, Hyperscale supports [modern AI applications](/sql/sql-server/ai/artificial-intelligence-intelligent-applications?view=azuresqldb-current&preserve-view=true) with [multi-model capabilities](../multi-model-features.md?view=azuresql-db&preserve-view=true) that support relational and non-relational data in the same database, including vector, graph, JSON or XML, spatial data, and key-value pairs. You can avoid the complexity of multiple platforms and languages with modern cloud applications. 
       - question: |
           Does Azure SQL Database Hyperscale support vector data?
         answer: |
-          Yes. The vector capabilities of the [SQL Database Engine](/sql/database-engine/sql-database-engine) are available in Hyperscale databases. You don't need a seperate vector data store. Hyperscale supports [querying vector data and using native vector search functions](/sql/sql-server/ai/vectors?view=azuresqldb-current&preserve-view-true), including a native **vector** data type for efficient queries on vector data. For more information about working with T-SQL native vector search functions like `VECTOR_SEARCH` and `VECTOR_DISTANCE`, see [Vector search and vector indexes in the SQL Database Engine](/sql/sql-server/ai/vectors?view=azuresqldb-current&preserve-view=true).
+          Yes. The vector capabilities of the [SQL Database Engine](/sql/database-engine/sql-database-engine) are available in Hyperscale databases. You don't need a separate vector data store. Hyperscale supports [querying vector data and using native vector search functions](/sql/sql-server/ai/vectors?view=azuresqldb-current&preserve-view-true), including a native **vector** data type for efficient queries on vector data. For more information about working with T-SQL native vector search functions like `VECTOR_SEARCH` and `VECTOR_DISTANCE`, see [Vector search and vector indexes in the SQL Database Engine](/sql/sql-server/ai/vectors?view=azuresqldb-current&preserve-view=true).
       - question: |
           Why use Azure SQL Database Hyperscale for Retrieval-Augmented Generation (RAG) instead of a dedicated vector store?
         answer: |
@@ -106,7 +106,7 @@ sections:
 
           The native **vector** data type and [vector functions](/sql/t-sql/functions/vector-functions-transact-sql) such as `VECTOR_DISTANCE` provide semantic search directly on live business data, eliminating data duplication, reducing risk from stale context, and accelerating AI outcomes without adding new platforms.
                     
-          You can process relational and vector data in the same ACID-compliant transactions, use the same security model, and protect all data consistently with same HA/DR solution.
+          You can process relational and vector data in the same ACID-compliant transactions, use the same security model, and protect all data consistently with same the HA/DR solution.
           
           Your agents can retrieve context and write transactional state in a single round-trip, eliminating the synchronization overhead that adds latency.        
 

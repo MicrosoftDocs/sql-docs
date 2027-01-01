@@ -27,6 +27,7 @@ TinyTDS connects to SQL Server 2017 and later versions, Azure SQL Database, and 
 - To connect to Azure SQL Database, go to [Connect](step-3-proof-of-concept-connecting-to-sql-using-ruby.md#connect).
 - To pass values to a statement as parameters, go to [Insert a row](step-3-proof-of-concept-connecting-to-sql-using-ruby.md#insert-a-row).
 - To build a Ruby on Rails application, start with the [activerecord-sqlserver-adapter README](https://github.com/rails-sqlserver/activerecord-sqlserver-adapter#readme).
+- To connect without installing native FreeTDS libraries or to authenticate with Microsoft Entra ID access tokens, see [Pure-Ruby alternative: PureTds](#pure-ruby-alternative-puretds).
 
 ## Production baseline
 
@@ -125,6 +126,23 @@ Azure SQL Database returns errors 40613 and 40197 during a reconfiguration, and 
 | [Step 2: Create a SQL database for Ruby development](step-2-create-a-sql-database-for-ruby-development.md) | Create the sample database that the code samples use. |
 | [Step 3: Proof of concept connecting to SQL using Ruby](step-3-proof-of-concept-connecting-to-sql-using-ruby.md) | Encrypt the connection, connect, run a query, and insert a row with parameters. |
 
+## Pure-Ruby alternative: PureTds
+
+[PureTds](https://github.com/seamusabshere/pure_tds) ([`pure_tds` on RubyGems](https://rubygems.org/gems/pure_tds)) is a community-supported, pure-Ruby implementation of the `[MS-TDS]` 7.3, 7.4, and 8.0 protocol for SQL Server and Azure SQL. Because it contains no native C extensions, it doesn't require installing FreeTDS or configuring a `freetds.conf` file.
+
+Install the gem (Ruby 3.1 or later):
+
+```bash
+gem install pure_tds
+```
+
+Key capabilities include:
+
+- **No native dependencies**: PureTds uses Ruby's standard socket and OpenSSL libraries on Windows, Linux, and macOS without FreeTDS.
+- **Encryption and TDS 8.0 strict TLS**: PureTds enables TLS encryption by default (`encrypt: true`), validates server certificates (`verify_certificate: true`), and supports TDS 8.0 strict TLS (`tds_version: '8.0'`).
+- **SQL authentication and Microsoft Entra ID**: Sign in with a SQL Server login or a Microsoft Entra ID (`FEDAUTH`) access token (`access_token:`), including Azure SQL routing (`azure: true`).
+- **TinyTDS compatibility**: PureTds provides a `TinyTds::Client`-compatible query interface and an optional `require 'pure_tds/tiny_tds'` compatibility shim.
+
 ## Documentation
 
 | Resource | Description |
@@ -136,7 +154,7 @@ Azure SQL Database returns errors 40613 and 40197 during a reconfiguration, and 
 
 ## Support
 
-Ruby, TinyTDS, and activerecord-sqlserver-adapter are community-supported software. This software doesn't come with Microsoft support. To get help, open an issue in the project's GitHub repository.
+Ruby, TinyTDS, PureTds, and activerecord-sqlserver-adapter are community-supported software. This software doesn't come with Microsoft support. To get help, open an issue in the project's GitHub repository.
 
 ## Request a feature
 

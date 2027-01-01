@@ -56,7 +56,7 @@ MONTH ( date )
  The following statement returns `4`. This is the number of the month.  
   
 ```sql  
-SELECT MONTH('2007-04-30T01:01:01.1234567 -07:00');  
+SELECT MONTH('2007-04-30T01:01:01.1234567-07:00');  
 ```  
   
  The following statement returns `1900, 1, 1`. The argument for *date* is the number `0`. [!INCLUDE[ssNoVersion](../../includes/ssnoversion-md.md)] interprets `0` as January 1, 1900.  

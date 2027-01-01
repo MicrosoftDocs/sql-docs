@@ -743,6 +743,8 @@ A filtered index is an optimized nonclustered index, suited for queries that sel
 The `SET` options in the **Required value** column are required whenever any of the following conditions occur:
 
 - You create a filtered index.
+- You rebuild a filtered index.
+- You create or rebuild any other index on a table that has a filtered index. Some of these operations, such as an offline rebuild of a clustered rowstore index, might succeed without the required options. Set the options in all cases to avoid errors.
 - An `INSERT`, `UPDATE`, `DELETE`, or `MERGE` statement modifies data in a filtered index.
 - The filtered index is used by the query optimizer to produce the query plan.
 
@@ -763,6 +765,7 @@ If the `SET` options are incorrect, the following conditions can occur:
 - Creating the filtered index fails.
 - The [!INCLUDE[ssDE](../../includes/ssde-md.md)] generates an error and rolls back the `INSERT`, `UPDATE`, `DELETE`, or `MERGE` statement that changes data in the index.
 - Query optimizer doesn't consider the index in the execution plan for any Transact-SQL statements.
+- You create or rebuild any other index on a table that has a filtered index.
 
 For more information, see [Create filtered indexes](../../relational-databases/indexes/create-filtered-indexes.md) and the [SQL Server index architecture and design guide](../../relational-databases/sql-server-index-design-guide.md).
 

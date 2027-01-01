@@ -49,7 +49,7 @@ Redirect policy means that the client's TCP session connects directly with the h
 
 :::image type="content" source="media/connectivity-architecture/connectivity-azure.svg" alt-text="Diagram of the architecture overview of Azure SQL connectivity via redirection within Azure.":::
 
-In Redirect mode, clients first contact the gateway briefly to obtain the address of the node node hosting the database, then disconnect and connect directly to the node. Compared to Proxy, this mechanism reduces latency, improves throughput, and increases the overall resiliency of database connections. To use Redirect mode for connections, clients need to:
+In Redirect mode, clients first contact the gateway briefly to obtain the address of the node hosting the database, then disconnect and connect directly to the node. Compared to Proxy, this mechanism reduces latency, improves throughput, and increases the overall resiliency of database connections. To use Redirect mode for connections, clients need to:
 
 * For public endpoint access: allow outbound communication from the client to all Azure SQL IP addresses in the region on ports 1433 and 11000 through 11999 (ports 1434 and 14000 through 14999 for DAC). Use the `Sql.<region>` service tags in Azure to make this easier to manage. See [Azure IP Ranges and Service Tags - Public Cloud](https://www.microsoft.com/download/details.aspx?id=56519).
 * For private endpoint access: If you use Private Link, allow client-to-private-endpoint traffic on ports 1433 through 65535. DAC is available on port 1434. For more information, see [Use Redirect connection policy with private endpoints](private-endpoint-overview.md#use-redirect-connection-policy-with-private-endpoints).
@@ -82,7 +82,7 @@ When you use Redirect, configure client outbound connectivity explicitly to meet
 | **Network requirements, public and service endpoints** | Requires access to the `Sql.<region>` [service tag](https://www.microsoft.com/download/details.aspx?id=56519) on port 1433 and ports 11000–11999. | Requires access to the [regional gateway IP addresses](#gateway-ip-addresses) for the region on port 1433. |
 | **Network requirements, private endpoint** | Requires access to the private endpoint IP address on ports 1433–65535. | Requires access to the private endpoint IP address on port 1433. |
 | **Driver requirements** | Compatible with all supported TDS drivers. TDS 7.4 or later is required to negotiate redirection; older drivers fall back to Proxy. | Any supported TDS driver. |
-| **When to choose** | **Preferred for production workloads**. Design network topology and firewall rules to support Redirect. Use the latest TDS drivers for best security and performance: [SQL Connectivity and Drivers](https://learn.microsoft.com/sql/connect/). | Use only when client or network constraints prevent Redirect from being used. |
+| **When to choose** | **Preferred for production workloads**. Design network topology and firewall rules to support Redirect. Use the latest TDS drivers for best security and performance: [SQL Connectivity and Drivers](/sql/connect/). | Use only when client or network constraints prevent Redirect from being used. |
 
 **For new deployments, design your network to support Redirect**. Use Proxy only when specific client or network constraints make Redirect impractical.
 

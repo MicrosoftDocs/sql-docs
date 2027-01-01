@@ -19,4 +19,6 @@ Pacemaker HA agent v2 introduces reliability and performance improvements over t
 
 - Support for TLS 1.3 for communication between the Pacemaker cluster and SQL Server.
 
+Pacemaker HA agent v2 requires the `jq` package on every node. Install it before you create the `agv2` resource, because the `mssql-server-ha` package doesn't install it.
+
 Pacemaker HA agent v2 is currently in preview. The existing Pacemaker HA agent (v1) remains fully supported for production deployments.

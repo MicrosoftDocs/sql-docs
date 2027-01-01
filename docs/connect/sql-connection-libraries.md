@@ -41,7 +41,7 @@ The following table lists the primary drivers and providers covered in this docu
 | Node.js | [Tedious](node-js/tedious/node-js-driver-for-sql-server.md) | Community-supported driver. Microsoft contributes to the project, but it doesn't come with Microsoft support. |
 | PHP | [Microsoft Drivers for PHP for SQL Server](php/microsoft-php-driver-for-sql-server.md) | Microsoft SQLSRV and PDO_SQLSRV extensions. The extensions use Microsoft ODBC Driver for SQL Server. |
 | Python | [mssql-python](python/mssql-python/python-sql-driver-mssql-python.md) | Microsoft Python driver. |
-| Ruby | [TinyTDS](ruby/ruby-driver-for-sql-server.md) | Community-supported driver. Ruby and TinyTDS don't come with Microsoft support. |
+| Ruby | [TinyTDS](https://github.com/rails-sqlserver/tiny_tds), [PureTds](https://github.com/seamusabshere/pure_tds) | Community-supported drivers; see [Ruby driver for SQL Server](ruby/ruby-driver-for-sql-server.md). TinyTDS is built on FreeTDS; PureTds is a pure-Ruby `[MS-TDS]` 7.3/7.4/8.0 driver with TDS 8.0 strict TLS and Microsoft Entra ID (`FEDAUTH`) support (no FreeTDS required). Ruby, TinyTDS, and PureTds don't come with Microsoft support. |
 
 For Apache Spark, use the built-in Spark JDBC data source with [Microsoft JDBC Driver for SQL Server](jdbc/microsoft-jdbc-driver-for-sql-server.md). The Microsoft SQL Spark connector is [archived](spark/connector.md) and isn't under active development.
 

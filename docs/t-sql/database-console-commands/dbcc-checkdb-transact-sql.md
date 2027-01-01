@@ -157,7 +157,7 @@ A full run of `DBCC CHECKDB` might take considerably longer to complete than ear
 
 Therefore, using the `PHYSICAL_ONLY` option might cause a much shorter run-time for `DBCC CHECKDB` on large databases and is recommended for frequent use on production systems. We still recommend that a full run of `DBCC CHECKDB` be performed periodically. The frequency of these runs depends on factors specific to individual businesses and production environments.
 
-This argument always implies `NO_INFOMSGS` and isn't allowed with any one of the repair options.
+This argument isn't allowed with any one of the repair options.
 
 > [!WARNING]  
 > Specifying `PHYSICAL_ONLY` causes `DBCC CHECKDB` to skip all checks of FILESTREAM data.

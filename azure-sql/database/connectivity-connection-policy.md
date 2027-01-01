@@ -49,7 +49,7 @@ Redirect policy means that the client's TCP session connects directly with the h
 
 :::image type="content" source="media/connectivity-architecture/connectivity-azure.svg" alt-text="Diagram of the architecture overview of Azure SQL connectivity via redirection within Azure.":::
 
-In Redirect mode, clients first contact the gateway briefly to obtain the address of the node node hosting the database, then disconnect and connect directly to the node. Compared to Proxy, this mechanism reduces latency, improves throughput, and increases the overall resiliency of database connections. To use Redirect mode for connections, clients need to:
+In Redirect mode, clients first contact the gateway briefly to obtain the address of the node hosting the database, then disconnect and connect directly to the node. Compared to Proxy, this mechanism reduces latency, improves throughput, and increases the overall resiliency of database connections. To use Redirect mode for connections, clients need to:
 
 * For public endpoint access: allow outbound communication from the client to all Azure SQL IP addresses in the region on ports 1433 and 11000 through 11999 (ports 1434 and 14000 through 14999 for DAC). Use the `Sql.<region>` service tags in Azure to make this easier to manage. See [Azure IP Ranges and Service Tags - Public Cloud](https://www.microsoft.com/download/details.aspx?id=56519).
 * For private endpoint access: If you use Private Link, allow client-to-private-endpoint traffic on ports 1433 through 65535. DAC is available on port 1434. For more information, see [Use Redirect connection policy with private endpoints](private-endpoint-overview.md#use-redirect-connection-policy-with-private-endpoints).

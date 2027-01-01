@@ -86,6 +86,11 @@ For example, consider a filtered index in the following data scenarios. In each 
 
 - You can create a filtered index and reference a computed column in the key or includes, but you can't reference a computed column in the filter definition.
 
+> [!IMPORTANT]
+> The required `SET` options can also affect index maintenance on other indexes of the same table. If a table has a filtered index, `ALTER INDEX ... REBUILD` on its nonclustered indexes, including nonfiltered ones, can fail with error 1934 when `QUOTED_IDENTIFIER` is `OFF`.
+>
+> For a rebuild that runs directly in a batch, run `SET QUOTED_IDENTIFIER ON` before the `ALTER INDEX` statement. Check SQL Server Agent Transact-SQL job steps in particular because they use `OFF` by default. If the rebuild is a static statement in a stored procedure, create or alter the procedure with `QUOTED_IDENTIFIER` set to `ON` in the session that defines it. The procedure uses that saved setting instead of the caller's setting. For more information, see [SET QUOTED_IDENTIFIER (Transact-SQL)](../../t-sql/statements/set-quoted-identifier-transact-sql.md#remarks).
+
 ## Permissions
 
 Requires ALTER permission on the table or view. The user must be a member of the **sysadmin** fixed server role or the **db_ddladmin** and **db_owner** fixed database roles. To modify the filtered index expression, use `CREATE INDEX WITH DROP_EXISTING`.

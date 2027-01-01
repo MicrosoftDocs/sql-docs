@@ -82,7 +82,7 @@ When you use Redirect, configure client outbound connectivity explicitly to meet
 | **Network requirements, public and service endpoints** | Requires access to the `Sql.<region>` [service tag](https://www.microsoft.com/download/details.aspx?id=56519) on port 1433 and ports 11000–11999. | Requires access to the [regional gateway IP addresses](#gateway-ip-addresses) for the region on port 1433. |
 | **Network requirements, private endpoint** | Requires access to the private endpoint IP address on ports 1433–65535. | Requires access to the private endpoint IP address on port 1433. |
 | **Driver requirements** | Compatible with all supported TDS drivers. TDS 7.4 or later is required to negotiate redirection; older drivers fall back to Proxy. | Any supported TDS driver. |
-| **When to choose** | **Preferred for production workloads**. Design network topology and firewall rules to support Redirect. Use the latest TDS drivers for best security and performance: [SQL Connectivity and Drivers](https://learn.microsoft.com/sql/connect/). | Use only when client or network constraints prevent Redirect from being used. |
+| **When to choose** | **Preferred for production workloads**. Design network topology and firewall rules to support Redirect. Use the latest TDS drivers for best security and performance: [SQL Connectivity and Drivers](/sql/connect/). | Use only when client or network constraints prevent Redirect from being used. |
 
 **For new deployments, design your network to support Redirect**. Use Proxy only when specific client or network constraints make Redirect impractical.
 
